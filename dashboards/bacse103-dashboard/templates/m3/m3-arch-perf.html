@@ -1,0 +1,4 @@
+<p><b>Extra topic.</b> To say "design A is better than B" you need a number.</p>
+<div class="box def"><span class="label">DEFINITION</span><b>CPU time = IC × CPI × T<sub>clk</sub></b>, where IC = instruction count, CPI = average clock cycles per instruction, T<sub>clk</sub> = clock period. <b>Amdahl's law</b>: if a fraction f of the time is sped up by a factor s, overall speedup = 1 / ((1−f) + f/s).</div>
+<div class="box ex"><span class="label">WORKED EXAMPLE</span>IC = 2×10⁹, CPI = 1.5, clock 2 GHz (T = 0.5 ns): CPU time = 2×10⁹ × 1.5 × 0.5 ns = <code>1.5 s</code>. Amdahl: speed up 80% of a program by 4×: 1/(0.2 + 0.8/4) = 1/0.4 = <code>2.5×</code>, not 4×. Even with s → ∞ the limit is 1/0.2 = 5×.</div>
+<div class="box mis"><span class="label">MISCONCEPTION</span>"A higher clock rate always means a faster computer." Time depends on all three factors; a design with a faster clock but a higher CPI or more instructions can lose.</div>

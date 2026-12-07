@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Module 1 — {{m.title}}{% endblock %}{% block content %}
+<header class="hero"><div class="inner"><div class="kicker">BACSE103 · Module 1 · {{m.hours}} hours</div><h1>{{m.title}}</h1>
+<p>From the history of Boolean logic to number systems, codes, gates, minimisation, adders, decoders and multiplexers. Written from the syllabus with original examples (verified by code); cross-check with Mano, <i>Digital Logic and Computer Design</i>.</p></div></header>
+<div class="wrap"><nav class="toc"><h2>Contents</h2><ol>{% for t in m.topics %}<li><a href="#{{t.id}}">{{t.title}}</a></li>{% endfor %}<li><a href="#m1-check">Self-test checklist</a></li></ol></nav>
+{% for t in m.topics %}{% set i=loop.index %}<section id="{{t.id}}"><h2><span class="num">{{i}}</span>{{t.title}}</h2>{% include 'm1/'~t.id~'.html' %}
+{% for u in t.subtopics %}<h3 id="{{u.id}}">{{i}}.{{loop.index}} {{u.title}}</h3>{% include 'm1/'~u.id~'.html' %}{% endfor %}</section>{% endfor %}
+<section id="m1-check"><h2>Module 1 self-test checklist</h2>{% include 'm1/_checklist.html' %}</section></div>{% endblock %}

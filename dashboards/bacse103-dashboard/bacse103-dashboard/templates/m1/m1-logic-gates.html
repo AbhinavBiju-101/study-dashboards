@@ -1,0 +1,6 @@
+<table><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></table>
+<div class="box def"><span class="label">Definition</span>NOT inverts. AND = 1 only if all inputs 1. OR = 1 if any input 1. XOR = 1 if inputs differ (A⊕B = A'B + AB'). NAND and NOR are <b>universal</b>: any circuit can be built from either alone. De Morgan: (AB)' = A'+B', (A+B)' = A'B'.</div>
+<div class="box ex"><span class="label">Worked example</span>NOT from NAND: tie both inputs together, (A·A)' = A'. AND = NAND followed by that NOT.</div>
+<div class="box mis"><span class="label">Misconception</span>"XOR is OR." They differ on input 11: OR gives 1, XOR gives 0. XOR is the sum bit of addition (§5.1).</div>

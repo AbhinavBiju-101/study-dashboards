@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}BACSE103 — Dashboard{% endblock %}{% block content %}
+<header class="hero"><h1>BACSE103 Computation Structures — Illustrated Notes</h1>
+<p>All six modules are ready, written textbook-style with history, diagrams and worked examples. Expand a module to scope its subtopics, or jump straight to the one you need.</p></header>
+<main><p class="syllabus-note"><strong>How to use this:</strong> click a module's title or "Open notebook" to read it start to finish. Click "topics covered" to expand it; each subtopic links straight to that section. <a href="#" onclick="document.querySelectorAll('details').forEach(d=>d.open=true);return false">Expand all</a> · <a href="#" onclick="document.querySelectorAll('details').forEach(d=>d.open=false);return false">Collapse all</a></p>
+{% for m in s.modules %}<article class="card" style="--accent:{{m.color}};--accent-dk:{{m.accent_dk}}">
+<div class="row"><div><span class="tag">Module {{m.n}} · {{m.hours}} hours</span><h2><a href="{{ url_for('module',n=m.n) }}">{{m.title}}</a></h2><p class="desc">{{m.syllabus}}</p></div>
+<a class="open-btn" href="{{ url_for('module',n=m.n) }}">Open notebook →</a></div>
+<details class="topics" open><summary>{{m.topics|length}} topics covered — expand to scope</summary><div class="topic-tree">
+{% for t in m.topics %}<details class="topic-item"><summary><span class="t-label">{{loop.index}}. {{t.title}}</span><span class="t-count">{{t.subtopics|length}} subtopics</span></summary>
+<div class="topic-body"><p class="t-summary">{{t.summary}}</p><a class="t-jump" href="{{ url_for('module',n=m.n) }}#{{t.id}}">Open this topic in the notebook →</a>
+<ul class="subtopics">{% for u in t.subtopics %}<li><a href="{{ url_for('module',n=m.n) }}#{{u.id}}"><span class="st-label">{{loop.index0+1}}. {{u.title}}</span><span class="st-summary">{{u.summary}}</span></a></li>{% endfor %}</ul></div></details>{% endfor %}
+</div></details></article>{% endfor %}
+<p class="syllabus-note">All six modules are built. The quiz and exam recap are not built yet.</p></main>
+<footer>Served locally by Flask</footer>{% endblock %}

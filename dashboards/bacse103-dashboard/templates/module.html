@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Module {{m.n}} — {{m.title}}{% endblock %}{% block content %}
+<header class="hero"><div class="inner"><div class="kicker">BACSE103 · Module {{m.n}} · {{m.hours}} hours</div><h1>{{m.title}}</h1>
+<p>{{m.blurb}}</p></div></header>
+<div class="wrap"><nav class="toc"><h2>Contents</h2><ol>{% for t in m.topics %}<li><a href="#{{t.id}}">{{t.title}}</a></li>{% endfor %}<li><a href="#m{{m.n}}-check">Self-test checklist</a></li></ol></nav>
+{% for t in m.topics %}{% set i=loop.index %}<section id="{{t.id}}"><h2><span class="num">{{i}}</span>{{t.title}}</h2>{% include 'm'~m.n~'/'~t.id~'.html' %}
+{% for u in t.subtopics %}<h3 id="{{u.id}}">{{i}}.{{loop.index}} {{u.title}}</h3>{% include 'm'~m.n~'/'~u.id~'.html' %}{% endfor %}</section>{% endfor %}
+<section id="m{{m.n}}-check"><h2>Module {{m.n}} self-test checklist</h2>{% include 'm1/_checklist.html' %}</section></div>{% endblock %}

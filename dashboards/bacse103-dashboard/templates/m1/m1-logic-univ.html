@@ -1,0 +1,4 @@
+<p>NAND and NOR are cheaper in silicon and each is universal (§4.1). To convert an AND-OR (SOP) circuit to NAND only, use De Morgan: A+B = (A′·B′)′.</p>
+<figure>{% include 'figs/nandnand.svg' %}<figcaption><b>Notice:</b> three NAND gates replace AND–OR: the first level builds (AB)′ and (CD)′, the output NAND combines them to AB + CD.</figcaption></figure>
+<div class="box ex"><span class="label">WORKED EXAMPLE</span>F = AB + CD. Replace every gate by NAND: F = ((AB)′ · (CD)′)′. Check: ((AB)′(CD)′)′ = (AB)″ + (CD)″ = AB + CD ✓. Two levels of NAND (NAND–NAND) replace AND–OR with the same function.</div>
+<div class="box mis"><span class="label">MISCONCEPTION</span>"A bubble on a gate output is optional." The bubbles are the inversions that make De Morgan work; dropping one changes the function.</div>

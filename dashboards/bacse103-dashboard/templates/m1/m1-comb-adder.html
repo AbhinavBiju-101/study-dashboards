@@ -1,0 +1,10 @@
+<div class="box def"><span class="label">Definition</span>Half adder: S = A⊕B, C = AB. Full adder (adds carry-in): S = A⊕B⊕Cin, Cout = AB + Cin(A⊕B). A ripple adder chains n full adders, Cout of one into Cin of the next.</div>
+<figure><svg viewBox="0 0 480 130" role="img" aria-label="4-bit ripple chain"><g font-size="13" text-anchor="middle" fill="#fff" stroke="#333">
+<rect x="20" y="30" width="80" height="60"/><rect x="140" y="30" width="80" height="60"/><rect x="260" y="30" width="80" height="60"/><rect x="380" y="30" width="80" height="60"/></g>
+<g font-size="13" text-anchor="middle"><text x="60" y="65">FA₀</text><text x="180" y="65">FA₁</text><text x="300" y="65">FA₂</text><text x="420" y="65">FA₃</text>
+<text x="60" y="20">A₀B₀</text><text x="180" y="20">A₁B₁</text><text x="300" y="20">A₂B₂</text><text x="420" y="20">A₃B₃</text>
+<text x="60" y="110">S₀</text><text x="180" y="110">S₁</text><text x="300" y="110">S₂</text><text x="420" y="110">S₃</text><text x="120" y="50">C₁</text><text x="240" y="50">C₂</text><text x="360" y="50">C₃</text></g>
+<g stroke="#c00" stroke-width="2"><line x1="140" y1="60" x2="100" y2="60"/><line x1="260" y1="60" x2="220" y2="60"/><line x1="380" y1="60" x2="340" y2="60"/></g></svg><figcaption>The red carry wires force FA₃ to wait for FA₀, FA₁, FA₂ — this delay motivates §5.3.</figcaption></figure>
+<figure>{% include 'figs/fulladder.svg' %}<figcaption><b>Notice:</b> P = A⊕B is shared: it makes the sum (with Cin) and decides whether an incoming carry is passed on. Cout = AB + P·Cin.</figcaption></figure>
+<div class="box ex"><span class="label">Worked example</span>Add 1011 + 0110, Cin=0. Bit0: 1+0=1, c0. Bit1: 1+1=0, c1. Bit2: 0+1+1=0, c1. Bit3: 1+0+1=0, c1. Result = <code>10001</code> (11+6=17 ✓).</div>
+<div class="box mis"><span class="label">Misconception</span>"A half adder can be chained." It has no carry-in, so only the least-significant stage can be a half adder.</div>

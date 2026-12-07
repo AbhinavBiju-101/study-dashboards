@@ -1,0 +1,167 @@
+{
+ "modules": [
+  {
+   "n": 1,
+   "key": "m1",
+   "title": "Digital Systems and Combinational Circuits",
+   "short": "Digital & Combinational",
+   "hours": 7,
+   "color": "#3b4a9c",
+   "accent_dk": "#27327a",
+   "scope": "Full module",
+   "syllabus": "Number system, Data representation: Fixed and Floating point, Logic Gates, Simplification of Boolean function using K-Map, Design of combinational circuit: Adder, Carry look-ahead adder, Encoder and Decoder, Multiplexer and Demultiplexer.",
+   "topics": [
+    {
+     "id": "m1-hist",
+     "title": "History and foundations of digital logic",
+     "summary": "From Aristotle to the transistor: where Boolean logic and digital design came from.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-hist-ancient",
+       "title": "Early roots: Aristotle and Leibniz",
+       "summary": "Syllogisms, and the first binary arithmetic."
+      },
+      {
+       "id": "m1-hist-boole",
+       "title": "George Boole and the algebra of logic",
+       "summary": "Boole, De Morgan and Jevons turn reasoning into algebra."
+      },
+      {
+       "id": "m1-hist-shannon",
+       "title": "Claude Shannon: logic meets switching circuits",
+       "summary": "Series = AND, parallel = OR; the 1937 thesis."
+      },
+      {
+       "id": "m1-hist-hw",
+       "title": "From relays to chips: a timeline",
+       "summary": "Relay, vacuum tube, transistor, IC, microprocessor."
+      },
+      {
+       "id": "m1-hist-whybinary",
+       "title": "Analog vs digital and why binary",
+       "summary": "Noise margins and two voltage levels."
+      }
+     ]
+    },
+    {
+     "id": "m1-numrep",
+     "title": "Number systems and data representation",
+     "summary": "How computers write numbers: bases, arithmetic, signed integers, floating point.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-numrep-base",
+       "title": "Number systems and conversions",
+       "summary": "Binary, octal, hex, decimal; converting between them."
+      },
+      {
+       "id": "m1-numrep-binarith",
+       "title": "Binary arithmetic and fractions",
+       "summary": "Adding, subtracting by complement, overflow, binary fractions."
+      },
+      {
+       "id": "m1-numrep-fixed",
+       "title": "Fixed-point representation",
+       "summary": "Sign-magnitude, 1's and 2's complement, range and overflow."
+      },
+      {
+       "id": "m1-numrep-float",
+       "title": "Floating-point representation",
+       "summary": "IEEE 754 single precision: sign, exponent, mantissa."
+      }
+     ]
+    },
+    {
+     "id": "m1-codes",
+     "title": "Binary codes",
+     "summary": "Other ways to encode values: BCD, Gray and error-detecting parity.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-codes-bcd",
+       "title": "BCD and excess-3",
+       "summary": "Decimal digits in 4 bits; the add-6 correction."
+      },
+      {
+       "id": "m1-codes-gray",
+       "title": "Gray code",
+       "summary": "One bit changes per step; why K-maps use it."
+      },
+      {
+       "id": "m1-codes-parity",
+       "title": "Parity and error detection",
+       "summary": "Even/odd parity bits and what they can and cannot catch."
+      }
+     ]
+    },
+    {
+     "id": "m1-logic",
+     "title": "Logic gates and Boolean simplification",
+     "summary": "Gates, Boolean algebra, canonical forms and K-maps.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-logic-gates",
+       "title": "Logic gates",
+       "summary": "AND, OR, NOT, NAND, NOR, XOR, XNOR; universal gates."
+      },
+      {
+       "id": "m1-logic-boolalg",
+       "title": "Boolean algebra: laws and theorems",
+       "summary": "The laws table, duality, De Morgan, consensus and algebraic simplification."
+      },
+      {
+       "id": "m1-logic-canon",
+       "title": "Canonical forms: minterms and maxterms",
+       "summary": "SOP, POS, the sigma and pi notations."
+      },
+      {
+       "id": "m1-logic-univ",
+       "title": "NAND-only and NOR-only implementation",
+       "summary": "Converting AND-OR into NAND-NAND."
+      },
+      {
+       "id": "m1-logic-kmap",
+       "title": "Simplification using K-Map",
+       "summary": "Grouping 1s in a Gray-coded grid to get minimal SOP."
+      }
+     ]
+    },
+    {
+     "id": "m1-comb",
+     "title": "Combinational circuit design",
+     "summary": "Adders, subtractors, decoders and multiplexers.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-comb-adder",
+       "title": "Half adder, full adder and ripple adder",
+       "summary": "Adding bits with carry; chaining full adders."
+      },
+      {
+       "id": "m1-comb-subtr",
+       "title": "Subtractors and the adder-subtractor",
+       "summary": "Borrow logic, and one adder doing both jobs."
+      },
+      {
+       "id": "m1-comb-cla",
+       "title": "Carry look-ahead adder",
+       "summary": "Generate/propagate signals to remove the ripple delay."
+      },
+      {
+       "id": "m1-comb-encdec",
+       "title": "Encoder and Decoder",
+       "summary": "One-hot decoding and priority encoding."
+      },
+      {
+       "id": "m1-comb-mux",
+       "title": "Multiplexer and Demultiplexer",
+       "summary": "Data selectors, and using a MUX to implement a function."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,903 @@
+{
+ "modules": [
+  {
+   "n": 1,
+   "key": "m1",
+   "title": "Digital Systems and Combinational Circuits",
+   "short": "Digital & Combinational",
+   "hours": 7,
+   "color": "#3b4a9c",
+   "accent_dk": "#27327a",
+   "scope": "Full module",
+   "syllabus": "Number system, Data representation: Fixed and Floating point, Logic Gates, Simplification of Boolean function using K-Map, Design of combinational circuit: Adder, Carry look-ahead adder, Encoder and Decoder, Multiplexer and Demultiplexer.",
+   "topics": [
+    {
+     "id": "m1-hist",
+     "title": "History and foundations of digital logic",
+     "summary": "From Aristotle to the transistor: where Boolean logic and digital design came from.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-hist-ancient",
+       "title": "Early roots: Aristotle and Leibniz",
+       "summary": "Syllogisms, and the first binary arithmetic."
+      },
+      {
+       "id": "m1-hist-boole",
+       "title": "George Boole and the algebra of logic",
+       "summary": "Boole, De Morgan and Jevons turn reasoning into algebra."
+      },
+      {
+       "id": "m1-hist-shannon",
+       "title": "Claude Shannon: logic meets switching circuits",
+       "summary": "Series = AND, parallel = OR; the 1937 thesis."
+      },
+      {
+       "id": "m1-hist-hw",
+       "title": "From relays to chips: a timeline",
+       "summary": "Relay, vacuum tube, transistor, IC, microprocessor."
+      },
+      {
+       "id": "m1-hist-whybinary",
+       "title": "Analog vs digital and why binary",
+       "summary": "Noise margins and two voltage levels."
+      }
+     ]
+    },
+    {
+     "id": "m1-numrep",
+     "title": "Number systems and data representation",
+     "summary": "How computers write numbers: bases, arithmetic, signed integers, floating point.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-numrep-base",
+       "title": "Number systems and conversions",
+       "summary": "Binary, octal, hex, decimal; converting between them."
+      },
+      {
+       "id": "m1-numrep-binarith",
+       "title": "Binary arithmetic and fractions",
+       "summary": "Adding, subtracting by complement, overflow, binary fractions."
+      },
+      {
+       "id": "m1-numrep-fixed",
+       "title": "Fixed-point representation",
+       "summary": "Sign-magnitude, 1's and 2's complement, range and overflow."
+      },
+      {
+       "id": "m1-numrep-float",
+       "title": "Floating-point representation",
+       "summary": "IEEE 754 single precision: sign, exponent, mantissa."
+      }
+     ]
+    },
+    {
+     "id": "m1-codes",
+     "title": "Binary codes",
+     "summary": "Other ways to encode values: BCD, Gray and error-detecting parity.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-codes-bcd",
+       "title": "BCD and excess-3",
+       "summary": "Decimal digits in 4 bits; the add-6 correction."
+      },
+      {
+       "id": "m1-codes-gray",
+       "title": "Gray code",
+       "summary": "One bit changes per step; why K-maps use it."
+      },
+      {
+       "id": "m1-codes-parity",
+       "title": "Parity and error detection",
+       "summary": "Even/odd parity bits and what they can and cannot catch."
+      }
+     ]
+    },
+    {
+     "id": "m1-logic",
+     "title": "Logic gates and Boolean simplification",
+     "summary": "Gates, Boolean algebra, canonical forms and K-maps.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-logic-gates",
+       "title": "Logic gates",
+       "summary": "AND, OR, NOT, NAND, NOR, XOR, XNOR; universal gates."
+      },
+      {
+       "id": "m1-logic-boolalg",
+       "title": "Boolean algebra: laws and theorems",
+       "summary": "The laws table, duality, De Morgan, consensus and algebraic simplification."
+      },
+      {
+       "id": "m1-logic-canon",
+       "title": "Canonical forms: minterms and maxterms",
+       "summary": "SOP, POS, the sigma and pi notations."
+      },
+      {
+       "id": "m1-logic-univ",
+       "title": "NAND-only and NOR-only implementation",
+       "summary": "Converting AND-OR into NAND-NAND."
+      },
+      {
+       "id": "m1-logic-kmap",
+       "title": "Simplification using K-Map",
+       "summary": "Grouping 1s in a Gray-coded grid to get minimal SOP."
+      }
+     ]
+    },
+    {
+     "id": "m1-comb",
+     "title": "Combinational circuit design",
+     "summary": "Adders, subtractors, decoders and multiplexers.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-comb-adder",
+       "title": "Half adder, full adder and ripple adder",
+       "summary": "Adding bits with carry; chaining full adders."
+      },
+      {
+       "id": "m1-comb-subtr",
+       "title": "Subtractors and the adder-subtractor",
+       "summary": "Borrow logic, and one adder doing both jobs."
+      },
+      {
+       "id": "m1-comb-cla",
+       "title": "Carry look-ahead adder",
+       "summary": "Generate/propagate signals to remove the ripple delay."
+      },
+      {
+       "id": "m1-comb-encdec",
+       "title": "Encoder and Decoder",
+       "summary": "One-hot decoding and priority encoding."
+      },
+      {
+       "id": "m1-comb-mux",
+       "title": "Multiplexer and Demultiplexer",
+       "summary": "Data selectors, and using a MUX to implement a function."
+      }
+     ]
+    }
+   ],
+   "blurb": "From the history of Boolean logic to number systems, codes, gates, minimisation, adders, decoders and multiplexers. Original examples, verified by code; cross-check with Mano, Digital Logic and Computer Design."
+  },
+  {
+   "n": 2,
+   "key": "m2",
+   "title": "Sequential Circuits",
+   "short": "Sequential",
+   "hours": 9,
+   "color": "#0f766e",
+   "accent_dk": "#0b4f4a",
+   "scope": "Full module",
+   "blurb": "Circuits with memory: latches, flip-flops, state machines, registers, counters and timing. Original examples, verified by code.",
+   "syllabus": "Flip Flops, Sequential circuit design and Analysis: Finite State Machines-Mealy and Moore, Registers, and Counters: Synchronous and Asynchronous, Timing Sequences",
+   "topics": [
+    {
+     "id": "m2-seq",
+     "title": "Memory in digital circuits: latches",
+     "summary": "Why feedback gives memory, and the basic SR and D latches.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-seq-comb",
+       "title": "Combinational vs sequential circuits",
+       "summary": "Outputs that depend on past inputs; state and clocks."
+      },
+      {
+       "id": "m2-seq-srlatch",
+       "title": "SR latch",
+       "summary": "Cross-coupled NOR gates; set, reset, hold and the forbidden input."
+      },
+      {
+       "id": "m2-seq-dlatch",
+       "title": "Gated D latch",
+       "summary": "Level-sensitive storage and the transparency problem."
+      }
+     ]
+    },
+    {
+     "id": "m2-ff",
+     "title": "Flip-flops",
+     "summary": "Edge-triggered storage elements and their characteristic and excitation tables.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-ff-dff",
+       "title": "D flip-flop",
+       "summary": "Master-slave construction and edge triggering."
+      },
+      {
+       "id": "m2-ff-jk",
+       "title": "JK flip-flop",
+       "summary": "The universal flip-flop and the race-around problem."
+      },
+      {
+       "id": "m2-ff-tff",
+       "title": "T flip-flop",
+       "summary": "Toggle behaviour; the basis of counters."
+      },
+      {
+       "id": "m2-ff-conv",
+       "title": "Excitation tables and flip-flop conversion",
+       "summary": "What inputs produce a wanted transition; converting one type to another."
+      }
+     ]
+    },
+    {
+     "id": "m2-fsm",
+     "title": "Finite state machines",
+     "summary": "Analysing and designing clocked sequential circuits.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-fsm-analysis",
+       "title": "Analysis of sequential circuits",
+       "summary": "From circuit to state table and state diagram."
+      },
+      {
+       "id": "m2-fsm-mm",
+       "title": "Mealy and Moore machines",
+       "summary": "Where the output comes from, and how the two differ."
+      },
+      {
+       "id": "m2-fsm-design",
+       "title": "Sequential circuit design procedure",
+       "summary": "A full sequence-detector design from diagram to gates."
+      }
+     ]
+    },
+    {
+     "id": "m2-reg",
+     "title": "Registers",
+     "summary": "Groups of flip-flops that store and move words.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-reg-shift",
+       "title": "Shift registers (SISO, SIPO, PISO, PIPO) and the universal register",
+       "summary": "Serial and parallel loading and reading."
+      },
+      {
+       "id": "m2-reg-ring",
+       "title": "Ring and Johnson counters",
+       "summary": "Circulating shift registers as counters."
+      }
+     ]
+    },
+    {
+     "id": "m2-cnt",
+     "title": "Counters",
+     "summary": "Asynchronous and synchronous counters, mod-N and up/down.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-cnt-async",
+       "title": "Asynchronous (ripple) counters",
+       "summary": "Each stage clocks the next; frequency division and delay."
+      },
+      {
+       "id": "m2-cnt-sync",
+       "title": "Synchronous counters",
+       "summary": "One common clock; T and D flip-flop designs."
+      },
+      {
+       "id": "m2-cnt-modn",
+       "title": "Mod-N counters",
+       "summary": "Truncating the count with reset or load."
+      },
+      {
+       "id": "m2-cnt-updown",
+       "title": "Up/down counters",
+       "summary": "Adding a direction control."
+      }
+     ]
+    },
+    {
+     "id": "m2-timing",
+     "title": "Timing sequences",
+     "summary": "Clock, delays and the limits on speed.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-timing-setup",
+       "title": "Timing diagrams, setup and hold",
+       "summary": "Reading waveforms; the data-stable window around the edge."
+      },
+      {
+       "id": "m2-timing-fmax",
+       "title": "Propagation delay and maximum clock frequency",
+       "summary": "How much logic fits between flip-flops."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "key": "m3",
+   "title": "Computer Architectures and Arithmetic Algorithms",
+   "short": "Architecture & Arithmetic",
+   "hours": 10,
+   "color": "#9a3412",
+   "accent_dk": "#6b230b",
+   "scope": "Full module",
+   "blurb": "How a computer is organised, how it multiplies and divides, how instructions are encoded and executed, and how a datapath is built. Instruction formats follow the ARM (LEGv8) style of the Patterson and Hennessy ARM edition; every algorithm table is generated by code.",
+   "syllabus": "Introduction to Von Neumann machine and Harvard architecture, Fixed point arithmetic operations: Multiplication (Booths, Modified Booths), Division (restoring and non-restoring). Instruction set architecture, Instruction formats, Instruction types, addressing modes, Instruction cycle, Single cycle Datapath design, Multicycle Datapath design.",
+   "topics": [
+    {
+     "id": "m3-arch",
+     "title": "Computer architecture models",
+     "summary": "The stored-program idea, the two classic organisations and how performance is measured.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-arch-vn",
+       "title": "Von Neumann architecture",
+       "summary": "One memory for instructions and data; the bottleneck."
+      },
+      {
+       "id": "m3-arch-harvard",
+       "title": "Harvard and modified Harvard architecture",
+       "summary": "Separate instruction and data memories."
+      },
+      {
+       "id": "m3-arch-cpu",
+       "title": "CPU organisation: registers, ALU and buses",
+       "summary": "PC, IR, MAR, MDR, accumulator and how they connect."
+      },
+      {
+       "id": "m3-arch-perf",
+       "title": "Performance: CPU time, CPI and Amdahl's law",
+       "summary": "Extra: measuring and comparing designs."
+      }
+     ]
+    },
+    {
+     "id": "m3-mult",
+     "title": "Fixed-point multiplication",
+     "summary": "From pencil-and-paper to Booth's algorithm.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-mult-shiftadd",
+       "title": "Shift-and-add multiplication",
+       "summary": "The unsigned baseline algorithm and hardware."
+      },
+      {
+       "id": "m3-mult-booth",
+       "title": "Booth's algorithm",
+       "summary": "Signed multiplication by recoding runs of 1s."
+      },
+      {
+       "id": "m3-mult-mbooth",
+       "title": "Modified Booth (radix-4) algorithm",
+       "summary": "Halving the number of partial products."
+      }
+     ]
+    },
+    {
+     "id": "m3-div",
+     "title": "Fixed-point division",
+     "summary": "Restoring and non-restoring algorithms.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-div-restoring",
+       "title": "Restoring division",
+       "summary": "Subtract, test, and undo if it went negative."
+      },
+      {
+       "id": "m3-div-nonrestoring",
+       "title": "Non-restoring division",
+       "summary": "Never restore; add or subtract by sign."
+      }
+     ]
+    },
+    {
+     "id": "m3-isa",
+     "title": "Instruction set architecture",
+     "summary": "What the programmer sees: formats, types, modes and the instruction cycle.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-isa-concept",
+       "title": "ISA, RISC and CISC",
+       "summary": "The hardware-software contract and two design philosophies."
+      },
+      {
+       "id": "m3-isa-formats",
+       "title": "Instruction formats",
+       "summary": "R, I, D, B and CB formats with an encoding example."
+      },
+      {
+       "id": "m3-isa-types",
+       "title": "Instruction types",
+       "summary": "Data transfer, arithmetic/logic, control transfer."
+      },
+      {
+       "id": "m3-isa-modes",
+       "title": "Addressing modes",
+       "summary": "Immediate, direct, indirect, register, indexed, relative."
+      },
+      {
+       "id": "m3-isa-cycle",
+       "title": "Instruction cycle",
+       "summary": "Fetch, decode, execute, and interrupts."
+      }
+     ]
+    },
+    {
+     "id": "m3-dp",
+     "title": "Datapath design",
+     "summary": "Building a processor that executes the instruction set.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-dp-alu",
+       "title": "ALU and ALU control",
+       "summary": "The functions the datapath needs and how control selects them."
+      },
+      {
+       "id": "m3-dp-single",
+       "title": "Single-cycle datapath",
+       "summary": "One instruction per clock; control signals and clock period."
+      },
+      {
+       "id": "m3-dp-multi",
+       "title": "Multicycle datapath",
+       "summary": "Break each instruction into steps; reuse hardware; CPI."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "key": "m4",
+   "title": "Memory and IO Peripherals",
+   "short": "Memory & I/O",
+   "hours": 8,
+   "color": "#6d28d9",
+   "accent_dk": "#4c1d95",
+   "scope": "Full module",
+   "blurb": "How memory is built, organised into a hierarchy and cached, how devices talk to the processor, and how several processors share memory. Extra topics: interleaving and virtual memory. Cache and replacement traces are generated by code.",
+   "syllabus": "Memory Organization, Memory Hierarchy, Memory Design, Cache Memory-Mapping Policies, Replacement Algorithms, I/O Fundamentals- programmed I/O and Interrupt driven I/O, Direct Memory Access, Shared Memory Architectures.",
+   "topics": [
+    {
+     "id": "m4-mem",
+     "title": "Memory organization",
+     "summary": "Types of memory, how words are addressed, and how to make memory faster by interleaving.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-mem-types",
+       "title": "RAM, ROM, SRAM and DRAM",
+       "summary": "Volatile and non-volatile memory; why DRAM needs refresh."
+      },
+      {
+       "id": "m4-mem-addr",
+       "title": "Memory addressing and capacity",
+       "summary": "Address lines, word size and byte addressing."
+      },
+      {
+       "id": "m4-mem-interleave",
+       "title": "Memory interleaving",
+       "summary": "Extra: spreading consecutive addresses over banks."
+      }
+     ]
+    },
+    {
+     "id": "m4-hier",
+     "title": "Memory hierarchy",
+     "summary": "Why computers use several levels of memory.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-hier-locality",
+       "title": "Principle of locality",
+       "summary": "Temporal and spatial locality."
+      },
+      {
+       "id": "m4-hier-levels",
+       "title": "Levels of the hierarchy",
+       "summary": "Registers, cache, main memory, secondary storage."
+      }
+     ]
+    },
+    {
+     "id": "m4-design",
+     "title": "Memory design",
+     "summary": "Building large memories from small chips.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-design-expand",
+       "title": "Memory chip expansion",
+       "summary": "Increasing word length and number of words."
+      },
+      {
+       "id": "m4-design-map",
+       "title": "Address decoding and memory map",
+       "summary": "Chip select logic and address ranges."
+      }
+     ]
+    },
+    {
+     "id": "m4-cache",
+     "title": "Cache memory",
+     "summary": "Keeping recently used data close to the CPU.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-cache-basics",
+       "title": "Cache basics: hits, misses and AMAT",
+       "summary": "Block, hit rate, miss penalty, average access time."
+      },
+      {
+       "id": "m4-cache-direct",
+       "title": "Direct mapping",
+       "summary": "Each block has exactly one place; tag, index, offset."
+      },
+      {
+       "id": "m4-cache-assoc",
+       "title": "Fully associative and set-associative mapping",
+       "summary": "Trading flexibility against hardware cost."
+      },
+      {
+       "id": "m4-cache-replace",
+       "title": "Replacement algorithms: FIFO, LRU, Optimal",
+       "summary": "Choosing which block to evict."
+      },
+      {
+       "id": "m4-cache-write",
+       "title": "Write policies",
+       "summary": "Write-through, write-back and write-allocate."
+      }
+     ]
+    },
+    {
+     "id": "m4-io",
+     "title": "I/O fundamentals",
+     "summary": "How the processor communicates with devices.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-io-fund",
+       "title": "I/O interfaces and addressing",
+       "summary": "Controllers, ports, memory-mapped and isolated I/O."
+      },
+      {
+       "id": "m4-io-polled",
+       "title": "Programmed I/O",
+       "summary": "Polling a status register."
+      },
+      {
+       "id": "m4-io-intr",
+       "title": "Interrupt-driven I/O",
+       "summary": "Interrupt service routines, vectors and priority."
+      },
+      {
+       "id": "m4-io-dma",
+       "title": "Direct memory access",
+       "summary": "A controller that moves blocks without the CPU."
+      }
+     ]
+    },
+    {
+     "id": "m4-shared",
+     "title": "Shared memory architectures",
+     "summary": "Several processors using one address space.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-shared-uma",
+       "title": "UMA, NUMA and bus-based systems",
+       "summary": "Uniform and non-uniform memory access."
+      },
+      {
+       "id": "m4-shared-coherence",
+       "title": "Cache coherence",
+       "summary": "The stale-copy problem and snooping."
+      }
+     ]
+    },
+    {
+     "id": "m4-vm",
+     "title": "Virtual memory",
+     "summary": "Extra: giving each program its own address space.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-vm-paging",
+       "title": "Paging and address translation",
+       "summary": "Pages, frames and page tables."
+      },
+      {
+       "id": "m4-vm-tlb",
+       "title": "Translation lookaside buffer",
+       "summary": "A cache for translations."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "key": "m5",
+   "title": "Advanced Architecture",
+   "short": "Advanced Architecture",
+   "hours": 9,
+   "color": "#0e7490",
+   "accent_dk": "#155e75",
+   "scope": "Full module",
+   "blurb": "Microcontrollers and the ARM architecture, its instruction set, stacks and subroutines, then parallel processing at instruction level (pipelines, superscalar) and thread level (multicore, OpenMP). Linked to Labs 6-12. Pipeline charts and numbers are computed by code.",
+   "syllabus": "Introduction to Microcontroller, ARM Architecture Versions- Instruction Set - Stacks and Subroutines. Parallel processing Techniques: Instruction Level parallelism, and Thread Level Parallelism.",
+   "topics": [
+    {
+     "id": "m5-mcu",
+     "title": "Introduction to microcontrollers",
+     "summary": "A computer on a chip, and the peripherals used in Labs 6 to 8.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-mcu-vsmpu",
+       "title": "Microcontroller vs microprocessor",
+       "summary": "What is on the chip and why it suits embedded systems."
+      },
+      {
+       "id": "m5-mcu-gpio",
+       "title": "GPIO, LEDs and buttons",
+       "summary": "Digital pins, pull-ups, current-limiting resistors, debouncing."
+      },
+      {
+       "id": "m5-mcu-timer",
+       "title": "Timers, PWM and the ADC",
+       "summary": "Counting time, simulating analog output, measuring voltage."
+      },
+      {
+       "id": "m5-mcu-serial",
+       "title": "Serial communication and Bluetooth modules",
+       "summary": "UART framing and baud rate, as used with an HC-05 module."
+      }
+     ]
+    },
+    {
+     "id": "m5-arm",
+     "title": "ARM architecture",
+     "summary": "Versions, profiles, registers and instruction sets.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-arm-versions",
+       "title": "ARM architecture versions and profiles",
+       "summary": "From ARMv4 to ARMv9; A, R and M profiles."
+      },
+      {
+       "id": "m5-arm-regs",
+       "title": "Registers, modes and status flags",
+       "summary": "R0 to R15 and the N, Z, C, V flags."
+      },
+      {
+       "id": "m5-arm-sets",
+       "title": "Instruction sets: A32, T32 and A64",
+       "summary": "How they relate to the LEGv8 used in Module 3."
+      }
+     ]
+    },
+    {
+     "id": "m5-isa",
+     "title": "ARM instruction set",
+     "summary": "Writing and tracing ARM code.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-isa-dataproc",
+       "title": "Data-processing instructions and the barrel shifter",
+       "summary": "ADD, SUB, MOV, AND, with a shifted operand."
+      },
+      {
+       "id": "m5-isa-flags",
+       "title": "Condition codes and flags",
+       "summary": "CMP, conditional execution and branches."
+      },
+      {
+       "id": "m5-isa-ldst",
+       "title": "Load/store and addressing modes",
+       "summary": "Offset, pre-indexed and post-indexed."
+      },
+      {
+       "id": "m5-isa-loops",
+       "title": "Branches and loops",
+       "summary": "An array-sum program traced step by step."
+      }
+     ]
+    },
+    {
+     "id": "m5-stack",
+     "title": "Stacks and subroutines",
+     "summary": "How functions call each other.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-stack-stack",
+       "title": "The stack: PUSH and POP",
+       "summary": "Full-descending stacks and the stack pointer."
+      },
+      {
+       "id": "m5-stack-sub",
+       "title": "Subroutines and the calling convention",
+       "summary": "BL, BX LR, argument and saved registers."
+      },
+      {
+       "id": "m5-stack-rec",
+       "title": "Nested and recursive calls",
+       "summary": "Saving LR; stack use of a recursive factorial."
+      }
+     ]
+    },
+    {
+     "id": "m5-par",
+     "title": "Parallel processing fundamentals",
+     "summary": "Why parallelism, and how to classify and measure it.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-par-flynn",
+       "title": "Flynn's taxonomy",
+       "summary": "SISD, SIMD, MISD, MIMD."
+      },
+      {
+       "id": "m5-par-speedup",
+       "title": "Speedup, efficiency, Amdahl and Gustafson",
+       "summary": "Limits of parallel speedup."
+      }
+     ]
+    },
+    {
+     "id": "m5-ilp",
+     "title": "Instruction-level parallelism",
+     "summary": "Overlapping instructions inside one processor.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-ilp-pipe",
+       "title": "Pipelining",
+       "summary": "Five stages and the speedup formula."
+      },
+      {
+       "id": "m5-ilp-hazards",
+       "title": "Pipeline hazards",
+       "summary": "Structural, data and control hazards; forwarding and stalls."
+      },
+      {
+       "id": "m5-ilp-branch",
+       "title": "Branch prediction and control hazards",
+       "summary": "The cost of branches and predictors."
+      },
+      {
+       "id": "m5-ilp-super",
+       "title": "Superscalar, out-of-order and VLIW",
+       "summary": "Issuing several instructions per cycle."
+      }
+     ]
+    },
+    {
+     "id": "m5-tlp",
+     "title": "Thread-level parallelism",
+     "summary": "Using many threads and cores (Labs 9 to 12).",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-tlp-threads",
+       "title": "Threads, multicore and multithreading",
+       "summary": "Process vs thread; coarse, fine and simultaneous multithreading."
+      },
+      {
+       "id": "m5-tlp-sync",
+       "title": "Race conditions and synchronization",
+       "summary": "Lost updates, locks and critical sections."
+      },
+      {
+       "id": "m5-tlp-openmp",
+       "title": "OpenMP constructs and measuring speedup",
+       "summary": "parallel, for, critical, barrier, single, master."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "key": "m6",
+   "title": "Contemporary Issues",
+   "short": "Contemporary Issues",
+   "hours": 2,
+   "color": "#be123c",
+   "accent_dk": "#881337",
+   "scope": "Full module",
+   "blurb": "The syllabus lists no specific topics for this 2-hour module, so these notes cover widely discussed current themes in computer architecture. Treat them as background reading and follow your instructor's list if it differs; fast-moving details may be out of date.",
+   "syllabus": "(No topics are listed in the syllabus document for this module.)",
+   "topics": [
+    {
+     "id": "m6-power",
+     "title": "The power wall and the multicore turn",
+     "summary": "Why clock speeds stopped rising.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m6-power-dynamic",
+       "title": "Dynamic power and why frequency stalled",
+       "summary": "P = C V^2 f and its consequences."
+      }
+     ]
+    },
+    {
+     "id": "m6-hetero",
+     "title": "Heterogeneous and domain-specific computing",
+     "summary": "Different processors for different jobs.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m6-hetero-accel",
+       "title": "GPUs and accelerators",
+       "summary": "Throughput-oriented hardware and AI accelerators."
+      },
+      {
+       "id": "m6-hetero-biglittle",
+       "title": "Big.LITTLE and system-on-chip design",
+       "summary": "Mixing fast and efficient cores."
+      }
+     ]
+    },
+    {
+     "id": "m6-open",
+     "title": "Open instruction sets",
+     "summary": "An ISA that anyone can implement.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m6-open-riscv",
+       "title": "RISC-V and customisation",
+       "summary": "Open, modular ISA and why it matters."
+      }
+     ]
+    },
+    {
+     "id": "m6-sec",
+     "title": "Hardware security",
+     "summary": "When performance tricks leak secrets.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m6-sec-spec",
+       "title": "Speculative execution attacks",
+       "summary": "Spectre, Meltdown and Rowhammer."
+      }
+     ]
+    },
+    {
+     "id": "m6-emerging",
+     "title": "Emerging directions",
+     "summary": "Quantum, in-memory and sustainable computing.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m6-emerging-quantum",
+       "title": "Quantum and neuromorphic computing",
+       "summary": "What they promise and their limits."
+      },
+      {
+       "id": "m6-emerging-green",
+       "title": "Energy efficiency and sustainability",
+       "summary": "Performance per watt as the design goal."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

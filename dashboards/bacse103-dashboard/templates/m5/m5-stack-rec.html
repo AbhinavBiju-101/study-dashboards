@@ -1,0 +1,11 @@
+<div class="box def"><span class="label">DEFINITION</span>A <b>non-leaf</b> function must save LR (and any callee-saved registers it uses) on the stack on entry and restore them before returning. This makes recursion work: each call gets its own saved return address and registers on the stack, like a <b>stack frame</b>.</div><figure>{% include 'figs/rec_stack.svg' %}<figcaption><b>Notice:</b> each non-leaf call pushes {R4, LR}: 8 bytes. fact(4), fact(3), fact(2) push; fact(1) returns directly, so the deepest stack use is 3 × 8 = 24 bytes.</figcaption></figure>
+<div class="box ex"><span class="label">WORKED EXAMPLE</span><pre>fact:   CMP   R0, #1
+        BLE   base         ; if n <= 1 return 1
+        PUSH  {R4, LR}     ; save n holder and return address
+        MOV   R4, R0       ; R4 = n
+        SUB   R0, R0, #1
+        BL    fact         ; R0 = fact(n-1)
+        MUL   R0, R0, R4   ; R0 = n * fact(n-1)
+        POP   {R4, PC}     ; restore and return
+base:   MOV   R0, #1
+        BX    LR</pre>fact(4): frames are pushed for n = 4, 3, 2 (n = 1 returns at <code>base</code> with no push): 3 frames × 8 bytes = <code>24 bytes</code> of stack at maximum depth, and the result is 4 × 3 × 2 × 1 = <code>24</code> (simulated by code).</div><div class="box why"><span class="label">WHY</span>Stack use grows with recursion depth, so a deep or unbounded recursion overflows the stack, which on a small microcontroller can have only a few KB.</div><div class="box mis"><span class="label">MISCONCEPTION</span>"R4 doesn't need saving because only fact uses it." Every call uses R4, and the caller's R4 is overwritten unless saved: callee-saved registers must be preserved so that the <i>caller</i> can rely on them.</div>

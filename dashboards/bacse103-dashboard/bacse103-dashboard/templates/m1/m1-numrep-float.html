@@ -1,0 +1,8 @@
+<p>Fixed point cannot hold both very large and very small values. Floating point is scientific notation in binary: ±1.f × 2ᵉ.</p>
+<div class="box def"><span class="label">Definition</span>IEEE 754 single precision (32 bits): 1 sign bit, 8-bit exponent stored with bias 127, 23-bit fraction f (leading 1 is implied). Value = (−1)ˢ × 1.f × 2^(E−127).</div>
+<figure><svg viewBox="0 0 520 90" role="img" aria-label="IEEE 754 layout"><rect x="10" y="20" width="40" height="40" fill="#f4c7c3" stroke="#333"/><rect x="50" y="20" width="160" height="40" fill="#c9daf8" stroke="#333"/><rect x="210" y="20" width="300" height="40" fill="#d9ead3" stroke="#333"/>
+<text x="30" y="45" text-anchor="middle" font-size="13">S</text><text x="130" y="45" text-anchor="middle" font-size="13">Exponent (8)</text><text x="360" y="45" text-anchor="middle" font-size="13">Fraction (23)</text>
+<text x="30" y="80" text-anchor="middle" font-size="11">bit 31</text><text x="130" y="80" text-anchor="middle" font-size="11">bits 30–23</text><text x="360" y="80" text-anchor="middle" font-size="11">bits 22–0</text></svg><figcaption>Notice: the exponent sits between sign and fraction, so floats of the same sign compare like integers.</figcaption></figure>
+<div class="box ex"><span class="label">Worked example</span>Encode −6.625. 6 = 110, 0.625 = .101 → 110.101 = 1.10101 × 2². Sign = 1. E = 2+127 = 129 = 10000001. Fraction = 10101 followed by 18 zeros.<br>
+Bits: 1 10000001 10101000000000000000000 = <code>0xC0D40000</code> (checked with Python's struct).</div>
+<div class="box mis"><span class="label">Misconception</span>"The exponent field stores 2 directly." It stores exponent + 127 so that it can be unsigned; and the mantissa's leading 1 is <i>not</i> stored.</div>

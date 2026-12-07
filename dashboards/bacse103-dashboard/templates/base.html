@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}BACSE103 Illustrated Notes{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body>
+{% macro bar(cls) %}<nav class="site-nav {{cls}}"><a class="dashboard-link" href="{{ url_for('dashboard') }}">☰ Dashboard</a>
+{% if current %}{% if prev_num %}<a href="{{ url_for('module',n=prev_num) }}">← Module {{prev_num}}</a>{% else %}<a class="disabled">← Module</a>{% endif %}<span class="grow"></span><span class="current">Module {{current}} of {{total}} built</span><span class="grow"></span>
+{% if next_num %}<a href="{{ url_for('module',n=next_num) }}">Module {{next_num}} →</a>{% else %}<a class="disabled">Module →</a>{% endif %}{% endif %}</nav>{% endmacro %}
+{{ bar('top') }}{% block content %}{% endblock %}{{ bar('bottom') }}</body></html>

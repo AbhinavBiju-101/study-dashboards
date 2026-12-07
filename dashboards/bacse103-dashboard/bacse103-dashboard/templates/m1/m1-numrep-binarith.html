@@ -1,0 +1,5 @@
+<p>Binary arithmetic follows the same rules as decimal, but the tables are tiny: 0+0=0, 0+1=1, 1+0=1, 1+1=10 (write 0, carry 1), and 1+1+1=11.</p>
+<div class="box ex"><span class="label">WORKED EXAMPLE — SUBTRACTION BY COMPLEMENT</span>9 − 5 in 4 bits. −5 = invert 0101 → 1010, add 1 → 1011. Then 1001 + 1011 = 1 0100; discard the carry-out → <code>0100</code> = 4 ✓.</div>
+<div class="box ex"><span class="label">WORKED EXAMPLE — OVERFLOW</span>7 + 5 in 4-bit signed: 0111 + 0101 = 1100, which reads as −4. Two positives gave a negative, so overflow occurred (true answer 12 is out of range −8…+7).</div>
+<div class="box ex"><span class="label">WORKED EXAMPLE — BINARY FRACTIONS</span>Digits after the point have weights ½, ¼, ⅛…. 13.375: integer 13 = 1101; fraction 0.375 → ×2 = 0.75 (0), ×2 = 1.5 (1), ×2 = 1.0 (1) → .011. So 13.375 = <code>1101.011</code>. Check: 8+4+1+0.25+0.125 = 13.375 ✓.</div>
+<div class="box mis"><span class="label">MISCONCEPTION</span>"Every decimal fraction has a finite binary form." 0.1 does not (it repeats as 0.000110011…), which is why floating-point results are sometimes slightly off (§2.4).</div>

@@ -1,0 +1,4 @@
+<p>Idea: compute every carry directly from the inputs instead of waiting for the ripple.</p>
+<div class="box def"><span class="label">Definition</span>Generate Gᵢ = AᵢBᵢ (stage creates a carry). Propagate Pᵢ = Aᵢ⊕Bᵢ (stage passes a carry on). Cᵢ₊₁ = Gᵢ + PᵢCᵢ, Sᵢ = Pᵢ⊕Cᵢ.<br>Expanding: C₁ = G₀+P₀C₀; C₂ = G₁+P₁G₀+P₁P₀C₀; C₃ = G₂+P₂G₁+P₂P₁G₀+P₂P₁P₀C₀.</div>
+<div class="box why"><span class="label">Why it works</span>Substitute C₁ into C₂'s equation and so on: each carry becomes a two-level AND-OR of G, P and C₀, all available after one XOR/AND delay, so delay is constant rather than growing with n. Cost: more gates and wide fan-in.</div>
+<div class="box ex"><span class="label">Worked example</span>A=1011, B=0110, C₀=0 (bit0 first): G = 0,1,0,0 ; P = 1,0,1,1. C₁=0; C₂=G₁+P₁C₁=1; C₃=G₂+P₂C₂=1; C₄=G₃+P₃C₃=1. S = P⊕C = 1,0,0,0 plus carry out 1 → 10001 ✓ matches §5.1.</div>

@@ -1,0 +1,5 @@
+<div class="box def"><span class="label">DEFINITION</span>Branches use <code>B label</code> (jump), conditional forms like <code>BNE label</code>, and <code>BL</code> for calls (§4.2). A loop is a label, a body, a flag-setting instruction and a conditional branch back.</div><div class="box ex"><span class="label">WORKED EXAMPLE</span>Sum the 4-element word array {3, 5, 7, 9}, R1 = array address, R2 = count:<pre>        MOV   R0, #0        ; sum = 0
+loop:   LDR   R3, [R1], #4 ; R3 = *R1; R1 += 4
+        ADD   R0, R0, R3    ; sum += R3
+        SUBS  R2, R2, #1    ; count--, set flags
+        BNE   loop          ; repeat until Z=1</pre>Trace: after iterations the sum is 3, 8, 15, <code>24</code>; when R2 reaches 0, Z = 1 and the loop exits (sum verified by code). Note SUBS replaces a separate CMP: the subtract sets the flags.</div><div class="box mis"><span class="label">MISCONCEPTION</span>"BNE tests whether R2 is not zero directly." BNE tests the Z flag set by the <i>last flag-setting instruction</i>. If an unrelated flag-setting instruction slips in between, the loop breaks.</div>

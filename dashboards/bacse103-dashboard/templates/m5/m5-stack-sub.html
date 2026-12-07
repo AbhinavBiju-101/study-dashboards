@@ -1,0 +1,8 @@
+<div class="box def"><span class="label">DEFINITION</span><code>BL func</code> (branch with link) puts the return address in <b>LR</b> and jumps to func. A subroutine returns with <code>BX LR</code> (or <code>MOV PC, LR</code>). The <b>ARM procedure call standard (AAPCS)</b>: arguments in <b>R0–R3</b>, result in <b>R0</b>, <b>R4–R11</b> must be preserved by the callee (callee-saved), R0–R3 and R12 may be overwritten (caller-saved).</div><figure>{% include 'figs/callflow.svg' %}<figcaption><b>Notice:</b> BL stores the return address in LR and jumps; BX LR jumps back to the instruction after the BL.</figcaption></figure>
+<div class="box ex"><span class="label">WORKED EXAMPLE</span><pre>        MOV  R0, #6
+        MOV  R1, #7
+        BL   mul_add     ; call: LR = next address
+        ...              ; R0 holds the result
+mul_add: MUL  R0, R0, R1 ; leaf function: no stack needed
+         ADD  R0, R0, #1
+         BX   LR         ; return</pre>Result: 6 × 7 + 1 = <code>43</code>. A <b>leaf</b> function that calls nothing and uses only R0–R3 needs no stack frame.</div><div class="box mis"><span class="label">MISCONCEPTION</span>"BL saves LR on the stack." BL only writes LR. If the callee calls another function, its LR would be overwritten, so a non-leaf function must <i>itself</i> push LR first (§4.3).</div>

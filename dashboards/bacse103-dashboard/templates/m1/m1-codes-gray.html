@@ -1,0 +1,5 @@
+<div class="box def"><span class="label">DEFINITION</span><b>Gray code</b>: consecutive values differ in exactly one bit. Binary→Gray: g<sub>n−1</sub> = b<sub>n−1</sub>, g<sub>i</sub> = b<sub>i+1</sub> ⊕ b<sub>i</sub>.</div>
+<table><tr><th>Dec</th><th>Binary</th><th>Gray</th></tr><tr><td>0</td><td>000</td><td>000</td></tr><tr><td>1</td><td>001</td><td>001</td></tr><tr><td>2</td><td>010</td><td>011</td></tr><tr><td>3</td><td>011</td><td>010</td></tr><tr><td>4</td><td>100</td><td>110</td></tr></table>
+<figure>{% include 'figs/gray.svg' %}<figcaption><b>Notice:</b> the top bit is copied; every other Gray bit is the XOR of two neighbouring binary bits: gᵢ = bᵢ₊₁ ⊕ bᵢ.</figcaption></figure>
+<div class="box ex"><span class="label">WORKED EXAMPLE</span>1011 → g3=1; g2=1⊕0=1; g1=0⊕1=1; g0=1⊕1=0 → <code>1110</code>. Reverse: b3=1; b2=b3⊕g2=0; b1=b2⊕g1=1; b0=b1⊕g0=1 → 1011 ✓.</div>
+<div class="box why"><span class="label">WHY K-MAPS USE IT</span>Moving one cell changes one variable, so neighbouring cells can be merged (§4.5). Binary 01→10 would change two bits at once and a rotary encoder could misread mid-transition.</div>

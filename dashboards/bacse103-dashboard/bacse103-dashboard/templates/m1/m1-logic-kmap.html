@@ -1,0 +1,18 @@
+<p>Intuition: adjacent cells differ in exactly one variable, so a group of 2ᵏ adjacent 1s lets k variables cancel (A·B + A·B' = A). Rows/columns are in Gray code (00,01,11,10) to keep that adjacency, and the map wraps around its edges.</p>
+<div class="box def"><span class="label">Rules</span>Group 1s in rectangles of size 1, 2, 4, 8, 16; make groups as large as possible; every 1 covered; overlaps allowed; wrap-around allowed; don't-cares (X) may be used only if they enlarge a group.</div>
+<div class="box ex"><span class="label">Worked example</span>F(A,B,C,D) = Σm(0,1,2,5,8,9,10).
+<svg viewBox="0 0 340 240" role="img" aria-label="K-map for F">
+<g font-size="13" text-anchor="middle"><text x="20" y="35">AB\CD</text><text x="95" y="35">00</text><text x="155" y="35">01</text><text x="215" y="35">11</text><text x="275" y="35">10</text>
+<text x="40" y="75">00</text><text x="40" y="125">01</text><text x="40" y="175">11</text><text x="40" y="225">10</text></g>
+<g fill="#fff" stroke="#333"><rect x="65" y="45" width="60" height="50"/><rect x="125" y="45" width="60" height="50"/><rect x="185" y="45" width="60" height="50"/><rect x="245" y="45" width="60" height="50"/>
+<rect x="65" y="95" width="60" height="50"/><rect x="125" y="95" width="60" height="50"/><rect x="185" y="95" width="60" height="50"/><rect x="245" y="95" width="60" height="50"/>
+<rect x="65" y="145" width="60" height="50"/><rect x="125" y="145" width="60" height="50"/><rect x="185" y="145" width="60" height="50"/><rect x="245" y="145" width="60" height="50"/>
+<rect x="65" y="195" width="60" height="45"/><rect x="125" y="195" width="60" height="45"/><rect x="185" y="195" width="60" height="45"/><rect x="245" y="195" width="60" height="45"/></g>
+<g font-size="15" text-anchor="middle"><text x="95" y="76">1</text><text x="155" y="76">1</text><text x="215" y="76">0</text><text x="275" y="76">1</text>
+<text x="95" y="126">0</text><text x="155" y="126">1</text><text x="215" y="126">0</text><text x="275" y="126">0</text>
+<text x="95" y="176">0</text><text x="155" y="176">0</text><text x="215" y="176">0</text><text x="275" y="176">0</text>
+<text x="95" y="222">1</text><text x="155" y="222">1</text><text x="215" y="222">0</text><text x="275" y="222">1</text></g>
+<g fill="none" stroke-width="2.5"><g stroke="#c00"><rect x="68" y="48" width="114" height="44" rx="8"/><rect x="68" y="198" width="114" height="39" rx="8"/></g><g stroke="#146e3c" stroke-dasharray="4"><rect x="70" y="50" width="52" height="40" rx="6"/><rect x="248" y="50" width="52" height="40" rx="6"/><rect x="70" y="200" width="52" height="35" rx="6"/><rect x="248" y="200" width="52" height="35" rx="6"/></g><rect x="132" y="55" width="46" height="86" rx="8" stroke="#7a2e8e"/></g></svg><br>
+Groups (wrap-around corners included): <b>B'C'</b> = m0,1,8,9 (rows 00 and 10, columns 00 and 01); <b>B'D'</b> = m0,2,8,10 (the four corners); <b>A'C'D</b> = m1,5.<br>
+<b>F = B'C' + B'D' + A'C'D</b>. Check: that expression is 1 exactly for minterms 0,1,2,5,8,9,10 (verified by code). In the map: red = B'C' (rows 00 and 10 wrap together), green dashed = B'D' (four corners), purple = A'C'D.</div>
+<div class="box mis"><span class="label">Misconception</span>"Rows go 00,01,10,11." Wrong order breaks adjacency — use Gray code 00,01,11,10.</div>
