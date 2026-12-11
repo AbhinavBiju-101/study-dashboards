@@ -19,9 +19,10 @@
     streak_30: ['Unbreakable', 'Reach a 30-day streak', '🛡️'], flawless: ['Flawless', 'Score 100% on a quiz of 10+ new questions', '💎'], q_100: ['Centurion', 'Earn XP from 100 different questions', '💯'],
     q_1000: ['Thousand Club', 'Earn XP from 1,000 questions', '🏛️'], lv_10: ['Veteran', 'Reach level 10', '🎖️'], lv_20: ['Elder', 'Reach level 20', '🏅'], lv_30: ['Ascended', 'Reach level 30', '👑'],
     polymath: ['Polymath', 'Take quizzes in 5 different subjects', '🧭'], social: ['Social Butterfly', 'Have 3 friends', '🦋'], gold: ['Gold Standard', 'Reach Gold in any league', '🥇'],
-    obsidian: ['Obsidian Ascendant', 'Reach Obsidian in any league', '🌑'], chosen: ['Chosen Path', 'Pick a class', '🧙'] };
+    obsidian: ['Obsidian Ascendant', 'Reach Obsidian in any league', '🌑'], chosen: ['Chosen Path', 'Pick a class', '🧙'],
+    secret_engineer: ['Blueprint', 'A hidden quest: discover the secret class', '⚙️', 1], secret_striker: ['Iron Fist', 'A hidden quest: discover the secret class', '🥊', 1] };
   var ACH_ORDER = Object.keys(ACH);
-  var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.' };
+  var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.' };
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
 
   /* level + tier: tiers are bands of 5 levels; the class gives each tier its own name */
@@ -61,7 +62,7 @@
   }
   function cardSVG(m, invite) {
     var cls = I.key(m.cls), C = I.CLASSES[cls], lvN = m.level || level(m.xp || 0, cls).level, L = level(m.xp == null ? 50 * lvN * (lvN - 1) : m.xp, cls), T = m.tiers || {}, st = m.stats, W = 1200, X0 = 380, CW = 750;
-    var titles = (m.titles || []).map(function (t) { return t.k; }).filter(function (k) { return ACH[k]; }), worn = m.title_key && ACH[m.title_key] ? ACH[m.title_key][0] : null;
+    var titles = (m.titles || []).map(function (t) { return t.k; }).filter(function (k) { return ACH[k]; }), shown = (m.showcase || []).filter(function (k) { return titles.indexOf(k) >= 0; }).slice(0, 5); if (!shown.length) shown = titles.slice(-5); var worn = m.title_key && ACH[m.title_key] ? ACH[m.title_key][0] : null;
     var F = 'font-family="system-ui,sans-serif"', y = 118, o = '';
     function put(svg, x, yy) { return svg.replace('<svg ', '<svg x="' + x + '" y="' + yy + '" '); }
     function chip(x, yy, big, small) { return '<g transform="translate(' + x + ' ' + yy + ')"><rect width="172" height="92" rx="16" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/><text x="18" y="46" font-size="' + (String(big).length > 8 ? 26 : 34) + '" font-weight="800" fill="#fff" ' + F + '>' + esc(big) + '</text><text x="18" y="74" font-size="18" fill="#fff" fill-opacity=".82" ' + F + '>' + esc(small) + '</text></g>'; }
@@ -89,11 +90,11 @@
     /* titles with labels */
     o += '<text x="' + X0 + '" y="' + y + '" font-size="15" font-weight="700" fill="#fff" fill-opacity=".7" ' + F + ' letter-spacing="2">TITLES</text>'; y += 14;
     if (!titles.length) { o += '<text x="' + X0 + '" y="' + (y + 40) + '" font-size="22" fill="#fff" fill-opacity=".7" ' + F + '>None yet</text>'; y += 64; }
-    else titles.forEach(function (k, i) {
+    else shown.forEach(function (k, i) {
       var col = i % 5, row = Math.floor(i / 5), cx = X0 + 75 + col * 150, ty = y + row * 112, lab = wrap(ACH[k][0], 14).slice(0, 2);
       o += (k === m.title_key ? '<rect x="' + (cx - 70) + '" y="' + (ty - 4) + '" width="140" height="104" rx="16" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>' : '') + put(I.title(k, 54), cx - 27, ty) +
         lab.map(function (ln, j) { return '<text x="' + cx + '" y="' + (ty + 76 + j * 19) + '" font-size="16" font-weight="600" fill="#fff" text-anchor="middle" ' + F + '>' + esc(ln) + '</text>'; }).join('');
-      if (i === titles.length - 1) y = ty + 112;
+      if (i === shown.length - 1) y = ty + 112;
     });
     var H = Math.max(y + 56, 700);
     /* left column */
@@ -103,11 +104,11 @@
     }).join('');
     return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="Georgia,\'Times New Roman\',serif">' +
       '<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + C.c + '"/><stop offset="1" stop-color="' + C.d + '"/></linearGradient></defs>' +
-      '<rect width="' + W + '" height="' + H + '" fill="url(#cg)"/><circle cx="1090" cy="80" r="260" fill="#fff" fill-opacity=".06"/><circle cx="160" cy="' + (H - 20) + '" r="220" fill="#fff" fill-opacity=".06"/>' +
+      '<rect width="' + W + '" height="' + H + '" fill="url(#cg)"/>' + I.pattern(m.pattern || 'plain', W, H, 'c') + '<circle cx="1090" cy="80" r="260" fill="#fff" fill-opacity=".06"/><circle cx="160" cy="' + (H - 20) + '" r="220" fill="#fff" fill-opacity=".06"/>' +
       '<rect x="24" y="24" width="' + (W - 48) + '" height="' + (H - 48) + '" rx="30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>' +
       put(I.tier(cls, L.tier, 250), 70, 70) + '<rect x="70" y="334" width="250" height="40" rx="20" fill="#fff" fill-opacity=".18"/><text x="195" y="362" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" ' + F + '>' + esc(L.tierInfo.range.toUpperCase()) + '</text>' +
       '<text x="70" y="418" font-size="14" font-weight="700" fill="#fff" fill-opacity=".7" ' + F + ' letter-spacing="2">LEAGUES</text>' + lg + o +
-      (invite ? '<text x="70" y="' + (H - 72) + '" font-size="24" fill="#fff" ' + F + ' font-weight="600">Study with me on</text><text x="70" y="' + (H - 44) + '" font-size="24" fill="#fff" ' + F + ' font-weight="600">Study Dashboards</text><text x="70" y="' + (H - 16) + '" font-size="15" fill="#fff" fill-opacity=".8" ' + F + '>' + esc(invite.replace(/^https?:\/\//, '').slice(0, 44)) + '</text>' : '') + '</svg>';
+      '<text x="70" y="' + (H - 44) + '" font-size="22" fill="#fff" ' + F + ' font-weight="600">Study with me on</text><text x="70" y="' + (H - 16) + '" font-size="22" fill="#fff" ' + F + ' font-weight="600">Study Dashboards</text></svg>';
   }
   function cardPNG(svg) {
     return new Promise(function (res, rej) {
@@ -189,6 +190,7 @@
     card: function (u) { return rpc('social_card', { p_username: u }); },
     leagues: function () { return rpc('social_leagues', { p_tz: tz() }); },
     setClass: function (c) { return rpc('social_set_class', { p_class: c || null }).then(function () { return me(true); }); },
+    setCard: function (p, sc) { return rpc('social_set_card', { p_pattern: p || 'plain', p_showcase: sc || [] }).then(function () { return me(true); }); },
     setTitle: function (k) { return rpc('social_set_title', { p_key: k || null }).then(function () { return me(true); }); },
     leaderboard: function (period) { return rpc('social_leaderboard', { p_period: period, p_tz: tz() }); },
     feed: function (n) { return rpc('social_feed', { p_limit: n || 30 }); },
@@ -227,6 +229,7 @@
       if (la && la.repeats > 0) extra = '<div style="font-weight:500;font-size:12px;opacity:.85">' + la.repeats + ' question' + (la.repeats === 1 ? '' : 's') + ' already earned XP today. Come back tomorrow for those.</div>';
       var newT = (m.titles || []).filter(function (t) { return !(before.titles || []).some(function (b) { return b.k === t.k; }); });
       if (before.titles && newT.length) extra += '<div style="font-weight:600;font-size:12px;margin-top:2px">🏆 New title: ' + esc(newT.map(function (t) { return (ACH[t.k] || [t.k])[0]; }).join(', ')) + '</div>';
+      if ((m.unlocked || []).length > (before.unlocked || []).length) extra += '<div style="font-weight:700;font-size:12px;margin-top:2px">🗝 You discovered a hidden class! Check the Profile tab.</div>';
       if (gain <= 0 && !extra) return;
       toast((gain > 0 ? '+' + gain + ' XP' : '0 XP') + (up ? ' · 🎉 Level ' + level(m.xp, m.cls).level + '!' : '') + (up && !m.cls && level(m.xp).level >= 2 ? '<div style="font-size:12px;font-weight:600">Class unlocked: choose one on the Profile tab</div>' : '') + extra);
     });

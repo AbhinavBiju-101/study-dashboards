@@ -116,9 +116,33 @@
     social: ['#d1618a', '<circle cx="24" cy="25" r="7" fill="#fff"/><circle cx="41" cy="27" r="6" fill="#fff"/><path d="M10 50C10 40 17 36 24 36S38 40 38 50ZM36 50C36 43 40 39 44 39 51 39 54 44 54 50Z" fill="#fff"/>'],
     gold: ['#d4a62f', '<path d="M32 8 37.5 24H54L40.5 34 46 50 32 40 18 50 23.5 34 10 24H26.5Z" fill="#fff"/>'],
     obsidian: ['#2b2145', '<path d="M32 8 47 22 44 46 32 56 20 46 17 22Z" fill="#9b7fe0"/><path d="M32 8V56M17 22 44 46M47 22 20 46" stroke="#2b2145" stroke-opacity=".5" stroke-width="1.6"/>'],
+    secret_engineer: ['#2a6f97', gear(24, 8, 8, '#fff').replace(/"K"/g, '"#2a6f97"')],
+    secret_striker: ['#c4571a', '<g transform="translate(32 33) scale(.9) translate(-32 -32)">' + fist('#fff', '#c4571a') + '</g>'],
     chosen: ['#5b47b8', '<path d="M20 50 40 26" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M44 10 46.2 16 52 18 46.2 20 44 26 41.8 20 36 18 41.8 16Z" fill="#fff"/>']
   };
   function title(k, size) { var g = TG[k] || TG.gold; return svg(size || 40, '<circle cx="32" cy="32" r="29" fill="' + g[0] + '" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>' + g[1], k); }
+
+  /* ---------- card background patterns (new ones unlock with each tier) ---------- */
+  var PATTERNS = [['plain', 'Plain', 0], ['dots', 'Dots', 0], ['grid', 'Grid', 0], ['diagonal', 'Stripes', 0], ['waves', 'Waves', 0], ['honeycomb', 'Honeycomb', 1], ['chevrons', 'Chevrons', 2], ['scales', 'Scales', 3], ['stars', 'Stars', 4], ['circuit', 'Circuit', 5], ['rays', 'Rays', 6], ['aurora', 'Aurora', 7]];
+  function hexP(cx, cy, r) { var p = [], k; for (k = 0; k < 6; k++) p.push((cx + r * Math.cos(k * Math.PI / 3)).toFixed(1) + ' ' + (cy + r * Math.sin(k * Math.PI / 3)).toFixed(1)); return 'M' + p.join('L') + 'Z'; }
+  function pattern(id, w, h, uid) {
+    var u = 'pt' + (uid || ''), L = 'fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="1.6"', tile = function (tw, th, inner) { return '<defs><pattern id="' + u + '" width="' + tw + '" height="' + th + '" patternUnits="userSpaceOnUse">' + inner + '</pattern></defs><rect width="' + w + '" height="' + h + '" fill="url(#' + u + ')"/>'; }, k, o;
+    switch (id) {
+      case 'dots': return tile(30, 30, '<circle cx="15" cy="15" r="2.4" fill="#fff" fill-opacity=".17"/>');
+      case 'grid': return tile(44, 44, '<path d="M44 0H0V44" ' + L + '/>');
+      case 'diagonal': return tile(26, 26, '<path d="M-13 13 13 -13M0 26 26 0M13 39 39 13" stroke="#fff" stroke-opacity=".07" stroke-width="6" fill="none"/>');
+      case 'waves': return tile(80, 26, '<path d="M0 13Q20 0 40 13T80 13" ' + L + ' stroke-width="2.2"/>');
+      case 'honeycomb': return tile(60, 69.28, [[0, 0], [60, 0], [0, 69.28], [60, 69.28], [30, 34.64]].map(function (c) { return '<path d="' + hexP(c[0], c[1], 20) + '" ' + L + '/>'; }).join(''));
+      case 'chevrons': return tile(48, 28, '<path d="M0 14 24 0 48 14M0 28 24 14 48 28" ' + L + ' stroke-width="2.4"/>');
+      case 'scales': return tile(44, 44, [[22, 22], [0, 0], [44, 0], [0, 44], [44, 44]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="22" ' + L + '/>'; }).join(''));
+      case 'stars': return tile(72, 72, '<path d="M18 9 20.2 15.8 27 18 20.2 20.2 18 27 15.8 20.2 9 18 15.8 15.8Z" fill="#fff" fill-opacity=".2"/><path d="M54 49 55.6 54.4 61 56 55.6 57.6 54 63 52.4 57.6 47 56 52.4 54.4Z" fill="#fff" fill-opacity=".15"/>');
+      case 'circuit': return tile(96, 96, '<path d="M0 24H40V56H96M24 0V16H64V96M0 80H16V70H36" ' + L + '/><circle cx="40" cy="24" r="3.4" fill="#fff" fill-opacity=".2"/><circle cx="40" cy="56" r="3.4" fill="#fff" fill-opacity=".2"/><circle cx="64" cy="16" r="3.4" fill="#fff" fill-opacity=".2"/><circle cx="36" cy="70" r="3.4" fill="#fff" fill-opacity=".2"/>');
+      case 'rays': o = ''; for (k = 0; k < 18; k += 2) { var a0 = Math.PI * (.5 + k / 36), a1 = Math.PI * (.5 + (k + 1) / 36), R = Math.max(w, h) * 2, cx = w * .86; o += '<path d="M' + cx + ' 0L' + (cx + R * Math.cos(a0)).toFixed(0) + ' ' + (R * Math.sin(a0)).toFixed(0) + 'L' + (cx + R * Math.cos(a1)).toFixed(0) + ' ' + (R * Math.sin(a1)).toFixed(0) + 'Z" fill="#fff" fill-opacity=".07"/>'; } return o;
+      case 'aurora': return '<path d="M0 ' + h * .5 + 'C' + w * .25 + ' ' + h * .25 + ' ' + w * .5 + ' ' + h * .75 + ' ' + w + ' ' + h * .38 + 'V' + h * .55 + 'C' + w * .5 + ' ' + h * .95 + ' ' + w * .25 + ' ' + h * .45 + ' 0 ' + h * .72 + 'Z" fill="#fff" fill-opacity=".09"/><path d="M0 ' + h * .72 + 'C' + w * .3 + ' ' + h * .5 + ' ' + w * .6 + ' ' + h * .98 + ' ' + w + ' ' + h * .62 + 'V' + h * .74 + 'C' + w * .6 + ' ' + h * 1.05 + ' ' + w * .3 + ' ' + h * .62 + ' 0 ' + h * .86 + 'Z" fill="#fff" fill-opacity=".07"/><path d="M0 ' + h * .22 + 'C' + w * .3 + ' ' + h * .05 + ' ' + w * .6 + ' ' + h * .4 + ' ' + w + ' ' + h * .12 + 'V' + h * .22 + 'C' + w * .6 + ' ' + h * .5 + ' ' + w * .3 + ' ' + h * .15 + ' 0 ' + h * .3 + 'Z" fill="#fff" fill-opacity=".06"/>';
+      default: return '';
+    }
+  }
+  function patternSwatch(id, cls, w) { var C = CLASSES[key(cls)]; return '<svg class="pt-sw" width="' + w + '" height="' + Math.round(w * .6) + '" viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + C.c + '"/><stop offset="1" stop-color="' + C.d + '"/></linearGradient></defs><rect width="1200" height="720" fill="url(#sg' + id + ')"/>' + pattern(id, 1200, 720, 's' + id) + '</svg>'; }
 
   /* leagues 0..5 */
   function league(i, size) {
@@ -137,5 +161,5 @@
     return svg(size || 48, body, L.n + ' league');
   }
 
-  w.HubIcons = { CLASSES: CLASSES, CLASS_LIST: CLASS_LIST, TIER_C: TIER_C, TIER_SPAN: TIER_SPAN, TIERS: TIERS, LEAGUES: LEAGUES, tierIndex: tierIndex, tierInfo: tierInfo, tier: tier, title: title, cls: cls, league: league, key: key };
+  w.HubIcons = { CLASSES: CLASSES, CLASS_LIST: CLASS_LIST, TIER_C: TIER_C, TIER_SPAN: TIER_SPAN, TIERS: TIERS, LEAGUES: LEAGUES, PATTERNS: PATTERNS, pattern: pattern, patternSwatch: patternSwatch, tierIndex: tierIndex, tierInfo: tierInfo, tier: tier, title: title, cls: cls, league: league, key: key };
 })(window);

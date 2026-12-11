@@ -118,3 +118,11 @@ Needs the Supabase accounts setup above, plus one more SQL file: run `supabase/s
 - **Activity feed:** level-ups, streaks and "finished a quiz". You choose what friends see: Basic (default, no subject or score), Full, or Nothing.
 - **Privacy/security:** the social tables (profiles, friendships, XP events, activity, per-day question ledger, league state, titles) are locked (RLS on, no policies, rights revoked from the browser roles); the browser can only call the `social_*` functions, which check who is signed in and return only your own data and your accepted friends' name, avatar, level, XP and streak. Emails are never exposed. "Delete my social data" (Friends → Settings) removes it all.
 - **Honest limits:** XP comes from attempts the browser reports, so a determined friend could fake them (the caps and the speed rule only limit the damage). Fine for friends; a public leaderboard would need server-side quiz grading. No chat yet.
+
+## Hidden classes, card patterns and showcase
+
+- **Engineer** and **Striker** are hidden classes. They only appear in the class picker once discovered through a secret quest, and discovering one grants a secret title. Quests (spoilers): Engineer = take quizzes in 4 different subjects on the same day; Striker = score 100% on 3 quizzes of 10+ new questions. Checks live in `grant_hidden()` in `supabase/social.sql`.
+- **Card patterns**: pick a background pattern for your profile card (Profile > Card style). Five are free; Honeycomb, Chevrons, Scales, Stars, Circuit, Rays and Aurora unlock at tiers 2 to 8 (`pattern_min_tier()`).
+- **Showcase**: choose up to 5 earned titles to show on the card (default: latest 5). Saved with `social_set_card`.
+- The card no longer prints the site link. Use "Copy invite link" instead.
+- The chat bubble now takes its colour from the class theme on every page and sits bottom-right on mobile.

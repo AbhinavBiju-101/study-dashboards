@@ -63,6 +63,11 @@ alter table public.profiles drop constraint if exists profiles_cls_check;
 alter table public.profiles add constraint profiles_cls_check check (cls in ('warrior', 'archer', 'wizard', 'engineer', 'striker'));
 alter table public.profiles add column if not exists title_key text;                                                        -- the earned title shown on the profile card
 alter table public.xp_events add column if not exists perfect boolean not null default false;
+alter table public.profiles add column if not exists hidden_unlocked text[] not null default '{}';   -- secret classes this user has discovered
+alter table public.profiles add column if not exists card_pattern    text   not null default 'plain'; -- profile card background pattern
+alter table public.profiles add column if not exists showcase        text[] not null default '{}';   -- up to 5 titles shown on the card
+-- anyone who already picked a (now hidden) class keeps it
+update public.profiles set hidden_unlocked = (select array_agg(distinct x) from unnest(hidden_unlocked || array[cls]) x) where cls in ('engineer', 'striker') and not (cls = any (hidden_unlocked));
 
 -- accomplishments ("titles"); the catalogue (names, descriptions) lives in the browser, the criteria in grant_titles()
 create table if not exists public.user_titles (
@@ -186,11 +191,39 @@ begin
   end loop;
 end $$;
 
+-- card patterns: the tier you must reach to use each one
+create or replace function public.pattern_min_tier(p text) returns int language sql immutable as $$
+  select case p when 'plain' then 0 when 'dots' then 0 when 'grid' then 0 when 'diagonal' then 0 when 'waves' then 0
+    when 'honeycomb' then 1 when 'chevrons' then 2 when 'scales' then 3 when 'stars' then 4 when 'circuit' then 5 when 'rays' then 6 when 'aurora' then 7 end $$;
+
+-- hidden classes: discovered by completing a secret quest (nothing in the UI says how)
+--   engineer: quizzes in 4 different subjects on one day;  striker: three flawless quizzes (10+ new questions, all correct)
+create or replace function public.grant_hidden(p_user uuid) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare pr profiles%rowtype; k text; got boolean;
+begin
+  select * into pr from profiles where user_id = p_user; if not found then return; end if;
+  foreach k in array array['engineer', 'striker'] loop
+    continue when k = any (pr.hidden_unlocked);
+    if k = 'engineer' then
+      got := exists (select 1 from (select ((to_timestamp(a.ts / 1000.0) at time zone 'UTC') + make_interval(mins => pr.tz_min))::date d, count(distinct a.subject) c
+                                    from attempts a where a.user_id = p_user and a.subject <> 'mixed' group by 1) x where c >= 4);
+    else
+      got := (select count(*) from xp_events where user_id = p_user and perfect) >= 3;
+    end if;
+    if got then
+      update profiles set hidden_unlocked = array_append(hidden_unlocked, k) where user_id = p_user;
+      if pr.share_activity <> 'off' then insert into activity (user_id, kind, data) values (p_user, 'unlock', '{}'::jsonb); end if;
+    end if;
+  end loop;
+end $$;
+
 -- titles: evaluated lazily whenever the profile is read (idempotent)
 create or replace function public.grant_titles(p_user uuid) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare pr profiles%rowtype; qn bigint; subj int; fr int; mt int;
 begin
+  perform grant_hidden(p_user);
   select * into pr from profiles where user_id = p_user; if not found then return; end if;
   select coalesce(sum(fresh), 0) into qn from xp_events where user_id = p_user;
   select count(distinct subject) into subj from attempts where user_id = p_user;
@@ -205,7 +238,7 @@ begin
     ('lv_10', level_of(pr.xp) >= 10), ('lv_20', level_of(pr.xp) >= 20), ('lv_30', level_of(pr.xp) >= 30),
     ('polymath', subj >= 5), ('social', fr >= 3),
     ('gold', mt >= 2), ('obsidian', mt >= 5),
-    ('chosen', pr.cls is not null)) t(k, ok) where ok
+    ('chosen', pr.cls is not null), ('secret_engineer', 'engineer' = any (pr.hidden_unlocked)), ('secret_striker', 'striker' = any (pr.hidden_unlocked))) t(k, ok) where ok
   on conflict do nothing;
 end $$;
 
@@ -306,7 +339,7 @@ begin
   if pr.tz_min <> tz then update profiles set tz_min = tz where user_id = me; pr.tz_min := tz; end if;
   perform settle_leagues(me, tz, true);
   perform grant_titles(me);
-  return jsonb_build_object('username', pr.username, 'cls', pr.cls, 'title_key', pr.title_key,
+  return jsonb_build_object('username', pr.username, 'cls', pr.cls, 'title_key', pr.title_key, 'pattern', pr.card_pattern, 'showcase', to_jsonb(pr.showcase), 'unlocked', (select to_jsonb(hidden_unlocked) from profiles where user_id = me),
     'titles', (select coalesce(jsonb_agg(jsonb_build_object('k', key, 'at', at) order by at), '[]'::jsonb) from user_titles where user_id = me), 'display_name', pr.display_name, 'avatar', pr.avatar, 'discoverable', pr.discoverable,
     'share_activity', pr.share_activity, 'xp', pr.xp, 'level', level_of(pr.xp), 'streak', pr.streak, 'best_streak', pr.best_streak, 'last_day', pr.last_day,
     'today_xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('day', tz)),
@@ -501,11 +534,28 @@ begin
   select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
   if p_class is not null and p_class not in ('warrior', 'archer', 'wizard', 'engineer', 'striker') then raise exception 'bad_class'; end if;
   if p_class is not null and level_of(pr.xp) < 2 then raise exception 'class_locked'; end if;
+  if p_class in ('engineer', 'striker') and not (p_class = any (pr.hidden_unlocked)) then raise exception 'class_secret'; end if;
   update profiles set cls = p_class where user_id = me;
   if p_class is not null and pr.cls is null and pr.share_activity <> 'off' then
     insert into activity (user_id, kind, data) values (me, 'class', jsonb_build_object('cls', p_class));
   end if;
   return coalesce(p_class, '');
+end $$;
+
+-- card style: background pattern (new ones unlock with each tier) and up to five showcased titles
+create or replace function public.social_set_card(p_pattern text, p_showcase text[]) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); pr profiles%rowtype; sc text[] := coalesce(p_showcase, '{}'); k text;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
+  if pattern_min_tier(p_pattern) is null then raise exception 'bad_pattern'; end if;
+  if pattern_min_tier(p_pattern) > least(7, (level_of(pr.xp) - 1) / 5) then raise exception 'pattern_locked'; end if;
+  if cardinality(sc) > 5 or (select count(distinct x) from unnest(sc) x) <> cardinality(sc) then raise exception 'bad_showcase'; end if;
+  foreach k in array sc loop
+    if not exists (select 1 from user_titles where user_id = me and key = k) then raise exception 'title_locked'; end if;
+  end loop;
+  update profiles set card_pattern = p_pattern, showcase = sc where user_id = me;
 end $$;
 
 -- wear one of the titles you have earned (null clears it)
@@ -540,7 +590,7 @@ begin
     elsif not t.discoverable then return null; end if;
   end if;
   full_ := rel in ('self', 'friend');
-  return jsonb_build_object('username', t.username, 'display_name', t.display_name, 'avatar', t.avatar, 'relation', rel, 'cls', t.cls, 'title_key', t.title_key,
+  return jsonb_build_object('username', t.username, 'display_name', t.display_name, 'avatar', t.avatar, 'relation', rel, 'cls', t.cls, 'title_key', t.title_key, 'pattern', t.card_pattern, 'showcase', to_jsonb(t.showcase),
     'level', level_of(t.xp), 'xp', case when full_ then t.xp end, 'streak', case when full_ then t.streak end, 'best_streak', case when full_ then t.best_streak end,
     'tiers', (select coalesce(jsonb_object_agg(kind, tier), '{}'::jsonb) from league_state where user_id = t.user_id),
     'titles', (select coalesce(jsonb_agg(jsonb_build_object('k', key, 'at', at) order by at), '[]'::jsonb) from user_titles where user_id = t.user_id),
@@ -674,7 +724,7 @@ declare f text;
 begin
   foreach f in array array['social_me(int)', 'social_create_profile(text,text,text,int,text)', 'social_update_profile(text,text,text,boolean,text)', 'social_backfill()',
     'social_friends()', 'social_find(text)', 'social_request(text)', 'social_respond(text,boolean)', 'social_remove(text)', 'social_leaderboard(text,int)',
-    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_set_class(text)', 'social_set_title(text)', 'social_last_award(text)', 'social_delete_me()'] loop
+    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'social_last_award(text)', 'social_delete_me()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
@@ -683,5 +733,6 @@ begin
   revoke all on function public.settle_leagues(uuid, int, boolean) from public, anon, authenticated;
   revoke all on function public.grant_titles(uuid) from public, anon, authenticated;
   revoke all on function public.user_stats(uuid) from public, anon, authenticated;
+  revoke all on function public.grant_hidden(uuid) from public, anon, authenticated;
   revoke all on function public.are_friends(uuid, uuid) from public, anon, authenticated;
 end $$;
