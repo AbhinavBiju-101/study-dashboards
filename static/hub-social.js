@@ -112,25 +112,12 @@
       '<g opacity=".6" fill="#fff" ' + F + ' font-weight="600"><text x="146" y="' + (H - 100) + '" font-size="20">Study with me on</text><text x="146" y="' + (H - 72) + '" font-size="20">Study Dashboards</text></g></svg>';
   }
   function cardPNG(svg) {
-    svg = String(svg).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '');
-    var m = svg.match(/viewBox="0 0 (\d+) (\d+)"/), W = m ? +m[1] : 1200, H = m ? +m[2] : 720;
-    function attempt(src, revoke) {
-      return new Promise(function (res, rej) {
-        var img = new Image();
-        img.onload = function () {
-          try {
-            var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H);
-            if (revoke) URL.revokeObjectURL(src);
-            c.toBlob(function (b) { if (b) return res(b); try { var u = c.toDataURL('image/png'), bin = atob(u.split(',')[1]), a = new Uint8Array(bin.length); for (var k = 0; k < bin.length; k++) a[k] = bin.charCodeAt(k); res(new Blob([a], { type: 'image/png' })); } catch (e) { rej(e); } }, 'image/png');
-          } catch (e) { rej(e); }
-        };
-        img.onerror = function () { rej(new Error('image')); };
-        img.width = W; img.height = H; img.src = src;
-      });
-    }
-    return attempt(URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })), true)
-      .catch(function () { return attempt('data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)))); })
-      .catch(function () { return attempt('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); });
+    return new Promise(function (res, rej) {
+      var img = new Image();
+      img.onload = function () { var c = document.createElement('canvas'); c.width = img.naturalWidth || 1200; c.height = img.naturalHeight || 720; c.getContext('2d').drawImage(img, 0, 0); c.toBlob(function (b) { b ? res(b) : rej(new Error('png')); }, 'image/png'); };
+      img.onerror = function () { rej(new Error('png')); };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    });
   }
 
 

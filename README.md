@@ -130,4 +130,4 @@ Needs the Supabase accounts setup above, plus one more SQL file: run `supabase/s
 ## Chat v2 and card image fixes
 
 - Composer: the attach and send buttons now sit inside the message field. Hover a message (or tap it on mobile) to see its time. Right-click (long-press on mobile) for React, Copy, Edit and Delete; the full emoji set is behind the + button. Edited messages say "edited". Needs the new `social_edit_msg` and `social_react` functions in `supabase/social.sql` (plus the `message_reactions` table).
-- The card image is built from a Blob URL first and falls back to other encodings; if a browser still cannot make a PNG, Download saves the card as an SVG. The PNG is prepared ahead of time so Share works on mobile.
+- Share: on phones it opens the system share sheet (any app); on computers it copies the card image to the clipboard. Download saves a PNG.

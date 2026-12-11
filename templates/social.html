@@ -180,7 +180,7 @@
     var m = state.me, invite = location.origin + '/social?add=' + encodeURIComponent(m.username) + '#friends', svg = S.cardSVG(m, invite), have = {};
     (m.titles || []).forEach(function (t) { have[t.k] = t.at; });
     $('pane').innerHTML = '<div class="card"><h2>Your card</h2><p class="muted small" style="margin:4px 0 12px">Share it so friends can find you. The invite link adds you as a friend.</p><div class="pcard" id="pcard">' + svg.replace('<svg ', '<svg class="pcard-svg" ') + '</div>' +
-      '<div class="preset-row" style="margin-top:12px;gap:8px"><button class="btn primary" id="dl">Download image</button><button class="btn" id="sh">Share…</button><button class="btn" id="cl">Copy invite link</button><span class="so-msg ok" id="cm"></span></div></div>' +
+      '<div class="preset-row" style="margin-top:12px;gap:8px"><button class="btn primary" id="dl">Download image</button><button class="btn" id="sh">Share</button><button class="btn" id="cl">Copy invite link</button><span class="so-msg ok" id="cm"></span></div></div>' +
       '<div class="card section"><h2>League standings</h2><div id="ranks" class="ranks muted">Loading…</div></div>' +
       '<div class="card section"><h2>Your totals</h2>' + totals(m) + '</div>' +
       '<div class="card section"><h2>Class</h2><div style="margin-top:10px" id="clsbox">' + classPicker(m) + '</div></div>' +
@@ -194,12 +194,17 @@
     function blob() { if (!pngP) pngP = S.cardPNG(svg).catch(function (e) { pngP = null; throw e; }); return pngP; }
     blob().catch(function () {});   /* build it ahead of time, so Share still has the tap behind it */
     function saveFile(b, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
-    $('dl').onclick = function () { blob().then(function (b) { saveFile(b, 'study-card-' + m.username + '.png'); }).catch(function () { saveFile(new Blob([svg], { type: 'image/svg+xml' }), 'study-card-' + m.username + '.svg'); msg('cm', 'Your browser could not make a PNG, so the card was saved as an SVG image instead.', 'err'); }); };
+    $('dl').onclick = function () { blob().then(function (b) { saveFile(b, 'study-card-' + m.username + '.png'); }).catch(function () { msg('cm', 'Could not make the image in this browser.', 'err'); }); };
     $('sh').onclick = function () {
-      blob().then(function (b) { var f = new File([b], 'study-card-' + m.username + '.png', { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: 'Study with me', text: 'Add me on Study Dashboards: ' + invite });
-        if (navigator.share) return navigator.share({ title: 'Study with me', text: 'Add me on Study Dashboards', url: invite });
-        throw new Error('noshare'); }).catch(function (e) { if (e && e.name !== 'AbortError') msg('cm', 'Sharing is not available here. Use Download image or Copy invite link.', 'err'); });
+      /* phones: open the system share sheet (any app); computers: copy the image to the clipboard */
+      var phone = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+      blob().then(function (b) {
+        var f = new File([b], 'study-card-' + m.username + '.png', { type: 'image/png' }), canFile = navigator.canShare && navigator.canShare({ files: [f] });
+        function copy() { if (!(navigator.clipboard && window.ClipboardItem)) throw new Error('noclip'); return navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(function () { msg('cm', 'Card image copied. Paste it anywhere.', 'ok'); }); }
+        if (phone && canFile) return navigator.share({ files: [f], title: 'Study with me', text: 'Add me on Study Dashboards: ' + invite }).catch(function (e) { if (e && e.name === 'AbortError') return; return copy(); });
+        try { return copy().catch(function () { if (canFile) return navigator.share({ files: [f], title: 'Study with me' }); throw new Error('noshare'); }); }
+        catch (e) { if (canFile) return navigator.share({ files: [f], title: 'Study with me' }); throw e; }
+      }).catch(function (e) { if (e && e.name !== 'AbortError') msg('cm', 'Could not copy the image here. Use Download image instead.', 'err'); });
     };
     $('cl').onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(invite) : Promise.reject()).then(function () { msg('cm', 'Copied', 'ok'); }, function () { prompt('Copy your invite link:', invite); }); };
     Promise.all(PERIODS.map(function (x) { return S.leaderboard(x[0]); })).then(function (all) {

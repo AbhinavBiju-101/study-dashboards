@@ -126,14 +126,14 @@
   var PATTERNS = [['plain', 'Plain', 0], ['dots', 'Dots', 0], ['grid', 'Grid', 0], ['diagonal', 'Stripes', 0], ['waves', 'Waves', 0], ['honeycomb', 'Honeycomb', 1], ['chevrons', 'Chevrons', 2], ['scales', 'Scales', 3], ['stars', 'Stars', 4], ['circuit', 'Circuit', 5], ['rays', 'Rays', 6], ['aurora', 'Aurora', 7]];
   function hexP(cx, cy, r) { var p = [], k; for (k = 0; k < 6; k++) p.push((cx + r * Math.cos(k * Math.PI / 3)).toFixed(1) + ' ' + (cy + r * Math.sin(k * Math.PI / 3)).toFixed(1)); return 'M' + p.join('L') + 'Z'; }
   function pattern(id, w, h, uid) {
-    var u = 'pt' + (uid || ''), L = 'fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="1.6"', tile = function (tw, th, inner) { return '<defs><pattern id="' + u + '" width="' + tw + '" height="' + th + '" patternUnits="userSpaceOnUse">' + inner + '</pattern></defs><rect width="' + w + '" height="' + h + '" fill="url(#' + u + ')"/>'; }, k, o;
+    var u = 'pt' + (uid || ''), L = 'fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="1.6"', LW = function (sw) { return 'fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="' + sw + '"'; }, tile = function (tw, th, inner) { return '<defs><pattern id="' + u + '" width="' + tw + '" height="' + th + '" patternUnits="userSpaceOnUse">' + inner + '</pattern></defs><rect width="' + w + '" height="' + h + '" fill="url(#' + u + ')"/>'; }, k, o;
     switch (id) {
       case 'dots': return tile(30, 30, '<circle cx="15" cy="15" r="2.4" fill="#fff" fill-opacity=".17"/>');
       case 'grid': return tile(44, 44, '<path d="M44 0H0V44" ' + L + '/>');
       case 'diagonal': return tile(26, 26, '<path d="M-13 13 13 -13M0 26 26 0M13 39 39 13" stroke="#fff" stroke-opacity=".07" stroke-width="6" fill="none"/>');
-      case 'waves': return tile(80, 26, '<path d="M0 13Q20 0 40 13T80 13" ' + L + ' stroke-width="2.2"/>');
+      case 'waves': return tile(80, 26, '<path d="M0 13Q20 0 40 13T80 13" ' + LW(2.2) + '/>');
       case 'honeycomb': return tile(60, 69.28, [[0, 0], [60, 0], [0, 69.28], [60, 69.28], [30, 34.64]].map(function (c) { return '<path d="' + hexP(c[0], c[1], 20) + '" ' + L + '/>'; }).join(''));
-      case 'chevrons': return tile(48, 28, '<path d="M0 14 24 0 48 14M0 28 24 14 48 28" ' + L + ' stroke-width="2.4"/>');
+      case 'chevrons': return tile(48, 28, '<path d="M0 14 24 0 48 14M0 28 24 14 48 28" ' + LW(2.4) + '/>');
       case 'scales': return tile(44, 44, [[22, 22], [0, 0], [44, 0], [0, 44], [44, 44]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="22" ' + L + '/>'; }).join(''));
       case 'stars': return tile(72, 72, '<path d="M18 9 20.2 15.8 27 18 20.2 20.2 18 27 15.8 20.2 9 18 15.8 15.8Z" fill="#fff" fill-opacity=".2"/><path d="M54 49 55.6 54.4 61 56 55.6 57.6 54 63 52.4 57.6 47 56 52.4 54.4Z" fill="#fff" fill-opacity=".15"/>');
       case 'circuit': return tile(96, 96, '<path d="M0 24H40V56H96M24 0V16H64V96M0 80H16V70H36" ' + L + '/><circle cx="40" cy="24" r="3.4" fill="#fff" fill-opacity=".2"/><circle cx="40" cy="56" r="3.4" fill="#fff" fill-opacity=".2"/><circle cx="64" cy="16" r="3.4" fill="#fff" fill-opacity=".2"/><circle cx="36" cy="70" r="3.4" fill="#fff" fill-opacity=".2"/>');
