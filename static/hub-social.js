@@ -22,7 +22,7 @@
     obsidian: ['Obsidian Ascendant', 'Reach Obsidian in any league', '🌑'], chosen: ['Chosen Path', 'Pick a class', '🧙'],
     secret_engineer: ['Blueprint', 'A hidden quest: discover the secret class', '⚙️', 1], secret_striker: ['Iron Fist', 'A hidden quest: discover the secret class', '🥊', 1] };
   var ACH_ORDER = Object.keys(ACH);
-  var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.' };
+  var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.' };
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
 
   /* level + tier: tiers are bands of 5 levels; the class gives each tier its own name */
@@ -108,15 +108,29 @@
       '<rect x="24" y="24" width="' + (W - 48) + '" height="' + (H - 48) + '" rx="30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>' +
       put(I.tier(cls, L.tier, 250), 70, 70) + '<rect x="70" y="334" width="250" height="40" rx="20" fill="#fff" fill-opacity=".18"/><text x="195" y="362" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" ' + F + '>' + esc(L.tierInfo.range.toUpperCase()) + '</text>' +
       '<text x="70" y="418" font-size="14" font-weight="700" fill="#fff" fill-opacity=".7" ' + F + ' letter-spacing="2">LEAGUES</text>' + lg + o +
-      '<text x="70" y="' + (H - 44) + '" font-size="22" fill="#fff" ' + F + ' font-weight="600">Study with me on</text><text x="70" y="' + (H - 16) + '" font-size="22" fill="#fff" ' + F + ' font-weight="600">Study Dashboards</text></svg>';
+      '<g opacity=".6" transform="translate(70 ' + (H - 128) + ')"><rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="none" stroke="#fff" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="14" y="12" width="36" height="7" rx="3.5"/><rect x="14" y="23" width="27" height="7" rx="3.5"/><rect x="14" y="34" width="32" height="7" rx="3.5"/><rect x="14" y="45" width="20" height="7" rx="3.5"/></g></g>' +
+      '<g opacity=".6" fill="#fff" ' + F + ' font-weight="600"><text x="146" y="' + (H - 100) + '" font-size="20">Study with me on</text><text x="146" y="' + (H - 72) + '" font-size="20">Study Dashboards</text></g></svg>';
   }
   function cardPNG(svg) {
-    return new Promise(function (res, rej) {
-      var img = new Image();
-      img.onload = function () { var c = document.createElement('canvas'); c.width = img.naturalWidth || 1200; c.height = img.naturalHeight || 720; c.getContext('2d').drawImage(img, 0, 0); c.toBlob(function (b) { b ? res(b) : rej(new Error('png')); }, 'image/png'); };
-      img.onerror = function () { rej(new Error('png')); };
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    });
+    svg = String(svg).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '');
+    var m = svg.match(/viewBox="0 0 (\d+) (\d+)"/), W = m ? +m[1] : 1200, H = m ? +m[2] : 720;
+    function attempt(src, revoke) {
+      return new Promise(function (res, rej) {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H);
+            if (revoke) URL.revokeObjectURL(src);
+            c.toBlob(function (b) { if (b) return res(b); try { var u = c.toDataURL('image/png'), bin = atob(u.split(',')[1]), a = new Uint8Array(bin.length); for (var k = 0; k < bin.length; k++) a[k] = bin.charCodeAt(k); res(new Blob([a], { type: 'image/png' })); } catch (e) { rej(e); } }, 'image/png');
+          } catch (e) { rej(e); }
+        };
+        img.onerror = function () { rej(new Error('image')); };
+        img.width = W; img.height = H; img.src = src;
+      });
+    }
+    return attempt(URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })), true)
+      .catch(function () { return attempt('data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)))); })
+      .catch(function () { return attempt('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); });
   }
 
 

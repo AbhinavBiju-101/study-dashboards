@@ -126,3 +126,8 @@ Needs the Supabase accounts setup above, plus one more SQL file: run `supabase/s
 - **Showcase**: choose up to 5 earned titles to show on the card (default: latest 5). Saved with `social_set_card`.
 - The card no longer prints the site link. Use "Copy invite link" instead.
 - The chat bubble now takes its colour from the class theme on every page and sits bottom-right on mobile.
+
+## Chat v2 and card image fixes
+
+- Composer: the attach and send buttons now sit inside the message field. Hover a message (or tap it on mobile) to see its time. Right-click (long-press on mobile) for React, Copy, Edit and Delete; the full emoji set is behind the + button. Edited messages say "edited". Needs the new `social_edit_msg` and `social_react` functions in `supabase/social.sql` (plus the `message_reactions` table).
+- The card image is built from a Blob URL first and falls back to other encodings; if a browser still cannot make a PNG, Download saves the card as an SVG. The PNG is prepared ahead of time so Share works on mobile.

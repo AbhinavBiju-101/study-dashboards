@@ -190,8 +190,11 @@
         var a = S.ACH[k], ok = !!have[k], worn = m.title_key === k; if (a[3] && !ok) a = ['???', 'A hidden quest. Keep exploring.'];
         return '<button class="ach' + (ok ? ' got' : '') + (worn ? ' worn' : '') + '" data-t="' + k + '"' + (ok ? '' : ' disabled') + '><span class="ach-e">' + (S.ACH[k][3] && !ok ? '<span style="font-size:30px">❔</span>' : I.title(k, 44)) + '</span><b>' + E(a[0]) + '</b><small>' + E(a[1]) + '</small>' + (worn ? '<span class="so-badge" style="--lc:var(--brand)">Wearing</span>' : ok ? '<small class="muted">Earned ' + new Date(have[k]).toLocaleDateString() + '</small>' : '<small class="muted">Locked</small>') + '</button>';
       }).join('') + '</div></div>';
-    function blob() { return S.cardPNG(svg); }
-    $('dl').onclick = function () { blob().then(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'study-card-' + m.username + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }).catch(function () { msg('cm', 'Could not make the image in this browser.', 'err'); }); };
+    var pngP = null;
+    function blob() { if (!pngP) pngP = S.cardPNG(svg).catch(function (e) { pngP = null; throw e; }); return pngP; }
+    blob().catch(function () {});   /* build it ahead of time, so Share still has the tap behind it */
+    function saveFile(b, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
+    $('dl').onclick = function () { blob().then(function (b) { saveFile(b, 'study-card-' + m.username + '.png'); }).catch(function () { saveFile(new Blob([svg], { type: 'image/svg+xml' }), 'study-card-' + m.username + '.svg'); msg('cm', 'Your browser could not make a PNG, so the card was saved as an SVG image instead.', 'err'); }); };
     $('sh').onclick = function () {
       blob().then(function (b) { var f = new File([b], 'study-card-' + m.username + '.png', { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: 'Study with me', text: 'Add me on Study Dashboards: ' + invite });

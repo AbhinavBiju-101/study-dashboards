@@ -89,6 +89,14 @@ create table if not exists public.messages (
   read_at    timestamptz,
   deleted    boolean not null default false
 );
+alter table public.messages add column if not exists edited_at timestamptz;
+create table if not exists public.message_reactions (
+  message_id bigint not null references public.messages(id) on delete cascade,
+  user_id    uuid   not null references auth.users(id) on delete cascade,
+  emoji      text   not null check (char_length(emoji) between 1 and 12),
+  created_at timestamptz not null default now(),
+  primary key (message_id, user_id, emoji)
+);
 create index if not exists messages_pair on public.messages (least(sender, recipient), greatest(sender, recipient), id);
 create index if not exists messages_unread on public.messages (recipient) where read_at is null;
 
@@ -120,6 +128,8 @@ alter table public.xp_questions enable row level security;
 alter table public.league_state enable row level security;
 alter table public.user_titles  enable row level security;
 alter table public.messages     enable row level security;
+alter table public.message_reactions enable row level security;
+revoke all on public.message_reactions from anon, authenticated;
 revoke all on public.messages from anon, authenticated;
 revoke all on public.profiles, public.friendships, public.xp_events, public.activity, public.xp_questions, public.league_state, public.user_titles from anon, authenticated;
 
@@ -653,7 +663,9 @@ begin
   select user_id into t from profiles where username = lower(trim(coalesce(p_with, '')));
   if t is null or not are_friends(me, t) then raise exception 'not_friends'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'mine', sender = me, 'body', case when deleted then '' else body end, 'att', case when deleted then null else att end,
-            'at', created_at, 'read', read_at is not null, 'deleted', deleted) order by id) from (
+            'at', created_at, 'read', read_at is not null, 'deleted', deleted, 'edited', edited_at is not null,
+            'reactions', case when deleted then '[]'::jsonb else coalesce((select jsonb_agg(jsonb_build_object('e', e, 'n', n, 'mine', mine) order by first_at) from (
+                select r.emoji as e, count(*) as n, bool_or(r.user_id = me) as mine, min(r.created_at) as first_at from message_reactions r where r.message_id = z.id group by r.emoji) rr), '[]'::jsonb) end) order by id) from (
       select * from messages m where least(m.sender, m.recipient) = least(me, t) and greatest(m.sender, m.recipient) = greatest(me, t)
         and (coalesce(p_after, 0) = 0 or m.id > p_after) order by m.id desc limit lim) z), '[]'::jsonb);
 end $$;
@@ -683,6 +695,33 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   update messages set deleted = true, body = '' where id = p_id and sender = me and not deleted;
   get diagnostics n = row_count; return n = 1;
+end $$;
+
+create or replace function public.social_edit_msg(p_id bigint, p_body text) returns boolean
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); b text := btrim(coalesce(p_body, '')); n int;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if char_length(b) > 2000 then raise exception 'too_long'; end if;
+  if b = '' and not exists (select 1 from messages where id = p_id and att is not null) then raise exception 'empty'; end if;
+  update messages set body = b, edited_at = now() where id = p_id and sender = me and not deleted and body is distinct from b;
+  get diagnostics n = row_count; return n = 1;
+end $$;
+
+-- toggles your reaction on a message of a conversation you are in (friends only)
+create or replace function public.social_react(p_id bigint, p_emoji text) returns boolean
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); m messages%rowtype; e text := btrim(coalesce(p_emoji, ''));
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if e = '' or char_length(e) > 12 or e ~ '[A-Za-z0-9<>&"'']' then raise exception 'bad_emoji'; end if;
+  select * into m from messages where id = p_id and not deleted and me in (sender, recipient);
+  if m.id is null or not are_friends(m.sender, m.recipient) then raise exception 'not_friends'; end if;
+  if exists (select 1 from message_reactions where message_id = p_id and user_id = me and emoji = e) then
+    delete from message_reactions where message_id = p_id and user_id = me and emoji = e; return false;
+  end if;
+  if (select count(*) from message_reactions where message_id = p_id and user_id = me) >= 8 then raise exception 'too_many_reactions'; end if;
+  insert into message_reactions (message_id, user_id, emoji) values (p_id, me, e); return true;
 end $$;
 
 -- private storage bucket for attachments (10 MB each); each person can only upload into their own folder
@@ -724,7 +763,7 @@ declare f text;
 begin
   foreach f in array array['social_me(int)', 'social_create_profile(text,text,text,int,text)', 'social_update_profile(text,text,text,boolean,text)', 'social_backfill()',
     'social_friends()', 'social_find(text)', 'social_request(text)', 'social_respond(text,boolean)', 'social_remove(text)', 'social_leaderboard(text,int)',
-    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'social_last_award(text)', 'social_delete_me()'] loop
+    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_edit_msg(bigint, text)', 'social_react(bigint, text)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'social_last_award(text)', 'social_delete_me()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
