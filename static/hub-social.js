@@ -47,34 +47,75 @@
 
 
   /* ---------- profile card (SVG -> PNG for sharing) ---------- */
+  function dur(secs) { var h = secs / 3600; return h >= 10 ? Math.round(h) + ' h' : h >= 1 ? h.toFixed(1) + ' h' : Math.round(secs / 60) + ' min'; }
   function cardSVG(m, invite) {
-    var cls = I.key(m.cls), C = I.CLASSES[cls], L = level(m.xp, cls), wk = (m.tiers && m.tiers.week) || 0, lg = I.LEAGUES[wk];
-    var ach = (m.titles || []).length, worn = m.title_key && ACH[m.title_key] ? ACH[m.title_key][0] : null;
-    function chip(x, y, big, small) { return '<g transform="translate(' + x + ' ' + y + ')"><rect width="230" height="104" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/><text x="22" y="52" font-size="44" font-weight="800" fill="#fff">' + esc(big) + '</text><text x="22" y="84" font-size="21" fill="#fff" fill-opacity=".82">' + esc(small) + '</text></g>'; }
-    var badge = I.tier(cls, L.tier, 250).replace('<svg ', '<svg x="70" y="90" ');
-    var lgIcon = I.league(wk, 56).replace('<svg ', '<svg x="640" y="338" ');
+    var cls = I.key(m.cls), C = I.CLASSES[cls], L = level(m.xp == null ? 50 * (m.level || 1) * ((m.level || 1) - 1) : m.xp, cls), T = m.tiers || {}, st = m.stats, W = 1200, H = 720;
+    var titles = (m.titles || []).map(function (t) { return t.k; }).filter(function (k) { return ACH[k]; }), worn = m.title_key && ACH[m.title_key] ? ACH[m.title_key][0] : null;
+    function chip(x, y, big, small) { return '<g transform="translate(' + x + ' ' + y + ')"><rect width="172" height="92" rx="16" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/><text x="18" y="46" font-size="34" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">' + esc(big) + '</text><text x="18" y="74" font-size="18" fill="#fff" fill-opacity=".82" font-family="system-ui,sans-serif">' + esc(small) + '</text></g>'; }
+    function put(svg, x, y) { return svg.replace('<svg ', '<svg x="' + x + '" y="' + y + '" '); }
+    var dash = function (v) { return v == null ? '–' : v; };
+    var acc = st && st.answered ? Math.round(100 * st.correct / st.answered) + '%' : '–';
+    var lg = [['day', 'DAILY'], ['week', 'WEEKLY'], ['month', 'MONTHLY']].map(function (k, i) {
+      var t = T[k[0]] || 0, x = 70 + i * 92;
+      return put(I.league(t, 64), x - 2, 436) + '<text x="' + (x + 30) + '" y="520" font-size="13" font-weight="700" fill="#fff" fill-opacity=".8" text-anchor="middle" font-family="system-ui,sans-serif">' + k[1] + '</text><text x="' + (x + 30) + '" y="538" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">' + I.LEAGUES[t].n + '</text>';
+    }).join('');
+    var shown = titles.slice(0, 10), ti = shown.map(function (k, i) { return put(I.title(k, 52), 380 + i * 68, 566) + (k === m.title_key ? '<rect x="' + (378 + i * 68) + '" y="564" width="56" height="56" rx="28" fill="none" stroke="#fff" stroke-width="3"/>' : ''); }).join('') +
+      (titles.length > 10 ? '<text x="' + (380 + 10 * 68) + '" y="602" font-size="22" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">+' + (titles.length - 10) + '</text>' : '');
     var nm = (m.display_name || m.username || '').slice(0, 22);
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Georgia,\'Times New Roman\',serif">' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="Georgia,\'Times New Roman\',serif">' +
       '<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + C.c + '"/><stop offset="1" stop-color="' + C.d + '"/></linearGradient></defs>' +
-      '<rect width="1200" height="630" fill="url(#cg)"/><circle cx="1090" cy="80" r="260" fill="#fff" fill-opacity=".06"/><circle cx="160" cy="620" r="220" fill="#fff" fill-opacity=".06"/>' +
-      '<rect x="24" y="24" width="1152" height="582" rx="30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>' +
-      '<rect x="70" y="352" width="250" height="40" rx="20" fill="#fff" fill-opacity=".18"/><text x="195" y="380" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">' + esc(L.tierInfo.range.toUpperCase()) + '</text>' + badge +
-      '<text x="380" y="140" font-size="26" fill="#fff" fill-opacity=".8" font-family="system-ui,sans-serif" letter-spacing="3">' + esc((C.n + ' · ' + L.title).toUpperCase()) + '</text>' +
-      '<text x="380" y="222" font-size="76" font-weight="700" fill="#fff">' + esc(nm) + '</text>' +
-      '<text x="380" y="270" font-size="32" fill="#fff" fill-opacity=".85" font-family="system-ui,sans-serif">@' + esc(m.username) + (worn ? '  ·  ' + esc(worn) : '') + '</text>' +
-      chip(380, 310, 'Lv ' + L.level, (m.xp || 0).toLocaleString() + ' XP') + chip(630, 310, m.streak ? m.streak + (m.streak === 1 ? ' day' : ' days') : '0', 'best ' + (m.best_streak || 0) + ' · streak') + chip(880, 310, String(ach), 'of ' + ACH_ORDER.length + ' titles') +
-      '<g transform="translate(380 440)"><rect width="480" height="64" rx="32" fill="#fff" fill-opacity=".14"/><text x="82" y="42" font-size="28" fill="#fff" font-family="system-ui,sans-serif" font-weight="700">' + esc(lg.n) + ' league · weekly</text></g>' +
-      lgIcon.replace('x="640" y="338"', 'x="384" y="436"') +
-      '<text x="70" y="560" font-size="28" fill="#fff" font-family="system-ui,sans-serif" font-weight="600">Study with me on Study Dashboards</text>' +
-      '<text x="70" y="596" font-size="24" fill="#fff" fill-opacity=".8" font-family="system-ui,sans-serif">' + esc(invite.replace(/^https?:\/\//, '')) + '</text></svg>';
+      '<rect width="' + W + '" height="' + H + '" fill="url(#cg)"/><circle cx="1090" cy="80" r="260" fill="#fff" fill-opacity=".06"/><circle cx="160" cy="700" r="220" fill="#fff" fill-opacity=".06"/>' +
+      '<rect x="24" y="24" width="1152" height="672" rx="30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>' +
+      put(I.tier(cls, L.tier, 250), 70, 70) + '<rect x="70" y="334" width="250" height="40" rx="20" fill="#fff" fill-opacity=".18"/><text x="195" y="362" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">' + esc(L.tierInfo.range.toUpperCase()) + '</text>' +
+      '<text x="70" y="418" font-size="14" font-weight="700" fill="#fff" fill-opacity=".7" font-family="system-ui,sans-serif" letter-spacing="2">LEAGUES</text>' + lg +
+      '<text x="380" y="124" font-size="26" fill="#fff" fill-opacity=".8" font-family="system-ui,sans-serif" letter-spacing="3">' + esc((C.n + ' · ' + L.title).toUpperCase()) + '</text>' +
+      '<text x="380" y="204" font-size="74" font-weight="700" fill="#fff">' + esc(nm) + '</text>' +
+      '<text x="380" y="252" font-size="30" fill="#fff" fill-opacity=".85" font-family="system-ui,sans-serif">@' + esc(m.username) + (worn ? '  ·  ' + esc(worn) : '') + '</text>' +
+      chip(380, 284, 'Lv ' + (m.level || L.level), m.xp == null ? 'level' : m.xp.toLocaleString() + ' XP') + chip(572, 284, dash(m.streak == null ? null : m.streak + (m.streak === 1 ? ' day' : ' days')), 'streak') +
+      chip(764, 284, st ? String(st.quizzes) : '–', 'quizzes') + chip(956, 284, st ? st.answered.toLocaleString() : '–', 'questions') +
+      chip(380, 392, st ? dur(st.secs) : '–', 'quiz time') + chip(572, 392, acc, 'accuracy') + chip(764, 392, dash(m.best_streak), 'best streak') + chip(956, 392, String(titles.length), 'of ' + ACH_ORDER.length + ' titles') +
+      '<text x="380" y="548" font-size="14" font-weight="700" fill="#fff" fill-opacity=".7" font-family="system-ui,sans-serif" letter-spacing="2">TITLES</text>' + (titles.length ? ti : '<text x="380" y="600" font-size="22" fill="#fff" fill-opacity=".7" font-family="system-ui,sans-serif">None yet</text>') +
+      (invite ? '<text x="70" y="650" font-size="24" fill="#fff" font-family="system-ui,sans-serif" font-weight="600">Study with me on Study Dashboards</text><text x="70" y="682" font-size="20" fill="#fff" fill-opacity=".8" font-family="system-ui,sans-serif">' + esc(invite.replace(/^https?:\/\//, '')) + '</text>' : '') + '</svg>';
   }
   function cardPNG(svg) {
     return new Promise(function (res, rej) {
       var img = new Image();
-      img.onload = function () { var c = document.createElement('canvas'); c.width = 1200; c.height = 630; c.getContext('2d').drawImage(img, 0, 0); c.toBlob(function (b) { b ? res(b) : rej(new Error('png')); }, 'image/png'); };
+      img.onload = function () { var c = document.createElement('canvas'); c.width = 1200; c.height = 720; c.getContext('2d').drawImage(img, 0, 0); c.toBlob(function (b) { b ? res(b) : rej(new Error('png')); }, 'image/png'); };
       img.onerror = function () { rej(new Error('png')); };
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     });
+  }
+
+
+  /* ---------- hover cards: any element with data-user="name" shows that person's card on hover, focus or tap ---------- */
+  var hcCache = {}, hcEl, hcT, hcFor;
+  function hcShow(el) {
+    var u = el.getAttribute('data-user'); if (!u || !state_signed()) return;
+    hcFor = el;
+    if (!hcEl) { hcEl = document.createElement('div'); hcEl.className = 'hc'; hcEl.setAttribute('role', 'dialog'); hcEl.hidden = true; document.body.appendChild(hcEl);
+      hcEl.addEventListener('mouseenter', function () { clearTimeout(hcT); }); hcEl.addEventListener('mouseleave', hcHide); }
+    var go = function (d) {
+      if (hcFor !== el) return;
+      hcEl.innerHTML = d ? '<div class="hc-card">' + cardSVG(d, '').replace('<svg ', '<svg class="hc-svg" ') + '</div>' + (d.relation === 'self' ? '' : d.stats ? '' : '<div class="hc-note">Friends see quiz stats too.</div>') : '<div class="hc-note">No card available.</div>';
+      hcEl.hidden = false;
+      var r = el.getBoundingClientRect(), w = Math.min(360, innerWidth - 16), x = Math.max(8, Math.min(r.left, innerWidth - w - 8)), h = hcEl.offsetHeight, y = r.bottom + 8;
+      if (y + h > innerHeight - 8 && r.top - h - 8 > 8) y = r.top - h - 8;
+      hcEl.style.cssText = 'left:' + x + 'px;top:' + Math.max(8, y) + 'px;width:' + w + 'px';
+    };
+    if (hcCache[u]) go(hcCache[u]); else { hcEl.innerHTML = '<div class="hc-note">Loading…</div>'; hcEl.hidden = false; hcEl.style.cssText = 'left:' + Math.max(8, el.getBoundingClientRect().left) + 'px;top:' + (el.getBoundingClientRect().bottom + 8) + 'px;width:200px';
+      rpc('social_card', { p_username: u }).then(function (d) { hcCache[u] = d || null; go(d); }, function () { go(null); }); }
+  }
+  function hcHide() { clearTimeout(hcT); hcT = setTimeout(function () { if (hcEl) hcEl.hidden = true; hcFor = null; }, 160); }
+  function state_signed() { var m = cached(); return !!(m && m.username) || memoSet && !!memo; }
+  function hcInit() {
+    var near = function (t) { return t && t.closest ? t.closest('[data-user]') : null; };
+    document.addEventListener('mouseover', function (e) { var el = near(e.target); if (el) { clearTimeout(hcT); hcT = setTimeout(function () { hcShow(el); }, 220); } });
+    document.addEventListener('mouseout', function (e) { if (near(e.target)) hcHide(); });
+    document.addEventListener('focusin', function (e) { var el = near(e.target); if (el) hcShow(el); });
+    document.addEventListener('focusout', function (e) { if (near(e.target)) hcHide(); });
+    document.addEventListener('click', function (e) { var el = near(e.target); if (el && matchMedia('(hover:none)').matches) { e.preventDefault(); hcShow(el); } else if (hcEl && !hcEl.contains(e.target)) { hcEl.hidden = true; } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hcEl) hcEl.hidden = true; });
+    document.addEventListener('hubattempt-pushed', function () { hcCache = {}; });
   }
 
   /* ---------- data ---------- */
@@ -113,6 +154,7 @@
     request: function (u) { return rpc('social_request', { p_username: u }); },
     respond: function (u, yes) { return rpc('social_respond', { p_username: u, p_accept: !!yes }); },
     remove: function (u) { return rpc('social_remove', { p_username: u }); },
+    card: function (u) { return rpc('social_card', { p_username: u }); },
     leagues: function () { return rpc('social_leagues', { p_tz: tz() }); },
     setClass: function (c) { return rpc('social_set_class', { p_class: c || null }).then(function () { return me(true); }); },
     setTitle: function (k) { return rpc('social_set_title', { p_key: k || null }).then(function () { return me(true); }); },
@@ -162,6 +204,6 @@
     if (!s.user) { memo = undefined; memoSet = false; try { localStorage.removeItem(CK); } catch (x) {} applyTheme('none'); paint(); return; }
     me(false);
   });
-  function start() { var c0 = cached(); if (c0 && c0.cls) applyTheme(c0.cls); paint(); if (w.HubAuth) { w.HubAuth.init().then(function () { if (document.querySelector('.nav-xp,#xp-card') || cached()) me(false); }); } }
+  function start() { hcInit(); var c0 = cached(); if (c0 && c0.cls) applyTheme(c0.cls); paint(); if (w.HubAuth) { w.HubAuth.init().then(function () { if (document.querySelector('.nav-xp,#xp-card') || cached()) me(false); }); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })(window);

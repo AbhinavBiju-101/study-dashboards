@@ -293,6 +293,7 @@ begin
     'today_xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('day', tz)),
     'week_xp',  (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('week', tz)),
     'month_xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('month', tz)),
+    'stats',    user_stats(me),
     'tiers',    (select coalesce(jsonb_object_agg(kind, tier), '{}'::jsonb) from league_state where user_id = me));
 end $$;
 
@@ -499,6 +500,34 @@ begin
   return coalesce(p_key, '');
 end $$;
 
+-- lifetime totals from the saved quiz attempts
+create or replace function public.user_stats(p_user uuid) returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
+  select jsonb_build_object('quizzes', count(*), 'answered', coalesce(sum(least(greatest(coalesce((data ->> 'answered')::int, 0), 0), 200)), 0),
+    'correct', coalesce(sum(least(greatest(coalesce((data ->> 'correct')::int, 0), 0), 200)), 0),
+    'secs', coalesce(sum(least(greatest(coalesce((data ->> 'secs')::numeric, 0), 0), 14400)), 0)::bigint,
+    'subjects', count(distinct subject)) from attempts where user_id = p_user $$;
+
+-- someone's profile card: friends (and you) get everything, others found by username get the basic card
+create or replace function public.social_card(p_username text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); u text := lower(trim(coalesce(p_username, ''))); t profiles%rowtype; f friendships%rowtype; rel text := 'none'; full_ boolean;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into t from profiles where username = u;
+  if not found then return null; end if;
+  if t.user_id = me then rel := 'self'; else
+    select * into f from friendships where least(requester, addressee) = least(me, t.user_id) and greatest(requester, addressee) = greatest(me, t.user_id);
+    if found then rel := case when f.status = 'accepted' then 'friend' when f.requester = me then 'pending_out' else 'pending_in' end;
+    elsif not t.discoverable then return null; end if;
+  end if;
+  full_ := rel in ('self', 'friend');
+  return jsonb_build_object('username', t.username, 'display_name', t.display_name, 'avatar', t.avatar, 'relation', rel, 'cls', t.cls, 'title_key', t.title_key,
+    'level', level_of(t.xp), 'xp', case when full_ then t.xp end, 'streak', case when full_ then t.streak end, 'best_streak', case when full_ then t.best_streak end,
+    'tiers', (select coalesce(jsonb_object_agg(kind, tier), '{}'::jsonb) from league_state where user_id = t.user_id),
+    'titles', (select coalesce(jsonb_agg(jsonb_build_object('k', key, 'at', at) order by at), '[]'::jsonb) from user_titles where user_id = t.user_id),
+    'stats', case when full_ then user_stats(t.user_id) end);
+end $$;
+
 create or replace function public.social_delete_me() returns text
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare me uuid := auth.uid();
@@ -520,7 +549,7 @@ declare f text;
 begin
   foreach f in array array['social_me(int)', 'social_create_profile(text,text,text,int,text)', 'social_update_profile(text,text,text,boolean,text)', 'social_backfill()',
     'social_friends()', 'social_find(text)', 'social_request(text)', 'social_respond(text,boolean)', 'social_remove(text)', 'social_leaderboard(text,int)',
-    'social_feed(int)', 'social_leagues(int)', 'social_set_class(text)', 'social_set_title(text)', 'social_last_award(text)', 'social_delete_me()'] loop
+    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_set_class(text)', 'social_set_title(text)', 'social_last_award(text)', 'social_delete_me()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
@@ -528,4 +557,5 @@ begin
   revoke all on function public.attempts_award() from public, anon, authenticated;
   revoke all on function public.settle_leagues(uuid, int, boolean) from public, anon, authenticated;
   revoke all on function public.grant_titles(uuid) from public, anon, authenticated;
+  revoke all on function public.user_stats(uuid) from public, anon, authenticated;
 end $$;
