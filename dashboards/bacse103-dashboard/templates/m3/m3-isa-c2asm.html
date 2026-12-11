@@ -1,0 +1,20 @@
+<p>A compiler turns C into the instructions of §4. The patterns below are LEGv8-style (variables f, g, h, i, j in X19 to X23); assembler spellings can vary slightly.</p>
+<figure>{% include 'figs/ifelse_fc.svg' %}<figcaption><b>Notice:</b> the compiler tests the opposite condition and branches away: B.NE jumps to Else, otherwise the then-part runs and B Exit skips the else-part.</figcaption></figure>
+<div class="box ex"><span class="label">WORKED EXAMPLE</span><b>if / else:</b> <code>if (i == j) f = g + h; else f = g − h;</code><pre>        SUBS  XZR, X22, X23   // i - j, set flags (compare)
+        B.NE  Else
+        ADD   X19, X20, X21   // f = g + h
+        B     Exit
+Else:   SUB   X19, X20, X21   // f = g - h
+Exit:</pre><b>Loop:</b> <code>for (i = 0; i &lt; n; i++) sum += a[i];</code> with X10 = base of a, X13 = n, X9 = i, X12 = sum, 8-byte elements:<pre>        ADD   X9, XZR, XZR    // i = 0
+        ADD   X12, XZR, XZR   // sum = 0
+Loop:   SUBS  XZR, X9, X13    // i - n
+        B.GE  Done
+        LSL   X14, X9, #3     // i * 8
+        ADD   X14, X14, X10   // &amp;a[i]
+        LDUR  X11, [X14, #0]
+        ADD   X12, X12, X11
+        ADDI  X9, X9, #1
+        B     Loop
+Done:</pre>For a = {3, 5, 7, 9}, n = 4: sum = <code>24</code>; instructions executed = 2 (set-up) + 4 iterations × 8 + 2 (final test) = <code>36</code> (simulated by code). Compare the ARM32 loop in Module 5, §3.4.</div>
+<div class="box why"><span class="label">WHY</span>Compilers invert the condition: to run the "then" part when i == j, the code <i>branches away</i> on NOT equal. Loop tests are at the top here; a test at the bottom saves one branch per iteration.</div>
+<div class="box mis"><span class="label">MISCONCEPTION</span>"SUBS alone makes the decision." It only sets the flags; a following conditional branch (B.NE, B.GE…) reads them. And the XZR destination means "discard the result", the same job as CMP in ARM32.</div>

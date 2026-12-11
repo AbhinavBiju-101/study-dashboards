@@ -1,0 +1,19 @@
+<svg class="fig" viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-way ANOVA with replication: total sum of squares split into A, B, A by B and error" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="twoway_ss-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="twoway_ss-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="780" height="220" fill="#fbf8f1"/>
+<rect x="40.00" y="50.00" width="145.95" height="54.00" rx="0" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="112.97" y="72.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="bold">fertiliser A</text>
+<text x="112.97" y="92.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal">193.4</text>
+<rect x="185.95" y="50.00" width="454.37" height="54.00" rx="0" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="413.13" y="72.00" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="bold">water B</text>
+<text x="413.13" y="92.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal">602.1</text>
+<rect x="640.31" y="50.00" width="74.56" height="54.00" rx="0" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.6" />
+<text x="677.59" y="72.00" font-size="12" text-anchor="middle" fill="#7a3e9d" font-weight="bold">A x B</text>
+<text x="677.59" y="92.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal">98.8</text>
+<rect x="714.87" y="50.00" width="25.13" height="54.00" rx="0" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="727.44" y="72.00" font-size="12" text-anchor="middle" fill="#2e7d4f" font-weight="bold"></text>
+<text x="727.44" y="92.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal"></text>
+<text x="727.40" y="146.00" font-size="12" text-anchor="end" fill="#2e7d4f" font-weight="bold">error 33.3</text>
+<text x="390.00" y="186.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal">df: A 1, B 2, A x B 2, error 12, total 17.  Each F is its mean square divided by the same MSE = 2.78.</text>
+<text x="390.00" y="208.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">Total 927.6 = 193.4 + 602.1 + 98.8 + 33.3.</text>
+</svg>

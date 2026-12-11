@@ -1,0 +1,158 @@
+<h2 id="m1-prob">1. Basic Probability</h2>
+<p>Everything in this course rests on one idea: <b>probability is a number that says how much of the "space of possibilities" an event takes up.</b>
+Section 1 builds that idea from three axioms, then asks how the number changes when you learn something (<i>conditional probability</i>), and finally how to run the logic backwards (<i>Bayes' theorem</i>).
+You will re-use all three later: conditional probabilities become <i>conditional distributions</i> in Section 3, and the base-rate logic of Bayes returns as the meaning of Type I and Type II errors in Module 3.</p>
+
+<h3 id="m1-prob-axioms">1.1 Axioms and probability spaces</h3>
+<h4>Intuition</h4>
+<p>Imagine all the things that could happen as a region of area&nbsp;1. An event is a piece of that region, and its probability is the area of the piece.
+The three axioms below simply say "areas are never negative", "the whole region has area 1" and "areas of non-overlapping pieces add". Every rule of probability is a consequence of that picture.</p>
+
+<h4>Vocabulary</h4>
+<div class="box def"><b class="t">Definition: experiment, sample space, event</b>
+<p>A <b>random experiment</b> is a process whose outcome cannot be predicted with certainty but whose possible outcomes are known. The <b>sample space</b> \(\Omega\) (also written \(S\)) is the set of all possible outcomes.
+An <b>event</b> is any subset \(A\subseteq\Omega\); we say \(A\) "occurs" if the outcome lies in \(A\).</p></div>
+<table class="t"><tr><th>Experiment</th><th>Sample space \(\Omega\)</th><th>Example event</th></tr>
+<tr><td>Roll one die</td><td>\(\{1,2,3,4,5,6\}\)</td><td>\(A=\{2,4,6\}\) (even)</td></tr>
+<tr><td>Roll two dice</td><td>36 ordered pairs \((i,j)\)</td><td>"sum is 7" = \(\{(1,6),(2,5),\dots,(6,1)\}\)</td></tr>
+<tr><td>Lifetime of a bulb (hours)</td><td>\([0,\infty)\) (continuous)</td><td>"lasts more than 1000 h" = \((1000,\infty)\)</td></tr></table>
+<p>Events are sets, so we combine them with set language. Figure 1.1 shows the four operations you will use constantly.</p>
+<figure id="fig-venn">{% include 'm1/fig/venn_ops.svg' %}
+<figcaption><b>Figure 1.1.</b> The rectangle is the sample space \(S\). Shaded: the union (A or B), the intersection (A and B), the complement (not A) and the difference (A but not B). Two events are <b>mutually exclusive</b> (disjoint) when \(A\cap B=\varnothing\): the circles do not touch.</figcaption></figure>
+
+<h4>The axioms</h4>
+<div class="box def"><b class="t">Definition: probability space and the three axioms</b>
+<p>A <b>probability space</b> is a triple \((\Omega,\mathcal F,P)\): the sample space, a collection \(\mathcal F\) of events we are allowed to ask about (for a finite \(\Omega\) this is simply all subsets; for continuous \(\Omega\) it contains the intervals and what you can build from them), and a function \(P\) assigning each event a number such that</p>
+<p><b>A1</b> (non-negativity) \(P(A)\ge 0\) for every event \(A\).<br>
+<b>A2</b> (normalisation) \(P(\Omega)=1\).<br>
+<b>A3</b> (additivity) if \(A_1,A_2,\dots\) are mutually exclusive, then \(P(A_1\cup A_2\cup\cdots)=P(A_1)+P(A_2)+\cdots\).</p></div>
+<p>When all \(N\) outcomes are equally likely (a fair die, a well-shuffled deck) the axioms force \(P(A)=|A|/N\): count the favourable outcomes and divide by the total.</p>
+
+<h4>Why the other rules follow</h4>
+<div class="box why"><b class="t">Why it works: the rules you actually use</b>
+<p><b>Complement rule.</b> \(A\) and \(A^c\) are mutually exclusive and \(A\cup A^c=\Omega\). By A3 and A2, \(P(A)+P(A^c)=P(\Omega)=1\), so \(P(A^c)=1-P(A)\). In particular \(P(\varnothing)=1-P(\Omega)=0\), and A1 with this gives \(0\le P(A)\le 1\).</p>
+<p><b>Addition rule.</b> Split \(A\cup B\) into two non-overlapping pieces: \(A\cup B=A\cup(B\setminus A)\). Also \(B=(A\cap B)\cup(B\setminus A)\), again non-overlapping. Apply A3 to both:
+\[P(A\cup B)=P(A)+P(B\setminus A),\qquad P(B)=P(A\cap B)+P(B\setminus A).\]
+Subtract the second equation from the first to eliminate \(P(B\setminus A)\):
+\[\boxed{P(A\cup B)=P(A)+P(B)-P(A\cap B)}\]
+The subtraction is there because the overlap was counted twice, once inside \(P(A)\) and once inside \(P(B)\) (look at the middle region of Figure 1.2).</p></div>
+
+<figure id="fig-incl">{% include 'm1/fig/incl_excl.svg' %}
+<figcaption><b>Figure 1.2.</b> A rack has two parts. The four regions are mutually exclusive and add to 1. \(P(A)\) is the <i>whole</i> left circle (0.03 + 0.01), so adding \(P(A)+P(B)\) counts the middle 0.01 twice.</figcaption></figure>
+
+<div class="box ex"><b class="t">Worked example: two-part failure</b>
+<p>Part 1 fails with probability 0.04, part 2 with probability 0.03, and both fail together with probability 0.01. Find the probability that <i>at least one</i> part fails, and that <i>neither</i> fails.</p>
+<p><b>At least one:</b> \(P(A\cup B)=0.04+0.03-0.01=0.06\).</p>
+<p><b>Neither:</b> "neither" is the complement of "at least one", so \(1-0.06=0.94\).</p>
+<p><b>Check:</b> the four regions of Figure 1.2 are 0.03 (A only), 0.01 (both), 0.02 (B only), 0.94 (neither); \(0.03+0.01+0.02+0.94=1.00\), and \(0.03+0.01+0.02=0.06\) agrees with the formula.</p></div>
+
+<h4>Counting for equally likely outcomes <span class="tag">extra: not named in the syllabus, but you need it</span></h4>
+<table class="t"><tr><th>Situation</th><th>Count</th></tr>
+<tr><td>Multiplication principle: a task has \(k\) steps with \(n_1,\dots,n_k\) choices</td><td>\(n_1n_2\cdots n_k\)</td></tr>
+<tr><td>Arrange \(k\) of \(n\) distinct items, order matters</td><td>\(\dfrac{n!}{(n-k)!}\)</td></tr>
+<tr><td>Choose \(k\) of \(n\), order does not matter</td><td>\(\binom nk=\dfrac{n!}{k!\,(n-k)!}\)</td></tr></table>
+
+<div class="box ex"><b class="t">Worked example: two dice</b>
+<p>Roll two fair dice. Let \(A\) = "sum is 7" and \(B\) = "at least one die shows a six". Find \(P(A\cup B)\). The 36 outcomes are equally likely (Figure 1.3, left panel).</p>
+<p>\(A\) has 6 cells, \(B\) has 11 cells (a row of 6 and a column of 6 sharing one cell), and \(A\cap B=\{(1,6),(6,1)\}\) has 2 cells. So
+\[P(A\cup B)=\frac{6}{36}+\frac{11}{36}-\frac{2}{36}=\frac{15}{36}=\frac{5}{12}.\]
+<b>Independent check by complement:</b> cells with no six: \(5\times5=25\). Among those, sum 7 happens at \((2,5),(3,4),(4,3),(5,2)\): 4 cells. So cells that are neither \(A\) nor \(B\) number \(25-4=21\), and \(1-\frac{21}{36}=\frac{15}{36}\). The two methods agree.</p></div>
+
+<figure id="fig-dice">{% include 'm1/fig/dice_grid.svg' %}
+<figcaption><b>Figure 1.3.</b> <b>Left:</b> the 36 equally likely outcomes; orange = A (sum 7), blue = B (a six appears), purple = both. <b>Right:</b> the same grid after you are told "B happened" (used in Section 1.2): only the 11 coloured cells remain possible, and 2 of them (stars) have sum 7.</figcaption></figure>
+
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"\(P(A\cup B)=P(A)+P(B)\)."</i> That is axiom A3, which needs \(A\) and \(B\) to be mutually exclusive. Otherwise you double-count the overlap (here \(6/36+11/36=17/36\) would be too large by exactly \(2/36\)).</p>
+<p><i>"Probability 0 means impossible."</i> True for a finite sample space, but not in general: for a continuous quantity every single value has probability 0 and yet some value occurs. This is explained in Section 2.3.</p></div>
+<p class="fwd">Next: if you are <i>told</i> that \(B\) happened, the right-hand panel of Figure 1.3 is the new sample space. Making that precise is conditional probability.</p>
+
+<h3 id="m1-prob-cond">1.2 Conditional probability, independence and total probability</h3>
+<h4>Intuition</h4>
+<p>Probabilities are not facts about the world; they describe <b>what you know</b>. A friend rolls two dice and says "at least one is a six". Now only the 11 blue cells in the right panel of Figure 1.3 are possible. What is the chance the sum is 7? Count: 2 of the 11 cells, so \(2/11\), compared with \(6/36=1/6\) before. New information shrank the sample space and the probability changed.</p>
+<div class="box def"><b class="t">Definition: conditional probability</b>
+<p>For events \(A,B\) with \(P(B)>0\),
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}.\]
+Read it as "the probability of \(A\) <i>given</i> \(B\)": the share of \(B\) that also lies in \(A\).</p></div>
+<div class="box why"><b class="t">Why it works</b>
+<p>Treat \(B\) as the new sample space. The part of \(A\) still possible is \(A\cap B\). Its probability under the old scale is \(P(A\cap B)\), but the new space only has old-scale size \(P(B)\), so to make the new space total 1 we divide by \(P(B)\). Check that this really is a probability: \(P(B\mid B)=P(B)/P(B)=1\), it is never negative, and mutually exclusive events inside \(B\) still add. So every rule from 1.1 holds unchanged for \(P(\cdot\mid B)\), for example \(P(A^c\mid B)=1-P(A\mid B)\).</p></div>
+<div class="box ex"><b class="t">Worked example: the dice, by formula</b>
+<p>\(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}=\dfrac{2/36}{11/36}=\dfrac{2}{11}\approx0.182\), matching the cell count. Note that the 36s cancel: for equally likely outcomes, conditioning is just counting inside \(B\).</p></div>
+
+<h4>Multiplication rule</h4>
+<p>Rearranging the definition gives \(P(A\cap B)=P(B)\,P(A\mid B)\): "the chance both happen is the chance of the first times the chance of the second given the first". It extends to chains: \(P(A_1\cap A_2\cap A_3)=P(A_1)\,P(A_2\mid A_1)\,P(A_3\mid A_1\cap A_2)\).</p>
+<div class="box ex"><b class="t">Worked example: sampling without replacement</b>
+<p>A box has 20 chips, 5 of them defective. Two are drawn without replacement. Find the probability both are defective.</p>
+<p>\(P(D_1\cap D_2)=P(D_1)\,P(D_2\mid D_1)=\dfrac{5}{20}\cdot\dfrac{4}{19}=\dfrac{20}{380}=\dfrac1{19}\). After the first defective chip is removed, 4 defectives remain among 19 chips: that is the conditional probability.</p>
+<p><b>Check by counting:</b> \(\binom52/\binom{20}2=10/190=1/19\). Same answer.</p></div>
+
+<h4>Independence</h4>
+<div class="box def"><b class="t">Definition: independent events</b>
+<p>\(A\) and \(B\) are <b>independent</b> if \(P(A\cap B)=P(A)\,P(B)\). When \(P(B)>0\) this is the same as \(P(A\mid B)=P(A)\): learning \(B\) does not change the probability of \(A\).</p></div>
+<div class="box ex"><b class="t">Worked example: a surprising independent pair</b>
+<p>Two dice: \(E\) = "first die is even", \(A\) = "sum is 7". \(P(E)=\tfrac12\), \(P(A)=\tfrac16\), and \(E\cap A=\{(2,5),(4,3),(6,1)\}\) so \(P(E\cap A)=\tfrac{3}{36}=\tfrac1{12}\). Since \(\tfrac12\cdot\tfrac16=\tfrac1{12}\), they <b>are</b> independent, even though the sum obviously depends on the first die. Whatever the first die shows, exactly one value of the second die makes the sum 7, so the chance stays \(1/6\).</p></div>
+<div class="box mis"><b class="t">Misconception 1: "independent" means "mutually exclusive"</b>
+<p>These are nearly opposites. If \(A\) and \(B\) are mutually exclusive and both have positive probability, then \(P(A\cap B)=0\neq P(A)P(B)\), so they are <b>dependent</b>: if \(A\) happens you know for certain that \(B\) did not. Exclusive is about <i>sets not overlapping</i>; independent is about <i>probabilities multiplying</i>.</p></div>
+<div class="box mis"><b class="t">Misconception 2: \(P(A\mid B)=P(B\mid A)\)</b>
+<p>They share the numerator \(P(A\cap B)\) but divide by different things. In the dice example \(P(A\mid B)=2/11\) but \(P(B\mid A)=2/6=1/3\). Mixing them up is the most common probability error in practice, and Bayes' theorem (1.3) is exactly the tool that converts one into the other.</p></div>
+
+<h4>Total probability</h4>
+<p>A <b>partition</b> of \(\Omega\) is a set of mutually exclusive events \(B_1,\dots,B_n\) that together cover \(\Omega\). Often \(P(A)\) is hard to find directly but easy within each piece.</p>
+<div class="box def"><b class="t">Definition: law of total probability</b>
+<p>\[P(A)=\sum_{i=1}^{n}P(A\mid B_i)\,P(B_i).\]</p></div>
+<div class="box why"><b class="t">Why it works</b>
+<p>\(A=(A\cap B_1)\cup\cdots\cup(A\cap B_n)\), and these pieces are mutually exclusive because the \(B_i\) are. Axiom A3 gives \(P(A)=\sum P(A\cap B_i)\), and the multiplication rule turns each term into \(P(A\mid B_i)P(B_i)\). In Figure 1.4 it is literally "add up the shaded rectangles".</p></div>
+<figure id="fig-total">{% include 'm1/fig/partition_total.svg' %}
+<figcaption><b>Figure 1.4.</b> Each supplier is a vertical strip whose <i>width</i> is its share of the chips. Inside each strip the shaded part is the defective fraction. Shaded <i>area</i> = P(B) × P(A | B). The shading heights are drawn ×10 so they are visible; the printed areas are the true values.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: three suppliers</b>
+<p>A factory buys chips from three suppliers: \(B_1\) supplies 50%, \(B_2\) 30%, \(B_3\) 20%. Their defect rates are 2%, 3% and 5%. A chip is picked at random; find \(P(\text{defective})\).</p>
+<p>\(P(A)=0.02(0.50)+0.03(0.30)+0.05(0.20)=0.010+0.009+0.010=0.029.\)</p>
+<p><b>Sanity check:</b> the answer must lie between the smallest and largest defect rate (2% and 5%), and it does. It is a weighted average of the rates, with the supplier shares as weights.</p></div>
+<p class="fwd">Notice that supplier 3 supplies only 20% of chips but contributes 0.010 out of 0.029 of the defects. If a chip turns out to be defective, which supplier is it most likely from? That reverses the conditional, and it is Bayes' theorem.</p>
+
+<h3 id="m1-prob-bayes">1.3 Bayes' theorem</h3>
+<h4>Intuition</h4>
+<p>Real problems give you <b>causes → effects</b> (a faulty machine triggers the alarm 95% of the time) but you observe an <b>effect</b> and want the <b>cause</b> (the alarm rang: is the machine faulty?). Bayes' theorem converts \(P(\text{effect}\mid\text{cause})\) into \(P(\text{cause}\mid\text{effect})\), and the thing it needs that people forget is how common each cause was in the first place (the <b>prior</b>).</p>
+<div class="box def"><b class="t">Definition: Bayes' theorem</b>
+<p>For a partition \(B_1,\dots,B_n\) with \(P(B_i)>0\) and an event \(A\) with \(P(A)>0\),
+\[P(B_i\mid A)=\frac{P(A\mid B_i)\,P(B_i)}{\sum_{j=1}^{n}P(A\mid B_j)\,P(B_j)}.\]
+Names: \(P(B_i)\) = prior, \(P(A\mid B_i)\) = likelihood, \(P(B_i\mid A)\) = posterior. The denominator is just \(P(A)\) from total probability.</p></div>
+<div class="box why"><b class="t">Why it works: two lines</b>
+<p>The multiplication rule gives \(P(A\cap B_i)\) in two ways: \(P(A\mid B_i)P(B_i)=P(B_i\mid A)P(A)\). Divide by \(P(A)\), then replace \(P(A)\) by the total-probability sum. That is the whole proof; the theorem is the multiplication rule read in the other direction.</p></div>
+
+<div class="box ex"><b class="t">Worked example 1: which supplier?</b>
+<p>Continuing the chip factory: the chip is defective. Posterior for each supplier, using \(P(A)=0.029\):</p>
+<table class="t"><tr><th>Supplier</th><th>Prior \(P(B_i)\)</th><th>\(P(A\mid B_i)P(B_i)\)</th><th>Posterior \(P(B_i\mid A)\)</th></tr>
+<tr><td>1</td><td>0.50</td><td>0.010</td><td>\(0.010/0.029=0.345\)</td></tr>
+<tr><td>2</td><td>0.30</td><td>0.009</td><td>\(0.009/0.029=0.310\)</td></tr>
+<tr><td>3</td><td>0.20</td><td>0.010</td><td>\(0.010/0.029=0.345\)</td></tr></table>
+<p><b>Check:</b> the posteriors add to \(0.345+0.310+0.345=1.000\) (exactly: \(10+9+10=29\) parts of 29). The evidence "defective" has pushed supplier 3 from a prior of 20% up to 34.5%, because it is the worst supplier; supplier 1 is just as likely because it supplies so much more.</p></div>
+
+<h4>The classic: a rare fault and an imperfect alarm</h4>
+<div class="box ex"><b class="t">Worked example 2: base rates</b>
+<p>1% of units on a line are faulty. A sensor raises an alarm for 95% of faulty units (<i>sensitivity</i>) but also falsely for 4% of good units (<i>false-alarm rate</i>). An alarm sounds. What is the probability the unit is really faulty?</p>
+<p>Let \(F\) = faulty, \(L\) = alarm. Given: \(P(F)=0.01\), \(P(L\mid F)=0.95\), \(P(L\mid F^c)=0.04\). By total probability, \(P(L)=0.95(0.01)+0.04(0.99)=0.0095+0.0396=0.0491\). Then
+\[P(F\mid L)=\frac{0.0095}{0.0491}\approx 0.193.\]
+<b>Only about 19%</b>, although the sensor catches 95% of faults.</p>
+<p><b>Check by counting 10,000 units:</b> 100 are faulty, of which 95 raise the alarm; 9,900 are good, of which 4% = 396 raise the alarm. Of the \(95+396=491\) alarms, 95 are real: \(95/491=0.193\). Same answer, with no formulas.</p></div>
+<figure id="fig-tree">{% include 'm1/fig/bayes_tree.svg' %}
+<figcaption><b>Figure 1.5.</b> Multiply along a path to get the probability of that whole path; the two paths ending in "Alarm" are the only ones that matter once an alarm has sounded, and Bayes' theorem is "the fault path divided by the sum of the two alarm paths".</figcaption></figure>
+<div class="box mis"><b class="t">Misconception (base-rate neglect)</b>
+<p><i>"The sensor is 95% accurate, so an alarm means a 95% chance of a fault."</i> The 95% is \(P(L\mid F)\); the question asks for \(P(F\mid L)\). Because faults are rare, the 396 false alarms from the huge good population swamp the 95 true ones. Whenever the cause is rare, even a good test gives mostly false positives. This same logic returns in Module 3: a "significant" test result can be wrong for the same reason (Type I errors among many true null hypotheses).</p></div>
+
+<h4>Updating again: evidence accumulates</h4>
+<p>The posterior can become the prior for the next piece of evidence. Suppose a second, independent alarm rings (independent <i>given</i> the true state of the unit). The new prior is \(0.193\), but it is simpler to redo the odds directly:
+\[P(F\mid L_1\cap L_2)=\frac{0.95^2(0.01)}{0.95^2(0.01)+0.04^2(0.99)}=\frac{0.009025}{0.010609}\approx0.851.\]</p>
+<figure id="fig-bars">{% include 'm1/fig/bayes_bars.svg' %}
+<figcaption><b>Figure 1.6.</b> The fraction of alarmed units that are truly faulty rises from the 1% prior to 19.3% after one alarm and 85.1% after two. Each independent alarm multiplies the odds in favour of "faulty" by the same factor \(0.95/0.04\approx24\).</figcaption></figure>
+<div class="box try"><b class="t">Try it</b>
+<p>Keep the same sensor but suppose 10% of units are faulty. Find \(P(F\mid L)\) before reading on. <i>Answer:</i> \(\dfrac{0.95(0.10)}{0.95(0.10)+0.04(0.90)}=\dfrac{0.095}{0.131}\approx0.725\). The same sensor is far more convincing when faults are common: the prior matters.</p></div>
+
+<h4>Section 1 summary</h4>
+<table class="t"><tr><th>Rule</th><th>Formula</th><th>Use it when</th></tr>
+<tr><td>Complement</td><td>\(P(A^c)=1-P(A)\)</td><td>"at least one" is easier as "none"</td></tr>
+<tr><td>Addition</td><td>\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)</td><td>"A or B", events may overlap</td></tr>
+<tr><td>Conditional</td><td>\(P(A\mid B)=P(A\cap B)/P(B)\)</td><td>you have extra information \(B\)</td></tr>
+<tr><td>Multiplication</td><td>\(P(A\cap B)=P(B)P(A\mid B)\)</td><td>"A and B", events in sequence</td></tr>
+<tr><td>Independence</td><td>\(P(A\cap B)=P(A)P(B)\)</td><td>one event gives no information about the other</td></tr>
+<tr><td>Total probability</td><td>\(P(A)=\sum P(A\mid B_i)P(B_i)\)</td><td>problem splits into cases (a partition)</td></tr>
+<tr><td>Bayes</td><td>\(P(B_i\mid A)=P(A\mid B_i)P(B_i)/P(A)\)</td><td>you know cause → effect, want effect → cause</td></tr></table>

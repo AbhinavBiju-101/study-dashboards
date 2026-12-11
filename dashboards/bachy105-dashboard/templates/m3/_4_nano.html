@@ -1,0 +1,144 @@
+<h2 id="m3-nano">4. Nanomaterials</h2>
+<p class="lead">Gold is yellow, inert and melts at 1064 °C. Make it into 15-nm particles and it is ruby red, can catalyse reactions, and melts far lower. Nothing changed in the atoms. What changed is <em>size</em>. At the nanoscale, a material’s properties stop being fixed constants and become <strong>design variables</strong>.</p>
+
+<h3 id="m3-nano-intro">4.1 Introduction: nanoscale, surface-to-volume ratio and classification</h3>
+<div class="box def"><p>A <strong>nanomaterial</strong> has at least one dimension between about <strong>1 and 100 nm</strong> (1 nm = 10⁻⁹ m). For scale: an atom ≈ 0.1–0.3 nm; DNA helix width ≈ 2 nm; a virus ≈ 100 nm; a red blood cell ≈ 7 000 nm; a human hair ≈ 80 000 nm.</p></div>
+<p>Richard Feynman’s 1959 talk “There’s plenty of room at the bottom” imagined engineering atom by atom. The tools came with the scanning tunnelling microscope (1981) and atomic-force microscope (1986), which could see and move single atoms.</p>
+<h4>Why does size change properties? Two reasons</h4>
+<ol><li><strong>Surface effects.</strong> As particles shrink, a growing share of the atoms sit on the surface, where they have fewer neighbours, are less tightly bound, and are chemically exposed. For a sphere (or cube) of size d, surface area/volume = 6/d.</li>
+<li><strong>Quantum effects.</strong> When the particle is comparable to the wavelength or “size” of its electrons, they are confined, like a wave in a box, and the energy levels become discrete and size-dependent (4.5).</li></ol>
+<figure>{% include "m3/fig_sav.svg" %}<figcaption>Gold spheres: fraction of atoms in the outermost atomic layer (atom diameter 0.288 nm). A 3 nm particle has about half its atoms exposed; a 1 µm particle, under 0.2 %.</figcaption></figure>
+<div class="tbl"><table><tr><th>Diameter d</th><th>Surface / volume = 6/d (m⁻¹)</th><th>Specific surface area of gold (m² g⁻¹)</th><th>Atoms at surface</th></tr>
+<tr><td>1 µm</td><td>6 × 10⁶</td><td>0.31</td><td>≈ 0.2 %</td></tr>
+<tr><td>100 nm</td><td>6 × 10⁷</td><td>3.1</td><td>≈ 1.7 %</td></tr>
+<tr><td>10 nm</td><td>6 × 10⁸</td><td>31</td><td>≈ 16 %</td></tr>
+<tr><td>3 nm</td><td>2 × 10⁹</td><td>≈ 100</td><td>≈ 47 %</td></tr></table></div>
+<div class="box ex"><p><strong>Specific surface area</strong> of a sphere: A/m = 6/(ρd). For gold (ρ = 19 300 kg m⁻³), d = 10 nm: 6/(19 300 × 10⁻⁸) = 3.1 × 10⁴ m² kg⁻¹ = <strong>31 m² g⁻¹</strong>. A gram of 10 nm gold has about a living-room-floor’s worth of exposed surface: 100 000 times more than a 1 mm bead (3 × 10⁻⁴ m² g⁻¹). A catalyst works only at its surface (Module 1, 5.3), so the same mass of metal as nanoparticles is vastly more active. This is why Pt <em>nanoparticles</em> on carbon coat fuel-cell electrodes (Module 2).</p></div>
+<h4>Classification by dimensionality</h4>
+<figure>
+<svg viewBox="0 0 700 200" role="img" aria-label="0D, 1D, 2D and 3D nanostructures">
+<g font-size="13" text-anchor="middle" font-weight="700"><text x="90" y="24">0D</text><text x="270" y="24">1D</text><text x="450" y="24">2D</text><text x="620" y="24">3D</text></g>
+<g fill="#c9a227" stroke="#8a6d17" stroke-width="2"><circle cx="60" cy="90" r="14"/><circle cx="95" cy="75" r="9"/><circle cx="110" cy="105" r="12"/><circle cx="75" cy="120" r="8"/></g>
+<g fill="none" stroke="#1f6f6b" stroke-width="7" stroke-linecap="round"><path d="M215,60 L300,125"/><path d="M230,45 L310,100" /><path d="M245,130 L325,130"/></g>
+<g fill="#cfd8e8" stroke="#445" stroke-width="2"><polygon points="395,115 495,115 520,80 420,80"/></g><text x="458" y="105" text-anchor="middle" font-size="11">one atom thick</text>
+<g fill="#b8c4d0" stroke="#445" stroke-width="1.5"><rect x="580" y="70" width="25" height="25"/><rect x="605" y="70" width="25" height="25"/><rect x="630" y="70" width="25" height="25"/><rect x="580" y="95" width="25" height="25"/><rect x="605" y="95" width="25" height="25"/><rect x="630" y="95" width="25" height="25"/></g>
+<g font-size="12" text-anchor="middle"><text x="85" y="155">all three dimensions nano</text><text x="85" y="170">quantum dots, nanoparticles,</text><text x="85" y="185">fullerene C₆₀</text>
+<text x="265" y="155">two dimensions nano</text><text x="265" y="170">nanowires, nanorods,</text><text x="265" y="185">carbon nanotubes</text>
+<text x="458" y="155">one dimension nano</text><text x="458" y="170">graphene, nanosheets,</text><text x="458" y="185">thin films</text>
+<text x="620" y="155">nano-structured bulk</text><text x="620" y="170">nanocrystalline solids,</text><text x="620" y="185">mesoporous TiO₂</text></g>
+</svg>
+<figcaption>Count the dimensions that are <em>not</em> nano: a quantum dot has none; a nanotube has one (its length); graphene has two.</figcaption></figure>
+<div class="tbl"><table><tr><th>Carbon nanostructure</th><th>Dimension</th><th>Key facts</th></tr>
+<tr><td>Fullerene C₆₀</td><td>0D</td><td>60 carbon atoms in a football shape; discovered 1985 (Kroto, Curl, Smalley; Nobel Prize 1996)</td></tr>
+<tr><td>Carbon nanotube (CNT)</td><td>1D</td><td>rolled graphene sheet, diameter ~1 nm (single-wall), length µm–cm; extraordinary tensile strength (tens of GPa), semiconducting or metallic depending on how it is rolled; observed by Iijima 1991</td></tr>
+<tr><td>Graphene</td><td>2D</td><td>a single atomic layer of sp² carbon (0.335 nm); isolated 2004 (Geim, Novoselov; Nobel Prize 2010); very high electron mobility and thermal conductivity (thousands of W m⁻¹ K⁻¹)</td></tr></table></div>
+<div class="box mis"><p><strong>“Nano just means small.”</strong> It means small enough that <em>properties change</em> relative to the bulk; a 1 µm particle is small but behaves like bulk. <strong>“The atoms of a nanoparticle are different.”</strong> Same atoms; different arrangement of surface and confinement.</p></div>
+
+<h3 id="m3-nano-topdown">4.2 Top-down synthesis</h3>
+<div class="box def"><p><strong>Top-down</strong> methods start with a bulk piece and make it smaller by cutting, grinding or etching, like carving a statue from marble. <strong>Bottom-up</strong> methods build up from atoms and molecules, like building with bricks (4.3).</p></div>
+<figure>
+<svg viewBox="0 0 700 220" role="img" aria-label="Top-down versus bottom-up approaches">
+<defs><marker id="t1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<text x="170" y="22" text-anchor="middle" font-size="14" font-weight="700">Top-down</text><text x="530" y="22" text-anchor="middle" font-size="14" font-weight="700">Bottom-up</text>
+<rect x="40" y="50" width="100" height="100" fill="#b8c4d0" stroke="#445" stroke-width="2"/><text x="90" y="105" text-anchor="middle" font-size="12">bulk solid</text>
+<path d="M150,100 H200" stroke="#333" stroke-width="3" marker-end="url(#t1)"/><text x="175" y="88" text-anchor="middle" font-size="11">mill, etch</text>
+<g fill="#b8c4d0" stroke="#445" stroke-width="1.5"><rect x="215" y="85" width="16" height="16"/><rect x="240" y="95" width="12" height="12"/><rect x="262" y="82" width="14" height="14"/><rect x="226" y="115" width="10" height="10"/><rect x="250" y="120" width="14" height="14"/></g>
+<text x="245" y="160" text-anchor="middle" font-size="12">nanoparticles</text>
+<g fill="#c9a227" stroke="#8a6d17"><circle cx="400" cy="90" r="5"/><circle cx="415" cy="110" r="5"/><circle cx="395" cy="125" r="5"/><circle cx="425" cy="85" r="5"/><circle cx="440" cy="120" r="5"/></g><text x="415" y="160" text-anchor="middle" font-size="12">atoms / ions / molecules</text>
+<path d="M455,105 H505" stroke="#333" stroke-width="3" marker-end="url(#t1)"/><text x="480" y="93" text-anchor="middle" font-size="11">nucleate, grow</text>
+<g fill="#c9a227" stroke="#8a6d17" stroke-width="2"><circle cx="560" cy="100" r="22"/><circle cx="610" cy="110" r="14"/><circle cx="590" cy="75" r="10"/></g><text x="585" y="160" text-anchor="middle" font-size="12">nanoparticles</text>
+<text x="170" y="195" text-anchor="middle" font-size="12" fill="#555">+ scalable, patterned  − defects, wide size spread</text><text x="530" y="195" text-anchor="middle" font-size="12" fill="#555">+ uniform, tunable  − scale-up and purification</text>
+</svg>
+<figcaption>Two routes to the same size scale, with opposite strengths.</figcaption></figure>
+<div class="tbl"><table><tr><th>Method</th><th>How it works</th><th>Typical result</th></tr>
+<tr><td><strong>Ball milling</strong></td><td>hard balls (steel, ZrO₂, WC) in a rotating or planetary jar crush and fracture powder by repeated impact</td><td>10–100 nm powders, alloys, “mechanical alloying”</td></tr>
+<tr><td><strong>Photolithography</strong></td><td>light through a mask exposes a photoresist on a wafer; developed pattern protects the surface during etching</td><td>chip features down to ≈ 5–20 nm with deep- and extreme-UV</td></tr>
+<tr><td><strong>Electron-beam lithography</strong></td><td>a focused electron beam writes the pattern directly</td><td>&lt; 10 nm features, slow, for masks and research</td></tr>
+<tr><td><strong>Etching</strong> (wet, dry/plasma, RIE)</td><td>removes unprotected material chemically or with ions</td><td>nanowires, pillars, trenches</td></tr>
+<tr><td><strong>Laser ablation</strong></td><td>a pulsed laser vaporises a target (often under liquid), the plume condenses into particles</td><td>clean, surfactant-free NPs (Au, Ag, oxides)</td></tr>
+<tr><td>Sputtering / arc discharge</td><td>energetic ions or an arc eject atoms from a target</td><td>films, clusters, CNTs (arc)</td></tr></table></div>
+<div class="box ex"><p><strong>How small can lithography go?</strong> The smallest printable feature is about CD = k₁λ/NA. Deep-UV immersion: λ = 193 nm, NA = 1.35, k₁ ≈ 0.3: CD = 0.3 × 193/1.35 ≈ <strong>43 nm</strong> in one exposure. Extreme-UV: λ = 13.5 nm, NA = 0.33, k₁ ≈ 0.4: CD ≈ 0.4 × 13.5/0.33 ≈ <strong>16 nm</strong>. Shorter wavelength → smaller features, the whole reason chipmakers moved to ever shorter light.</p></div>
+<p><strong>Strengths:</strong> precise positioning and patterns (the basis of all microchips), scalable. <strong>Limits:</strong> imperfect surfaces and crystal defects from the cutting, contamination from the milling media, broad size distribution, wasted material and high energy cost at the smallest scales.</p>
+<div class="box mis"><p><strong>“Top-down is old-fashioned, bottom-up is the future.”</strong> Every transistor in your phone was made top-down. The two are complementary: bottom-up makes uniform particles cheaply; top-down puts them exactly where you want them.</p></div>
+
+<h3 id="m3-nano-bottomup">4.3 Bottom-up synthesis</h3>
+<p>Bottom-up synthesis assembles nanoparticles from molecular precursors, mostly <em>in solution</em> in chemistry labs. The general picture, due to LaMer, has three steps:</p>
+<ol><li><strong>Generation</strong> of the building-block atoms (e.g. Au³⁺ + 3e⁻ → Au⁰ by a reducing agent) until their concentration exceeds a critical supersaturation.</li>
+<li><strong>Burst nucleation:</strong> tiny nuclei form together in a short time, consuming the supersaturation.</li>
+<li><strong>Growth</strong> by deposition of the remaining atoms, which stops when the precursor runs out or when a <strong>capping agent</strong> (citrate, PVP, thiols, CTAB) binds to the surface, preventing aggregation and fixing size.</li></ol>
+<p>Short, simultaneous nucleation gives a narrow size distribution; many nuclei means smaller final particles (same total material shared among more particles). This is rate control, so Module 1 (Arrhenius, concentration dependence) applies: faster reduction at higher T gives more nuclei and smaller particles.</p>
+<div class="tbl"><table><tr><th>Method</th><th>Chemistry</th><th>Example</th></tr>
+<tr><td><strong>Chemical reduction</strong></td><td>metal ion reduced to atoms by a reductant in presence of a capping agent</td><td>Turkevich: boiling HAuCl₄ + sodium citrate → 15–20 nm Au, ruby red. Ag⁺ reduced to Ag⁰ by borohydride (Ag⁺/Ag E° = +0.80 V; BH₄⁻ is a far stronger reductant, Module 2): yellow Ag NPs, plasmon ≈ 400 nm</td></tr>
+<tr><td><strong>Sol–gel</strong></td><td>metal alkoxide hydrolyses, then condenses to a network: M(OR)₄ + 4H₂O → M(OH)₄ + 4ROH; M–OH + HO–M → M–O–M + H₂O; gel dried and calcined</td><td>TiO₂ from titanium isopropoxide, calcined ≈ 450 °C to anatase: the nanoporous film of the DSSC (Module 2, 4.3)</td></tr>
+<tr><td><strong>Co-precipitation</strong></td><td>mixing salts and raising pH precipitates an insoluble product</td><td>Fe₃O₄: Fe²⁺ + 2Fe³⁺ + 8OH⁻ → Fe₃O₄ + 4H₂O (magnetic NPs, Module 3 section 2)</td></tr>
+<tr><td><strong>Hydrothermal / solvothermal</strong></td><td>reaction in a sealed autoclave at 120–250 °C and high pressure</td><td>crystalline ZnO nanorods, TiO₂ nanotubes</td></tr>
+<tr><td><strong>Chemical vapour deposition (CVD)</strong></td><td>gaseous precursor decomposes on a hot surface</td><td>CNTs from C₂H₂ over Fe/Ni nanoparticle catalysts at 700–900 °C; graphene on Cu foil from CH₄</td></tr>
+<tr><td><strong>Self-assembly</strong></td><td>molecules spontaneously organise (hydrophobic effect, Au–S bonds, block copolymers)</td><td>thiol monolayers on gold; micelles; DNA origami</td></tr>
+<tr><td><strong>Green synthesis</strong></td><td>plant extracts or microbes provide the reductant/capping agent</td><td>Ag and Au NPs from leaf extracts</td></tr></table></div>
+<div class="box ex"><p><strong>How many particles in a gold sol?</strong> Prepare 100 mL of 0.25 mM HAuCl₄ and reduce it completely. Gold mass = 2.5 × 10⁻⁵ mol × 197 g mol⁻¹ = 4.9 mg. One 15 nm sphere: V = (π/6)(15 × 10⁻⁹)³ = 1.77 × 10⁻²⁴ m³, mass = 1.77 × 10⁻²⁴ × 19 300 = 3.4 × 10⁻²⁰ kg. Number of particles = 4.9 × 10⁻⁶ kg/3.4 × 10⁻²⁰ kg ≈ <strong>1.4 × 10¹⁴</strong> in a 100 mL flask. Huge numbers like these are why a tiny quantity of gold stains the whole solution red.</p></div>
+<div class="tbl"><table><tr><th></th><th>Top-down</th><th>Bottom-up</th></tr>
+<tr><td>Starting point</td><td>bulk solid</td><td>atoms, ions, molecules</td></tr>
+<tr><td>Size/shape control</td><td>good for patterns, poor for uniformity</td><td>good uniformity, tunable shapes</td></tr>
+<tr><td>Crystal quality</td><td>surface defects from cutting</td><td>fewer defects</td></tr>
+<tr><td>Typical use</td><td>microchips, MEMS, powders</td><td>colloids, catalysts, QDs, battery and solar materials</td></tr>
+<tr><td>Cost/scale</td><td>energy-intensive at small scale</td><td>cheap in solution, harder to purify</td></tr></table></div>
+<div class="box mis"><p><strong>“Adding more reducing agent always gives smaller particles.”</strong> Usually it does (more nuclei) up to a point; but too little capping agent lets particles aggregate, and a different reductant (strong NaBH₄ vs weak citrate) changes the size by an order of magnitude. Size is set by <em>rate of nucleation vs rate of growth</em>.</p></div>
+
+<h3 id="m3-nano-gold">4.4 Bulk versus nano: the case of gold</h3>
+<div class="tbl"><table><tr><th>Property</th><th>Bulk gold</th><th>Gold nanoparticles</th></tr>
+<tr><td>Colour</td><td>yellow (reflects, absorbs blue)</td><td>ruby red for ~10–30 nm spheres; purple/blue when aggregated; rods any colour from red to near-IR</td></tr>
+<tr><td>Melting point</td><td>1064 °C (1337 K)</td><td>falls with size; for particles of a few nm it is several hundred kelvin lower</td></tr>
+<tr><td>Chemical reactivity</td><td>very inert (a “noble” metal: E°(Au³⁺/Au) = +1.50 V)</td><td>active catalyst: CO oxidises on 3 nm Au on TiO₂ or Fe₂O₃ even near −70 °C (Haruta, 1980s)</td></tr>
+<tr><td>Surface fraction</td><td>~0.0001 %</td><td>tens of % (4.1)</td></tr>
+<tr><td>Electronic structure</td><td>continuous bands</td><td>discrete levels below ~2 nm</td></tr>
+<tr><td>Uses</td><td>jewellery, electrical contacts</td><td>diagnostics, therapy, catalysis, sensing, coloured glass</td></tr></table></div>
+<h4>Why red? Surface plasmon resonance (SPR)</h4>
+<p>The electric field of light makes the conduction-electron cloud of a metal nanoparticle slosh back and forth against the fixed positive ions. The sloshing has a natural frequency that depends on the metal, the particle size and shape, and the surrounding medium. At that frequency absorption (and scattering) is huge: for 15 nm Au spheres, at about <strong>520 nm</strong> (green). Removing green from white light leaves the transmitted colour red.</p>
+<div class="box ex"><p><strong>Reading a colour.</strong> λ<sub>max</sub> ≈ 520 nm for 15 nm spheres; ≈ 530–540 nm for 50 nm; ≈ 570–580 nm for 100 nm (approximate): bigger particles absorb at longer wavelength, shifting the colour from red to purple. When citrate-capped particles are destabilised by salt they clump, their plasmons couple, and the colour shifts from red to <strong>blue</strong>: a naked-eye test for aggregation (and the basis of many colorimetric sensors, including heavy-metal detection kits). Gold <em>nanorods</em> have two resonances; the long-axis one (600–1000+ nm) tunes with the aspect ratio, reaching the near-infrared “biological window” used for photothermal therapy.</p></div>
+<ul><li><strong>Ancient examples:</strong> the 4th-century Roman <em>Lycurgus cup</em> looks green in reflected light and red in transmitted light, due to Au–Ag nanoparticles in the glass; red stained-glass windows use colloidal gold.</li>
+<li><strong>Everyday example:</strong> in a lateral-flow pregnancy test, the red line is a band of gold-nanoparticle–antibody conjugates captured at the test line.</li>
+<li><strong>Silver</strong>: Ag NPs are yellow (plasmon ≈ 400 nm), antibacterial (Ag⁺ release), and form in your lab experiment from AgNO₃ and a reductant. <strong>Cu₂O</strong> NPs change colour with size (your lab experiment) because their absorption edge shifts with confinement and scattering.</li></ul>
+<div class="box mis"><p><strong>“Gold nanoparticles are yellow, just smaller.”</strong> The colour comes from a collective electronic resonance, absent in bulk. <strong>“Because gold is inert, its nanoparticles must be too.”</strong> Nano-gold is a famous exception: a once “useless” catalyst became one of the most active for low-temperature CO oxidation.</p></div>
+
+<h3 id="m3-nano-qd">4.5 Quantum dots</h3>
+<div class="box def"><p>A <strong>quantum dot (QD)</strong> is a semiconductor nanocrystal, typically 2–10 nm, so small that its electrons and holes are <strong>confined</strong> in all three dimensions. Its energy levels become discrete (“artificial atoms”) and its band gap depends on its size.</p></div>
+<h4>The idea: a particle in a box</h4>
+<p>Confine an electron to a one-dimensional box of length L. Its allowed energies are E<sub>n</sub> = n²h²/(8m<sub>e</sub>L²) (n = 1, 2, 3 …): <em>the smaller the box, the larger the spacing</em> (∝ 1/L²).</p>
+<div class="box ex"><p>Electron in a 2.0 nm box: E₁ = (6.626 × 10⁻³⁴)²/(8 × 9.109 × 10⁻³¹ × (2.0 × 10⁻⁹)²) = 1.5 × 10⁻²⁰ J = <strong>0.094 eV</strong>. Halving L to 1.0 nm gives <strong>0.376 eV</strong> (×4). Compared with kT = 0.026 eV at room temperature, the confinement energy is large, which is why the effects are visible without cooling.</p></div>
+<p>The same happens to the band gap. Confinement matters when the dot is smaller than the <strong>exciton Bohr radius</strong> (the natural separation of an electron–hole pair; CdSe ≈ 5.6 nm, CdS ≈ 3 nm, PbS ≈ 18 nm, Si ≈ 4 nm). In the simple effective-mass model (Brus):</p>
+<div class="eq">E<sub>g</sub>(R) ≈ E<sub>g,bulk</sub> + ħ²π²/(2μR²) − 1.8e²/(4πεε₀R) &nbsp;&nbsp; (1/μ = 1/m<sub>e</sub>* + 1/m<sub>h</sub>*)</div>
+<p>The second term (confinement, ∝ 1/R²) raises E<sub>g</sub>; the third (electron–hole attraction, ∝ 1/R) lowers it slightly. Confinement wins at small R.</p>
+<figure>{% include "m3/fig_qd.svg" %}<figcaption>CdSe dots from this simple model (E<sub>g,bulk</sub> = 1.74 eV, m<sub>e</sub>* = 0.13, m<sub>h</sub>* = 0.45, ε = 10). The model overestimates the gap for the very smallest dots; real measured CdSe emission runs from about 450–500 nm (≈ 2 nm dots) to 630–650 nm (≈ 6–8 nm dots).</figcaption></figure>
+<div class="box ex"><p><strong>Compute.</strong> μ = (1/0.13 + 1/0.45)⁻¹ = 0.101 m₀. For a 6 nm dot (R = 3 nm): confinement term = ħ²π²/(2μR²) = 0.41 eV; Coulomb term = 0.09 eV. E<sub>g</sub> = 1.74 + 0.41 − 0.09 = <strong>2.07 eV</strong> → λ = 1240/2.07 = <strong>600 nm</strong> (orange). For 4 nm (R = 2): 1.74 + 0.93 − 0.13 = 2.54 eV → <strong>488 nm</strong> (blue-green). Bulk CdSe (1.74 eV): <strong>713 nm</strong>. Same compound, same bonds; only the size changes the colour: <em>one material, a whole rainbow</em>.</p></div>
+<h4>Why quantum dots matter</h4>
+<ul>
+<li><strong>Tunable colour</strong> by size (not by chemistry), with narrow emission (full width ≈ 20–30 nm) and high brightness. In displays (QD-enhanced LED TVs, “QLED”), blue LEDs excite green and red dots to give a wide, pure colour gamut.</li>
+<li><strong>Bio-imaging:</strong> stable fluorescent labels, many colours from one excitation.</li>
+<li><strong>Solar cells:</strong> QDs as tunable absorbers, a relative of the dye-sensitised cell (Module 2, 4.3); and some can generate more than one exciton per photon.</li>
+<li><strong>LEDs, lasers, photodetectors, single-photon sources.</strong></li></ul>
+<p><strong>Core–shell structure.</strong> Dangling bonds on the surface trap carriers and quench the light. Growing a wider-gap shell (CdSe core in a ZnS shell) passivates the surface and boosts brightness, just as a nitride coating passivates silicon in a solar cell (Module 2, 4.5).</p>
+<p><strong>Recognition.</strong> The 2023 Nobel Prize in Chemistry went to Bawendi, Brus and Ekimov for the discovery and synthesis of quantum dots.</p>
+<p><strong>Concerns.</strong> CdSe and PbS contain toxic heavy metals, so research and regulation push toward InP, carbon dots, silicon dots and perovskite (CsPbX₃) dots.</p>
+<div class="box mis"><p><strong>“Smaller dots emit longer wavelengths.”</strong> Smaller dots have <em>larger</em> gaps and so emit <em>shorter</em> wavelengths (bluer). <strong>“Quantum dots are a different material.”</strong> They are ordinary semiconductors; only the size is new. <strong>“Any tiny crystal is a quantum dot.”</strong> It must be smaller than the exciton Bohr radius of that material; a 10 nm CdSe crystal behaves almost like bulk.</p></div>
+
+<h3 id="m3-nano-char">4.6 Characterisation, hazards and applications <span class="pill">extra</span></h3>
+<div class="tbl"><table><tr><th>Technique</th><th>Tells you</th></tr>
+<tr><td>UV–Visible spectroscopy</td><td>plasmon peak (Au, Ag), band-gap edge (QDs, TiO₂, ZnO): see Module 4</td></tr>
+<tr><td>Powder XRD</td><td>crystal structure; crystallite size from peak width (Scherrer): see Module 4</td></tr>
+<tr><td>TEM / SEM</td><td>direct images: size, shape, lattice fringes (TEM resolves ≈ 0.1 nm)</td></tr>
+<tr><td>AFM / STM</td><td>surface topography; single atoms; mechanical properties</td></tr>
+<tr><td>DLS and zeta potential</td><td>size in solution; surface charge (|ζ| &gt; 30 mV usually means a stable colloid)</td></tr>
+<tr><td>BET (N₂ adsorption)</td><td>specific surface area, porosity</td></tr>
+<tr><td>Raman</td><td>CNT and graphene quality (G and D bands)</td></tr></table></div>
+<div class="box ex"><p><strong>Preview of Module 4: Scherrer equation.</strong> D = Kλ/(β cos θ), with K ≈ 0.9. For Cu Kα (λ = 0.15406 nm) a peak at 2θ = 38.2° with FWHM β = 0.50° (= 0.00873 rad): D = 0.9 × 0.15406/(0.00873 × cos 19.1°) = 0.1387/(0.00873 × 0.945) = <strong>16.8 nm</strong> crystallite size. Broad XRD peaks mean small crystals.</p></div>
+<h4>Hazards and responsible use</h4>
+<p>Nanoparticles can enter the body through lungs, skin and gut, cross membranes bulk particles cannot, and generate reactive oxygen species; their large surface area makes them more bio-active than the same mass of bulk. Toxicity depends on size, shape, surface coating and dissolution (Ag⁺, Cd²⁺). Precautions: handle powders in a fume hood or glove box, prefer suspensions to dry powders, wear protective equipment, and dispose of waste as hazardous. <em>The properties that make nanomaterials useful are the ones that make them need care.</em></p>
+<h4>Applications at a glance</h4>
+<div class="tbl"><table><tr><th>Area</th><th>Nanomaterial</th><th>Role</th></tr>
+<tr><td>Energy (Module 2)</td><td>nano-TiO₂ (DSSC), nano-Si and LiFePO₄ (batteries), Pt nanoparticles (fuel cells), perovskite and QD absorbers</td><td>large surface area, short ion paths, tunable gaps</td></tr>
+<tr><td>Medicine</td><td>Au NPs, liposomes, QDs, iron-oxide NPs</td><td>drug delivery, imaging, photothermal therapy, MRI contrast</td></tr>
+<tr><td>Electronics</td><td>CNT, graphene, QDs, nanowires</td><td>transistors, flexible conductors, displays</td></tr>
+<tr><td>Catalysis</td><td>Pt, Pd, Au NPs; zeolites</td><td>high surface area (Module 1, 5.3)</td></tr>
+<tr><td>Environment</td><td>hydroxyapatite, TiO₂, nano-zero-valent iron</td><td>heavy-metal removal (your lab), photocatalytic water treatment</td></tr>
+<tr><td>Consumer</td><td>ZnO/TiO₂ in sunscreen, Ag in textiles, silica in tyres</td><td>transparent UV blocking; antibacterial; reinforcement</td></tr></table></div>
+<div class="box mis"><p><strong>“Nanotechnology is all risk (or all benefit).”</strong> Each material needs its own assessment. <strong>“Nanoparticles in sunscreen are invisible, so they must be absorbed.”</strong> Studies of intact skin find the particles mostly remain on the surface layer, but evidence differs by material and conditions: a reminder to check the data rather than assume.</p></div>

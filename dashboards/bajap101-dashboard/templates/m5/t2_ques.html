@@ -1,0 +1,161 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m5-ques') %}
+
+{% call mac.sub('m5-ques-classify') %}
+<p>You have already met a handful of question words across the modules (なんじ, いくら, どこ, だれ). This is the moment to see them as <b>one system</b>. Every Japanese question word asks about one kind of missing information, and there are only eight kinds.</p>
+{% call mac.box('def') %}
+<p>A <b>question word</b> (ぎもんし) stands in the place of the information you do not know. Classify it by <b>what it asks</b>: <b>person</b> (だれ), <b>thing</b> (なに), <b>choice</b> (どれ), <b>place</b> (どこ), <b>time</b> (いつ), <b>number</b> (いくつ, いくら), <b>reason</b> (どうして), <b>manner</b> (どう, どんな). Notice that nearly all of them begin with <b>な</b> or <b>ど</b> or <b>い</b>: this is a quick sound clue.</p>
+{% endcall %}
+{% call mac.fig('The eight families of question words, grouped by what they ask.') %}
+<svg viewBox="0 0 720 330" role="img" aria-label="Eight categories of question words">
+  <g class="jpt" text-anchor="middle">
+    {% for c in c5.categories %}
+    {% set x = 10 + (loop.index0 % 4) * 177 %}{% set y = 10 + (loop.index0 // 4) * 160 %}
+    {% set col = ['#fbe8e5','#fff3d9','#e7f4ea','#e8eefb','#f1e4e1','#fff3d9','#e8eefb','#e7f4ea'][loop.index0] %}
+    <rect x="{{ x }}" y="{{ y }}" width="170" height="150" rx="12" fill="{{ col }}" stroke="#6b645a" stroke-width="2"/>
+    <text x="{{ x + 85 }}" y="{{ y + 24 }}" font-size="14" fill="#2a2622" font-family="sans-serif" font-weight="700">{{ c.cat }}</text>
+    <text x="{{ x + 85 }}" y="{{ y + 40 }}" font-size="11" fill="#6b645a" font-family="sans-serif">{{ c.en }}</text>
+    {% for w in c.words.split(' · ') %}<text x="{{ x + 85 }}" y="{{ y + 68 + loop.index0 * 22 }}" font-size="{{ 16 if w|length < 6 else 14 }}">{{ w }}</text>{% endfor %}
+    {% endfor %}
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Question word</th><th>Romaji</th><th>Asks</th><th>Meaning</th><th>Example</th><th>Romaji</th><th>Meaning</th></tr>
+{% for q in c5.qwords %}<tr><td class="k"><span class="say" data-say="{{ q.kana.split(' / ')[0] }}">{{ q.kana }}</span></td><td>{{ q.romaji }}</td><td>{{ q.cat }}</td><td>{{ q.en }}</td><td class="k"><span class="say" data-say="{{ q.ex }}">{{ q.ex }}</span></td><td>{{ q.ex_r }}</td><td>{{ q.ex_en }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Classify five question words.</b> だれ, いつ, どこ, いくら and どうして.</p>
+<ol>
+<li>だれ → asks for a <b>person</b>.</li>
+<li>いつ → a <b>time</b>. どこ → a <b>place</b>.</li>
+<li>いくら → a <b>number</b> (a price). どうして → a <b>reason</b>.</li>
+</ol>
+<p>Check: if you can ask “who, when, where, how much, why”, you can classify the rest: なに is “thing”, どれ “choice”, どう “manner”.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Every question word starts with ど.”</b> Only the choice set (どれ, どの, どちら), place (どこ), manner (どう, どんな) and reason (どうして) do. Time (いつ), number (いくつ, いくら), person (だれ) and thing (なに) do not.</p>
+<p><b>“どれ, どの and どちら are all ‘which’, so one is enough.”</b> どれ = which thing, どの + noun = which N, どちら = which of two (or which way).</p>
+<p><b>“なんじ is a different word from なん.”</b> なんじ = なん + じ “how many o’clock”, the same なん as in なんですか; the counters (なんにん, なんさい, なんがつ) all start with the なん.</p>
+{% endcall %}
+<p class="next">Next: how to build a question (2.2).</p>
+{% endcall %}
+
+{% call mac.sub('m5-ques-pattern') %}
+<p>The good news about Japanese questions: <b>word order never changes</b>. You do not move anything to the front, add “do” or invert the verb. You swap the missing item for a question word and add か.</p>
+{% call mac.box('def') %}
+<p><b>Replace and ask:</b> (1) take the statement; (2) replace the item you want to know with the matching question word; (3) end with <b>か</b>. A question word is <b>not</b> followed by a separate “yes/no” particle; the か is enough.</p>
+{% endcall %}
+{% call mac.fig('Same sentence, one word swapped: the question word takes the place of the answer.') %}
+<svg viewBox="0 0 720 230" role="img" aria-label="Statement and question aligned with the swapped word highlighted">
+  <g class="jpt" text-anchor="middle">
+    <text x="360" y="22" font-size="13" fill="#6b645a" font-family="sans-serif">statement</text>
+    <rect x="30" y="35" width="200" height="56" rx="10" fill="#fffdf7" stroke="#6b645a" stroke-width="2"/><text x="130" y="70" font-size="20">あの ひとは</text>
+    <rect x="250" y="35" width="220" height="56" rx="10" fill="#e7f4ea" stroke="#3f8f55" stroke-width="3"/><text x="360" y="70" font-size="20">たなかさん</text>
+    <rect x="490" y="35" width="200" height="56" rx="10" fill="#fffdf7" stroke="#6b645a" stroke-width="2"/><text x="590" y="70" font-size="20">です。</text>
+    <path d="M360 95 V135" stroke="#c0392b" stroke-width="3"/><polygon points="350,130 370,130 360,146" fill="#c0392b"/><text x="450" y="124" font-size="13" fill="#c0392b" font-family="sans-serif">swap the answer for a question word</text>
+    <text x="360" y="170" font-size="13" fill="#6b645a" font-family="sans-serif">question</text>
+    <rect x="30" y="180" width="200" height="46" rx="10" fill="#fffdf7" stroke="#6b645a" stroke-width="2"/><text x="130" y="210" font-size="20">あの ひとは</text>
+    <rect x="250" y="180" width="220" height="46" rx="10" fill="#f1e4e1" stroke="#8a3c2e" stroke-width="3"/><text x="360" y="210" font-size="20">だれ</text>
+    <rect x="490" y="180" width="200" height="46" rx="10" fill="#fffdf7" stroke="#6b645a" stroke-width="2"/><text x="590" y="210" font-size="20">ですか。</text>
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Statement</th><th>Question</th><th>Swap</th><th>Meaning</th></tr>
+{% for p in c5.pairs %}<tr><td class="k"><span class="say" data-say="{{ p.s }}">{{ p.s }}</span><br><small>{{ p.s_r }}</small></td><td class="k"><span class="say" data-say="{{ p.q }}">{{ p.q }}</span><br><small>{{ p.q_r }}</small></td><td>{{ p.old }} → <b>{{ p.new }}</b></td><td>{{ p.en }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Turn a statement into a question about the time.</b> Statement: たんじょうびは しがつ ついたちです。 You want to know the date.</p>
+<ol>
+<li>The unknown is “しがつ ついたち” (April 1).</li>
+<li>The matching question word is <b>いつ</b> (when).</li>
+<li>Replace it and add か: たんじょうびは いつですか。</li>
+</ol>
+<p>Check: <span class="jp say" data-say="たんじょうびは いつですか。">たんじょうびは いつですか。</span> Nothing else moved.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Put the question word first, as English does.”</b> Keep the Japanese order: <i>あの ひとは だれですか</i>, not だれは あの ひとですか.</p>
+<p><b>“A question word needs a rising pitch or a question mark.”</b> Just か; the pitch rises slightly at the end, but the written question needs no extra mark.</p>
+<p><b>“Questions with question words also need a ‘yes/no’ answer.”</b> They do not (see 2.4). You fill the slot.</p>
+{% endcall %}
+<p class="next">Next: choosing between なん and なに, だれ and どなた (2.3).</p>
+{% endcall %}
+
+{% call mac.sub('m5-ques-nan') %}
+<p>“What” has two spoken forms, <b>なに</b> and <b>なん</b>, and you will hear both every day. The choice is about <b>the sound that follows</b>, not the meaning.</p>
+{% call mac.box('def') %}
+<p><b>なん</b> before <b>です, の</b> and <b>counters</b> (なんじ, なんにん, なんさい): <i>これは なんですか</i>. <b>なに</b> before most <b>particles</b> (を, が, に, も) and in compound words (なにいろ, なにじん): <i>なにを たべますか</i>. A practical rule: <b>if the next sound is a particle, use なに; before です / の / a counter, use なん</b>.</p>
+{% endcall %}
+{% call mac.fig('Which “what”? Look at what comes after it.') %}
+<svg viewBox="0 0 720 230" role="img" aria-label="Choosing nan or nani based on what follows">
+  <g class="jpt" text-anchor="middle">
+    <rect x="270" y="10" width="180" height="46" rx="23" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="360" y="39" font-size="16">What comes next?</text>
+    <path d="M310 56 L160 100 M410 56 L560 100" stroke="#2b3a67" stroke-width="2.5" fill="none"/>
+    <rect x="20" y="100" width="280" height="115" rx="12" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="160" y="130" font-size="22">なん</text><text x="160" y="158" font-size="14">です · の · なんじ · なんにん</text><text x="160" y="182" font-size="14">これは <tspan font-weight="700" fill="#c0392b">なん</tspan>ですか</text>
+    <rect x="420" y="100" width="280" height="115" rx="12" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="560" y="130" font-size="22">なに</text><text x="560" y="158" font-size="14">を · が · に · も · いろ · じん</text><text x="560" y="182" font-size="14"><tspan font-weight="700" fill="#c0392b">なに</tspan>を たべますか</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.sentences(c5.nan_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Pick なん or なに.</b> (a) ___を たべますか (b) これは ___ですか (c) ___いろが すきですか (d) ___じですか</p>
+<ol>
+<li>(a) a particle (を) follows → <b>なに</b>を たべますか。</li>
+<li>(b) です follows → これは <b>なん</b>ですか。</li>
+<li>(c) いろ follows (compound) → <b>なに</b>いろが すきですか。</li>
+<li>(d) a counter (じ) follows → <b>なん</b>じですか。</li>
+</ol>
+<p>Check: <span class="jp say" data-say="なにを たべますか。これは なんですか。なにいろが すきですか。なんじですか。">なにを たべますか。これは なんですか。なにいろが すきですか。なんじですか。</span></p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“なん and なに mean different things.”</b> They are two readings of the same word (何). Everyone understands both, but one fits better before certain sounds.</p>
+<p><b>“だれ and どなた are identical.”</b> どなた is the polite version of だれ and is used for people you do not know or must respect: どなたですか (“Who is it?”, at the door). With friends use だれ.</p>
+<p><b>“なにを is incorrect because it is long.”</b> なにを, なにが and なにも are all normal. The なん forms are shorter, not more correct.</p>
+{% endcall %}
+<p class="next">Next: how to answer (2.4).</p>
+{% endcall %}
+
+{% call mac.sub('m5-ques-answer') %}
+<p>Two kinds of question need two kinds of answer. Knowing which is which makes your reply natural from the first word.</p>
+{% call mac.box('def') %}
+<p>A <b>yes-no question</b> ends in か with no question word. Answer <b>はい</b> (yes) or <b>いいえ</b> (no) and repeat the verb or です. For noun questions, “yes” is <b>そうです</b> (“that’s right”) and “no” is <b>ちがいます</b> (“that’s wrong”) or <b>じゃ ありません</b>. A <b>question-word question</b> has no yes or no: put the answer in the slot, as in 2.2.</p>
+{% endcall %}
+{% call mac.fig('Pick the answer pattern by the question type.') %}
+<svg viewBox="0 0 720 240" role="img" aria-label="Answer patterns for yes-no and wh questions">
+  <g class="jpt" text-anchor="middle">
+    <rect x="240" y="10" width="240" height="46" rx="23" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="360" y="39" font-size="16">Is there a question word?</text>
+    <path d="M300 56 L160 100 M420 56 L560 100" stroke="#2b3a67" stroke-width="2.5" fill="none"/>
+    <text x="200" y="84" font-size="12" fill="#c0392b" font-family="sans-serif">no</text><text x="520" y="84" font-size="12" fill="#3f8f55" font-family="sans-serif">yes</text>
+    <rect x="20" y="100" width="280" height="125" rx="12" fill="#fbe8e5" stroke="#c0392b" stroke-width="2"/><text x="160" y="128" font-size="15">yes-no question</text><text x="160" y="160" font-size="20">はい、そうです。</text><text x="160" y="188" font-size="20">いいえ、ちがいます。</text><text x="160" y="212" font-size="11" fill="#6b645a" font-family="sans-serif">or repeat the verb (のみます)</text>
+    <rect x="420" y="100" width="280" height="125" rx="12" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="560" y="128" font-size="15">question word</text><text x="560" y="160" font-size="18">the answer in the slot</text><text x="560" y="188" font-size="13" fill="#6b645a" font-family="sans-serif">no はい or いいえ: fill the slot</text><text x="560" y="210" font-size="13" fill="#6b645a" font-family="sans-serif">たなかさんです · あそこです</text>
+  </g>
+</svg>
+{% endcall %}
+<h4>Yes-no questions</h4>
+<div class="tw"><table>
+<tr><th>Type</th><th>Question</th><th>Answer</th><th>Meaning</th></tr>
+{% for y in c5.yesno %}<tr><td>{{ y.label }}</td><td class="k"><span class="say" data-say="{{ y.q }}">{{ y.q }}</span><br><small>{{ y.q_r }}</small></td><td class="k"><span class="say" data-say="{{ y.a }}">{{ y.a }}</span><br><small>{{ y.a_r }}</small></td><td>{{ y.en }}</td></tr>{% endfor %}
+</table></div>
+<h4>Question-word questions</h4>
+<div class="tw"><table>
+<tr><th>Question word</th><th>Question</th><th>Answer</th><th>Meaning</th></tr>
+{% for y in c5.wh_answers %}<tr><td class="k">{{ y.w }}</td><td class="k"><span class="say" data-say="{{ y.q }}">{{ y.q }}</span><br><small>{{ y.q_r }}</small></td><td class="k"><span class="say" data-say="{{ y.a }}">{{ y.a }}</span><br><small>{{ y.a_r }}</small></td><td>{{ y.en }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Answer two questions.</b> (1) それは ほんですか (it is a notebook). (2) これは いくらですか (it costs 600 yen).</p>
+<ol>
+<li>(1) Yes-no question, answer is no: いいえ、ちがいます。ノートです。</li>
+<li>(2) Price question: ろっぴゃくえんです。 (no はい or いいえ)</li>
+</ol>
+<p>Check: <span class="jp say" data-say="いいえ、ちがいます。ノートです。ろっぴゃくえんです。">いいえ、ちがいます。ノートです。ろっぴゃくえんです。</span></p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Answer a noun question with はい、です.”</b> Say <b>はい、そうです</b>. はい、です is not natural.</p>
+<p><b>“ちがいます is rude.”</b> It is the standard polite “no” for nouns. Add a short correction after it (<i>ノートです</i>) and it sounds helpful, not harsh.</p>
+<p><b>“Answer 「なにを たべますか」 with はい.”</b> No yes-no answer is needed; say what you eat: ラーメンを たべます。</p>
+{% endcall %}
+<p class="next">Next: who is this person? (topic 3).</p>
+{% endcall %}
+
+{% endcall %}

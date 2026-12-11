@@ -1,0 +1,121 @@
+<h2 id="m1-strings">7. Strings and string operations</h2>
+<p class="lead">C has no <c>string</c> type. Text is stored in a <c>char</c> array, and a special character marks where the text stops.</p>
+
+<h3 id="m1-strings-basics">7.1 Strings as null-terminated char arrays</h3>
+<div class="box def">
+<p>A <b>string</b> in C is a sequence of characters stored in a <c>char</c> array and ended by the <b>null character</b> <c>'\0'</c> (the character whose code is 0). The terminator is how every library function knows where the text ends.</p>
+</div>
+<figure class="fig"><!--svg:string_memory--><figcaption><b>What to notice:</b> "HELLO" has 5 characters but needs a 6-element array, because the <c>'\0'</c> takes a cell. <c>strlen</c> counts 5; <c>sizeof</c> says 6.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>Declaration</th><th>Result</th></tr>
+<tr><td><c>char s[] = "HELLO";</c></td><td>size 6; terminator added automatically</td></tr>
+<tr><td><c>char s[10] = "Hi";</c></td><td><c>'H' 'i' '\0'</c> then seven more <c>'\0'</c> (rest zero-filled)</td></tr>
+<tr><td><c>char s[3] = {'H','i','\0'};</c></td><td>same as above, written out by hand</td></tr>
+<tr><td><c>char s[5] = "HELLO";</c></td><td>compiles in C, but <b>no room for <c>'\0'</c></b>: not a valid string</td></tr>
+</table></div>
+<p><b>Reading and printing:</b> <c>printf("%s", s)</c> and <c>puts(s)</c> print up to the terminator. <c>scanf("%s", s)</c> reads one word (stops at whitespace) and adds the terminator itself; <c>fgets</c> reads a whole line (4.2).</p>
+<div class="box ex">
+<p>Count the length by hand, compare with <c>sizeof</c>, and read a word. Input: <c>Asha Rao</c></p>
+<pre class="code" data-run data-in="Asha Rao\n">
+#include <stdio.h>
+int main(void) {
+    char word[] = "HELLO";
+    char buf[20];
+    char c = 'A';
+    int len = 0;
+    while (word[len] != '\0') len++;               /* the loop strlen performs */
+    printf("length=%d size=%zu\n", len, sizeof word);
+    scanf("%19s", buf);
+    printf("scanf read: [%s]\n", buf);
+    printf("'A' in a char: %zu byte, \"A\" needs %zu bytes\n", sizeof c, sizeof "A");
+    return 0;
+}
+</pre>
+<pre class="out">
+length=5 size=6
+scanf read: [Asha]
+'A' in a char: 1 byte, "A" needs 2 bytes
+</pre>
+<p><b>Check:</b> the loop stops at index 5 where <c>'\0'</c> sits. <c>%s</c> stopped at the space, so only "Asha" was read and " Rao" remains in the buffer. <c>'A'</c> (single quotes) is one character; <c>"A"</c> (double quotes) is a string: <c>'A'</c> plus <c>'\0'</c>.</p>
+</div>
+<div class="box mis">
+<p><b>"Single and double quotes are interchangeable."</b> <c>'A'</c> is a character value (65); <c>"A"</c> is a 2-byte array. <c>char c = "A";</c> is an error.</p>
+<p><b>"The terminator is optional."</b> Without it, <c>printf</c> and <c>strlen</c> keep reading memory past the array until they happen to hit a zero byte, printing garbage or crashing.</p>
+</div>
+<p class="fwd">Next: the standard operations on strings, and how to write them yourself with loops (which is what the library does).</p>
+
+<h3 id="m1-strings-ops">7.2 String operations</h3>
+<p class="lead">Because a string is an array, you cannot copy it with <c>=</c> or compare it with <c>==</c>. The header <c>&lt;string.h&gt;</c> supplies the operations.</p>
+<div class="box def"><p>A <b>string operation</b> is a function that walks along a string until it meets <c>'\0'</c>: finding its length, copying it, joining two strings (<b>concatenation</b>), or comparing two strings character by character (<b>lexicographic</b> comparison).</p></div>
+<figure class="fig"><!--svg:string_ops--><figcaption><b>What to notice:</b> <c>strcat</c> writes the second string starting <i>on top of</i> the first one's terminator, then adds a new terminator. <c>strcmp</c> stops at the first position where the strings differ and reports the difference.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>Function</th><th>Purpose</th><th>Notes</th></tr>
+<tr><td><c>strlen(s)</c></td><td>number of characters before <c>'\0'</c></td><td>does not count the terminator</td></tr>
+<tr><td><c>strcpy(dest, src)</c></td><td>copy <c>src</c> (with terminator) into <c>dest</c></td><td><c>dest</c> must be big enough</td></tr>
+<tr><td><c>strcat(dest, src)</c></td><td>append <c>src</c> to the end of <c>dest</c></td><td>needs room for both strings plus <c>'\0'</c></td></tr>
+<tr><td><c>strcmp(a, b)</c></td><td>compare alphabetically (by character codes)</td><td>returns <b>0</b> if equal, <b>negative</b> if a &lt; b, <b>positive</b> if a &gt; b</td></tr>
+<tr><td><c>strncpy</c>, <c>strncmp</c>, <c>strchr</c>, <c>strstr</c></td><td>bounded copy/compare, find a character / substring</td><td><span class="tag-extra">extra</span></td></tr>
+<tr><td><c>toupper</c>, <c>tolower</c>, <c>isupper</c>, <c>isdigit</c></td><td>character tests/conversions</td><td>from <c>&lt;ctype.h&gt;</c></td></tr>
+</table></div>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+int main(void) {
+    char a[30] = "data", b[30] = "base", c[30];
+    strcpy(c, a);                       /* c = "data" */
+    strcat(c, b);                       /* c = "database" */
+    printf("%s %zu\n", c, strlen(c));
+    printf("%d %d %d\n", strcmp("apple", "apple") == 0,
+                         strcmp("apple", "banana") < 0,
+                         strcmp("b", "a") > 0);
+
+    char w[] = "level";
+    int n = strlen(w), pal = 1;
+    for (int i = 0; i < n / 2; i++)     /* compare mirror positions */
+        if (w[i] != w[n - 1 - i]) { pal = 0; break; }
+    printf("%s palindrome? %s\n", w, pal ? "yes" : "no");
+
+    char s[] = "Hello C";
+    for (int i = 0; s[i]; i++)          /* s[i] is 0 (false) at the terminator */
+        s[i] = isupper(s[i]) ? tolower(s[i]) : toupper(s[i]);
+    printf("%s\n", s);
+    return 0;
+}
+</pre>
+<pre class="out">
+database 8
+1 1 1
+level palindrome? yes
+hELLO c
+</pre>
+<p><b>Check:</b> "data" + "base" = "database" (8 characters). 'a' &lt; 'b' so the comparisons hold. For "level", positions 0/4 and 1/3 match (<c>n/2</c> = 2 pairs; the middle <c>'v'</c> needs no partner). Case toggling flips every letter, and the space is left alone.</p>
+</div>
+<div class="box ex">
+<p>The library functions are just loops. Writing them yourself is a favourite exam question. Here are length and in-place reverse; they also use functions, which Topic 8 explains.</p>
+<pre class="code" data-run>
+#include <stdio.h>
+int my_len(const char s[]) { int i = 0; while (s[i] != '\0') i++; return i; }
+void my_rev(char s[]) {
+    int i = 0, j = my_len(s) - 1;
+    while (i < j) { char t = s[i]; s[i++] = s[j]; s[j--] = t; }
+}
+int main(void) {
+    char s[] = "stressed";
+    my_rev(s);
+    printf("%s (%d)\n", s, my_len(s));
+    return 0;
+}
+</pre>
+<pre class="out">
+desserts (8)
+</pre>
+<p><b>Why it works:</b> two indexes start at both ends and swap while <c>i &lt; j</c>; when they meet, every pair has been swapped. The terminator is never touched because <c>j</c> starts at <c>len-1</c>.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>if (s1 == s2)</c> compares two strings."</b> It compares the <i>addresses</i> of the arrays, which are never equal for two different arrays. Use <c>strcmp(s1, s2) == 0</c>.</p>
+<p><b>"<c>s1 = s2;</c> copies a string."</b> It does not compile for arrays. Use <c>strcpy</c>, and make sure the destination is big enough: <c>strcpy</c> and <c>strcat</c> do not check, and overflowing the array corrupts memory.</p>
+<p><b>"<c>strcmp</c> returns exactly &minus;1, 0 or 1."</b> It returns any negative, zero or positive value. Test <c>&lt; 0</c>, <c>== 0</c>, <c>&gt; 0</c>.</p>
+</div>
+<p class="fwd">Next: we just used functions without explaining them. Topic 8 does.</p>

@@ -1,0 +1,1348 @@
+{
+ "questions": [
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Remember",
+   "question": "Every x value in a data set is replaced by −2x + 5 (y is untouched). What happens to Pearson's r?",
+   "options": [
+    "It is shifted by 5 and then multiplied by −2, so it can leave the range −1 to 1.",
+    "Its size is unchanged but its sign flips, because the multiplier is negative.",
+    "It is multiplied by −2.",
+    "It is unchanged, since r is unit-free."
+   ],
+   "answer": 1,
+   "explanation": "r is unchanged by x → ax + b when a > 0; a negative a flips the sign and leaves the magnitude alone.",
+   "source": "1.1 Properties: unit-free, x→ax+b, a<0 flips the sign"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Understand",
+   "question": "For n = 8 and r = 0.9765 the interval for ρ is roughly 0.87 to 0.996, which sits well below r on one side and hugs 1 on the other. Why is the interval not symmetric about r?",
+   "options": [
+    "r is skewed near ±1, so the interval is built on Fisher's z = tanh⁻¹ r and transformed back.",
+    "Because ρ cannot exceed 1, the upper end is truncated at 0.996 while the lower end is an ordinary normal-theory margin.",
+    "The sample is small, so the interval is simply widened on the lower side by a fixed amount to allow for n = 8.",
+    "Because r² rather than r carries the information about association, the interval is built on r² and then square-rooted."
+   ],
+   "answer": 0,
+   "explanation": "Near ±1 r is skewed, so the interval is computed on the z scale (where it is symmetric) and back-transformed, which makes it lopsided.",
+   "source": "1.1 Worked example: Fisher's transform, 0.87 ≤ ρ ≤ 0.996"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Apply",
+   "question": "For paired data Sxx = 50, Syy = 32 and Sxy = −36. What is Pearson's r?",
+   "options": [
+    "+0.90, from dropping the sign of Sxy",
+    "−0.90",
+    "−0.72, from dividing Sxy by Sxx alone",
+    "−1.125, from dividing Sxy by Syy alone"
+   ],
+   "answer": 1,
+   "explanation": "r = Sxy/√(Sxx·Syy) = −36/√1600 = −36/40 = −0.90.",
+   "source": "1.1 Definition r = Sxy/√(SxxSyy); invented numbers verified in python"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Apply",
+   "question": "A bivariate normal sample has n = 18 and r = 0.6. Which result is correct for the test of H0: ρ = 0?",
+   "options": [
+    "t = 3.0 on 17 degrees of freedom",
+    "t = 2.4 on 16 degrees of freedom",
+    "t = 3.09 on 17 degrees of freedom, using √(n−1) in the numerator",
+    "t = 3.0 on 16 degrees of freedom"
+   ],
+   "answer": 3,
+   "explanation": "t = r√(n−2)/√(1−r²) = 0.6×4/0.8 = 3.0, with n − 2 = 16 df.",
+   "source": "1.1 Testing H0: ρ = 0; invented numbers verified in python"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Analyze",
+   "question": "A researcher has strongly non-normal, heavily skewed data and wants a test of association. Which statement best analyses the situation?",
+   "options": [
+    "Pearson's t-test is fine, because r is unit-free and therefore distribution-free in the way the test needs.",
+    "A Fisher z-interval repairs the non-normality, so no change of method is needed for the test.",
+    "The t-test of ρ = 0 assumes bivariate normality, so Spearman's coefficient is the safer choice.",
+    "Pearson's t-test is fine as long as r² is above 0.5, since a strong fit offsets the skewness."
+   ],
+   "answer": 2,
+   "explanation": "The t-test for r relies on bivariate normality; with strongly non-normal data the notes recommend Spearman's coefficient.",
+   "source": "1.1 Misconceptions: t-test assumes bivariate normality; use Spearman"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Evaluate",
+   "question": "A scatter plot of structureless data gets one extra point far from all the others, and r jumps to a large value. The analyst reports 'a strong linear association'. Evaluate this.",
+   "options": [
+    "Unsound: one distant point can create a large r from data with no structure.",
+    "Sound: a large r, whatever produced it, shows that the variables move together and is enough to report.",
+    "Sound, provided the analyst also quotes r², since r² corrects for the influence of the extra point.",
+    "Unsound only because the sample is not bivariate normal; with normal data one extra point cannot change r much."
+   ],
+   "answer": 0,
+   "explanation": "Outliers can create or destroy correlation; r alone cannot reveal that.",
+   "source": "1.1 Figure 1.1 caption and misconceptions: one far-away point can manufacture r"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Remember",
+   "question": "Which kind of data is best suited to Spearman's rank correlation rather than Pearson's r?",
+   "options": [
+    "Two numeric variables whose relationship is roughly linear, with no wild outliers and similar spread.",
+    "Only data in which every value is distinct, because ties make Spearman's coefficient undefined.",
+    "Ordinal data such as ratings, or monotone curved data with outliers or heavy tails.",
+    "Only very large samples, since ranks need many observations to be meaningful."
+   ],
+   "answer": 2,
+   "explanation": "The 'use when' table gives Pearson for roughly linear numeric data and Spearman for ordinal data, monotone curves, outliers or heavy tails.",
+   "source": "1.2 'Use when' table"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Understand",
+   "question": "Spearman's coefficient ignores how far apart values are and keeps only their order. What is the consequence?",
+   "options": [
+    "It is more sensitive to outliers, because ranking magnifies the effect of extreme values.",
+    "It can no longer detect curved relationships, only straight ones, since the gaps are discarded.",
+    "It is robust to outliers and is also always at least as powerful as Pearson on any data set.",
+    "It is robust to outliers, but has less power when the data really are linear and normal."
+   ],
+   "answer": 3,
+   "explanation": "Ranking makes a big jump and a tiny jump look the same: this gives robustness but costs power for truly linear, normal data.",
+   "source": "1.2 Misconceptions: ranking throws away the size of gaps"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Apply",
+   "question": "For eight students the ranks of hours studied are 1 to 8 and the ranks of marks are 1, 2, 4, 3, 6, 5, 7, 8. What is Spearman's ρs?",
+   "options": [
+    "0.905",
+    "0.667",
+    "0.977",
+    "0.952"
+   ],
+   "answer": 3,
+   "explanation": "The differences are 0, 0, −1, 1, −1, 1, 0, 0, so Σd² = 4 and ρs = 1 − 24/504 = 0.952.",
+   "source": "1.2 study-hours ranks: Σd²=4, ρs=0.952"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Analyze",
+   "question": "On the study-hours data Spearman's ρs = 0.952 while Pearson's r = 0.977. Which explanation fits?",
+   "options": [
+    "A few neighbouring y-rank swaps cost Spearman fully, while Pearson sees how close those marks are.",
+    "The x ranks are not 1 to 8 here, which pulls the rank-based value below the Pearson figure by a fixed margin.",
+    "Spearman is always smaller than Pearson, because ranks carry less information and so always lose some strength.",
+    "Ties in the marks forced the shortcut formula to under-estimate, while Pearson ignores ties completely."
+   ],
+   "answer": 0,
+   "explanation": "Spearman works on rank order only; small order swaps between close marks cost it more than they cost Pearson.",
+   "source": "1.2 study-hours example: ρs = 0.952 vs Pearson 0.977"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Evaluate",
+   "question": "Two judges' rankings of eight performances give ρs = 0.905. A student applies the t approximation with 6 df, finds p ≈ 0.002, and also says the approximation would be just as reliable for n = 4. Evaluate.",
+   "options": [
+    "Reasonable at n = 8, but the approximation is advised only for n of about 8 or more, not n = 4.",
+    "The first claim is wrong because ρs = 0.905 would need 7 degrees of freedom, and the second claim is fine.",
+    "Both claims are wrong: a t distribution can never be used when the data are ranks rather than raw values.",
+    "Both claims are fine: the t approximation works for any sample size of 3 or more, so n = 4 is covered too."
+   ],
+   "answer": 0,
+   "explanation": "The notes use t = 5.20 on 6 df (p = 0.0020) and state the approximation holds for n ≥ 8 or so.",
+   "source": "1.2 worked example 1: approximation for n ≥ 8 or so"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Create",
+   "question": "A survey has 1-to-5 satisfaction ratings for two questions from 60 people, with many repeated ratings. Which analysis plan is best?",
+   "options": [
+    "Give tied ratings the lowest rank in their group, then use the 1 − 6Σd²/(n(n²−1)) shortcut, which is exact.",
+    "Drop all tied ratings so that the shortcut formula becomes exact for the remaining data.",
+    "Compute Pearson's r on the raw ratings and report it as Spearman's, since ratings are numeric.",
+    "Give tied ratings the average of the ranks they span, then compute Pearson's r on the two rank lists."
+   ],
+   "answer": 3,
+   "explanation": "Spearman is Pearson on ranks, with tied values given average ranks; the shortcut is exact only without ties.",
+   "source": "1.2 Definition and misconception: ties need average ranks"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Remember",
+   "question": "Which statement about the multiple correlation R is correct?",
+   "options": [
+    "R is unsigned, lying between 0 and 1.",
+    "R lies between −1 and 1, with the sign of the largest predictor.",
+    "R is the average of the simple correlations of y with each predictor.",
+    "R can exceed 1 when predictors overlap."
+   ],
+   "answer": 0,
+   "explanation": "Only a single-predictor correlation has a direction; R runs from 0 to 1.",
+   "source": "1.3 Misconceptions: R is unsigned (0 to 1)"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Understand",
+   "question": "In the partial correlation numerator r_y1 − r_y2·r_12, what does the product r_y2·r_12 represent?",
+   "options": [
+    "The part of the y–x1 correlation that travels through x2.",
+    "R lies between −1 and 1, taking the sign of the predictor with the largest simple correlation.",
+    "R can exceed 1 when predictors overlap strongly.",
+    "R is the average of the simple correlations of y with each predictor."
+   ],
+   "answer": 0,
+   "explanation": "The numerator strips out the portion of r_y1 that goes via x2; the denominator rescales for the variation x2 removed.",
+   "source": "1.3 Why the partial formula looks like that"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Apply",
+   "question": "Two predictors are uncorrelated with each other (r_12 = 0), with r_y1 = 0.3 and r_y2 = 0.4. What is the multiple correlation R of y on both?",
+   "options": [
+    "R = 0.35",
+    "R = 0.5",
+    "R = 0.25",
+    "R = 0.7"
+   ],
+   "answer": 1,
+   "explanation": "With r_12 = 0, R² = 0.09 + 0.16 = 0.25, so R = 0.5.",
+   "source": "1.3 R² formula with r_12 = 0; invented numbers verified in python"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Analyze",
+   "question": "In the stores data R² = 0.9707 from the correlation formula. Which independent calculation should reproduce the same figure?",
+   "options": [
+    "The loss of fit that results when x2 is added to a model already containing x1.",
+    "The portion of the y–x1 correlation that passes through x2.",
+    "The part of the y–x2 correlation that is unique to x1 and cannot be reached through x2.",
+    "The correlation between the residuals of y and x1 once x2 has been removed."
+   ],
+   "answer": 1,
+   "explanation": "R is the correlation between y and its best linear prediction ŷ, so corr(y, ŷ)² = R² = 0.9707.",
+   "source": "1.3 independent checks (2) and (3)"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Evaluate",
+   "question": "A student claims: 'Controlling for a third variable can only make a correlation smaller.' Evaluate.",
+   "options": [
+    "The square of the correlation between advertising and salespeople, since overlap drives the fit.",
+    "The squared correlation between sales and the regression's fitted values ŷ.",
+    "The square of the larger simple correlation, r_y1², which already measures all the fit available.",
+    "The average of r_y1² and r_y2², which is what a two-predictor model explains."
+   ],
+   "answer": 1,
+   "explanation": "The notes state a partial correlation may be larger, smaller or opposite in sign.",
+   "source": "1.3 Misconceptions: partial can be larger, smaller or opposite"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Create",
+   "question": "You suspect ice-cream sales and drowning counts correlate mainly because both rise in hot weather. Which analysis best tests that idea?",
+   "options": [
+    "False, but only because partials can be larger; they can never change sign relative to the simple correlation.",
+    "True: removing a variable's effect always removes shared variation, so the partial can never exceed the simple one in size.",
+    "False: a partial can be larger, smaller, or even opposite in sign.",
+    "True, but only if the third variable has been measured without any error."
+   ],
+   "answer": 2,
+   "explanation": "Controlling for temperature removes its linear effect from both variables; the notes call this an illustration, not analysed data.",
+   "source": "1.3 Misconceptions: ice cream and drownings illustration"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Remember",
+   "question": "In simple linear regression, how do β1 and the fitted b1 differ?",
+   "options": [
+    "β1 is the unknown population slope; b1 is an estimate that varies from sample to sample.",
+    "β1 is the slope for the mean response, whereas b1 is the slope for one new observation.",
+    "They are the same number; the notation only marks the size of the sample used.",
+    "β1 is the fitted slope computed from the sample; b1 is the true population slope that the model assumes."
+   ],
+   "answer": 0,
+   "explanation": "The model describes the population; the fitted line is an estimate and differs between samples.",
+   "source": "2.1 Misconceptions: model describes population, fitted line is an estimate"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Understand",
+   "question": "If the linearity assumption fails (the true mean of y is not a straight line in x), what goes wrong?",
+   "options": [
+    "Only the exact t and F tests are affected, and only for small samples.",
+    "Nothing, as long as the errors are normal.",
+    "The coefficients are biased, because the line is systematically wrong in places.",
+    "Only the standard errors are too small; the line itself is still unbiased and correctly placed."
+   ],
+   "answer": 2,
+   "explanation": "Linearity (E[ε] = 0) failing biases the line; checked with residuals against fitted values.",
+   "source": "2.1 'Which assumption is used for what' table"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Analyze",
+   "question": "A forecaster finds that for large x about 30% of new observations fall outside the 95% prediction interval, while for small x almost all fall inside. Which assumption is violated?",
+   "options": [
+    "Independence: successive errors are correlated, which shifts the fitted line away from the true mean.",
+    "Normality: the errors are skewed, which can only widen the intervals at small x and narrow them at large x.",
+    "Equal variance: spread changes with x, so intervals are too narrow where spread is large.",
+    "Linearity: the mean of y is curved, so the intervals are mis-centred only at large values of x."
+   ],
+   "answer": 2,
+   "explanation": "Failure of equal variance makes standard errors and prediction intervals wrong, too narrow where spread is large.",
+   "source": "2.1 table: equal variance"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Analyze",
+   "question": "Observations are collected daily and the residuals, in time order, come in long runs of the same sign. Which assumption is in doubt and what is the main consequence?",
+   "options": [
+    "Independence; standard errors become too small, so tests and intervals overclaim.",
+    "Linearity; the intercept is biased but the slope is fine.",
+    "Normality; the t and F tests lose their exact distribution, but only in small samples.",
+    "Equal variance; the prediction intervals are too narrow only at the ends of the x range."
+   ],
+   "answer": 0,
+   "explanation": "Dependent errors make standard errors too small; check with a time-order plot and Durbin-Watson.",
+   "source": "2.1 table: independence"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Evaluate",
+   "question": "A simulation of 20,000 data sets from the exact model marks = 43 + 3.5·hours + ε, each refitted, found the 95% interval for the slope contained 3.5 in 95.3% of runs. What can fairly be concluded?",
+   "options": [
+    "The 0.3% excess over 95% proves the intervals are slightly too wide and must be shrunk before use.",
+    "Under the assumptions the interval delivers its claimed coverage; nothing is shown for data that break them.",
+    "The assumptions need no checking in future analyses, because the coverage has now been verified.",
+    "The fitted line is guaranteed to be correct for any real data set, because coverage was verified by simulation."
+   ],
+   "answer": 1,
+   "explanation": "The simulation used data that satisfy the model, so it supports the machinery only under those assumptions.",
+   "source": "2.1 independent check: 95.3% coverage"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Create",
+   "question": "You must justify a fitted line in a report. Which plan covers all four assumptions with an appropriate check for each?",
+   "options": [
+    "A histogram of y (normality), a scatter plot of y against x (independence), and R² (equal variance) are enough.",
+    "Durbin-Watson for linearity, a Q-Q plot for equal variance, and residuals against fitted values for independence.",
+    "Residuals vs fitted for linearity and variance, time-order plot for independence, Q-Q plot for normality.",
+    "Residuals against fitted values for all four assumptions, since that single plot reveals every problem at once."
+   ],
+   "answer": 2,
+   "explanation": "Each assumption has its own diagnostic: residuals vs fitted, time-order/DW, and Q-Q plot.",
+   "source": "2.1 table 'Checked by' column"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Remember",
+   "question": "Which expression equals the least-squares slope b1?",
+   "options": [
+    "r·(s_y / s_x), which equals Sxy/Sxx",
+    "Sxx/Sxy",
+    "Sxy/Syy",
+    "r·(s_x / s_y)"
+   ],
+   "answer": 0,
+   "explanation": "b1 = Sxy/Sxx = r·s_y/s_x.",
+   "source": "2.2 Derivation: b1 = Sxy/Sxx = r s_y/s_x"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Understand",
+   "question": "Why is least squares (squared residuals) the usual criterion, rather than some other measure of miss?",
+   "options": [
+    "Squares are the only criterion for which the residuals sum to zero, which is why they are preferred.",
+    "Smooth so calculus gives a closed form, heavy penalty on big misses, and ML for normal errors.",
+    "Squares guarantee the fitted line has the largest possible R² for any data set, whatever the errors look like.",
+    "Squares make the residuals independent of one another, which the model requires of the errors."
+   ],
+   "answer": 1,
+   "explanation": "The three reasons given: smoothness (closed form), heavy penalty on big misses, and agreement with maximum likelihood for normal errors.",
+   "source": "2.2 'Why squares?'"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Apply",
+   "question": "A data set has Sxy = 60, Sxx = 20, x̄ = 4 and ȳ = 30. What is the least-squares intercept b0?",
+   "options": [
+    "b0 = 3",
+    "b0 = 18",
+    "b0 = 42",
+    "b0 = 28.5"
+   ],
+   "answer": 1,
+   "explanation": "b1 = 60/20 = 3, so b0 = ȳ − b1x̄ = 30 − 12 = 18.",
+   "source": "2.2 Derivation b1 = Sxy/Sxx, b0 = ȳ − b1x̄; invented numbers"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Apply",
+   "question": "Two variables have r = 0.5, s_y = 12 and s_x = 4. What is the slope of y on x?",
+   "options": [
+    "0.167",
+    "1.5",
+    "0.5",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "b1 = r·s_y/s_x = 0.5 × 12/4 = 1.5.",
+   "source": "2.2 b1 = r s_y/s_x; invented numbers"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Analyze",
+   "question": "For the study data, trial slopes of 2 and of 5 (intercept re-chosen so the line passes through the means) both give SSE = 261.9, while slope 3.5 gives 54.875. What does this reveal?",
+   "options": [
+    "SSE falls steadily as the slope increases, so any slope above 3.5 would fit better still.",
+    "The minimum lies midway between 2 and 5 only by coincidence of these data, not by any general rule.",
+    "Slopes 2 and 5 fit equally well, so the least-squares line is not uniquely defined by the data.",
+    "SSE is a parabola in the slope, symmetric about its one minimum at 3.5."
+   ],
+   "answer": 3,
+   "explanation": "S(b) is quadratic in b, so there is exactly one minimum and equal values at equal distances either side: 54.875 + 92(1.5)² = 261.875.",
+   "source": "2.2 Figure 2.3 and independent check (3)"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Evaluate",
+   "question": "A student proposes to choose the line by requiring only that the residuals sum to zero. Evaluate.",
+   "options": [
+    "Sufficient, because every line through (x̄, ȳ) has the same SSE as the least-squares line.",
+    "Insufficient: Σe = 0 only fixes the intercept; the slope also needs Σx·e = 0.",
+    "Wrong, because Σe = 0 is never satisfied by the least-squares line, whose Σe² is minimal instead.",
+    "Sufficient: Σe = 0 already determines both the slope and the intercept of the line uniquely."
+   ],
+   "answer": 1,
+   "explanation": "The first normal equation gives b0 = ȳ − b1x̄ for any b1; the second normal equation then determines b1.",
+   "source": "2.2 Derivation: normal equations"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Remember",
+   "question": "Which formula gives the standard error of the intercept in simple regression?",
+   "options": [
+    "SE(b0) = s·√(1/n + 1/Sxx)",
+    "SE(b0) = s·√(1/n + x̄²/Sxx)",
+    "SE(b0) = s²·(1/n + x̄²/Sxx)",
+    "SE(b0) = s/√Sxx"
+   ],
+   "answer": 1,
+   "explanation": "SE(b0) = s√(1/n + x̄²/Sxx); SE(b1) = s/√Sxx.",
+   "source": "2.3 Variance estimate, standard errors"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Understand",
+   "question": "Why does the cross term vanish when SST = SSR + SSE is derived?",
+   "options": [
+    "Because ŷ equals ȳ for every observation in the data set.",
+    "Because the residuals are normal, so their products average out to zero over the sample.",
+    "Because SSR and SSE are measured in different units, so they cannot be correlated.",
+    "It is 2Σ(ŷᵢ − ȳ)eᵢ, zero because the normal equations give Σe = 0 and Σxe = 0."
+   ],
+   "answer": 3,
+   "explanation": "The normal equations make the residuals orthogonal to a line in x, so SSE cannot overlap SSR.",
+   "source": "2.3 'Why the three pieces add up'"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Analyze",
+   "question": "Two studies use the same s but the second spreads its x values so that Sxx is four times as large. How do the slope standard errors compare?",
+   "options": [
+    "They are equal, because SE(b1) depends only on s and n.",
+    "The second study's SE(b1) is four times as large.",
+    "The second study's SE(b1) is a quarter as large.",
+    "The second study's SE(b1) is half as large."
+   ],
+   "answer": 3,
+   "explanation": "SE(b1) = s/√Sxx, so quadrupling Sxx halves it: spread-out x values pin the slope down.",
+   "source": "2.3 Var(b1) = σ²/Sxx"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Apply",
+   "question": "A regression on 12 points has SST = 400 and SSE = 90. What is the overall F statistic for a single predictor (to one decimal)?",
+   "options": [
+    "44.4",
+    "3.4",
+    "34.4",
+    "310.0"
+   ],
+   "answer": 2,
+   "explanation": "SSR = 310, MSE = 90/10 = 9, so F = 310/9 = 34.4.",
+   "source": "2.3 ANOVA table F = MSR/MSE with df 1 and n−2; invented numbers verified in python"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Analyze",
+   "question": "The test of ρ = 0 on the study data gave p = 3.2×10⁻⁵. What p-value should the t-test of H0: β1 = 0 give for the same data, and why?",
+   "options": [
+    "The second study's SE(b1) is a quarter as large, because it is divided by Sxx itself.",
+    "They are equal, because SE(b1) depends only on s and on the sample size n.",
+    "The second study's SE(b1) is four times as large, because it is multiplied by Sxx.",
+    "The second study's SE(b1) is half as large."
+   ],
+   "answer": 3,
+   "explanation": "The slope p-value equals the correlation-test p-value (and F = t²).",
+   "source": "2.3 independent checks"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Evaluate",
+   "question": "For the study data the 95% interval for the slope is (2.73, 4.27) marks per hour. A student says '95% of students gain between 2.73 and 4.27 marks per extra hour'. Evaluate.",
+   "options": [
+    "Right, provided the sample has at least 8 students.",
+    "Wrong: it is an interval for the population slope, not for individual gains.",
+    "Wrong only because the interval should be centred on the intercept 43.125.",
+    "Right: a 95% interval always contains 95% of the individual values it is built from."
+   ],
+   "answer": 1,
+   "explanation": "b1 ± t·SE(b1) estimates β1, the average change per hour; individuals vary around the line.",
+   "source": "2.3 worked example: 95% CI for β1"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Remember",
+   "question": "In the prediction formulas, which expression is h0?",
+   "options": [
+    "h0 = 1 + 1/n + (x0 − x̄)²/Sxx",
+    "h0 = (x0 − x̄)²/Sxx",
+    "h0 = 1/n + (x0 − x̄)/Sxx",
+    "h0 = 1/n + (x0 − x̄)²/Sxx"
+   ],
+   "answer": 3,
+   "explanation": "h0 = 1/n + (x0−x̄)²/Sxx; the CI uses √h0 and the PI uses √(1+h0).",
+   "source": "2.4 Intervals at x0"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Apply",
+   "question": "At some x0, ŷ0 = 50, t = 2, s = 3 and h0 = 0.25. What is the half-width of the prediction interval for a new observation?",
+   "options": [
+    "About 6.71",
+    "3.0",
+    "About 7.5",
+    "About 6.00"
+   ],
+   "answer": 0,
+   "explanation": "Half-width = t·s·√(1+h0) = 2×3×√1.25 = 6.71 (the CI half-width would be 3.0).",
+   "source": "2.4 PI formula; invented numbers verified in python"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Understand",
+   "question": "Beyond the observed x range, which two extra risks add to the ordinary widening of the intervals?",
+   "options": [
+    "The slope becomes biased, and the errors turn non-normal outside the observed range.",
+    "The bands widen quickly, and the straight-line assumption itself is untested there.",
+    "R² drops below r², and the intercept becomes significant once x0 exceeds the largest x.",
+    "The residuals stop summing to zero, and the critical t value changes once x0 leaves the data."
+   ],
+   "answer": 1,
+   "explanation": "Extrapolation compounds rapid band growth with an unverified linearity assumption.",
+   "source": "2.4 'Why both bands bulge outward'"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Analyze",
+   "question": "At x0 = x̄ with n = 8, h0 = 1/8, so the PI is 3 times as wide as the CI. If the same study had n = 24 (still at x̄), how does the ratio PI/CI change?",
+   "options": [
+    "It rises to 5: the CI shrinks with n but the PI keeps the new observation's own error.",
+    "It stays at 3, because both intervals shrink together as n grows.",
+    "It falls to about 1.7, because both intervals converge as n grows.",
+    "It falls to 1, because a larger sample removes the individual error from a new observation."
+   ],
+   "answer": 0,
+   "explanation": "Ratio = √((1+h0)/h0) = √25 = 5 when h0 = 1/24; the extra 1 under the root never goes away.",
+   "source": "2.4 PI vs CI; worked example ratio 3 at x0 = 7"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Evaluate",
+   "question": "A simulation from the true model, with a fresh observation each time at x0 = 7, found the 95% prediction interval contained it in 94.9% of runs. Evaluate the claim 'so prediction intervals from real data are always 95% reliable'.",
+   "options": [
+    "Correct: 94.9% is within rounding of 95%, so reliability is guaranteed for real data too.",
+    "Overstated only because 20,000 runs is too few to estimate a coverage.",
+    "Overstated: the simulated data satisfied the model exactly; real data need the assumptions.",
+    "Correct for any x0, since the interval widens automatically with distance from x̄."
+   ],
+   "answer": 2,
+   "explanation": "The check confirms the formula under the model's assumptions only.",
+   "source": "2.4 independent check: 94.9% coverage"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Create",
+   "question": "A teacher wants a statement about the average mark of all students who study 7 hours, and a separate statement about what one particular new student will score. Which pair is best?",
+   "options": [
+    "A confidence interval for the individual and a prediction interval for the average.",
+    "A CI for the class average and the PI for the one student.",
+    "The prediction interval for both, since it is always valid and always contains the answer.",
+    "The confidence interval for both, since it is the narrower and therefore more precise."
+   ],
+   "answer": 1,
+   "explanation": "The CI answers a question about the line; the PI adds the individual student's own error.",
+   "source": "2.4 opening and Intervals at x0"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mmodel",
+   "bloom": "Remember",
+   "question": "With k predictors and n observations, what are the dimensions of the design matrix X?",
+   "options": [
+    "n × (k + 1), with a first column of ones",
+    "n × k, with one column per predictor only",
+    "n × n",
+    "(k + 1) × n"
+   ],
+   "answer": 0,
+   "explanation": "X has a column of ones plus one column per predictor.",
+   "source": "3.1 Definition: design matrix n×(k+1)"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mmodel",
+   "bloom": "Apply",
+   "question": "In the stores data (x1 = 3, 5, 4, ... and x2 = 3, 3, 4, ... for stores 1, 2, 3), which are the first two rows of X?",
+   "options": [
+    "(1, 3, 3) and (1, 3, 5)",
+    "(1, 41, 3) and (1, 52, 5)",
+    "(1, 3, 3) and (1, 5, 3)",
+    "(3, 3) and (5, 3)"
+   ],
+   "answer": 2,
+   "explanation": "Each row is a 1 followed by the store's x1 and x2 (store 1: 3 and 3; store 2: 5 and 3).",
+   "source": "3.1 stores data table and design matrix definition"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mmodel",
+   "bloom": "Apply",
+   "question": "The first row of the stores normal equations is 12·b0 + 102·b1 + 58·b2 = 783. Substituting (b0, b1, b2) = (20.61, 2.479, 4.877), what does the left side come to?",
+   "options": [
+    "About 889, which is what you get with b1 and b2 swapped",
+    "About 7,288, the second right-hand side of the system",
+    "About 28, the sum of the three coefficients",
+    "About 783, matching the right-hand side."
+   ],
+   "answer": 3,
+   "explanation": "12(20.61) + 102(2.479) + 58(4.877) = 783.04, so the first equation holds.",
+   "source": "3.1 worked example: XtX first row and Xty; arithmetic verified in python"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mmodel",
+   "bloom": "Understand",
+   "question": "Var(b) = σ²(XᵀX)⁻¹ is described as the matrix version of which simple-regression result?",
+   "options": [
+    "b1 = Sxy/Sxx",
+    "Var(b1) = s/√Sxx",
+    "Var(b1) = σ²/Sxx",
+    "SST = SSR + SSE"
+   ],
+   "answer": 2,
+   "explanation": "(XᵀX)⁻¹ plays the role of 1/Sxx.",
+   "source": "3.1 Why b = (XᵀX)⁻¹Xᵀy"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mmodel",
+   "bloom": "Analyze",
+   "question": "Two data sets each have a third predictor: in A, x3 = x1 + x2 exactly in every row; in B, x3 = x1 + a small random wobble. Which comparison is correct?",
+   "options": [
+    "Neither is a problem, because least squares only needs independent errors.",
+    "Only B breaks the fit, because the noise makes the columns dependent.",
+    "A cannot be inverted so the fit breaks; B fits but its coefficients are unstable.",
+    "Both break the fit equally, since each makes x3 linearly related to the other columns."
+   ],
+   "answer": 2,
+   "explanation": "Exact linear combination: inverse does not exist. Near-duplicate: fits but unstable (Section 4.3).",
+   "source": "3.1 Why b = (XᵀX)⁻¹Xᵀy and assumptions"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Remember",
+   "question": "In multiple regression, how is the intercept read?",
+   "options": [
+    "As the change in y for a one-unit rise in every predictor together.",
+    "As the average of y across all of the observations in the sample.",
+    "As the effect of whichever predictor has the largest t-value.",
+    "The fitted y when all predictors are 0, often outside the data."
+   ],
+   "answer": 3,
+   "explanation": "The intercept is the fitted value at all-zero predictors, often an extrapolation.",
+   "source": "3.2 Reading a coefficient"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Apply",
+   "question": "Using ŷ = 20.61 + 2.479x1 + 4.877x2, advertising rises by 4 (thousand) and salespeople by 2. By about how much does the predicted weekly sales change?",
+   "options": [
+    "About 7.4 units",
+    "About 29.0 units",
+    "About 9.9 units",
+    "About 19.7 units"
+   ],
+   "answer": 3,
+   "explanation": "Change = 4(2.479) + 2(4.877) = 9.916 + 9.754 = 19.67.",
+   "source": "3.2 stores coefficients; arithmetic verified in python"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Analyze",
+   "question": "In the stores model the fitted lines for 3 and for 7 salespeople are parallel, each with advertising slope 2.48. What is the vertical gap between them, and why does it not depend on advertising?",
+   "options": [
+    "About 9.8 units, shrinking as advertising grows.",
+    "About 9.9 units: 4 × 2.479, because the gap is set by the advertising slope.",
+    "About 19.5 units: 4 × 4.877, constant because the salespeople effect is additive.",
+    "About 4.9 units, since the gap equals one salesperson's coefficient."
+   ],
+   "answer": 2,
+   "explanation": "Parallel lines mean the salespeople effect is additive: 4 × 4.877 = 19.5.",
+   "source": "3.2 Figure 3.1"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Understand",
+   "question": "How does the multiple-regression coefficient of x1 relate to the partial correlation?",
+   "options": [
+    "It equals the simple regression slope of y on x1 divided by r_12.",
+    "It equals the partial correlation itself, with no change of scale.",
+    "It is the simple correlation of y and x1 multiplied by s_y.",
+    "The slope of y against x1 after removing x2's influence from both."
+   ],
+   "answer": 3,
+   "explanation": "The coefficient is the added-variable slope: residuals of y on x2 against residuals of x1 on x2.",
+   "source": "3.2 Why it differs from the simple slope"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Understand",
+   "question": "Why can 'holding the other predictors fixed' be impossible to realise in practice?",
+   "options": [
+    "Because holding variables fixed requires a controlled experiment for the F-test to be valid.",
+    "When predictors move together, there may be no cases where one changes alone.",
+    "Because coefficients are only defined when the predictors are completely uncorrelated.",
+    "Because the intercept changes whenever a predictor is held constant."
+   ],
+   "answer": 1,
+   "explanation": "Correlated predictors rarely vary independently, so the 'fixed' comparison is hypothetical.",
+   "source": "3.2 Misconceptions; Section 4.3"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Evaluate",
+   "question": "A manager says: 'The intercept 20.61 tells us expected weekly sales for a store with no advertising and no salespeople.' The data have advertising 3–14 and salespeople 2–8. Evaluate.",
+   "options": [
+    "Reliable, because t = 7.29 shows the intercept is highly significant.",
+    "Unreliable: a store with 0 and 0 lies far outside the data, so that value is an extrapolation.",
+    "Unreliable, because the intercept is only defined in simple regression.",
+    "Reliable: the intercept is always the expected y when all predictors are 0, whatever the data range."
+   ],
+   "answer": 1,
+   "explanation": "The intercept is the fitted y at all-zero predictors, often outside the data.",
+   "source": "3.2 Reading a coefficient; stores data ranges"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Remember",
+   "question": "How is the t-test for a single coefficient related to the partial F for adding that variable?",
+   "options": [
+    "t² equals the partial F.",
+    "t equals the partial F.",
+    "t² equals the overall F.",
+    "The partial F equals 1/t."
+   ],
+   "answer": 0,
+   "explanation": "The notes state t² = partial F (stores check: 5.038² = 25.39).",
+   "source": "3.3 Overall F-test section and independent check (1)"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Apply",
+   "question": "The salespeople coefficient is b2 = 4.877 with SE = 0.968 on 9 residual df (t0.025,9 = 2.262). What is its 95% confidence interval?",
+   "options": [
+    "(0.00, 9.75), doubling the estimate",
+    "(2.69, 7.07)",
+    "(3.91, 5.85), using one SE either side",
+    "(2.98, 6.78), using 1.96 as the critical value"
+   ],
+   "answer": 1,
+   "explanation": "4.877 ± 2.262 × 0.968 = 4.877 ± 2.19 = (2.69, 7.07).",
+   "source": "3.3 coefficient table; arithmetic verified in python"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Understand",
+   "question": "For the stores model the overall F is 149.1 on (2, 9) df, with F0.05;2,9 = 4.26. What is the right conclusion?",
+   "options": [
+    "Do not reject H0: F is bigger than 1, so the model adds nothing beyond chance.",
+    "Do not reject H0 because the critical value is below F.",
+    "Reject H0 and conclude that both predictors must be individually significant.",
+    "Reject H0: at least one βj is non-zero, since 149.1 far exceeds 4.26."
+   ],
+   "answer": 3,
+   "explanation": "149.1 ≫ 4.26 (p = 1.3×10⁻⁷), so reject H0 of no predictor helping.",
+   "source": "3.3 Worked example stores model"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Understand",
+   "question": "Why does adjusted R² rise only if a new variable reduces SSE by more than a noise column would?",
+   "options": [
+    "Because it ignores SSE and uses only SST.",
+    "Each sum of squares is divided by its df, so a new variable costs a df.",
+    "Because adjusted R² subtracts a fixed penalty of 0.01 for each variable added.",
+    "Because adjusted R² is computed on a separate test set of new observations."
+   ],
+   "answer": 1,
+   "explanation": "R²adj = 1 − (SSE/(n−k−1))/(SST/(n−1)); a new variable reduces the denominator df.",
+   "source": "3.3 Why we need adjusted R²"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Analyze",
+   "question": "In the stores model the t-values are 5.28 (advertising) and 5.04 (salespeople), while b2 = 4.877 is larger than b1 = 2.479. Which statement is supported?",
+   "options": [
+    "The comparison is impossible because the two t-values use different degrees of freedom.",
+    "The two are exactly equally strong because both p-values are below 0.001.",
+    "Advertising shows slightly stronger evidence; a bigger coefficient need not mean a bigger t.",
+    "Salespeople has stronger evidence, because its coefficient is nearly twice as large as the other."
+   ],
+   "answer": 2,
+   "explanation": "t depends on SE as well as the estimate: 5.28 (p = 5.1e-4) versus 5.04 (p = 7.0e-4).",
+   "source": "3.3 coefficient table"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Evaluate",
+   "question": "The overall F is highly significant, so a student concludes 'every predictor in the model matters'. Evaluate.",
+   "options": [
+    "Unsound: overall F says only that some βj ≠ 0; the t-tests show which.",
+    "Sound: the overall F is just the combination of all the individual tests, so it settles each one.",
+    "Unsound only if n is small; for large n every predictor matters.",
+    "Sound if adjusted R² exceeds 0.9."
+   ],
+   "answer": 0,
+   "explanation": "A significant overall F does not mean every predictor matters; read the individual t's.",
+   "source": "3.3 Misconceptions"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Create",
+   "question": "You want to decide whether a new candidate predictor deserves a place in an existing model. Which plan best follows the section's advice?",
+   "options": [
+    "Add it if R² increases, since R² always reflects a useful variable being included.",
+    "Add it whenever its coefficient is larger than the existing ones.",
+    "Compare adjusted R² and the new variable's t, and prefer out-of-sample error.",
+    "Add it if the overall F stays significant."
+   ],
+   "answer": 2,
+   "explanation": "R² cannot fall when a variable is added, so use adjusted R², the t-test, and ideally out-of-sample error.",
+   "source": "3.3 Misconceptions and noise-column check"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Remember",
+   "question": "A Durbin-Watson statistic d well below 2 indicates what?",
+   "options": [
+    "No autocorrelation, which is the ideal case.",
+    "Non-constant variance in the residuals.",
+    "Negative autocorrelation: neighbouring residuals alternate in sign.",
+    "Positive autocorrelation: neighbouring residuals tend to be alike."
+   ],
+   "answer": 3,
+   "explanation": "d ≈ 2(1 − r1): near 2 means none, well below means positive, well above means negative.",
+   "source": "4.1 Durbin-Watson description"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Understand",
+   "question": "Why does visible structure in a residual plot signal a real problem?",
+   "options": [
+    "Least squares removes linear structure, so any pattern left is something the line cannot capture.",
+    "Residual plots always show some structure, which is why they are only informal.",
+    "Structure shows the sample is too small for least squares to run.",
+    "Residuals from a correct model must all be exactly equal in size, so any variation signals a fault."
+   ],
+   "answer": 0,
+   "explanation": "Any pattern left after fitting (curve, growing spread, runs) indicates a violated assumption.",
+   "source": "4.1 Why residual plots reveal the problems"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Apply",
+   "question": "The residuals against fitted values show spread growing with the fitted value. Which remedy from the symptom table fits?",
+   "options": [
+    "Transform y (e.g. a log) or use weighted least squares.",
+    "Add an x² term to the model.",
+    "Add time-related predictors or switch to a time-series model.",
+    "Check the record of the single largest residual."
+   ],
+   "answer": 0,
+   "explanation": "A funnel indicates non-constant variance; remedies are a transform of y or weighted least squares.",
+   "source": "4.1 symptom table"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Analyze",
+   "question": "A residual plot is an even flat band except for one point sitting far from all the others. What is the most likely reading and first action?",
+   "options": [
+    "Non-constant variance: take logs of y.",
+    "Non-linearity: add an x² term straight away.",
+    "Dependent errors: switch to a time-series model.",
+    "An outlier or data error: check the record first."
+   ],
+   "answer": 3,
+   "explanation": "One isolated large residual points to an outlier or data error; the remedy is to check the record.",
+   "source": "4.1 symptom table"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Evaluate",
+   "question": "With 500 observations a Q-Q plot of residuals bends slightly at the tails. The analyst says 'the t and F tests are now worthless'. Evaluate.",
+   "options": [
+    "Correct, but only for F; t is exact for any residuals.",
+    "Correct: any bend in a Q-Q plot invalidates all inference, whatever the sample size.",
+    "Overstated: with a large sample, mild non-normality barely affects t and F.",
+    "Overstated because normality is about y, not residuals, so the bend is irrelevant."
+   ],
+   "answer": 2,
+   "explanation": "Normality concerns residuals, and mild departures matter little for large n.",
+   "source": "4.1 Misconceptions"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Create",
+   "question": "After a funnel pattern is found, an analyst takes logs of y. Which next step is best?",
+   "options": [
+    "Delete the points with the largest residuals.",
+    "Check only the funnel plot again.",
+    "Refit and recheck every plot, since a transform of y can change the others.",
+    "Stop: the funnel was the only possible problem, and it has now been fixed."
+   ],
+   "answer": 2,
+   "explanation": "The notes warn that transforming y can change the other diagnostics, so recheck every plot.",
+   "source": "4.1 Misconceptions and Figure 4.1 loop"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Remember",
+   "question": "What is the standardised residual of observation i?",
+   "options": [
+    "e_i·√(1 − h_ii)/s",
+    "e_i² / ((k+1)s²), flagged above 1",
+    "e_i / (s·√(1 − h_ii)); beyond ±2 or ±3 is unusual.",
+    "e_i / s, with no leverage term at all"
+   ],
+   "answer": 2,
+   "explanation": "Dividing by s√(1−h_ii) puts residuals on a common scale.",
+   "source": "4.2 standardised residual"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Apply",
+   "question": "For n = 25 observations, what is the stricter Cook's distance flag 4/n?",
+   "options": [
+    "0.16",
+    "1",
+    "0.24",
+    "0.08"
+   ],
+   "answer": 0,
+   "explanation": "4/25 = 0.16 (the looser rule of thumb is D > 1).",
+   "source": "4.2 Cook's distance flags; arithmetic verified in python"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Understand",
+   "question": "What does recomputing Cook's distance 'by brute force' involve, and why does it agree with the formula?",
+   "options": [
+    "Standardise every residual and then sum their squares.",
+    "Refit without point i and measure the change in all fitted values (÷ (k+1)s²).",
+    "Add a second copy of observation i and compare the standard errors before and after.",
+    "Fit on half the data and compare the result with the other half."
+   ],
+   "answer": 1,
+   "explanation": "Cook's D measures how much deletion of a point changes the fit.",
+   "source": "4.2 independent check"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Analyze",
+   "question": "A student is added at (7 hours, 85 marks), the middle of the hours range but well above the line. The slope stays 3.50 and Cook's D is only 0.36. Why such a small effect?",
+   "options": [
+    "Its residual is small, so it cannot influence the fit at all.",
+    "Its leverage is high, but leverage never matters for influence.",
+    "Cook's D is meaningless for a point whose mark is above the line.",
+    "A large residual but low leverage (0.11) mid-range, so it barely tilts the line."
+   ],
+   "answer": 3,
+   "explanation": "D combines residual size and leverage; mid-range points have little pull.",
+   "source": "4.2 worked example point A"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Evaluate",
+   "question": "An analyst plans to find troublesome points by scanning the residuals alone. Evaluate.",
+   "options": [
+    "Adequate: any influential point must have a large residual, so scanning residuals will find it.",
+    "Adequate, if the residual plot is checked against fitted values.",
+    "Inadequate, because residuals can never be computed for high-leverage points.",
+    "Inadequate: high-leverage points pull the line and can have small residuals."
+   ],
+   "answer": 3,
+   "explanation": "Var(e_i) = σ²(1 − h_ii) is small for high leverage.",
+   "source": "4.2 'Why leverage and residual must be combined'"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Create",
+   "question": "You must screen a fitted model with 50 observations for problem points. Which plan is best?",
+   "options": [
+    "Compute h_ii, standardised residuals and Cook's D and read them together.",
+    "Use only R²: if it is above 0.9, no point can be influential.",
+    "Flag only those with h_ii above 0.5 and remove them automatically, since leverage alone decides influence.",
+    "Rank observations by raw residual and delete the five largest, since big residuals do the harm."
+   ],
+   "answer": 0,
+   "explanation": "Outlier, leverage and influence are different ideas and are measured by different statistics.",
+   "source": "4.2 Three different ideas"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Remember",
+   "question": "What are the common VIF flags?",
+   "options": [
+    "VIF above 0.9 is a problem.",
+    "VIF below 5 is a problem; below 10 is serious.",
+    "VIF above 1 is a problem; above 2 is serious.",
+    "VIF above 5 is worth a look; above 10 is a problem."
+   ],
+   "answer": 3,
+   "explanation": "Common flags are VIF > 5 and VIF > 10.",
+   "source": "4.3 Definition and the VIF"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Apply",
+   "question": "With two predictors whose correlation is r12 = 0.9, what is the VIF of each?",
+   "options": [
+    "About 5.26",
+    "About 9.0",
+    "About 0.81",
+    "About 1.9"
+   ],
+   "answer": 0,
+   "explanation": "R_j² = r12² = 0.81, so VIF = 1/(1 − 0.81) = 5.26, just above the 5 flag.",
+   "source": "4.3 VIF with two predictors; arithmetic verified in python"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Understand",
+   "question": "Why can the data not separate the effects of two near-identical predictors?",
+   "options": [
+    "Because the intercept absorbs the effect of both.",
+    "Because near-identical predictors make the residuals non-normal, which breaks the estimation.",
+    "Because the model is then non-linear in the coefficients.",
+    "You never see one change while the other stays still."
+   ],
+   "answer": 3,
+   "explanation": "Var(b_j) is inflated by the VIF when the predictors move together.",
+   "source": "4.3 Why it matters"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Analyze",
+   "question": "Advertising alone gives R² = 0.888. Adding a near-copy x3 (r = 0.996 with advertising) gives R² = 0.890. What does this small gain show?",
+   "options": [
+    "R² is wrong, because adding a predictor must raise it by a lot.",
+    "The model is now unbiased, unlike advertising alone, thanks to the extra column.",
+    "It adds almost no new information: fit stays good but coefficients cannot be separated.",
+    "The near-copy is the single most important predictor, since it nearly doubles the information."
+   ],
+   "answer": 2,
+   "explanation": "A near duplicate carries the same information; fit stays the same while coefficient variance explodes.",
+   "source": "4.3 Worked example collinear model"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Analyze",
+   "question": "Stores predictors (r12 = 0.82) have VIF about 3.1, but a near-copy pair with r = 0.996 has VIF about 125. Why such a large jump for a modest rise in r?",
+   "options": [
+    "VIF is calculated from the sample size, which differs between the two models.",
+    "VIF is proportional to r, so going from 0.82 to 0.996 raises it by a factor of only about 1.2.",
+    "VIF = 1/(1 − r²) climbs steeply as r approaches 1.",
+    "The near-copy model has more observations, which multiplies the VIF."
+   ],
+   "answer": 2,
+   "explanation": "1 − 0.82² ≈ 0.325 but 1 − 0.996² ≈ 0.008.",
+   "source": "4.3 worked example VIFs 3.08 and 125.7"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Evaluate",
+   "question": "In the near-copy model one fitted coefficient is −2.46, and a student says 'this proves the copy variable lowers sales'. Evaluate.",
+   "options": [
+    "Unsound: with large VIFs, signs and sizes of coefficients are unstable.",
+    "Unsound only because the model should have had more than two predictors.",
+    "Sound, because multicollinearity makes the coefficients more accurate.",
+    "Sound: a negative coefficient with a large t shows a negative effect."
+   ],
+   "answer": 0,
+   "explanation": "The notes say one coefficient even took the wrong sign and warn against reading signs when VIFs are large.",
+   "source": "4.3 Worked example and misconceptions"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Remember",
+   "question": "In leave-one-out cross-validation, what is K?",
+   "options": [
+    "K = n, the number of observations.",
+    "K = n − k − 1, the residual degrees of freedom",
+    "K = 1",
+    "K = 5 or 10, the usual choices"
+   ],
+   "answer": 0,
+   "explanation": "LOOCV is K-fold with K = n.",
+   "source": "4.4 Leave-one-out (LOOCV)"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Apply",
+   "question": "Thirty observations are used in 5-fold cross-validation. How many observations are in each round's training set?",
+   "options": [
+    "29",
+    "24",
+    "25",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "Each fold is 30/5 = 6 observations, so training uses 30 − 6 = 24.",
+   "source": "4.4 five-fold; 24 training points per round with 30 points"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Understand",
+   "question": "Test error is described as U-shaped in model complexity. What happens at each side of the U?",
+   "options": [
+    "Too simple: overfitting; too flexible: underfitting, because simple models bend to noise.",
+    "The U appears in training error, not test error.",
+    "Too simple underfits (misses structure); too flexible overfits (chases noise).",
+    "Too simple: a larger training error but a smaller test error than any other model."
+   ],
+   "answer": 2,
+   "explanation": "The best model sits at the bottom; training error falls steadily so cannot show it.",
+   "source": "4.4 Why flexible models fail on new data"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Evaluate",
+   "question": "Test RMSE is roughly flat for polynomial degrees 3 to 8 (1.536 to 1.550), so an analyst says extra terms are free. Evaluate.",
+   "options": [
+    "Mistaken because training error also rises with degree.",
+    "Correct: cross-validation is always flat whenever test error is flat.",
+    "Mistaken: overfitting shows more in the cross-validated error, which rises sharply.",
+    "Correct: a flat test curve proves that extra terms are harmless, so the largest degree is fine."
+   ],
+   "answer": 2,
+   "explanation": "The notes explicitly warn not to read a flat test curve as 'extra terms are free'.",
+   "source": "4.4 Worked example 1 closing remark"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Evaluate",
+   "question": "A model is validated on data from one market and then applied to a very different market. Evaluate the claim 'it has been validated'.",
+   "options": [
+    "Fine: a validated model can be trusted to generalise to any other conditions.",
+    "Overstated only because cross-validation needs K = 10.",
+    "Fine if the training error was low.",
+    "Overstated: validation holds only for data like the sample."
+   ],
+   "answer": 3,
+   "explanation": "A validated model is validated only for data like the sample.",
+   "source": "4.4 Misconceptions"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Create",
+   "question": "You have 30 points and want to choose a polynomial degree. Which plan is best?",
+   "options": [
+    "Tune the degree on the test set so the final test error is as low as possible.",
+    "Cross-validate each degree, take the lowest CV error, keep a test set untouched.",
+    "Pick the degree with the lowest training RMSE, since it fits the sample best.",
+    "Pick the degree with the highest R² on the full sample."
+   ],
+   "answer": 1,
+   "explanation": "Training error falls with degree; CV shows the U.",
+   "source": "4.4 Worked example 1 and misconceptions"
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+<h2 id="m3-this">4. The this pointer</h2>
+
+<h3 id="m3-this-pointer">4.1 The this pointer</h3>
+<p class="lead">When you write <c>c1.show()</c> and <c>c2.show()</c>, the same function body runs for two different objects. Something must tell it <i>which</i> object's data to use. That something is the hidden <c>this</c> pointer.</p>
+<div class="box def">
+<p><b><c>this</c></b> is a pointer, available inside every non-static member function, that holds the <b>address of the object the function was called on</b>. Writing <c>n</c> inside a member function really means <c>this-&gt;n</c>. The compiler passes it as a hidden first argument. Its type is <c>ClassName *</c> (or <c>const ClassName *</c> inside a <c>const</c> member function).</p>
+<p>You use <c>this</c> explicitly to: (1) distinguish a member from a parameter with the same name, (2) <b>return the current object</b> (<c>return *this;</c>) so calls can be <b>chained</b>, and (3) compare with or pass on the object's own address.</p>
+</div>
+<figure class="fig"><!--svg:this_pointer--><figcaption><b>What to notice:</b> one copy of the code, two values of <c>this</c>. The call <c>c1.show()</c> sets <c>this</c> to 1000, <c>c2.show()</c> to 2000.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Counter {
+    int n;
+public:
+    Counter(int n) { this->n = n; }              // this->n is the member; n is the parameter
+    Counter &add(int k) { n += k; return *this; }    // returns the SAME object (a reference)
+    Counter &twice() { n *= 2; return *this; }
+    int get() const { return n; }
+    bool same(const Counter &o) const { return this == &o; }
+};
+
+int main() {
+    Counter c(1);
+    c.add(4).twice().add(1);                     // chaining: ((1+4)*2)+1
+    cout << c.get() << "\n";
+    Counter d(11);
+    cout << c.same(c) << c.same(d) << "\n";      // identity, not equality of values
+}
+</pre>
+<pre class="out">
+11
+10
+</pre>
+<p><b>Check:</b> 1 + 4 = 5, doubled = 10, plus 1 = 11. <c>c</c> and <c>d</c> both hold 11 but are different objects, so <c>c.same(d)</c> is 0. Each call in the chain returns <c>*this</c>, which is the same <c>c</c>, so the next call acts on it too.</p>
+</div>
+<pre class="code cxx">
+Counter add(int k) { n += k; return *this; }   // BUG: returns a COPY (no &)
+// c.add(4).twice() would double the temporary copy, and c itself would miss the doubling
+</pre>
+<div class="box mis">
+<p><b>"<c>this</c> is a data member."</b> It is a pointer the compiler passes to each non-static member function; it takes no space in the object.</p>
+<p><b>"Chaining works with any return type."</b> It needs to return a <i>reference</i> to the object (<c>Counter &amp;</c>). Returning by value works on copies.</p>
+<p><b>"Static member functions have a <c>this</c> too."</b> They do not (5.2): they belong to the class, not to an object.</p>
+<p><b>"I need <c>this-&gt;</c> everywhere."</b> Only when a name is ambiguous or you need the whole object. Elsewhere plain member names are clearer.</p>
+</div>
+<p class="fwd">Next: members that belong to no single object at all.</p>
+
+<h2 id="m3-static">5. Static members and objects</h2>
+<p class="lead">Ordinary data members are per object: every <c>Book</c> has its own title. Sometimes you need something that belongs to the <i>class as a whole</i> (how many books exist?) or that lives for the entire run of the program.</p>
+
+<h3 id="m3-static-data">5.1 Static data members</h3>
+<div class="box def">
+<p>A <b>static data member</b> is declared with <c>static</c> inside the class. There is <b>exactly one copy</b>, shared by all objects, and it exists even when there are no objects. It is <b>declared</b> in the class but must be <b>defined (and initialised) once outside</b> the class: <c>int Book::alive = 0;</c>. Access it as <c>Book::alive</c> (or through any object).</p>
+<p>(Since C++17 you can instead write <c>inline static int alive = 0;</c> inside the class.)</p>
+</div>
+<figure class="fig"><!--svg:static_member--><figcaption><b>What to notice:</b> three separate <c>serial</c> values but one shared <c>alive</c>. This is the pattern behind "unique serial number" and "how many objects exist" tasks, such as lab exercise 12 (book serial numbers starting at 1001).</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Book {
+public:
+    static int alive;                          // shared: how many Book objects exist now
+private:
+    static int nextSerial;                     // shared: next serial number to hand out
+    int serial;                                // per object
+    string title;
+public:
+    Book(const string &t) : serial(nextSerial++), title(t) { alive++; }
+    ~Book() { alive--; }
+    void show() const { cout << serial << ": " << title << "\n"; }
+};
+int Book::alive = 0;                           // the one definition of each static
+int Book::nextSerial = 1001;
+
+struct Tiny { static int shared; int own; };
+int Tiny::shared = 0;
+
+int main() {
+    cout << Book::alive << "\n";               // 0: exists before any object does
+    Book a("C Primer"), b("Algorithms");
+    a.show(); b.show();
+    cout << Book::alive << " " << a.alive << "\n";    // same variable, two spellings
+    {
+        Book c("Networks");
+        cout << Book::alive << "\n";
+    }                                          // c destroyed: alive drops back
+    cout << Book::alive << "\n";
+    cout << sizeof(Tiny) << "\n";              // the static does not count toward the size
+}
+</pre>
+<pre class="out">
+0
+1001: C Primer
+1002: Algorithms
+2 2
+3
+2
+4
+</pre>
+<p><b>Check:</b> each constructor takes the current <c>nextSerial</c> and increments it, so serials are unique and automatic. <c>alive</c> goes up in the constructor and down in the destructor, so it tracks the live objects. <c>Tiny</c> is 4 bytes: only <c>own</c> lives inside the object.</p>
+</div>
+<div class="box mis">
+<p><b>"Initialise the static in the constructor."</b> That would reset it every time an object is created. A static is initialised <i>once</i>, at its out-of-class definition.</p>
+<p><b>Forgetting the out-of-class definition.</b> The program compiles but fails at link time with <i>undefined reference to 'Book::alive'</i>.</p>
+<p><b>"A static is stored inside each object."</b> It is stored once, separately; <c>sizeof</c> of the class does not include it.</p>
+</div>
+<p class="fwd">Next: functions that belong to the class rather than to an object.</p>
+
+<h3 id="m3-static-func">5.2 Static member functions</h3>
+<div class="box def">
+<p>A <b>static member function</b> belongs to the class, not to any object. It has <b>no <c>this</c> pointer</b>, so it can use only <b>static</b> members (and other static functions) and its own parameters. Call it as <c>ClassName::function()</c>; no object is needed. Typical uses: utility functions related to the class, and read access to private static data.</p>
+</div>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Temp {
+    static int made;                           // private static counter
+    double c;
+public:
+    Temp(double c_) : c(c_) { made++; }
+    static double toF(double c) { return c * 9 / 5 + 32; }   // no object needed
+    static int count() { return made; }                      // reads a private static
+    double f() const { return toF(c); }        // a normal member may call a static one
+};
+int Temp::made = 0;
+
+int main() {
+    cout << Temp::toF(100) << "\n";            // works with zero objects
+    Temp a(0), b(37);
+    cout << a.f() << " " << b.f() << "\n";
+    cout << Temp::count() << "\n";
+}
+</pre>
+<pre class="out">
+212
+32 98.6
+2
+</pre>
+<p><b>Check:</b> 100 &times; 9/5 + 32 = 212, 0 &deg;C = 32 &deg;F and 37 &deg;C = 98.6 &deg;F. <c>Temp::count()</c> is the way to read the private <c>made</c> from outside the class.</p>
+</div>
+<div class="tw"><table>
+<tr><th></th><th>Non-static member function</th><th>Static member function</th></tr>
+<tr><td><c>this</c> pointer</td><td>yes</td><td>no</td></tr>
+<tr><td>Can use non-static members</td><td>yes</td><td>no (no object to take them from)</td></tr>
+<tr><td>Called as</td><td><c>obj.f()</c></td><td><c>Class::f()</c></td></tr>
+<tr><td>Can be <c>const</c></td><td>yes</td><td>no (nothing to be const)</td></tr>
+</table></div>
+<div class="box mis">
+<p><b>Using a non-static member inside a static function.</b> <c>static int get() { return c; }</c> is an error: <i>which</i> object's <c>c</c>? There is none.</p>
+<p><b>"I need an object to call a static function."</b> That is the point: you do not. <c>Temp::count()</c> works before any <c>Temp</c> exists.</p>
+</div>
+<p class="fwd">Next: objects that are themselves static.</p>
+
+<h3 id="m3-static-objects">5.3 Static objects</h3>
+<div class="box def">
+<p>The word "static" also describes an object's <b>lifetime</b>. Objects with <b>static storage duration</b> are created once and live until the program ends:</p>
+<ul>
+<li><b>Global objects</b> (declared outside every function): constructed <b>before <c>main</c></b> starts, destroyed <b>after <c>main</c></b> returns.</li>
+<li><b>Static local objects</b> (<c>static Obj s;</c> inside a function): constructed the <b>first time</b> execution reaches the declaration, and destroyed at program exit. Later calls reuse the same object.</li>
+<li>Objects held in static data members (5.1).</li>
+</ul>
+<p>Contrast with <b>automatic</b> objects (ordinary locals), constructed on entry to their block and destroyed on exit. Static-duration objects are destroyed in reverse order of their construction.</p>
+</div>
+<figure class="fig"><!--svg:object_lifetimes--><figcaption><b>What to notice:</b> the static local <c>s</c> does not exist until <c>f()</c> is first called, but then survives between calls, unlike the auto local <c>a</c>.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Obj {
+    string n;
+public:
+    Obj(string s) : n(s) { cout << "+" << n << "\n"; }
+    ~Obj() { cout << "-" << n << "\n"; }
+};
+
+Obj g("global");                       // built before main
+
+void f() {
+    static Obj s("static-local");      // built once, on the first call
+    Obj a("auto");                     // built and destroyed on every call
+    cout << "in f\n";
+}
+
+int main() {
+    cout << "main\n";
+    f();
+    f();
+    cout << "end\n";
+}
+</pre>
+<pre class="out">
++global
+main
++static-local
++auto
+in f
+-auto
++auto
+in f
+-auto
+end
+-static-local
+-global
+</pre>
+<p><b>Check:</b> <c>+static-local</c> appears only once, at the first call. <c>-auto</c> follows each <c>in f</c>. After <c>end</c> the statics are destroyed in reverse: <c>static-local</c> (built second) before <c>global</c> (built first).</p>
+</div>
+<div class="box mis">
+<p><b>"A static local is created when the program starts."</b> It is created when control first reaches its declaration (a global object is the one created at startup).</p>
+<p><b>"A static local is destroyed when the function returns."</b> It lives until the program ends.</p>
+<p><b>Relying on the order of globals across files.</b> The order in which global objects in <i>different</i> source files are constructed is unspecified; do not make one depend on another.</p>
+</div>
+<p class="fwd">Next: promises about not changing an object, and a hint to the compiler about speed.</p>

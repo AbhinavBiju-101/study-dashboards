@@ -1,0 +1,1745 @@
+{
+ "adj_i": [
+  {
+   "a": "おいしい",
+   "a_r": "oishii",
+   "en": "delicious",
+   "forms": [
+    {
+     "kana": "おいしいです",
+     "romaji": "oishii desu"
+    },
+    {
+     "kana": "おいしくないです",
+     "romaji": "oishikunai desu"
+    },
+    {
+     "kana": "おいしかったです",
+     "romaji": "oishikatta desu"
+    },
+    {
+     "kana": "おいしくなかったです",
+     "romaji": "oishikunakatta desu"
+    }
+   ]
+  },
+  {
+   "a": "まずい",
+   "a_r": "mazui",
+   "en": "bad-tasting",
+   "forms": [
+    {
+     "kana": "まずいです",
+     "romaji": "mazui desu"
+    },
+    {
+     "kana": "まずくないです",
+     "romaji": "mazukunai desu"
+    },
+    {
+     "kana": "まずかったです",
+     "romaji": "mazukatta desu"
+    },
+    {
+     "kana": "まずくなかったです",
+     "romaji": "mazukunakatta desu"
+    }
+   ]
+  },
+  {
+   "a": "あまい",
+   "a_r": "amai",
+   "en": "sweet",
+   "forms": [
+    {
+     "kana": "あまいです",
+     "romaji": "amai desu"
+    },
+    {
+     "kana": "あまくないです",
+     "romaji": "amakunai desu"
+    },
+    {
+     "kana": "あまかったです",
+     "romaji": "amakatta desu"
+    },
+    {
+     "kana": "あまくなかったです",
+     "romaji": "amakunakatta desu"
+    }
+   ]
+  },
+  {
+   "a": "からい",
+   "a_r": "karai",
+   "en": "spicy; salty-hot",
+   "forms": [
+    {
+     "kana": "からいです",
+     "romaji": "karai desu"
+    },
+    {
+     "kana": "からくないです",
+     "romaji": "karakunai desu"
+    },
+    {
+     "kana": "からかったです",
+     "romaji": "karakatta desu"
+    },
+    {
+     "kana": "からくなかったです",
+     "romaji": "karakunakatta desu"
+    }
+   ]
+  },
+  {
+   "a": "たかい",
+   "a_r": "takai",
+   "en": "expensive; high",
+   "forms": [
+    {
+     "kana": "たかいです",
+     "romaji": "takai desu"
+    },
+    {
+     "kana": "たかくないです",
+     "romaji": "takakunai desu"
+    },
+    {
+     "kana": "たかかったです",
+     "romaji": "takakatta desu"
+    },
+    {
+     "kana": "たかくなかったです",
+     "romaji": "takakunakatta desu"
+    }
+   ]
+  },
+  {
+   "a": "やすい",
+   "a_r": "yasui",
+   "en": "cheap",
+   "forms": [
+    {
+     "kana": "やすいです",
+     "romaji": "yasui desu"
+    },
+    {
+     "kana": "やすくないです",
+     "romaji": "yasukunai desu"
+    },
+    {
+     "kana": "やすかったです",
+     "romaji": "yasukatta desu"
+    },
+    {
+     "kana": "やすくなかったです",
+     "romaji": "yasukunakatta desu"
+    }
+   ]
+  },
+  {
+   "a": "おおきい",
+   "a_r": "ōkii",
+   "en": "big",
+   "forms": [
+    {
+     "kana": "おおきいです",
+     "romaji": "ōkii desu"
+    },
+    {
+     "kana": "おおきくないです",
+     "romaji": "ōkikunai desu"
+    },
+    {
+     "kana": "おおきかったです",
+     "romaji": "ōkikatta desu"
+    },
+    {
+     "kana": "おおきくなかったです",
+     "romaji": "ōkikunakatta desu"
+    }
+   ]
+  },
+  {
+   "a": "いい",
+   "a_r": "ii",
+   "en": "good",
+   "forms": [
+    {
+     "kana": "いいです",
+     "romaji": "ii desu"
+    },
+    {
+     "kana": "よくないです",
+     "romaji": "yokunai desu"
+    },
+    {
+     "kana": "よかったです",
+     "romaji": "yokatta desu"
+    },
+    {
+     "kana": "よくなかったです",
+     "romaji": "yokunakatta desu"
+    }
+   ]
+  }
+ ],
+ "adj_na": [
+  {
+   "a": "すき",
+   "a_r": "suki",
+   "en": "liked",
+   "forms": [
+    {
+     "kana": "すきです",
+     "romaji": "suki desu"
+    },
+    {
+     "kana": "すきじゃ ありません",
+     "romaji": "suki ja arimasen"
+    },
+    {
+     "kana": "すきでした",
+     "romaji": "suki deshita"
+    },
+    {
+     "kana": "すきじゃ ありませんでした",
+     "romaji": "suki ja arimasen deshita"
+    }
+   ]
+  },
+  {
+   "a": "きらい",
+   "a_r": "kirai",
+   "en": "disliked",
+   "forms": [
+    {
+     "kana": "きらいです",
+     "romaji": "kirai desu"
+    },
+    {
+     "kana": "きらいじゃ ありません",
+     "romaji": "kirai ja arimasen"
+    },
+    {
+     "kana": "きらいでした",
+     "romaji": "kirai deshita"
+    },
+    {
+     "kana": "きらいじゃ ありませんでした",
+     "romaji": "kirai ja arimasen deshita"
+    }
+   ]
+  },
+  {
+   "a": "きれい",
+   "a_r": "kirei",
+   "en": "pretty; clean",
+   "forms": [
+    {
+     "kana": "きれいです",
+     "romaji": "kirei desu"
+    },
+    {
+     "kana": "きれいじゃ ありません",
+     "romaji": "kirei ja arimasen"
+    },
+    {
+     "kana": "きれいでした",
+     "romaji": "kirei deshita"
+    },
+    {
+     "kana": "きれいじゃ ありませんでした",
+     "romaji": "kirei ja arimasen deshita"
+    }
+   ]
+  },
+  {
+   "a": "しずか",
+   "a_r": "shizuka",
+   "en": "quiet",
+   "forms": [
+    {
+     "kana": "しずかです",
+     "romaji": "shizuka desu"
+    },
+    {
+     "kana": "しずかじゃ ありません",
+     "romaji": "shizuka ja arimasen"
+    },
+    {
+     "kana": "しずかでした",
+     "romaji": "shizuka deshita"
+    },
+    {
+     "kana": "しずかじゃ ありませんでした",
+     "romaji": "shizuka ja arimasen deshita"
+    }
+   ]
+  },
+  {
+   "a": "にぎやか",
+   "a_r": "nigiyaka",
+   "en": "lively",
+   "forms": [
+    {
+     "kana": "にぎやかです",
+     "romaji": "nigiyaka desu"
+    },
+    {
+     "kana": "にぎやかじゃ ありません",
+     "romaji": "nigiyaka ja arimasen"
+    },
+    {
+     "kana": "にぎやかでした",
+     "romaji": "nigiyaka deshita"
+    },
+    {
+     "kana": "にぎやかじゃ ありませんでした",
+     "romaji": "nigiyaka ja arimasen deshita"
+    }
+   ]
+  },
+  {
+   "a": "べんり",
+   "a_r": "benri",
+   "en": "convenient",
+   "forms": [
+    {
+     "kana": "べんりです",
+     "romaji": "benri desu"
+    },
+    {
+     "kana": "べんりじゃ ありません",
+     "romaji": "benri ja arimasen"
+    },
+    {
+     "kana": "べんりでした",
+     "romaji": "benri deshita"
+    },
+    {
+     "kana": "べんりじゃ ありませんでした",
+     "romaji": "benri ja arimasen deshita"
+    }
+   ]
+  },
+  {
+   "a": "ゆうめい",
+   "a_r": "yūmei",
+   "en": "famous",
+   "forms": [
+    {
+     "kana": "ゆうめいです",
+     "romaji": "yūmei desu"
+    },
+    {
+     "kana": "ゆうめいじゃ ありません",
+     "romaji": "yūmei ja arimasen"
+    },
+    {
+     "kana": "ゆうめいでした",
+     "romaji": "yūmei deshita"
+    },
+    {
+     "kana": "ゆうめいじゃ ありませんでした",
+     "romaji": "yūmei ja arimasen deshita"
+    }
+   ]
+  },
+  {
+   "a": "げんき",
+   "a_r": "genki",
+   "en": "well; healthy",
+   "forms": [
+    {
+     "kana": "げんきです",
+     "romaji": "genki desu"
+    },
+    {
+     "kana": "げんきじゃ ありません",
+     "romaji": "genki ja arimasen"
+    },
+    {
+     "kana": "げんきでした",
+     "romaji": "genki deshita"
+    },
+    {
+     "kana": "げんきじゃ ありませんでした",
+     "romaji": "genki ja arimasen deshita"
+    }
+   ]
+  }
+ ],
+ "i_sentences": [
+  {
+   "label": "Present",
+   "kana": "ラーメンは おいしいです。",
+   "romaji": "Rāmen wa oishii desu.",
+   "en": "Ramen is delicious."
+  },
+  {
+   "label": "Negative",
+   "kana": "カレーは あまくないです。",
+   "romaji": "Karē wa amaku nai desu.",
+   "en": "Curry is not sweet."
+  },
+  {
+   "label": "Past",
+   "kana": "すしは おいしかったです。",
+   "romaji": "Sushi wa oishikatta desu.",
+   "en": "The sushi was delicious."
+  },
+  {
+   "label": "Past negative",
+   "kana": "ケーキは あまくなかったです。",
+   "romaji": "Kēki wa amaku nakatta desu.",
+   "en": "The cake was not sweet."
+  },
+  {
+   "label": "いい",
+   "kana": "ここは いいです。",
+   "romaji": "Koko wa ii desu.",
+   "en": "This place is good."
+  },
+  {
+   "label": "いい negative",
+   "kana": "あまり よくないです。",
+   "romaji": "Amari yoku nai desu.",
+   "en": "It’s not very good."
+  },
+  {
+   "label": "いい past",
+   "kana": "きのうは よかったです。",
+   "romaji": "Kinō wa yokatta desu.",
+   "en": "Yesterday was good."
+  }
+ ],
+ "na_sentences": [
+  {
+   "label": "Present",
+   "kana": "レストランは しずかです。",
+   "romaji": "Resutoran wa shizuka desu.",
+   "en": "The restaurant is quiet."
+  },
+  {
+   "label": "Negative",
+   "kana": "みせは にぎやかじゃ ありません。",
+   "romaji": "Mise wa nigiyaka ja arimasen.",
+   "en": "The shop is not lively."
+  },
+  {
+   "label": "Past",
+   "kana": "ここは にぎやかでした。",
+   "romaji": "Koko wa nigiyaka deshita.",
+   "en": "It was lively here."
+  },
+  {
+   "label": "Past negative",
+   "kana": "へやは きれいじゃ ありませんでした。",
+   "romaji": "Heya wa kirei ja arimasendeshita.",
+   "en": "The room was not tidy."
+  },
+  {
+   "label": "Liked",
+   "kana": "わたしは すしが すきです。",
+   "romaji": "Watashi wa sushi ga suki desu.",
+   "en": "I like sushi."
+  },
+  {
+   "label": "Disliked",
+   "kana": "わたしは ピーマンが きらいです。",
+   "romaji": "Watashi wa pīman ga kirai desu.",
+   "en": "I dislike green peppers."
+  }
+ ],
+ "lookalike_na": [
+  {
+   "kana": "きれい",
+   "romaji": "kirei",
+   "en": "pretty; clean"
+  },
+  {
+   "kana": "きらい",
+   "romaji": "kirai",
+   "en": "dislike"
+  },
+  {
+   "kana": "ゆうめい",
+   "romaji": "yūmei",
+   "en": "famous"
+  },
+  {
+   "kana": "すてき",
+   "romaji": "suteki",
+   "en": "lovely"
+  },
+  {
+   "kana": "ていねい",
+   "romaji": "teinei",
+   "en": "polite"
+  }
+ ],
+ "adj_pairs": [
+  {
+   "a": "おおきい",
+   "a_r": "ōkii",
+   "en": "big",
+   "b": "ちいさい",
+   "b_r": "chiisai",
+   "ben": "small"
+  },
+  {
+   "a": "あたらしい",
+   "a_r": "atarashii",
+   "en": "new",
+   "b": "ふるい",
+   "b_r": "furui",
+   "ben": "old"
+  },
+  {
+   "a": "たかい",
+   "a_r": "takai",
+   "en": "expensive; tall",
+   "b": "やすい",
+   "b_r": "yasui",
+   "ben": "cheap"
+  },
+  {
+   "a": "おいしい",
+   "a_r": "oishii",
+   "en": "delicious",
+   "b": "まずい",
+   "b_r": "mazui",
+   "ben": "bad-tasting"
+  },
+  {
+   "a": "あつい",
+   "a_r": "atsui",
+   "en": "hot (food, drink)",
+   "b": "つめたい",
+   "b_r": "tsumetai",
+   "ben": "cold (to the touch)"
+  },
+  {
+   "a": "ながい",
+   "a_r": "nagai",
+   "en": "long",
+   "b": "みじかい",
+   "b_r": "mijikai",
+   "ben": "short"
+  },
+  {
+   "a": "おもい",
+   "a_r": "omoi",
+   "en": "heavy",
+   "b": "かるい",
+   "b_r": "karui",
+   "ben": "light"
+  },
+  {
+   "a": "おもしろい",
+   "a_r": "omoshiroi",
+   "en": "interesting",
+   "b": "つまらない",
+   "b_r": "tsumaranai",
+   "ben": "boring"
+  },
+  {
+   "a": "ひろい",
+   "a_r": "hiroi",
+   "en": "spacious",
+   "b": "せまい",
+   "b_r": "semai",
+   "ben": "cramped"
+  },
+  {
+   "a": "あかるい",
+   "a_r": "akarui",
+   "en": "bright",
+   "b": "くらい",
+   "b_r": "kurai",
+   "ben": "dark"
+  },
+  {
+   "a": "ちかい",
+   "a_r": "chikai",
+   "en": "near",
+   "b": "とおい",
+   "b_r": "tōi",
+   "ben": "far"
+  }
+ ],
+ "noun_sentences": [
+  {
+   "label": "い-adj + noun",
+   "kana": "おいしい りょうりです。",
+   "romaji": "Oishii ryōri desu.",
+   "en": "It is delicious food."
+  },
+  {
+   "label": "い-adj + noun",
+   "kana": "やすい レストランが すきです。",
+   "romaji": "Yasui resutoran ga suki desu.",
+   "en": "I like cheap restaurants."
+  },
+  {
+   "label": "な-adj + noun",
+   "kana": "しずかな レストランです。",
+   "romaji": "Shizuka na resutoran desu.",
+   "en": "It is a quiet restaurant."
+  },
+  {
+   "label": "な-adj + noun",
+   "kana": "ゆうめいな ラーメンやです。",
+   "romaji": "Yūmei na rāmen'ya desu.",
+   "en": "It is a famous ramen shop."
+  },
+  {
+   "label": "Two adjectives",
+   "kana": "やすいくて おいしいです。",
+   "romaji": "Yasui kute oishii desu.",
+   "en": "It is cheap and delicious."
+  }
+ ],
+ "degree": [
+  {
+   "kana": "とても",
+   "romaji": "totemo",
+   "en": "very",
+   "rule": "positive or negative",
+   "ex": "とても おいしいです。",
+   "ex_r": "Totemo oishii desu.",
+   "ex_en": "It is very delicious."
+  },
+  {
+   "kana": "ちょっと",
+   "romaji": "chotto",
+   "en": "a little; a bit",
+   "rule": "positive (also a soft “no”)",
+   "ex": "ちょっと からいです。",
+   "ex_r": "Chotto karai desu.",
+   "ex_en": "It is a little spicy."
+  },
+  {
+   "kana": "すこし",
+   "romaji": "sukoshi",
+   "en": "a little",
+   "rule": "positive",
+   "ex": "すこし たかいです。",
+   "ex_r": "Sukoshi takai desu.",
+   "ex_en": "It is a little expensive."
+  },
+  {
+   "kana": "あまり",
+   "romaji": "amari",
+   "en": "not very",
+   "rule": "always with negative",
+   "ex": "あまり おいしくないです。",
+   "ex_r": "Amari oishiku nai desu.",
+   "ex_en": "It is not very delicious."
+  },
+  {
+   "kana": "ぜんぜん",
+   "romaji": "zenzen",
+   "en": "not at all",
+   "rule": "always with negative",
+   "ex": "ぜんぜん からくないです。",
+   "ex_r": "Zenzen karaku nai desu.",
+   "ex_en": "It is not spicy at all."
+  },
+  {
+   "kana": "よく",
+   "romaji": "yoku",
+   "en": "often; well",
+   "rule": "positive",
+   "ex": "よく ラーメンを たべます。",
+   "ex_r": "Yoku rāmen o tabemasu.",
+   "ex_en": "I often eat ramen."
+  }
+ ],
+ "colors": [
+  {
+   "noun": "あか",
+   "noun_r": "aka",
+   "adj": "あかい",
+   "adj_r": "akai",
+   "en": "red"
+  },
+  {
+   "noun": "あお",
+   "noun_r": "ao",
+   "adj": "あおい",
+   "adj_r": "aoi",
+   "en": "blue"
+  },
+  {
+   "noun": "きいろ",
+   "noun_r": "kiiro",
+   "adj": "きいろい",
+   "adj_r": "kiiroi",
+   "en": "yellow"
+  },
+  {
+   "noun": "みどり",
+   "noun_r": "midori",
+   "adj": "",
+   "adj_r": "",
+   "en": "green"
+  },
+  {
+   "noun": "しろ",
+   "noun_r": "shiro",
+   "adj": "しろい",
+   "adj_r": "shiroi",
+   "en": "white"
+  },
+  {
+   "noun": "くろ",
+   "noun_r": "kuro",
+   "adj": "くろい",
+   "adj_r": "kuroi",
+   "en": "black"
+  },
+  {
+   "noun": "ちゃいろ",
+   "noun_r": "chairo",
+   "adj": "ちゃいろい",
+   "adj_r": "chairoi",
+   "en": "brown"
+  },
+  {
+   "noun": "ピンク",
+   "noun_r": "pinku",
+   "adj": "",
+   "adj_r": "",
+   "en": "pink"
+  },
+  {
+   "noun": "オレンジ",
+   "noun_r": "orenji",
+   "adj": "",
+   "adj_r": "",
+   "en": "orange"
+  },
+  {
+   "noun": "むらさき",
+   "noun_r": "murasaki",
+   "adj": "",
+   "adj_r": "",
+   "en": "purple"
+  },
+  {
+   "noun": "はいいろ",
+   "noun_r": "haiiro",
+   "adj": "",
+   "adj_r": "",
+   "en": "grey"
+  },
+  {
+   "noun": "グレー",
+   "noun_r": "gurē",
+   "adj": "",
+   "adj_r": "",
+   "en": "grey (loan)"
+  },
+  {
+   "noun": "きんいろ",
+   "noun_r": "kin'iro",
+   "adj": "",
+   "adj_r": "",
+   "en": "gold"
+  },
+  {
+   "noun": "ぎんいろ",
+   "noun_r": "gin'iro",
+   "adj": "",
+   "adj_r": "",
+   "en": "silver"
+  }
+ ],
+ "color_foods": [
+  {
+   "food": "りんご",
+   "food_r": "ringo",
+   "color": "あか",
+   "color_r": "aka"
+  },
+  {
+   "food": "バナナ",
+   "food_r": "banana",
+   "color": "きいろ",
+   "color_r": "kiiro"
+  },
+  {
+   "food": "ブロッコリー",
+   "food_r": "burokkorī",
+   "color": "みどり",
+   "color_r": "midori"
+  },
+  {
+   "food": "たまご",
+   "food_r": "tamago",
+   "color": "しろ",
+   "color_r": "shiro"
+  },
+  {
+   "food": "のり",
+   "food_r": "nori",
+   "color": "くろ",
+   "color_r": "kuro"
+  },
+  {
+   "food": "にんじん",
+   "food_r": "ninjin",
+   "color": "オレンジ",
+   "color_r": "orenji"
+  }
+ ],
+ "color_sentences": [
+  {
+   "label": "い-adj",
+   "kana": "りんごは あかいです。",
+   "romaji": "Ringo wa akai desu.",
+   "en": "The apple is red."
+  },
+  {
+   "label": "い-adj + noun",
+   "kana": "あかい りんごです。",
+   "romaji": "Akai ringo desu.",
+   "en": "It is a red apple."
+  },
+  {
+   "label": "noun + の",
+   "kana": "みどりの ピーマンです。",
+   "romaji": "Midori no pīman desu.",
+   "en": "It is a green pepper."
+  },
+  {
+   "label": "noun + の",
+   "kana": "ピンクの はなです。",
+   "romaji": "Pinku no hana desu.",
+   "en": "It is a pink flower."
+  },
+  {
+   "label": "Question",
+   "kana": "なにいろが すきですか。",
+   "romaji": "Naniiro ga suki desu ka.",
+   "en": "What colour do you like?"
+  },
+  {
+   "label": "Answer",
+   "kana": "あおが すきです。",
+   "romaji": "Ao ga suki desu.",
+   "en": "I like blue."
+  },
+  {
+   "label": "Question",
+   "kana": "バナナは なにいろですか。",
+   "romaji": "Banana wa naniiro desu ka.",
+   "en": "What colour is a banana?"
+  },
+  {
+   "label": "Answer",
+   "kana": "きいろです。",
+   "romaji": "Kiiro desu.",
+   "en": "It is yellow."
+  },
+  {
+   "label": "Which kind",
+   "kana": "どんな いろですか。",
+   "romaji": "Donna iro desu ka.",
+   "en": "What kind of colour is it?"
+  },
+  {
+   "label": "Both",
+   "kana": "あかと しろが すきです。",
+   "romaji": "Aka to shiro ga suki desu.",
+   "en": "I like red and white."
+  }
+ ],
+ "meals": [
+  {
+   "kana": "あさごはん",
+   "romaji": "asagohan",
+   "en": "breakfast"
+  },
+  {
+   "kana": "ひるごはん",
+   "romaji": "hirugohan",
+   "en": "lunch"
+  },
+  {
+   "kana": "ばんごはん",
+   "romaji": "bangohan",
+   "en": "dinner; supper"
+  },
+  {
+   "kana": "ごはん",
+   "romaji": "gohan",
+   "en": "cooked rice; a meal"
+  },
+  {
+   "kana": "おべんとう",
+   "romaji": "obentō",
+   "en": "boxed lunch"
+  },
+  {
+   "kana": "おやつ",
+   "romaji": "oyatsu",
+   "en": "snack"
+  },
+  {
+   "kana": "しょくじ",
+   "romaji": "shokuji",
+   "en": "meal (formal)"
+  },
+  {
+   "kana": "ちょうしょく",
+   "romaji": "chōshoku",
+   "en": "breakfast (formal)"
+  },
+  {
+   "kana": "ちゅうしょく",
+   "romaji": "chūshoku",
+   "en": "lunch (formal)"
+  },
+  {
+   "kana": "ゆうしょく",
+   "romaji": "yūshoku",
+   "en": "dinner (formal)"
+  }
+ ],
+ "meal_sentences": [
+  {
+   "kana": "あさごはんは パンと たまごです。",
+   "romaji": "Asagohan wa pan to tamago desu.",
+   "en": "Breakfast is bread and eggs."
+  },
+  {
+   "kana": "ひるごはんは おべんとうです。",
+   "romaji": "Hirugohan wa obentō desu.",
+   "en": "Lunch is a boxed lunch."
+  },
+  {
+   "kana": "ばんごはんは ごはんと さかなです。",
+   "romaji": "Bangohan wa gohan to sakana desu.",
+   "en": "Dinner is rice and fish."
+  },
+  {
+   "kana": "あさごはんを たべます。",
+   "romaji": "Asagohan o tabemasu.",
+   "en": "I eat breakfast."
+  },
+  {
+   "kana": "なにを たべますか。",
+   "romaji": "Nani o tabemasu ka.",
+   "en": "What will you eat?"
+  },
+  {
+   "kana": "おなかが すきました。",
+   "romaji": "Onaka ga sukimashita.",
+   "en": "I’m hungry."
+  }
+ ],
+ "dishes": [
+  {
+   "kana": "ごはん",
+   "romaji": "gohan",
+   "en": "cooked rice"
+  },
+  {
+   "kana": "パン",
+   "romaji": "pan",
+   "en": "bread"
+  },
+  {
+   "kana": "たまご",
+   "romaji": "tamago",
+   "en": "egg"
+  },
+  {
+   "kana": "さかな",
+   "romaji": "sakana",
+   "en": "fish"
+  },
+  {
+   "kana": "にく",
+   "romaji": "niku",
+   "en": "meat"
+  },
+  {
+   "kana": "とりにく",
+   "romaji": "toriniku",
+   "en": "chicken"
+  },
+  {
+   "kana": "ぎゅうにく",
+   "romaji": "gyūniku",
+   "en": "beef"
+  },
+  {
+   "kana": "ぶたにく",
+   "romaji": "butaniku",
+   "en": "pork"
+  },
+  {
+   "kana": "サラダ",
+   "romaji": "sarada",
+   "en": "salad"
+  },
+  {
+   "kana": "スープ",
+   "romaji": "sūpu",
+   "en": "soup"
+  },
+  {
+   "kana": "みそしる",
+   "romaji": "misoshiru",
+   "en": "miso soup"
+  },
+  {
+   "kana": "ラーメン",
+   "romaji": "rāmen",
+   "en": "ramen"
+  },
+  {
+   "kana": "うどん",
+   "romaji": "udon",
+   "en": "udon noodles"
+  },
+  {
+   "kana": "そば",
+   "romaji": "soba",
+   "en": "soba noodles"
+  },
+  {
+   "kana": "すし",
+   "romaji": "sushi",
+   "en": "sushi"
+  },
+  {
+   "kana": "さしみ",
+   "romaji": "sashimi",
+   "en": "sashimi"
+  },
+  {
+   "kana": "てんぷら",
+   "romaji": "tenpura",
+   "en": "tempura"
+  },
+  {
+   "kana": "カレー",
+   "romaji": "karē",
+   "en": "curry rice"
+  },
+  {
+   "kana": "おにぎり",
+   "romaji": "onigiri",
+   "en": "rice ball"
+  },
+  {
+   "kana": "ハンバーガー",
+   "romaji": "hanbāgā",
+   "en": "hamburger"
+  },
+  {
+   "kana": "ピザ",
+   "romaji": "piza",
+   "en": "pizza"
+  },
+  {
+   "kana": "サンドイッチ",
+   "romaji": "sandoitchi",
+   "en": "sandwich"
+  },
+  {
+   "kana": "ぎゅうどん",
+   "romaji": "gyūdon",
+   "en": "beef bowl"
+  },
+  {
+   "kana": "やきそば",
+   "romaji": "yakisoba",
+   "en": "fried noodles"
+  },
+  {
+   "kana": "ギョーザ",
+   "romaji": "gyōza",
+   "en": "gyoza dumplings"
+  },
+  {
+   "kana": "ケーキ",
+   "romaji": "kēki",
+   "en": "cake"
+  },
+  {
+   "kana": "アイスクリーム",
+   "romaji": "aisukurīmu",
+   "en": "ice cream"
+  }
+ ],
+ "drinks": [
+  {
+   "kana": "みず",
+   "romaji": "mizu",
+   "en": "water"
+  },
+  {
+   "kana": "おみず",
+   "romaji": "omizu",
+   "en": "water (polite; free in restaurants)"
+  },
+  {
+   "kana": "おちゃ",
+   "romaji": "ocha",
+   "en": "tea (Japanese)"
+  },
+  {
+   "kana": "こうちゃ",
+   "romaji": "kōcha",
+   "en": "black tea"
+  },
+  {
+   "kana": "コーヒー",
+   "romaji": "kōhī",
+   "en": "coffee"
+  },
+  {
+   "kana": "ぎゅうにゅう",
+   "romaji": "gyūnyū",
+   "en": "milk"
+  },
+  {
+   "kana": "ミルク",
+   "romaji": "miruku",
+   "en": "milk (in coffee)"
+  },
+  {
+   "kana": "ジュース",
+   "romaji": "jūsu",
+   "en": "juice"
+  },
+  {
+   "kana": "オレンジジュース",
+   "romaji": "orenjijūsu",
+   "en": "orange juice"
+  },
+  {
+   "kana": "コーラ",
+   "romaji": "kōra",
+   "en": "cola"
+  },
+  {
+   "kana": "おゆ",
+   "romaji": "oyu",
+   "en": "hot water"
+  },
+  {
+   "kana": "こおり",
+   "romaji": "kōri",
+   "en": "ice"
+  }
+ ],
+ "drink_sentences": [
+  {
+   "kana": "おちゃを ください。",
+   "romaji": "Ocha o kudasai.",
+   "en": "Tea, please."
+  },
+  {
+   "kana": "コーヒーを ひとつ おねがいします。",
+   "romaji": "Kōhī o hitotsu onegai shimasu.",
+   "en": "One coffee, please."
+  },
+  {
+   "kana": "おみずを おねがいします。",
+   "romaji": "Omizu o onegai shimasu.",
+   "en": "Water, please."
+  },
+  {
+   "kana": "ホットですか、アイスですか。",
+   "romaji": "Hotto desuka, aisu desuka.",
+   "en": "Hot or iced?"
+  },
+  {
+   "kana": "アイスを ください。",
+   "romaji": "Aisu o kudasai.",
+   "en": "Iced, please."
+  },
+  {
+   "kana": "コーヒーと おちゃと どちらが すきですか。",
+   "romaji": "Kōhī to ocha to dochira ga suki desu ka.",
+   "en": "Which do you like, coffee or tea?"
+  },
+  {
+   "kana": "コーヒーの ほうが すきです。",
+   "romaji": "Kōhī no hō ga suki desu.",
+   "en": "I prefer coffee."
+  }
+ ],
+ "tastes": [
+  {
+   "a": "おいしい",
+   "a_r": "oishii",
+   "en": "delicious",
+   "b": "まずい",
+   "b_r": "mazui",
+   "ben": "bad-tasting"
+  },
+  {
+   "a": "あまい",
+   "a_r": "amai",
+   "en": "sweet",
+   "b": "からい",
+   "b_r": "karai",
+   "ben": "spicy"
+  },
+  {
+   "a": "しょっぱい",
+   "a_r": "shoppai",
+   "en": "salty",
+   "b": "にがい",
+   "b_r": "nigai",
+   "ben": "bitter"
+  },
+  {
+   "a": "すっぱい",
+   "a_r": "suppai",
+   "en": "sour",
+   "b": "うすい",
+   "b_r": "usui",
+   "ben": "weak; thin"
+  },
+  {
+   "a": "あつい",
+   "a_r": "atsui",
+   "en": "hot",
+   "b": "つめたい",
+   "b_r": "tsumetai",
+   "ben": "cold"
+  },
+  {
+   "a": "あたたかい",
+   "a_r": "atatakai",
+   "en": "warm",
+   "b": "ぬるい",
+   "b_r": "nurui",
+   "ben": "lukewarm"
+  }
+ ],
+ "taste_sentences": [
+  {
+   "label": "Present",
+   "kana": "ラーメンは おいしいです。",
+   "romaji": "Rāmen wa oishii desu.",
+   "en": "The ramen is delicious."
+  },
+  {
+   "label": "Present",
+   "kana": "カレーは からいです。",
+   "romaji": "Karē wa karai desu.",
+   "en": "The curry is spicy."
+  },
+  {
+   "label": "Present",
+   "kana": "ケーキは あまいです。",
+   "romaji": "Kēki wa amai desu.",
+   "en": "The cake is sweet."
+  },
+  {
+   "label": "Present",
+   "kana": "コーヒーは にがいです。",
+   "romaji": "Kōhī wa nigai desu.",
+   "en": "The coffee is bitter."
+  },
+  {
+   "label": "Present",
+   "kana": "レモンは すっぱいです。",
+   "romaji": "Remon wa suppai desu.",
+   "en": "The lemon is sour."
+  },
+  {
+   "label": "Present",
+   "kana": "おちゃは あついです。",
+   "romaji": "Ocha wa atsui desu.",
+   "en": "The tea is hot."
+  },
+  {
+   "label": "Negative",
+   "kana": "スープは あつくないです。",
+   "romaji": "Sūpu wa atsuku nai desu.",
+   "en": "The soup is not hot."
+  },
+  {
+   "label": "Past",
+   "kana": "ラーメンは おいしかったです。",
+   "romaji": "Rāmen wa oishikatta desu.",
+   "en": "The ramen was delicious."
+  },
+  {
+   "label": "Past negative",
+   "kana": "ジュースは つめたくなかったです。",
+   "romaji": "Jūsu wa tsumetaku nakatta desu.",
+   "en": "The juice was not cold."
+  },
+  {
+   "label": "Question",
+   "kana": "おいしいですか。",
+   "romaji": "Oishii desu ka.",
+   "en": "Is it delicious?"
+  },
+  {
+   "label": "Which",
+   "kana": "どんな りょうりが すきですか。",
+   "romaji": "Donna ryōri ga suki desu ka.",
+   "en": "What kind of food do you like?"
+  },
+  {
+   "label": "Answer",
+   "kana": "からい りょうりが すきです。",
+   "romaji": "Karai ryōri ga suki desu.",
+   "en": "I like spicy food."
+  }
+ ],
+ "verbs": [
+  {
+   "stem": "たべ",
+   "en": "eat",
+   "forms": [
+    {
+     "kana": "たべます",
+     "romaji": "tabemasu"
+    },
+    {
+     "kana": "たべません",
+     "romaji": "tabemasen"
+    },
+    {
+     "kana": "たべました",
+     "romaji": "tabemashita"
+    },
+    {
+     "kana": "たべませんでした",
+     "romaji": "tabemasendeshita"
+    }
+   ]
+  },
+  {
+   "stem": "のみ",
+   "en": "drink",
+   "forms": [
+    {
+     "kana": "のみます",
+     "romaji": "nomimasu"
+    },
+    {
+     "kana": "のみません",
+     "romaji": "nomimasen"
+    },
+    {
+     "kana": "のみました",
+     "romaji": "nomimashita"
+    },
+    {
+     "kana": "のみませんでした",
+     "romaji": "nomimasendeshita"
+    }
+   ]
+  }
+ ],
+ "verb_sentences": [
+  {
+   "label": "Affirmative",
+   "kana": "パンを たべます。",
+   "romaji": "Pan o tabemasu.",
+   "en": "I eat bread."
+  },
+  {
+   "label": "Affirmative",
+   "kana": "コーヒーを のみます。",
+   "romaji": "Kōhī o nomimasu.",
+   "en": "I drink coffee."
+  },
+  {
+   "label": "Negative",
+   "kana": "あさごはんを たべません。",
+   "romaji": "Asagohan o tabemasen.",
+   "en": "I don’t eat breakfast."
+  },
+  {
+   "label": "Question",
+   "kana": "おちゃを のみますか。",
+   "romaji": "Ocha o nomimasu ka.",
+   "en": "Will you drink tea?"
+  },
+  {
+   "label": "No",
+   "kana": "いいえ、のみません。",
+   "romaji": "Iie, nomimasen.",
+   "en": "No, I won’t."
+  },
+  {
+   "label": "Past",
+   "kana": "すしを たべました。",
+   "romaji": "Sushi o tabemashita.",
+   "en": "I ate sushi."
+  },
+  {
+   "label": "Past negative",
+   "kana": "ひるごはんを たべませんでした。",
+   "romaji": "Hirugohan o tabemasendeshita.",
+   "en": "I didn’t eat lunch."
+  },
+  {
+   "label": "What",
+   "kana": "なにを たべますか。",
+   "romaji": "Nani o tabemasu ka.",
+   "en": "What will you eat?"
+  },
+  {
+   "label": "Frequency",
+   "kana": "よく ラーメンを たべます。",
+   "romaji": "Yoku rāmen o tabemasu.",
+   "en": "I often eat ramen."
+  }
+ ],
+ "enter": [
+  {
+   "who": "Staff",
+   "kana": "いらっしゃいませ。",
+   "romaji": "Irasshaimase.",
+   "en": "Welcome."
+  },
+  {
+   "who": "Staff",
+   "kana": "なんめいさまですか。",
+   "romaji": "Nanmeisama desu ka.",
+   "en": "How many people (polite)?"
+  },
+  {
+   "who": "You",
+   "kana": "ふたりです。",
+   "romaji": "Futari desu.",
+   "en": "Two."
+  },
+  {
+   "who": "You",
+   "kana": "ひとりです。",
+   "romaji": "Hitori desu.",
+   "en": "One (just me)."
+  },
+  {
+   "who": "Staff",
+   "kana": "こちらへ どうぞ。",
+   "romaji": "Kochira e dōzo.",
+   "en": "This way, please."
+  },
+  {
+   "who": "Staff",
+   "kana": "メニューを どうぞ。",
+   "romaji": "Menyū o dōzo.",
+   "en": "Here is the menu."
+  },
+  {
+   "who": "You",
+   "kana": "すみません。",
+   "romaji": "Sumimasen.",
+   "en": "Excuse me (to call the staff)."
+  },
+  {
+   "who": "You",
+   "kana": "メニューを おねがいします。",
+   "romaji": "Menyū o onegai shimasu.",
+   "en": "The menu, please."
+  },
+  {
+   "who": "You",
+   "kana": "おすすめは なんですか。",
+   "romaji": "Osusume wa nan desu ka.",
+   "en": "What do you recommend?"
+  }
+ ],
+ "order_frames": [
+  {
+   "kana": "これを ください。",
+   "romaji": "Kore o kudasai.",
+   "en": "This one, please."
+  },
+  {
+   "kana": "ラーメンを ください。",
+   "romaji": "Rāmen o kudasai.",
+   "en": "Ramen, please."
+  },
+  {
+   "kana": "ラーメンを ひとつ ください。",
+   "romaji": "Rāmen o hitotsu kudasai.",
+   "en": "One ramen, please."
+  },
+  {
+   "kana": "ラーメンを ふたつ おねがいします。",
+   "romaji": "Rāmen o futatsu onegai shimasu.",
+   "en": "Two ramen, please."
+  },
+  {
+   "kana": "ラーメンと ギョーザを ください。",
+   "romaji": "Rāmen to gyōza o kudasai.",
+   "en": "Ramen and gyoza, please."
+  },
+  {
+   "kana": "カレーを ひとつ、コーヒーを ふたつ おねがいします。",
+   "romaji": "Karē o hitotsu, kōhī o futatsu onegai shimasu.",
+   "en": "One curry and two coffees, please."
+  },
+  {
+   "kana": "おみずを ください。",
+   "romaji": "Omizu o kudasai.",
+   "en": "Water, please."
+  },
+  {
+   "kana": "いじょうです。",
+   "romaji": "Ijō desu.",
+   "en": "That’s all."
+  }
+ ],
+ "staff_replies": [
+  {
+   "kana": "かしこまりました。",
+   "romaji": "Kashikomarimashita.",
+   "en": "Certainly. (staff)"
+  },
+  {
+   "kana": "しょうしょう おまちください。",
+   "romaji": "Shōshō omachikudasai.",
+   "en": "Please wait a moment."
+  },
+  {
+   "kana": "おまたせしました。",
+   "romaji": "Omataseshimashita.",
+   "en": "Thank you for waiting."
+  },
+  {
+   "kana": "ごちゅうもんは おきまりですか。",
+   "romaji": "Gochūmon wa okimari desu ka.",
+   "en": "Have you decided your order?"
+  },
+  {
+   "kana": "いじょうで よろしいですか。",
+   "romaji": "Ijō de yoroshii desu ka.",
+   "en": "Is that all?"
+  }
+ ],
+ "menu": [
+  {
+   "kana": "ラーメン",
+   "romaji": "rāmen",
+   "en": "ramen",
+   "price": 800,
+   "price_kana": "はっぴゃくえん",
+   "price_r": "happyakuen"
+  },
+  {
+   "kana": "カレー",
+   "romaji": "karē",
+   "en": "curry",
+   "price": 900,
+   "price_kana": "きゅうひゃくえん",
+   "price_r": "kyūhyakuen"
+  },
+  {
+   "kana": "すし",
+   "romaji": "sushi",
+   "en": "sushi set",
+   "price": 1500,
+   "price_kana": "せんごひゃくえん",
+   "price_r": "sengohyakuen"
+  },
+  {
+   "kana": "うどん",
+   "romaji": "udon",
+   "en": "udon",
+   "price": 600,
+   "price_kana": "ろっぴゃくえん",
+   "price_r": "roppyakuen"
+  },
+  {
+   "kana": "コーヒー",
+   "romaji": "kōhī",
+   "en": "coffee",
+   "price": 400,
+   "price_kana": "よんひゃくえん",
+   "price_r": "yonhyakuen"
+  },
+  {
+   "kana": "ジュース",
+   "romaji": "jūsu",
+   "en": "juice",
+   "price": 300,
+   "price_kana": "さんびゃくえん",
+   "price_r": "sanbyakuen"
+  },
+  {
+   "kana": "おにぎり",
+   "romaji": "onigiri",
+   "en": "rice ball",
+   "price": 150,
+   "price_kana": "ひゃくごじゅうえん",
+   "price_r": "hyakugojūen"
+  },
+  {
+   "kana": "ケーキ",
+   "romaji": "kēki",
+   "en": "cake",
+   "price": 450,
+   "price_kana": "よんひゃくごじゅうえん",
+   "price_r": "yonhyakugojūen"
+  }
+ ],
+ "price_sentences": [
+  {
+   "kana": "これは いくらですか。",
+   "romaji": "Kore wa ikura desu ka.",
+   "en": "How much is this?"
+  },
+  {
+   "kana": "ラーメンは はっぴゃくえんです。",
+   "romaji": "Rāmen wa happyakuen desu.",
+   "en": "Ramen is 800 yen."
+  },
+  {
+   "kana": "ぜんぶで いくらですか。",
+   "romaji": "Zenbu de ikura desu ka.",
+   "en": "How much is it altogether?"
+  },
+  {
+   "kana": "ぜんぶで せんななひゃくえんです。",
+   "romaji": "Zenbu de sennanahyakuen desu.",
+   "en": "It is 1,700 yen altogether."
+  },
+  {
+   "kana": "すこし たかいです。",
+   "romaji": "Sukoshi takai desu.",
+   "en": "It is a little expensive."
+  },
+  {
+   "kana": "やすいですね。",
+   "romaji": "Yasui desu ne.",
+   "en": "It’s cheap, isn’t it."
+  },
+  {
+   "kana": "おかいけいを おねがいします。",
+   "romaji": "Okaikei o onegai shimasu.",
+   "en": "The bill, please."
+  },
+  {
+   "kana": "カードは つかえますか。",
+   "romaji": "Kādo wa tsukaemasu ka.",
+   "en": "Can I use a card?"
+  }
+ ],
+ "receipt": {
+  "lines": [
+   {
+    "kana": "ラーメン",
+    "romaji": "rāmen",
+    "price": 800,
+    "n": 1
+   },
+   {
+    "kana": "カレー",
+    "romaji": "karē",
+    "price": 900,
+    "n": 1
+   },
+   {
+    "kana": "おみず",
+    "romaji": "omizu",
+    "price": 0,
+    "n": 2
+   }
+  ],
+  "total": 1700,
+  "total_kana": "せんななひゃくえん",
+  "total_r": "sennanahyakuen"
+ },
+ "dialogue": [
+  {
+   "who": "Staff",
+   "kana": "いらっしゃいませ。なんめいさまですか。",
+   "romaji": "Irasshaimase. Nanmeisama desu ka.",
+   "en": "Welcome. How many people?"
+  },
+  {
+   "who": "You",
+   "kana": "ふたりです。",
+   "romaji": "Futari desu.",
+   "en": "Two."
+  },
+  {
+   "who": "Staff",
+   "kana": "こちらへ どうぞ。メニューを どうぞ。",
+   "romaji": "Kochira e dōzo. Menyū o dōzo.",
+   "en": "This way, please. Here is the menu."
+  },
+  {
+   "who": "You",
+   "kana": "ありがとうございます。すみません。",
+   "romaji": "Arigatōgozaimasu. Sumimasen.",
+   "en": "Thank you. Excuse me."
+  },
+  {
+   "who": "Staff",
+   "kana": "はい、ごちゅうもんは おきまりですか。",
+   "romaji": "Hai, gochūmon wa okimari desu ka.",
+   "en": "Yes, have you decided?"
+  },
+  {
+   "who": "You",
+   "kana": "ラーメンを ひとつ、カレーを ひとつ おねがいします。",
+   "romaji": "Rāmen o hitotsu, karē o hitotsu onegai shimasu.",
+   "en": "One ramen and one curry, please."
+  },
+  {
+   "who": "Staff",
+   "kana": "かしこまりました。おのみものは いかがですか。",
+   "romaji": "Kashikomarimashita. Onomimono wa ikaga desu ka.",
+   "en": "Certainly. Anything to drink?"
+  },
+  {
+   "who": "You",
+   "kana": "おみずを ふたつ ください。",
+   "romaji": "Omizu o futatsu kudasai.",
+   "en": "Two glasses of water, please."
+  },
+  {
+   "who": "Staff",
+   "kana": "しょうしょう おまちください。",
+   "romaji": "Shōshō omachikudasai.",
+   "en": "Please wait a moment."
+  },
+  {
+   "who": "You",
+   "kana": "いただきます。",
+   "romaji": "Itadakimasu.",
+   "en": "Let’s eat."
+  },
+  {
+   "who": "You",
+   "kana": "おいしいですね。",
+   "romaji": "Oishii desu ne.",
+   "en": "It’s delicious, isn’t it."
+  },
+  {
+   "who": "You",
+   "kana": "ごちそうさま でした。おかいけいを おねがいします。",
+   "romaji": "Gochisōsama deshita. Okaikei o onegai shimasu.",
+   "en": "Thank you for the meal. The bill, please."
+  },
+  {
+   "who": "Staff",
+   "kana": "せんななひゃくえんです。",
+   "romaji": "Sennanahyakuen desu.",
+   "en": "That is 1,700 yen."
+  }
+ ]
+}

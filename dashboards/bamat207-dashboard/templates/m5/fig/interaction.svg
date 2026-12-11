@@ -1,0 +1,65 @@
+<svg class="fig" viewBox="0 0 780 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interaction plots: nearly parallel lines versus lines that fan out" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="interaction-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="interaction-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="780" height="340" fill="#fbf8f1"/>
+<line x1="60.00" y1="240.00" x2="350.00" y2="240.00" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="60.00" y1="182.86" x2="350.00" y2="182.86" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="60.00" y1="125.71" x2="350.00" y2="125.71" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="60.00" y1="68.57" x2="350.00" y2="68.57" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="60.00" y1="240.00" x2="356.00" y2="240.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#interaction-ar)"/>
+<line x1="60.00" y1="240.00" x2="60.00" y2="34.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#interaction-ar)"/>
+<line x1="56.00" y1="240.00" x2="60.00" y2="240.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="244.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">10</text>
+<line x1="56.00" y1="182.86" x2="60.00" y2="182.86" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="186.86" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">20</text>
+<line x1="56.00" y1="125.71" x2="60.00" y2="125.71" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="129.71" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">30</text>
+<line x1="56.00" y1="68.57" x2="60.00" y2="68.57" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="72.57" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">40</text>
+<text x="22.00" y="140.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal" font-style="italic" transform="rotate(-90 22.00 140.00)">mean yield</text>
+<text x="101.43" y="260.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">low</text>
+<text x="205.00" y="260.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">medium</text>
+<text x="308.57" y="260.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">high</text>
+<text x="205.00" y="278.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal" font-style="italic">water level</text>
+<polyline points="101.43,182.86 205.00,148.57 308.57,137.14" fill="none" fill-opacity="1" stroke="#1f6f8b" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="101.43" cy="182.86" r="4.5" fill="#1f6f8b" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.2"/>
+<circle cx="205.00" cy="148.57" r="4.5" fill="#1f6f8b" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.2"/>
+<circle cx="308.57" cy="137.14" r="4.5" fill="#1f6f8b" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.2"/>
+<text x="316.57" y="141.14" font-size="13" text-anchor="start" fill="#1f6f8b" font-weight="bold">F1</text>
+<polyline points="101.43,160.00 205.00,125.71 308.57,114.29" fill="none" fill-opacity="1" stroke="#c2410c" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="101.43" cy="160.00" r="4.5" fill="#c2410c" fill-opacity="1" stroke="#c2410c" stroke-width="1.2"/>
+<circle cx="205.00" cy="125.71" r="4.5" fill="#c2410c" fill-opacity="1" stroke="#c2410c" stroke-width="1.2"/>
+<circle cx="308.57" cy="114.29" r="4.5" fill="#c2410c" fill-opacity="1" stroke="#c2410c" stroke-width="1.2"/>
+<text x="316.57" y="118.29" font-size="13" text-anchor="start" fill="#c2410c" font-weight="bold">F2</text>
+<text x="205.00" y="28.00" font-size="13" text-anchor="middle" fill="#1d2433" font-weight="bold">no interaction (parallel)</text>
+<line x1="450.00" y1="240.00" x2="740.00" y2="240.00" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="450.00" y1="182.86" x2="740.00" y2="182.86" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="450.00" y1="125.71" x2="740.00" y2="125.71" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="450.00" y1="68.57" x2="740.00" y2="68.57" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="450.00" y1="240.00" x2="746.00" y2="240.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#interaction-ar)"/>
+<line x1="450.00" y1="240.00" x2="450.00" y2="34.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#interaction-ar)"/>
+<line x1="446.00" y1="240.00" x2="450.00" y2="240.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="443.00" y="244.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">10</text>
+<line x1="446.00" y1="182.86" x2="450.00" y2="182.86" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="443.00" y="186.86" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">20</text>
+<line x1="446.00" y1="125.71" x2="450.00" y2="125.71" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="443.00" y="129.71" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">30</text>
+<line x1="446.00" y1="68.57" x2="450.00" y2="68.57" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="443.00" y="72.57" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">40</text>
+<text x="412.00" y="140.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal" font-style="italic" transform="rotate(-90 412.00 140.00)">mean yield</text>
+<text x="491.43" y="260.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">low</text>
+<text x="595.00" y="260.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">medium</text>
+<text x="698.57" y="260.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">high</text>
+<text x="595.00" y="278.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal" font-style="italic">water level</text>
+<polyline points="491.43,184.76 595.00,152.38 698.57,135.24" fill="none" fill-opacity="1" stroke="#1f6f8b" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="491.43" cy="184.76" r="4.5" fill="#1f6f8b" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.2"/>
+<circle cx="595.00" cy="152.38" r="4.5" fill="#1f6f8b" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.2"/>
+<circle cx="698.57" cy="135.24" r="4.5" fill="#1f6f8b" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.2"/>
+<text x="706.57" y="139.24" font-size="13" text-anchor="start" fill="#1f6f8b" font-weight="bold">F1</text>
+<polyline points="491.43,173.33 595.00,125.71 698.57,60.95" fill="none" fill-opacity="1" stroke="#c2410c" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="491.43" cy="173.33" r="4.5" fill="#c2410c" fill-opacity="1" stroke="#c2410c" stroke-width="1.2"/>
+<circle cx="595.00" cy="125.71" r="4.5" fill="#c2410c" fill-opacity="1" stroke="#c2410c" stroke-width="1.2"/>
+<circle cx="698.57" cy="60.95" r="4.5" fill="#c2410c" fill-opacity="1" stroke="#c2410c" stroke-width="1.2"/>
+<text x="706.57" y="64.95" font-size="13" text-anchor="start" fill="#c2410c" font-weight="bold">F2</text>
+<text x="595.00" y="28.00" font-size="13" text-anchor="middle" fill="#1d2433" font-weight="bold">interaction (fan out)</text>
+<text x="390.00" y="330.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">Right: the benefit of fertiliser F2 grows from 2.0 to 13.0 as water rises, so 'the effect of F' depends on water.</text>
+</svg>

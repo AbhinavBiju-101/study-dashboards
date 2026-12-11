@@ -1,0 +1,16 @@
+<svg class="fig" viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stacked bars showing the fraction of alarms that are real faults after one and after two alarms" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="bayes_bars-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="bayes_bars-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="700" height="250" fill="#fbf8f1"/>
+<text x="110.00" y="79.00" font-size="13" text-anchor="end" fill="#1d2433" font-weight="bold">After 1 alarm</text>
+<rect x="120.00" y="55.00" width="100.61" height="36.00" rx="0" fill="#c2410c" fill-opacity="0.75" stroke="#c2410c" stroke-width="1.2" />
+<rect x="220.61" y="55.00" width="419.39" height="36.00" rx="0" fill="#cfcabb" fill-opacity="1" stroke="#8a8f98" stroke-width="1.2" />
+<text x="120.00" y="48.00" font-size="13" text-anchor="start" fill="#c2410c" font-weight="bold">real fault 19.3%</text>
+<text x="430.31" y="78.00" font-size="13" text-anchor="middle" fill="#1d2433" font-weight="normal">false alarms 80.7%</text>
+<text x="110.00" y="164.00" font-size="13" text-anchor="end" fill="#1d2433" font-weight="bold">After 2 alarms</text>
+<rect x="120.00" y="140.00" width="442.36" height="36.00" rx="0" fill="#c2410c" fill-opacity="0.75" stroke="#c2410c" stroke-width="1.2" />
+<rect x="562.36" y="140.00" width="77.64" height="36.00" rx="0" fill="#cfcabb" fill-opacity="1" stroke="#8a8f98" stroke-width="1.2" />
+<text x="341.18" y="163.00" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold">real fault 85.1%</text>
+<text x="640.00" y="133.00" font-size="13" text-anchor="end" fill="#6b7280" font-weight="bold">false alarms 14.9%</text>
+<text x="380.00" y="28.00" font-size="13.5" text-anchor="middle" fill="#1d2433" font-weight="bold">Of all units whose sensor raised the alarm, which fraction are really faulty?</text>
+<text x="380.00" y="215.00" font-size="13" text-anchor="middle" fill="#6b7280" font-weight="normal">Prior was only 1%. One alarm lifts it to 19.3%; a second independent alarm lifts it to 85.1%.</text>
+</svg>

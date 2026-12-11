@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Question bank – BAJAP101{% endblock %}
+{% block content %}
+<header class="hero"><div class="wrap">
+  <h1>Question bank</h1>
+  <p class="sub">{{ bank.questions|length }} drafted MCQs across all {{ n_subs }} subtopics, in two sets. Every question comes from the course notes in this dashboard and tags its Bloom's level. The “From the notes” line after you answer shows the sentence it was based on.</p>
+</div></header>
+<main class="wrap" id="qb">
+  <section class="card qb-filters">
+    <div class="qb-row">
+      <label>Set
+        <select id="f-set"><option value="0">Both sets</option><option value="1">Set 1</option><option value="2">Set 2</option></select></label>
+      <label>Module
+        <select id="f-mod"><option value="0">All modules</option>{% for m in bank.structure %}<option value="{{ m.n }}">Module {{ m.n }}: {{ m.title|truncate(34) }}</option>{% endfor %}</select></label>
+      <label>Topic
+        <select id="f-topic"><option value="">All topics</option></select></label>
+      <label>Subtopic
+        <select id="f-sub"><option value="">All subtopics</option></select></label>
+      <label>Bloom's level
+        <select id="f-lv"><option value="">All levels</option>{% for l in ['Remember','Understand','Apply','Analyze','Evaluate','Create'] %}<option>{{ l }}</option>{% endfor %}</select></label>
+    </div>
+    <div class="qb-row">
+      <label>Number of questions
+        <select id="f-n"><option value="10">10</option><option value="20">20</option><option value="0">All matching</option></select></label>
+      <label class="chk"><input type="checkbox" id="f-shuf" checked> Shuffle</label>
+      <button class="btn" id="qb-start" type="button">Start quiz</button>
+      <span class="qb-match" id="qb-match"></span>
+    </div>
+  </section>
+  <section id="qb-run" hidden>
+    <div class="qb-prog"><span id="qb-pos"></span><span id="qb-score"></span></div>
+    <article class="card qb-card" id="qb-card" aria-live="polite"></article>
+    <p><button class="btn" id="qb-next" type="button" hidden>Next</button></p>
+  </section>
+  <section id="qb-end" class="card" hidden></section>
+</main>
+<script>window.QB = {{ bank|tojson }}; window.QB_MOD = {{ url_for('module', n=1)|tojson }};</script>
+<script src="{{ url_for('static', filename='quiz.js') }}"></script>
+{% endblock %}

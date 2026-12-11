@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz builder – BAJAP101</title>
+<style>
+  :root{
+    --paper:#faf6ee; --paper2:#f1e9d8; --ink:#1d2233; --ink-soft:#6b645a; --rule:#e3dac8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family: ui-sans-serif,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.6;
+  }
+  header.hero{
+    background:linear-gradient(135deg,#1d2233,#c8452d 55%,#2b3a67 100%);
+    color:#fff; padding:52px 24px 40px; text-align:center;
+  }
+  header.hero h1{
+    font-family: Georgia,"Iowan Old Style","Palatino Linotype",serif;
+    font-size:2rem; margin:0 0 10px;
+  }
+  header.hero p{ max-width:56ch; margin:0 auto; color:#e6e8f2; }
+  header.hero a.back{
+    display:inline-block; margin-top:16px; color:#e6e8f2; font-size:.88rem;
+    text-decoration:none; border:1px solid rgba(255,255,255,.35); padding:5px 14px; border-radius:14px;
+  }
+  header.hero a.back:hover{ background:rgba(255,255,255,.12); }
+
+  main{ max-width:920px; margin:0 auto; padding:36px 24px 100px; }
+
+  .flash{
+    background:#f4e2dc; border:1px solid #c0392b; color:#6d2c1c;
+    padding:12px 18px; border-radius:6px; margin-bottom:24px; font-size:.92rem;
+  }
+
+  .week-block{
+    background:#fff; border:1px solid var(--rule); border-radius:10px;
+    margin-bottom:16px; border-top:5px solid var(--accent,#c8452d); overflow:hidden;
+  }
+  .week-head{
+    display:flex; align-items:center; gap:12px; padding:16px 20px; cursor:pointer;
+  }
+  .week-head input[type=checkbox]{ width:18px; height:18px; accent-color:var(--accent,#c8452d); flex-shrink:0; }
+  .week-head .w-title{ flex:1; }
+  .week-head .w-title .tag{
+    font-size:.74rem; font-weight:700; letter-spacing:.07em; color:var(--accent-dk,#8f2e1c);
+    text-transform:uppercase; display:block;
+  }
+  .week-head .w-title h2{
+    font-family: Georgia,"Iowan Old Style","Palatino Linotype",serif;
+    font-size:1.12rem; margin:2px 0 0; color:var(--ink);
+  }
+  .week-head .w-count{ font-size:.8rem; color:var(--ink-soft); white-space:nowrap; }
+  .week-head .w-toggle{
+    font-size:.78rem; color:var(--accent-dk,#8f2e1c); border:1px solid var(--rule);
+    border-radius:14px; padding:4px 12px; background:none; cursor:pointer; white-space:nowrap;
+  }
+
+  .topic-grid{
+    padding:4px 20px 18px 52px;
+    display:grid; grid-template-columns:repeat(2,1fr); gap:4px 16px;
+    border-top:1px dashed var(--rule);
+  }
+  .topic-row{
+    display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:5px;
+  }
+  .topic-row:hover{ background:var(--paper2); }
+  .topic-row input[type=checkbox]{ accent-color:var(--accent,#c8452d); flex-shrink:0; }
+  .topic-row label{ font-size:.88rem; flex:1; cursor:pointer; }
+  .topic-row .t-n{ font-size:.74rem; color:var(--ink-soft); white-space:nowrap; }
+
+  .control-bar{
+    position:sticky; bottom:0; background:#fff; border:1px solid var(--rule); border-radius:10px;
+    padding:18px 22px; margin-top:24px; box-shadow:0 -6px 18px rgba(30,42,34,.08);
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .control-bar .count-field{ display:flex; align-items:center; gap:8px; }
+  .control-bar label{ font-size:.9rem; font-weight:600; }
+  .control-bar input[type=number]{
+    width:80px; padding:8px 10px; font-size:1rem; border:1px solid var(--rule); border-radius:6px;
+  }
+  .control-bar .avail{ font-size:.82rem; color:var(--ink-soft); }
+  .control-bar .grow{ flex:1; }
+  .control-bar .selected-count{ font-size:.85rem; color:var(--ink-soft); }
+  .backtrack-field{
+    display:flex; align-items:center; gap:8px; font-size:.86rem; color:var(--ink);
+    cursor:pointer;
+  }
+  .backtrack-field input{ accent-color:#c8452d; width:16px; height:16px; }
+  fieldset.opts{border:1px solid var(--rule);border-radius:8px;padding:4px 12px 6px;margin:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+  fieldset.opts legend{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:0 6px}
+  fieldset.opts label{font-size:.86rem;font-weight:400;display:flex;align-items:center;gap:5px;cursor:pointer}
+  fieldset.opts input{accent-color:var(--accent,#c8452d)}
+  .start-btn{
+    background:#c8452d; color:#fff; border:none; font-size:1rem; font-weight:700;
+    padding:13px 28px; border-radius:8px; cursor:pointer;
+  }
+  .start-btn:hover{ background:#8f2e1c; }
+  .start-btn:disabled{ background:#bdb3a2; cursor:not-allowed; }
+
+  footer{ text-align:center; color:var(--ink-soft); font-size:.85rem; padding:18px 0 0; }
+
+  @media(max-width:640px){
+    .topic-grid{ grid-template-columns:1fr; padding-left:24px; }
+    .week-head{ flex-wrap:wrap; }
+    .control-bar{ flex-direction:column; align-items:stretch; }
+    .start-btn{ width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Build a Quiz</h1>
+  <p>Tick whole modules, or drill into specific topics. Optionally narrow by question set and Bloom's level, then choose how many questions you want. Options are freshly shuffled every attempt.</p>
+  <a class="back" href="{{ url_for('index') }}">☰ Back to Dashboard</a>
+</header>
+
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="post" action="{{ url_for('quiz_start') }}" id="quiz-form">
+    {% for w in modules_ui %}
+    <section class="week-block" style="--accent:{{ w.accent }}; --accent-dk:{{ w.accent }};">
+      <div class="week-head">
+        <input type="checkbox" class="week-check" data-mod="{{ w.num }}">
+        <div class="w-title">
+          <span class="tag">Module {{ w.num }}</span>
+          <h2>{{ w.title }}</h2>
+        </div>
+        <span class="w-count">{{ w.total_available }} questions available</span>
+        <button type="button" class="w-toggle" data-mod-toggle="{{ w.num }}">Expand topics</button>
+      </div>
+      <div class="topic-grid" id="topics-{{ w.num }}" style="display:none;">
+        {% for t in w.topics %}
+        <div class="topic-row">
+          <input type="checkbox" name="topics" value="{{ w.num }}:{{ t.id }}"
+                 class="topic-check" data-mod="{{ w.num }}" id="tc-{{ w.num }}-{{ t.id }}">
+          <label for="tc-{{ w.num }}-{{ t.id }}">{{ t.label }}</label>
+          <span class="t-n" data-c="{{ t.cnt|tojson|forceescape }}">{{ t.count }} q</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <div class="control-bar">
+      <div class="count-field">
+        <label for="count">Number of questions</label>
+        <input type="number" id="count" name="count" min="1" value="10">
+      </div>
+      <label class="backtrack-field">
+        <input type="checkbox" name="backtracking" checked>
+        Allow going back to previous questions
+      </label>
+      <fieldset class="opts"><legend>Question set</legend>
+        <label><input type="checkbox" name="sets" value="1" class="f-set" checked> Set 1</label>
+        <label><input type="checkbox" name="sets" value="2" class="f-set" checked> Set 2</label>
+      </fieldset>
+      <fieldset class="opts"><legend>Bloom's level</legend>
+        {% for l in levels %}<label><input type="checkbox" name="levels" value="{{ l }}" class="f-lv" checked> {{ l }}</label>{% endfor %}
+      </fieldset>
+      <span class="avail" id="avail-note">Select topics to see how many are available</span>
+      <span class="grow"></span>
+      <span class="selected-count" id="selected-count">0 topics selected</span>
+      <button type="submit" class="start-btn" id="start-btn" disabled>Start Quiz →</button>
+    </div>
+  </form>
+</main>
+
+<footer>{{ grand_total }} questions total across all five modules</footer>
+
+<script>
+  const topicChecks = Array.from(document.querySelectorAll('.topic-check'));
+  const weekChecks = Array.from(document.querySelectorAll('.week-check'));
+  const countInput = document.getElementById('count');
+  const availNote = document.getElementById('avail-note');
+  const selectedCountEl = document.getElementById('selected-count');
+  const startBtn = document.getElementById('start-btn');
+
+  // per-topic question counts, keyed the same way as the checkbox value
+  const counts = {};
+  topicChecks.forEach(cb => { counts[cb.value] = JSON.parse(cb.closest('.topic-row').querySelector('.t-n').dataset.c); });
+
+  function weekTopics(weekNum){
+    return topicChecks.filter(cb => cb.dataset.mod === String(weekNum));
+  }
+
+  function syncWeekCheckbox(weekNum){
+    const kids = weekTopics(weekNum);
+    const allOn = kids.every(cb => cb.checked);
+    const noneOn = kids.every(cb => !cb.checked);
+    const weekBox = document.querySelector(`.week-check[data-mod="${weekNum}"]`);
+    weekBox.checked = allOn;
+    weekBox.indeterminate = !allOn && !noneOn;
+  }
+
+  const setChecks = Array.from(document.querySelectorAll('.f-set'));
+  const lvChecks = Array.from(document.querySelectorAll('.f-lv'));
+  function topicCount(key){
+    const sets = setChecks.filter(c => c.checked).map(c => c.value);
+    const lvs = lvChecks.filter(c => c.checked).map(c => c.value);
+    let n = 0;
+    sets.forEach(s => lvs.forEach(l => { n += (counts[key][s + '|' + l] || 0); }));
+    return n;
+  }
+  function refreshCounts(){
+    topicChecks.forEach(cb => { cb.closest('.topic-row').querySelector('.t-n').textContent = topicCount(cb.value) + ' q'; });
+    document.querySelectorAll('.week-block').forEach(b => {
+      const t = Array.from(b.querySelectorAll('.topic-check')).reduce((s, cb) => s + topicCount(cb.value), 0);
+      b.querySelector('.w-count').textContent = t + ' questions available';
+    });
+  }
+  function updateTotals(){
+    refreshCounts();
+    const checked = topicChecks.filter(cb => cb.checked);
+    const total = checked.reduce((s, cb) => s + topicCount(cb.value), 0);
+    selectedCountEl.textContent = `${checked.length} topic${checked.length===1?'':'s'} selected`;
+    availNote.textContent = total > 0 ? `${total} question${total===1?'':'s'} available from your selection` : 'Select topics to see how many are available';
+    countInput.max = total || 1;
+    if (total > 0 && parseInt(countInput.value) > total) countInput.value = total;
+    startBtn.disabled = total === 0;
+  }
+
+  weekChecks.forEach(wb => {
+    wb.addEventListener('change', () => {
+      weekTopics(wb.dataset.mod).forEach(cb => cb.checked = wb.checked);
+      wb.indeterminate = false;
+      updateTotals();
+    });
+  });
+
+  topicChecks.forEach(cb => {
+    cb.addEventListener('change', () => {
+      syncWeekCheckbox(cb.dataset.mod);
+      updateTotals();
+    });
+  });
+
+  document.querySelectorAll('[data-mod-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const n = btn.getAttribute('data-mod-toggle');
+      const grid = document.getElementById('topics-' + n);
+      const open = grid.style.display !== 'none';
+      grid.style.display = open ? 'none' : 'grid';
+      btn.textContent = open ? 'Expand topics' : 'Collapse topics';
+    });
+  });
+
+  setChecks.concat(lvChecks).forEach(c => c.addEventListener('change', updateTotals));
+  updateTotals();
+</script>
+
+</body>
+</html>

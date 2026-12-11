@@ -1,0 +1,121 @@
+<h2 id="m4-diag">4. Model Diagnostics and Validation</h2>
+<p>A regression can always be computed; whether its \(p\)-values, intervals and predictions can be <i>trusted</i> depends on the assumptions of Section 2.1 and on the data not being dominated by a few odd points. <b>Diagnostics</b> check this on the fitted model, mostly with pictures of the residuals; <b>validation</b> checks how well the model predicts data it has not seen.</p>
+<figure id="fig-workflow">{% include 'm4/fig/workflow.svg' %}
+<figcaption><b>Figure 4.1.</b> The loop to follow every time. A problem at any step sends you back to fit a better model.</figcaption></figure>
+
+<h3 id="m4-diag-resid">4.1 Residual analysis</h3>
+<div class="box def"><b class="t">What to look at</b>
+<p>If the model is right, the residuals \(e_i=y_i-\hat y_i\) behave like the errors \(\varepsilon_i\): patternless noise. Three standard checks:</p>
+<p>&bull; <b>Residuals versus fitted values</b> (for linearity and constant variance). Want: a flat, even band around 0.<br>
+&bull; <b>Normal Q-Q plot</b> (for normality): sorted residuals against the quantiles a normal sample would have. Want: points near a straight line.<br>
+&bull; <b>Residuals in time or collection order</b> (for independence), with the <b>Durbin-Watson</b> statistic
+\[d=\frac{\sum_{t=2}^{n}(e_t-e_{t-1})^2}{\sum_{t=1}^{n}e_t^2}\approx2(1-r_1),\]
+where \(r_1\) is the correlation between successive residuals. \(d\approx2\): no autocorrelation; \(d\) well below 2: positive autocorrelation (neighbours alike); well above 2: negative.</p></div>
+<div class="box why"><b class="t">Why residual plots reveal the problems</b>
+<p>Least squares forces the residuals to have zero mean and zero correlation with the fitted values, <i>on average and linearly</i>. So any structure still visible must be something the line cannot capture: a curve left over (linearity fails), a spread that grows with the fitted value (variance not constant), a single huge residual (outlier), or runs of same-sign residuals (dependence). The Q-Q plot compares the residuals with what normal errors would produce: a bend away from the line means skewness or heavy tails.</p></div>
+<figure id="fig-residgal">{% include 'm4/fig/resid_gallery.svg' %}
+<figcaption><b>Figure 4.2.</b> Residuals against fitted values. Top left is what you want. Curved: the relationship is not a straight line. Funnel: the spread grows with the level, so a single \(\sigma\) is wrong. Bottom right: one point far from the rest.</figcaption></figure>
+<figure id="fig-qq">{% include 'm4/fig/qq.svg' %}
+<figcaption><b>Figure 4.3.</b> Q-Q plots of 30 residuals. Left: normal sample, points hug the line. Right: right-skewed sample, points leave the line at both ends in the skewed pattern.</figcaption></figure>
+<figure id="fig-dw">{% include 'm4/fig/dw.svg' %}
+<figcaption><b>Figure 4.4.</b> Residuals in time order for two simulated series of 20 points. Independent errors wander randomly (\(d=2.36\)); autocorrelated errors drift in runs (\(d=0.93\)).</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: Durbin-Watson on the study data</b>
+<p>The residuals of the study-hours fit, in order, are \(1.875\), \(1.375\), \(0.375\), \(-4.125\), \(0.875\), \(-4.625\), \(1.375\), \(2.875\). Successive differences: \(-0.5\), \(-1\), \(-4.5\), \(5\), \(-5.5\), \(6\), \(1.5\). Squares sum to \(0.25+1+20.25+25+30.25+36+2.25=115\). Denominator \(\sum e^2=\text{SSE}=54.875\).
+\[d=\frac{115}{54.875}=2.10.\]
+Close to 2: no sign of autocorrelation (the signs alternate rather than run). The formal test compares \(d\) with tables of bounds for given \(n\) and \(k\); with only 8 points those tables give little power, and the honest summary is that eight points can show only gross violations. The six residual plots above are what to compare against when you have more data.</p>
+<p><b>Independent check:</b> the simulated series in Figure 4.4 give \(d=2.36\) (independent) and \(0.93\) (positively autocorrelated), on the same side of 2 as the approximation \(2(1-r_1)\) predicts (for the second series \(r_1=0.40\), so \(2(1-r_1)=1.21\); the approximation is rough for \(n=20\)).</p></div>
+<div class="scroll"><table class="t"><tr><th>Symptom</th><th>Likely cause</th><th>Common remedies</th></tr>
+<tr><td>curve in residuals vs fitted</td><td>non-linear relationship</td><td>add \(x^2\), transform \(x\) or \(y\) (log, square root)</td></tr>
+<tr><td>funnel (spread grows)</td><td>non-constant variance</td><td>transform \(y\) (e.g. log); weighted least squares</td></tr>
+<tr><td>Q-Q plot bends</td><td>skewed or heavy-tailed errors</td><td>transform \(y\); check outliers</td></tr>
+<tr><td>runs in time order, \(d\ll2\)</td><td>dependent errors</td><td>add time-related predictors; time-series models</td></tr>
+<tr><td>one isolated large residual</td><td>outlier or data error</td><td>check the record; see 4.2</td></tr></table></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; Residual plots against \(x\) or against \(\hat y\) are the useful ones; a plot of \(y\) against \(\hat y\) hides problems. A good \(R^2\) does not replace them.<br>
+&bull; Normality is about the residuals, not \(y\); and with a large sample, mild non-normality barely affects the \(t\) and \(F\) results (the CLT again).<br>
+&bull; Fixing one problem by transforming \(y\) can change the others; recheck every plot after each change.</p></div>
+
+<h3 id="m4-diag-infl">4.2 Outliers, leverage and influence</h3>
+<div class="box def"><b class="t">Three different ideas</b>
+<p>&bull; An <b>outlier</b> has an unusually large residual: it is far from the line in the \(y\) direction.<br>
+&bull; A point has high <b>leverage</b> if its \(x\) value is far from the other \(x\)'s, so it has the power to pull the line. The leverage \(h_{ii}\) is the \(i\)th diagonal entry of the hat matrix \(H=X(X^TX)^{-1}X^T\) (which maps \(\mathbf y\) to \(\hat{\mathbf y}\)); in simple regression \(h_{ii}=\frac1n+\frac{(x_i-\bar x)^2}{S_{xx}}\). Always \(0\le h_{ii}\le1\) and \(\sum h_{ii}=k+1\); flag \(h_{ii}>2(k+1)/n\).<br>
+&bull; A point is <b>influential</b> if deleting it changes the fit a lot. Measured by <b>Cook's distance</b>
+\[D_i=\frac{e_i^2}{(k+1)\,s^2}\cdot\frac{h_{ii}}{(1-h_{ii})^2},\]
+with rule-of-thumb flags \(D_i>1\), or \(D_i>4/n\) for a stricter look.
+The <b>standardised residual</b> \(e_i/\big(s\sqrt{1-h_{ii}}\big)\) puts residuals on a common scale (values beyond \(\pm2\) or \(\pm3\) are unusual).</p></div>
+<div class="box why"><b class="t">Why leverage and residual must be combined</b>
+<p>The formula for \(D_i\) is a product: how far off the line the point is (\(e_i^2\)) times how much pull it has (\(h_{ii}/(1-h_{ii})^2\)). A point with a huge residual at the middle of the \(x\)-range barely tilts the line; a point far out in \(x\) but exactly on the trend reinforces the line; only a point that is both far out in \(x\) and off the trend drags the line around. High-leverage points also tend to have <i>small</i> residuals (the line is pulled toward them, so \(\operatorname{Var}(e_i)=\sigma^2(1-h_{ii})\) is small), which is why you cannot find them by scanning residuals alone.</p></div>
+<figure id="fig-inftypes">{% include 'm4/fig/influence_types.svg' %}
+<figcaption><b>Figure 4.5.</b> The study data plus one extra student. A: an outlier in marks but in the middle of the hours range. B: far in hours, right on the line. C: far in hours and off the line.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: three added points</b>
+<p>Original line: \(\hat y=43.125+3.5x\). In the original eight points the leverages are \(0.397\), \(0.299\), \(0.168\), \(0.136\), \(0.136\), \(0.168\), \(0.299\), \(0.397\) (they sum to \(2\)).</p>
+<div class="scroll"><table class="t"><tr><th>added point</th><th>new slope</th><th>leverage</th><th>Cook's \(D\)</th></tr>
+<tr><td>A: \((7,\,85)\), mid-range, high mark</td><td>3.50</td><td>0.11</td><td>0.36</td></tr>
+<tr><td>B: \((25,\,130.6)\), far, on the line</td><td>3.50</td><td>0.78</td><td>\(\approx0\)</td></tr>
+<tr><td>C: \((25,\,40)\), far, off the line</td><td>\(-0.32\)</td><td>0.78</td><td>12.38</td></tr></table></div>
+<p>With \(n=9\), the cut-off \(2(k+1)/n=4/9=0.44\), so B and C both have high leverage (0.78), but only C is <i>influential</i>: one student alone turns a strong rising line (\(r=0.977\)) into a slightly falling one (slope \(-0.32\), \(r=-0.14\)). Its standardised residual is only \(-2.61\), modest next to how much it distorts the fit, which is the leverage effect described above. Figure 4.6 compares the nine Cook's distances: the largest of the other eight is \(0.21\).</p>
+<p><b>Independent check:</b> recomputing \(D_i\) by brute force (refit without observation \(i\), measure the change in all nine fitted values, divide by \((k+1)s^2\)) gives the same nine numbers as the formula.</p></div>
+<figure id="fig-cook">{% include 'm4/fig/cook_bars.svg' %}
+<figcaption><b>Figure 4.6.</b> Cook's distance for the nine points of case C. One point is worth about 60 times the next.</figcaption></figure>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "Delete outliers." Not automatically: first check for a recording error; if the point is genuine, report the fit with and without it, or use a robust method. Deleting points because they spoil the fit is not honest analysis.<br>
+&bull; "High leverage is bad." It is only a potential: B above has the same leverage as C and does no harm.<br>
+&bull; Influential points need not have large residuals, so look at \(D_i\) as well as at residual plots.</p></div>
+
+<h3 id="m4-diag-collin">4.3 Multicollinearity</h3>
+<div class="box def"><b class="t">Definition and the VIF</b>
+<p><b>Multicollinearity</b> means that two or more predictors are strongly linearly related. The <b>variance inflation factor</b> for predictor \(j\) is
+\[\text{VIF}_j=\frac{1}{1-R_j^2},\]
+where \(R_j^2\) is the \(R^2\) from regressing \(x_j\) on all the <i>other</i> predictors. With two predictors \(R_j^2=r_{12}^2\). Common flags: \(\text{VIF}>5\) (worth a look), \(>10\) (a problem).</p></div>
+<div class="box why"><b class="t">Why it matters: the standard error blows up</b>
+<p>One can show \(\operatorname{Var}(b_j)=\dfrac{\sigma^2}{S_{x_jx_j}}\cdot\text{VIF}_j\): the usual variance of a slope, multiplied by the VIF. If \(x_2\) is almost a copy of \(x_1\), the data cannot separate their effects (you never see one change while the other holds still), so each coefficient is poorly determined even though the model as a whole predicts well. Predictions at points like those in the data stay fine; the individual interpretations ("the effect of \(x_1\) holding \(x_2\) fixed") become unreliable.</p></div>
+<figure id="fig-collin">{% include 'm4/fig/collinear.svg' %}
+<figcaption><b>Figure 4.7.</b> Left: advertising against salespeople (\(r=0.82\)). Middle: advertising against a made-up near-copy \(x_3=x_1+\text{small noise}\) (\(r=0.996\)). Right: the standard errors of the two slopes in each model.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example</b>
+<p><b>Stores model:</b> \(r_{12}=0.8215\), so \(\text{VIF}=1/(1-0.6749)=3.08\) for both predictors: a modest inflation; standard errors \(0.47\) and \(0.97\); both significant.</p>
+<p><b>Collinear model:</b> replace salespeople by \(x_3=x_1+\) a tiny wobble of at most \(\pm0.5\) (\(r=0.996\), \(\text{VIF}=125.7\)). Same \(y\). Fitted: \(b_1=6.85,\ b_3=-2.46\), with standard errors \(5.81\) and \(5.87\) (6 to 12 times as large as before). Individual \(t\)'s are \(1.18\) and \(-0.42\): neither is significant. Yet the overall \(F\)-test gives \(p=4.8\times10^{-5}\) and \(R^2=0.890\) (essentially the same as advertising alone, 0.888).</p>
+<p><b>Reading it:</b> the model clearly predicts sales; it cannot tell which of two near-identical variables deserves the credit, and one coefficient has even taken the wrong sign. That mix (significant \(F\), no significant \(t\)'s, large VIFs, unstable signs) is the classic multicollinearity signature.</p>
+<p><b>Independent check:</b> VIF from the formula (\(1/(1-r^2)\)) matches the diagonal of the inverse correlation matrix, the standard computing route, for both models.</p></div>
+<div class="box mis"><b class="t">Misconceptions and remedies</b>
+<p>&bull; It does not bias the coefficients or hurt overall fit: it inflates their variance.<br>
+&bull; Fixes: drop or combine redundant predictors (an average, a ratio), collect data that varies them independently, or use a penalised method such as ridge regression (beyond this syllabus).<br>
+&bull; Do not read signs and sizes of individual coefficients when VIFs are large.</p></div>
+
+<h3 id="m4-diag-valid">4.4 Model validation</h3>
+<div class="box def"><b class="t">The problem: a model always fits its own data well</b>
+<p>The <b>training error</b> (measured on the data the model was fitted to) is optimistic, and it can only fall as the model gets more flexible. What matters is the <b>test error</b> on new data. Ways to estimate it:</p>
+<p>&bull; <b>Hold-out:</b> randomly split the data (say 70% fit, 30% test); fit on the first part, measure error on the second.<br>
+&bull; <b>\(K\)-fold cross-validation:</b> split into \(K\) folds; each fold takes a turn as test set while the model is fitted on the other \(K-1\); average the \(K\) errors (Figure 4.8). Typical \(K=5\) or \(10\).<br>
+&bull; <b>Leave-one-out (LOOCV):</b> \(K=n\). For linear regression no refitting is needed: the leave-one-out residual is \(e_i/(1-h_{ii})\), and \(\text{PRESS}=\sum\big(e_i/(1-h_{ii})\big)^2\).<br>
+&bull; Error measures: \(\text{RMSE}=\sqrt{\text{mean}(y-\hat y)^2}\), or MAE; adjusted \(R^2\) (Section 3.3) is a quick in-sample alternative.</p></div>
+<figure id="fig-kfold">{% include 'm4/fig/kfold.svg' %}
+<figcaption><b>Figure 4.8.</b> Five-fold cross-validation. Every observation is predicted once, by a model that never saw it.</figcaption></figure>
+<div class="box why"><b class="t">Why flexible models fail on new data</b>
+<p>A model with many free parameters can bend to follow the random noise in the sample (<b>overfitting</b>). That noise does not repeat in new data, so the wiggles hurt. A model that is too simple (<b>underfitting</b>) misses real structure. Test error is therefore U-shaped in complexity, and the best model sits at the bottom of the U. Training error cannot show that, but cross-validation can.</p></div>
+<figure id="fig-valid">{% include 'm4/fig/validation.svg' %}
+<figcaption><b>Figure 4.9.</b> Thirty simulated points from a quadratic plus noise (\(\sigma=1.5\)), fitted by polynomials of degree 1 to 8.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example 1: choosing a polynomial degree</b>
+<div class="scroll"><table class="t"><tr><th>degree</th><th>training RMSE</th><th>test RMSE (200 new points)</th><th>5-fold CV RMSE</th></tr>
+<tr><td>1</td><td>1.499</td><td>1.806</td><td>1.708</td></tr>
+<tr><td>2</td><td>1.279</td><td>1.520</td><td>1.577</td></tr>
+<tr><td>3</td><td>1.255</td><td>1.536</td><td>1.579</td></tr>
+<tr><td>5</td><td>1.247</td><td>1.546</td><td>1.755</td></tr>
+<tr><td>8</td><td>1.188</td><td>1.550</td><td>3.245</td></tr></table></div>
+<p>Training error falls steadily, from 1.50 to 1.19, which would "choose" degree 8 and chase noise (Figure 4.9, right). Cross-validation is lowest at degree 2 (1.577) and the large fresh test set agrees (1.520): the quadratic, which is how the data were generated. Degree 1 underfits (error 1.81 on new data); degree 8's cross-validated error doubles because with 24 training points per round, eight-degree curves are unstable. (The test error is flat for degrees 3 to 8: with 30 training points the harm of overfitting shows up much more in the cross-validated number than here, so do not read a flat test curve as "extra terms are free".)</p></div>
+<div class="box ex"><b class="t">Worked example 2: leave-one-out for the study data</b>
+<p>Leave-one-out residuals \(e_i/(1-h_{ii})\) using the leverages of Section 4.2, then \(\text{PRESS}=\sum(\cdot)^2=95.02\), so the leave-one-out RMSE is \(\sqrt{95.02/8}=3.45\) marks, compared with the in-sample figure \(\sqrt{54.875/8}=2.62\). That gap (about 30% worse) is the typical optimism of the training error.</p>
+<p><b>Independent check:</b> actually refitting the line eight times, leaving out each student in turn, gives exactly the same eight leave-one-out residuals as the shortcut formula.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; <b>Data leakage:</b> any choice made using the test data (picking predictors, tuning, transformations) contaminates it. Keep a final test set untouched until the end.<br>
+&bull; A random split is not enough for time-ordered data: test on the later period, not a random subset.<br>
+&bull; A validated model is validated only for data like the sample: new conditions need new checks.</p></div>
+
+<h4>Section 4 summary</h4>
+<div class="scroll"><table class="t"><tr><th>Check</th><th>Tool</th><th>Warning sign</th></tr>
+<tr><td>linearity, equal variance</td><td>residuals vs fitted</td><td>curve, funnel</td></tr>
+<tr><td>normality</td><td>normal Q-Q plot</td><td>bends away from the line</td></tr>
+<tr><td>independence</td><td>time-order plot, \(d\approx2(1-r_1)\)</td><td>runs, \(d\) far from 2</td></tr>
+<tr><td>outliers, leverage</td><td>standardised residual, \(h_{ii}\)</td><td>beyond \(\pm2\); \(h_{ii}>2(k+1)/n\)</td></tr>
+<tr><td>influence</td><td>Cook's \(D\)</td><td>\(D>1\) (or \(>4/n\))</td></tr>
+<tr><td>multicollinearity</td><td>VIF</td><td>\(>5\) or \(>10\)</td></tr>
+<tr><td>generalisation</td><td>hold-out, CV, PRESS</td><td>test error far above training error</td></tr></table></div>

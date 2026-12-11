@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Module 3 · Functional materials · BACHY105{% endblock %}
+{% block accent %}{{ m.color }}{% endblock %}
+{% block body %}
+<header class="hero"><div style="max-width:900px;margin:0 auto">
+  <h1>Module 3 · Functional materials</h1>
+  <p>Materials chosen for what they <em>do</em>: conduct, switch, store magnetic bits, carry heat away, or behave differently once they are only nanometres across. {{ m.hours }} lecture hours; this version adds a full textbook layer on top of the syllabus topics.</p>
+</div></header>
+<main class="wrap">
+<div class="modnav"><a class="btn" href="{{ url_for('index') }}">← Dashboard</a>
+  <span>{% if prev_m %}<a class="btn" href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% endif %}
+  <a class="btn" href="{{ url_for('quiz') }}">Quiz</a></span></div>
+
+<article>
+<div class="card toc"><strong>In this module</strong> <span class="t-sum" style="margin:0">(items marked <span class="chip">extra</span> go beyond the one-line syllabus wording)</span>
+{% for t in m.topics %}<details class="topic"><summary><span class="chev">▸</span><a class="t-title" href="#{{ t.id }}">{{ loop.index }}. {{ t.title }}</a></summary>
+{% for sb in t.subtopics %}<a class="sub" style="display:block" href="#{{ sb.id }}">{{ loop.index }}. {{ sb.title }}{% if sb.extra %}<span class="chip">extra</span>{% endif %}</a>{% endfor %}</details>{% endfor %}
+<a href="#m3-summary">Summary tables and self-test</a></div>
+
+<p class="lead">A <strong>functional material</strong> is chosen for a property it <em>performs</em> (conducting, magnetising, conducting heat, absorbing or emitting light) rather than for strength or looks. One idea ties this module together: <strong>properties come from how electrons are arranged</strong> (in bands, in spins, in confined boxes), and from <strong>size and structure</strong>. Module 2’s devices were built from exactly these materials: Si and TiO₂ in solar cells, LiCoO₂ in batteries, Pt nanoparticles in fuel cells, and a cooled pack to keep it all safe.</p>
+<div class="box def"><p><strong>Reading map.</strong> Electrical (1) uses band theory; magnetic (2) uses electron spin and exchange; cooling (3) is about moving heat with fluids (classical heat transfer); nanomaterials (4) shows what changes when size drops below ~100 nm, and links back to everything else: nano-gold, quantum dots, nano-TiO₂, nano-Si.</p></div>
+
+{% include "m3/_1_electrical.html" %}
+{% include "m3/_2_magnetic.html" %}
+{% include "m3/_3_cooling.html" %}
+{% include "m3/_4_nano.html" %}
+{% include "m3/_5_practice.html" %}
+{% include "m3/_6_summary.html" %}
+</article>
+
+<div class="modnav"><a class="btn" href="{{ url_for('index') }}">← Dashboard</a>
+  <span>{% if prev_m %}<a class="btn" href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% endif %}
+  <a class="btn" href="{{ url_for('quiz') }}">Quiz</a></span></div>
+</main>
+<script>
+try{document.querySelectorAll('ul.check input').forEach(function(c){var k='bachy105-m3-'+c.dataset.k;c.checked=localStorage.getItem(k)==='1';c.addEventListener('change',function(){localStorage.setItem(k,c.checked?'1':'0')})})}catch(e){}
+</script>
+{% endblock %}

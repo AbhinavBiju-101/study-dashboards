@@ -1,0 +1,148 @@
+{% import '_macros.html' as mac with context %}
+{% macro clockface(cx, cy, h, m, hi=false) -%}
+<g transform="translate({{ cx }} {{ cy }})">
+  <circle r="46" fill="{{ '#ffe3b8' if hi else '#fffdf7' }}" stroke="{{ '#c28a10' if hi else '#6b645a' }}" stroke-width="3"/>
+  {% for t in range(12) %}<line x1="0" y1="-40" x2="0" y2="-35" stroke="#6b645a" stroke-width="2" transform="rotate({{ t * 30 }})"/>{% endfor %}
+  <line x1="0" y1="0" x2="0" y2="-22" stroke="#2a2622" stroke-width="5" stroke-linecap="round" transform="rotate({{ (h % 12) * 30 + m * 0.5 }})"/>
+  <line x1="0" y1="0" x2="0" y2="-34" stroke="#c0392b" stroke-width="3" stroke-linecap="round" transform="rotate({{ m * 6 }})"/>
+  <circle r="3" fill="#2a2622"/>
+</g>
+{%- endmacro %}
+{% call mac.topic('m4-time') %}
+
+{% call mac.sub('m4-time-hours') %}
+<p>Telling the time needs only two counters: <b>〜じ</b> for the hour and <b>〜ふん / 〜ぷん</b> for minutes. Hours are almost regular; minutes change their sound in a pattern you can learn once.</p>
+{% call mac.box('def') %}
+<p><b>〜じ (時)</b> counts hours: いちじ, にじ, さんじ… <b>〜ふん (分)</b> counts minutes. <b>はん (半)</b> means “half” and is used for :30: <b>さんじはん</b> = 3:30. The number comes first and the counter follows with no space: <i>ろくじ</i>, <i>じゅっぷん</i>.</p>
+{% endcall %}
+{% call mac.fig('Three hours with a special reading: 4 is よ, 7 is しち, 9 is く. Everything else uses the plain number.') %}
+<svg viewBox="0 0 720 200" role="img" aria-label="Clocks showing 4:00, 7:00 and 9:00 with their special readings">
+  {{ clockface(120, 85, 4, 0, true) }}{{ clockface(360, 85, 7, 0, true) }}{{ clockface(600, 85, 9, 0, true) }}
+  <g class="jpt" text-anchor="middle">
+    <text x="120" y="162" font-size="22">よじ</text><text x="120" y="182" font-size="11" fill="#6b645a" font-family="sans-serif">yoji · not よんじ, not しじ</text>
+    <text x="360" y="162" font-size="22">しちじ</text><text x="360" y="182" font-size="11" fill="#6b645a" font-family="sans-serif">shichiji · not ななじ</text>
+    <text x="600" y="162" font-size="22">くじ</text><text x="600" y="182" font-size="11" fill="#6b645a" font-family="sans-serif">kuji · not きゅうじ</text>
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Hour</th>{% for h in c4.hours %}<th>{{ h.n }}</th>{% endfor %}</tr>
+<tr><td>Reading</td>{% for h in c4.hours %}<td class="k"><span class="say" data-say="{{ h.kana }}"{% if h.odd %} style="background:#ffe3b8"{% endif %}>{{ h.kana }}</span></td>{% endfor %}</tr>
+<tr><td>Romaji</td>{% for h in c4.hours %}<td>{{ h.romaji }}</td>{% endfor %}</tr>
+</table></div>
+{% call mac.fig('Minutes: the counter is ふん, but after 1, 3, 4, 6, 8 and 10 it becomes ぷん (with a small っ for 1, 6, 8, 10). Orange = ぷん.') %}
+<svg viewBox="0 0 720 {{ 30 + ((c4.minutes|length + 5) // 6) * 64 }}" role="img" aria-label="Minute readings coloured by ふん or ぷん">
+  <g class="jpt" text-anchor="middle">
+  {% for m in c4.minutes %}
+    {% set x = 10 + (loop.index0 % 6) * 118 %}{% set y = 10 + (loop.index0 // 6) * 64 %}
+    <rect x="{{ x }}" y="{{ y }}" width="108" height="54" rx="8" fill="{{ '#ffe3b8' if m.p else '#e7f4ea' }}" stroke="{{ '#c28a10' if m.p else '#3f8f55' }}" stroke-width="2"/>
+    <text x="{{ x + 54 }}" y="{{ y + 22 }}" font-size="12" fill="#6b645a" font-family="sans-serif">{{ m.n }}</text>
+    <text x="{{ x + 54 }}" y="{{ y + 44 }}" font-size="{{ 15 if m.kana|length > 6 else 18 }}">{{ m.kana }}</text>
+  {% endfor %}
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Minutes</th><th>Reading</th><th>Romaji</th></tr>
+{% for m in c4.minutes %}<tr><td>{{ m.n }}</td><td class="k"><span class="say" data-say="{{ m.kana }}">{{ m.kana }}</span></td><td>{{ m.romaji }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('why') %}
+<p>The ぷん forms come from the sound before it: a number ending in a closed, stopped sound (いち, ろく, はち, じゅう) turns ふん into a doubled ぷ (いっぷん). The numbers 3, 4 (よん) and the final ん use ぷん without a small っ (さんぷん, よんぷん). Do not memorise a table of 59; learn the ten endings and it extends: 21 = にじゅういっぷん, 30 = さんじゅっぷん.</p>
+{% endcall %}
+<h4>Examples</h4>
+<div class="tw"><table>
+<tr><th>Digital</th><th>Japanese</th><th>Romaji</th></tr>
+{% for c in c4.clocks if not c.ampm %}<tr><td>{{ c.en }}</td><td class="k"><span class="say" data-say="{{ c.kana }}">{{ c.kana }}</span></td><td>{{ c.romaji }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Read 8:15 and 6:10.</b></p>
+<ol>
+<li>8:15 = hour + minutes. はちじ + 15 minutes. 15 = じゅう + ご + ふん = じゅうごふん (5 takes ふん).</li>
+<li>6:10: ろくじ + じゅっぷん (10 takes ぷん, written with a small っ). The 6 is the hour so it stays ろく.</li>
+<li>Say them: <span class="jp say" data-say="はちじ じゅうごふん">はちじ じゅうごふん</span>, <span class="jp say" data-say="ろくじ じゅっぷん">ろくじ じゅっぷん</span>.</li>
+</ol>
+<p>Check: 3:05 is さんじ ごふん (5 = ふん); 4:30 is よじはん (hour 4 = よ).</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“4 o’clock is よんじ and 9 o’clock is きゅうじ.”</b> The hours 4, 7 and 9 are よじ, しちじ and くじ. In minutes 4 stays よん: よんぷん. Same number, different reading.</p>
+<p><b>“All minutes use ふん.”</b> 1, 3, 4, 6, 8, 10 and multiples of ten use ぷん (and 1, 6, 8, 10 add small っ): いっぷん, ろっぷん, はっぷん, じゅっぷん.</p>
+<p><b>“はん is only for 30 minutes past.”</b> Yes, but it replaces さんじゅっぷん in everyday speech: さんじはん, not さんじ さんじゅっぷん.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Say aloud the time on your watch right now, including the minutes. Check the ぷん / ふん of the last digit.</p>
+{% endcall %}
+<p class="next">Next: a.m., p.m. and asking the time (1.2).</p>
+{% endcall %}
+
+{% call mac.sub('m4-time-ampm') %}
+<p>Japanese often uses the 12-hour clock in speech, so it needs a word for before and after noon. Timetables use the 24-hour clock, which is read the same way (e.g. 15:00 = じゅうごじ).</p>
+{% call mac.box('def') %}
+<p><b>ごぜん (午前)</b> = a.m., <b>ごご (午後)</b> = p.m. They go <b>before</b> the time: ごぜん くじ, ごご さんじ. <b>なんじ</b> asks “what time?”, <b>なんぷん</b> “how many minutes?”. <b>〜ごろ</b> means “about / around” a clock time; <b>〜ぐらい</b> “about” for an amount.</p>
+{% endcall %}
+{% call mac.fig('A day on a line: ごぜん before noon, ごご after. The word comes before the hour.') %}
+<svg viewBox="0 0 720 170" role="img" aria-label="Timeline of a day split into gozen and gogo">
+  <rect x="40" y="60" width="320" height="34" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><rect x="360" y="60" width="320" height="34" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/>
+  <g class="jpt" text-anchor="middle">
+    <text x="200" y="83" font-size="18">ごぜん  a.m.</text><text x="520" y="83" font-size="18">ごご  p.m.</text>
+    <g font-size="11" fill="#6b645a" font-family="sans-serif"><text x="40" y="112">0:00</text><text x="200" y="112">6:00</text><text x="360" y="112">12:00 しょうご (noon)</text><text x="520" y="112">18:00</text><text x="680" y="112">24:00</text></g>
+    <text x="360" y="30" font-size="14" fill="#6b645a" font-family="sans-serif">ごぜん ろくじ = 6 a.m.   ごご ろくじ = 6 p.m.</text>
+    <text x="360" y="148" font-size="14" fill="#6b645a" font-family="sans-serif">Timetables: 18:00 = じゅうはちじ (24-hour clock)</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.sentences(c4.time_sentences) }}
+<h4>Question words</h4>
+{{ mac.words(c4.time_q) }}
+<h4>Times with a.m. and p.m.</h4>
+<div class="tw"><table>
+<tr><th>Digital</th><th>Japanese</th><th>Romaji</th></tr>
+{% for c in c4.clocks if c.ampm %}<tr><td>{{ c.en }}</td><td class="k"><span class="say" data-say="{{ c.kana }}">{{ c.kana }}</span></td><td>{{ c.romaji }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Ask and answer.</b> A friend asks the time; your watch says 3:05 p.m.</p>
+<ol><li>Question: いま なんじですか。</li><li>Answer: ごご さんじ ごふんです。</li><li>With “about”: ごご さんじごろです。</li></ol>
+<p>Check: ごご comes first; the hour 3 is さんじ and 5 minutes is ごふん.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Put ごぜん after the time: くじ ごぜん.”</b> It goes in front: ごぜん くじ. English says “9 a.m.”; Japanese says “a.m. 9”.</p>
+<p><b>“ごろ and ぐらい are interchangeable.”</b> ごろ is for a point in time (さんじごろ, “around three”); ぐらい is for a quantity (さんじかんぐらい, “about three hours”).</p>
+{% endcall %}
+<p class="next">Next: words for parts of the day, and the particle に (1.3).</p>
+{% endcall %}
+
+{% call mac.sub('m4-time-words') %}
+<p>Time is more than the clock: you also say <i>morning</i>, <i>tonight</i> and <i>now</i>, and you need to know when to attach the particle <b>に</b>.</p>
+{% call mac.box('def') %}
+<p><b>に</b> marks a <b>specific point in time</b> when an action happens: <i>しちじに おきます</i> “I get up <b>at</b> seven”. It is used with clock times, days of the week, dates and months. It is <b>not</b> used with relative words such as <b>きょう, あした, きのう, まいにち, いま</b>, or with the question word いつ.</p>
+{% endcall %}
+{% call mac.fig('Does it take に? Ask whether the time is a fixed point on a calendar or clock.') %}
+<svg viewBox="0 0 720 220" role="img" aria-label="Two groups of time words: with に and without に">
+  <g class="jpt" text-anchor="middle">
+    <rect x="20" y="15" width="330" height="190" rx="12" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="185" y="42" font-size="16">Fixed point → に</text>
+    <text x="185" y="82" font-size="19">しちじ<tspan fill="#c0392b" font-weight="700">に</tspan> おきます</text>
+    <text x="185" y="112" font-size="19">にちようび<tspan fill="#c0392b" font-weight="700">に</tspan> いきます</text>
+    <text x="185" y="142" font-size="19">しがつ<tspan fill="#c0392b" font-weight="700">に</tspan> いきます</text>
+    <text x="185" y="172" font-size="19">ごご さんじ<tspan fill="#c0392b" font-weight="700">に</tspan> あいます</text>
+    <rect x="370" y="15" width="330" height="190" rx="12" fill="#f1e4e1" stroke="#8a3c2e" stroke-width="2"/><text x="535" y="42" font-size="16">Relative word → no に</text>
+    <text x="535" y="82" font-size="19">あした いきます</text>
+    <text x="535" y="112" font-size="19">まいにち べんきょうします</text>
+    <text x="535" y="142" font-size="19">きのう はたらきました</text>
+    <text x="535" y="172" font-size="19">いま たべます</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.words(c4.time_words) }}
+{% call mac.box('ex') %}
+<p><b>Which of these needs に?</b> (a) 7:00 get up; (b) tomorrow work; (c) Sunday go; (d) every day study.</p>
+<ol><li>(a) a clock time → しちじ<b>に</b> おきます。</li><li>(b) relative word → あした はたらきます。</li><li>(c) a weekday → にちようび<b>に</b> いきます。</li><li>(d) relative word → まいにち べんきょうします。</li></ol>
+<p>Check: に appears for (a) and (c) only. If “a calendar page or clock tells you the time”, add に.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I put に after every time word: あしたに いきます.”</b> That sounds wrong. After あした, きょう, きのう, まいにち, いま, nothing is added.</p>
+<p><b>“With ごろ I still need に.”</b> You can say しちじごろ おきます (without に) or しちじごろに おきます. The に is optional after ごろ.</p>
+<p><b>“ばん and よる are exactly the same.”</b> よる is night as a time of day; ばん is “evening” and also appears in ばんごはん and こんばんは.</p>
+{% endcall %}
+<p class="next">Next: days, weeks, months and years (topic 2).</p>
+{% endcall %}
+
+{% endcall %}

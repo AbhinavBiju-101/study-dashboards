@@ -1,0 +1,44 @@
+<h2 id="m5-selftest">Module 5 at a glance &amp; self-test checklist</h2>
+<div class="tw"><table>
+<tr><th>Topic</th><th>The one-line rule</th></tr>
+<tr><td>try / throw / catch</td><td>A throw skips the rest of the try block and jumps to the first matching catch; unwinding runs destructors; catch class types by <c>const &amp;</c>.</td></tr>
+<tr><td>Standard exceptions</td><td>All derive from <c>std::exception</c> and have <c>what()</c>; <c>at()</c>, <c>stoi</c> and <c>new</c> throw; <c>operator[]</c> does not check.</td></tr>
+<tr><td>Custom exceptions</td><td>Derive from <c>exception</c>, override <c>what()</c>, add data; catch most specific first.</td></tr>
+<tr><td>Re-throwing</td><td>Bare <c>throw;</c> in a catch passes the original object on; <c>throw e;</c> slices; layers detect, add context, decide.</td></tr>
+<tr><td>Function templates</td><td><c>template &lt;typename T&gt;</c>; deduced from arguments or given as <c>f&lt;T&gt;()</c>; instantiated at compile time.</td></tr>
+<tr><td>Class templates</td><td><c>Stack&lt;int&gt;</c> is a class made from the blueprint; out-of-class members need the template header and <c>Stack&lt;T&gt;::</c>.</td></tr>
+<tr><td>Template parameters</td><td>Type (<c>typename T</c>), non-type (<c>int N</c>, compile-time constant) and default arguments; T must support the operations used.</td></tr>
+<tr><td>Specialization</td><td><c>template &lt;&gt;</c> for one exact type; partial specialization only for classes; most specialised match wins.</td></tr>
+<tr><td>vector</td><td>Dynamic array; <c>push_back</c>, <c>at</c>, <c>size</c>/<c>capacity</c>; middle insert shifts; reallocation invalidates iterators.</td></tr>
+<tr><td>list</td><td>Doubly linked; no <c>[]</c>; O(1) insert/erase at an iterator; member <c>sort()</c>.</td></tr>
+<tr><td>set</td><td>Sorted, unique, O(log n); <c>insert</c> returns <c>pair&lt;it,bool&gt;</c>; elements are const.</td></tr>
+<tr><td>map</td><td>Sorted key-value pairs; <c>[]</c> inserts, <c>at</c> throws, <c>find</c> returns <c>end()</c>; <c>it-&gt;first</c>/<c>second</c>.</td></tr>
+<tr><td>Iterators</td><td><c>[begin, end)</c> half-open; <c>end()</c> is one past; use <c>!=</c>; <c>erase</c> returns the next iterator.</td></tr>
+<tr><td>Algorithms</td><td>Free functions on iterator ranges with lambdas; erase-remove idiom; <c>binary_search</c> needs sorted data.</td></tr>
+</table></div>
+
+<h4>Can you do these without looking anything up?</h4>
+<ul class="checklist">
+<li><label><input type="checkbox"> Write a try/catch around a function that throws, and say exactly which lines run after the throw.</label></li>
+<li><label><input type="checkbox"> Predict the output order of constructor/destructor/handler messages when an exception unwinds two functions.</label></li>
+<li><label><input type="checkbox"> Choose the right standard exception for an index, a bad argument and an arithmetic overflow, and catch them through <c>exception</c>.</label></li>
+<li><label><input type="checkbox"> Explain why <c>v.at(i)</c> throws but <c>v[i]</c> does not, and what <c>new</c> throws on failure.</label></li>
+<li><label><input type="checkbox"> Write a custom exception family with a base class and three derived classes, and a function that throws each.</label></li>
+<li><label><input type="checkbox"> Order several catch blocks correctly and say what happens if the base handler comes first.</label></li>
+<li><label><input type="checkbox"> Write the loan-eligibility checker (age, income, limit) with custom exceptions and a loop over several customers.</label></li>
+<li><label><input type="checkbox"> Re-throw with <c>throw;</c> after logging and explain how it differs from <c>throw e;</c>.</label></li>
+<li><label><input type="checkbox"> Describe a three-layer design where each layer detects, adds context, or decides.</label></li>
+<li><label><input type="checkbox"> Write a function template <c>maxOf</c>, call it with <c>int</c>, <c>double</c> and <c>string</c>, and explain why <c>maxOf(3, 4.5)</c> fails.</label></li>
+<li><label><input type="checkbox"> Write a class template <c>Stack&lt;T&gt;</c> with one member function defined outside the class.</label></li>
+<li><label><input type="checkbox"> Explain why <c>Stack&lt;int&gt;</c> and <c>Stack&lt;double&gt;</c> are unrelated types.</label></li>
+<li><label><input type="checkbox"> Use a non-type template parameter (<c>FixedArray&lt;T, N&gt;</c>) and a default type argument.</label></li>
+<li><label><input type="checkbox"> Write a full specialization of a function template for <c>const char *</c> and a specialization of a class template for <c>bool</c>.</label></li>
+<li><label><input type="checkbox"> Use <c>vector</c> operations: push_back, insert, erase, resize, a 2-D vector, and explain size vs capacity.</label></li>
+<li><label><input type="checkbox"> Use <c>list</c> operations: push_front, insert at an iterator, remove, sort, splice; say when a list beats a vector.</label></li>
+<li><label><input type="checkbox"> Use <c>set</c>: insert (and read the returned pair), find, count, erase, lower_bound, descending order.</label></li>
+<li><label><input type="checkbox"> Use <c>map</c> to count word frequencies and explain what <c>m[key]</c> does for a missing key.</label></li>
+<li><label><input type="checkbox"> Traverse a container with an iterator loop, a const iterator, a reverse iterator and a range-based for.</label></li>
+<li><label><input type="checkbox"> Erase elements while iterating without invalidating the iterator.</label></li>
+<li><label><input type="checkbox"> Use sort, find, count_if, accumulate, transform and the erase-remove idiom with lambdas.</label></li>
+<li><label><input type="checkbox"> Build the certificate example: a class template, a function template comparing two objects, and a vector searched with iterators.</label></li>
+</ul>

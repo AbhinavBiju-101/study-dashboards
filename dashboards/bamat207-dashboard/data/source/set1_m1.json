@@ -1,0 +1,1988 @@
+{
+ "questions": [
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Remember",
+   "question": "Under which condition does P(A∪B) = P(A) + P(B) hold?",
+   "options": [
+    "A and B are independent",
+    "P(A) = P(B)",
+    "A is a subset of B",
+    "A and B are mutually exclusive"
+   ],
+   "answer": 3,
+   "explanation": "Axiom A3 (additivity) needs non-overlapping events; independence is a different property.",
+   "source": "m1-prob-axioms: axiom A3 additivity"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Apply",
+   "question": "Part 1 fails with probability 0.04, part 2 with 0.03, and both fail together with probability 0.01. What is the probability that neither part fails?",
+   "options": [
+    "0.93",
+    "0.94",
+    "0.06",
+    "0.92"
+   ],
+   "answer": 1,
+   "explanation": "P(at least one) = 0.04+0.03−0.01 = 0.06, so neither = 1−0.06 = 0.94. 0.93 forgets the overlap.",
+   "source": "m1-prob-axioms: two-part failure example 0.04/0.03/0.01 -> 0.94"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Apply",
+   "question": "Two fair dice are rolled. A = 'sum is 7' (6 outcomes), B = 'at least one die shows a six' (11 outcomes), and A∩B has 2 outcomes. What is P(A∪B)?",
+   "options": [
+    "5/12",
+    "17/36",
+    "11/36",
+    "1/2"
+   ],
+   "answer": 0,
+   "explanation": "(6+11−2)/36 = 15/36 = 5/12. 17/36 double-counts the 2 overlapping outcomes.",
+   "source": "m1-prob-axioms: two dice example, P(A∪B)=15/36"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Evaluate",
+   "question": "A student says: 'Probability 0 means the event is impossible.' Judge this claim.",
+   "options": [
+    "It is always true, because axiom A2 forbids zero-probability events that can occur",
+    "It is false even for a fair die, where some outcomes have probability 0",
+    "It holds for a finite sample space, but not in general: for a continuous quantity every single value has probability 0 yet some value occurs",
+    "It is true only when the event is also independent of every other event"
+   ],
+   "answer": 2,
+   "explanation": "For a continuous sample space each exact value has probability 0 although one of them must occur.",
+   "source": "m1-prob-axioms: misconception 'probability 0 means impossible'"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Understand",
+   "question": "Why must P(A∩B) be subtracted in P(A∪B) = P(A) + P(B) − P(A∩B)?",
+   "options": [
+    "Intersections always have negative probability",
+    "The overlap lies inside both P(A) and P(B), so adding them counts it twice",
+    "Axiom A2 requires the total to be reduced to 1",
+    "The events must be made independent first"
+   ],
+   "answer": 1,
+   "explanation": "The middle region of the Venn diagram is part of both circles, so it is counted twice by P(A)+P(B).",
+   "source": "m1-prob-axioms: addition rule derivation, rack figure (0.03+0.01 for A, overlap 0.01)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Create",
+   "question": "For two fair dice, you want P('sum is 7' or 'at least one six') by an independent complement check. Which construction is correct?",
+   "options": [
+    "Count the 25 no-six outcomes and take 1 − 25/36",
+    "Add 6/36 and 11/36 and stop",
+    "Count the 25 no-six outcomes, remove the 4 of them with sum 7 to leave 21, and take 1 − 21/36",
+    "Multiply 6/36 by 11/36"
+   ],
+   "answer": 2,
+   "explanation": "'Neither' = no six AND sum not 7 = 25−4 = 21 outcomes, giving 15/36. Using 25 alone ignores the sum-7 outcomes that have no six.",
+   "source": "m1-prob-axioms: two dice independent check by complement (25, 4, 21)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Remember",
+   "question": "Events A and B are independent when:",
+   "options": [
+    "P(A∩B) = 0",
+    "P(A|B) = P(B|A)",
+    "P(A∪B) = P(A) + P(B)",
+    "P(A∩B) = P(A)P(B)"
+   ],
+   "answer": 3,
+   "explanation": "Independence means probabilities multiply; P(A∩B)=0 describes mutually exclusive events.",
+   "source": "m1-prob-cond: definition of independent events"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Apply",
+   "question": "Two fair dice are rolled and you are told at least one shows a six (11 of the 36 outcomes). What is the probability the sum is 7?",
+   "options": [
+    "2/11",
+    "1/6",
+    "1/3",
+    "2/36"
+   ],
+   "answer": 0,
+   "explanation": "Only (1,6) and (6,1) among the 11 remaining outcomes sum to 7. 1/6 is the unconditioned value.",
+   "source": "m1-prob-cond: dice conditional example 2/11"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Apply",
+   "question": "A box holds 20 chips, 5 defective. Two chips are drawn without replacement. What is the probability both are defective?",
+   "options": [
+    "1/16",
+    "1/19",
+    "1/4",
+    "2/19"
+   ],
+   "answer": 1,
+   "explanation": "(5/20)(4/19)=1/19. 1/16 wrongly keeps 5/20 for the second draw.",
+   "source": "m1-prob-cond: sampling without replacement 5/20 x 4/19"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Evaluate",
+   "question": "A student argues: 'A and B are mutually exclusive with positive probabilities, so they are independent.' Evaluate.",
+   "options": [
+    "Wrong: P(A∩B)=0 ≠ P(A)P(B), so they are dependent",
+    "Correct: they never affect each other",
+    "Correct, but only if P(A)=P(B)",
+    "Wrong: they are independent only if P(A∩B)=1"
+   ],
+   "answer": 0,
+   "explanation": "If A occurs, B certainly did not, so A gives information about B.",
+   "source": "m1-prob-cond: misconception 1, independent vs mutually exclusive"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Analyze",
+   "question": "Two dice: E = 'first die even', A = 'sum is 7'. P(E)=1/2, P(A)=1/6, P(E∩A)=1/12. Which explanation best accounts for E and A being independent even though the sum depends on the first die?",
+   "options": [
+    "The two events are mutually exclusive",
+    "The first die has no effect on the sum",
+    "P(E∩A) is much smaller than P(E)",
+    "Whatever the first die shows, exactly one value of the second die gives sum 7, so the chance stays 1/6"
+   ],
+   "answer": 3,
+   "explanation": "Independence is P(A|E)=P(A)=1/6, which holds because one second-die value always works.",
+   "source": "m1-prob-cond: surprising independent pair E and A"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Apply",
+   "question": "Suppliers B1, B2, B3 provide 50%, 30%, 20% of chips with defect rates 2%, 3%, 5%. What is P(defective) for a random chip?",
+   "options": [
+    "0.033",
+    "0.050",
+    "0.029",
+    "0.010"
+   ],
+   "answer": 2,
+   "explanation": "0.02(0.5)+0.03(0.3)+0.05(0.2)=0.029. 0.033 is the unweighted average of the rates.",
+   "source": "m1-prob-cond: three-supplier total probability 0.029"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Understand",
+   "question": "In P(A|B) = P(A∩B)/P(B), why do we divide by P(B)?",
+   "options": [
+    "To make P(A|B) equal P(B|A)",
+    "Because A and B are independent",
+    "To remove the overlap counted twice",
+    "B becomes the new sample space, so its old-scale size P(B) must be rescaled to total 1"
+   ],
+   "answer": 3,
+   "explanation": "Dividing by P(B) makes P(B|B)=1 so P(·|B) is a genuine probability.",
+   "source": "m1-prob-cond: why conditional probability works"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Remember",
+   "question": "In Bayes' theorem P(B_i|A) = P(A|B_i)P(B_i)/P(A), what is P(A|B_i) called?",
+   "options": [
+    "The prior",
+    "The posterior",
+    "The likelihood",
+    "The partition"
+   ],
+   "answer": 2,
+   "explanation": "P(B_i) is the prior and P(B_i|A) the posterior.",
+   "source": "m1-prob-bayes: names prior/likelihood/posterior"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Understand",
+   "question": "What is Bayes' theorem in essence?",
+   "options": [
+    "The multiplication rule applied in both orders to P(A∩B_i), divided by P(A)",
+    "A consequence of independence of A and B_i",
+    "A new axiom added to A1–A3",
+    "The complement rule applied to partitions"
+   ],
+   "answer": 0,
+   "explanation": "P(A|B_i)P(B_i)=P(B_i|A)P(A); divide by P(A) and expand with total probability.",
+   "source": "m1-prob-bayes: why it works, two lines"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Apply",
+   "question": "1% of units are faulty. A sensor alarms for 95% of faulty units and falsely for 4% of good units. An alarm sounds. What is P(faulty)?",
+   "options": [
+    "0.95",
+    "About 0.19",
+    "0.04",
+    "About 0.49"
+   ],
+   "answer": 1,
+   "explanation": "P(L)=0.0095+0.0396=0.0491; 0.0095/0.0491≈0.193.",
+   "source": "m1-prob-bayes: base-rate example 0.193"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Analyze",
+   "question": "For three suppliers with shares 50%, 30%, 20% and defect rates 2%, 3%, 5% (P(defective)=0.029), what is the probability a defective chip came from supplier 3?",
+   "options": [
+    "0.20",
+    "0.050",
+    "About 0.345",
+    "About 0.310"
+   ],
+   "answer": 2,
+   "explanation": "0.05(0.20)/0.029=0.010/0.029≈0.345. 0.20 is the prior; 0.310 belongs to supplier 2.",
+   "source": "m1-prob-bayes: which supplier, posterior 0.345"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Analyze",
+   "question": "Same sensor (95% sensitivity, 4% false-alarm rate) but 10% of units are faulty. How does P(faulty | alarm) compare with the 19.3% found when 1% were faulty?",
+   "options": [
+    "It rises to about 0.725 because the larger prior means fewer of the alarms are false",
+    "It stays near 0.193 because the sensor is unchanged",
+    "It falls because more faulty units means more misses",
+    "It becomes exactly 0.95"
+   ],
+   "answer": 0,
+   "explanation": "0.095/(0.095+0.036)=0.725; the same sensor is more convincing when faults are common.",
+   "source": "m1-prob-bayes: Try it, 10% faulty -> 0.725"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Evaluate",
+   "question": "A manager says: 'The sensor is 95% accurate, so an alarm means a 95% chance the unit is faulty.' Evaluate.",
+   "options": [
+    "Correct: sensitivity equals the posterior",
+    "Flawed: 95% is P(alarm | faulty); the question needs P(faulty | alarm), which base-rate neglect hides",
+    "Flawed only because 4% false alarms should be added to 95%",
+    "Correct if the faults are independent"
+   ],
+   "answer": 1,
+   "explanation": "With 10,000 units, 95 true alarms are swamped by 396 false ones: 95/491≈0.193.",
+   "source": "m1-prob-bayes: misconception base-rate neglect; 10,000-unit count"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Analyze",
+   "question": "After a second independent alarm (sensitivity 0.95, false-alarm rate 0.04, prior 0.01), what is P(faulty)?",
+   "options": [
+    "About 0.386",
+    "About 0.903",
+    "About 0.037",
+    "About 0.851"
+   ],
+   "answer": 3,
+   "explanation": "0.009025/(0.009025+0.0016·0.99)=0.851.",
+   "source": "m1-prob-bayes: updating again, two alarms 0.851"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-def",
+   "bloom": "Remember",
+   "question": "A random variable X is best defined as:",
+   "options": [
+    "A number whose value is unknown",
+    "A probability assigned to an event",
+    "A function from the sample space to the real numbers",
+    "A sample space of numerical outcomes"
+   ],
+   "answer": 2,
+   "explanation": "X assigns a real number X(ω) to every outcome ω.",
+   "source": "m1-rv-def: definition"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-def",
+   "bloom": "Understand",
+   "question": "For X = number of heads in three tosses, why is P(X=1) a sum of several outcome probabilities?",
+   "options": [
+    "Each toss is independent so values must add",
+    "X=1 is a continuous event",
+    "The eight outcomes are not equally likely",
+    "Several outcomes (HTT, THT, TTH) map to the value 1, so their probabilities are added"
+   ],
+   "answer": 3,
+   "explanation": "P(X=x) is the probability of the set of outcomes sent to x.",
+   "source": "m1-rv-def: three-coin mapping figure"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-def",
+   "bloom": "Apply",
+   "question": "X is the number of heads in three fair tosses. What is P(X=1)?",
+   "options": [
+    "3/8",
+    "1/8",
+    "1/3",
+    "1/2"
+   ],
+   "answer": 0,
+   "explanation": "Three outcomes (HTT, THT, TTH) out of 8.",
+   "source": "m1-rv-def: three coins P(X=1)=3/8"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-def",
+   "bloom": "Apply",
+   "question": "X is the number of heads in three fair tosses. What is P(X≥2)?",
+   "options": [
+    "3/8",
+    "1/2",
+    "3/4",
+    "1/8"
+   ],
+   "answer": 1,
+   "explanation": "P(X=2)+P(X=3)=3/8+1/8=1/2.",
+   "source": "m1-rv-def: three coins P(X=2),P(X=3)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-def",
+   "bloom": "Evaluate",
+   "question": "A student says: 'A random variable is just an unknown number, so X² is not a random variable on the same experiment.' Evaluate.",
+   "options": [
+    "Correct: only X itself counts",
+    "Wrong: since X is a function on the sample space, X², 2X+1 and so on are also random variables there",
+    "Correct: squaring makes it continuous",
+    "Wrong: but only if X is continuous"
+   ],
+   "answer": 1,
+   "explanation": "Seeing X as a function explains why transformations are random variables.",
+   "source": "m1-rv-def: misconception, RV as a function"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-def",
+   "bloom": "Analyze",
+   "question": "Which quantity would be described by a PDF rather than a PMF?",
+   "options": [
+    "Defects in a batch",
+    "Packets lost",
+    "Heads in 3 tosses",
+    "Bulb lifetime"
+   ],
+   "answer": 3,
+   "explanation": "Measured quantities (lifetime) are continuous; counts are discrete.",
+   "source": "m1-rv-def: discrete vs continuous table, examples"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pmf",
+   "bloom": "Remember",
+   "question": "Which two conditions make p(x) a valid PMF?",
+   "options": [
+    "0 ≤ p(x) ≤ 1 only",
+    "∫p(x)dx = 1 and p(x) ≥ 0",
+    "p(x) ≥ 0 for all x and Σp(x) = 1",
+    "p(x) increasing and Σp(x)=1"
+   ],
+   "answer": 2,
+   "explanation": "A valid PMF is non-negative and sums to 1.",
+   "source": "m1-rv-pmf: PMF definition"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pmf",
+   "bloom": "Create",
+   "question": "You need a valid PMF on x=1,2,3,4 with p(x) proportional to x. Which assignment constructs it?",
+   "options": [
+    "0.1, 0.2, 0.3, 0.4",
+    "0.25, 0.25, 0.25, 0.25",
+    "0.2, 0.4, 0.6, 0.8",
+    "1, 2, 3, 4"
+   ],
+   "answer": 0,
+   "explanation": "With p(x)=cx, 10c=1 so c=0.1.",
+   "source": "m1-rv-pmf: p(x)=cx, c=1/10"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pmf",
+   "bloom": "Apply",
+   "question": "For p(x)=x/10, x=1,2,3,4, what is P(X is even)?",
+   "options": [
+    "0.4",
+    "0.5",
+    "0.7",
+    "0.6"
+   ],
+   "answer": 3,
+   "explanation": "p(2)+p(4)=0.2+0.4=0.6.",
+   "source": "m1-rv-pmf: P(X even)=0.6"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pmf",
+   "bloom": "Apply",
+   "question": "For the sum of two fair dice, p(k)=(6−|k−7|)/36. What is P(sum=9)?",
+   "options": [
+    "1/9",
+    "5/36",
+    "1/6",
+    "1/12"
+   ],
+   "answer": 0,
+   "explanation": "6−2=4 outcomes: 4/36=1/9.",
+   "source": "m1-rv-pmf: two-dice PMF tent"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pmf",
+   "bloom": "Evaluate",
+   "question": "A student says: 'Any list of numbers adding to 1 is a PMF, and a single p(x) can be as large as I like.' Evaluate.",
+   "options": [
+    "Correct: only the sum matters",
+    "Wrong: the sum must be 0.5 for a PMF",
+    "Wrong: p(x) values are probabilities, so each must lie in [0,1] (unlike densities)",
+    "Correct for discrete variables"
+   ],
+   "answer": 2,
+   "explanation": "PMF values cannot exceed 1.",
+   "source": "m1-rv-pmf: misconception"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pmf",
+   "bloom": "Analyze",
+   "question": "Why is the PMF of the sum of two dice tent-shaped with its peak at 7?",
+   "options": [
+    "7 is the average of 2 and 12",
+    "7 can occur in the most ways (6 of 36 outcomes) and counts fall off as |k−7| grows",
+    "Dice outcomes are not equally likely",
+    "The counts 1,2,3,... keep increasing"
+   ],
+   "answer": 1,
+   "explanation": "Counts 1,2,3,4,5,6,5,4,3,2,1 sum to 36.",
+   "source": "m1-rv-pmf: sum of two dice counts"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pdf",
+   "bloom": "Remember",
+   "question": "Which conditions must a PDF f satisfy?",
+   "options": [
+    "0 ≤ f(x) ≤ 1",
+    "f(x) ≥ 0 and ∫f(x)dx over the real line = 1",
+    "Σf(x) = 1",
+    "f(x) = P(X=x)"
+   ],
+   "answer": 1,
+   "explanation": "Probabilities are areas; f may exceed 1.",
+   "source": "m1-rv-pdf: PDF definition"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pdf",
+   "bloom": "Apply",
+   "question": "A load X has density kx² on 0≤x≤3. What is k?",
+   "options": [
+    "1/3",
+    "1/27",
+    "1/9",
+    "3"
+   ],
+   "answer": 2,
+   "explanation": "∫₀³kx²dx=9k=1.",
+   "source": "m1-rv-pdf: finding k"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pdf",
+   "bloom": "Apply",
+   "question": "With f(x)=x²/9 on [0,3], what is P(1<X<2)?",
+   "options": [
+    "7/27",
+    "1/3",
+    "8/27",
+    "1/9"
+   ],
+   "answer": 0,
+   "explanation": "(8−1)/27=7/27.",
+   "source": "m1-rv-pdf: P(1<X<2)=7/27"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pdf",
+   "bloom": "Apply",
+   "question": "With f(x)=x²/9 on [0,3], what is P(X>2)?",
+   "options": [
+    "8/27",
+    "7/27",
+    "1/3",
+    "19/27"
+   ],
+   "answer": 3,
+   "explanation": "(27−8)/27=19/27; 8/27 is P(X≤2).",
+   "source": "m1-rv-pdf: P(X>2)=19/27"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pdf",
+   "bloom": "Understand",
+   "question": "Why is P(a<X<b) = P(a≤X≤b) for a continuous variable?",
+   "options": [
+    "Continuous variables have no endpoints",
+    "A single point has zero width, so P(X=a)=0 and endpoints do not matter",
+    "The density is zero at endpoints",
+    "Probabilities are rounded"
+   ],
+   "answer": 1,
+   "explanation": "∫ₐᵃf=0.",
+   "source": "m1-rv-pdf: why P(X=x)=0"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pdf",
+   "bloom": "Evaluate",
+   "question": "A student says a uniform density on [0, 1/2] with f=2 is impossible because probabilities cannot exceed 1. Evaluate.",
+   "options": [
+    "Correct: f must not exceed 1",
+    "Wrong: the correct density is 1/2",
+    "Correct: such a variable is discrete",
+    "Wrong: f is a density, not a probability; the area 2×1/2=1 is what must be 1"
+   ],
+   "answer": 3,
+   "explanation": "Density can exceed 1.",
+   "source": "m1-rv-pdf: uniform on [0,1/2] has f=2"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-cdf",
+   "bloom": "Remember",
+   "question": "For any random variable, P(a<X≤b) equals:",
+   "options": [
+    "F(a) − F(b)",
+    "F(b) + F(a)",
+    "F(b) − F(a)",
+    "F(b)/F(a)"
+   ],
+   "answer": 2,
+   "explanation": "F(x)=P(X≤x).",
+   "source": "m1-rv-cdf: P(a<X≤b)=F(b)-F(a)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-cdf",
+   "bloom": "Apply",
+   "question": "Three-coin variable: F(0)=1/8, F(1)=4/8, F(2)=7/8, F(3)=1. What is P(X≤1)?",
+   "options": [
+    "1/2",
+    "3/8",
+    "1/8",
+    "7/8"
+   ],
+   "answer": 0,
+   "explanation": "P(X≤1)=F(1)=4/8.",
+   "source": "m1-rv-cdf: CDF values three coins"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-cdf",
+   "bloom": "Analyze",
+   "question": "Using F(0)=1/8, F(1)=4/8, F(2)=7/8, a student computes P(1≤X≤2)=F(2)−F(1)=3/8. What went wrong?",
+   "options": [
+    "F(2) should be replaced by F(3)",
+    "The CDF should be differentiated",
+    "Nothing: 3/8 is correct",
+    "F(1) already includes X=1; the subtraction should start from F(0), giving 3/4"
+   ],
+   "answer": 3,
+   "explanation": "F(2)−F(0)=7/8−1/8=3/4=p(1)+p(2).",
+   "source": "m1-rv-cdf: starts at F(0) not F(1)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-cdf",
+   "bloom": "Apply",
+   "question": "For f(x)=x²/9 on [0,3], F(x)=x³/27. What is P(1<X<2) from F?",
+   "options": [
+    "7/27",
+    "8/27",
+    "1/27",
+    "19/27"
+   ],
+   "answer": 0,
+   "explanation": "F(2)−F(1)=8/27−1/27.",
+   "source": "m1-rv-cdf: continuous CDF example"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-cdf",
+   "bloom": "Understand",
+   "question": "At a jump of a discrete CDF, which value does F take?",
+   "options": [
+    "The lower value",
+    "The upper value (right-continuous)",
+    "The average of both",
+    "It is undefined"
+   ],
+   "answer": 1,
+   "explanation": "Filled dots show the upper value.",
+   "source": "m1-rv-cdf: right-continuity"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-cdf",
+   "bloom": "Evaluate",
+   "question": "A student claims F drops after the largest value of X because probability has been 'used up'. Evaluate.",
+   "options": [
+    "Correct: F returns to 0",
+    "Correct for discrete variables only",
+    "Wrong: F never decreases and tends to 1",
+    "Wrong: F tends to 0 at +∞"
+   ],
+   "answer": 2,
+   "explanation": "F(−∞)=0, F(+∞)=1, non-decreasing.",
+   "source": "m1-rv-cdf: properties of F"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-joint",
+   "bloom": "Remember",
+   "question": "Which conditions make p(x,y) a valid joint PMF?",
+   "options": [
+    "Each row sums to 1",
+    "p(x,y)=p(x)p(y)",
+    "The diagonal sums to 1",
+    "p(x,y) ≥ 0 and the sum over all x and y equals 1"
+   ],
+   "answer": 3,
+   "explanation": "Non-negative cells summing to 1.",
+   "source": "m1-joint-joint: definition"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-joint",
+   "bloom": "Apply",
+   "question": "Joint PMF of X (defects, 0–2) and Y (reworks, 0–2) by rows x=0,1,2 and columns y=0,1,2: x=0: 0.12, 0.08, 0; x=1: 0.10, 0.30, 0.10; x=2: 0.03, 0.12, 0.15. What is P(X=Y)?",
+   "options": [
+    "0.67",
+    "0.57",
+    "0.42",
+    "0.50"
+   ],
+   "answer": 1,
+   "explanation": "0.12+0.30+0.15.",
+   "source": "m1-joint-joint: P(X=Y)=0.57"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-joint",
+   "bloom": "Apply",
+   "question": "Joint PMF of X (defects, 0–2) and Y (reworks, 0–2) by rows x=0,1,2 and columns y=0,1,2: x=0: 0.12, 0.08, 0; x=1: 0.10, 0.30, 0.10; x=2: 0.03, 0.12, 0.15. What is P(X≥1, Y≥1)?",
+   "options": [
+    "0.57",
+    "0.80",
+    "0.67",
+    "0.50"
+   ],
+   "answer": 2,
+   "explanation": "0.30+0.10+0.12+0.15.",
+   "source": "m1-joint-joint: P(X≥1,Y≥1)=0.67"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-joint",
+   "bloom": "Apply",
+   "question": "For f(x,y)=x+y on the unit square, what is P(X+Y<1)?",
+   "options": [
+    "1/3",
+    "1/2",
+    "1/6",
+    "2/3"
+   ],
+   "answer": 0,
+   "explanation": "Integral over the triangle = 1/2−1/6.",
+   "source": "m1-joint-joint: P(X+Y<1)=1/3"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-joint",
+   "bloom": "Evaluate",
+   "question": "A colleague says P(X+Y<1)=1/2 for f=x+y because the triangle is half the square. Evaluate.",
+   "options": [
+    "Correct: area is probability",
+    "Wrong: the answer is 2/3",
+    "Correct, since f is symmetric in x and y",
+    "Wrong: the density is not uniform and is higher where x+y is large, so the answer is 1/3"
+   ],
+   "answer": 3,
+   "explanation": "Probability is volume under the surface.",
+   "source": "m1-joint-joint: plausibility check"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-joint",
+   "bloom": "Understand",
+   "question": "In the continuous case, what does P((X,Y)∈A) represent geometrically?",
+   "options": [
+    "The area of A",
+    "The height of f at the centre of A",
+    "The volume under the surface f(x,y) above region A",
+    "The sum of the marginals over A"
+   ],
+   "answer": 2,
+   "explanation": "Double integral of f over A.",
+   "source": "m1-joint-joint: intuition, volume"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Remember",
+   "question": "How do you get the discrete marginal p_X(x) from a joint table?",
+   "options": [
+    "Sum p(x,y) over all y",
+    "Sum over all x",
+    "Multiply row and column sums",
+    "Divide p(x,y) by p_Y(y)"
+   ],
+   "answer": 0,
+   "explanation": "Sum out the unwanted variable.",
+   "source": "m1-joint-marg: definition"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Apply",
+   "question": "Joint PMF of X (defects, 0–2) and Y (reworks, 0–2) by rows x=0,1,2 and columns y=0,1,2: x=0: 0.12, 0.08, 0; x=1: 0.10, 0.30, 0.10; x=2: 0.03, 0.12, 0.15. What is P(X=2)?",
+   "options": [
+    "0.15",
+    "0.30",
+    "0.12",
+    "0.25"
+   ],
+   "answer": 1,
+   "explanation": "0.03+0.12+0.15.",
+   "source": "m1-joint-marg: p_X=(0.20,0.50,0.30)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Apply",
+   "question": "For f(x,y)=x+y on the unit square, what is f_X(x) for 0≤x≤1?",
+   "options": [
+    "x",
+    "x + 1/2",
+    "x + 1",
+    "1/2"
+   ],
+   "answer": 1,
+   "explanation": "∫₀¹(x+y)dy=x+1/2.",
+   "source": "m1-joint-marg: continuous marginal"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Understand",
+   "question": "Why is P(X=x)=Σ_y P(X=x,Y=y)?",
+   "options": [
+    "X and Y are independent",
+    "Each p(x,y) equals p_X(x)",
+    "Each row is normalised to 1",
+    "The events {Y=y} partition the sample space, so total probability applies"
+   ],
+   "answer": 3,
+   "explanation": "Marginalisation is total probability.",
+   "source": "m1-joint-marg: why it works"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Evaluate",
+   "question": "Someone says two joint tables with identical margins must be the same joint distribution. Evaluate.",
+   "options": [
+    "Wrong: margins forget how X and Y relate; the product table has the same margins but differs (cell (0,2) is 0 versus 0.05)",
+    "Correct: margins determine the joint",
+    "Wrong: margins must differ",
+    "Correct if rows sum to 1"
+   ],
+   "answer": 0,
+   "explanation": "Product of margins 0.20×0.25=0.05 vs actual 0.",
+   "source": "m1-joint-marg: misconception"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Analyze",
+   "question": "p_X=(0.20,0.50,0.30), p_Y=(0.25,0.50,0.25). The product table has cell (1,1)=0.250, while the real table has p(1,1)=0.30. What does this show?",
+   "options": [
+    "The real table is invalid",
+    "The margins are wrong",
+    "Margins alone do not give the joint, and the mismatch is consistent with X and Y being dependent",
+    "X and Y are independent"
+   ],
+   "answer": 2,
+   "explanation": "Independence needs the product at every cell.",
+   "source": "m1-joint-marg: product table vs real"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Create",
+   "question": "You want a table with margins p_X=(0.20,0.50,0.30) and p_Y=(0.25,0.50,0.25) in which X and Y are independent. Which construction works?",
+   "options": [
+    "Copy the defect/rework table",
+    "Set each cell to p_X(x)·p_Y(y), e.g. p(1,1)=0.250",
+    "Set the diagonal to the margins",
+    "Put all mass on (1,1)"
+   ],
+   "answer": 1,
+   "explanation": "Product cells have those margins.",
+   "source": "m1-joint-marg: product table"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Remember",
+   "question": "The conditional PMF of Y given X=x is:",
+   "options": [
+    "p(x,y)/p_Y(y)",
+    "p(x,y)·p_X(x)",
+    "p_X(x)p_Y(y)",
+    "p(x,y)/p_X(x)"
+   ],
+   "answer": 3,
+   "explanation": "Divide the row by its total.",
+   "source": "m1-joint-cond: definition"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Understand",
+   "question": "Why is the row of the table renormalised when conditioning on X=2?",
+   "options": [
+    "To make X and Y independent",
+    "To remove the zero cell",
+    "The row sums to p_X(2)=0.30, so dividing by it makes it total 1",
+    "To make the columns sum to 1"
+   ],
+   "answer": 2,
+   "explanation": "Same shrink-and-renormalise idea.",
+   "source": "m1-joint-cond: slice figure"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Apply",
+   "question": "Joint PMF of X (defects, 0–2) and Y (reworks, 0–2) by rows x=0,1,2 and columns y=0,1,2: x=0: 0.12, 0.08, 0; x=1: 0.10, 0.30, 0.10; x=2: 0.03, 0.12, 0.15. What is P(Y=2 | X=2)?",
+   "options": [
+    "0.5",
+    "0.15",
+    "0.30",
+    "0.4"
+   ],
+   "answer": 0,
+   "explanation": "0.15/0.30=0.5. Dividing by the wrong total (e.g. p_Y(2)=0.25) or quoting the raw cell 0.15 are slips.",
+   "source": "m1-joint-cond: p(y|2)=(0.1,0.4,0.5)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Apply",
+   "question": "Joint PMF of X (defects, 0–2) and Y (reworks, 0–2) by rows x=0,1,2 and columns y=0,1,2: x=0: 0.12, 0.08, 0; x=1: 0.10, 0.30, 0.10; x=2: 0.03, 0.12, 0.15. What is P(X=1 | Y=1)?",
+   "options": [
+    "0.60",
+    "0.30",
+    "0.50",
+    "0.24"
+   ],
+   "answer": 0,
+   "explanation": "0.30/0.50.",
+   "source": "m1-joint-cond: p(x|1)=(0.16,0.60,0.24)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Analyze",
+   "question": "For f=x+y on the unit square, f(y|x=1/2)=y+1/2. What is P(Y>1/2 | X=1/2)?",
+   "options": [
+    "3/8",
+    "5/8",
+    "1/2",
+    "3/4"
+   ],
+   "answer": 1,
+   "explanation": "∫ from 1/2 to 1 of (y+1/2)dy=5/8.",
+   "source": "m1-joint-cond: continuous conditional 0.625"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Evaluate",
+   "question": "A student says the defect/rework table looks roughly like a product of margins, so X and Y are independent. Evaluate.",
+   "options": [
+    "Correct: roughly is enough",
+    "Wrong: independence needs the diagonal to match",
+    "Wrong: independence needs the product at every cell; one failing cell (p(0,2)=0 vs 0.05) proves dependence",
+    "Correct if the margins are uniform"
+   ],
+   "answer": 2,
+   "explanation": "One failing cell suffices.",
+   "source": "m1-joint-cond: misconception, two tests"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Analyze",
+   "question": "For f(x,y)=x+y on the unit square, which check shows X and Y are dependent?",
+   "options": [
+    "f(x,y) is symmetric",
+    "f_X(x)=x+1/2 is not constant",
+    "f is non-negative",
+    "f_X(0)f_Y(0)=1/4 but f(0,0)=0"
+   ],
+   "answer": 3,
+   "explanation": "Factorisation must hold everywhere.",
+   "source": "m1-joint-cond: density test"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Remember",
+   "question": "The expectation of a discrete X is:",
+   "options": [
+    "Σ x p(x)",
+    "Σ p(x)",
+    "The most likely value",
+    "Σ x²p(x)"
+   ],
+   "answer": 0,
+   "explanation": "A probability-weighted average.",
+   "source": "m1-ev-exp: definition"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Apply",
+   "question": "For p(x)=x/10, x=1,2,3,4, what is E[X]?",
+   "options": [
+    "2.5",
+    "2.0",
+    "4.0",
+    "3.0"
+   ],
+   "answer": 3,
+   "explanation": "0.1+0.4+0.9+1.6=3.0; 2.5 is the unweighted mean.",
+   "source": "m1-ev-exp: beam example"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Apply",
+   "question": "For f(x)=x²/9 on [0,3], what is E[X]?",
+   "options": [
+    "1.5",
+    "2.25",
+    "3.0",
+    "2.0"
+   ],
+   "answer": 1,
+   "explanation": "∫x³/9 = 81/36.",
+   "source": "m1-ev-exp: continuous mean"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Apply",
+   "question": "Joint PMF of X (defects, 0–2) and Y (reworks, 0–2) by rows x=0,1,2 and columns y=0,1,2: x=0: 0.12, 0.08, 0; x=1: 0.10, 0.30, 0.10; x=2: 0.03, 0.12, 0.15. What is E[X+Y]?",
+   "options": [
+    "1.1",
+    "1.0",
+    "2.1",
+    "2.2"
+   ],
+   "answer": 2,
+   "explanation": "1.1+1.0 by linearity.",
+   "source": "m1-ev-exp: E[X+Y]"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Evaluate",
+   "question": "For p(x)=x/10, a student says E[X²]=(E[X])². Evaluate.",
+   "options": [
+    "Correct: both are 9",
+    "Wrong: E[X²]=3",
+    "Correct: g is any function",
+    "Wrong: E[X²]=10 while (E[X])²=9"
+   ],
+   "answer": 3,
+   "explanation": "Only linear g lets E move inside.",
+   "source": "m1-ev-exp: misconception, 10 vs 9"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Understand",
+   "question": "A mean of 1.1 defects is impossible on one part. Why is it still meaningful?",
+   "options": [
+    "It is the long-run average over many parts, not necessarily a possible value",
+    "Rounding error",
+    "It is the most probable value",
+    "E[X] must be an integer for counts"
+   ],
+   "answer": 0,
+   "explanation": "Expectation is a balance point.",
+   "source": "m1-ev-exp: table mean"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Analyze",
+   "question": "Why is the balance point of p(x)=x/10 equal to 3.0 and not 2.5?",
+   "options": [
+    "The weights are equal",
+    "The heaviest weights sit at 3 and 4, pulling the balance point up",
+    "2.5 is the median",
+    "The beam is not symmetric about 2"
+   ],
+   "answer": 1,
+   "explanation": "Weighted average.",
+   "source": "m1-ev-exp: balance figure"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-mom",
+   "bloom": "Remember",
+   "question": "A positive third standardised central moment (skewness) indicates:",
+   "options": [
+    "A long left tail",
+    "A symmetric distribution",
+    "A long right tail",
+    "Heavier tails than normal"
+   ],
+   "answer": 2,
+   "explanation": "Skewness>0 right tail.",
+   "source": "m1-ev-mom: moment table"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-mom",
+   "bloom": "Understand",
+   "question": "Why is the third central moment 0 for a symmetric distribution?",
+   "options": [
+    "Variance is zero",
+    "The mean is zero",
+    "Odd powers are never negative",
+    "Every positive deviation is cancelled by a negative one when cubed"
+   ],
+   "answer": 3,
+   "explanation": "Cubing keeps sign.",
+   "source": "m1-ev-mom: skew figure"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-mom",
+   "bloom": "Apply",
+   "question": "For f(x)=x²/9 on [0,3], E[X^k]=3^(k+1)/(k+3). What is E[X²]?",
+   "options": [
+    "5.4",
+    "2.25",
+    "4.5",
+    "5.0625"
+   ],
+   "answer": 0,
+   "explanation": "3³/5=27/5.",
+   "source": "m1-ev-mom: raw moments"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-mom",
+   "bloom": "Apply",
+   "question": "For f(x)=x²/9 on [0,3], what is E[X³]?",
+   "options": [
+    "11.39",
+    "9",
+    "13.5",
+    "6.75"
+   ],
+   "answer": 2,
+   "explanation": "3⁴/6=13.5; 11.39 is 2.25³.",
+   "source": "m1-ev-mom: E[X³]"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-mom",
+   "bloom": "Evaluate",
+   "question": "An engineer wants to know whether a measurement distribution has a long right tail. Which summary is most appropriate?",
+   "options": [
+    "The mean",
+    "Skewness",
+    "The variance",
+    "The first raw moment"
+   ],
+   "answer": 1,
+   "explanation": "Skewness measures asymmetry.",
+   "source": "m1-ev-mom: what moments tell you"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-mom",
+   "bloom": "Analyze",
+   "question": "In a right-skewed curve, why is the third central moment positive?",
+   "options": [
+    "The mean is above the mode",
+    "Variance is large",
+    "The positive deviations are equal in number",
+    "Few large positive deviations, cubed, outweigh many small negative ones"
+   ],
+   "answer": 3,
+   "explanation": "Cubing amplifies large deviations.",
+   "source": "m1-ev-mom: skew figure caption"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Remember",
+   "question": "The shortcut formula for variance is:",
+   "options": [
+    "E[X²]+μ²",
+    "Var(X)=E[X²]−μ²",
+    "E[X]²−E[X²]",
+    "E[(X−μ)]"
+   ],
+   "answer": 1,
+   "explanation": "Expand E[(X−μ)²].",
+   "source": "m1-ev-var: shortcut"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Apply",
+   "question": "For p(x)=x/10, x=1..4, E[X²]=10 and μ=3. What is Var(X)?",
+   "options": [
+    "10",
+    "7",
+    "1",
+    "9"
+   ],
+   "answer": 2,
+   "explanation": "10−9.",
+   "source": "m1-ev-var: discrete variance"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Apply",
+   "question": "For f(x)=x²/9 on [0,3], E[X²]=5.4 and μ=2.25. What is σ?",
+   "options": [
+    "About 0.581",
+    "0.3375",
+    "About 5.4",
+    "About 0.50"
+   ],
+   "answer": 0,
+   "explanation": "√0.3375; 0.3375 is variance.",
+   "source": "m1-ev-var: continuous sd"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Apply",
+   "question": "X has p(x)=x/10 on 1..4 with Var(X)=1. What is Var(2X+1)?",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "a²Var.",
+   "source": "m1-ev-var: scaling"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Understand",
+   "question": "Why does adding b not change variance but multiplying by a multiplies it by a²?",
+   "options": [
+    "Variance ignores constants",
+    "Deviations are not squared",
+    "Shifts move the picture, stretches multiply deviations by a so squares by a²",
+    "b cancels because E[b]=0"
+   ],
+   "answer": 2,
+   "explanation": "Scaling argument.",
+   "source": "m1-ev-var: scaling"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Evaluate",
+   "question": "A student writes Var(X+Y)=Var(X)+Var(Y) for any X,Y. Evaluate.",
+   "options": [
+    "Correct always",
+    "Wrong: it holds only when Cov(X,Y)=0",
+    "Wrong: it should be a product",
+    "Correct if means equal"
+   ],
+   "answer": 1,
+   "explanation": "Extra 2Cov term.",
+   "source": "m1-ev-var: misconception"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Analyze",
+   "question": "Two curves have the same mean; the wider has lower peak. Why?",
+   "options": [
+    "It is less likely overall",
+    "It has lower mean",
+    "Its area is smaller",
+    "Both have area 1, so a larger spread lowers the peak"
+   ],
+   "answer": 3,
+   "explanation": "Spread figure.",
+   "source": "m1-ev-var: spread figure"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Remember",
+   "question": "A shortcut formula for covariance is:",
+   "options": [
+    "E[XY]+E[X]E[Y]",
+    "E[XY]−E[X]E[Y]",
+    "E[X]E[Y]−E[XY]",
+    "E[X²]−E[X]²"
+   ],
+   "answer": 1,
+   "explanation": "Same expansion.",
+   "source": "m1-ev-cov: definition"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Apply",
+   "question": "Joint PMF of X (defects, 0–2) and Y (reworks, 0–2) by rows x=0,1,2 and columns y=0,1,2: x=0: 0.12, 0.08, 0; x=1: 0.10, 0.30, 0.10; x=2: 0.03, 0.12, 0.15. With E[X]=1.1, E[Y]=1.0, E[XY]=1.34, Cov(X,Y)=?",
+   "options": [
+    "0.24",
+    "1.34",
+    "0.34",
+    "1.1"
+   ],
+   "answer": 0,
+   "explanation": "1.34−1.1.",
+   "source": "m1-ev-cov: table cov"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Apply",
+   "question": "Var(X)=0.49, Var(Y)=0.50, Cov=0.24. What is Var(X+Y)?",
+   "options": [
+    "0.99",
+    "1.23",
+    "1.71",
+    "1.47"
+   ],
+   "answer": 3,
+   "explanation": "0.49+0.50+2(0.24).",
+   "source": "m1-ev-cov: Var(X+Y)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Analyze",
+   "question": "For f=x+y on the unit square, E[X]=E[Y]=7/12, E[XY]=1/3. What is Cov?",
+   "options": [
+    "+1/144",
+    "1/3",
+    "−1/144",
+    "0"
+   ],
+   "answer": 2,
+   "explanation": "1/3−49/144.",
+   "source": "m1-ev-cov: continuous covariance"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Evaluate",
+   "question": "A student says Cov(X,Y) for f=x+y must be positive because f is largest at (1,1). Evaluate.",
+   "options": [
+    "Correct",
+    "Wrong: it is exactly 0",
+    "Correct: densities always give positive covariance",
+    "Wrong: arithmetic gives −1/144; do not trust the picture"
+   ],
+   "answer": 3,
+   "explanation": "Conditional means.",
+   "source": "m1-ev-cov: picture vs arithmetic"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Analyze",
+   "question": "For f=x+y, why is Cov slightly negative? E[Y|X=0]=2/3, E[Y|X=1]=5/9.",
+   "options": [
+    "Y is smaller when x is smaller",
+    "Larger x flattens the conditional density of Y and lowers its mean",
+    "Marginals differ",
+    "f is zero at (0,0)"
+   ],
+   "answer": 1,
+   "explanation": "Mean falls with x.",
+   "source": "m1-ev-cov: conditional means"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Understand",
+   "question": "Why does positive covariance make Var(X+Y) larger than the independent case?",
+   "options": [
+    "Variances multiply",
+    "Covariance is variance",
+    "When X and Y move together their fluctuations reinforce rather than cancel",
+    "Means add"
+   ],
+   "answer": 2,
+   "explanation": "2Cov term.",
+   "source": "m1-ev-cov: variance of sum"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Remember",
+   "question": "The correlation coefficient ρ is defined as:",
+   "options": [
+    "Cov(X,Y)/(σXσY)",
+    "Cov(X,Y)/(Var X Var Y)",
+    "Cov(X,Y)·σXσY",
+    "Cov(X,Y)/(σX+σY)"
+   ],
+   "answer": 0,
+   "explanation": "Always in [−1,1].",
+   "source": "m1-ev-corr: definition"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Apply",
+   "question": "Cov=0.24, Var(X)=0.49, Var(Y)=0.50. What is ρ?",
+   "options": [
+    "0.24",
+    "About 0.98",
+    "About 0.485",
+    "About 0.12"
+   ],
+   "answer": 2,
+   "explanation": "0.24/0.495.",
+   "source": "m1-ev-corr: table rho"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Apply",
+   "question": "For f=x+y, Cov=−1/144 and Var(X)=Var(Y)=11/144. What is ρ?",
+   "options": [
+    "−1/11 ≈ −0.091",
+    "−1/144",
+    "−11/144",
+    "0.5"
+   ],
+   "answer": 0,
+   "explanation": "(−1/144)/(11/144).",
+   "source": "m1-ev-corr: continuous rho"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Analyze",
+   "question": "X takes −1,0,1 with probability 1/3 each and Y=X². What is Cov(X,Y)?",
+   "options": [
+    "1/3",
+    "2/3",
+    "−1/3",
+    "0"
+   ],
+   "answer": 3,
+   "explanation": "E[XY]=E[X³]=0.",
+   "source": "m1-ev-corr: counterexample"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Evaluate",
+   "question": "A student says ρ=0 so X and Y are independent. Evaluate.",
+   "options": [
+    "Correct",
+    "Wrong: Y=X² is determined by X yet has ρ=0; correlation only detects linear association",
+    "Wrong: ρ=0 means perfectly dependent",
+    "Correct for discrete only"
+   ],
+   "answer": 1,
+   "explanation": "Converse false.",
+   "source": "m1-ev-corr: misconception"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Create",
+   "question": "You need an example of uncorrelated but dependent variables. Which is it?",
+   "options": [
+    "Y=2X+1",
+    "Y=−X",
+    "X symmetric about 0 (−1,0,1) and Y=X²",
+    "Y independent of X"
+   ],
+   "answer": 2,
+   "explanation": "Cov=0 but Y determined by X.",
+   "source": "m1-ev-corr: construction"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Understand",
+   "question": "Why does |ρ|=1 mean Y is an exact straight-line function of X?",
+   "options": [
+    "Var(Z_X±Z_Y)=0 forces Z_Y=±Z_X",
+    "It makes Cov zero",
+    "It makes means equal",
+    "It requires independence"
+   ],
+   "answer": 0,
+   "explanation": "Standardised variance argument.",
+   "source": "m1-ev-corr: why |ρ|≤1"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-disc",
+   "bloom": "Remember",
+   "question": "For discrete X and Y=g(X), p_Y(y) equals:",
+   "options": [
+    "p_X(g(y))",
+    "The sum of p_X(x) over all x with g(x)=y",
+    "g(p_X(x))",
+    "The largest p_X(x) with g(x)=y"
+   ],
+   "answer": 1,
+   "explanation": "Add masses.",
+   "source": "m1-fn-disc: rule"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-disc",
+   "bloom": "Apply",
+   "question": "X takes −2,−1,0,1,2 with p 0.10,0.20,0.30,0.25,0.15. For Y=X², p_Y(1)=?",
+   "options": [
+    "0.20",
+    "0.25",
+    "0.90",
+    "0.45"
+   ],
+   "answer": 3,
+   "explanation": "0.20+0.25.",
+   "source": "m1-fn-disc: p_Y(1)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-disc",
+   "bloom": "Apply",
+   "question": "Same X. What is P(Y≥1) for Y=X²?",
+   "options": [
+    "0.45",
+    "0.30",
+    "0.25",
+    "0.70"
+   ],
+   "answer": 3,
+   "explanation": "0.45+0.25.",
+   "source": "m1-fn-disc: sum"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-disc",
+   "bloom": "Evaluate",
+   "question": "A student lists y=4 twice with 0.10 and 0.15 ('square values, keep probabilities'). Evaluate.",
+   "options": [
+    "Correct",
+    "Wrong: equal y values must be merged, giving p_Y(4)=0.25",
+    "Wrong: only 0.10",
+    "Correct since signs differ"
+   ],
+   "answer": 1,
+   "explanation": "Many-to-one.",
+   "source": "m1-fn-disc: misconception"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-disc",
+   "bloom": "Understand",
+   "question": "Why does squaring lose information about the sign of X?",
+   "options": [
+    "Squares are positive",
+    "The probabilities change",
+    "Two different x values (like −1 and 1) map to the same y",
+    "Y is continuous"
+   ],
+   "answer": 2,
+   "explanation": "Arrows meet.",
+   "source": "m1-fn-disc: collapse figure"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-disc",
+   "bloom": "Create",
+   "question": "Same X (−2..2; 0.10,0.20,0.30,0.25,0.15). Which PMF is correct for Y=|X|?",
+   "options": [
+    "P(0)=0.30, P(1)=0.45, P(2)=0.25",
+    "P(0)=0.30, P(1)=0.25, P(2)=0.15",
+    "P(0)=0.30, P(1)=0.20, P(2)=0.10",
+    "P(0)=0.30, P(1)=0.45, P(2)=0.45"
+   ],
+   "answer": 0,
+   "explanation": "Merge ±.",
+   "source": "m1-fn-disc: construction"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-cdfm",
+   "bloom": "Remember",
+   "question": "What is the first step of the CDF method?",
+   "options": [
+    "Write F_Y(y)=P(g(X)≤y)",
+    "Differentiate f_X",
+    "Compute |dx/dy|",
+    "Square the density"
+   ],
+   "answer": 0,
+   "explanation": "Then convert, differentiate.",
+   "source": "m1-fn-cdfm: method"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-cdfm",
+   "bloom": "Apply",
+   "question": "f_X(x)=2x on [0,1]. What is the distribution of Y=X²?",
+   "options": [
+    "Density 2y",
+    "Uniform on [0,1]",
+    "Density 1/(2√y)",
+    "Density y²"
+   ],
+   "answer": 1,
+   "explanation": "F_Y=y.",
+   "source": "m1-fn-cdfm: example A"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-cdfm",
+   "bloom": "Analyze",
+   "question": "X uniform on [−1,1], Y=X². What is f_Y(y)?",
+   "options": [
+    "1/√y",
+    "1/(4√y)",
+    "1/2",
+    "1/(2√y) on 0<y<1"
+   ],
+   "answer": 3,
+   "explanation": "F=√y.",
+   "source": "m1-fn-cdfm: example B"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-cdfm",
+   "bloom": "Analyze",
+   "question": "If the −√y branch is ignored for X uniform on [−1,1], what would the density integrate to?",
+   "options": [
+    "1",
+    "2",
+    "1/2",
+    "0"
+   ],
+   "answer": 2,
+   "explanation": "Half the probability lost.",
+   "source": "m1-fn-cdfm: misconception"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-cdfm",
+   "bloom": "Evaluate",
+   "question": "A reviewer rejects f_Y=1/(2√y) because it is unbounded near 0. Evaluate.",
+   "options": [
+    "Wrong: unbounded is fine; the area is finite and equals 1",
+    "Correct",
+    "Wrong: it integrates to 1/2",
+    "Correct if f_X bounded"
+   ],
+   "answer": 0,
+   "explanation": "∫=√y|₀¹=1.",
+   "source": "m1-fn-cdfm: unbounded density"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-cdfm",
+   "bloom": "Understand",
+   "question": "Why does X²≤y require −√y≤X≤√y?",
+   "options": [
+    "X is positive",
+    "Both positive and negative X of the same magnitude square to ≤y",
+    "y is negative",
+    "g is monotone"
+   ],
+   "answer": 1,
+   "explanation": "Two branches.",
+   "source": "m1-fn-cdfm: example B"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Remember",
+   "question": "For monotone g with inverse h, f_Y(y)=?",
+   "options": [
+    "f_X(h(y))",
+    "f_X(g(y))·|g'|",
+    "f_X(h(y))·|dh/dy|",
+    "f_X(h(y))·dh/dy"
+   ],
+   "answer": 2,
+   "explanation": "Jacobian.",
+   "source": "m1-fn-chg: theorem"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Apply",
+   "question": "f_X=x²/9 on [0,3], Y=2X+1. What is f_Y?",
+   "options": [
+    "(y−1)²/36",
+    "(y−1)²/144",
+    "(y−1)²/18",
+    "(y−1)²/72 on [1,7]"
+   ],
+   "answer": 3,
+   "explanation": "Includes 1/2.",
+   "source": "m1-fn-chg: linear map"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Analyze",
+   "question": "X uniform on [0,1], Y=e^X. What is P(Y≤2)?",
+   "options": [
+    "0.5",
+    "0.736",
+    "ln2≈0.693",
+    "0.307"
+   ],
+   "answer": 2,
+   "explanation": "∫₁² dy/y.",
+   "source": "m1-fn-chg: exp transform"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Analyze",
+   "question": "For Y=e^X, why is density lower on the right?",
+   "options": [
+    "f_X is smaller",
+    "The curve is steeper there, so the same probability is spread over a longer y-interval",
+    "e^x is decreasing",
+    "Probability is not conserved"
+   ],
+   "answer": 1,
+   "explanation": "1/y.",
+   "source": "m1-fn-chg: figure 5.3"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Evaluate",
+   "question": "A student applies change of variables to Y=X² with X on [−1,1]. Evaluate.",
+   "options": [
+    "Valid",
+    "Valid with absolute value",
+    "Invalid because Y is discrete",
+    "Invalid: not monotone; use the CDF method or split the domain"
+   ],
+   "answer": 3,
+   "explanation": "Monotone required.",
+   "source": "m1-fn-chg: misconception"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Understand",
+   "question": "Why the absolute value in the formula?",
+   "options": [
+    "For decreasing g, h'<0, so the absolute value keeps density positive",
+    "To handle zeros",
+    "Because f_X may be negative",
+    "To normalise"
+   ],
+   "answer": 0,
+   "explanation": "F_Y=1−F_X(h).",
+   "source": "m1-fn-chg: why"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Apply",
+   "question": "X uniform on [0,3], Y=3X. What is f_Y?",
+   "options": [
+    "1/3 on [0,9]",
+    "1/9 on [0,9]",
+    "1/27",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": "(1/3)(1/3).",
+   "source": "m1-fn-chg: try it"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Remember",
+   "question": "LOTUS says E[g(X)] for discrete X is:",
+   "options": [
+    "Σ g(x)p_X(x)",
+    "g(E[X])",
+    "Σ g(x)",
+    "Σ x p_Y(y)"
+   ],
+   "answer": 0,
+   "explanation": "No need for p_Y.",
+   "source": "m1-fn-lotus: rule"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Apply",
+   "question": "Same X (−2..2; 0.10,0.20,0.30,0.25,0.15). What is E[X²]?",
+   "options": [
+    "0",
+    "2.9",
+    "1.45",
+    "1.0"
+   ],
+   "answer": 2,
+   "explanation": "4(.1)+.2+.25+4(.15).",
+   "source": "m1-fn-lotus: E[X²]"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Analyze",
+   "question": "For Y=X², E[Y]=1.45, E[Y²]=4.45. What is Var(Y)?",
+   "options": [
+    "4.45",
+    "3.0",
+    "2.1025",
+    "2.3475"
+   ],
+   "answer": 3,
+   "explanation": "4.45−2.1025.",
+   "source": "m1-fn-lotus: Var(g(X))"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Apply",
+   "question": "X uniform on [0,1], Y=e^X. E[Y]=?",
+   "options": [
+    "e^0.5≈1.649",
+    "1.5",
+    "e",
+    "e−1≈1.718"
+   ],
+   "answer": 3,
+   "explanation": "∫e^x.",
+   "source": "m1-fn-lotus: continuous"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Evaluate",
+   "question": "A student says E[e^X]=e^E[X] for uniform [0,1]. Evaluate.",
+   "options": [
+    "Correct",
+    "Wrong: 1.718 vs 1.649",
+    "Wrong: both 2.718",
+    "Correct only for linear"
+   ],
+   "answer": 1,
+   "explanation": "Not equal.",
+   "source": "m1-fn-lotus: measured"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Understand",
+   "question": "Why does LOTUS work?",
+   "options": [
+    "Y is independent",
+    "g is linear",
+    "Grouping x by y values and expanding reproduces Σ g(x)p(x)",
+    "p_Y=p_X"
+   ],
+   "answer": 2,
+   "explanation": "Reverse grouping.",
+   "source": "m1-fn-lotus: why"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Apply",
+   "question": "X uniform on [0,3], Y=3X. E[Y²]=?",
+   "options": [
+    "27",
+    "9",
+    "81",
+    "3"
+   ],
+   "answer": 0,
+   "explanation": "∫3x² .",
+   "source": "m1-fn-lotus: try it"
+  }
+ ]
+}

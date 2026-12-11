@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Module {{ m.n }} - {{ course.code }}{% endblock %}
+{% block body %}
+<header class="hero"><div class="in"><h1>Module {{ m.n }} &middot; {{ m.title }}</h1><p>{{ m.hours }} lecture hours</p></div></header>
+<div class="wrap">
+  <div class="empty"><b>Not built yet.</b><p>Only Module 1 has notes so far. This module will be added in the same format when you ask for it.</p>
+  <div class="syl" style="text-align:left"><b>Official syllabus text:</b> {{ m.syllabus }}</div>
+  <a class="btn" href="{{ url_for('index') }}">Back to dashboard</a></div>
+</div>
+{% endblock %}

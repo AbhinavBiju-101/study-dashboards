@@ -1,0 +1,95 @@
+<h2 id="m3-cooling">3. Liquid cooling</h2>
+<p class="lead">Every electrical device wastes some energy as heat (I²R in a wire, ΔG/ΔH losses in a fuel cell, the switching of a billion transistors), and heat is the enemy of every material in this course: it degrades batteries (Module 2, 2.6), raises resistivity (1.6) and wears out chips. Liquid cooling is the technology for removing it when air isn’t enough.</p>
+
+<h3 id="m3-cooling-heat">3.1 Heat transfer and thermal conductivity</h3>
+<p>Heat flows from hot to cold (second law, Module 1) in three ways:</p>
+<div class="tbl"><table><tr><th>Mode</th><th>Mechanism</th><th>Law</th></tr>
+<tr><td><strong>Conduction</strong></td><td>energy passes between neighbouring atoms/electrons in a solid or still fluid</td><td>Fourier: Q = kAΔT/L</td></tr>
+<tr><td><strong>Convection</strong></td><td>heat carried by a <em>moving</em> fluid (natural or forced)</td><td>Newton: Q = hAΔT</td></tr>
+<tr><td><strong>Radiation</strong></td><td>electromagnetic waves, needs no medium</td><td>Stefan–Boltzmann: Q = εσAT⁴ (σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴)</td></tr></table></div>
+<div class="box def"><p><strong>Thermal conductivity k</strong> (W m⁻¹ K⁻¹) is the heat flow per unit area per unit temperature gradient: q = −k dT/dx. It is the thermal analogue of electrical conductivity σ. A large k means heat passes easily. The <strong>heat-transfer coefficient h</strong> (W m⁻² K⁻¹) describes convection at a surface.</p></div>
+<p>In metals the same free electrons carry both charge and heat, so they obey the <strong>Wiedemann–Franz law</strong>: k/(σT) = L = 2.44 × 10⁻⁸ W Ω K⁻². Good electrical conductors (Cu, Ag, Al) are good thermal conductors. In insulators and semiconductors heat is carried by lattice vibrations (phonons), so diamond, a perfect electrical insulator, has k ≈ 2000 W m⁻¹ K⁻¹, five times copper.</p>
+<div class="tbl"><table><tr><th>Material</th><th>k (W m⁻¹ K⁻¹)</th><th>Material</th><th>k (W m⁻¹ K⁻¹)</th></tr>
+<tr><td>Diamond</td><td>≈ 2000</td><td>Silicon</td><td>≈ 150</td></tr>
+<tr><td>Copper</td><td>≈ 400</td><td>Stainless steel</td><td>≈ 15</td></tr>
+<tr><td>Aluminium</td><td>≈ 237</td><td>Water</td><td>0.60</td></tr>
+<tr><td>Thermal paste</td><td>1–10</td><td>Air</td><td>0.026</td></tr></table></div>
+<div class="box ex"><p><strong>Why a liquid beats air for removing heat.</strong> Heat capacity per volume ρc: water 1000 × 4180 = 4.2 × 10⁶ J m⁻³ K⁻¹; air 1.2 × 1005 = 1.2 × 10³. Water holds <strong>≈ 3500 times</strong> more heat per unit volume per kelvin.</p>
+<p><strong>Convection.</strong> A chip surface of 5 cm × 5 cm (A = 0.0025 m²) held 40 K above the fluid: forced air (h ≈ 50 W m⁻² K⁻¹): Q = 50 × 0.0025 × 40 = <strong>5 W</strong>; forced water (h ≈ 5000): Q = <strong>500 W</strong>. A hundredfold gain from changing only the fluid (and why a CPU needs a heat-sink and fan for ~100 W).</p>
+<p><strong>Conduction through a copper plate</strong> 5 mm thick, 10 cm × 10 cm, 20 K across: Q = 400 × 0.010 × 20/0.005 = <strong>16 000 W</strong>; with aluminium (237): 9 480 W.</p></div>
+<h4>Thermal resistances in series</h4>
+<p>Like electrical resistors, thermal paths add: R<sub>th</sub> = L/(kA) for conduction, 1/(hA) for convection, in K W⁻¹, with ΔT = Q × R<sub>total</sub>.</p>
+<div class="box ex"><p>A 150 W chip: thermal interface paste (0.1 mm, k = 5, area 4 cm²): R = 10⁻⁴/(5 × 4 × 10⁻⁴) = 0.050 K W⁻¹; copper cold plate (3 mm, k = 400): 3 × 10⁻³/(400 × 4 × 10⁻⁴) = 0.019 K W⁻¹; water channels (h = 5000, wetted area 20 cm²): 1/(5000 × 2 × 10⁻³) = 0.100 K W⁻¹. Total = 0.169 K W⁻¹, so the chip runs 150 × 0.169 = <strong>25 K above the coolant</strong>. Note that the grease layer, thinner than a hair, is half as resistive as the entire copper plate: that is why a good thermal paste matters.</p></div>
+<div class="box mis"><p><strong>“Metal feels cold because it is colder.”</strong> It feels cold because its high k carries heat out of your hand quickly: a steel bar and a wooden bar in the same room are at the same temperature. <strong>“Insulators block all heat.”</strong> They lower k greatly but never to zero; radiation and convection continue.</p></div>
+
+<h3 id="m3-cooling-coolants">3.2 Types of coolants</h3>
+<figure>
+<svg viewBox="0 0 700 270" role="img" aria-label="A liquid cooling loop: pump, cold plate on a chip, radiator and reservoir">
+<defs><marker id="c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a5fd0"/></marker><marker id="c2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<rect x="60" y="40" width="580" height="190" rx="30" fill="none" stroke="#2a5fd0" stroke-width="5" opacity=".35"/>
+<rect x="90" y="70" width="110" height="60" fill="#8a8a8a" stroke="#333" stroke-width="2"/><text x="145" y="98" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">cold plate</text><text x="145" y="114" text-anchor="middle" font-size="11" fill="#fff">on chip: absorbs Q</text>
+<rect x="105" y="130" width="80" height="22" fill="#b3261e"/><text x="145" y="146" text-anchor="middle" font-size="11" fill="#fff">CPU / battery</text>
+<rect x="500" y="70" width="110" height="60" fill="#cfe0f0" stroke="#333" stroke-width="2"/><text x="555" y="98" text-anchor="middle" font-size="13" font-weight="700">radiator</text><text x="555" y="114" text-anchor="middle" font-size="11">rejects Q to air</text>
+<circle cx="350" cy="200" r="28" fill="#fff" stroke="#333" stroke-width="3"/><text x="350" y="205" text-anchor="middle" font-size="13" font-weight="700">pump</text>
+<rect x="320" y="52" width="60" height="36" fill="#e6eef2" stroke="#333"/><text x="350" y="74" text-anchor="middle" font-size="11">reservoir</text>
+<path d="M200,100 H300" stroke="#b3261e" stroke-width="4" marker-end="url(#c2)" fill="none"/><text x="250" y="92" text-anchor="middle" font-size="11" fill="#b3261e">hot coolant</text>
+<path d="M380,100 H495" stroke="#b3261e" stroke-width="4" marker-end="url(#c2)" fill="none"/>
+<path d="M555,132 V200 H380" stroke="#2a5fd0" stroke-width="4" marker-end="url(#c1)" fill="none"/><text x="470" y="192" text-anchor="middle" font-size="11" fill="#2a5fd0">cooled coolant</text>
+<path d="M320,200 H145 V152" stroke="#2a5fd0" stroke-width="4" marker-end="url(#c1)" fill="none"/>
+<text x="350" y="256" text-anchor="middle" font-size="12" fill="#555">closed loop: the coolant carries Q = ṁ c ΔT from source to radiator</text>
+</svg>
+<figcaption>Single-phase liquid loop: the coolant never boils, so heat is carried as a temperature rise (sensible heat).</figcaption></figure>
+<div class="tbl"><table><tr><th>Coolant</th><th>c (kJ kg⁻¹ K⁻¹)</th><th>k (W m⁻¹ K⁻¹)</th><th>Notes</th></tr>
+<tr><td>Water (deionised)</td><td>4.18</td><td>0.60</td><td>best heat carrier; freezes at 0 °C; conducts electricity if ionic, so use deionised</td></tr>
+<tr><td>Ethylene glycol (EG)</td><td>2.4</td><td>0.25</td><td>freezes at −13 °C, boils 197 °C; viscous; toxic</td></tr>
+<tr><td>50 : 50 EG–water (antifreeze)</td><td>≈ 3.4</td><td>≈ 0.4</td><td>freezes ≈ −37 °C, boils ≈ 107 °C; the standard automotive and EV coolant</td></tr>
+<tr><td>Propylene glycol–water</td><td>≈ 3.6</td><td>≈ 0.4</td><td>similar but non-toxic; food and heating use; more viscous</td></tr>
+<tr><td>Mineral / synthetic oils</td><td>1.8–2.0</td><td>0.12–0.15</td><td>electrical insulators; transformer oil and immersion cooling; viscous</td></tr>
+<tr><td>Fluorinated dielectric fluids</td><td>≈ 1.1</td><td>0.06–0.07</td><td>non-flammable insulators; boil at chosen low temperatures (immersion, two-phase); under environmental regulation</td></tr>
+<tr><td>Liquid metals (Ga alloys, Na, NaK)</td><td>0.3 (Ga alloy); 1.3 (Na)</td><td>16 (Ga alloy); ≈ 140 (Na)</td><td>very high k, electrically conducting, reactive or corrosive (Ga attacks Al; Na ignites in air); pumped by electromagnetic pumps; nuclear reactors</td></tr>
+<tr><td>Nanofluids</td><td>slightly lower than base</td><td>+5 to +30 % over base fluid</td><td>nanoparticles (Al₂O₃, CuO, graphene) suspended in water or glycol; viscosity and settling limit use</td></tr>
+<tr><td>Air (for comparison)</td><td>1.0</td><td>0.026</td><td>cheap, but 3500 times weaker per volume</td></tr></table></div>
+<p><em>Values are typical room-temperature figures; check a datasheet for design work.</em></p>
+<div class="box mis"><p><strong>“Pure water is a great coolant for electronics, so use tap water.”</strong> Tap water has dissolved ions (conducts, deposits scale and corrodes). Closed loops use deionised water with corrosion inhibitors and biocides. <strong>“Glycol is better than water.”</strong> Glycol is worse at carrying heat; it is added only for freeze protection and a higher boiling point, at a cost in c and k.</p></div>
+
+<h3 id="m3-cooling-selection">3.3 Properties that decide a coolant <span class="pill">extra</span></h3>
+<div class="tbl"><table><tr><th>Property</th><th>Want</th><th>Because</th></tr>
+<tr><td>Specific heat c</td><td>high</td><td>more heat per kg per kelvin, less flow needed</td></tr>
+<tr><td>Thermal conductivity k</td><td>high</td><td>better heat transfer into the fluid</td></tr>
+<tr><td>Density ρ</td><td>high (with c: ρc)</td><td>heat per unit volume</td></tr>
+<tr><td>Viscosity μ</td><td>low</td><td>less pumping power, thinner boundary layer; rises sharply in the cold</td></tr>
+<tr><td>Freezing and boiling points</td><td>wide liquid range</td><td>must not freeze in winter nor boil at hot spots (or boil <em>on purpose</em> for two-phase cooling)</td></tr>
+<tr><td>Electrical conductivity / dielectric strength</td><td>depends</td><td>direct-contact cooling needs an insulator; leaks in a loop must not short a circuit</td></tr>
+<tr><td>Chemical compatibility</td><td>non-corrosive</td><td>must not attack Cu, Al, seals, plastics (galvanic corrosion, see below)</td></tr>
+<tr><td>Safety, cost, environment</td><td>non-toxic, non-flammable, cheap</td><td>EG is toxic; some fluorinated fluids have high global-warming potential</td></tr></table></div>
+<p>A useful figure of merit for liquid flow is the <strong>Mouromtseff number</strong> (higher is better), which combines ρ, k, c and μ into one number; water is hard to beat, which is why every engineering effort starts from water and adds as little glycol as the climate demands.</p>
+<div class="box ex"><p><strong>Galvanic corrosion link to Module 2.</strong> A cooling loop made of copper (cold plate) and aluminium (radiator) with an electrolytic coolant is a battery. Using standard potentials: E° = 0.34 − (−1.66) = <strong>2.00 V</strong> (the real potential in a coolant is smaller, but the direction is the same). Aluminium is the anode and slowly dissolves. That’s why coolants carry corrosion inhibitors and why designers avoid mixing metals far apart in the electrochemical series (Module 2, 1.6 and 1.10).</p></div>
+<div class="box mis"><p><strong>“Lower viscosity is always better.”</strong> It lowers pumping power, but very thin fluids (some dielectrics) may leak through seals and have worse lubrication for pumps. The compromise is chosen for the whole system.</p></div>
+
+<h3 id="m3-cooling-sizing">3.4 Sizing a cooling loop: Q = ṁ c ΔT <span class="pill">extra</span></h3>
+<p>For a single-phase coolant, energy balance gives how much flow is needed to carry away heat Q with a coolant temperature rise ΔT:</p>
+<div class="eq">Q = ṁ c ΔT &nbsp;&nbsp;⟹&nbsp;&nbsp; ṁ = Q/(c ΔT) &nbsp;&nbsp; (ṁ in kg s⁻¹; volume flow = ṁ/ρ)</div>
+<div class="box ex"><p><strong>CPU, 150 W, coolant allowed to rise 5 K:</strong> ṁ = 150/(4180 × 5) = 7.2 × 10⁻³ kg s⁻¹ = 7.2 g s⁻¹ ≈ <strong>0.43 L min⁻¹</strong> of water. A tiny pump is enough.</p>
+<p><strong>Server rack, 20 kW, ΔT = 10 K:</strong> ṁ = 20 000/(4180 × 10) = 0.48 kg s⁻¹ ≈ <strong>28.7 L min⁻¹</strong> of water. Pump power = pressure drop × volume flow = 50 kPa × 4.8 × 10⁻⁴ m³ s⁻¹ ≈ <strong>24 W</strong>, i.e. 0.12 % of the heat moved.</p>
+<p><strong>The same rack cooled by air</strong> (c = 1005, ρ = 1.2): ṁ = 20 000/(1005 × 10) = 2.0 kg s⁻¹ = 1.66 m³ s⁻¹ ≈ <strong>3500 CFM</strong>, requiring powerful fans that themselves consume kilowatts and make a lot of noise. That is the economic case for liquid cooling at high power density.</p>
+<p><strong>EV battery pack</strong>, 5 kW of heat during fast charging, 50:50 glycol (c = 3.4 kJ kg⁻¹ K⁻¹), ΔT limited to 3 K (so the cell-to-cell spread stays small): ṁ = 5000/(3400 × 3) = 0.49 kg s⁻¹; at ρ = 1.07 kg L⁻¹ that is ≈ <strong>27 L min⁻¹</strong>.</p>
+<p><strong>A PEM fuel-cell stack</strong> (Module 2, 3.5: 100 cells at 0.70 V, 120 A) produces 8.4 kW electrical; heat = (E<sub>tn</sub> − V) × I × N = (1.481 − 0.70) × 120 × 100 ≈ <strong>9.4 kW</strong>, more heat than electricity. Fuel-cell vehicles carry a large radiator because the stack runs only ~80 °C, giving a small temperature difference to the air.</p></div>
+<div class="box mis"><p><strong>“Doubling the flow halves the coolant temperature.”</strong> It halves the <em>rise</em> ΔT across the heat source, not the coolant’s absolute temperature; and the benefit saturates because once the coolant isn’t the bottleneck, the conduction and convective resistances in 3.1 dominate.</p></div>
+
+<h3 id="m3-cooling-apps">3.5 Applications of liquid cooling</h3>
+<ul>
+<li><strong>Data centres and AI servers:</strong> modern GPUs dissipate 700–1000 W each and racks 50–100 kW or more. <em>Direct-to-chip</em> cold plates, <em>rear-door</em> liquid heat exchangers, and <em>immersion</em> (servers submerged in a dielectric fluid) cut fan power and improve the <strong>power usage effectiveness (PUE)</strong>, the ratio of total facility power to IT power.</li>
+<li><strong>Electric vehicles:</strong> cold plates under the battery pack keep cells at about 20–40 °C, which slows ageing (Module 2, 2.6), allows fast charging, and avoids thermal runaway propagation. The same loop often cools the inverter and motor.</li>
+<li><strong>Power electronics:</strong> IGBT and SiC inverters in trains, wind turbines, and chargers.</li>
+<li><strong>Fuel cells and electrolysers:</strong> stack coolant is deionised water or low-conductivity glycol mixtures so that coolant leakage doesn’t short out cells.</li>
+<li><strong>Other:</strong> lasers, MRI and superconducting magnets (cryogenic liquids: He at 4.2 K, Module 3 section 1.5), engine cooling, nuclear reactors (water, sodium), spacecraft pumped loops, high-end PCs.</li></ul>
+<h4>Beyond single-phase: immersion and two-phase cooling</h4>
+<p>If the coolant is allowed to <strong>boil</strong> at the hot surface, the latent heat of vaporisation does the work. The vapour condenses on a cold coil and returns as liquid (a closed evaporation–condensation cycle; heat pipes use the same idea).</p>
+<div class="box ex"><p><strong>Latent vs sensible heat (water).</strong> Raising 1 kg of water by 10 K absorbs 4.18 × 10 = 41.8 kJ. Evaporating 1 kg at 100 °C absorbs 2257 kJ: <strong>54 times more</strong>. Two-phase systems also keep the surface temperature almost constant (the boiling point), which is excellent for chips. Dielectric fluids used in practice have much smaller latent heats (≈ 100–150 kJ kg⁻¹) but boil at chosen temperatures, 30–60 °C, and don’t damage electronics.</p></div>
+<div class="tbl"><table><tr><th>Approach</th><th>Heat removed by</th><th>Pros</th><th>Cons</th></tr>
+<tr><td>Air</td><td>convection</td><td>simple, cheap</td><td>limited ≈ 20–30 kW per rack</td></tr>
+<tr><td>Single-phase liquid (cold plate)</td><td>sensible heat</td><td>mature, 100+ kW per rack</td><td>leak risk, plumbing</td></tr>
+<tr><td>Immersion (single-phase)</td><td>sensible heat of dielectric</td><td>uniform, no fans</td><td>fluid cost, maintenance</td></tr>
+<tr><td>Two-phase</td><td>latent heat</td><td>highest flux, uniform T</td><td>complex, fluid regulation</td></tr></table></div>
+<div class="box mis"><p><strong>“Liquid cooling makes heat disappear.”</strong> It only <em>moves</em> heat, to a radiator, a cooling tower, or (best) somewhere it is useful: some data centres heat nearby buildings with their waste heat. The second law says that heat can’t be destroyed; it can only be rejected to a colder reservoir.</p></div>
+<p class="fwd">The last section is about what happens when the materials themselves get small.</p>

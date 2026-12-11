@@ -1,0 +1,11 @@
+<svg viewBox="0 0 640 300" role="img" aria-label="Energy profile of a reaction with and without a catalyst">
+<defs><marker id="p1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<line x1="50" y1="20" x2="50" y2="270" stroke="#333" stroke-width="2"/><line x1="50" y1="270" x2="610" y2="270" stroke="#333" stroke-width="2"/>
+<path d="M60,170 H170 C230,170 250,50 310,50 C360,50 380,225 440,225 H580" fill="none" stroke="#a0402f" stroke-width="3.5"/>
+<path d="M60,170 H170 C220,170 250,112 310,112 C360,112 380,225 440,225 H580" fill="none" stroke="#1f6f6b" stroke-width="3.5" stroke-dasharray="7 4"/>
+<line x1="120" y1="170" x2="120" y2="54" stroke="#555" stroke-width="1.5" marker-end="url(#p1)"/><text x="128" y="118" font-size="13" fill="#a0402f" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4">E_a (uncatalysed)</text>
+<line x1="500" y1="170" x2="500" y2="223" stroke="#555" stroke-width="1.5" marker-end="url(#p1)"/><text x="508" y="200" font-size="13">ΔH (unchanged)</text>
+<text x="345" y="100" font-size="13" fill="#1f6f6b" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4">E_a (catalysed): lower hump</text>
+<text x="62" y="190" font-size="12">reactants</text><text x="500" y="244" font-size="12">products</text><text x="285" y="44" font-size="12" text-anchor="middle">transition state</text>
+<text x="330" y="292" text-anchor="middle" font-size="13">reaction coordinate →</text><text x="22" y="150" transform="rotate(-90 22,150)" text-anchor="middle" font-size="13">potential energy</text>
+</svg>

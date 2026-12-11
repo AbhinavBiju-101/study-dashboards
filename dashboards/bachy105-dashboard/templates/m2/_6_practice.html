@@ -1,0 +1,76 @@
+<h2 id="m2-practice">5. Practice problems and glossary <span class="pill">extra</span></h2>
+<p class="lead">Try each problem on paper first, then open the answer. Every answer below was recomputed in code; use 25 °C, F = 96 485 C mol⁻¹, 0.0592 V for the Nernst slope, and the E° table from 1.2 and 1.6 unless a problem gives its own values.</p>
+
+<h3 id="m2-practice-problems">5.1 Numerical problems with answers</h3>
+
+<details class="box try"><summary><strong>P1. Cell EMF and free energy.</strong> Mg | Mg²⁺ ‖ Ag⁺ | Ag. Write the cell reaction; find E° and ΔG° (E° Mg²⁺/Mg = −2.37 V, Ag⁺/Ag = +0.80 V). <em>[1.1]</em></summary>
+<p>Mg is the anode: Mg + 2Ag⁺ → Mg²⁺ + 2Ag. E° = 0.80 − (−2.37) = <strong>3.17 V</strong>. n = 2: ΔG° = −2 × 96 485 × 3.17 = −611 715 J = <strong>−611.7 kJ mol⁻¹</strong>. (Check: Ag half-reaction is doubled to balance electrons, but E° is not multiplied.)</p></details>
+
+<details class="box try"><summary><strong>P2. Nernst.</strong> Zn | Zn²⁺(0.10 M) ‖ Cu²⁺(0.001 M) | Cu. Find E. <em>[1.2]</em></summary>
+<p>Q = [Zn²⁺]/[Cu²⁺] = 0.10/0.001 = 100; log Q = 2. E = 1.10 − (0.0592/2)(2) = <strong>1.041 V</strong> (lower than 1.10 because there is more product than reactant to start with).</p></details>
+
+<details class="box try"><summary><strong>P3. Concentration cell.</strong> Ag | Ag⁺(0.001 M) ‖ Ag⁺(0.10 M) | Ag. EMF and which electrode is the anode? <em>[1.7]</em></summary>
+<p>n = 1: E = 0.0592 × log(0.10/0.001) = 0.0592 × 2 = <strong>0.118 V</strong>. The dilute (0.001 M) half-cell is the anode (Ag oxidises to raise [Ag⁺]); the 0.10 M half-cell is the cathode.</p></details>
+
+<details class="box try"><summary><strong>P4. Faraday.</strong> Nickel plating: 5.0 A for 30 min from NiSO₄(aq). Mass of Ni at 100 % efficiency? At 90 % efficiency? (M = 58.69) <em>[1.9]</em></summary>
+<p>Q = 5.0 × 1800 = 9000 C → n(e⁻) = 9000/96 485 = 0.0933 mol → Ni: z = 2 → 0.0466 mol × 58.69 = <strong>2.74 g</strong>. At 90 %: 0.90 × 2.74 = <strong>2.46 g</strong>.</p></details>
+
+<details class="box try"><summary><strong>P5. Equilibrium constant.</strong> Cu + 2Ag⁺ → Cu²⁺ + 2Ag, E° = 0.46 V. Find K. <em>[1.8]</em></summary>
+<p>log K = nE°/0.0592 = 2 × 0.46/0.0592 = 15.54 → K = <strong>3.5 × 10¹⁵</strong>. The reaction goes essentially to completion (explains why Cu wire in AgNO₃ grows silver “fur”).</p></details>
+
+<details class="box try"><summary><strong>P6. ΔS and ΔH from EMF.</strong> n = 2, E = 1.050 V at 298 K, (∂E/∂T) = −2.0 × 10⁻⁴ V K⁻¹. Find ΔG, ΔS, ΔH. <em>[1.8]</em></summary>
+<p>ΔG = −2 × 96 485 × 1.050 = <strong>−202.6 kJ</strong>. ΔS = nF(∂E/∂T) = 2 × 96 485 × (−2.0 × 10⁻⁴) = <strong>−38.6 J K⁻¹</strong>. ΔH = ΔG + TΔS = −202.6 + 298 × (−0.0386) = <strong>−214.1 kJ</strong>. The cell gives off 11.5 kJ (T|ΔS|) as heat per mole of reaction.</p></details>
+
+<details class="box try"><summary><strong>P7. Battery.</strong> A cell is rated 2500 mAh, 3.6 V. Energy? Run time and C-rate at 1.25 A? <em>[2.2]</em></summary>
+<p>E = 2.5 Ah × 3.6 V = <strong>9.0 Wh</strong>. t = 2.5/1.25 = <strong>2 h</strong>. C-rate = 1.25/2.5 = <strong>0.5 C</strong>.</p></details>
+
+<details class="box try"><summary><strong>P8. Specific capacity.</strong> Li₄Ti₅O₁₂ takes up 3 Li per formula unit. Find its theoretical capacity (M = 4(6.94) + 5(47.87) + 12(16.00) = 459.1). <em>[2.5]</em></summary>
+<p>Q<sub>sp</sub> = 3 × 26 801/459.1 = <strong>175 mAh g⁻¹</strong>, as in the anode table. Compare graphite’s 372: LTO stores half as much per gram and also sits at 1.55 V vs Li, so it gives low-energy but very durable cells.</p></details>
+
+<details class="box try"><summary><strong>P9. Fuel-cell stack.</strong> 50 cells in series at 0.65 V each carry 80 A. Power? HHV efficiency? H₂ consumed per hour? (E<sub>tn</sub> = 1.481 V) <em>[3.4, 3.5]</em></summary>
+<p>P = 50 × 0.65 × 80 = <strong>2.6 kW</strong>. η = 0.65/1.481 = <strong>43.9 %</strong>. H₂: 50 × 80/(2 × 96 485) = 0.02073 mol s⁻¹ → × 2.016 g × 3600 s = <strong>150 g h⁻¹</strong>.</p></details>
+
+<details class="box try"><summary><strong>P10. SOFC electrolyte.</strong> An oxide-ion conductor has E<sub>a</sub> = 1.0 eV (σT = A e<sup>−Ea/kT</sup>). By what factor does σ increase from 773 K to 973 K? <em>[3.7]</em></summary>
+<p>σ₂/σ₁ = (T₁/T₂) exp[(E<sub>a</sub>/k)(1/T₁ − 1/T₂)] = (773/973) × exp[11 605 × (1/773 − 1/973)] = 0.794 × 21.9 = <strong>≈ 17</strong>. A 200 K rise gives a 17-fold increase, which is why operating temperature matters.</p></details>
+
+<details class="box try"><summary><strong>P11. Solar cell.</strong> A 15.6 cm × 15.6 cm Si cell gives I<sub>sc</sub> = 9.5 A, V<sub>oc</sub> = 0.66 V, FF = 0.79 at 100 mW cm⁻². Find P<sub>max</sub> and efficiency. <em>[4.1]</em></summary>
+<p>P<sub>max</sub> = 0.66 × 9.5 × 0.79 = <strong>4.95 W</strong>. Area = 243.4 cm² → P<sub>in</sub> = 0.100 × 243.4 = 24.3 W. η = 4.95/24.3 = <strong>20.4 %</strong>.</p></details>
+
+<details class="box try"><summary><strong>P12. System sizing.</strong> A home needs 6 kWh/day. Site: 4.5 peak sun hours, PR = 0.80. Array size, and area at 20 % module efficiency? <em>[4.9]</em></summary>
+<p>P = 6/(4.5 × 0.80) = <strong>1.67 kWp</strong>. Area = 1.67 kW / (0.20 × 1 kW m⁻²) = <strong>8.3 m²</strong>.</p></details>
+
+<div class="box try"><p><strong>Cutoff wavelengths (quick drill).</strong> λ = 1240/E<sub>g</sub>: CdTe (1.5 eV) → <strong>827 nm</strong>; perovskite (1.55 eV) → <strong>800 nm</strong>; TiO₂ (3.2 eV) → <strong>388 nm</strong>; Si (1.12 eV) → <strong>1107 nm</strong>.</p></div>
+
+<h3 id="m2-practice-glossary">5.2 Glossary of key terms</h3>
+<div class="tbl"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Anode / cathode</td><td>electrode where oxidation / reduction occurs (always)</td></tr>
+<tr><td>Salt bridge</td><td>ion path that keeps each half-cell neutral without letting solutions mix</td></tr>
+<tr><td>E°, EMF</td><td>standard / actual cell voltage at zero current</td></tr>
+<tr><td>Nernst equation</td><td>E = E° − (RT/nF) ln Q</td></tr>
+<tr><td>Faraday constant F</td><td>96 485 C per mole of electrons</td></tr>
+<tr><td>SHE</td><td>reference electrode defined as 0.000 V</td></tr>
+<tr><td>Electrochemical series</td><td>half-reactions ordered by E°</td></tr>
+<tr><td>Overpotential</td><td>extra voltage needed beyond the thermodynamic value to make a reaction go at a given rate</td></tr>
+<tr><td>Primary / secondary / reserve battery</td><td>non-rechargeable / rechargeable / inactive until activated</td></tr>
+<tr><td>Capacity (Ah)</td><td>charge a battery can deliver</td></tr>
+<tr><td>C-rate</td><td>current as a multiple of capacity; 1C = full discharge in 1 h</td></tr>
+<tr><td>Intercalation</td><td>reversible insertion of ions into a layered host without destroying it</td></tr>
+<tr><td>SEI</td><td>solid–electrolyte interphase; film on graphite formed from electrolyte decomposition</td></tr>
+<tr><td>Thermal runaway</td><td>self-accelerating heating that ends in fire</td></tr>
+<tr><td>BMS</td><td>battery management system</td></tr>
+<tr><td>Fuel cell</td><td>cell with externally supplied fuel and oxidant</td></tr>
+<tr><td>PEMFC / SOFC / MCFC / AFC / PAFC</td><td>fuel-cell types by electrolyte (3.3)</td></tr>
+<tr><td>Polarization curve</td><td>cell voltage versus current density</td></tr>
+<tr><td>Triple-phase boundary</td><td>point where gas, electron conductor and ion conductor meet</td></tr>
+<tr><td>HHV / LHV</td><td>higher / lower heating value of a fuel (liquid / gaseous water product)</td></tr>
+<tr><td>Band gap E<sub>g</sub></td><td>energy gap between valence and conduction band</td></tr>
+<tr><td>p–n junction</td><td>interface between p- and n-type semiconductor with a built-in field</td></tr>
+<tr><td>V<sub>oc</sub>, I<sub>sc</sub>, FF, η</td><td>open-circuit voltage, short-circuit current, fill factor, efficiency</td></tr>
+<tr><td>Shockley–Queisser limit</td><td>maximum single-junction efficiency (~33 %)</td></tr>
+<tr><td>STC</td><td>standard test conditions: 1000 W m⁻², 25 °C, AM1.5G</td></tr>
+<tr><td>MPPT</td><td>tracking of the maximum power point</td></tr>
+<tr><td>Photoanode</td><td>semiconductor electrode where holes oxidise species under light</td></tr>
+<tr><td>Sensitizer (dye)</td><td>light-absorbing molecule attached to TiO₂ in a DSSC</td></tr>
+<tr><td>IPCE</td><td>incident photon-to-current conversion efficiency</td></tr>
+<tr><td>STH</td><td>solar-to-hydrogen efficiency</td></tr></table></div>

@@ -1,0 +1,122 @@
+<h2 id="m3-classes">2. Classes and objects</h2>
+<p class="lead">A <c>struct</c> in C bundles data. A <c>class</c> in C++ bundles data <i>and</i> the functions that work on it, and lets you control who may touch what.</p>
+
+<h3 id="m3-classes-basics">2.1 Classes and objects</h3>
+<div class="box def">
+<p>A <b>class</b> is a user-defined type that declares <b>data members</b> (variables) and <b>member functions</b> (also called methods). An <b>object</b> is a variable of that class type; creating one is called <b>instantiation</b>. Syntax:</p>
+<pre class="code cxx">
+class Rectangle {            // the blueprint
+public:
+    double w, h;             // data members
+    double area();           // member function declared here ...
+};
+double Rectangle::area() { return w * h; }   // ... defined outside using ::
+
+Rectangle r;                 // an object
+r.w = 3;  r.area();          // dot to reach members; arrow (p->w) through a pointer
+</pre>
+<p>A member function can be defined <b>inside</b> the class body (convenient, and implicitly inline, 6.2) or <b>outside</b> using the scope resolution operator <c>ClassName::function</c> (8.1). Inside a member function, other members are used by plain name.</p>
+</div>
+<figure class="fig"><!--svg:class_object--><figcaption><b>What to notice:</b> each object stores only its <i>data</i>. The member functions exist once and are shared, so making a million objects does not copy the code a million times.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Rectangle {
+public:
+    double w, h;
+    double area() { return w * h; }
+    void scale(double k);                  // declared here
+};
+void Rectangle::scale(double k) { w *= k; h *= k; }    // defined outside
+
+int main() {
+    Rectangle a, b;
+    a.w = 3; a.h = 4;
+    b = a;                                 // copies the data members
+    b.scale(2);
+    cout << a.area() << " " << b.area() << "\n";
+    Rectangle *p = &a;
+    cout << p->w << " " << (*p).h << "\n"; // same two ways as for structures
+    cout << sizeof(Rectangle) << "\n";     // only the two doubles: no functions inside
+}
+</pre>
+<pre class="out">
+12 48
+3 4
+16
+</pre>
+<p><b>Check:</b> <c>b</c> is an independent copy, so scaling it does not change <c>a</c> (3&times;4 = 12 versus 6&times;8 = 48). The size is 16 because the object holds two 8-byte doubles and nothing else.</p>
+</div>
+<div class="tw"><table>
+<tr><th></th><th>C <c>struct</c></th><th>C++ <c>class</c></th></tr>
+<tr><td>Holds</td><td>data only</td><td>data and member functions</td></tr>
+<tr><td>Default access</td><td>everything public</td><td><c>private</c> (a C++ <c>struct</c> is the same as a class but defaults to <c>public</c>)</td></tr>
+<tr><td>Hiding</td><td>none</td><td><c>public</c> / <c>private</c> / <c>protected</c></td></tr>
+<tr><td>Automatic set-up and clean-up</td><td>no</td><td>constructors and destructors (section 3)</td></tr>
+</table></div>
+<div class="box mis">
+<p><b>"Each object has its own copy of every member function."</b> Only the data is per object; the code is shared (see the figure).</p>
+<p><b>"Declaring a class creates an object."</b> A class is just a description. Memory is used only when you create objects. And do not forget the <c>;</c> after the closing brace.</p>
+<p><b><c>Rectangle a();</c> creates an object.</b> It actually declares a <i>function</i> named <c>a</c> that returns a <c>Rectangle</c> (the "most vexing parse"). Write <c>Rectangle a;</c> or <c>Rectangle a{};</c>.</p>
+</div>
+<p class="fwd">Next: deciding which members outsiders may use.</p>
+
+<h3 id="m3-classes-access">2.2 Access specifiers</h3>
+<div class="box def">
+<p>Three keywords control who can use a member. They apply to every member after them until the next specifier:</p>
+<div class="tw"><table>
+<tr><th>Specifier</th><th>Accessible from</th></tr>
+<tr><td><c>public</c></td><td>anywhere: the class's interface</td></tr>
+<tr><td><c>private</c></td><td>only member functions (and friends, section 7) of the same class; <b>default</b> in a <c>class</c></td></tr>
+<tr><td><c>protected</c></td><td>the class, its friends and <b>derived classes</b> (Module 4); not outsiders</td></tr>
+</table></div>
+<p>The usual design: data <c>private</c>, a few functions <c>public</c>. Access to private data goes through <b>getters</b> (accessors) and <b>setters</b> (mutators), which can validate the value.</p>
+</div>
+<figure class="fig"><!--svg:access_specifiers--><figcaption><b>What to notice:</b> the check is made by the <i>compiler</i>. The line writing to <c>balance</c> from <c>main</c> does not build at all.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+private:
+    string name;
+    int marks;
+public:
+    void set(const string &n, int m) {
+        name = n;
+        marks = (m < 0) ? 0 : (m > 100 ? 100 : m);       // setter keeps marks in 0..100
+    }
+    int getMarks() const { return marks; }
+    string getName() const { return name; }
+    string grade() const { return marks >= 90 ? "S" : marks >= 75 ? "A" : "B"; }
+    bool sameMarks(const Student &o) const { return marks == o.marks; }   // o's private data: allowed
+};
+
+int main() {
+    Student s, t;
+    s.set("Asha", 120);
+    t.set("Ravi", 100);
+    cout << s.getName() << " " << s.getMarks() << " " << s.grade() << "\n";
+    cout << boolalpha << s.sameMarks(t) << "\n";
+    t.set("Ravi", -5);
+    cout << t.getMarks() << " " << t.grade() << "\n";
+    // s.marks = 5;     // error: 'int Student::marks' is private within this context
+}
+</pre>
+<pre class="out">
+Asha 100 S
+true
+0 B
+</pre>
+<p><b>Check:</b> 120 was clamped to 100 and &minus;5 to 0 by the setter; no caller can store an invalid mark. <c>sameMarks</c> reads <c>o.marks</c>, the private member of a <i>different</i> <c>Student</c>, which is legal because access is controlled per <b>class</b>, not per object.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>private</c> means other objects of the same class cannot see it."</b> It means <i>other classes</i> cannot. Objects of the same class can access each other's private members.</p>
+<p><b>"Private data is secure."</b> It is a compile-time courtesy to catch mistakes, not protection against a determined programmer (who could still reach the bytes with pointer tricks). Use it to prevent accidents, not to keep secrets.</p>
+<p><b>"Every member needs a getter and setter."</b> Providing both for every field defeats the purpose. Expose operations (<c>deposit</c>), not raw fields.</p>
+</div>
+<p class="fwd">Next: how an object gets its first values: constructors.</p>

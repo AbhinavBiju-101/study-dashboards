@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ course.code }} {{ course.title }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='katex/katex.min.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body{% block bodyattr %}{% endblock %}>
+<nav class="top">
+  <a class="brand" href="{{ url_for('index') }}">{{ course.code }}<small>{{ course.title }}</small></a>
+  <a href="{{ url_for('index') }}"{% if request.endpoint == 'index' %} class="on"{% endif %}>Dashboard</a>
+  {% for mm in all_modules if mm.built %}<a href="{{ url_for('module', n=mm.n) }}"{% if request.view_args and request.view_args.get('n') == mm.n %} class="on"{% endif %}>Module {{ mm.n }}</a>{% endfor %}
+  <a href="{{ url_for('practice') }}"{% if request.endpoint == 'practice' %} class="on"{% endif %}>Practice</a>
+  <a href="{{ url_for('recap') }}"{% if request.endpoint == 'recap' %} class="on"{% endif %}>Exam recap</a>
+  {% if has_quiz %}<a href="{{ url_for('quiz_setup') }}"{% if request.endpoint in ('quiz_setup','quiz_start') %} class="on"{% endif %}>Quiz</a>{% endif %}
+</nav>
+{% block body %}{% endblock %}
+<script src="{{ url_for('static', filename='katex/katex.min.js') }}"></script>
+<script src="{{ url_for('static', filename='katex/auto-render.min.js') }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[
+    {left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','style','textarea','pre','code'],throwOnError:false});}
+});
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

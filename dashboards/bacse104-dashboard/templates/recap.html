@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero"><div class="in"><span class="tag">Placeholder</span><h1>Exam recap</h1></div></header>
+<main class="wrap">
+  <div class="note"><b>No exam recap or model paper was supplied for {{ course.code }}.</b> The syllabus only lists the evaluation modes
+  (Continuous Assessment Test, Digital Assignment, Quiz, Final Assessment Test, Lab Continuous Assessment, Lab Final Assessment, Seminar).
+  Marks per module, question formats and what is not examined are unknown, so none are invented here.
+  Send a recap, slides or a model paper and this page will be filled from it.</div>
+  <p><a class="btn" href="{{ url_for('index') }}">&larr; Dashboard</a></p>
+</main>
+{% endblock %}

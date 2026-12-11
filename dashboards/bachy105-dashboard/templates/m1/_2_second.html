@@ -1,0 +1,70 @@
+<h2 id="m1-second">2. Second law, Carnot cycle and third law</h2>
+<p class="lead">The first law is silent about <em>direction</em>. A cooling cup of tea and a heating one would both conserve energy; only one happens. Something other than energy decides which way things go. That something is <strong>entropy</strong>.</p>
+
+<h3 id="m1-second-second">2.1 Second law of thermodynamics and entropy</h3>
+<div class="box def"><p><strong>Kelvin–Planck statement:</strong> it is impossible for a cyclic device to take heat from a single reservoir and convert <em>all</em> of it into work. <strong>Clausius statement:</strong> heat cannot flow spontaneously from a colder body to a hotter one. The two are equivalent: break one and you can break the other.</p></div>
+<p>So every engine must <em>reject</em> some heat to a colder place; there is no 100 % efficient engine. Both statements are a way of saying the same deeper thing:</p>
+<div class="box def"><p><strong>Entropy S</strong> is a state function defined by dS = δq<sub>rev</sub>/T. <strong>Second law:</strong> for any spontaneous (irreversible) process the entropy of the <em>universe</em> increases: ΔS<sub>univ</sub> = ΔS<sub>sys</sub> + ΔS<sub>surr</sub> &gt; 0. For a reversible process ΔS<sub>univ</sub> = 0. It can never be negative.</p></div>
+<h4>What entropy “means”</h4>
+<p>Boltzmann’s picture: S = k<sub>B</sub> ln W, where W is the number of microscopic arrangements (microstates) consistent with the observed macroscopic state. Systems drift toward the macrostates with the most microstates because there are simply overwhelmingly more ways to be disordered than ordered. Entropy measures how spread out energy (and matter) is.</p>
+<div class="box ex"><p><strong>Doubling the volume.</strong> Each molecule can now sit in twice as many places, so for N molecules W₂/W₁ = 2<sup>N</sup>, giving ΔS = k<sub>B</sub> ln 2<sup>N</sup> = N k<sub>B</sub> ln 2. For one mole: ΔS = R ln 2 = 8.314 × 0.693 = <strong>5.76 J K⁻¹</strong>. And it matches the macroscopic formula nR ln(V₂/V₁) used below.</p>
+<p><strong>Heat flow.</strong> 1000 J flows from a body at 500 K to a body at 300 K. ΔS<sub>hot</sub> = −1000/500 = −2.00 J K⁻¹; ΔS<sub>cold</sub> = +1000/300 = +3.33 J K⁻¹. ΔS<sub>univ</sub> = <strong>+1.33 J K⁻¹ &gt; 0</strong> ✓: it is spontaneous. Run it backwards (cold to hot) and ΔS<sub>univ</sub> = −1.33 J K⁻¹ &lt; 0, forbidden, which is Clausius’s statement in numbers.</p></div>
+<div class="box mis"><p><strong>“Entropy always increases, so life/crystallisation (order) violates the second law.”</strong> Only the <em>total</em> must increase. A crystal forming from solution lowers the system’s entropy, but releases heat to the surroundings, raising theirs by more. Freezing is spontaneous below 0 °C because of this. The second law constrains the universe, not the system alone.</p></div>
+
+<h3 id="m1-second-carnot">2.2 Carnot cycle</h3>
+<p>In 1824 Sadi Carnot asked: what is the <em>best</em> any heat engine could possibly do between a hot reservoir (T<sub>h</sub>) and a cold one (T<sub>c</sub>)? His answer is an idealised engine that uses only reversible steps.</p>
+<figure>{% include "m1/fig_carnot.svg" %}<figcaption>1 mol of monatomic ideal gas, T<sub>h</sub> = 500 K, T<sub>c</sub> = 300 K. The enclosed area is the net work done per cycle.</figcaption></figure>
+<div class="tbl"><table><tr><th>Step</th><th>Process</th><th>ΔU</th><th>q</th><th>w</th></tr>
+<tr><td>1→2</td><td>reversible isothermal expansion at T<sub>h</sub></td><td>0</td><td>q<sub>h</sub> = nRT<sub>h</sub> ln(V₂/V₁) &gt; 0</td><td>−q<sub>h</sub></td></tr>
+<tr><td>2→3</td><td>reversible adiabatic expansion (T<sub>h</sub> → T<sub>c</sub>)</td><td>nC<sub>V</sub>(T<sub>c</sub> − T<sub>h</sub>)</td><td>0</td><td>= ΔU &lt; 0</td></tr>
+<tr><td>3→4</td><td>reversible isothermal compression at T<sub>c</sub></td><td>0</td><td>q<sub>c</sub> = nRT<sub>c</sub> ln(V₄/V₃) &lt; 0</td><td>−q<sub>c</sub> &gt; 0</td></tr>
+<tr><td>4→1</td><td>reversible adiabatic compression (T<sub>c</sub> → T<sub>h</sub>)</td><td>nC<sub>V</sub>(T<sub>h</sub> − T<sub>c</sub>)</td><td>0</td><td>= ΔU &gt; 0</td></tr></table></div>
+<h4>Efficiency (derivation)</h4>
+<p>Over the cycle ΔU = 0, so net work done <em>by</em> the engine is −w<sub>net</sub> = q<sub>h</sub> + q<sub>c</sub> (q<sub>c</sub> is negative). The efficiency is the fraction of absorbed heat turned into work:</p>
+<div class="eq">η = (q<sub>h</sub> + q<sub>c</sub>)/q<sub>h</sub> = 1 − |q<sub>c</sub>|/q<sub>h</sub></div>
+<p>The two adiabats require T<sub>h</sub>V₂<sup>γ−1</sup> = T<sub>c</sub>V₃<sup>γ−1</sup> and T<sub>h</sub>V₁<sup>γ−1</sup> = T<sub>c</sub>V₄<sup>γ−1</sup>; dividing gives V₂/V₁ = V₃/V₄. So q<sub>h</sub>/q<sub>c</sub> logarithms cancel and q<sub>h</sub>/T<sub>h</sub> + q<sub>c</sub>/T<sub>c</sub> = 0 (the total entropy change of the cycle is zero, as it must be for a reversible cycle). Hence</p>
+<div class="eq">η<sub>Carnot</sub> = 1 − T<sub>c</sub>/T<sub>h</sub></div>
+<div class="box ex"><p><strong>With the cycle in the figure</strong> (V₂/V₁ = 2): q<sub>h</sub> = (8.314)(500) ln 2 = 2881 J; q<sub>c</sub> = −(8.314)(300) ln 2 = −1729 J; work out = 2881 − 1729 = <strong>1152 J</strong>; η = 1152/2881 = <strong>0.40</strong> = 1 − 300/500 ✓.</p>
+<p><strong>A power plant</strong> with steam at 800 K and a river at 300 K: η<sub>max</sub> = 1 − 300/800 = <strong>62.5 %</strong>. Real plants reach 35–45 %, since real steps are irreversible. To improve η: raise T<sub>h</sub> or lower T<sub>c</sub>.</p></div>
+<p><strong>Carnot’s theorem.</strong> No engine operating between two given reservoirs can be more efficient than a reversible one, and all reversible engines between them have the same efficiency, whatever the working substance. The efficiency depends only on the two temperatures. (This is what lets us <em>define</em> the Kelvin scale thermodynamically.)</p>
+<h4>Run it backwards: refrigerators and heat pumps</h4>
+<div class="tbl"><table><tr><th></th><th>Goal</th><th>Ideal coefficient of performance</th></tr>
+<tr><td>Refrigerator</td><td>remove heat from the cold space</td><td>COP = T<sub>c</sub>/(T<sub>h</sub> − T<sub>c</sub>)</td></tr>
+<tr><td>Heat pump</td><td>deliver heat to the warm space</td><td>COP = T<sub>h</sub>/(T<sub>h</sub> − T<sub>c</sub>)</td></tr></table></div>
+<div class="box ex"><p>Fridge interior 270 K, kitchen 300 K: COP = 270/30 = <strong>9</strong>: each joule of electrical work can move up to 9 J of heat out. A heat pump warming a room to 293 K from 273 K outside: COP = 293/20 = <strong>14.7</strong> ideal; real units reach ~3–5. That is why heat pumps beat resistive heating (COP = 1) even though they obey the same laws.</p></div>
+<div class="box mis"><p><strong>“A better engine could reach 100 % if friction is removed.”</strong> Efficiency 100 % requires T<sub>c</sub> = 0 K (or T<sub>h</sub> → ∞); friction-free doesn’t help. The limit comes from the second law, not engineering.</p></div>
+
+<h3 id="m1-second-entropy">2.3 Entropy calculations <span class="pill">extra</span></h3>
+<p>Because S is a state function, we can compute ΔS for <em>any</em> process by designing a reversible path between the same states.</p>
+<div class="tbl"><table><tr><th>Situation</th><th>Formula</th></tr>
+<tr><td>Phase change at its transition temperature</td><td>ΔS = ΔH<sub>trans</sub>/T<sub>trans</sub></td></tr>
+<tr><td>Heating at constant p (C<sub>p</sub> constant)</td><td>ΔS = C<sub>p</sub> ln(T₂/T₁)</td></tr>
+<tr><td>Ideal gas, isothermal</td><td>ΔS = nR ln(V₂/V₁) = nR ln(p₁/p₂)</td></tr>
+<tr><td>Ideal gas, general</td><td>ΔS = nC<sub>V</sub> ln(T₂/T₁) + nR ln(V₂/V₁)</td></tr>
+<tr><td>Surroundings (heat q<sub>sys</sub> absorbed by system)</td><td>ΔS<sub>surr</sub> = −q<sub>sys</sub>/T<sub>surr</sub></td></tr></table></div>
+<div class="box ex"><p><strong>Melting 1 mol of ice at 273.15 K</strong> (ΔH<sub>fus</sub> = 6.01 kJ): ΔS = 6010/273.15 = <strong>22.0 J K⁻¹</strong>. <strong>Boiling 1 mol of water at 373.15 K</strong> (ΔH<sub>vap</sub> = 40.7 kJ): ΔS = 40 700/373.15 = <strong>109 J K⁻¹</strong>. Vaporisation has much the larger ΔS: the gas is vastly more disordered than the liquid (Trouton’s rule: ≈ 85–90 J K⁻¹ mol⁻¹ for most liquids; water is higher because of hydrogen bonding).</p>
+<p><strong>Warming 1 mol of liquid water from 298 K to 348 K</strong> (C<sub>p,m</sub> = 75.3): ΔS = 75.3 ln(348/298) = 75.3 × 0.1551 = <strong>11.7 J K⁻¹</strong>.</p>
+<p><strong>Expanding 1 mol ideal gas from 1 L to 10 L at constant T:</strong> ΔS<sub>sys</sub> = 8.314 ln 10 = <strong>19.1 J K⁻¹</strong>, whether the expansion is reversible or not (state function). But the <em>surroundings</em> differ:</p>
+<ul><li>reversible: surroundings give up q<sub>rev</sub>, ΔS<sub>surr</sub> = −19.1, so ΔS<sub>univ</sub> = <strong>0</strong>;</li>
+<li>free expansion (no heat exchanged): ΔS<sub>surr</sub> = 0, so ΔS<sub>univ</sub> = <strong>+19.1</strong> &gt; 0, spontaneous and irreversible.</li></ul></div>
+<div class="box mis"><p><strong>“ΔS<sub>sys</sub> of an irreversible process is computed with the actual (irreversible) heat.”</strong> No: ΔS<sub>sys</sub> = q<sub>rev</sub>/T always. The actual heat q of an irreversible path is generally smaller, and q/T underestimates ΔS (Clausius inequality: ΔS ≥ q/T).</p></div>
+
+<h3 id="m1-second-third">2.4 Third law and absolute entropy</h3>
+<div class="box def"><p><strong>Third law:</strong> the entropy of a perfect crystalline substance is zero at absolute zero, S(0 K) = 0. (Nernst, Planck.)</p></div>
+<p>At 0 K a perfect crystal has exactly one arrangement (W = 1) so S = k ln 1 = 0. This gives entropy an absolute zero, unlike U and H, which have only differences. Starting from S(0) = 0 we can build up the <em>absolute</em> entropy by adding C<sub>p</sub>/T integrated up to T, plus ΔH/T for each phase change on the way:</p>
+<div class="eq">S(T) = ∫₀<sup>T</sup> (C<sub>p</sub>/T′) dT′ + Σ ΔH<sub>trans</sub>/T<sub>trans</sub></div>
+<figure>{% include "m1/fig_entropy.svg" %}<figcaption>S rises smoothly with T, with sudden jumps at melting and boiling. Near 0 K, C<sub>p</sub> ∝ T³ (Debye) so the integral converges and S → 0.</figcaption></figure>
+<h4>Standard molar entropies and ΔS° of reactions</h4>
+<div class="tbl"><table><tr><th>Substance (298 K)</th><th>S° (J K⁻¹ mol⁻¹)</th><th>Substance</th><th>S° (J K⁻¹ mol⁻¹)</th></tr>
+<tr><td>H₂(g)</td><td>130.7</td><td>H₂O(l)</td><td>70.0</td></tr>
+<tr><td>N₂(g)</td><td>191.6</td><td>H₂O(g)</td><td>188.8</td></tr>
+<tr><td>O₂(g)</td><td>205.1</td><td>C (graphite)</td><td>5.7</td></tr>
+<tr><td>NH₃(g)</td><td>192.5</td><td>C (diamond)</td><td>2.4</td></tr>
+<tr><td>CO₂(g)</td><td>213.8</td><td>Cu(s)</td><td>33.2</td></tr></table></div>
+<p>Trends: gas ≫ liquid &gt; solid; heavier and more complex molecules have more entropy; hard rigid solids (diamond) have very little. Unlike ΔH°<sub>f</sub>, S° of an element is <em>not</em> zero at 298 K.</p>
+<div class="box ex"><p>N₂ + 3H₂ → 2NH₃: ΔS° = 2(192.5) − [191.6 + 3(130.7)] = 385.0 − 583.7 = <strong>−198.7 J K⁻¹</strong>. Negative, as expected: four moles of gas become two (less disorder).</p>
+<p>2H₂O(l) → 2H₂(g) + O₂(g): ΔS° = 2(130.7) + 205.1 − 2(70.0) = 466.5 − 140.0 = <strong>+326.5 J K⁻¹</strong>: gases appear from a liquid, so entropy rises greatly (relevant to water electrolysis in Module 2).</p>
+<p><strong>Residual entropy.</strong> Ice has S ≠ 0 at 0 K: each water molecule’s H-bond pattern can be arranged in more than one way, giving about R ln(3/2) = 8.314 × 0.405 = <strong>3.4 J K⁻¹ mol⁻¹</strong> of frozen-in disorder. This is “perfect crystal” in the third law’s sense failing.</p></div>
+<p><strong>Consequences.</strong> (1) You can never cool anything to exactly 0 K in a finite number of steps (unattainability); (2) heat capacities must vanish at 0 K; (3) absolute entropies allow us to compute ΔG° for reactions from tables, which is what Section 3 does.</p>
+<div class="box mis"><p><strong>“Third law means entropy is zero for everything at 0 K.”</strong> Only for <em>perfect crystals</em>. Glasses and ices keep residual disorder. <strong>“Entropy of an element is zero.”</strong> That’s the enthalpy of formation convention; entropy values are absolute.</p></div>
+<p class="fwd">Now we have both ΔH (first law) and ΔS (second law). Combining them into one number that predicts spontaneity <em>at constant T and p</em>, without tracking the surroundings, is the next step.</p>

@@ -1,0 +1,76 @@
+<h2 id="m2-cmdline">6. Command-line arguments</h2>
+<p class="lead">Programs you use every day take input as they start: <c>gcc file.c -o prog</c> or <c>cp a.txt b.txt</c>. In C, <c>main</c> can receive those words too.</p>
+
+<h3 id="m2-cmdline-args">6.1 argc and argv</h3>
+<div class="box def">
+<p>The full form of <c>main</c> is <c>int main(int argc, char *argv[])</c> (also written <c>char **argv</c>):</p>
+<ul>
+<li><b><c>argc</c></b> (argument count): the number of words on the command line, <i>including the program name</i>.</li>
+<li><b><c>argv</c></b> (argument vector): an array of <c>argc</c> pointers to strings. <c>argv[0]</c> is the program name, <c>argv[1]</c> the first argument, and <c>argv[argc]</c> is <c>NULL</c>.</li>
+</ul>
+<p>Every argument arrives as a <b>string</b>. To use it as a number, convert it: <c>atoi(s)</c> (int), <c>atof(s)</c> (double) from <c>&lt;stdlib.h&gt;</c>, or the safer <c>strtol(s, &amp;end, 10)</c>, which also tells you where parsing stopped.</p>
+</div>
+<figure class="fig"><!--svg:argv_diagram--><figcaption><b>What to notice:</b> <c>argv</c> is the array of pointers on the left; each pointer leads to a null-terminated string (Module 1, section 7.1). The argument <c>3</c> is the two-character string <c>'3'</c> and <c>'\0'</c>, not the integer.</figcaption></figure>
+<pre class="code sh">
+gcc greet.c -o greet
+./greet Asha 3            # argc = 3:  "./greet"  "Asha"  "3"
+./greet "Asha Rao" 3      # quotes keep a space inside ONE argument
+</pre>
+<div class="box ex">
+<p>Sum the numeric arguments. Run as <c>./prog 10 20 30 40</c>:</p>
+<pre class="code" data-run data-args="10 20 30 40">
+#include <stdio.h>
+#include <stdlib.h>
+int main(int argc, char *argv[]) {
+    if (argc < 2) {                                   /* always check argc first */
+        printf("usage: prog n1 n2 ...\n");
+        return 1;
+    }
+    int sum = 0;
+    for (int i = 1; i < argc; i++)                    /* skip argv[0], the program name */
+        sum += atoi(argv[i]);
+    printf("%d arguments, sum = %d\n", argc - 1, sum);
+    printf("last = %s\n", argv[argc - 1]);
+    return 0;
+}
+</pre>
+<pre class="out">
+4 arguments, sum = 100
+last = 40
+</pre>
+</div>
+<div class="box ex">
+<p>Validating input properly: a name and a repeat count. Run as <c>./greet Asha 3</c>:</p>
+<pre class="code" data-run data-args="Asha 3">
+#include <stdio.h>
+#include <stdlib.h>
+int main(int argc, char *argv[]) {
+    if (argc != 3) {
+        fprintf(stderr, "usage: %s name count\n", argv[0]);
+        return 1;
+    }
+    char *end;
+    long n = strtol(argv[2], &end, 10);              /* end stops at the first bad character */
+    if (*end != '\0' || n < 1) {
+        printf("count must be a positive integer\n");
+        return 1;
+    }
+    for (long i = 0; i < n; i++) printf("Hello, %s!\n", argv[1]);
+    return 0;
+}
+</pre>
+<pre class="out">
+Hello, Asha!
+Hello, Asha!
+Hello, Asha!
+</pre>
+<p><b>Check:</b> <c>strtol</c> converts "3" and leaves <c>end</c> pointing at the terminating <c>'\0'</c>, so <c>*end == '\0'</c> means the whole string was a number. For "3x" it would stop at <c>'x'</c> and the check would fail, which <c>atoi</c> cannot detect. Error messages go to <c>stderr</c> so they stay separate from normal output.</p>
+</div>
+<p>Command-line arguments combine well with Topic 5: a program can take a <i>file name</i> as <c>argv[1]</c> and open it with <c>fopen(argv[1], "r")</c>, which is how tools like <c>cat</c> and <c>wc</c> work.</p>
+<div class="box mis">
+<p><b>"<c>argv[1]</c> is the program name."</b> It is <c>argv[0]</c>. Real arguments start at index 1.</p>
+<p><b>"<c>argv[2]</c> is a number."</b> It is text. <c>argv[2] + 1</c> is pointer arithmetic on a string, not addition. Convert first.</p>
+<p><b>Using <c>argv[1]</c> without checking <c>argc</c>.</b> With no arguments <c>argv[1]</c> is <c>NULL</c> and using it crashes. Compare <c>argc</c> with what you need before touching <c>argv</c>.</p>
+<p><b>Running from an IDE.</b> There is no shell, so supply the arguments in the project's run settings ("program arguments").</p>
+</div>
+<p class="fwd">That completes Module 2. The checklist below ties it together.</p>

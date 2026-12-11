@@ -1,0 +1,251 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m1-hira') %}
+
+{% call mac.sub('m1-hira-chart') %}
+<p>Hiragana is your first script and the one you will use most in this course: every Module 2–5 sentence is written in it. Each character is one beat from topic 2, so learning the chart is mostly learning to link a shape to a sound you already know how to make.</p>
+{% call mac.box('def') %}
+<p><b>Gojūon (五十音, “fifty sounds”):</b> the traditional 5 × 10 chart. The columns are the five vowels (a i u e o); each row adds one consonant (k, s, t, n, h, m, y, r, w). Some slots are empty (no <i>yi, ye, wi, wu, we</i>), so the modern chart holds <b>46</b> characters: 45 in the grid plus the lone <b>ん</b>.</p>
+{% endcall %}
+{{ mac.kgrid(kana.hira.basic) }}
+<p class="ro">Tap a character to hear it. Use the “Self-test: hide romaji” button at the top of the page to cover the romaji; tap a cell to reveal it. Notes: を is pronounced <i>o</i> (some books write <i>wo</i>); the lone ん sits under あ only for convenience.</p>
+<h4>A word for every character</h4>
+<p>Linking each kana to a word you can picture is the fastest way to remember it.</p>
+<div class="wgrid">
+{% for row in kana.hira.basic %}{% for c in row.cells %}{% if c %}{% set w = content.word_per_kana[c.k] %}
+<button type="button" class="wp" data-say="{{ w.word if w.word[0] != '(' else c.k }}"><span class="kk">{{ c.k }}</span><span class="w">{{ w.word }}</span><span class="ro">{{ w.romaji }}</span><span class="en">{{ w.en }}</span></button>
+{% endif %}{% endfor %}{% endfor %}
+</div>
+{% call mac.box('ex') %}
+<p><b>Read あさ, いぬ and ねこ using the chart.</b></p>
+<ol>
+<li>あさ: あ = <i>a</i>, さ = <i>sa</i> → <i>asa</i> (morning).</li>
+<li>いぬ: い = <i>i</i>, ぬ = <i>nu</i> → <i>inu</i> (dog).</li>
+<li>ねこ: ね = <i>ne</i>, こ = <i>ko</i> → <i>neko</i> (cat).</li>
+</ol>
+<p>Check: each word has 2 kana, so 2 beats. Say them evenly.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“The chart has 50 characters.”</b> The name says fifty, but 46 are in use. ゐ and ゑ are obsolete and you will not meet them in this course.</p>
+<p><b>“を is wo and ん is nu.”</b> を is spoken exactly like お and used only for the object particle; ん is a nasal beat <i>n</i> (never “nu”, that is ぬ).</p>
+{% endcall %}
+<p><b>Study plan that works:</b> one row a day (あ, か, さ, た, な, は, ま, や, ら, わ), say each aloud, write it five times, then cover the romaji and test yourself. Make a picture mnemonic of your own (many learners see き as a <i>key</i>, ふ as Mount <i>Fuji</i>, ね as a <i>cat</i> with a curled tail).</p>
+<p class="next">Next: how to draw these shapes in the right order (3.2).</p>
+{% endcall %}
+
+{% call mac.sub('m1-hira-strokes') %}
+<p>Stroke order is not tradition for tradition’s sake. It keeps handwriting fast, balanced and readable, and it is how dictionaries and teachers identify a character. The same few rules cover kana and kanji.</p>
+{% call mac.box('def') %}
+<ol>
+<li><b>Top to bottom.</b></li>
+<li><b>Left to right.</b></li>
+<li><b>Horizontal before vertical</b> when they cross.</li>
+<li><b>Left-falling before right-falling.</b></li>
+<li><b>Enclosures:</b> draw the frame (left, then top and right), the contents, and the closing bottom stroke last.</li>
+</ol>
+<p>Kana shapes also have three finishes: <b>tome</b> (stop), <b>hane</b> (flick) and <b>harai</b> (sweep). Copy the finish shown in your book.</p>
+{% endcall %}
+{% call mac.fig('Five rules shown on simple characters (numbers show stroke order; green dot = start).') %}
+<svg viewBox="0 0 720 245" role="img" aria-label="Stroke order rules on simple kanji">
+  <defs><marker id="sa" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#2b3a67"/></marker></defs>
+  <g stroke="#2b3a67" stroke-width="5" stroke-linecap="round" fill="none">
+    <g transform="translate(10,20)"><rect x="0" y="0" width="110" height="130" rx="8" fill="#fff" stroke="#e3dac8" stroke-width="1"/>
+      <path d="M22 30 H88"/><path d="M22 65 H88"/><path d="M22 100 H88"/></g>
+    <g transform="translate(130,20)"><rect x="0" y="0" width="110" height="130" rx="8" fill="#fff" stroke="#e3dac8" stroke-width="1"/>
+      <path d="M28 22 L24 108"/><path d="M55 20 V112"/><path d="M84 22 L90 108"/></g>
+    <g transform="translate(250,20)"><rect x="0" y="0" width="110" height="130" rx="8" fill="#fff" stroke="#e3dac8" stroke-width="1"/>
+      <path d="M18 65 H92"/><path d="M55 18 V112"/></g>
+    <g transform="translate(370,20)"><rect x="0" y="0" width="110" height="130" rx="8" fill="#fff" stroke="#e3dac8" stroke-width="1"/>
+      <path d="M55 20 Q48 70 22 112"/><path d="M52 55 Q70 90 92 112"/></g>
+    <g transform="translate(490,20)"><rect x="0" y="0" width="110" height="130" rx="8" fill="#fff" stroke="#e3dac8" stroke-width="1"/>
+      <path d="M26 28 V102"/><path d="M26 28 H84 V102"/><path d="M26 102 H84"/></g>
+    <g transform="translate(610,20)"><rect x="0" y="0" width="100" height="130" rx="8" fill="#fff" stroke="#e3dac8" stroke-width="1"/>
+      <path d="M24 22 V108"/><path d="M24 22 H76 V108"/><path d="M24 65 H76"/><path d="M24 108 H76"/></g>
+  </g>
+  <g fill="#3f8f55"><circle cx="32" cy="50" r="7"/><circle cx="32" cy="85" r="7"/><circle cx="32" cy="120" r="7"/>
+    <circle cx="158" cy="42" r="7"/><circle cx="185" cy="40" r="7"/><circle cx="214" cy="42" r="7"/>
+    <circle cx="268" cy="85" r="7"/><circle cx="305" cy="38" r="7"/>
+    <circle cx="425" cy="40" r="7"/><circle cx="422" cy="75" r="7"/>
+    <circle cx="516" cy="48" r="7"/><circle cx="516" cy="48" r="0"/><circle cx="534" cy="132" r="0"/>
+    <circle cx="634" cy="42" r="7"/></g>
+  <g font-size="10" font-weight="700" fill="#fff" text-anchor="middle">
+    <text x="32" y="54">1</text><text x="32" y="89">2</text><text x="32" y="124">3</text>
+    <text x="158" y="46">1</text><text x="185" y="44">2</text><text x="214" y="46">3</text>
+    <text x="268" y="89">1</text><text x="305" y="42">2</text>
+    <text x="425" y="44">1</text><text x="422" y="79">2</text>
+    <text x="516" y="52">1</text>
+    <text x="634" y="46">1</text>
+  </g>
+  <g font-size="11" fill="#2a2622" text-anchor="middle">
+    <text x="65" y="172" font-weight="700">三 · top → bottom</text>
+    <text x="185" y="172" font-weight="700">川 · left → right</text>
+    <text x="305" y="172" font-weight="700">十 · — before |</text>
+    <text x="425" y="172" font-weight="700">人 · ノ before ＼</text>
+    <text x="545" y="172" font-weight="700">口 · frame, then</text><text x="545" y="186" font-weight="700">close the bottom</text>
+    <text x="660" y="172" font-weight="700">日 · frame, inside,</text><text x="660" y="186" font-weight="700">close the bottom</text>
+    <text x="360" y="214" fill="#6b645a" font-size="12">口: left side → top + right side → bottom (last).  日: same, with the middle bar before the bottom closes it.</text>
+    <text x="360" y="234" fill="#6b645a" font-size="12">Green dot with 1 marks where the first stroke starts; follow the shape for the rest.</text>
+  </g>
+</svg>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Apply the rules to こ, に and ひ.</b></p>
+<ol>
+<li>こ is two strokes: top stroke first, then the bottom one (rule 1, top to bottom).</li>
+<li>に is three strokes: the long vertical on the left first, then the two short bars (rule 2, left before right).</li>
+<li>ひ is one continuous stroke; no order to worry about.</li>
+</ol>
+<p>Check: count your strokes against your coursebook or the Ameya Patki hiragana practice book listed in the syllabus; small variations exist between typefaces and teachers, so match your teacher.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“A character is a picture, so any order is fine.”</b> In print the result looks the same, but in handwriting a wrong order produces uneven shapes, and in dictionaries and exams strokes are counted. Learn the order from the start; unlearning it is much harder.</p>
+{% endcall %}
+<p class="next">Next: two marks that double the size of the chart without new shapes (3.3).</p>
+{% endcall %}
+
+{% call mac.sub('m1-hira-voiced') %}
+<p>Say <i>ka</i> then <i>ga</i> with a hand on your throat: the second hums. Japanese turns that hum into a mark so five new rows cost you no new shapes.</p>
+{% call mac.box('def') %}
+<ul>
+<li><b>Dakuten (濁点, ゛):</b> two small strokes at the upper right that <b>voice</b> a consonant: k→g, s→z, t→d, h→b.</li>
+<li><b>Handakuten (半濁点, ゜):</b> a small circle on the <b>h-row only</b>, turning h into <b>p</b>.</li>
+</ul>
+{% endcall %}
+{% call mac.fig('Voicing: the same shape plus a mark. The h-row can take both marks.') %}
+<svg viewBox="0 0 720 250" role="img" aria-label="Dakuten and handakuten transformations">
+  <defs><marker id="va" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2a2622"/></marker></defs>
+  <g class="jpt" font-size="40" text-anchor="middle">
+    <rect x="20" y="20" width="70" height="70" rx="8" fill="#fff" stroke="#e3dac8"/><text x="55" y="70">か</text>
+    <rect x="150" y="20" width="70" height="70" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="185" y="70">が</text>
+    <rect x="270" y="20" width="70" height="70" rx="8" fill="#fff" stroke="#e3dac8"/><text x="305" y="70">さ</text>
+    <rect x="400" y="20" width="70" height="70" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="435" y="70">ざ</text>
+    <rect x="520" y="20" width="70" height="70" rx="8" fill="#fff" stroke="#e3dac8"/><text x="555" y="70">た</text>
+    <rect x="650" y="20" width="60" height="70" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="680" y="70">だ</text>
+    <rect x="20" y="115" width="70" height="70" rx="8" fill="#fff" stroke="#e3dac8"/><text x="55" y="165">は</text>
+    <rect x="150" y="115" width="70" height="70" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="185" y="165">ば</text>
+    <rect x="280" y="115" width="70" height="70" rx="8" fill="#e7f4ea" stroke="#3f8f55"/><text x="315" y="165">ぱ</text>
+  </g>
+  <g stroke="#2a2622" stroke-width="2" fill="none">
+    <path d="M94 55 H146" marker-end="url(#va)"/><path d="M344 55 H396" marker-end="url(#va)"/><path d="M594 55 H646" marker-end="url(#va)"/>
+    <path d="M94 150 H146" marker-end="url(#va)"/><path d="M224 150 H276" marker-end="url(#va)"/>
+  </g>
+  <g font-size="22" text-anchor="middle" fill="#c8452d"><text x="120" y="46">゛</text><text x="370" y="46">゛</text><text x="620" y="46">゛</text><text x="120" y="141">゛</text><text x="250" y="141">゜</text></g>
+  <g font-size="13" fill="#2a2622">
+    <text x="380" y="140">Only the h-row can take both: ゛ gives b, ゜ gives p.</text>
+    <text x="380" y="162" fill="#6b645a">voiced: ka → ga · sa → za · ta → da · ha → ba</text>
+    <text x="380" y="184" fill="#6b645a">semi-voiced: ha → pa (circle, h-row only)</text>
+    <text x="20" y="226" fill="#6b645a">Test: touch your throat. が, ざ, だ, ば hum; か, さ, た, ぱ do not.</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.kgrid(kana.hira.voiced) }}
+<ul>
+<li>じ and ぢ are both <i>ji</i>; ず and づ are both <i>zu</i>. In ordinary spelling use <b>じ</b> and <b>ず</b>; ぢ and づ appear in a few words such as つづく (<i>tsuzuku</i>, “to continue”) and はなぢ (<i>hanaji</i>, nosebleed).</li>
+<li>Only the か, さ, た, は rows take ゛; only the は row takes ゜.</li>
+</ul>
+{% call mac.box('ex') %}
+<p><b>Read かばん, えんぴつ and ぶどう.</b></p>
+<ol>
+<li>かばん: か + <b>ば</b> (は + ゛) + ん → <i>kaban</i> (bag).</li>
+<li>えんぴつ: え + ん + <b>ぴ</b> (ひ + ゜) + つ → <i>enpitsu</i> (pencil). Here ん is <i>n</i>.</li>
+<li>ぶどう: <b>ぶ</b> (ふ + ゛) + <b>ど</b> (と + ゛) + う → <i>budō</i> (grapes), with a long ō.</li>
+</ol>
+<p>Check: after reading, remove each mark mentally; if you recognise the plain kana underneath you have read it right.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“゛ and ゜ are the same thing.”</b> They are not: ゛ voices (は → ば), ゜ makes a puff <i>p</i> (は → ぱ). ゜ never goes on か, さ or た.</p>
+{% endcall %}
+<p class="next">Next: a small や, ゆ or よ that squeezes two kana into one beat (3.4).</p>
+{% endcall %}
+
+{% call mac.sub('m1-hira-youon') %}
+<p>Some Japanese sounds, like “kya” or “sho”, need a glide. Instead of new characters, Japanese fuses a consonant+<i>i</i> kana with a <b>small</b> や, ゆ or よ.</p>
+{% call mac.box('def') %}
+<p><b>Yōon (拗音, contracted sound):</b> an <i>i</i>-column kana (き, し, ち, に, ひ, み, り, ぎ, じ, び, ぴ) + a small ゃ / ゅ / ょ = <b>one beat</b>: き + ゃ = <b>きゃ</b> <i>kya</i>.</p>
+{% endcall %}
+{% call mac.fig('Size decides the beat count: small ゃ fuses, full-size や stays separate.') %}
+<svg viewBox="0 0 640 170" role="img" aria-label="Small ya versus full-size ya">
+  <g class="jpt" text-anchor="middle">
+    <rect x="30" y="20" width="150" height="80" rx="8" fill="#e7f4ea" stroke="#3f8f55"/>
+    <text x="85" y="78" font-size="46">き</text><text x="135" y="82" font-size="26">ゃ</text>
+    <text x="105" y="120" font-size="14" fill="#2a2622" class="">きゃ = kya · 1 beat</text>
+    <rect x="260" y="20" width="150" height="80" rx="8" fill="#fbe8e5" stroke="#c0392b"/>
+    <text x="305" y="78" font-size="46">き</text><text x="365" y="78" font-size="46">や</text>
+    <text x="335" y="120" font-size="14" fill="#2a2622">きや = ki-ya · 2 beats</text>
+  </g>
+  <text x="430" y="62" font-size="13" fill="#2a2622">Write small kana at about</text><text x="430" y="80" font-size="13" fill="#2a2622">half size, tucked to the lower</text><text x="430" y="98" font-size="13" fill="#2a2622">right of the first kana.</text>
+  <text x="30" y="155" font-size="13" fill="#6b645a">Sounds: しゃ sha · ちゃ cha · じゃ ja (not “shya”, “chya”, “jya”).</text>
+</svg>
+{% endcall %}
+{{ mac.kgrid(kana.hira.youon, heads=['ya','yu','yo'], cls='yo') }}
+{% call mac.box('ex') %}
+<p><b>Read ひゃく, しゅくだい and りょこう.</b></p>
+<ol>
+<li>ひゃく: <b>ひゃ</b> (1 beat) + く → <i>hyaku</i>, 2 beats (100).</li>
+<li>しゅくだい: <b>しゅ</b> + く + だ + い → <i>shukudai</i>, 4 beats (homework).</li>
+<li>りょこう: <b>りょ</b> + こ + う → <i>ryokō</i>, 3 beats (travel).</li>
+</ol>
+<p>Check: count beats with the rule from 2.2; the small kana never adds one.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Small ゃ is optional decoration.”</b> Size changes the word: <i>びょういん</i> (hospital) vs <i>びよういん</i> (beauty salon). Also do not confuse small ゃゅょ (fusing) with small っ (silent beat, 2.4).</p>
+{% endcall %}
+<p class="next">Next: look-alike shapes that cost marks in reading tests (3.5).</p>
+{% endcall %}
+
+{% call mac.sub('m1-hira-confuse') %}
+<p>Hiragana is made of curves, so many shapes share a skeleton. Learn each confusable group as a <i>pair with its difference</i>.</p>
+<div class="tw"><table>
+<tr><th>Pair</th><th>Sounds</th><th>The difference to remember</th></tr>
+<tr><td class="k">あ / お</td><td>a / o</td><td>お has an extra short stroke (a dot) at the top right of its vertical; あ has a crossbar and a loop.</td></tr>
+<tr><td class="k">い / り</td><td>i / ri</td><td>The right stroke of り is long and sweeps down; in い both strokes are short.</td></tr>
+<tr><td class="k">ぬ / め</td><td>nu / me</td><td>ぬ ends in a small loop; め ends in a plain curve.</td></tr>
+<tr><td class="k">わ / れ / ね</td><td>wa / re / ne</td><td>Same left vertical. ね ends in a loop, れ ends in an outward flick, わ ends in a rounded return.</td></tr>
+<tr><td class="k">は / ほ</td><td>ha / ho</td><td>ほ has one extra horizontal bar.</td></tr>
+<tr><td class="k">る / ろ</td><td>ru / ro</td><td>る ends in a small loop; ろ is open.</td></tr>
+<tr><td class="k">さ / ち</td><td>sa / chi</td><td>ち looks like the number 5; さ has a bar crossing a slanted stroke with a separate curve.</td></tr>
+<tr><td class="k">き / さ</td><td>ki / sa</td><td>き has two crossbars; さ has one.</td></tr>
+<tr><td class="k">こ / に</td><td>ko / ni</td><td>に has an extra vertical stroke on the left.</td></tr>
+</table></div>
+{% call mac.box('try') %}
+<p>Write each pair side by side three times, saying the sound as you write. Then hide the romaji on the chart (self-test mode) and read only these characters at random.</p>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Decide between ぬ/め in <span class="jp">いぬ</span> and <span class="jp">めがね</span>.</b></p>
+<ol>
+<li>First kana in いぬ ends with a loop → ぬ (<i>nu</i>) → <i>inu</i>, dog.</li>
+<li>First kana in めがね has no loop → め (<i>me</i>); the last kana ね has the loop → <i>megane</i>, glasses.</li>
+</ol>
+<p>Check: both words are real; a swap (<i>ime</i>, <i>nugame</i>) would be nonsense.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I will recognise them from context.”</b> In reading practice, a single wrong character produces a different word with no context clue. Train the pairs before you need them.</p>
+{% endcall %}
+<p class="next">Next: put it all together by reading real words (3.6).</p>
+{% endcall %}
+
+{% call mac.sub('m1-hira-practice') %}
+<p>Reading is a skill: sound out the beats one at a time, then say the word at normal speed. The lists below are grouped by what each one exercises.</p>
+{% for g in content.hira_practice %}
+<h4>{{ g.heading }}</h4><p class="ro" style="font-size:.9rem">{{ g.hint }}</p>
+{{ mac.words(g.words) }}
+{% endfor %}
+{% call mac.box('def') %}
+<p><b>Three particles are read differently from how they are written:</b> は → <i>wa</i>, を → <i>o</i>, へ → <i>e</i>. They only change when they act as particles. Inside a word, は is still <i>ha</i>: はな (flower) is <i>hana</i>, but わたしは is <i>watashi wa</i>. The greetings こんにちは and こんばんは keep an old particle は read <i>wa</i>.</p>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Read the sentence <span class="jp">わたしは ねこを みます。</span></b> (“I look at the cat.”)</p>
+<ol>
+<li>わたし → <i>watashi</i>. Then は as a particle → <i>wa</i>.</li>
+<li>ねこ → <i>neko</i>. Then を as a particle → <i>o</i>.</li>
+<li>みます → <i>mimasu</i> (the final u is whispered).</li>
+<li>Whole sentence: <i>Watashi wa neko o mimasu.</i></li>
+</ol>
+<p>Check: three particle-like characters (は, を) were recognised by position, right after a noun.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I read by guessing the word shape.”</b> This works in English but fails with kana, where one swapped character changes the word. Always sound out beat by beat first, speed up afterwards.</p>
+{% endcall %}
+<p class="next">Next: katakana uses the same sounds with new shapes, so you can reuse everything from this topic.</p>
+{% endcall %}
+
+{% endcall %}

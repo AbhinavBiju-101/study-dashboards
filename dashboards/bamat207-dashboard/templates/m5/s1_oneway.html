@@ -1,0 +1,129 @@
+<h2 id="m5-one">1. One-way ANOVA and the Completely Randomised Design</h2>
+<p>Module 3 compared <i>two</i> means with a \(t\)-test. Here the question is: <b>do \(k\) group means differ?</b> The method is called <b>analysis of variance</b> (ANOVA) because, oddly, it answers a question about means by comparing two <i>variances</i>. Throughout this section we use one running example. <b>All data in this module are made-up teaching data, not real measurements.</b> Four fertilisers A, B, C, D are tried on five plots each (20 plots), and the yield of each plot is recorded:</p>
+<div class="scroll"><table class="t"><tr><th>Fertiliser</th><th>Yields of the 5 plots</th><th>Mean</th></tr>
+<tr><td>A</td><td>20, 23, 19, 24, 21</td><td>21.4</td></tr><tr><td>B</td><td>24, 27, 22, 26, 25</td><td>24.8</td></tr>
+<tr><td>C</td><td>21, 25, 23, 26, 22</td><td>23.4</td></tr><tr><td>D</td><td>27, 29, 24, 30, 26</td><td>27.2</td></tr></table></div>
+<p>The grand mean of all 20 yields is \(\bar{\bar y}=24.2\).</p>
+
+<h3 id="m5-one-princ">1.1 Principles of experimental design <span class="tag">extra: the reason designs exist</span></h3>
+<p><b>Intuition.</b> An <i>observational</i> study watches what happens; an <i>experiment</i> assigns the treatments itself. Only an experiment can support "the fertiliser <i>caused</i> the extra yield", and only if the assignment is done carefully. Three principles (Fisher) make that possible.</p>
+<figure id="fig-principles">{% include 'm5/fig/principles.svg' %}
+<figcaption><b>Figure 1.1.</b> The three principles. They do different jobs: randomisation removes bias, replication measures error, blocking shrinks error.</figcaption></figure>
+<div class="box def"><b class="t">Definitions</b>
+<p><b>Experimental unit:</b> the smallest thing a treatment is applied to independently (a plot, a patient). <b>Treatment:</b> the condition we assign (a fertiliser). <b>Response:</b> what we measure (yield). <b>Factor and level:</b> a factor is a controlled variable (fertiliser type); its levels are the values it takes (A, B, C, D).</p>
+<p><b>Randomisation:</b> assign treatments to units by a chance mechanism. <b>Replication:</b> apply each treatment to more than one unit. <b>Blocking (local control):</b> group similar units into blocks and compare treatments within blocks.</p></div>
+<div class="box why"><b class="t">Why each one is needed</b>
+<p><b>Randomisation.</b> Suppose the experimenter, unconsciously, puts the best fertiliser on the sunniest plots. Then "fertiliser effect" and "sun effect" are tangled together and no analysis can separate them. A random shuffle makes the plots' hidden advantages equally likely to land on any treatment, so on average they cancel, and it is what justifies the probability calculations of Section 1.3.</p>
+<p><b>Replication.</b> With one plot per fertiliser we could not tell a real difference from plot-to-plot noise. Several plots per treatment give a within-group spread, which is our <i>measure of noise</i>. This is why the denominator of \(F\) below needs more than one observation per group.</p>
+<p><b>Blocking.</b> If part of the noise comes from a known source (soil strips, days, batches), we can remove it by comparing treatments inside each strip. Sections 2 and 3 are about this.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "Randomising means picking plots haphazardly." Haphazard is not random; use a random number table or a shuffle, as in Figure 1.2.<br>
+&bull; "Replication means measuring the same plot five times." That is <i>repeated measurement</i>, which only measures instrument noise. True replicates are separate experimental units.<br>
+&bull; "A large sample cures a badly designed experiment." More plots with the same bias give a more precise wrong answer.</p></div>
+
+<h3 id="m5-one-crd">1.2 Completely randomised design and the one-way model</h3>
+<p><b>Intuition.</b> If the 20 plots are all alike apart from chance (one uniform field), the fair design is the simplest one: shuffle the labels and deal them out. That is the <b>completely randomised design (CRD)</b>.</p>
+<figure id="fig-crdlayout">{% include 'm5/fig/crd_layout.svg' %}
+<figcaption><b>Figure 1.2.</b> One possible random layout (a seeded shuffle): five plots for each fertiliser, positions decided by chance alone.</figcaption></figure>
+<div class="box def"><b class="t">Definition: the one-way model</b>
+<p>With \(k\) treatments and \(n_i\) units in treatment \(i\),
+\[y_{ij}=\mu_i+\varepsilon_{ij}=\mu+\tau_i+\varepsilon_{ij},\qquad i=1,\dots,k,\; j=1,\dots,n_i,\]
+where \(\mu_i\) is the true mean of treatment \(i\), \(\mu\) the overall mean, \(\tau_i=\mu_i-\mu\) the <b>treatment effect</b> (so \(\sum n_i\tau_i=0\)), and the errors \(\varepsilon_{ij}\) are independent \(N(0,\sigma^2)\): same variance in every group.</p>
+<p>The hypotheses: \(H_0:\mu_1=\mu_2=\dots=\mu_k\) (all \(\tau_i=0\)) against \(H_1\): at least one mean differs. Note that \(H_1\) does <i>not</i> say which one.</p></div>
+<div class="box why"><b class="t">Why not just run all the pairwise \(t\)-tests?</b>
+<p>With \(k=4\) groups there are \(\binom42=6\) pairs. Each test at level 0.05 has a 5% chance of a false alarm when the means are truly equal. If the tests were independent, the chance of at least one false alarm among \(m\) tests is \(1-0.95^m\). This is the <b>familywise error rate</b>.</p>
+\[k=3\;(m=3):\;0.143,\qquad k=4\;(m=6):\;0.265,\qquad k=6\;(m=15):\;0.537,\qquad k=10\;(m=45):\;0.901.\]
+<p>The tests are not exactly independent (they share groups), so these are approximations. A simulation of the real situation (4 groups, all means equal, six \(t\)-tests each at 0.05) gave at least one false alarm in 20.1% of runs; the one-way \(F\)-test, run once, gave 4.99%. So the pairwise approach really does inflate errors, though by a little less than the independence formula, and ANOVA answers the single question "any difference at all?" with the stated 5% error.</p></div>
+<figure id="fig-familywise">{% include 'm5/fig/familywise.svg' %}
+<figcaption><b>Figure 1.3.</b> The independence approximation \(1-0.95^m\) with \(m=k(k-1)/2\) pairs. The simulated value for \(k=4\) (20.1%) is a little lower than 26%, same story.</figcaption></figure>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "\(H_1\) says all means differ." No: it says <i>not all are equal</i>. One odd group is enough.<br>
+&bull; "ANOVA is a different kind of test from the \(t\)-test." For \(k=2\) it is the same test: \(F=t^2\) (checked: the numbers agree exactly on two-group data).<br>
+&bull; The unit is the plot, not the individual measurements inside it (see replication above).</p></div>
+
+<h3 id="m5-one-ss">1.3 Sum-of-squares partition, ANOVA table and the \(F\)-test</h3>
+<p><b>Intuition.</b> Look at the dots in Figure 1.4. They vary for two reasons. The group means are spread out (<i>between</i> variation: perhaps a real fertiliser effect). And within each group the plots differ from each other (<i>within</i> variation: pure noise, since plots in a group got the same treatment). If the fertilisers did nothing, the between variation would be just noise too, about the same size as the within variation. A real effect makes it larger. \(F\) is that ratio.</p>
+<figure id="fig-strip">{% include 'm5/fig/strip.svg' %}
+<figcaption><b>Figure 1.4.</b> The 20 yields. Horizontal bars are group means; the dashed line is the grand mean 24.2.</figcaption></figure>
+<div class="box def"><b class="t">Definitions</b>
+<p>\[\text{SST}=\sum_{i,j}(y_{ij}-\bar{\bar y})^2,\qquad \text{SSB}=\sum_i n_i(\bar y_i-\bar{\bar y})^2,\qquad \text{SSW}=\sum_{i,j}(y_{ij}-\bar y_i)^2.\]
+SSB is the <b>between-groups</b> (treatment) sum of squares, SSW the <b>within-groups</b> (error) sum of squares. The identity \(\text{SST}=\text{SSB}+\text{SSW}\) always holds. Degrees of freedom: \(k-1\) for SSB, \(N-k\) for SSW, \(N-1\) for SST. Mean squares divide by df:
+\[\text{MSB}=\frac{\text{SSB}}{k-1},\qquad \text{MSW}=\frac{\text{SSW}}{N-k},\qquad F=\frac{\text{MSB}}{\text{MSW}}\sim F_{k-1,\,N-k}\text{ under }H_0.\]
+Reject \(H_0\) when \(F\) exceeds \(F_{\alpha;\,k-1,\,N-k}\) (large values only: a one-tailed test).</p></div>
+<div class="box why"><b class="t">Why the partition is exact, and why \(F\) is the right ratio</b>
+<p><b>Partition.</b> Write \(y_{ij}-\bar{\bar y}=(y_{ij}-\bar y_i)+(\bar y_i-\bar{\bar y})\). Squaring and summing, the cross term is \(2\sum_i(\bar y_i-\bar{\bar y})\sum_j(y_{ij}-\bar y_i)\), and the inner sum is zero because deviations from a group's own mean add to zero. Only the two squares are left.</p>
+<p><b>Why MSW estimates \(\sigma^2\) always.</b> Within each group, \(\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)\) is the usual sample variance, an unbiased estimate of \(\sigma^2\); MSW pools these, using all \(N-k\) df.</p>
+<p><b>Why MSB estimates \(\sigma^2\) only under \(H_0\).</b> In general \(E[\text{MSB}]=\sigma^2+\dfrac{\sum n_i\tau_i^2}{k-1}\). If all \(\tau_i=0\) the extra term vanishes and MSB, too, estimates \(\sigma^2\), so \(F\approx1\). Any real difference adds a positive amount to the numerator and pushes \(F\) up. Under normality, \(\text{SSB}/\sigma^2\) and \(\text{SSW}/\sigma^2\) are independent chi-square variables (\(\chi^2_{k-1}\) under \(H_0\), \(\chi^2_{N-k}\)), and a ratio of two independent chi-squares each divided by its df is exactly the \(F\) distribution of Module 2.</p></div>
+<figure id="fig-sspart">{% include 'm5/fig/ss_partition.svg' %}
+<figcaption><b>Figure 1.5.</b> The total 161.2 is fixed. Left: the real data put 89.2 into "between". Right: the same 20 numbers dealt to groups at random (one shuffle, seed 3) put only 52.0 there, giving a modest \(F=2.54\) (p = 0.093).</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: the fertiliser ANOVA</b>
+<p>Group means 21.4, 24.8, 23.4, 27.2, grand mean 24.2, \(n_i=5\), \(k=4\), \(N=20\).
+\[\text{SSB}=5\big[(-2.8)^2+0.6^2+(-0.8)^2+3.0^2\big]=5(17.84)=89.2.\]
+Within-group sums of squares: A 17.2, B 14.8, C 17.2, D 22.8, so \(\text{SSW}=72.0\). Then \(\text{SST}=161.2=89.2+72.0\), which we also get directly from the 20 values.</p>
+<div class="scroll"><table class="t"><tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th></tr>
+<tr><td>Between (fertiliser)</td><td>89.2</td><td>3</td><td>29.733</td><td>6.607</td></tr>
+<tr><td>Within (error)</td><td>72.0</td><td>16</td><td>4.500</td><td></td></tr>
+<tr><td>Total</td><td>161.2</td><td>19</td><td></td><td></td></tr></table></div>
+<p>\(F_{0.05;3,16}=3.239\) and \(6.607\gt3.239\), so reject \(H_0\): the p-value is 0.0041. <b>Conclusion:</b> the data give good evidence that at least one fertiliser's mean yield differs from the others. (Which ones? Section 1.5.) The estimated error standard deviation is \(\sqrt{4.5}=2.12\).</p>
+<p><b>Effect size:</b> \(\eta^2=\text{SSB}/\text{SST}=0.553\): about 55% of the variation in these yields is associated with fertiliser. A less biased version is \(\omega^2=0.457\).</p>
+<p><b>Independent checks:</b> (1) scipy's <code>f_oneway</code> gives the same \(F\) and p; (2) fitting the regression of yield on three dummy variables for B, C, D gives residual sum of squares 72.0; (3) a <b>permutation test</b>, re-dealing the labels at random 5000 times and recording \(F\) each time, gives p \(\approx0.004\) (Figure 1.7), without using any normality assumption, matching the \(F\)-table answer.</p></div>
+<figure id="fig-fdist">{% include 'm5/fig/fdist.svg' %}
+<figcaption><b>Figure 1.6.</b> The \(F_{3,16}\) curve. The shaded 5% tail starts at 3.24; our 6.61 is well beyond it.</figcaption></figure>
+<figure id="fig-perm">{% include 'm5/fig/perm_hist.svg' %}
+<figcaption><b>Figure 1.7.</b> Bars: \(F\) after re-shuffling the labels many times. The theoretical curve is the formula's prediction of that histogram.</figcaption></figure>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "A significant \(F\) means all the groups differ." It only says they are not all equal.<br>
+&bull; "A non-significant \(F\) proves the means are equal." It only says this experiment did not detect a difference; with few replicates it may simply lack power.<br>
+&bull; "Between-group variation being large is enough." It must be large <i>relative to the within-group noise</i>: the same means with very noisy plots would give \(F\approx1\).<br>
+&bull; The \(F\)-test is one-tailed: a very <i>small</i> \(F\) (near 0) is not evidence of anything except that the groups happen to look unusually alike.</p></div>
+<p>Unequal group sizes are fine: the formulas above already use \(n_i\). Balanced designs (all \(n_i\) equal) are preferred because they are less sensitive to violations of the equal-variance assumption.</p>
+
+<h3 id="m5-one-assump">1.4 Assumptions and how to check them <span class="tag">extra</span></h3>
+<div class="box def"><b class="t">What the \(F\)-test relies on</b>
+<p>Independence of the errors (secured by randomisation and separate units), <b>normality</b> of the errors within groups, and <b>equal variances</b> across groups (homogeneity or homoscedasticity). Everything is checked on the <b>residuals</b> \(e_{ij}=y_{ij}-\bar y_i\).</p></div>
+<figure id="fig-resid">{% include 'm5/fig/resid_plots.svg' %}
+<figcaption><b>Figure 1.8.</b> Left: residuals against fitted values: look for a fan or funnel (unequal spread). Right: normal quantile plot: look for systematic bending.</figcaption></figure>
+<div class="scroll"><table class="t"><tr><th>Assumption</th><th>Check</th><th>If it fails</th></tr>
+<tr><td>Equal variances</td><td>residual-vs-fitted plot; <b>Levene's test</b> (robust, using absolute deviations from the centre); <b>Bartlett's test</b> (more powerful but sensitive to non-normality)</td><td>transform \(y\) (log, square root); Welch's ANOVA; or Kruskal-Wallis</td></tr>
+<tr><td>Normality</td><td>normal quantile plot of residuals; Shapiro-Wilk test</td><td>mild departures are tolerated with balanced groups; otherwise transform or use the rank test</td></tr>
+<tr><td>Independence</td><td>how the experiment was run (randomisation; no shared units); plot residuals in time order</td><td>cannot be fixed afterwards: redesign (block, or model the dependence)</td></tr></table></div>
+<div class="box ex"><b class="t">Worked example: checking the fertiliser data</b>
+<p>Levene's test (centre = median) gives p = 0.962 and Bartlett's test p = 0.980: no sign of unequal variances (the group variances are 4.3, 3.7, 4.3, 5.7: all similar). Shapiro-Wilk on the 20 residuals gives p = 0.20: no evidence against normality, and Figure 1.8 looks healthy. With only 5 per group these tests have little power, so the plots matter more than the p-values.</p>
+<p><b>Rank-based alternative.</b> The <b>Kruskal-Wallis test</b> replaces values by ranks and tests whether the groups come from the same distribution. Here it gives \(H=10.33\), p = 0.016: it also rejects, though with a larger p than the \(F\)-test (rank methods give up some power when normality actually holds).</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "Test normality of \(y\) overall." The pooled \(y\) is a mixture of different group means and can look non-normal even when the model holds; check the <b>residuals</b>.<br>
+&bull; "A non-significant Levene test proves equal variances." With small groups it has low power; look at the plot and the ratio of the largest to smallest variance too.<br>
+&bull; Kruskal-Wallis does not test "equal means" exactly; it tests whether one group tends to produce larger values. It is only a test of means if the distributions have the same shape.</p></div>
+
+<h3 id="m5-one-post">1.5 After a significant \(F\): comparing individual means <span class="tag">extra</span></h3>
+<p><b>Intuition.</b> The \(F\)-test is a smoke alarm: it says there is a fire somewhere, not in which room. <b>Post-hoc</b> (multiple-comparison) procedures locate the differences while keeping the overall false-alarm rate under control. Every method below compares a pair \(\bar y_i-\bar y_j\) with a yardstick built from the same MSW (here 4.5, with 16 df).</p>
+<div class="box def"><b class="t">Three yardsticks (equal group size \(n\))</b>
+<p>\[\text{Fisher's LSD}=t_{\alpha/2,\,N-k}\sqrt{\frac{2\,\text{MSW}}{n}},\qquad \text{Bonferroni}=t_{\alpha/(2m),\,N-k}\sqrt{\frac{2\,\text{MSW}}{n}},\qquad \text{Tukey's HSD}=\frac{q_{\alpha;\,k,\,N-k}}{\sqrt2}\sqrt{\frac{2\,\text{MSW}}{n}}.\]
+A pair differs significantly if \(|\bar y_i-\bar y_j|\) exceeds the yardstick. <b>Fisher's least significant difference</b> uses the ordinary two-sample \(t\) critical value for every pair, with no protection against the multiplicity of Section 1.2. <b>Bonferroni</b> uses level \(\alpha/m\) for each of the \(m\) pairs, so the familywise error is at most \(\alpha\). <b>Tukey's honestly significant difference</b> uses the studentised range distribution \(q\), designed for all pairwise comparisons at once.</p>
+<p><b>Naming warning.</b> In this syllabus "LSD" in the title of Section 3 means <b>Latin Square Design</b>. It is unrelated to Fisher's least significant difference. In these notes Fisher's method is always written out in full.</p></div>
+<div class="box why"><b class="t">Why these differ</b>
+<p>Fisher's LSD answers "is this one pair different?" as if it were the only comparison, so it is the most liberal (it finds the most differences, and its familywise error is above 5% when \(k\ge3\)). Bonferroni and Tukey pay for the multiplicity with wider yardsticks. Tukey is exact for all pairs of a balanced design and is usually a bit sharper than Bonferroni for all-pairs questions; Bonferroni is flexible (works for any \(m\) chosen comparisons). A common safeguard sometimes quoted is to use Fisher's LSD only after a significant overall \(F\) (so-called protected LSD), which controls the error well when \(k=3\) but not for larger \(k\).</p></div>
+<div class="box ex"><b class="t">Worked example: the six fertiliser pairs</b>
+<p>\(\sqrt{2\times4.5/5}=1.3416\).</p>
+<div class="scroll"><table class="t"><tr><th>Yardstick</th><th>Critical value</th><th>Minimum significant difference</th></tr>
+<tr><td>Fisher's LSD</td><td>\(t_{0.025,16}=2.120\)</td><td>2.844</td></tr>
+<tr><td>Bonferroni (\(m=6\))</td><td>\(t_{0.025/6,\,16}=3.008\)</td><td>4.036</td></tr>
+<tr><td>Tukey's HSD</td><td>\(q_{0.05;4,16}/\sqrt2\): \(q=4.046\)</td><td>3.838</td></tr></table></div>
+<div class="scroll"><table class="t"><tr><th>Pair</th><th>Difference</th><th>Unadjusted p</th><th>Bonferroni p (\(\times6\))</th><th>Tukey p</th></tr>
+<tr><td>B - A</td><td>3.4</td><td>0.0221</td><td>0.133</td><td>0.092</td></tr>
+<tr><td>C - A</td><td>2.0</td><td>0.155</td><td>0.933</td><td>0.466</td></tr>
+<tr><td>D - A</td><td>5.8</td><td>0.0005</td><td>0.0032</td><td>0.0027</td></tr>
+<tr><td>C - B</td><td>-1.4</td><td>0.312</td><td>1</td><td>0.727</td></tr>
+<tr><td>D - B</td><td>2.4</td><td>0.093</td><td>0.556</td><td>0.314</td></tr>
+<tr><td>D - C</td><td>3.8</td><td>0.0120</td><td>0.072</td><td>0.053</td></tr></table></div>
+<p><b>Reading it:</b> Fisher's LSD (yardstick 2.844) flags three pairs: A-B, A-D, C-D. Tukey (3.838) and Bonferroni (4.036) flag only A-D, so the more cautious methods retain only the difference that is large enough to survive six simultaneous comparisons. The pair D-C (difference 3.8) is a near miss under Tukey (p = 0.053), and a good reminder that a 0.05 line is a convention, not a cliff. Tukey's 95% simultaneous interval for D minus A is (1.96, 9.64), and it excludes 0.</p>
+<p><b>Planned contrasts.</b> If before the experiment we wanted to ask whether D beats the average of A, B, C, a single <b>contrast</b> does it with no multiplicity penalty: estimate \(4.0\), standard error \(\sqrt{\text{MSW}\sum c_i^2/n}=\sqrt{4.5\times\tfrac43/5}=1.095\) (weights \(c=-\tfrac13,-\tfrac13,-\tfrac13,+1\)), \(t=3.65\) on 16 df, p = 0.0022.</p>
+<p><b>Independent checks:</b> scipy's <code>tukey_hsd</code> reproduces the Tukey p-values and the interval; the Bonferroni column is \(6\times\) the unadjusted p (capped at 1); for D versus A, \(q=5.8/\sqrt{4.5/5}=6.11\), and its studentised-range p-value is 0.0027, as in the table.</p></div>
+<figure id="fig-posthoc">{% include 'm5/fig/posthoc.svg' %}
+<figcaption><b>Figure 1.9.</b> Each pair's difference (dot) with Fisher, Tukey and Bonferroni half-widths. Longer bars are more cautious; an interval that excludes 0 is a significant pair.</figcaption></figure>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "If the \(F\) is significant, some pair must be significant by Fisher's method / Tukey's." Not guaranteed, though usual. The overall test and pairwise tests can disagree in borderline cases.<br>
+&bull; "Non-significant pairs mean those means are equal." They are merely not shown to differ.<br>
+&bull; Picking the comparison <i>after</i> seeing which means are far apart turns it into a post-hoc test; a planned contrast must be chosen before looking at the data.<br>
+&bull; Methods are chosen before analysing, not by shopping for the one that gives the answer you want.</p></div>
+<p class="fwd">Next: when a known source of variation (soil strips, days, batches) is inflating the error, we can design it out. Section 2 builds that into the layout.</p>

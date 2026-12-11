@@ -1,0 +1,50 @@
+<h2 id="m1-gibbs">3. Free energy and the Gibbs–Helmholtz equation</h2>
+<p class="lead">The second law says ΔS<sub>univ</sub> &gt; 0 for a spontaneous change, but computing ΔS<sub>surr</sub> every time is a nuisance. Chemists want a criterion that uses only properties of the <em>system</em>. Gibbs found it.</p>
+
+<h3 id="m1-gibbs-gibbs">3.1 Gibbs free energy and spontaneity</h3>
+<h4>Derivation</h4>
+<p>At constant T and p the heat absorbed by the system is q = ΔH, so the surroundings gain −ΔH and ΔS<sub>surr</sub> = −ΔH/T. Then</p>
+<div class="eq">ΔS<sub>univ</sub> = ΔS<sub>sys</sub> − ΔH/T &nbsp;⟹&nbsp; −TΔS<sub>univ</sub> = ΔH − TΔS<sub>sys</sub></div>
+<p>Define the <strong>Gibbs free energy</strong> G = H − TS. Then at constant T and p, ΔG = ΔH − TΔS = −TΔS<sub>univ</sub>. Since ΔS<sub>univ</sub> ≥ 0:</p>
+<div class="box def"><p>ΔG &lt; 0 spontaneous · ΔG = 0 at equilibrium · ΔG &gt; 0 non-spontaneous (the reverse reaction is spontaneous). Moreover, −ΔG is the <strong>maximum non-expansion work</strong> the process can deliver (electrical work in a cell: ΔG = −nFE, Module 2).</p></div>
+<p>The two competing terms: <strong>ΔH</strong> (energy: exothermic helps) and <strong>−TΔS</strong> (disorder: increasing entropy helps, and more so at high T). Four sign combinations:</p>
+<figure>{% include "m1/fig_gt.svg" %}<figcaption>ΔG = ΔH − TΔS is a straight line in T with intercept ΔH and slope −ΔS. The crossing point T = ΔH/ΔS (where ΔG = 0) is the temperature at which spontaneity flips.</figcaption></figure>
+<div class="tbl"><table><tr><th>ΔH</th><th>ΔS</th><th>ΔG</th><th>Spontaneous?</th><th>Example</th></tr>
+<tr><td>−</td><td>+</td><td>always −</td><td>at all T</td><td>combustion of fuels</td></tr>
+<tr><td>+</td><td>−</td><td>always +</td><td>never (reverse is)</td><td>3O₂ → 2O₃ (ozone from oxygen)</td></tr>
+<tr><td>−</td><td>−</td><td>− at low T</td><td>low T only</td><td>N₂ + 3H₂ → 2NH₃; freezing of water</td></tr>
+<tr><td>+</td><td>+</td><td>− at high T</td><td>high T only</td><td>CaCO₃ → CaO + CO₂; melting; boiling</td></tr></table></div>
+<div class="box ex"><p><strong>Melting of ice</strong> (ΔH = +6010 J mol⁻¹, ΔS = +22.0 J K⁻¹ mol⁻¹): at 263 K (−10 °C), ΔG = 6010 − 263(22.0) = <strong>+224 J</strong> (ice does not melt); at 283 K (+10 °C), ΔG = 6010 − 283(22.0) = <strong>−216 J</strong> (it melts); crossing at T = 6010/22.0 = 273 K ✓ the melting point, where ΔG = 0 (equilibrium).</p>
+<p><strong>Haber synthesis</strong> (ΔH = −92.2 kJ, ΔS = −198.7 J K⁻¹ from 2.4): ΔG° = −92.2 − 298(−0.1987) = −92.2 + 59.2 = <strong>−33.0 kJ</strong> at 298 K, spontaneous, but flips at T = 92 200/198.7 = <strong>464 K</strong>. Above that the reaction favours N₂ + H₂ again. That’s why industry needs a compromise: high T (≈ 700 K) for speed, with high pressure and a catalyst to claw back the yield.</p>
+<p><strong>Limestone kiln</strong> (CaCO₃ → CaO + CO₂, ΔH° = +178.3 kJ, ΔS° = +160.5 J K⁻¹): T = 178 300/160.5 = <strong>1111 K ≈ 838 °C</strong>, which is why kilns run above ~900 °C.</p></div>
+<h4>Helmholtz energy</h4>
+<p>At constant <em>volume</em> and T the corresponding quantity is the Helmholtz energy A = U − TS (ΔA ≤ 0 spontaneous; −ΔA = maximum <em>total</em> work). G is for open-flask chemistry, A for sealed vessels.</p>
+<div class="box mis"><p><strong>“ΔG &lt; 0 means the reaction is fast.”</strong> It means the reaction <em>can</em> proceed; speed is kinetics (Sections 4–5). Diamond → graphite has ΔG = −2.9 kJ mol⁻¹, but you can pass your diamond ring to your grandchildren. <strong>“ΔG° &gt; 0 means nothing happens.”</strong> ΔG° is for standard-state mixtures; real mixtures with small Q still go forward (3.3).</p></div>
+
+<h3 id="m1-gibbs-gh">3.2 Gibbs–Helmholtz equation</h3>
+<p>ΔG depends on T, and the Gibbs–Helmholtz equation tells us exactly how in terms of ΔH. It lets you convert ΔG at one temperature into ΔG at another using only ΔH.</p>
+<h4>Derivation</h4>
+<p>From dG = V dp − S dT: (∂G/∂T)<sub>p</sub> = −S. Combine with G = H − TS, i.e. −S = (G − H)/T:</p>
+<div class="eq">(∂G/∂T)<sub>p</sub> = (G − H)/T &nbsp;&nbsp; ⟹ &nbsp;&nbsp; G = H + T(∂G/∂T)<sub>p</sub></div>
+<p>Now differentiate G/T: [∂(G/T)/∂T]<sub>p</sub> = (1/T)(∂G/∂T)<sub>p</sub> − G/T² = (TS-free) … using (∂G/∂T)<sub>p</sub> = −S gives (−TS − G)/T² = −H/T², because G + TS = H. So</p>
+<div class="eq">[∂(G/T)/∂T]<sub>p</sub> = −H/T² &nbsp;&nbsp;⟶&nbsp;&nbsp; [∂(ΔG/T)/∂T]<sub>p</sub> = −ΔH/T² &nbsp;&nbsp; (for a reaction)</div>
+<p>Equivalent form: ΔG = ΔH + T(∂ΔG/∂T)<sub>p</sub>. Integrating between T₁ and T₂ with ΔH approximately constant:</p>
+<div class="eq">ΔG(T₂)/T₂ = ΔG(T₁)/T₁ + ΔH (1/T₂ − 1/T₁)</div>
+<div class="box ex"><p><strong>Haber reaction at 400 K</strong> from the values at 298 K (ΔG° = −33.0 kJ, ΔH° = −92.2 kJ, assumed constant): ΔG/T at 400 K = (−33 000/298) + (−92 200)(1/400 − 1/298) = −110.7 + (−92 200)(−8.56 × 10⁻⁴) = −110.7 + 78.9 = −31.8 J K⁻¹; ΔG(400 K) = 400 × (−31.8) = <strong>−12.7 kJ</strong>. Cross-check with ΔG = ΔH − TΔS = −92.2 − 400(−0.1987) = −12.7 kJ ✓ (identical here because ΔH and ΔS are held constant).</p></div>
+<h4>The electrochemical form</h4>
+<p>Substituting ΔG = −nFE: −nF(∂E/∂T)<sub>p</sub> = ∂ΔG/∂T = −ΔS and ΔH = −nFE + nFT(∂E/∂T)<sub>p</sub>. This is exactly the relation used for “thermodynamic functions from EMF” in Module 2 (section 1.8) and in your Zn–Cu lab experiment: measure E at several temperatures, get the slope, and you have ΔS and ΔH.</p>
+<div class="box mis"><p><strong>“Gibbs–Helmholtz needs ΔH to be constant.”</strong> The differential form is exact; the integrated form above assumes ΔH is constant over the range. For large ranges, use Kirchhoff (1.7) to update ΔH with T.</p></div>
+
+<h3 id="m1-gibbs-equil">3.3 ΔG°, equilibrium constant and the van’t Hoff equation <span class="pill">extra</span></h3>
+<p>The ΔG in the spontaneity test depends on the composition of the mixture. For a reaction mixture with reaction quotient Q:</p>
+<div class="eq">ΔG = ΔG° + RT ln Q &nbsp;&nbsp; at equilibrium ΔG = 0, Q = K: &nbsp; ΔG° = −RT ln K</div>
+<p>ΔG° (all species at standard state) is a <em>fixed</em> number for a given reaction and T; ΔG tells you the direction from the current state. If Q &lt; K, ΔG &lt; 0 and the reaction goes forward; if Q &gt; K it goes backward.</p>
+<div class="box ex"><p><strong>K for the Haber synthesis at 298 K:</strong> ln K = 33 000/(8.314 × 298) = 13.32; K = <strong>6.1 × 10⁵</strong>. Huge, but, as 3.1 showed, accompanied by terribly slow kinetics at 298 K.</p>
+<p><strong>Link to Module 2:</strong> for the Daniell cell ΔG° = −212.3 kJ, so ln K = 212 267/(8.314 × 298) = 85.7, K ≈ 10³⁷ (1.5 × 10³⁷ in the 0.0592-V form of Module 2, 1.6 × 10³⁷ with unrounded constants). The two routes, ΔG° = −RT ln K and ΔG° = −nFE°, are the same equation: E° = (RT/nF) ln K.</p></div>
+<h4>Effect of temperature on K: van’t Hoff equation</h4>
+<p>Using the Gibbs–Helmholtz equation with ΔG° = −RT ln K:</p>
+<div class="eq">d ln K/dT = ΔH°/(RT²) &nbsp;&nbsp;⟶&nbsp;&nbsp; ln(K₂/K₁) = −(ΔH°/R)(1/T₂ − 1/T₁)</div>
+<p>Exothermic (ΔH° &lt; 0): K <em>decreases</em> as T rises. Endothermic: K increases. This is Le Chatelier’s principle with numbers.</p>
+<div class="box ex"><p><strong>Haber at 400 K:</strong> ln(K₄₀₀/K₂₉₈) = −(−92 200/8.314)(1/400 − 1/298) = 11 090 × (−8.557 × 10⁻⁴) = −9.49. So ln K₄₀₀ = 13.32 − 9.49 = 3.83, K₄₀₀ = <strong>46</strong>, a drop by a factor of ~13 000. Consistency check: ΔG° = −RT ln K = −8.314 × 400 × 3.83 = −12.7 kJ ✓ matches 3.2.</p></div>
+<div class="box mis"><p><strong>“A catalyst changes K.”</strong> It cannot: K is fixed by ΔG° (thermodynamics), which a catalyst doesn’t change. It only helps the system reach equilibrium faster (Section 5.3). <strong>“Larger K means faster.”</strong> K says how far; rate says how fast.</p></div>
+<p class="fwd">Thermodynamics tells us where a reaction is headed. The second half of the module asks how fast it gets there.</p>

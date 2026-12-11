@@ -1,0 +1,47 @@
+<svg class="fig" viewBox="0 0 700 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Completely randomised layout: 20 plots, four fertilisers shuffled at random" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="crd_layout-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="crd_layout-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="700" height="270" fill="#fbf8f1"/>
+<rect x="60.00" y="36.00" width="70.00" height="40.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="95.00" y="62.00" font-size="16" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<rect x="138.00" y="36.00" width="70.00" height="40.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="173.00" y="62.00" font-size="16" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<rect x="216.00" y="36.00" width="70.00" height="40.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="251.00" y="62.00" font-size="16" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<rect x="294.00" y="36.00" width="70.00" height="40.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="329.00" y="62.00" font-size="16" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<rect x="372.00" y="36.00" width="70.00" height="40.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="407.00" y="62.00" font-size="16" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<rect x="60.00" y="84.00" width="70.00" height="40.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.6" />
+<text x="95.00" y="110.00" font-size="16" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<rect x="138.00" y="84.00" width="70.00" height="40.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="173.00" y="110.00" font-size="16" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<rect x="216.00" y="84.00" width="70.00" height="40.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.6" />
+<text x="251.00" y="110.00" font-size="16" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<rect x="294.00" y="84.00" width="70.00" height="40.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="329.00" y="110.00" font-size="16" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<rect x="372.00" y="84.00" width="70.00" height="40.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="407.00" y="110.00" font-size="16" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<rect x="60.00" y="132.00" width="70.00" height="40.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="95.00" y="158.00" font-size="16" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<rect x="138.00" y="132.00" width="70.00" height="40.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="173.00" y="158.00" font-size="16" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<rect x="216.00" y="132.00" width="70.00" height="40.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="251.00" y="158.00" font-size="16" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<rect x="294.00" y="132.00" width="70.00" height="40.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.6" />
+<text x="329.00" y="158.00" font-size="16" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<rect x="372.00" y="132.00" width="70.00" height="40.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="407.00" y="158.00" font-size="16" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<rect x="60.00" y="180.00" width="70.00" height="40.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.6" />
+<text x="95.00" y="206.00" font-size="16" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<rect x="138.00" y="180.00" width="70.00" height="40.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.6" />
+<text x="173.00" y="206.00" font-size="16" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<rect x="216.00" y="180.00" width="70.00" height="40.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="251.00" y="206.00" font-size="16" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<rect x="294.00" y="180.00" width="70.00" height="40.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="329.00" y="206.00" font-size="16" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<rect x="372.00" y="180.00" width="70.00" height="40.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="407.00" y="206.00" font-size="16" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<text x="520.00" y="80.00" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">5 plots per</text>
+<text x="520.00" y="96.00" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">fertiliser</text>
+<text x="350.00" y="260.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">Plots are alike apart from chance; the shuffle (not the experimenter's choice) decides which gets A, B, C or D.</text>
+</svg>

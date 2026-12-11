@@ -1,0 +1,117 @@
+<h2 id="m5-surfaces">3. Potential energy surfaces, optimisation, frequencies and electrostatic potentials</h2>
+<p class="lead">By the Born–Oppenheimer approximation (1.2), every arrangement of nuclei has an electronic energy. Plot that energy against the nuclear positions and you get a <strong>landscape</strong>: valleys are stable molecules, passes between valleys are transition states, and the height of a pass is a reaction barrier. Almost every calculation in this module is an exploration of that landscape.</p>
+
+<h3 id="m5-surfaces-pec">3.1 Potential energy curve of a diatomic</h3>
+<p>The simplest landscape has one coordinate: the bond length r of a diatomic. Squeeze the atoms together and nuclear repulsion shoots the energy up; pull them apart and the energy rises to the value of the separated atoms.</p>
+<figure>{% include "m5/fig_h2.svg" %}<figcaption>The H₂ curve (Morse model fitted to H₂). The minimum is the equilibrium bond; the depth below the separated atoms is the electronic dissociation energy D<sub>e</sub>.</figcaption></figure>
+<div class="tbl"><table><tr><th>Feature</th><th>Meaning</th><th>H₂</th></tr>
+<tr><td>Minimum position r<sub>e</sub></td><td>equilibrium bond length</td><td>0.741 Å (74.1 pm)</td></tr>
+<tr><td>Depth D<sub>e</sub></td><td>energy of the separated atoms minus the minimum (the “calculated” bond energy)</td><td>4.75 eV = 458 kJ/mol</td></tr>
+<tr><td>Curvature k = d²E/dr² at r<sub>e</sub></td><td>force constant: how stiff the bond is</td><td>575 N/m</td></tr>
+<tr><td>Zero-point energy ZPE = ½hν</td><td>the molecule never sits at the very bottom (uncertainty principle), so it has vibrational energy even at 0 K</td><td>26 kJ/mol</td></tr>
+<tr><td>D<sub>0</sub> = D<sub>e</sub> − ZPE</td><td>the <em>experimental</em> dissociation energy from the lowest vibrational level</td><td>432 kJ/mol (expt. 436)</td></tr></table></div>
+<p>Near the minimum the curve is a parabola, E ≈ ½k(r − r<sub>e</sub>)², so the bond behaves like a spring, giving the harmonic vibration frequency</p>
+<div class="eq">ν = (1/2π) √(k/μ) &nbsp;&nbsp; ν̃ = (1/2πc) √(k/μ) &nbsp;&nbsp; μ = m₁m₂/(m₁ + m₂) (reduced mass)</div>
+<div class="box ex"><p><strong>H₂.</strong> μ = 0.504 u = 8.37 × 10⁻²⁸ kg; k = 575 N/m: ν = (1/2π)√(575/8.37 × 10⁻²⁸) = 1.32 × 10¹⁴ Hz, i.e. <strong>ν̃ = 4400 cm⁻¹</strong>. ZPE = ½hν = ½ × 6.626 × 10⁻³⁴ × 1.32 × 10¹⁴ = 4.37 × 10⁻²⁰ J = <strong>26.3 kJ/mol</strong>. D<sub>0</sub> = 458.3 − 26.3 = <strong>432 kJ/mol</strong>.</p>
+<p><strong>Carbon monoxide.</strong> k = 1857 N/m, μ = 6.857 u = 1.139 × 10⁻²⁶ kg: ν̃ = (1/2πc)√(k/μ) = <strong>2144 cm⁻¹</strong>, close to the measured C≡O stretch (≈ 2143 cm⁻¹ in the gas, 2170 harmonic). A stiffer bond or a lighter atom raises the frequency; heavier isotopes lower it (D₂ at 3115 vs H₂ at 4401 cm⁻¹, ratio √2).</p></div>
+<ul><li>The <strong>bond energies of Module 1</strong> are enthalpies at room temperature; D<sub>e</sub> from a calculation must be corrected by ZPE (to get D<sub>0</sub>) and thermal terms before comparing.</li>
+<li>HF and DFT calculations give r<sub>e</sub> within about 0.01 Å of experiment; computing the energy at many r gives the whole curve, and the point where the curve flattens shows homolytic bond breaking.</li></ul>
+<div class="box mis"><p><strong>“Bond energy D<sub>e</sub> is what you measure.”</strong> You measure D<sub>0</sub> (or an enthalpy); D<sub>e</sub> is the model quantity at the bottom of the well. <strong>“At 0 K the atoms are at rest at the minimum.”</strong> They vibrate with ZPE; a classical rest state would violate the uncertainty principle.</p></div>
+
+<h3 id="m5-surfaces-pes">3.2 Potential energy surfaces: minima and saddle points</h3>
+<p>A molecule of N atoms has 3N − 6 independent internal coordinates (3N − 5 if linear): H₂O has 3, ethane 18, benzene 30. The PES is a function of all of them, so it cannot be drawn, but slices (two coordinates at a time) can:</p>
+<figure>{% include "m5/fig_pes.svg" %}<figcaption>A model two-coordinate PES: two valleys (reactant and product) joined by a pass. The dashed line is the lowest-energy route; the pass is the transition state.</figcaption></figure>
+<div class="box def"><p>A <strong>stationary point</strong> is a geometry where the gradient (the force on every atom) is zero: ∂E/∂q = 0 for all coordinates q. They are classified by the <strong>Hessian</strong> (matrix of second derivatives ∂²E/∂q<sub>i</sub>∂q<sub>j</sub>), through its eigenvalues:</p></div>
+<div class="tbl"><table><tr><th>Eigenvalues of the Hessian</th><th>Type</th><th>Chemical meaning</th></tr>
+<tr><td>all positive</td><td><strong>minimum</strong></td><td>a stable structure: reactant, product, conformer, intermediate</td></tr>
+<tr><td>exactly one negative</td><td><strong>first-order saddle point</strong></td><td>a <strong>transition state</strong>: a maximum along the reaction coordinate, a minimum in all other directions</td></tr>
+<tr><td>two or more negative</td><td>higher-order saddle</td><td>usually not chemically meaningful</td></tr></table></div>
+<ul><li>The <strong>force on atom i</strong> is minus the gradient, F = −∂E/∂R<sub>i</sub>: calculating it lets the computer know which way to move the atoms.</li>
+<li>A surface generally has many minima: the lowest is the <strong>global minimum</strong>; others are <strong>local minima</strong> (conformers, isomers). Optimisation from a given starting geometry finds the <em>nearest</em> minimum.</li>
+<li>The <strong>minimum-energy path</strong> between two minima passes through the lowest saddle point.</li></ul>
+<div class="box ex"><p><strong>Counting coordinates.</strong> Water (N = 3, non-linear): 3N − 6 = <strong>3</strong>: two O–H lengths and the H–O–H angle. CO₂ (N = 3, linear): 3N − 5 = <strong>4</strong> vibrational coordinates (two stretches and a doubly degenerate bend). Ethane (N = 8): 3N − 6 = <strong>18</strong>; the C–C torsion is one of them and the scan in 3.6 is a one-dimensional slice through the 18-dimensional surface.</p></div>
+<div class="box mis"><p><strong>“The transition state is a molecule you could isolate.”</strong> It is a point at the top of a barrier with no lifetime; intermediates (minima) can be isolated in principle. <strong>“The shortest path between reactant and product is the reaction path.”</strong> The path follows the valley floor through the pass, which is often quite curved.</p></div>
+
+<h3 id="m5-surfaces-opt">3.3 Geometry optimisation</h3>
+<p>A geometry you build by hand is only a guess. <strong>Optimisation</strong> moves the atoms downhill on the PES until it reaches a stationary point (almost always a minimum).</p>
+<ol><li>Compute the energy and the gradient at the current geometry (the gradient comes almost for free once the SCF has converged).</li>
+<li>Take a step opposite to the gradient: steepest descent follows the slope but zigzags; <strong>quasi-Newton</strong> methods (BFGS) use an approximate Hessian that is improved at every step, giving a much better step.</li>
+<li>Repeat until the <strong>convergence criteria</strong> are met: forces and displacements small enough (typical defaults: maximum force 4.5 × 10⁻⁴ Ha/bohr, RMS force 3.0 × 10⁻⁴, maximum step 1.8 × 10⁻³ bohr).</li></ol>
+<p>Typically 5–30 steps for a small molecule. Optimisation is done in <strong>internal coordinates</strong> (bond lengths, angles, dihedrals), which follow the chemistry far better than Cartesian x, y, z.</p>
+<div class="tbl"><table><tr><th>Water</th><th>O–H (Å)</th><th>H–O–H (°)</th></tr>
+<tr><td>HF / STO-3G</td><td>0.989</td><td>100.0</td></tr><tr><td>HF / 6-31G(d)</td><td>0.947</td><td>105.5</td></tr><tr><td>B3LYP / 6-31G(d)</td><td>0.969</td><td>103.9</td></tr><tr><td><strong>Experiment</strong></td><td><strong>0.957</strong></td><td><strong>104.5</strong></td></tr></table></div>
+<p><em>(Typical literature values, which differ slightly between programs.)</em> The table shows two lessons: a minimal basis gives poor geometry, and a mid-sized basis with DFT reaches 0.01 Å and 1° accuracy.</p>
+<div class="box ex"><p><strong>Pre-optimise cheaply, refine accurately.</strong> A standard workflow: (1) build the molecule and clean it with a force field (MMFF94 or UFF, seconds); (2) optimise with a semi-empirical or small-basis DFT method; (3) re-optimise and compute final energies at the level you will report. Each stage starts closer to the minimum and takes fewer expensive steps. This is what you do in Avogadro (build, “optimise geometry”) before running a quantum job.</p></div>
+<div class="box mis"><p><strong>“Optimisation finds the global minimum.”</strong> It finds the <em>nearest</em> local minimum. For flexible molecules you must try several starting geometries (conformer search). <strong>“Converged means correct.”</strong> It means a stationary point was reached; a frequency calculation (3.4) confirms it is a minimum, not a saddle.</p></div>
+
+<h3 id="m5-surfaces-freq">3.4 Frequency calculations</h3>
+<p>At a stationary point we compute the Hessian (second derivatives) of the energy. Mass-weighting it and diagonalising gives the <strong>normal modes</strong>: independent collective vibrations with frequencies ν̃<sub>i</sub> = (1/2πc)√(eigenvalue). There are 3N − 6 of them.</p>
+<figure>
+<svg viewBox="0 0 700 200" role="img" aria-label="The three normal modes of water">
+<defs><marker id="n1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<g font-size="12" font-weight="700" text-anchor="middle"><text x="120" y="20">symmetric stretch</text><text x="350" y="20">bend</text><text x="580" y="20">asymmetric stretch</text></g>
+<g><circle cx="120" cy="80" r="16" fill="#d9534f" stroke="#7a1f1c" stroke-width="2"/><circle cx="70" cy="120" r="10" fill="#e6e6e6" stroke="#555" stroke-width="2"/><circle cx="170" cy="120" r="10" fill="#e6e6e6" stroke="#555" stroke-width="2"/>
+<circle cx="350" cy="80" r="16" fill="#d9534f" stroke="#7a1f1c" stroke-width="2"/><circle cx="305" cy="125" r="10" fill="#e6e6e6" stroke="#555" stroke-width="2"/><circle cx="395" cy="125" r="10" fill="#e6e6e6" stroke="#555" stroke-width="2"/>
+<circle cx="580" cy="80" r="16" fill="#d9534f" stroke="#7a1f1c" stroke-width="2"/><circle cx="530" cy="120" r="10" fill="#e6e6e6" stroke="#555" stroke-width="2"/><circle cx="630" cy="120" r="10" fill="#e6e6e6" stroke="#555" stroke-width="2"/></g>
+<g stroke="#b3261e" stroke-width="2.5" fill="none"><path d="M64,128 L46,140" marker-end="url(#n1)"/><path d="M176,128 L194,140" marker-end="url(#n1)"/>
+<path d="M302,133 L300,152" marker-end="url(#n1)"/><path d="M398,133 L400,152" marker-end="url(#n1)"/><path d="M350,62 L350,48" marker-end="url(#n1)"/>
+<path d="M524,128 L506,140" marker-end="url(#n1)"/><path d="M636,112 L654,100" marker-end="url(#n1)"/><path d="M580,95 L580,108" marker-end="url(#n1)"/></g>
+<g font-size="12" text-anchor="middle"><text x="120" y="170">expt. 3657 cm⁻¹</text><text x="350" y="170">expt. 1595 cm⁻¹</text><text x="580" y="170">expt. 3756 cm⁻¹</text><text x="350" y="192" fill="#555">arrows: direction of motion of each atom in the mode</text></g>
+</svg>
+<figcaption>H₂O has 3N − 6 = 3 vibrations; each appears as a peak in the IR spectrum.</figcaption></figure>
+<h4>What you learn from a frequency calculation</h4>
+<ul>
+<li><strong>Is it a minimum?</strong> All frequencies real ⇒ minimum. <strong>Exactly one imaginary frequency</strong> (printed as a negative number, e.g. −1250 cm⁻¹, the Hessian eigenvalue is negative) ⇒ transition state; the mode shows the motion over the barrier.</li>
+<li><strong>Zero-point energy:</strong> ZPE = ½ Σ hν̃<sub>i</sub>. Add it to the electronic energy for any energy comparison at 0 K.</li>
+<li><strong>Thermochemistry:</strong> frequencies (with the rotational constants and masses) feed statistical mechanics to give H, S and G at any T. This links to Module 1: ΔG = ΔH − TΔS comes out of the output file, so you can compute equilibrium constants K = e^(−ΔG/RT) and, from a transition state, rate constants (4.2).</li>
+<li><strong>Predicted IR spectrum:</strong> intensities follow from the dipole-moment change in each mode; compare directly with the experimental IR.</li></ul>
+<div class="box ex"><p><strong>Water.</strong> Experimental fundamentals: 3657, 1595, 3756 cm⁻¹. ZPE = ½(3657 + 1595 + 3756) = 4504 cm⁻¹ = 4504 × 0.011963 = <strong>53.9 kJ/mol</strong>.</p>
+<p><strong>Scale factors.</strong> Harmonic calculations overestimate frequencies (real potential is anharmonic, and the method has errors). Empirical scale factors fix this: ≈ 0.8929 for HF/6-31G(d) and ≈ 0.9613 for B3LYP/6-31G(d). A computed B3LYP stretch of 3800 cm⁻¹ becomes 3800 × 0.9613 = <strong>3653 cm⁻¹</strong>, close to the observed 3657.</p></div>
+<div class="box mis"><p><strong>“An imaginary frequency is a numerical error.”</strong> At a transition state it is expected and meaningful. An unexpected one at a supposed minimum means you are on a saddle: displace along the mode and re-optimise. <strong>“Computed frequencies match experiment directly.”</strong> Raw harmonic values are typically 3–10 % high; compare scaled values.</p></div>
+
+<h3 id="m5-surfaces-esp">3.5 Electrostatic potential, charges and dipole moments</h3>
+<p>The <strong>electrostatic potential (ESP)</strong> at a point is the energy a unit positive test charge would have there because of all the nuclei and electrons of the molecule. It is drawn as a colour map on the molecule’s electron-density surface (a surface of constant density, ≈ 0.002 a.u., which approximates its van der Waals shape):</p>
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-label="Schematic electrostatic potential map of water">
+<defs><radialGradient id="ox" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#d1281f"/><stop offset=".6" stop-color="#f0a030"/><stop offset="1" stop-color="#9ac45a" stop-opacity=".9"/></radialGradient>
+<radialGradient id="hy" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#2a4fd0"/><stop offset=".7" stop-color="#6aa0e8"/><stop offset="1" stop-color="#9ac45a" stop-opacity=".9"/></radialGradient>
+<linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#d1281f"/><stop offset=".33" stop-color="#f0a030"/><stop offset=".6" stop-color="#9ac45a"/><stop offset="1" stop-color="#2a4fd0"/></linearGradient></defs>
+<circle cx="150" cy="95" r="62" fill="url(#ox)"/><circle cx="80" cy="170" r="42" fill="url(#hy)"/><circle cx="220" cy="170" r="42" fill="url(#hy)"/>
+<text x="150" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">O: δ− (electron-rich)</text><text x="80" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1d3d8f">H: δ+</text><text x="220" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1d3d8f">H: δ+</text>
+<rect x="340" y="60" width="260" height="22" fill="url(#bar)" stroke="#555"/>
+<text x="340" y="104" font-size="12">negative: attracts electrophiles, H-bond donors</text><text x="600" y="104" text-anchor="end" font-size="12" fill="#1d3d8f">positive: attracts nucleophiles</text>
+<text x="470" y="140" text-anchor="middle" font-size="12" fill="#555">Colour scale: red (most negative) → green (neutral) → blue (most positive).</text>
+<text x="470" y="160" text-anchor="middle" font-size="12" fill="#555">Water’s dipole moment (1.85 D) points from the H side toward O.</text>
+</svg>
+<figcaption>A schematic (not computed) ESP map of water; a real map is produced from the calculated density and potential.</figcaption></figure>
+<ul><li><strong>Where will a nucleophile or electrophile attack?</strong> Nucleophiles seek blue (positive) regions, electrophiles seek red (negative) regions. In a carbonyl C=O, red on O and blue on C predict the reactivity you know.</li>
+<li><strong>Hydrogen bonding</strong> is the alignment of a blue H against a red lone pair, which the ESP shows directly.</li>
+<li><strong>Drug and material design:</strong> binding pockets are complementary in ESP; ion channels and electrolytes (Module 2) depend on it.</li></ul>
+<h4>Partial charges</h4>
+<p>It is convenient to summarise the electron distribution by <strong>partial atomic charges</strong> (δ+, δ−). They are not observables, so different schemes give different numbers: <strong>Mulliken</strong> (easy but strongly basis-set dependent), <strong>NBO/natural</strong> (more stable), <strong>Hirshfeld</strong>, and <strong>ESP-fitted</strong> (CHELPG, RESP: chosen to reproduce the electrostatic potential, widely used for force fields). Water’s O charge is typically −0.7 to −0.9 e in ESP-fit schemes. Compare charges only within one scheme.</p>
+<h4>Dipole moment</h4>
+<div class="eq">μ = Σ q<sub>i</sub> r<sub>i</sub> &nbsp;&nbsp; (vector sum) &nbsp;&nbsp; 1 D = 3.336 × 10⁻³⁰ C m</div>
+<div class="tbl"><table><tr><th>Molecule</th><th>H₂O</th><th>NH₃</th><th>HF</th><th>HCl</th><th>CO</th><th>CO₂</th><th>CH₄</th></tr><tr><th>μ (D)</th><td>1.85</td><td>1.47</td><td>1.83</td><td>1.11</td><td>0.11</td><td>0</td><td>0</td></tr></table></div>
+<div class="box ex"><p><strong>Estimate a bond dipole.</strong> Charges of ±0.40 e separated by the O–H length 0.96 Å: μ = 0.40 × 1.602 × 10⁻¹⁹ × 0.96 × 10⁻¹⁰ = 6.15 × 10⁻³⁰ C m = <strong>1.84 D</strong>.</p>
+<p><strong>From bond dipoles to the molecule.</strong> The two O–H dipoles add as vectors; for H–O–H = 104.5°, the resultant is 2μ<sub>OH</sub> cos(52.25°) = 1.224 μ<sub>OH</sub>. Using the measured μ(H₂O) = 1.85 D gives μ<sub>OH</sub> = <strong>1.51 D</strong>. CO₂, though containing two strongly polar C=O bonds, has μ = 0 because the two dipoles point in opposite directions (linear). CO’s tiny 0.11 D, with C slightly negative, is a famous example where the dipole’s direction is opposite to electronegativity, explained by the lone pair on carbon in the MO picture (2.5).</p></div>
+<div class="box mis"><p><strong>“Polar bonds always make a polar molecule.”</strong> The vector sum matters: CO₂ and CH₄ are non-polar. <strong>“The partial charge on an atom is a measured quantity.”</strong> It is a model-dependent bookkeeping device; the dipole moment and the ESP are the observable-linked quantities.</p></div>
+
+<h3 id="m5-surfaces-conformation">3.6 Conformational analysis: ethane and cyclohexane <span class="pill">extra</span></h3>
+<p>Your lab asks for “conformational analysis of cyclohexane and ethane molecules and plotting the potential energy profile”. Here is the theory and what to expect.</p>
+<h4>Ethane: rotation about the C–C bond</h4>
+<p>A <strong>conformer</strong> is a different arrangement of the same molecule obtained by rotating about single bonds. Looking down the C–C bond, the H atoms of one CH₃ group can be <strong>staggered</strong> (60° from those behind) or <strong>eclipsed</strong> (directly in front):</p>
+<figure>{% include "m5/fig_ethane.svg" %}<figcaption>Ethane’s torsional profile: three equivalent staggered minima and three eclipsed maxima every 120°. Barrier ≈ 12 kJ/mol (≈ 2.9 kcal/mol).</figcaption></figure>
+<p>The potential is well described by E(φ) = (V₃/2)(1 + cos 3φ) with V₃ ≈ 12 kJ/mol. The origin of the barrier (a small effect, ~4 kJ/mol per H···H eclipsing) is debated: classical steric/Pauli repulsion between eclipsed C–H bonds, and stabilising σ(C–H) → σ*(C–H) hyperconjugation in the staggered form, both contribute.</p>
+<div class="box ex"><p><strong>How populated is the eclipsed form?</strong> Boltzmann factor at 298 K: e<sup>−12 000/(8.314 × 298)</sup> = e<sup>−4.84</sup> = <strong>0.0079</strong>, so the eclipsed geometry is ~0.8 % as probable as a staggered one at any instant. <strong>How fast is rotation?</strong> Using the Eyring expression (Module 1, 5.1; and 4.2 here) with ΔG‡ ≈ 12 kJ/mol: k = (k<sub>B</sub>T/h)e<sup>−ΔG‡/RT</sup> = 6.2 × 10¹² × 0.0079 ≈ <strong>5 × 10¹⁰ s⁻¹</strong>: a rotation every 20 ps, so ethane rotates essentially freely at room temperature.</p>
+<p><strong>Butane</strong> adds a methyl group on each carbon: the <em>anti</em> conformer (CH₃ groups 180° apart) is the global minimum; <em>gauche</em> (60°) is higher by ≈ 3.8 kJ/mol. With two gauche forms: K = 2e<sup>−3800/RT</sup> = 0.43, so gauche fraction = 0.43/1.43 = <strong>30 %</strong> at 298 K.</p></div>
+<h4>Cyclohexane: rings flip</h4>
+<p>A six-membered ring avoids angle strain by puckering. The <strong>chair</strong> conformation has all bond angles ≈ 111° (nearly tetrahedral) and every C–H bond staggered, so it is virtually strain-free: the global minimum. Other shapes are higher:</p>
+<figure>{% include "m5/fig_cyclohexane.svg" %}<figcaption>Typical relative energies of cyclohexane conformations (experiment and calculation agree to a few kJ/mol).</figcaption></figure>
+<div class="box ex"><p><strong>Populations and rates.</strong> The twist-boat is 23 kJ/mol above the chair: population ratio e<sup>−23 000/RT</sup> = <strong>9 × 10⁻⁵</strong> (0.009 %). The chair-to-chair <strong>ring flip</strong> passes over the ≈ 45 kJ/mol half-chair: k = 6.2 × 10¹² × e<sup>−45 000/(8.314 × 298)</sup> = 6.2 × 10¹² × 1.3 × 10⁻⁸ = <strong>8 × 10⁴ s⁻¹</strong> at 298 K: fast. At −100 °C (173 K): k = 3.6 × 10¹² × e<sup>−31.3</sup> ≈ <strong>0.09 s⁻¹</strong>: so slow that NMR can distinguish axial from equatorial hydrogens (they average out at room temperature).</p>
+<p><strong>Substituents.</strong> In a chair, each C–H is either <em>axial</em> (parallel to the ring axis) or <em>equatorial</em> (roughly in the ring plane). A methyl group prefers equatorial, because axial CH₃ suffers 1,3-diaxial repulsion with two axial H’s: the energy difference (A-value) is ≈ 7.3 kJ/mol. Then K = e<sup>7300/RT</sup> = 19 and the equatorial population is 19/20 = <strong>95 %</strong>. A tert-butyl group (A ≈ 21 kJ/mol) gives K ≈ 4800, i.e. 99.98 % equatorial: the ring is effectively locked.</p></div>
+<h4>How the lab calculation works</h4>
+<ol><li>Build ethane (Avogadro) and set up a <strong>relaxed scan</strong> of the H–C–C–H dihedral from 0° to 360° in 10–15° steps: at each fixed dihedral all other coordinates are optimised (relaxed). A <em>rigid</em> scan, which does not relax, overestimates the barrier.</li>
+<li>Convert absolute energies (hartree) to kJ/mol relative to the lowest point (× 2625.5) and plot against the dihedral. Expect period 120°, maxima ≈ 12 kJ/mol (staggered minima at 60°, 180°, 300° if eclipsed is 0°).</li>
+<li>For cyclohexane, optimise the chair, boat and twist-boat; do a frequency calculation on each: the chair and twist-boat have no imaginary frequencies (minima); the boat has one (a transition state between twist-boats). Compare relative energies and compute Boltzmann populations with ΔE/RT.</li></ol>
+<div class="box mis"><p><strong>“The boat is a stable conformer of cyclohexane.”</strong> The boat is a saddle point, the transition state between two twist-boats. <strong>“Eclipsed ethane exists as a species.”</strong> It is the transition state for torsion, not a stable conformer; it is the top of the barrier.</p></div>
+<p class="fwd">Barriers on a PES decide reaction rates, the subject of the next section.</p>

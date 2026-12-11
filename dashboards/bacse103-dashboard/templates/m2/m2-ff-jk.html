@@ -2,3 +2,5 @@
 <table><tr><th>J</th><th>K</th><th>Q⁺</th><th>Action</th></tr><tr><td>0</td><td>0</td><td>Q</td><td>Hold</td></tr><tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr><tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr><tr><td>1</td><td>1</td><td>Q′</td><td>Toggle</td></tr></table>
 <div class="box why"><span class="label">WHY IT'S THE "UNIVERSAL" ONE</span>JK is an SR flip-flop with the forbidden case turned into something useful (toggle). Check the equation: J=K=1 gives Q⁺ = Q′ + 0 = Q′ ✓; J=0,K=0 gives Q ✓ (verified for all 8 rows by code).</div>
 <div class="box mis"><span class="label">MISCONCEPTION</span>"With J=K=1 the output toggles exactly once." In a <i>level-triggered</i> JK, Q keeps toggling for as long as the clock stays high (<b>race-around</b>). Master-slave or edge-triggered designs fix it by allowing a change only at the edge.</div>
+
+<figure>{% include 'figs/jk_w.svg' %}<figcaption><b>Notice:</b> at each rising edge the JK flip-flop sets (J=1,K=0), resets (J=0,K=1), toggles (J=K=1) or holds (J=K=0): here Q goes 1, 0, 1, 0, 0.</figcaption></figure>

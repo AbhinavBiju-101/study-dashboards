@@ -1,0 +1,121 @@
+<h2 id="m2-disc">1. Discrete Distributions</h2>
+<p>Module 1 gave you the language (PMF, expectation, variance). This module gives you the <b>vocabulary of standard models</b>. A small number of distributions describe an enormous share of real random behaviour, and once you recognise which one a problem is, the PMF, mean and variance are all ready-made. Figure 1.1 is the map for the whole module: arrows mean "is built from" or "becomes, in a limit".</p>
+<figure id="fig-map">{% include 'm2/fig/dist_map.svg' %}
+<figcaption><b>Figure 1.1.</b> How the named distributions connect. Blue ones count things (Section 1), orange ones measure waiting times and lifetimes (Section 2), and green is where sums of almost anything end up (Section 3). Keep coming back to this picture: most facts in this module are one of these arrows.</figcaption></figure>
+<p><b>How to recognise the right model.</b> Ask three questions: (1) <i>What is being counted or measured?</i> (2) <i>Is the number of trials fixed, or do we stop at an event?</i> (3) <i>Is it a count in a time/space interval with no natural "number of trials"?</i></p>
+
+<h3 id="m2-disc-bern">1.1 Bernoulli distribution</h3>
+<h4>Intuition</h4>
+<p>One trial, two outcomes: a chip passes or fails, a packet arrives or is lost, a switch is on or off. Code "success" as 1 and "failure" as 0. Every other discrete model in this section is built by repeating or waiting on Bernoulli trials.</p>
+<div class="box def"><b class="t">Definition: Bernoulli(p)</b>
+<p>\(X\in\{0,1\}\) with \(P(X=1)=p\) and \(P(X=0)=1-p=q\), where \(0\le p\le1\). Equivalently \(p(x)=p^x(1-p)^{1-x}\) for \(x=0,1\).</p></div>
+<div class="box why"><b class="t">Why the mean and variance are what they are</b>
+<p>\(E[X]=0\cdot q+1\cdot p=p\). Because \(X\) is 0 or 1, \(X^2=X\), so \(E[X^2]=p\) as well, and by the shortcut formula from Module 1 (4.3)
+\[\operatorname{Var}(X)=E[X^2]-\mu^2=p-p^2=p(1-p).\]
+The variance is largest at \(p=\tfrac12\) (value \(\tfrac14\)) and shrinks to 0 as \(p\to0\) or 1, which is sensible: a nearly certain outcome has little spread.</p></div>
+<div class="box ex"><b class="t">Worked example</b>
+<p>A sensor is working with probability 0.9 on any given day. Let \(X=1\) if it works. Then \(E[X]=0.9\) and \(\operatorname{Var}(X)=0.9\times0.1=0.09\), \(\sigma=0.3\). <b>Check:</b> the long-run fraction of working days is the mean, 0.9; and \(0.09\) is exactly \(E[X^2]-0.9^2=0.9-0.81\).</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"\(p\) is the probability of the thing I care about."</i> It is the probability of whichever outcome you <b>labelled</b> 1. Labelling "fail" as success is allowed; just apply \(p\) to that label consistently (and a "success" need not be good news).</p></div>
+<p class="fwd">Next: add up \(n\) independent Bernoulli trials and you get the binomial.</p>
+
+<h3 id="m2-disc-binom">1.2 Binomial distribution</h3>
+<h4>Intuition</h4>
+<p>Test \(n\) chips; each is defective with the same probability \(p\), independently. The number of defectives \(X\) is the sum of \(n\) Bernoulli variables, \(X=I_1+\cdots+I_n\).</p>
+<div class="box def"><b class="t">Definition: Binomial(n, p)</b>
+<p>\(X\) = number of successes in \(n\) trials that are (i) a fixed number \(n\), (ii) independent, (iii) two-outcome, with (iv) the same success probability \(p\) on every trial. Then
+\[P(X=k)=\binom nk p^k(1-p)^{n-k},\qquad k=0,1,\dots,n,\qquad E[X]=np,\quad \operatorname{Var}(X)=np(1-p).\]</p></div>
+<div class="box why"><b class="t">Why the PMF has this form</b>
+<p>Pick one particular sequence with \(k\) successes and \(n-k\) failures, for example SSFSF. By independence its probability is \(p^k(1-p)^{n-k}\), and <b>every</b> sequence with \(k\) successes has this same probability. How many such sequences are there? Choosing which \(k\) of the \(n\) positions hold successes: \(\binom nk\) (Module 1, counting). Axiom A3 adds the mutually exclusive sequences, giving the formula. Figure 1.2 shows the counting for \(n=4\): each circle counts the paths that reach it.</p>
+<p><b>The PMF adds to 1:</b> by the binomial theorem \(\sum_k\binom nkp^kq^{n-k}=(p+q)^n=1\).</p>
+<p><b>Mean and variance without any sums.</b> \(X=I_1+\cdots+I_n\) with each \(I_j\) Bernoulli(\(p\)). Linearity (Module 1, 4.1) gives \(E[X]=np\). The \(I_j\) are independent, so covariances vanish and variances add (Module 1, 4.4–4.5): \(\operatorname{Var}(X)=n\,p(1-p)\).</p></div>
+<figure id="fig-bpaths">{% include 'm2/fig/binom_paths.svg' %}
+<figcaption><b>Figure 1.2.</b> Each step is one trial: down-right is a success, down-left a failure. The number in a circle is the number of paths reaching it, which is \(\binom nk\). The 6 in the bottom row is why \(P(2\text{ successes in 4})=6p^2q^2\).</figcaption></figure>
+<figure id="fig-bshape">{% include 'm2/fig/binom_shapes.svg' %}
+<figcaption><b>Figure 1.3.</b> Binomial PMFs for \(n=10\). The shape leans left for small \(p\), right for large \(p\), and is symmetric at \(p=\tfrac12\).</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: testing ten chips</b>
+<p>Each chip is defective with probability \(p=0.1\), independently; test \(n=10\). Let \(X\) = number of defectives.</p>
+<p>\(P(X=2)=\binom{10}2(0.1)^2(0.9)^8=45(0.01)(0.43047)=0.1937.\)</p>
+<p>\(P(X\le1)=0.9^{10}+10(0.1)(0.9)^9=0.3487+0.3874=0.7361.\)</p>
+<p>\(P(\text{at least one defective})=1-P(X=0)=1-0.9^{10}=0.6513\) (complement rule, Module 1).</p>
+<p>\(E[X]=np=1\) defective per batch and \(\operatorname{Var}(X)=10(0.1)(0.9)=0.9\).</p>
+<p><b>Check:</b> summing \(k\,P(X=k)\) over \(k=0,\dots,10\) numerically also gives 1.000, and the variance by the shortcut \(E[X^2]-1\) gives 0.900.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p><i>"Any 'count of successes' is binomial."</i> All four conditions must hold. If chips are drawn <b>without replacement</b> from a small box, \(p\) changes after each draw and trials are not independent (that is the hypergeometric distribution, not in this syllabus); the binomial is fine when the population is much larger than the sample. And \(E[X]=np\) is often not a possible value (e.g. \(np=2.5\)); it is the long-run average.</p></div>
+<p class="fwd">Next: instead of fixing \(n\) and counting successes, fix the success and count trials.</p>
+
+<h3 id="m2-disc-geom">1.3 Geometric distribution</h3>
+<h4>Intuition</h4>
+<p>Keep trying until the first success: how many attempts? We use the convention that \(X\) counts the <b>trials</b> including the successful one, so \(X=1,2,3,\dots\) (some books count only the failures, starting at 0; always check which one a source uses).</p>
+<div class="box def"><b class="t">Definition: Geometric(p)</b>
+<p>\[P(X=k)=(1-p)^{k-1}p,\ k=1,2,\dots\qquad P(X>k)=(1-p)^k,\qquad E[X]=\frac1p,\quad\operatorname{Var}(X)=\frac{1-p}{p^2}.\]</p></div>
+<div class="box why"><b class="t">Why</b>
+<p>The first success is on trial \(k\) exactly when the first \(k-1\) trials fail (probability \(q^{k-1}\)) and trial \(k\) succeeds (probability \(p\)). <b>Tail:</b> \(X>k\) means the first \(k\) trials all failed, hence \(q^k\); this makes the CDF \(P(X\le k)=1-q^k\).</p>
+<p><b>Mean.</b> \(E[X]=\sum_{k\ge1}k\,q^{k-1}p=p\sum_{k\ge1}k\,q^{k-1}=p\cdot\dfrac{1}{(1-q)^2}=\dfrac p{p^2}=\dfrac1p\), using the series \(\sum_{k\ge1}kq^{k-1}=1/(1-q)^2\) (differentiate the geometric series \(\sum q^k=1/(1-q)\)). The variance formula comes from the same series one step further; it is stated, not derived, here.</p></div>
+<div class="box def"><b class="t">The memoryless property</b>
+<p>For positive integers \(m,n\): \(P(X>m+n\mid X>m)=P(X>n)\).</p>
+<p><i>Proof:</i> \(P(X>m+n\mid X>m)=\dfrac{P(X>m+n)}{P(X>m)}=\dfrac{q^{m+n}}{q^m}=q^n=P(X>n).\) The numerator is just \(P(X>m+n)\) because \(X>m+n\) already implies \(X>m\). Having failed \(m\) times tells you nothing about the future.</p></div>
+<div class="box ex"><b class="t">Worked example: connection attempts</b>
+<p>Each attempt succeeds with probability \(p=0.2\), independently. \(X\) = attempt on which the first success occurs.</p>
+<p>\(P(X=5)=0.8^4(0.2)=0.4096\times0.2=0.08192.\) \(P(X>5)=0.8^5=0.32768.\) \(P(X\le3)=1-0.8^3=0.488.\)</p>
+<p>\(E[X]=1/0.2=5\) attempts; \(\operatorname{Var}(X)=0.8/0.04=20\), \(\sigma\approx4.47\).</p>
+<p><b>Memoryless check:</b> given 3 failures already, \(P(X>8\mid X>3)=0.8^8/0.8^3=0.8^5=0.32768=P(X>5)\), the same as starting afresh.</p></div>
+<div class="box mis"><b class="t">Misconception: the gambler's fallacy</b>
+<p><i>"I have failed 10 times, so success is due."</i> Memorylessness says the remaining wait has the same distribution no matter how long you have already waited. The long-run average of 1/p is a statement about the <b>whole</b> experiment, not a debt owed to you.</p></div>
+<p class="fwd">Next: wait for the \(r\)-th success instead of the first.</p>
+
+<h3 id="m2-disc-nbin">1.4 Negative binomial distribution</h3>
+<div class="box def"><b class="t">Definition: Negative binomial(r, p)</b>
+<p>\(X\) = the trial on which the \(r\)-th success occurs. Then \(X=r,r+1,r+2,\dots\) and
+\[P(X=x)=\binom{x-1}{r-1}p^r(1-p)^{x-r},\qquad E[X]=\frac rp,\quad\operatorname{Var}(X)=\frac{r(1-p)}{p^2}.\]
+With \(r=1\) this is the geometric distribution.</p></div>
+<div class="box why"><b class="t">Why</b>
+<p>The \(r\)-th success is on trial \(x\) exactly when trial \(x\) is a success <b>and</b> the previous \(x-1\) trials contain exactly \(r-1\) successes. The second part is binomial counting: \(\binom{x-1}{r-1}p^{r-1}q^{x-r}\). Multiply by \(p\) for the last trial.</p>
+<p><b>Mean and variance.</b> The wait for the \(r\)-th success is the wait for the first, plus the further wait for the second, and so on: \(X=G_1+\cdots+G_r\) with independent Geometric(\(p\)) gaps. Linearity gives \(r/p\); independence lets the variances add to \(r(1-p)/p^2\).</p></div>
+<figure id="fig-gnb">{% include 'm2/fig/geom_nb.svg' %}
+<figcaption><b>Figure 1.4.</b> The geometric PMF is a decaying staircase starting at the first trial. The negative binomial cannot start before trial \(r\), rises to a hump and then tails off; its mean 7.5 equals \(r/p=3/0.4\).</figcaption></figure>
+<div class="box ex"><b class="t">Worked example</b>
+<p>A test passes with probability \(p=0.4\). Find the probability that the <b>third</b> pass occurs on trial 6, and the chance it happens by trial 5.</p>
+<p>\(P(X=6)=\binom52(0.4)^3(0.6)^3=10(0.064)(0.216)=0.13824.\)</p>
+<p>By trial 5 means \(X\in\{3,4,5\}\): \(P(X=3)=0.064\), \(P(X=4)=\binom32(0.064)(0.6)=0.1152\), \(P(X=5)=\binom42(0.064)(0.36)=0.13824\). Total \(0.31744\).</p>
+<p>\(E[X]=3/0.4=7.5\); \(\operatorname{Var}(X)=3(0.6)/0.16=11.25\). <b>Check:</b> a simulation of the sum of three Geometric(0.4) waits gave mean 7.50 and variance 11.29.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p><i>Binomial vs negative binomial:</i> binomial fixes the <b>number of trials</b> and counts successes; negative binomial fixes the <b>number of successes</b> and counts trials. Also note that some texts define the negative binomial as the number of <i>failures</i> before the \(r\)-th success (support starting at 0, mean \(r(1-p)/p\)). The formulas above are for "trial number of the \(r\)-th success".</p></div>
+<p class="fwd">All four so far have a natural trial count. Next: counting rare events when there is no "number of trials" at all.</p>
+
+<h3 id="m2-disc-pois">1.5 Poisson distribution</h3>
+<h4>Intuition</h4>
+<p>Calls arriving at an exchange, flaws along a cable, typos on a page: events scattered randomly at an average rate, one at a time, with no obvious "\(n\)". Chop the interval into a huge number \(n\) of tiny slices; in each slice an event either happens (probability tiny) or not. That is a binomial with large \(n\) and small \(p\), and its limit is the Poisson distribution.</p>
+<div class="box def"><b class="t">Definition: Poisson(\(\lambda\))</b>
+<p>\[P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!},\ k=0,1,2,\dots\qquad E[X]=\lambda,\quad\operatorname{Var}(X)=\lambda.\]
+\(\lambda>0\) is the <b>average number of events in the interval considered</b>. If events occur at rate \(r\) per unit time then in a window of length \(t\) the count is Poisson(\(\lambda=rt\)).</p></div>
+<div class="box why"><b class="t">Why: the limit of binomials</b>
+<p>Let \(X\sim\)Binomial(\(n,p\)) with \(p=\lambda/n\) so that \(np=\lambda\) stays fixed as \(n\to\infty\).
+\[P(X=k)=\frac{n(n-1)\cdots(n-k+1)}{k!}\cdot\frac{\lambda^k}{n^k}\Big(1-\frac\lambda n\Big)^{n-k}=\frac{\lambda^k}{k!}\cdot\underbrace{\frac nn\cdot\frac{n-1}n\cdots\frac{n-k+1}n}_{\to1}\cdot\underbrace{\Big(1-\frac\lambda n\Big)^{n}}_{\to e^{-\lambda}}\cdot\underbrace{\Big(1-\frac\lambda n\Big)^{-k}}_{\to1}.\]
+So \(P(X=k)\to e^{-\lambda}\lambda^k/k!\). The standard limit \((1-\lambda/n)^n\to e^{-\lambda}\) does the real work.</p>
+<p><b>Mean and variance.</b> \(E[X]=\sum_{k\ge1}k\frac{e^{-\lambda}\lambda^k}{k!}=\lambda e^{-\lambda}\sum_{k\ge1}\frac{\lambda^{k-1}}{(k-1)!}=\lambda e^{-\lambda}e^{\lambda}=\lambda\). The same trick on \(E[X(X-1)]=\lambda^2\) gives \(E[X^2]=\lambda^2+\lambda\), hence \(\operatorname{Var}(X)=\lambda^2+\lambda-\lambda^2=\lambda\). This agrees with the binomial limit: \(np(1-p)=\lambda(1-\lambda/n)\to\lambda\).</p></div>
+<figure id="fig-pshape">{% include 'm2/fig/pois_shapes.svg' %}
+<figcaption><b>Figure 1.5.</b> Poisson PMFs. With \(\lambda=1\) the most likely counts are 0 and 1; as \(\lambda\) grows the distribution moves right, widens (\(\sigma=\sqrt\lambda\)) and becomes symmetric, a first hint of the normal curve of Section 2.2.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: calls per minute</b>
+<p>A helpline receives on average 3 calls per minute (\(\lambda=3\) for a one-minute window).</p>
+<p>\(P(\text{no calls})=e^{-3}=0.0498.\)</p>
+<p>\(P(\text{at least 2})=1-P(0)-P(1)=1-e^{-3}(1+3)=1-0.1991=0.8009.\)</p>
+<p><b>A different window:</b> over two minutes \(\lambda=6\), so \(P(X\le4)=e^{-6}\big(1+6+18+36+54\big)=0.2851\). Remember to rescale \(\lambda\) to the window you are asked about.</p>
+<p><b>Check:</b> summing \(kP(X=k)\) and \(k^2P(X=k)-9\) numerically gives mean 3.000 and variance 3.000.</p></div>
+<h4>Using the Poisson to approximate the binomial</h4>
+<p>For large \(n\) and small \(p\), binomial tables and factorials are unwieldy, so use Poisson(\(np\)). A common guideline is \(n\ge20\) and \(p\le0.05\).</p>
+<figure id="fig-papprox">{% include 'm2/fig/pois_approx.svg' %}
+<figcaption><b>Figure 1.6.</b> Binomial(100, 0.04) against Poisson(4). The bars are nearly the same height everywhere.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example</b>
+<p>Of 100 solder joints, each is faulty with probability 0.04. Exact: \(P(X=3)=\binom{100}3(0.04)^3(0.96)^{97}=0.1973\). Poisson(4): \(e^{-4}4^3/3!=0.1954\). For the tail, \(P(X\le2)\) is 0.2321 exactly against 0.2381 from Poisson. Increasing \(n\) at fixed \(np=4\), \(P(X=2)\) for the binomial is 0.1209 (\(n=10\)), 0.1450 (\(n=100\)), 0.1464 (\(n=1000\)), closing in on the Poisson value 0.1465.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p><i>"Mean equals variance, always, so any count is Poisson."</i> It is a diagnostic in the other direction: if real count data have variance much larger than the mean, the events are clustering (not independent or not constant-rate) and the Poisson is the wrong model. And do not forget to scale \(\lambda\): "3 per minute" is \(\lambda=6\) for two minutes, not 3.</p></div>
+<p class="fwd">The time <b>between</b> Poisson events is a continuous quantity. That is the exponential distribution (Section 2.3).</p>
+
+<h4>Section 1 summary</h4>
+<div class="scroll"><table class="t"><tr><th>Distribution</th><th>Counts / measures</th><th>PMF</th><th>Mean</th><th>Variance</th></tr>
+<tr><td>Bernoulli(\(p\))</td><td>one trial, 1 = success</td><td>\(p^x(1-p)^{1-x}\)</td><td>\(p\)</td><td>\(p(1-p)\)</td></tr>
+<tr><td>Binomial(\(n,p\))</td><td>successes in \(n\) trials</td><td>\(\binom nkp^kq^{n-k}\)</td><td>\(np\)</td><td>\(npq\)</td></tr>
+<tr><td>Geometric(\(p\))</td><td>trial of 1st success</td><td>\(q^{k-1}p\)</td><td>\(1/p\)</td><td>\(q/p^2\)</td></tr>
+<tr><td>Neg. binomial(\(r,p\))</td><td>trial of \(r\)-th success</td><td>\(\binom{x-1}{r-1}p^rq^{x-r}\)</td><td>\(r/p\)</td><td>\(rq/p^2\)</td></tr>
+<tr><td>Poisson(\(\lambda\))</td><td>events in an interval</td><td>\(e^{-\lambda}\lambda^k/k!\)</td><td>\(\lambda\)</td><td>\(\lambda\)</td></tr></table></div>

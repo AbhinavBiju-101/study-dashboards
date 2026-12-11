@@ -1,0 +1,9 @@
+<svg viewBox="0 0 640 300" role="img" aria-label="Arrhenius plot of ln k versus 1/T">
+<line x1="80" y1="20" x2="80" y2="250" stroke="#333" stroke-width="2"/><line x1="80" y1="250" x2="600" y2="250" stroke="#333" stroke-width="2"/>
+<line x1="130.0" y1="-239.8" x2="530.0" y2="-160.8" stroke="#1f6f6b" stroke-width="3.5"/>
+<circle cx="170.0" cy="-229.2" r="5" fill="#a0402f"/><circle cx="250.0" cy="-219.2" r="5" fill="#a0402f"/><circle cx="330.0" cy="-197.7" r="5" fill="#a0402f"/><circle cx="410.0" cy="-187.7" r="5" fill="#a0402f"/><circle cx="490.0" cy="-166.1" r="5" fill="#a0402f"/>
+<text x="250.0" y="-242.1" font-size="13" fill="#1f6f6b" font-weight="700">slope = −E_a / R</text>
+<text x="100" y="40" font-size="12">intercept (at 1/T = 0) = ln A</text>
+<text x="590" y="244" text-anchor="end" font-size="12">low T →</text><text x="100" y="244" font-size="12">← high T</text>
+<text x="340" y="288" text-anchor="middle" font-size="13">1/T (K⁻¹) →</text><text x="30" y="140" transform="rotate(-90 30,140)" text-anchor="middle" font-size="13">ln k</text>
+</svg>

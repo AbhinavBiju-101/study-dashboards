@@ -1,0 +1,65 @@
+<h2 id="m3-practice">5. Practice problems and glossary <span class="pill">extra</span></h2>
+<p class="lead">Attempt each problem first, then open the answer. Answers were recomputed in code. Use e = 1.602 × 10⁻¹⁹ C, h = 6.626 × 10⁻³⁴ J s, m<sub>e</sub> = 9.109 × 10⁻³¹ kg, k<sub>B</sub> = 1.381 × 10⁻²³ J K⁻¹ and 300 K unless stated.</p>
+
+<h3 id="m3-practice-problems">5.1 Numerical problems with answers</h3>
+
+<details class="box try"><summary><strong>P1. Resistance.</strong> An aluminium wire (ρ = 2.65 × 10⁻⁸ Ω m) is 50 m long with diameter 2.0 mm. Find R. <em>[1.1]</em></summary><p>A = π(1.0 × 10⁻³)² = 3.14 × 10⁻⁶ m². R = ρL/A = 2.65 × 10⁻⁸ × 50/3.14 × 10⁻⁶ = <strong>0.42 Ω</strong>.</p></details>
+
+<details class="box try"><summary><strong>P2. Drift speed.</strong> 5.0 A flows in a copper wire of diameter 1.5 mm (n = 8.5 × 10²⁸ m⁻³). Find v<sub>d</sub>. <em>[1.1]</em></summary><p>A = π(0.75 × 10⁻³)² = 1.77 × 10⁻⁶ m². v<sub>d</sub> = I/(neA) = 5.0/(8.5 × 10²⁸ × 1.602 × 10⁻¹⁹ × 1.77 × 10⁻⁶) = <strong>2.1 × 10⁻⁴ m s⁻¹</strong> (0.21 mm s⁻¹).</p></details>
+
+<details class="box try"><summary><strong>P3. Particle in a box.</strong> An electron is confined in a 3.0 nm box. Find E₁ and the E₁ → E₂ transition energy. <em>[4.5]</em></summary><p>E₁ = h²/(8m<sub>e</sub>L²) = (6.626 × 10⁻³⁴)²/(8 × 9.109 × 10⁻³¹ × (3.0 × 10⁻⁹)²) = 6.69 × 10⁻²⁰ J ≈ <strong>0.042 eV</strong>. E₂ = 4E₁, so ΔE = 3E₁ = <strong>0.125 eV</strong> (λ ≈ 9.9 µm, infrared). Compare 2 nm: E₁ = 0.094 eV; smaller box, bigger spacing.</p></details>
+
+<details class="box try"><summary><strong>P4. Doped silicon.</strong> Si is doped with boron, N<sub>A</sub> = 5 × 10²¹ m⁻³ (n<sub>i</sub> = 10¹⁶ m⁻³, μ<sub>h</sub> = 0.048 m² V⁻¹ s⁻¹). Find type, p, n, σ and ρ. <em>[1.4]</em></summary><p>Boron is an acceptor: <strong>p-type</strong>. p ≈ 5 × 10²¹ m⁻³; n = n<sub>i</sub>²/p = 10³²/5 × 10²¹ = <strong>2 × 10¹⁰ m⁻³</strong>. σ ≈ peμ<sub>h</sub> = 5 × 10²¹ × 1.602 × 10⁻¹⁹ × 0.048 = <strong>38 S m⁻¹</strong>, ρ = <strong>0.026 Ω m</strong>.</p></details>
+
+<details class="box try"><summary><strong>P5. Temperature.</strong> By what factor does n<sub>i</sub> of Si (E<sub>g</sub> = 1.12 eV) rise from 300 K to 400 K? <em>[1.3]</em></summary><p>n<sub>i</sub> ∝ T<sup>3/2</sup>exp(−E<sub>g</sub>/2kT): ratio = (400/300)<sup>1.5</sup> × exp[(1.12/(2 × 8.617 × 10⁻⁵))(1/300 − 1/400)] = 1.54 × exp(6499 × 8.33 × 10⁻⁴) = 1.54 × e<sup>5.42</sup> = <strong>≈ 350</strong>.</p></details>
+
+<details class="box try"><summary><strong>P6. Hall effect.</strong> A p-type slab (p = 5 × 10²¹ m⁻³, t = 0.20 mm) carries I = 2.0 mA in B = 0.20 T. Find V<sub>H</sub>. <em>[1.7]</em></summary><p>V<sub>H</sub> = IB/(pet) = (2.0 × 10⁻³)(0.20)/(5 × 10²¹ × 1.602 × 10⁻¹⁹ × 2.0 × 10⁻⁴) = 4.0 × 10⁻⁴/0.160 = <strong>2.5 mV</strong>, with the sign opposite to that for an n-type slab (holes).</p></details>
+
+<details class="box try"><summary><strong>P7. Superconductor.</strong> Lead has T<sub>c</sub> = 7.2 K. Estimate its energy gap (E<sub>g</sub> ≈ 3.5 k<sub>B</sub>T<sub>c</sub>). <em>[1.5]</em></summary><p>E<sub>g</sub> = 3.5 × 8.617 × 10⁻⁵ eV K⁻¹ × 7.2 K = <strong>2.2 meV</strong>.</p></details>
+
+<details class="box try"><summary><strong>P8. Magnetic moment.</strong> A complex has μ = 4.9 μ<sub>B</sub>. How many unpaired electrons? What is μ if it has 2? <em>[2.1]</em></summary><p>n(n+2) = 4.9² = 24 ⟹ n = <strong>4</strong> (e.g. high-spin Fe²⁺, d⁶). For n = 2: μ = √8 = <strong>2.83 μ<sub>B</sub></strong> (e.g. Ni²⁺, d⁸).</p></details>
+
+<details class="box try"><summary><strong>P9. Curie law.</strong> A paramagnet has χ = 1.2 × 10⁻³ at 250 K. Find χ at 100 K. <em>[2.2]</em></summary><p>χ ∝ 1/T: χ(100 K) = 1.2 × 10⁻³ × 250/100 = <strong>3.0 × 10⁻³</strong>.</p></details>
+
+<details class="box try"><summary><strong>P10. Hysteresis loss.</strong> A transformer core of 0.020 m³ has a loop area of 250 J m⁻³ per cycle and runs at 60 Hz. Power lost? <em>[2.3]</em></summary><p>P = area × volume × frequency = 250 × 0.020 × 60 = <strong>300 W</strong>. (Hence soft materials with small loop area.)</p></details>
+
+<details class="box try"><summary><strong>P11. Thermal stability of a bit.</strong> A grain is 6 nm in diameter and 10 nm tall, with K<sub>u</sub> = 4 × 10⁵ J m⁻³. Is it stable (needs K<sub>u</sub>V/k<sub>B</sub>T ≳ 60 at 300 K)? What K<sub>u</sub> would be needed? <em>[2.4]</em></summary><p>V = (π/4)(6 × 10⁻⁹)²(10 × 10⁻⁹) = 2.83 × 10⁻²⁵ m³. K<sub>u</sub>V = 1.13 × 10⁻¹⁹ J; k<sub>B</sub>T = 4.14 × 10⁻²¹ J; ratio = <strong>27</strong>, not stable. Required K<sub>u</sub> = 60 × 4.14 × 10⁻²¹/2.83 × 10⁻²⁵ = <strong>8.8 × 10⁵ J m⁻³</strong> (about twice as large).</p></details>
+
+<details class="box try"><summary><strong>P12. Coolant flow.</strong> A 3.0 kW heat source is cooled by water that may rise by 8.0 K. Find the mass and volume flow. <em>[3.4]</em></summary><p>ṁ = Q/(cΔT) = 3000/(4180 × 8.0) = <strong>0.090 kg s⁻¹</strong> ≈ <strong>5.4 L min⁻¹</strong>.</p></details>
+
+<details class="box try"><summary><strong>P13. Conduction.</strong> An aluminium spreader (k = 237 W m⁻¹ K⁻¹), 2.0 mm thick, 5 cm × 5 cm, has a 10 K temperature difference across it. Heat flow? <em>[3.1]</em></summary><p>Q = kAΔT/L = 237 × 0.0025 × 10/0.0020 = <strong>2.96 kW</strong>.</p></details>
+
+<details class="box try"><summary><strong>P14. Specific surface area.</strong> Silica nanoparticles (ρ = 2200 kg m⁻³) of diameter 20 nm. Find A/m. <em>[4.1]</em></summary><p>A/m = 6/(ρd) = 6/(2200 × 20 × 10⁻⁹) = 1.36 × 10⁵ m² kg⁻¹ = <strong>136 m² g⁻¹</strong>.</p></details>
+
+<h3 id="m3-practice-glossary">5.2 Glossary of key terms</h3>
+<div class="tbl"><table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Ohm’s law</td><td>V = IR at constant temperature</td></tr>
+<tr><td>Resistivity ρ / conductivity σ</td><td>material property, R = ρL/A; σ = 1/ρ = neμ</td></tr>
+<tr><td>Mobility μ</td><td>drift velocity per unit field (m² V⁻¹ s⁻¹)</td></tr>
+<tr><td>Band gap E<sub>g</sub></td><td>energy between top of valence band and bottom of conduction band</td></tr>
+<tr><td>Intrinsic / extrinsic semiconductor</td><td>pure / doped</td></tr>
+<tr><td>Donor / acceptor</td><td>group-V impurity giving electrons / group-III impurity creating holes</td></tr>
+<tr><td>Hole</td><td>empty state in a nearly full valence band, acts as a positive carrier</td></tr>
+<tr><td>Fermi level</td><td>energy at which an electron state has 50 % occupation probability</td></tr>
+<tr><td>Hall effect</td><td>transverse voltage in a current-carrying conductor in a magnetic field</td></tr>
+<tr><td>p–n junction</td><td>interface of p- and n-type regions; rectifies; basis of diodes, LEDs, solar cells</td></tr>
+<tr><td>Superconductor, T<sub>c</sub></td><td>material with zero resistance below its critical temperature</td></tr>
+<tr><td>Meissner effect</td><td>expulsion of magnetic field from a superconductor</td></tr>
+<tr><td>Cooper pair</td><td>bound electron pair, the charge carrier in conventional superconductors</td></tr>
+<tr><td>Susceptibility χ</td><td>M/H, how strongly a material magnetises</td></tr>
+<tr><td>Diamagnetic / paramagnetic</td><td>weakly repelled (no unpaired e⁻) / weakly attracted (unpaired e⁻)</td></tr>
+<tr><td>Ferro- / antiferro- / ferrimagnetic</td><td>parallel / antiparallel equal / antiparallel unequal ordering of moments</td></tr>
+<tr><td>Curie / Néel temperature</td><td>order lost above T<sub>C</sub> (ferro) / T<sub>N</sub> (antiferro)</td></tr>
+<tr><td>Domain</td><td>region of uniformly aligned magnetisation</td></tr>
+<tr><td>Coercivity, remanence</td><td>reverse field needed to erase / magnetisation left at zero field</td></tr>
+<tr><td>Soft / hard magnet</td><td>low / high coercivity</td></tr>
+<tr><td>GMR</td><td>giant magnetoresistance, resistance depends on relative magnetisation of layers (read heads)</td></tr>
+<tr><td>Thermal conductivity k</td><td>W m⁻¹ K⁻¹; heat flux per unit gradient</td></tr>
+<tr><td>Coolant, ṁ c ΔT</td><td>fluid that carries heat; heat removed = mass flow × specific heat × temperature rise</td></tr>
+<tr><td>PUE</td><td>power usage effectiveness of a data centre</td></tr>
+<tr><td>Nanomaterial</td><td>material with a dimension of about 1–100 nm</td></tr>
+<tr><td>Top-down / bottom-up</td><td>cutting down bulk / building up from atoms</td></tr>
+<tr><td>Capping agent</td><td>surface-binding molecule that stops growth and aggregation</td></tr>
+<tr><td>Surface plasmon resonance</td><td>collective electron oscillation giving metal NPs strong colour</td></tr>
+<tr><td>Quantum dot</td><td>semiconductor nanocrystal with size-dependent band gap</td></tr>
+<tr><td>Exciton Bohr radius</td><td>natural size of an electron–hole pair; confinement occurs below it</td></tr></table></div>

@@ -1,0 +1,150 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m3-order') %}
+
+{% call mac.sub('m3-order-enter') %}
+<p>A restaurant visit has a fixed script. Staff speak first and use very polite language you only need to <i>recognise</i>; your own lines are short and simple.</p>
+{% call mac.box('def') %}
+<p><b>いらっしゃいませ</b> is the staff’s welcome; you do not need to answer it. <b>なんめいさま ですか</b> asks how many people (the polite counter めい replaces にん). You answer with the people counter from Module 2: <b>ひとりです, ふたりです, さんにんです</b>.</p>
+{% endcall %}
+{% call mac.fig('Who says what when you walk in. Staff lines in orange, your lines in green.') %}
+<svg viewBox="0 0 720 280" role="img" aria-label="Entering a restaurant exchange between staff and customer">
+  <rect x="20" y="20" width="680" height="250" rx="12" fill="#fff" stroke="#6b645a" stroke-width="2"/>
+  <g class="jpt" text-anchor="middle">
+    <rect x="40" y="38" width="290" height="46" rx="10" fill="#ffe3b8" stroke="#c28a10"/><text x="185" y="58" font-size="16">いらっしゃいませ。</text><text x="185" y="76" font-size="11" fill="#6b645a" font-family="sans-serif">irasshaimase · welcome</text>
+    <rect x="390" y="92" width="290" height="46" rx="10" fill="#e7f4ea" stroke="#3f8f55"/><text x="535" y="112" font-size="16">ふたりです。</text><text x="535" y="130" font-size="11" fill="#6b645a" font-family="sans-serif">futari desu · two (people)</text>
+    <rect x="40" y="146" width="290" height="46" rx="10" fill="#ffe3b8" stroke="#c28a10"/><text x="185" y="166" font-size="16">なんめいさま ですか。</text><text x="185" y="184" font-size="11" fill="#6b645a" font-family="sans-serif">nanmeisama desu ka · how many?</text>
+    <rect x="390" y="200" width="290" height="46" rx="10" fill="#ffe3b8" stroke="#c28a10"/><text x="535" y="220" font-size="16">こちらへ どうぞ。</text><text x="535" y="238" font-size="11" fill="#6b645a" font-family="sans-serif">kochira e dōzo · this way, please</text>
+  </g>
+  <text x="360" y="262" text-anchor="middle" font-size="11" fill="#6b645a">Answer the headcount before you are asked twice; ふたり / ひとり are the two you will use most.</text>
+</svg>
+{% endcall %}
+{{ mac.dialogue(c3.enter) }}
+{% call mac.box('ex') %}
+<p><b>Enter alone and ask for the menu.</b></p>
+<ol><li>Staff: いらっしゃいませ。なんめいさま ですか。</li><li>You: ひとり です。 (one person; not いちにん)</li><li>Staff seats you. You call them: すみません。メニューを おねがいします。</li></ol>
+<p>Check: ひとり is a special reading from the people counter; the polite めい is for staff to say, not you.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I must reply to いらっしゃいませ.”</b> It is a greeting directed at all customers; most people nod or say nothing. Reply only to the question なんめいさま ですか.</p>
+<p><b>“Say いちにんです for one person.”</b> The counter for one is ひとり, for two ふたり. Starting at three it is the regular 〜にん (Module 2, 3.3).</p>
+{% endcall %}
+<p class="next">Next: placing an order with ください (4.2).</p>
+{% endcall %}
+
+{% call mac.sub('m3-order-place') %}
+<p>The ordering sentence is one of the most useful in Japanese because it uses almost no grammar: <b>name the item, add を, say how many, finish with ください</b>.</p>
+{% call mac.box('def') %}
+<p><b>〔item〕を 〔number〕 ください</b> “please give me 〔number〕 of 〔item〕”. <b>おねがいします</b> is a politer alternative (“I request it”). Numbers use the native counting set <b>ひとつ, ふたつ, みっつ…</b> (Module 2, 4.4). Several items are linked with <b>と</b>, or separate orders with a comma: <i>ラーメンを ひとつ、カレーを ひとつ</i>.</p>
+{% endcall %}
+{% call mac.fig('The ordering frame. Swap the item and the number; ください and おねがいします are interchangeable.') %}
+<svg viewBox="0 0 720 160" role="img" aria-label="Ordering frame: item wo number kudasai">
+  <g class="jpt" text-anchor="middle">
+    <rect x="25" y="30" width="215" height="70" rx="10" fill="#e7f4ea" stroke="#3f8f55" stroke-width="3"/><text x="132" y="62" font-size="22">ラーメンを</text><text x="132" y="86" font-size="11" fill="#6b645a" font-family="sans-serif">item + を (swap me)</text>
+    <rect x="260" y="30" width="180" height="70" rx="10" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="350" y="62" font-size="22">ひとつ</text><text x="350" y="86" font-size="11" fill="#6b645a" font-family="sans-serif">how many (swap me)</text>
+    <rect x="460" y="30" width="235" height="70" rx="10" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="577" y="62" font-size="22">ください。</text><text x="577" y="86" font-size="11" fill="#6b645a" font-family="sans-serif">or おねがいします</text>
+    <text x="360" y="135" font-size="12" fill="#6b645a" font-family="sans-serif">One item and one portion? You may skip the number: ラーメンを ください。</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.sentences(c3.order_frames) }}
+<h4>What the staff say</h4>
+{{ mac.sentences(c3.staff_replies) }}
+{% call mac.box('ex') %}
+<p><b>Order for two people.</b> One ramen and one curry, plus two glasses of water.</p>
+<ol>
+<li>Each item with を and a number: ラーメンを ひとつ、カレーを ひとつ。</li>
+<li>Add the finishing phrase: おねがいします。</li>
+<li>Add water: おみずを ふたつ ください。</li>
+</ol>
+<p>Check: <span class="jp say" data-say="ラーメンを ひとつ、カレーを ひとつ おねがいします。おみずを ふたつ ください。">ラーメンを ひとつ、カレーを ひとつ おねがいします。おみずを ふたつ ください。</span> The number sits between the item and the closing phrase.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Put the number first as in English: ふたつ ラーメンを.”</b> The order is <i>item + を + number</i>. Putting the number after the item is the natural pattern.</p>
+<p><b>“ください is rude because it is a command.”</b> It is the standard polite request for things. For extra politeness say おねがいします, or add すみません first.</p>
+<p><b>“I should use にん for food: ふたにん.”</b> Food, drinks and objects use ひとつ, ふたつ; にん is for people only.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Pick any three items from the dishes list and order them for two people, with numbers.</p>
+{% endcall %}
+<p class="next">Next: how much it costs (4.3).</p>
+{% endcall %}
+
+{% call mac.sub('m3-order-price') %}
+<p>Every order ends with a price. The yen has no cents, so prices are plain whole numbers; you only need the number readings from Module 1 plus <b>えん</b>.</p>
+{% call mac.box('def') %}
+<p><b>いくら ですか</b> asks “how much?”. The price is <b>number + えん (円)</b>: <b>はっぴゃくえん</b> (800 yen). The sound changes of Module 1 (300 = さんびゃく, 600 = ろっぴゃく, 800 = はっぴゃく, 3000 = さんぜん, 8000 = はっせん) apply here too. <b>ぜんぶで</b> means “altogether”.</p>
+{% endcall %}
+{% call mac.fig('A menu board. Prices are read by the same number rules as Module 1.') %}
+<svg viewBox="0 0 720 {{ 60 + c3.menu|length * 28 }}" role="img" aria-label="Menu with prices in yen and their readings">
+  <rect x="20" y="10" width="680" height="{{ 40 + c3.menu|length * 28 }}" rx="10" fill="#fffdf7" stroke="#6b645a" stroke-width="3"/>
+  <g class="jpt" font-size="18">
+    <text x="60" y="38" font-size="12" fill="#6b645a" font-family="sans-serif">item</text><text x="360" y="38" font-size="12" fill="#6b645a" font-family="sans-serif" text-anchor="end">price</text><text x="400" y="38" font-size="12" fill="#6b645a" font-family="sans-serif">reading</text>
+    {% for m in c3.menu %}
+    <text x="60" y="{{ 66 + loop.index0 * 28 }}">{{ m.kana }}</text>
+    <text x="360" y="{{ 66 + loop.index0 * 28 }}" text-anchor="end" font-family="sans-serif">{{ '{:,}'.format(m.price) }} 円</text>
+    <text x="400" y="{{ 66 + loop.index0 * 28 }}" font-size="16">{{ m.price_kana }}</text>
+    {% endfor %}
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Item</th><th>Romaji</th><th>Meaning</th><th>Price</th><th>Reading</th><th>Romaji</th></tr>
+{% for m in c3.menu %}<tr><td class="k"><span class="say" data-say="{{ m.kana }}">{{ m.kana }}</span></td><td>{{ m.romaji }}</td><td>{{ m.en }}</td><td>{{ '{:,}'.format(m.price) }} 円</td><td class="k"><span class="say" data-say="{{ m.price_kana }}">{{ m.price_kana }}</span></td><td>{{ m.price_r }}</td></tr>{% endfor %}
+</table></div>
+{{ mac.sentences(c3.price_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Work out the bill.</b> One ramen (800 yen), one curry (900 yen), water free.</p>
+<ol>
+<li>Add: 800 + 900 = 1,700 yen.</li>
+<li>Read 1,700: せん (1000) + ななひゃく (700) = せんななひゃく, then えん.</li>
+<li>Say it: <span class="jp say" data-say="ぜんぶで せんななひゃくえんです。">ぜんぶで せんななひゃくえんです。</span></li>
+</ol>
+<p>Check: 1,000 is just せん (no いち), and 700 is ななひゃく (not しちひゃく). Both facts are in Module 1, 7.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“1,000 yen is いちせんえん.”</b> One thousand is just せん, not いちせん: せんえん. But 10,000 is いちまんえん, with いち.</p>
+<p><b>“Prices and counters are the same.”</b> Prices use the plain numbers + えん (にひゃくえん). Items use ひとつ, ふたつ. Do not mix them: ひとつ えん is not a price.</p>
+<p><b>“4 yen is よんえん.”</b> It is よえん, with the same special 4 as よじ (4 o’clock). It is rare on a menu, but 400 is よんひゃく, regular.</p>
+{% endcall %}
+<p class="next">Next: a full model dialogue and role-play (4.4).</p>
+{% endcall %}
+
+{% call mac.sub('m3-order-dialogue') %}
+<p>Now put everything together: entering, ordering, eating, and paying. The model is short enough to memorise and flexible enough to adapt.</p>
+{% call mac.box('def') %}
+<p>The visit has <b>six steps</b>: enter → be seated → order → eat → ask for the bill → pay. Each step has one or two fixed phrases. Learn them in this order.</p>
+{% endcall %}
+{% call mac.fig('The six steps of a restaurant visit.') %}
+<svg viewBox="0 0 720 150" role="img" aria-label="Six steps of a restaurant visit">
+  <g class="jpt" text-anchor="middle" font-size="13">
+    {% for n,t,j,j2 in [('1','enter','ふたりです',''),('2','seated','メニューを','おねがいします'),('3','order','〜を','ください'),('4','eat','いただきます',''),('5','bill','おかいけいを','おねがいします'),('6','pay','ごちそうさま','でした')] %}
+    {% set x = 12 + loop.index0 * 116 %}
+    <rect x="{{ x }}" y="20" width="108" height="100" rx="10" fill="{{ ['#fff3d9','#e7f4ea','#e8eefb','#f1e4e1','#fff3d9','#e7f4ea'][loop.index0] }}" stroke="#6b645a"/>
+    <text x="{{ x + 54 }}" y="42" font-size="12" fill="#6b645a" font-family="sans-serif">{{ n }} · {{ t }}</text>
+    <text x="{{ x + 54 }}" y="{{ 76 if j2 else 84 }}" font-size="12">{{ j }}</text>{% if j2 %}<text x="{{ x + 54 }}" y="96" font-size="12">{{ j2 }}</text>{% endif %}
+    {% endfor %}
+  </g>
+</svg>
+{% endcall %}
+{{ mac.dialogue(c3.dialogue) }}
+{% call mac.box('ex') %}
+<p><b>Fill in your own order.</b> Template: ____を ひとつ、____を ____ おねがいします。ぜんぶで ____えんです。</p>
+<ol>
+<li>Pick two items: うどんを ひとつ、コーヒーを ひとつ おねがいします。</li>
+<li>Prices: うどん 600 (ろっぴゃく), コーヒー 400 (よんひゃく).</li>
+<li>Total: 1,000 yen → せんえん. Staff says: せんえんです。</li>
+</ol>
+<p>Check: 600 + 400 = 1,000 and 1,000 is the one price with no いち.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I pay at the table and wait for the bill.”</b> In many casual places you take the bill to the register by the door and pay there; saying おかいけいを おねがいします is for sit-down places. Tipping is not expected.</p>
+<p><b>“いただきます means ‘thanks’ for the food.”</b> It is said <i>before</i> eating; ごちそうさまでした is the thanks <i>after</i> eating. Both were introduced in Module 1, 6.2.</p>
+<p><b>“I say すみません for ‘sorry’ to call the waiter.”</b> すみません is also the standard way to call staff over. It is not an apology here.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Role-play the dialogue with a partner, one as staff and one as customer. Swap, change the order, and calculate the new total aloud.</p>
+{% endcall %}
+<p class="next">That is the end of Module 3. Use the self-test checklist below.</p>
+{% endcall %}
+
+{% endcall %}

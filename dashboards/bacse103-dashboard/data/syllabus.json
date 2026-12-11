@@ -92,6 +92,11 @@
        "id": "m1-codes-parity",
        "title": "Parity and error detection",
        "summary": "Even/odd parity bits and what they can and cannot catch."
+      },
+      {
+       "id": "m1-codes-ascii",
+       "title": "ASCII and Unicode",
+       "summary": "Character codes: ASCII layout and UTF-8 basics."
       }
      ]
     },
@@ -125,6 +130,16 @@
        "id": "m1-logic-kmap",
        "title": "Simplification using K-Map",
        "summary": "Grouping 1s in a Gray-coded grid to get minimal SOP."
+      },
+      {
+       "id": "m1-logic-kmapx",
+       "title": "K-maps: don't-cares and product-of-sums",
+       "summary": "Using X cells and writing POS from the zeros."
+      },
+      {
+       "id": "m1-logic-hazard",
+       "title": "Hazards in combinational circuits",
+       "summary": "Glitches from unequal delays; the consensus fix."
       }
      ]
     },
@@ -158,6 +173,11 @@
        "id": "m1-comb-mux",
        "title": "Multiplexer and Demultiplexer",
        "summary": "Data selectors, and using a MUX to implement a function."
+      },
+      {
+       "id": "m1-comb-compare",
+       "title": "Magnitude comparator",
+       "summary": "Comparing two binary numbers."
       }
      ]
     }
@@ -247,6 +267,11 @@
        "id": "m2-fsm-design",
        "title": "Sequential circuit design procedure",
        "summary": "A full sequence-detector design from diagram to gates."
+      },
+      {
+       "id": "m2-fsm-reduce",
+       "title": "State reduction and state assignment",
+       "summary": "Merging equivalent states; binary vs one-hot."
       }
      ]
     },
@@ -265,6 +290,11 @@
        "id": "m2-reg-ring",
        "title": "Ring and Johnson counters",
        "summary": "Circulating shift registers as counters."
+      },
+      {
+       "id": "m2-reg-loadreg",
+       "title": "Registers with load and enable",
+       "summary": "Hold, load and shift control."
       }
      ]
     },
@@ -293,6 +323,11 @@
        "id": "m2-cnt-updown",
        "title": "Up/down counters",
        "summary": "Adding a direction control."
+      },
+      {
+       "id": "m2-cnt-decade",
+       "title": "Decade (BCD) counters and cascading",
+       "summary": "Counting 0 to 9, then 00 to 99."
       }
      ]
     },
@@ -311,6 +346,11 @@
        "id": "m2-timing-fmax",
        "title": "Propagation delay and maximum clock frequency",
        "summary": "How much logic fits between flip-flops."
+      },
+      {
+       "id": "m2-timing-meta",
+       "title": "Metastability and synchronizers",
+       "summary": "Crossing between clock domains safely."
       }
      ]
     }
@@ -376,6 +416,11 @@
        "id": "m3-mult-mbooth",
        "title": "Modified Booth (radix-4) algorithm",
        "summary": "Halving the number of partial products."
+      },
+      {
+       "id": "m3-mult-addsub",
+       "title": "Addition, subtraction and overflow detection",
+       "summary": "The hardware overflow rule."
       }
      ]
     },
@@ -427,6 +472,11 @@
        "id": "m3-isa-cycle",
        "title": "Instruction cycle",
        "summary": "Fetch, decode, execute, and interrupts."
+      },
+      {
+       "id": "m3-isa-c2asm",
+       "title": "Translating C to assembly",
+       "summary": "if/else and loops in LEGv8 style."
       }
      ]
     },
@@ -450,6 +500,11 @@
        "id": "m3-dp-multi",
        "title": "Multicycle datapath",
        "summary": "Break each instruction into steps; reuse hardware; CPI."
+      },
+      {
+       "id": "m3-dp-pcupdate",
+       "title": "PC update and branch logic",
+       "summary": "The branch path omitted earlier."
       }
      ]
     }
@@ -556,6 +611,11 @@
        "id": "m4-cache-write",
        "title": "Write policies",
        "summary": "Write-through, write-back and write-allocate."
+      },
+      {
+       "id": "m4-cache-perf",
+       "title": "Multi-level caches and the three Cs",
+       "summary": "AMAT with L1 and L2; kinds of misses."
       }
      ]
     },
@@ -584,6 +644,11 @@
        "id": "m4-io-dma",
        "title": "Direct memory access",
        "summary": "A controller that moves blocks without the CPU."
+      },
+      {
+       "id": "m4-io-daisy",
+       "title": "Interrupt priority and the daisy chain",
+       "summary": "Who is served first."
       }
      ]
     },
@@ -736,6 +801,11 @@
        "id": "m5-stack-rec",
        "title": "Nested and recursive calls",
        "summary": "Saving LR; stack use of a recursive factorial."
+      },
+      {
+       "id": "m5-stack-nvic",
+       "title": "Interrupts on Cortex-M: stacking and the NVIC",
+       "summary": "What the hardware saves automatically."
       }
      ]
     },
@@ -850,6 +920,11 @@
        "id": "m6-hetero-biglittle",
        "title": "Big.LITTLE and system-on-chip design",
        "summary": "Mixing fast and efficient cores."
+      },
+      {
+       "id": "m6-hetero-chiplet",
+       "title": "Chiplets and advanced packaging",
+       "summary": "Building big systems from small dies."
       }
      ]
     },
@@ -894,6 +969,11 @@
        "id": "m6-emerging-green",
        "title": "Energy efficiency and sustainability",
        "summary": "Performance per watt as the design goal."
+      },
+      {
+       "id": "m6-emerging-edge",
+       "title": "Edge computing, IoT and TinyML",
+       "summary": "Computing near the sensor."
       }
      ]
     }

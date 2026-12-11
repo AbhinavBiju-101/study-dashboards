@@ -1,0 +1,151 @@
+<h2 id="m1-operators">3. Operators &amp; expressions</h2>
+<p class="lead">Variables hold values; operators combine them. This topic covers the families of operators, the rules that decide how a long expression is grouped, and the quiet conversions C performs when types are mixed.</p>
+
+<h3 id="m1-operators-families">3.1 Operators</h3>
+<p class="lead">An operator is a verb and its operands are the nouns: in <c>a + b</c>, the <c>+</c> acts on <c>a</c> and <c>b</c>.</p>
+<div class="box def">
+<p>An <b>operator</b> is a symbol that performs an operation on one or more <b>operands</b>; an <b>expression</b> is operands and operators that together produce a value. By number of operands: <b>unary</b> (<c>-x</c>, <c>!x</c>, <c>x++</c>), <b>binary</b> (<c>a + b</c>), <b>ternary</b> (<c>c ? x : y</c>, the only one).</p>
+</div>
+<div class="tw"><table>
+<tr><th>Family</th><th>Operators</th><th>Key facts</th></tr>
+<tr><td>Arithmetic</td><td><c>+ - * / %</c></td><td><c>%</c> is the remainder and works on integers only. <c>/</c> on two ints discards the fraction (<c>17 / 5</c> is 3).</td></tr>
+<tr><td>Relational</td><td><c>&lt; &gt; &lt;= &gt;= == !=</c></td><td>Result is the <b>int</b> 1 (true) or 0 (false).</td></tr>
+<tr><td>Logical</td><td><c>&amp;&amp; || !</c></td><td>Any non-zero is "true". <c>&amp;&amp;</c> and <c>||</c> short-circuit (3.2).</td></tr>
+<tr><td>Assignment</td><td><c>= += -= *= /= %=</c></td><td><c>a += 3</c> means <c>a = a + 3</c>.</td></tr>
+<tr><td>Increment / decrement</td><td><c>++ --</c></td><td>Prefix <c>++x</c> changes first then gives the new value; postfix <c>x++</c> gives the old value then changes.</td></tr>
+<tr><td>Bitwise</td><td><c>&amp; | ^ ~ &lt;&lt; &gt;&gt;</c></td><td>Work on individual bits; see the figure.</td></tr>
+<tr><td>Conditional</td><td><c>?:</c></td><td><c>cond ? a : b</c> picks <c>a</c> if <c>cond</c> is non-zero, else <c>b</c>.</td></tr>
+<tr><td>Others</td><td><c>sizeof</c> <c>,</c> <c>&amp;</c> <c>*</c> <c>( )</c> <c>[ ]</c></td><td><c>sizeof</c> gives size in bytes; <c>&amp;x</c> is the address of <c>x</c> (used in 4.1 and 8.3).</td></tr>
+</table></div>
+<figure class="fig"><!--svg:bitwise--><figcaption><b>What to notice:</b> bitwise operators work column by column. <c>&amp;</c> keeps a 1 only where both are 1; <c>|</c> where either is; <c>^</c> where they differ. Each left shift doubles, each right shift halves (for non-negative values). The <c>~a</c> row shows 5 bits only: in a real 32-bit <c>int</c>, <c>~12</c> is &minus;13.</figcaption></figure>
+
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    int a = 17, b = 5;
+    printf("%d %d %d %d %d\n", a + b, a - b, a * b, a / b, a % b);
+    printf("%d %d %d\n", a > b, a == b, a != b);
+    printf("%d %d\n", (a > 10) && (b > 10), (a > 10) || (b > 10));
+    int x = 5;
+    int y = x++;                 /* y gets 5, then x becomes 6 */
+    int z = ++x;                 /* x becomes 7, then z gets 7 */
+    printf("x=%d y=%d z=%d\n", x, y, z);
+    a += 3; b *= 2;
+    printf("a=%d b=%d\n", a, b);
+    printf("%d %d %d %d\n", 12 & 10, 12 | 10, 12 ^ 10, 12 << 1);
+    printf("%d\n", (a > b) ? a : b);
+    return 0;
+}
+</pre>
+<pre class="out">
+22 12 85 3 2
+1 0 1
+0 1
+x=7 y=5 z=7
+a=20 b=10
+8 14 6 24
+20
+</pre>
+<p><b>Check by hand:</b> 17&divide;5 = 3 remainder 2. <c>17 &gt; 10</c> is true but <c>5 &gt; 10</c> is false, so AND gives 0 and OR gives 1. After <c>a += 3</c> and <c>b *= 2</c>: 20 and 10, and the larger is 20. The bitwise line matches the figure (8, 14, 6, 24).</p>
+</div>
+<div class="box mis">
+<p><b><c>=</c> vs <c>==</c>.</b> <c>if (x = 5)</c> assigns 5 to <c>x</c> and the condition is then 5, always true. You wanted <c>if (x == 5)</c>.</p>
+<p><b><c>&amp;&amp;</c> vs <c>&amp;</c>.</b> <c>&amp;&amp;</c> asks "are both true?"; <c>&amp;</c> combines bits. <c>1 &amp;&amp; 2</c> is 1, but <c>1 &amp; 2</c> is 0 (binary 01 and 10 share no 1-bit).</p>
+</div>
+<p class="fwd">Next: with several operators in one expression, which goes first? That is precedence and associativity.</p>
+
+<h3 id="m1-operators-precedence">3.2 Precedence and associativity</h3>
+<p class="lead">You already know that <c>2 + 3 * 4</c> is 14, not 20: multiplication goes before addition. C extends that idea to every operator.</p>
+<div class="box def">
+<p><b>Precedence</b> ranks operators: the higher-ranked operator grabs its operands first. <b>Associativity</b> breaks ties between operators of the <i>same</i> rank: left-to-right (L&rarr;R) or right-to-left (R&rarr;L). Together they decide how an expression is <b>grouped</b>.</p>
+</div>
+<div class="tw"><table>
+<tr><th>Rank (high &rarr; low)</th><th>Operators</th><th>Associativity</th></tr>
+<tr><td>1</td><td><c>( )</c> <c>[ ]</c> <c>.</c> <c>-&gt;</c> postfix <c>++ --</c></td><td>L&rarr;R</td></tr>
+<tr><td>2</td><td><c>! ~ + -</c> (unary) prefix <c>++ --</c> <c>*</c> (deref) <c>&amp;</c> (address) <c>sizeof</c> casts</td><td>R&rarr;L</td></tr>
+<tr><td>3</td><td><c>* / %</c></td><td>L&rarr;R</td></tr>
+<tr><td>4</td><td><c>+ -</c></td><td>L&rarr;R</td></tr>
+<tr><td>5</td><td><c>&lt;&lt; &gt;&gt;</c></td><td>L&rarr;R</td></tr>
+<tr><td>6</td><td><c>&lt; &lt;= &gt; &gt;=</c></td><td>L&rarr;R</td></tr>
+<tr><td>7</td><td><c>== !=</c></td><td>L&rarr;R</td></tr>
+<tr><td>8, 9, 10</td><td><c>&amp;</c>, then <c>^</c>, then <c>|</c></td><td>L&rarr;R</td></tr>
+<tr><td>11, 12</td><td><c>&amp;&amp;</c>, then <c>||</c></td><td>L&rarr;R</td></tr>
+<tr><td>13</td><td><c>?:</c></td><td>R&rarr;L</td></tr>
+<tr><td>14</td><td><c>= += -= *= /= %=</c> &hellip;</td><td>R&rarr;L</td></tr>
+<tr><td>15</td><td><c>,</c></td><td>L&rarr;R</td></tr>
+</table></div>
+<figure class="fig"><!--svg:precedence_tree--><figcaption><b>What to notice:</b> an expression is a tree. Precedence decides the shape when operators differ; associativity decides it when they match. Evaluation always starts at the bottom, which is why deeper operators win.</figcaption></figure>
+
+<h4>Short-circuit evaluation</h4>
+<p>For <c>A &amp;&amp; B</c>, if <c>A</c> is false the answer is already false, so <c>B</c> is <b>not evaluated at all</b>. For <c>A || B</c>, if <c>A</c> is true, <c>B</c> is skipped. This is both a speed-up and a safety tool: <c>if (d != 0 &amp;&amp; n / d &gt; 2)</c> never divides by zero.</p>
+<div class="box why">
+<p><b>Why is it legal to skip?</b> Because the truth table decides it: <i>false AND anything = false</i> and <i>true OR anything = true</i>. Once the left side fixes the answer, evaluating the right side could only matter for its <i>side effects</i> (like <c>++</c>), and C promises those are skipped.</p>
+</div>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    int x = 10 - 4 / 2 * 3 + 1;       /* / and * same rank: left to right */
+    int a, b, c;
+    a = b = c = 7;                    /* right to left */
+    int t = 3 > 2 > 1;                /* (3 > 2) > 1  ->  1 > 1 */
+    int p = 0, q = 5;
+    int r = (p != 0) && (++q > 3);    /* left is false: ++q never runs */
+    printf("%d\n%d %d %d\n%d\n%d %d\n", x, a, b, c, t, r, q);
+    printf("%d\n", 2 + 3 * 4 == 14);
+    return 0;
+}
+</pre>
+<pre class="out">
+5
+7 7 7
+0
+0 5
+1
+</pre>
+<p><b>Check:</b> <c>4 / 2</c> = 2, then <c>2 * 3</c> = 6, so <c>10 - 6 + 1</c> = 5. Because <c>(3 &gt; 2)</c> is 1 and <c>1 &gt; 1</c> is false, the chain gives 0, not the "true" a mathematician expects. <c>q</c> stays 5 because <c>++q</c> was skipped. Last line: <c>2 + 12 == 14</c> groups as <c>(2 + 12) == 14</c>, which is 1.</p>
+</div>
+<div class="box mis">
+<p><b>"Precedence is the order things are evaluated."</b> It only decides <i>grouping</i>. In <c>f() + g()</c>, C does not say whether <c>f</c> or <c>g</c> runs first. And an expression like <c>i++ + i++</c> (changing the same variable twice with no sequencing) is <b>undefined behaviour</b>. When in doubt, use parentheses or split the statement.</p>
+</div>
+<p class="fwd">Next: when the two sides of an operator have different types, C converts one of them silently.</p>
+
+<h3 id="m1-operators-typeconv">3.3 Type conversions</h3>
+<p class="lead">The hardware adds integers with integer circuits and reals with floating-point circuits. If you write <c>3 + 2.5</c>, one operand must be converted first. C does it for you, using fixed rules.</p>
+<div class="box def">
+<p><b>Implicit conversion</b> (type promotion) is done automatically by the compiler. <b>Explicit conversion</b> (type casting) is requested by you with <c>(type) expression</c>.</p>
+<ol>
+<li><b>Integer promotion:</b> <c>char</c> and <c>short</c> operands become <c>int</c> before arithmetic.</li>
+<li><b>Usual arithmetic conversion:</b> if the two operands still differ, the lower-ranked one is converted to the higher-ranked one (<c>int</c> &rarr; <c>unsigned</c> &rarr; <c>long</c> &rarr; <c>float</c> &rarr; <c>double</c> &rarr; <c>long double</c>).</li>
+<li><b>Assignment:</b> the right-hand value is converted to the type of the left-hand variable. Real &rarr; int <b>truncates</b> (3.99 becomes 3); a wider type squeezed into a narrower one can lose data.</li>
+</ol>
+</div>
+<figure class="fig"><!--svg:conversion_ladder--><figcaption><b>What to notice:</b> the cast in <c>(float)7 / 2</c> happens <i>before</i> the division and applies to <c>7</c> only. <c>(float)(7/2)</c> casts the already-truncated <c>3</c>, which is too late.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    int a = 7, b = 2;
+    float f1 = a / b;            /* int division first: 3, then 3.0 */
+    float f2 = (float)a / b;     /* 7.0 / 2 = 3.5 */
+    float f3 = (float)(a / b);   /* cast applied too late: 3.0 */
+    int n = 3.99;                /* truncated, not rounded */
+    char c = 'a' + 2;            /* int 99 stored back in a char */
+    printf("%.1f %.1f %.1f\n", f1, f2, f3);
+    printf("%d %c\n", n, c);
+    printf("%d\n", -1 < 1u);     /* int vs unsigned */
+    return 0;
+}
+</pre>
+<pre class="out">
+3.0 3.5 3.0
+3 c
+0
+</pre>
+<p><b>Check:</b> <c>-1 &lt; 1u</c> mixes signed and unsigned. The <c>-1</c> is converted to unsigned, becoming a huge number (4,294,967,295), so the comparison is false. Compilers warn about this "signed/unsigned comparison".</p>
+</div>
+<div class="box mis">
+<p><b>"Storing the result in a <c>float</c> makes the division real."</b> The division happens <i>first</i>, using the types of its operands. <c>float f = 7 / 2;</c> yields 3.0. Make at least one operand real: <c>7 / 2.0</c> or <c>(float)7 / 2</c>.</p>
+</div>
+<p class="fwd">Next: the type conversions here explain why <c>printf</c> needs the right format letter for each type. Topic 4 covers console input and output.</p>

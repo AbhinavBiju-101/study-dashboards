@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Quiz - {{ course.code }}{% endblock %}
+{% block body %}
+<div class="wrap">
+{% if not questions %}
+  <div class="empty"><b>No questions match that selection.</b><p><a href="{{ url_for('quiz_setup') }}">Back to quiz setup</a></p></div>
+{% else %}
+  <div id="run">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Question <span id="qn"></span> of {{ questions|length }}</h2>
+      <span class="stat" id="timer">00:00</span></div>
+    <div class="qwrap">
+      <div>
+        <div class="card" style="border-top-color:var(--acc)">
+          <div class="meta" id="qmeta"></div>
+          <p id="qtext" style="font-size:1.08rem"></p>
+          <div id="opts"></div>
+          <div class="actions">
+            <button class="btn ghost" id="prev" type="button">&larr; Previous</button>
+            <button class="btn ghost" id="next" type="button">Next &rarr;</button>
+            <button class="btn ghost" id="clear" type="button">Clear answer</button>
+            <button class="btn ghost" id="flag" type="button">&#9873; Flag for review</button>
+            <button class="btn warm" id="submit" type="button">Submit quiz</button>
+          </div>
+        </div>
+      </div>
+      <aside><div class="card" style="border-top-color:var(--warm)"><b>Question palette</b><div class="palette" id="pal" style="margin-top:8px"></div>
+        <p class="meta" style="margin-bottom:0">green = answered, orange outline = flagged{% if not back %}; going back is switched off{% endif %}</p></div></aside>
+    </div>
+  </div>
+  <div id="res" hidden></div>
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+{% if questions %}
+<script>
+(function(){
+var Q={{ questions|tojson }}, TITLES={{ titles|tojson }}, BACK={{ 'true' if back else 'false' }};
+var N=Q.length, cur=0, ans={}, flag={}, secs=Q.map(function(){return 0;}), order={}, maxSeen=0;
+var t0=Date.now(), last=Date.now(), done=false;
+function $(i){return document.getElementById(i);}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function tick(){var now=Date.now();secs[cur]+=(now-last)/1000;last=now;}
+function fmt(s){s=Math.round(s);var m=Math.floor(s/60),r=s%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r;}
+setInterval(function(){if(!done){tick();$('timer').textContent=fmt((Date.now()-t0)/1000);}},1000);
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function show(i){
+  tick();cur=i;maxSeen=Math.max(maxSeen,i);var q=Q[i];
+  order[i]=shuf(q.options.map(function(_,k){return k;}));   // reshuffled every time the question appears
+  $('qn').textContent=i+1;
+  $('qmeta').textContent=(TITLES[q.subtopic]||q.subtopic)+(q.bloom?' · '+q.bloom:'');
+  $('qtext').innerHTML=esc(q.question);
+  var h='';order[i].forEach(function(k,pos){h+='<button type="button" class="opt'+(ans[i]===k?' sel':'')+'" data-k="'+k+'"><b>'+String.fromCharCode(65+pos)+'.</b> '+esc(q.options[k])+'</button>';});
+  $('opts').innerHTML=h;
+  var locked=!BACK&&i<maxSeen;
+  Array.prototype.forEach.call($('opts').children,function(b){b.disabled=locked;b.onclick=function(){var k=+b.dataset.k;if(ans[i]===k)delete ans[i];else ans[i]=k;pal();show2();};});
+  $('prev').disabled=!BACK||i===0;$('next').disabled=i===N-1;$('clear').disabled=locked;$('flag').textContent=flag[i]?'⚑ Unflag':'⚑ Flag for review';
+  pal();
+  if(window.renderMathInElement)renderMathInElement($('qtext'),{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+}
+function show2(){var i=cur;Array.prototype.forEach.call($('opts').children,function(b){b.classList.toggle('sel',ans[i]===+b.dataset.k);});}
+function pal(){var h='';for(var i=0;i<N;i++){var c=(ans[i]!==undefined?'ans ':'')+(flag[i]?'flag ':'')+(i===cur?'cur':'');var dis=!BACK&&i<maxSeen&&i!==cur?' disabled':'';h+='<button type="button" class="'+c+'" data-i="'+i+'"'+dis+'>'+(i+1)+'</button>';}
+  $('pal').innerHTML=h;Array.prototype.forEach.call($('pal').children,function(b){b.onclick=function(){var i=+b.dataset.i;if(BACK||i>=maxSeen)show(i);};});}
+$('prev').onclick=function(){if(cur>0)show(cur-1);};
+$('next').onclick=function(){if(cur<N-1)show(cur+1);};
+$('clear').onclick=function(){delete ans[cur];show2();pal();};
+$('flag').onclick=function(){flag[cur]=!flag[cur];$('flag').textContent=flag[cur]?'⚑ Unflag':'⚑ Flag for review';pal();};
+$('submit').onclick=function(){var un=0;for(var i=0;i<N;i++)if(ans[i]===undefined)un++;if(!un||confirm(un+' question(s) unanswered. Submit anyway?'))finish();};
+function group(rows,key){var g={};rows.forEach(function(r){var k=key(r);g[k]=g[k]||{ok:0,tot:0,sk:0};g[k].tot++;if(r.state==='ok')g[k].ok++;if(r.state==='sk')g[k].sk++;});return g;}
+function bars(g,labelf){var h='';Object.keys(g).forEach(function(k){var v=g[k],pc=Math.round(100*v.ok/v.tot);h+='<div class="row"><span class="lab">'+esc(labelf?labelf(k):k)+'</span><span class="bar"><i style="width:'+pc+'%;background:'+(pc>=70?'var(--green)':pc>=40?'var(--acc)':'var(--warm)')+'"></i></span><span class="stat">'+pc+'% ('+v.ok+'/'+v.tot+')</span></div>';});return h;}
+function finish(){
+  tick();done=true;
+  var rows=Q.map(function(q,i){var st=ans[i]===undefined?'sk':(ans[i]===q.answer?'ok':'no');return {i:i,q:q,state:st,secs:secs[i],flag:!!flag[i]};});
+  var ok=rows.filter(function(r){return r.state==='ok';}).length, no=rows.filter(function(r){return r.state==='no';}).length, sk=N-ok-no;
+  var total=(Date.now()-t0)/1000;
+  // persist progress per subtopic (try/catch: storage may be blocked)
+  try{var P=JSON.parse(localStorage.getItem('bamat207.progress')||'{}');rows.forEach(function(r){if(r.state==='sk')return;var s=r.q.subtopic;P[s]=P[s]||{ok:0,total:0};P[s].total++;if(r.state==='ok')P[s].ok++;});localStorage.setItem('bamat207.progress',JSON.stringify(P));}catch(e){}
+  try{if(window.hubRecord)hubRecord({secs:Math.round(total),rows:rows.map(function(r){return [TITLES[r.q.subtopic]||r.q.subtopic,r.q.bloom,r.state==='ok'?1:(r.state==='no'?0:-1)];})});}catch(e){}
+  var slow=rows.slice().sort(function(a,b){return b.secs-a.secs;}).slice(0,3);
+  var h='<h2>Results</h2><div class="card"><div class="row"><b style="font-size:1.6rem">'+ok+' / '+N+'</b><span class="stat good">'+Math.round(100*ok/N)+'% correct</span><span class="stat bad">'+no+' wrong</span><span class="stat">'+sk+' skipped</span></div></div>';
+  h+='<div class="card"><h3 style="margin-top:0">By topic</h3>'+bars(group(rows,function(r){return r.q.topic;}),function(k){return TITLES[k]||k;})+'</div>';
+  h+='<div class="card"><h3 style="margin-top:0">By module (spot weak modules)</h3>'+bars(group(rows,function(r){return r.q.module;}),function(k){return 'Module '+k;})+'</div>';
+  h+='<div class="card"><h3 style="margin-top:0">By Bloom level</h3>'+bars(group(rows,function(r){return r.q.bloom||'n/a';}))+'</div>';
+  h+='<div class="card"><h3 style="margin-top:0">Time</h3><p>Total '+fmt(total)+' &middot; average per question '+fmt(total/N)+'</p><p class="meta">Slowest: '+slow.map(function(r){return 'Q'+(r.i+1)+' ('+fmt(r.secs)+')';}).join(', ')+'</p></div>';
+  h+='<h3>Review</h3><div class="actions" id="flt">'+['all','correct','wrong','skipped','flagged'].map(function(f){return '<button class="btn ghost" data-f="'+f+'" type="button">'+f+'</button>';}).join('')+'</div><div id="rv"></div>';
+  h+='<div class="actions"><a class="btn" href="{{ url_for('quiz_setup') }}">New quiz</a><a class="btn ghost" href="{{ url_for('index') }}">Dashboard</a></div>';
+  $('run').hidden=true;$('res').hidden=false;$('res').innerHTML=h;
+  function list(f){var out='';rows.forEach(function(r){var m={all:1,correct:r.state==='ok',wrong:r.state==='no',skipped:r.state==='sk',flagged:r.flag}[f];if(!m)return;var q=r.q;
+    out+='<div class="rv '+r.state+'"><b>Q'+(r.i+1)+'.</b> '+esc(q.question)+(r.flag?' ⚑':'')+'<ul style="margin:6px 0">'+q.options.map(function(o,k){var s=(k===q.answer?' <b style="color:var(--green)">✓ correct</b>':'')+(ans[r.i]===k&&k!==q.answer?' <b style="color:var(--warm)">✗ your answer</b>':'')+(ans[r.i]===k&&k===q.answer?' (your answer)':'');return '<li>'+esc(o)+s+'</li>';}).join('')+'</ul>'+(q.explanation?'<div class="meta">'+esc(q.explanation)+'</div>':'')+'<div class="meta">'+esc(TITLES[q.subtopic]||q.subtopic)+' &middot; '+esc(q.bloom||'')+' &middot; '+fmt(r.secs)+'</div></div>';});
+    $('rv').innerHTML=out||'<p class="meta">Nothing in this view.</p>';}
+  Array.prototype.forEach.call($('flt').children,function(b){b.onclick=function(){list(b.dataset.f);};});list('all');
+  window.scrollTo(0,0);
+}
+show(0);
+})();
+</script>
+{% endif %}
+{% endblock %}

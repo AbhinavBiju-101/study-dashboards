@@ -1,0 +1,146 @@
+<h3 id="m5-stl-algorithms">3.6 Applying standard STL algorithms</h3>
+<p class="lead">Sorting, searching, counting and summing are needed so often that the library provides them once, for every container, as <b>free functions</b> that take an iterator range <c>[first, last)</c>. You supply <i>what</i> to do (often a lambda from Module 3, section 9) and the algorithm supplies the loop.</p>
+<div class="box def">
+<p>Declared in <c>&lt;algorithm&gt;</c> (and <c>&lt;numeric&gt;</c> for <c>accumulate</c>). Common ones:</p>
+<div class="tw"><table>
+<tr><th>Algorithm</th><th>Does</th><th>Returns</th></tr>
+<tr><td><c>sort(b, e)</c> / <c>sort(b, e, cmp)</c></td><td>sorts the range (random-access iterators)</td><td>nothing</td></tr>
+<tr><td><c>stable_sort(b, e, cmp)</c></td><td>sorts, equal elements keep their order</td><td>nothing</td></tr>
+<tr><td><c>find(b, e, x)</c> / <c>find_if(b, e, pred)</c></td><td>first match</td><td>iterator (<c>e</c> if none)</td></tr>
+<tr><td><c>count(b, e, x)</c> / <c>count_if(b, e, pred)</c></td><td>how many match</td><td>a number</td></tr>
+<tr><td><c>min_element</c> / <c>max_element</c></td><td>smallest / largest</td><td>iterator</td></tr>
+<tr><td><c>accumulate(b, e, init)</c></td><td>sum (or fold) starting from <c>init</c></td><td>the total</td></tr>
+<tr><td><c>reverse(b, e)</c></td><td>reverses in place</td><td>nothing</td></tr>
+<tr><td><c>transform(b, e, out, f)</c></td><td>applies <c>f</c> to each element</td><td>iterator past the output</td></tr>
+<tr><td><c>for_each(b, e, f)</c></td><td>calls <c>f</c> on each element</td><td>the function</td></tr>
+<tr><td><c>binary_search(b, e, x)</c></td><td>is <c>x</c> in this <b>sorted</b> range?</td><td>bool</td></tr>
+<tr><td><c>unique(b, e)</c></td><td>moves adjacent duplicates to the end</td><td>new logical end</td></tr>
+<tr><td><c>remove_if(b, e, pred)</c></td><td>moves non-matching elements to the front</td><td>new logical end</td></tr>
+</table></div>
+<p><c>unique</c> and <c>remove_if</c> do not shrink the container; follow them with <c>erase(newEnd, end)</c> (the <b>erase-remove idiom</b>).</p>
+</div>
+<figure class="fig"><!--svg:algo_examples--><figcaption><b>What to notice:</b> each row is one algorithm acting on a small range. The lambdas such as <c>x*x</c>, <c>x&gt;30</c> and "even" are the only parts you write.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <numeric>
+#include <string>
+using namespace std;
+
+struct Certificate { string name; int year; };
+
+int main() {
+    vector<int> v = {5, 3, 8, 1, 9, 3, 7};
+    sort(v.begin(), v.end());
+    for (int x : v) cout << x << " ";
+    cout << "\n";
+    cout << binary_search(v.begin(), v.end(), 7) << "\n";          // needs sorted data
+
+    v.erase(unique(v.begin(), v.end()), v.end());                  // drop adjacent duplicates
+    cout << v.size() << " " << accumulate(v.begin(), v.end(), 0) << "\n";
+    cout << *max_element(v.begin(), v.end()) << " " << *min_element(v.begin(), v.end()) << "\n";
+    cout << count_if(v.begin(), v.end(), [](int x) { return x % 2 == 1; }) << "\n";
+    auto it = find(v.begin(), v.end(), 8);
+    cout << (it - v.begin()) << "\n";                              // index of 8
+
+    reverse(v.begin(), v.end());
+    transform(v.begin(), v.end(), v.begin(), [](int x) { return x * x; });
+    for (int x : v) cout << x << " ";
+    cout << "\n";
+    v.erase(remove_if(v.begin(), v.end(), [](int x) { return x > 30; }), v.end());   // erase-remove idiom
+    for (int x : v) cout << x << " ";
+    cout << "\n";
+
+    vector<Certificate> certs = {{"Asha", 2023}, {"Ravi", 2021}, {"Meena", 2023}, {"Kiran", 2022}};
+    stable_sort(certs.begin(), certs.end(),
+                [](const Certificate &a, const Certificate &b) { return a.year < b.year; });
+    for (const auto &c : certs) cout << c.name << ":" << c.year << " ";
+    cout << "\n";
+    int in2023 = count_if(certs.begin(), certs.end(), [](const Certificate &c) { return c.year == 2023; });
+    auto found = find_if(certs.begin(), certs.end(), [](const Certificate &c) { return c.name == "Kiran"; });
+    cout << in2023 << " " << (found != certs.end() ? found->year : -1) << "\n";
+}
+</pre>
+<pre class="out">
+1 3 3 5 7 8 9 
+1
+6 33
+9 1
+5
+4
+81 64 49 25 9 1 
+25 9 1 
+Ravi:2021 Kiran:2022 Asha:2023 Meena:2023 
+2 2022
+</pre>
+<p><b>Check:</b> after sorting and removing the duplicate 3 the vector is 1 3 5 7 8 9 (sum 33, max 9, min 1, five odd numbers, the 8 at index 4). Reversed and squared it is 81 64 49 25 9 1; removing everything above 30 leaves 25 9 1. The certificates are sorted by year with <c>stable_sort</c> so Asha stays ahead of Meena; <c>find_if</c> located Kiran by name. Algorithms never knew they were working on structures: the lambda told them how to compare and test.</p>
+</div>
+<h4>Putting it together: templates + STL (the lab 15 pattern)</h4>
+<p>A <b>class template</b> for a certificate whose category type varies, a <b>function template</b> comparing two of them, and a <b>vector</b> traversed with <b>iterators</b>:</p>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+template <typename T>                                       // T = type of the achievement detail
+class Certificate {
+    string recipient, id;
+    T category;
+    int year;
+public:
+    Certificate(string r, string i, T c, int y) : recipient(r), id(i), category(c), year(y) {}
+    void display() const { cout << id << " " << recipient << " [" << category << "] " << year << "\n"; }
+    bool verifyYear(int y) const { return year == y; }
+    int getYear() const { return year; }
+    string getName() const { return recipient; }
+};
+
+template <typename T>                                       // function template: earlier year, then name
+const Certificate<T> &earlier(const Certificate<T> &a, const Certificate<T> &b) {
+    if (a.getYear() != b.getYear()) return a.getYear() < b.getYear() ? a : b;
+    return a.getName() < b.getName() ? a : b;
+}
+
+int main() {
+    vector<Certificate<string>> v;
+    v.push_back(Certificate<string>("Asha", "C101", "CSE", 2023));
+    v.push_back(Certificate<string>("Ravi", "C102", "Basketball", 2021));
+    v.push_back(Certificate<string>("Meena", "C103", "Blood Donation", 2023));
+
+    for (vector<Certificate<string>>::const_iterator it = v.begin(); it != v.end(); ++it)
+        it->display();                                      // display all with an iterator
+    cout << "issued in 2023:\n";
+    for (auto it = v.begin(); it != v.end(); ++it)
+        if (it->verifyYear(2023)) it->display();            // search by year
+    earlier(v[0], v[1]).display();
+    earlier(v[0], v[2]).display();
+
+    Certificate<int> lvl("Kiran", "C104", 3, 2022);          // the same template with T = int
+    lvl.display();
+}
+</pre>
+<pre class="out">
+C101 Asha [CSE] 2023
+C102 Ravi [Basketball] 2021
+C103 Meena [Blood Donation] 2023
+issued in 2023:
+C101 Asha [CSE] 2023
+C103 Meena [Blood Donation] 2023
+C102 Ravi [Basketball] 2021
+C101 Asha [CSE] 2023
+C104 Kiran [3] 2022
+</pre>
+<p><b>Check:</b> <c>earlier(v[0], v[1])</c> picks Ravi (2021 &lt; 2023). For <c>v[0]</c> and <c>v[2]</c> the years tie, so the names decide: "Asha" &lt; "Meena". The one class template serves both <c>string</c> and <c>int</c> categories, and the template function deduced <c>T = string</c> from its arguments.</p>
+</div>
+<div class="box mis">
+<p><b>"Algorithms are member functions like <c>v.sort()</c>."</b> Except for a few list members, they are free functions taking iterators: <c>sort(v.begin(), v.end())</c>.</p>
+<p><b>"<c>remove_if</c> removes elements."</b> It only rearranges them and returns the new end; the container's size is unchanged until you <c>erase</c> the tail.</p>
+<p><b>"<c>binary_search</c> and <c>unique</c> work on any data."</b> <c>binary_search</c> needs a <i>sorted</i> range; <c>unique</c> removes only <i>adjacent</i> duplicates, so sort first.</p>
+<p><b><c>accumulate(b, e, 0)</c> on doubles.</b> The <c>0</c> is an <c>int</c>, so every partial sum is truncated to <c>int</c>. Write <c>0.0</c>.</p>
+<p><b>"<c>max_element</c> returns the maximum value."</b> It returns an <i>iterator</i>; write <c>*max_element(...)</c> for the value.</p>
+</div>
+<p class="fwd">That completes Module 5. The checklist below ties it together.</p>

@@ -1,0 +1,149 @@
+<h2 id="m4-xrd">3. Powder X-ray diffraction (XRD)</h2>
+<p class="lead">UV–Vis tells you what colour a nanoparticle is. It cannot tell you whether it is the right <em>crystal</em>, in the right <em>phase</em>, with a size of 5 nm or 50 nm. XRD can. It is the standard technique for identifying a crystalline solid, and its “fingerprint” pattern is the first thing checked after a ZnO, Ag or Cu₂O preparation.</p>
+
+<h3 id="m4-xrd-principle">3.1 Principle: crystals, planes and Bragg’s law</h3>
+<h4>Crystals as stacks of planes</h4>
+<p>A crystal is a pattern of atoms repeated in three dimensions: the repeating box is the <strong>unit cell</strong> (cubic cell of edge a, for example). Through the atoms you can draw sets of parallel, equally spaced <strong>lattice planes</strong>, named by <strong>Miller indices (hkl)</strong>, the reciprocals of the fractions of the cell edges that a plane cuts. The perpendicular spacing between neighbouring planes is the <strong>d-spacing</strong>. For a cubic cell:</p>
+<div class="eq">d<sub>hkl</sub> = a/√(h² + k² + l²)</div>
+<p>(Hexagonal cells, e.g. ZnO, use 1/d² = (4/3)(h² + hk + k²)/a² + l²/c².) Different planes have different d: wider spacing for low indices.</p>
+<h4>Bragg’s law</h4>
+<p>X-rays are scattered by each atom’s electrons. Waves scattered from different atoms re-combine; in almost all directions they cancel, but in a few they <em>add</em> (constructive interference). Think of each plane as a mirror that reflects a little of the beam:</p>
+<figure>
+<svg viewBox="0 0 700 280" role="img" aria-label="Bragg diffraction from two lattice planes">
+<defs><marker id="g1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d79a00"/></marker><marker id="g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<g fill="#1f6f6b"><circle cx="90" cy="110" r="7"/><circle cx="170" cy="110" r="7"/><circle cx="250" cy="110" r="7"/><circle cx="330" cy="110" r="7"/><circle cx="410" cy="110" r="7"/><circle cx="490" cy="110" r="7"/><circle cx="570" cy="110" r="7"/>
+<circle cx="90" cy="180" r="7"/><circle cx="170" cy="180" r="7"/><circle cx="250" cy="180" r="7"/><circle cx="330" cy="180" r="7"/><circle cx="410" cy="180" r="7"/><circle cx="490" cy="180" r="7"/><circle cx="570" cy="180" r="7"/></g>
+<line x1="60" y1="110" x2="610" y2="110" stroke="#1f6f6b" stroke-dasharray="4 4"/><line x1="60" y1="180" x2="610" y2="180" stroke="#1f6f6b" stroke-dasharray="4 4"/>
+<path d="M90,25 L211,110 L332,25" stroke="#d79a00" stroke-width="3.5" fill="none" marker-end="url(#g1)"/>
+<path d="M79,25 L300,180 L521,25" stroke="#d79a00" stroke-width="3.5" fill="none" marker-end="url(#g1)" stroke-dasharray="9 5"/>
+<line x1="610" y1="110" x2="610" y2="180" stroke="#555" stroke-width="1.5" marker-start="url(#g2)" marker-end="url(#g2)"/><text x="620" y="150" font-size="14" font-weight="700">d</text>
+<text x="236" y="102" font-size="13" font-weight="700" fill="#b3261e">θ</text><text x="326" y="172" font-size="13" font-weight="700" fill="#b3261e">θ</text>
+<text x="40" y="16" font-size="12" font-weight="700">incoming X-rays (λ)</text><text x="400" y="16" font-size="12" font-weight="700">diffracted beams</text><text x="600" y="100" font-size="11" fill="#1f6f6b">plane 1</text><text x="600" y="198" font-size="11" fill="#1f6f6b">plane 2</text>
+<text x="350" y="228" text-anchor="middle" font-size="14" font-weight="700">The lower ray travels an extra 2 d sin θ.</text>
+<text x="350" y="250" text-anchor="middle" font-size="14" fill="#b3261e" font-weight="700">Constructive interference when 2 d sin θ = n λ  (Bragg’s law)</text>
+</svg>
+<figcaption>θ is the angle between the beam and the <em>plane</em> (not the normal). The detector sits at 2θ from the original beam direction.</figcaption></figure>
+<div class="box def"><p><strong>Bragg’s law: nλ = 2d sin θ.</strong> A strong diffracted beam appears only when the extra path of the ray reflecting from the deeper plane, 2d sin θ, is a whole number n of wavelengths. Higher orders (n = 2, 3 …) from (hkl) are indexed as the (2h 2k 2l) planes, so one usually writes n = 1.</p></div>
+<h4>Derivation</h4>
+<p>Two parallel rays hit adjacent planes a distance d apart at glancing angle θ. The ray reaching the lower plane travels an extra distance d sin θ on the way in and d sin θ on the way out: 2d sin θ in all. If that equals nλ the waves emerge in phase and reinforce; otherwise they partly or completely cancel (and the summed effect of millions of planes cancels any non-Bragg angle).</p>
+<div class="box ex"><p><strong>Predict a peak.</strong> Silver is face-centred cubic with a = 0.4086 nm. The (111) planes: d = 0.4086/√3 = 0.2359 nm. For Cu Kα (λ = 0.15406 nm): sin θ = λ/2d = 0.15406/(2 × 0.2359) = 0.3265, so θ = 19.06°, <strong>2θ = 38.1°</strong>. This is the strongest line in every silver XRD pattern.</p>
+<p><strong>The wavelength limit.</strong> sin θ cannot exceed 1, so diffraction needs λ ≤ 2d. For Cu Kα, planes spaced closer than 0.077 nm cannot be detected; for visible light (500 nm) no planes (d ≈ 0.2 nm) give any diffraction angle. That is why X-rays are used.</p></div>
+<p><strong>Why a powder?</strong> A single crystal diffracts only when rotated into exactly the right orientation. A fine powder contains millions of tiny crystallites pointing in all directions, so for <em>every</em> set of planes some crystallites are automatically at the Bragg angle; the powder thus records all reflections in a single scan (the diffracted rays form cones, the “Debye–Scherrer rings”, of which the diffractometer measures a slice).</p>
+<div class="box mis"><p><strong>“θ is the angle to the surface normal.”</strong> It is measured from the <em>planes</em>; the plane normal is at 90° − θ. <strong>“The pattern is plotted against θ.”</strong> Patterns are plotted against 2θ, the angle between the incident beam’s extension and the diffracted beam. <strong>“X-rays are reflected like light off a mirror at any angle.”</strong> Only at the Bragg angles; elsewhere the waves cancel.</p></div>
+
+<h3 id="m4-xrd-instrument">3.2 Instrumentation: X-ray source, goniometer, detector</h3>
+<h4>Producing X-rays</h4>
+<p>In an <strong>X-ray tube</strong> a heated filament (cathode) emits electrons, which are accelerated by 30–50 kV and strike a water-cooled metal anode (copper, usually). Only about 1 % of the energy becomes X-rays; the rest is heat. Two kinds of radiation come out:</p>
+<ul><li><strong>Continuous (bremsstrahlung) radiation:</strong> electrons decelerating in the target, with a sharp short-wavelength limit λ<sub>min</sub> = hc/eV = 1240/V (nm, V in volts). At 40 kV: 1240/40 000 = <strong>0.031 nm</strong>.</li>
+<li><strong>Characteristic lines:</strong> an incoming electron ejects a K-shell electron from a Cu atom; an electron falls in from the L shell (<strong>Kα</strong>, 0.15406 nm for Kα₁, 0.15444 nm for Kα₂) or the M shell (<strong>Kβ</strong>, 0.1392 nm), emitting a photon of exactly the energy difference. Their wavelengths depend only on the anode element (Moseley: √ν ∝ (Z − 1)).</li></ul>
+<div class="tbl"><table><tr><th>Anode</th><th>Kα (nm)</th><th>Use</th></tr>
+<tr><td>Cu</td><td>0.1542 (0.15406)</td><td>routine; best compromise of intensity and resolution</td></tr>
+<tr><td>Mo</td><td>0.0711</td><td>single-crystal work, short λ, many reflections</td></tr>
+<tr><td>Co</td><td>0.1790</td><td>iron-containing samples (Cu radiation would make Fe fluoresce)</td></tr></table></div>
+<p>A <strong>Ni foil filter</strong> absorbs Kβ and most continuous radiation while passing Cu Kα (the Ni K absorption edge, 0.1488 nm, lies between Kβ and Kα). The result is nearly monochromatic Cu Kα.</p>
+<h4>The diffractometer</h4>
+<figure>
+<svg viewBox="0 0 700 300" role="img" aria-label="Bragg-Brentano theta-two theta powder diffractometer geometry">
+<defs><marker id="x1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d79a00"/></marker></defs>
+<path d="M90,230 A260,260 0 0 1 610,230" fill="none" stroke="#bbb" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="320" y="222" width="60" height="12" fill="#8a8a8a" stroke="#333"/><text x="350" y="252" text-anchor="middle" font-size="12" font-weight="700">powder sample (flat)</text>
+<rect x="110" y="106" width="60" height="36" rx="6" fill="#b3261e" opacity=".85" transform="rotate(-38 140 124)"/><text x="140" y="92" text-anchor="middle" font-size="12" font-weight="700">X-ray tube</text><text x="140" y="78" text-anchor="middle" font-size="11">+ Ni filter, slits</text>
+<rect x="540" y="106" width="60" height="36" rx="6" fill="#2a5fd0" opacity=".85" transform="rotate(38 570 124)"/><text x="570" y="92" text-anchor="middle" font-size="12" font-weight="700">detector</text><text x="570" y="78" text-anchor="middle" font-size="11">+ receiving slit</text>
+<path d="M165,150 L345,222" stroke="#d79a00" stroke-width="3.5" fill="none" marker-end="url(#x1)"/><path d="M355,222 L535,150" stroke="#d79a00" stroke-width="3.5" fill="none" marker-end="url(#x1)"/>
+<path d="M300,222 H345" stroke="#555" stroke-width="1"/><text x="296" y="213" font-size="13" font-weight="700" fill="#b3261e">θ</text><text x="402" y="213" font-size="13" font-weight="700" fill="#b3261e">θ</text>
+<path d="M290,210 Q300,185 335,178" stroke="#b3261e" stroke-width="1.5" fill="none"/><text x="350" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#b3261e">2θ</text>
+<text x="350" y="285" text-anchor="middle" font-size="12" fill="#555">Tube and detector each move by θ (or the sample turns by θ and the detector by 2θ), keeping the geometry symmetric.</text>
+</svg>
+<figcaption>θ–2θ (Bragg–Brentano) geometry: only crystallites whose planes are parallel to the sample surface can reflect into the detector at any moment.</figcaption></figure>
+<table class="tbl"><tr><th>Part</th><th>Role</th></tr>
+<tr><td>X-ray tube + filter/monochromator</td><td>provides Cu Kα</td></tr>
+<tr><td>Divergence and Soller slits</td><td>define the beam shape and cut axial divergence (sharper peaks)</td></tr>
+<tr><td>Sample stage</td><td>holds a flat powder layer (spinning to improve statistics)</td></tr>
+<tr><td>Goniometer</td><td>precisely moves tube and detector, step 0.01–0.05° in 2θ</td></tr>
+<tr><td>Detector</td><td>scintillation counter, proportional counter, or fast strip/pixel semiconductor detector</td></tr>
+<tr><td>Computer</td><td>plots intensity vs 2θ and compares to a database</td></tr></table>
+<p><strong>Typical measurement:</strong> scan 2θ = 10–80° at 0.02° steps, 1 s per step. <strong>Sample preparation:</strong> grind to a fine powder (&lt; 10 µm) so that crystallites are numerous and randomly oriented; pack into a holder with a flat, smooth surface at the correct height (a raised or sunken surface shifts all peaks). <strong>Safety:</strong> X-rays ionise; instruments are lead-shielded and interlocked.</p>
+<div class="box mis"><p><strong>“The filter makes the beam monochromatic.”</strong> It removes Kβ and much of the continuum but still passes Kα₁ and Kα₂ (hence slight splitting of peaks at high angle). A crystal monochromator gives purer radiation. <strong>“More power always sharpens peaks.”</strong> It raises intensity, not resolution; the width is set by slits and the sample.</p></div>
+
+<h3 id="m4-xrd-pattern">3.3 Reading a powder pattern <span class="pill">extra</span></h3>
+<figure>{% include "m4/fig_xrd_ag.svg" %}<figcaption>Silver nanoparticles: four sharp lines at 38.1°, 44.3°, 64.4° and 77.4°, assigned to (111), (200), (220) and (311) of the face-centred cubic lattice.</figcaption></figure>
+<p>A pattern carries three kinds of information:</p>
+<div class="tbl"><table><tr><th>Feature</th><th>Tells you</th><th>Through</th></tr>
+<tr><td><strong>Peak position</strong> (2θ)</td><td>d-spacings → unit-cell size and symmetry, <em>which phase</em></td><td>Bragg’s law</td></tr>
+<tr><td><strong>Peak intensity</strong></td><td>which atoms sit where in the cell; preferred orientation; phase amounts</td><td>structure factor</td></tr>
+<tr><td><strong>Peak width</strong> (FWHM β)</td><td>crystallite size and microstrain</td><td>Scherrer, Williamson–Hall (3.4, 3.6)</td></tr>
+<tr><td><strong>Background / broad hump</strong></td><td>amorphous content (glass, poorly ordered material)</td><td>diffuse scattering</td></tr></table></div>
+<p><strong>Phase identification.</strong> Each crystalline substance has a unique pattern (like a fingerprint). You compare the measured d-values and intensities with the ICDD/JCPDS database (“PDF cards”) of reference patterns. Two phases, if present, give a superposition.</p>
+<div class="tbl"><table><tr><th>Hexagonal ZnO (wurtzite; a = 0.3250, c = 0.5207 nm)</th><th>(hkl)</th><th>d (nm)</th><th>2θ (Cu Kα)</th><th>Rel. intensity (≈)</th></tr>
+<tr><td></td><td>(100)</td><td>0.2815</td><td>31.8°</td><td>57</td></tr><tr><td></td><td>(002)</td><td>0.2604</td><td>34.4°</td><td>44</td></tr><tr><td></td><td>(101)</td><td>0.2476</td><td>36.3°</td><td>100</td></tr><tr><td></td><td>(102)</td><td>0.1911</td><td>47.5°</td><td>23</td></tr><tr><td></td><td>(110)</td><td>0.1625</td><td>56.6°</td><td>32</td></tr></table></div>
+<p>The triplet at 31.8°, 34.4°, 36.3° is the signature of wurtzite ZnO. Other examples worth knowing from your lab list: <strong>Cu₂O</strong> (cubic, a = 0.4270 nm) lines at 29.6°, 36.4°, 42.3°, 61.4°; <strong>TiO₂ anatase</strong> main line at 25.3° (101) vs <strong>rutile</strong> at 27.4° (110), so the two are easily distinguished even in a mixture; <strong>hydroxyapatite</strong> (poorly crystalline) gives broad peaks near 32°.</p>
+<div class="box ex"><p><strong>Is it pure?</strong> A ZnO preparation shows the five lines above and nothing else: single-phase wurtzite. A second sample shows extra lines at 38.1° and 44.3°: these match Ag (111) and (200), so silver impurity (or a Ag-containing contaminant) is present. A broad hump around 20–30° with no sharp peaks would mean an amorphous product (e.g. silica gel before calcination).</p></div>
+<div class="box mis"><p><strong>“A pattern without sharp peaks means the sample isn’t there.”</strong> It means the sample is not <em>crystalline enough</em>: amorphous solids and very small (&lt; 2 nm) crystallites give broad humps. <strong>“All peaks of a phase have the same height in every sample.”</strong> Positions are fixed; relative heights shift if the powder is not randomly oriented (plate-like and needle-like crystals).</p></div>
+
+<h3 id="m4-xrd-size">3.4 Crystallite size: the Scherrer equation, and numericals</h3>
+<p>A perfect infinite crystal gives infinitely sharp Bragg peaks. A <em>small</em> crystal has too few planes to cancel the X-rays at angles slightly away from the Bragg angle, so the peak broadens. The smaller the crystal, the wider the peak.</p>
+<figure>{% include "m4/fig_xrd_size.svg" %}<figcaption>The same (111) reflection for crystallites of 50, 15 and 5 nm. Widths calculated from the Scherrer equation (K = 0.9, Cu Kα).</figcaption></figure>
+<div class="box def"><p><strong>Scherrer equation:</strong> <strong>D = Kλ / (β cos θ)</strong>. D is the mean crystallite size (nm) along the direction perpendicular to the diffracting planes; K ≈ 0.9 is a shape factor; λ the X-ray wavelength; <strong>β the peak full width at half maximum (FWHM) in <em>radians</em></strong> (2θ-width, instrumental broadening removed); θ the Bragg angle (<em>half</em> of the peak position 2θ).</p></div>
+<h4>Using it correctly, step by step</h4>
+<ol><li>Read the peak position 2θ and its FWHM β<sub>obs</sub> (in degrees of 2θ) from a peak fit.</li>
+<li><strong>Correct for the instrument:</strong> measure a large-crystal standard (LaB₆ or Si) to get β<sub>inst</sub>; then β = √(β<sub>obs</sub>² − β<sub>inst</sub>²) (Gaussian approximation).</li>
+<li><strong>Convert to radians</strong> (× π/180).</li>
+<li>Use θ = (2θ)/2 in cos θ. Use the right λ (Cu Kα: 0.15406 nm).</li>
+<li>Apply D = 0.9λ/(β cos θ).</li></ol>
+<div class="box ex"><p><strong>Silver nanoparticles.</strong> 2θ = 38.2°, β = 0.50° = 0.00873 rad, θ = 19.1°, cos θ = 0.945: D = 0.9 × 0.15406/(0.00873 × 0.945) = 0.1387/0.008246 = <strong>16.8 nm</strong>.</p>
+<p><strong>ZnO with instrument correction.</strong> (101) at 2θ = 36.25°, observed FWHM 0.45°, instrument 0.10°: β = √(0.45² − 0.10²) = √(0.2025 − 0.0100) = 0.4387° = 0.007658 rad; cos(18.125°) = 0.9504: D = 0.9 × 0.15406/(0.007658 × 0.9504) = 0.13865/0.007278 = <strong>19.1 nm</strong>. Skipping the correction (β = 0.45° = 0.007854 rad) would give 18.6 nm: a 2.5 % error here, much larger for sharp peaks.</p>
+<p><strong>Size ↔ width.</strong> At 2θ = 38.2°: β = 0.2° → <strong>42 nm</strong>; 0.5° → <strong>16.8 nm</strong>; 1.0° → <strong>8.4 nm</strong>; 2.0° → <strong>4.2 nm</strong>. D ∝ 1/β: halving the width doubles the size.</p>
+<p><strong>The reverse problem.</strong> What FWHM do 10 nm Ag crystallites give for the (200) peak at 2θ = 44.3°? β = 0.9 × 0.15406/(10 × cos 22.15°) = 0.13865/(10 × 0.9261) = 0.01497 rad = <strong>0.86°</strong>.</p></div>
+<h4>What the answer means, and its limits</h4>
+<ul><li>D is the size of the <em>coherently diffracting domain</em> (crystallite), not necessarily the particle. A particle made of several crystallites (polycrystalline) will give a Scherrer size smaller than its TEM size; for single-crystal particles they agree.</li>
+<li>Reliable from about 2 to ~100 nm. Above ~100–200 nm, peak width is dominated by the instrument and the method fails.</li>
+<li>K depends on shape and on how β is defined (0.89–1.0 range); the choice K = 0.9 is conventional, so quote “Scherrer size (K = 0.9)”.</li>
+<li>Strain also broadens peaks, and Scherrer assumes none (see 3.6); different (hkl) can give different D if crystals are not round.</li></ul>
+<div class="box mis"><p><strong>“Use β in degrees.”</strong> Radians! Using 0.5 instead of 0.00873 gives an answer 57 times too small. <strong>“Use the 2θ value in cos.”</strong> Use θ, half of 2θ. <strong>“Wider peaks mean a worse instrument.”</strong> They usually mean a smaller crystal, the very information you want (but check the instrument standard first).</p></div>
+
+<h3 id="m4-xrd-indexing">3.5 Indexing cubic patterns and lattice parameter <span class="pill">extra</span></h3>
+<p>Given only a list of 2θ values, can you work out the crystal type? For a cubic lattice, combine Bragg’s law with d = a/√N (N = h² + k² + l²):</p>
+<div class="eq">sin²θ = (λ²/4a²) · (h² + k² + l²) = (λ²/4a²) · N</div>
+<p>So sin²θ values are in the ratio of the integers N; the pattern of ratios reveals the lattice type because <strong>selection rules</strong> remove some reflections:</p>
+<div class="tbl"><table><tr><th>Lattice</th><th>Allowed (hkl)</th><th>Sequence of N</th><th>sin²θ ratios</th></tr>
+<tr><td>Simple cubic</td><td>all</td><td>1, 2, 3, 4, 5, 6, 8, 9</td><td>1 : 2 : 3 : 4 : 5 : 6 : 8</td></tr>
+<tr><td>Body-centred (BCC)</td><td>h + k + l even</td><td>2, 4, 6, 8, 10, 12</td><td>1 : 2 : 3 : 4 : 5 : 6</td></tr>
+<tr><td>Face-centred (FCC)</td><td>h, k, l all odd or all even</td><td>3, 4, 8, 11, 12, 16</td><td>3 : 4 : 8 : 11 : 12 : 16</td></tr>
+<tr><td>Diamond cubic (Si)</td><td>FCC rules + extra: h + k + l ≠ 4n + 2</td><td>3, 8, 11, 16</td><td>3 : 8 : 11 : 16</td></tr></table></div>
+<div class="box ex"><p><strong>Index silver.</strong> Peaks at 2θ = 38.12°, 44.30°, 64.45°, 77.40°. sin²θ: 0.1066, 0.1422, 0.2844, 0.3909. Divide all by 0.1066 × (1/3) = 0.03555: 3.00, 4.00, 8.00, 11.00. The sequence <strong>3 : 4 : 8 : 11</strong> is FCC, so the peaks are (111), (200), (220), (311).</p>
+<p><strong>Lattice parameter.</strong> a = λ√N/(2 sin θ). From (111): a = 0.15406 × √3/(2 × 0.3265) = <strong>0.4086 nm</strong> ✓. (Use high-angle peaks for the most accurate a, since an error in 2θ matters less there.)</p>
+<p><strong>Check by prediction.</strong> For α-iron (BCC, a = 0.2866 nm): lines at 44.7° (110), 65.0° (200), 82.4° (211): sin²θ in ratio 2 : 4 : 6 ✓.</p></div>
+<p><strong>Lattice parameter and composition.</strong> If a different atom replaces some atoms (doping, alloying), the cell expands or shrinks and every peak shifts: <strong>Vegard’s law</strong> says that a varies roughly linearly with composition. A shift of the ZnO (101) peak after Al-doping, for instance, reveals that Al has entered the lattice rather than sitting as a separate phase.</p>
+<div class="box mis"><p><strong>“The first peak is always (100).”</strong> In FCC and BCC the first allowed lines are (111) and (110): (100) is forbidden by the centring. <strong>“Absence of a peak means the planes don’t exist.”</strong> The planes exist; the waves from them cancel exactly (a systematic absence).</p></div>
+
+<h3 id="m4-xrd-wh">3.6 Strain broadening and the Williamson–Hall plot <span class="pill">extra</span></h3>
+<p>Peaks also broaden when the lattice is non-uniformly stretched or compressed (<strong>microstrain</strong> ε, from defects, dislocations, doping). Size broadening goes as 1/cos θ; strain broadening goes as tan θ. The two have different angle dependence, so they can be separated using several peaks:</p>
+<div class="eq">β cos θ = Kλ/D + 4ε sin θ &nbsp;&nbsp; (plot β cos θ against sin θ)</div>
+<p>A straight line: <strong>intercept = Kλ/D</strong> (size), <strong>slope = 4ε</strong> (strain).</p>
+<div class="tbl"><table><tr><th>Peak (Ag)</th><th>2θ</th><th>sin θ</th><th>β (rad)</th><th>β cos θ</th></tr>
+<tr><td>(111)</td><td>38.12°</td><td>0.3266</td><td>0.01010</td><td>0.009545</td></tr>
+<tr><td>(220)</td><td>64.45°</td><td>0.5332</td><td>0.01324</td><td>0.011199</td></tr>
+<tr><td>(311)</td><td>77.40°</td><td>0.6252</td><td>0.01529</td><td>0.011935</td></tr></table></div>
+<div class="box ex"><p>Using the (111) and (311) points: slope = (0.011935 − 0.009545)/(0.6252 − 0.3266) = 0.00800 = 4ε → <strong>ε = 0.0020</strong> (0.20 %). Intercept = 0.009545 − 0.00800 × 0.3266 = 0.00693 = Kλ/D → D = 0.9 × 0.15406/0.00693 = <strong>20.0 nm</strong>.</p>
+<p>Applying Scherrer to the (311) peak alone would give D = 0.9λ/(β cos θ) = 0.13865/0.011935 = <strong>11.6 nm</strong>, which wrongly <em>attributes all the broadening to size</em>. The Williamson–Hall result is the more reliable when strain is significant.</p></div>
+<div class="box mis"><p><strong>“Broad peaks always mean small particles.”</strong> They can also mean strain or poor crystallinity; check by comparing peaks at low and high angle. If β cos θ is flat against sin θ, size dominates; if it rises, strain contributes.</p></div>
+
+<h3 id="m4-xrd-apps">3.7 Applications and limitations <span class="pill">extra</span></h3>
+<div class="tbl"><table><tr><th>Application</th><th>What XRD gives</th><th>Example</th></tr>
+<tr><td>Phase identification and purity</td><td>which crystalline phases are present</td><td>ZnO wurtzite vs Zn(OH)₂; anatase vs rutile TiO₂</td></tr>
+<tr><td>Crystallinity</td><td>sharp peaks vs broad hump</td><td>calcined vs uncalcined sol–gel product</td></tr>
+<tr><td>Crystallite size</td><td>Scherrer / Williamson–Hall</td><td>Ag NPs 17 nm; ZnO 19 nm</td></tr>
+<tr><td>Lattice parameters</td><td>peak positions</td><td>doping, solid solutions, thermal expansion</td></tr>
+<tr><td>Quantitative phase analysis</td><td>peak intensities, Rietveld refinement</td><td>% of each phase in a mixture</td></tr>
+<tr><td>Battery and energy materials</td><td>structural change during cycling</td><td>LiFePO₄ ⇌ FePO₄ (Module 2): two-phase reaction visible as peaks growing and shrinking; layered cathode lattice expansion</td></tr>
+<tr><td>Thin films</td><td>orientation, texture (grazing incidence)</td><td>solar-cell absorbers, TiO₂ photoanodes</td></tr></table></div>
+<h4>Limitations</h4>
+<ul><li>Needs <strong>crystalline</strong> material; amorphous parts give only a diffuse hump.</li>
+<li><strong>Detection limit</strong> ≈ 1–5 wt % for a minor phase; very small crystals give broad, weak peaks.</li>
+<li><strong>Light atoms</strong> (H, Li) scatter X-rays weakly, so their positions are poorly determined (neutron diffraction is better).</li>
+<li><strong>Bulk-average</strong> technique: it can’t say where in the sample a phase is (use electron microscopy).</li>
+<li><strong>Peak overlap</strong> for complex materials; <strong>preferred orientation</strong> distorts intensities; <strong>sample height</strong> shifts positions.</li>
+<li>Scherrer size valid only up to ~100 nm and ignores strain.</li></ul>
+<div class="box ex"><p><strong>Putting UV–Vis and XRD together</strong> (a typical nanoparticle report): Au colloid, ruby red, UV–Vis plasmon at 521 nm → particles ≈ 15–20 nm spheres. XRD: four lines of a face-centred cubic metal; Scherrer on (111) gives 17 nm crystallites ⇒ single-crystal particles. The two measurements agree in size and confirm identity. In ZnO: UV–Vis edge gives E<sub>g</sub> = 3.30 eV; XRD gives wurtzite structure and D = 19 nm, which together say “crystalline wurtzite ZnO nanoparticles whose band gap is close to the bulk value”.</p></div>
+<div class="box mis"><p><strong>“XRD gives particle size.”</strong> It gives <em>crystallite</em> size; only microscopy gives particle size directly. <strong>“XRD can identify any substance.”</strong> Only crystalline ones that exist in the database (or whose structure you can solve).</p></div>
+<p class="fwd">Between them, absorption of light and diffraction of X-rays tell us what a material is made of electronically (UV–Vis) and structurally (XRD).</p>

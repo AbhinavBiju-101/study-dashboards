@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="hero"><div style="max-width:900px;margin:0 auto">
+  <h1>BACHY105 · Applied Chemistry</h1>
+  <p>Illustrated study notes built from the syllabus (v1.0, 78th Academic Council). L-T-P-C 3-0-2-4.</p>
+  <p><strong>Ready now:</strong> Module 2 · Energy devices. Other modules are listed so you can see the whole course; their notes come next.</p>
+</div></header>
+<main class="wrap">
+  <div class="howto"><strong>How to use:</strong> open a module card, then a topic, to see its subtopics with a one-line “what to expect”. Click a <em>title</em> to jump straight to that part of the notes; use the ▸ arrow to just expand. No quiz bank has been supplied yet, so the Quiz page is a placeholder.</div>
+  <div class="tools"><button class="btn" id="expAll">Expand all</button><button class="btn" id="colAll">Collapse all</button></div>
+  {% for m in modules %}
+  <details class="card {{ '' if m.built else 'off' }}" style="border-top-color:{{ m.color }}" {% if m.built %}open{% endif %}>
+    <summary class="mod-sum"><span class="chev">▸</span><h2>Module {{ m.n }} · {{ m.title }}</h2>
+      <span class="pill">{{ m.hours }} h</span>
+      {% if m.built %}<span class="pill ok">notes ready</span>{% else %}<span class="pill">notes not built yet</span>{% endif %}</summary>
+    <p class="t-sum" style="margin-left:0">{{ m.syllabus }}</p>
+    {% if m.built %}
+      <p><a class="btn" href="{{ url_for('module', n=m.n) }}">Open full Module {{ m.n }} notes</a></p>
+      {% for t in m.topics %}
+      <details class="topic">
+        <summary><span class="chev">▸</span><span><a class="t-title" href="{{ url_for('module', n=m.n) }}#{{ t.id }}">{{ t.title }}</a>
+          <span class="chip" data-prog="{{ t.id }}"></span></span></summary>
+        <div class="t-sum">{{ t.summary }}</div>
+        {% for s in t.subtopics %}
+        <div class="sub"><a href="{{ url_for('module', n=m.n) }}#{{ s.id }}"><strong>{{ s.title }}</strong></a>{% if s.extra %}<span class="chip">extra</span>{% endif %}
+          <div class="s-sum">{{ s.summary }}</div></div>
+        {% endfor %}
+      </details>
+      {% endfor %}
+    {% else %}
+      <p class="t-sum" style="margin-left:0"><a href="{{ url_for('module', n=m.n) }}">Open placeholder</a></p>
+    {% endif %}
+  </details>
+  {% endfor %}
+</main>
+<script>
+document.getElementById('expAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);
+document.getElementById('colAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);
+</script>
+{% endblock %}

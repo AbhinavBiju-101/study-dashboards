@@ -1,0 +1,241 @@
+<h2 id="m1-control">5. Control structures</h2>
+<p class="lead">Without control structures a program runs top to bottom once. Two ideas change that: <b>selection</b> (choose a path) and <b>iteration</b> (repeat). Every algorithm you will ever write is built from sequence, selection and iteration.</p>
+
+<h3 id="m1-control-cond">5.1 Conditional statements: if family</h3>
+<p class="lead">A decision is a question with a yes/no answer. In C there is no separate yes/no type (in classic C): <b>zero means false and any non-zero value means true</b>.</p>
+<div class="box def">
+<p>An <b>if statement</b> runs a statement or block only when its condition is non-zero. Forms:</p>
+<ul>
+<li><b>if</b>: <c>if (cond) stmt;</c></li>
+<li><b>if-else</b>: <c>if (cond) A; else B;</c> (exactly one of A, B runs)</li>
+<li><b>else-if ladder</b>: <c>if (c1) A; else if (c2) B; else if (c3) C; else D;</c> (the <i>first</i> true branch runs; the rest are skipped)</li>
+<li><b>nested if</b>: an if inside another if's block</li>
+<li><b>conditional operator</b>: <c>cond ? x : y</c> as an expression</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:if_flow--><figcaption><b>What to notice:</b> both branches of an if-else rejoin at the next statement. In the ladder the False arrows lead down to the next test, so order matters: test the most restrictive condition first.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    int marks = 72, year = 2100;
+    if (marks >= 90)      printf("Grade S\n");
+    else if (marks >= 80) printf("Grade A\n");
+    else if (marks >= 70) printf("Grade B\n");
+    else                  printf("Grade C or below\n");
+
+    if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)
+        printf("%d is a leap year\n", year);
+    else
+        printf("%d is not a leap year\n", year);
+
+    printf("%s\n", marks >= 40 ? "pass" : "fail");
+    return 0;
+}
+</pre>
+<pre class="out">
+Grade B
+2100 is not a leap year
+pass
+</pre>
+<p><b>Check:</b> 72 fails the first two tests but passes <c>&gt;= 70</c>. For 2100: divisible by 4 and by 100, but <i>not</i> by 400, so the left part (<c>year % 100 != 0</c>) is false and the right part is false: not a leap year. (2000 would be, since 2000 % 400 == 0.)</p>
+</div>
+<h4>The dangling else</h4>
+<p>An <c>else</c> always pairs with the <b>nearest unmatched</b> <c>if</c>, whatever the indentation suggests.</p>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    int a = 1, b = 0;
+    if (a)
+        if (b) printf("X\n");
+        else   printf("Y\n");     /* belongs to if (b) */
+    return 0;
+}
+</pre>
+<pre class="out">
+Y
+</pre>
+<p><c>a</c> is true so the inner <c>if (b)</c> is tested; <c>b</c> is false so its <c>else</c> runs. If you meant the <c>else</c> to belong to <c>if (a)</c>, put braces around the inner if. <b>Habit:</b> always use braces.</p>
+</div>
+<div class="box mis">
+<p><b>Stray semicolon:</b> <c>if (x &gt; 5);</c> is an if with an <i>empty</i> body; the next line runs unconditionally.</p>
+<p><b>Chained comparison:</b> <c>if (0 &lt; x &lt; 10)</c> is always true (see 3.2). Write <c>if (x &gt; 0 &amp;&amp; x &lt; 10)</c>.</p>
+<p><b>Assignment in a test:</b> <c>if (x = 0)</c> assigns and is then false. Use <c>==</c>.</p>
+</div>
+<p class="fwd">Next: when you are choosing among many fixed values of one variable, a <c>switch</c> reads better than a long ladder.</p>
+
+<h3 id="m1-control-switch">5.2 The switch statement</h3>
+<p class="lead">A switch is a multi-way branch, like a signpost: jump straight to the matching label.</p>
+<div class="box def">
+<p><c>switch (expr) { case c1: ... case c2: ... default: ... }</c> evaluates <c>expr</c> (must be an integer or character type), jumps to the <c>case</c> whose <b>constant</b> equals it, and runs <b>onward from there</b> until a <c>break</c> or the closing brace. If nothing matches, execution jumps to <c>default</c> (if present).</p>
+</div>
+<figure class="fig"><!--svg:switch_fall--><figcaption><b>What to notice:</b> the switch only <i>enters</i> at case 2. Without <c>break</c> it keeps going into every later block (fall-through); with <c>break</c> it leaves immediately.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    char op = '*'; int a = 6, b = 3;
+    switch (op) {
+        case '+': printf("%d\n", a + b); break;
+        case '-': printf("%d\n", a - b); break;
+        case '*': printf("%d\n", a * b); break;
+        case '/': printf("%d\n", a / b); break;
+        default:  printf("bad operator\n");
+    }
+    char ch = 'e';
+    switch (ch) {                       /* deliberate fall-through groups cases */
+        case 'a': case 'e': case 'i': case 'o': case 'u':
+            printf("vowel\n"); break;
+        default:
+            printf("consonant\n");
+    }
+    int x = 2;
+    switch (x) {                        /* no breaks: falls through */
+        case 1: puts("One");
+        case 2: puts("Two");
+        case 3: puts("Three");
+        default: puts("Other");
+    }
+    return 0;
+}
+</pre>
+<pre class="out">
+18
+vowel
+Two
+Three
+Other
+</pre>
+</div>
+<div class="tw"><table>
+<tr><th></th><th><c>switch</c></th><th><c>if-else if</c></th></tr>
+<tr><td>Tests</td><td>equality with integer/char constants only</td><td>any condition, ranges, floats, logic</td></tr>
+<tr><td>Use when</td><td>one variable, many discrete values (menus, operators)</td><td>ranges (<c>marks &gt;= 80</c>) or compound conditions</td></tr>
+</table></div>
+<div class="box mis">
+<p><b>"Cases can be ranges or strings."</b> <c>case 1..5:</c> and <c>case "abc":</c> are not valid C. Case labels must be integer constants, and no two may be equal.</p>
+<p><b>"Each case stops by itself."</b> Forgetting <c>break</c> is the most common switch bug. Fall-through is legal, sometimes useful (the vowel example), but should be deliberate and commented.</p>
+</div>
+<p class="fwd">Next: repetition. Loops are where you will meet the <c>break</c> and <c>continue</c> keywords again (5.4).</p>
+
+<h3 id="m1-control-loops">5.3 Looping statements: while, do-while, for</h3>
+<p class="lead">A loop repeats a block while a condition holds. Computers are good at repetition, so loops let a few lines process a million items.</p>
+<div class="box def">
+<div class="tw"><table>
+<tr><th>Loop</th><th>Syntax</th><th>Type</th><th>Minimum runs</th></tr>
+<tr><td><c>while</c></td><td><c>while (cond) body;</c></td><td>entry-controlled: tests <i>first</i></td><td>0</td></tr>
+<tr><td><c>do-while</c></td><td><c>do body; while (cond);</c></td><td>exit-controlled: tests <i>last</i></td><td>1</td></tr>
+<tr><td><c>for</c></td><td><c>for (init; cond; update) body;</c></td><td>entry-controlled; init, test and update in one line</td><td>0</td></tr>
+</table></div>
+<p>Note the semicolon after the <c>while(cond)</c> of a do-while: it is required.</p>
+</div>
+<figure class="fig"><!--svg:loop_flows--><figcaption><b>What to notice:</b> the only structural difference between while and do-while is where the diamond sits. In <c>for</c>, the update runs <i>after</i> the body and before the next test.</figcaption></figure>
+<h4>Anatomy of a counted loop</h4>
+<p>Every loop needs three things: <b>initialise</b> the loop variable, <b>test</b> it, and <b>update</b> it so the test eventually fails. Forget the update and you get an infinite loop. A loop <c>for (i = 0; i &lt; n; i++)</c> runs exactly <i>n</i> times, with <c>i</c> taking the values 0 to n&minus;1.</p>
+<div class="box ex">
+<p>Trace table for <c>for (int i = 1; i &lt;= 5; i++) sum += i;</c> starting with <c>sum = 0</c>:</p>
+<div class="tw"><table>
+<tr><th>Pass</th><th><c>i</c> at test</th><th>Test <c>i &lt;= 5</c></th><th><c>sum</c> after body</th><th>then <c>i++</c></th></tr>
+<tr><td>1</td><td>1</td><td>true</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>2</td><td>true</td><td>3</td><td>3</td></tr>
+<tr><td>3</td><td>3</td><td>true</td><td>6</td><td>4</td></tr>
+<tr><td>4</td><td>4</td><td>true</td><td>10</td><td>5</td></tr>
+<tr><td>5</td><td>5</td><td>true</td><td>15</td><td>6</td></tr>
+<tr><td>exit</td><td>6</td><td>false</td><td>15</td><td>&ndash;</td></tr>
+</table></div>
+<p>Now the four classic patterns in one program: accumulate, peel digits with <c>%</c> and <c>/</c>, a do-while that runs once even when its condition is false, and nested loops for a star triangle.</p>
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    int sum = 0;
+    for (int i = 1; i <= 5; i++) sum += i;
+    printf("sum 1..5 = %d\n", sum);
+
+    int n = 4821, digits = 0, dsum = 0;
+    while (n > 0) { dsum += n % 10; n /= 10; digits++; }
+    printf("digits=%d digit-sum=%d\n", digits, dsum);
+
+    int i = 10;
+    do { printf("do-while body ran once (i=%d)\n", i); } while (i < 5);
+
+    for (int r = 1; r <= 4; r++) {          /* outer: rows */
+        for (int c = 1; c <= r; c++)        /* inner: stars in this row */
+            printf("*");
+        printf("\n");
+    }
+    return 0;
+}
+</pre>
+<pre class="out">
+sum 1..5 = 15
+digits=4 digit-sum=15
+do-while body ran once (i=10)
+*
+**
+***
+****
+</pre>
+<p><b>Check:</b> 1+2+3+4+5 = 15 matches the trace. For 4821: remainders peel off 1, 2, 8, 4 (sum 15) and the number shrinks 4821 &rarr; 482 &rarr; 48 &rarr; 4 &rarr; 0, which is 4 passes. In nested loops the inner loop runs completely for each pass of the outer one, so row <i>r</i> prints <i>r</i> stars.</p>
+</div>
+<div class="box mis">
+<p><b>Off by one.</b> <c>i &lt;= n</c> versus <c>i &lt; n</c> changes the run count by one. For an array of <i>n</i> elements the valid indexes are 0 to <i>n</i>&minus;1, so use <c>i &lt; n</c>.</p>
+<p><b>Empty body:</b> <c>for (i = 0; i &lt; 3; i++);</c> loops three times doing nothing, then the "body" below runs once.</p>
+<p><b>Real-number counters:</b> <c>for (x = 0; x != 1.0; x += 0.1)</c> may never hit exactly 1.0 (section 2.3). Count with integers.</p>
+</div>
+<p class="fwd">Next: sometimes you need to leave a loop early or skip one pass. That is <c>break</c> and <c>continue</c>.</p>
+
+<h3 id="m1-control-jump">5.4 break, continue and goto</h3>
+<div class="box def">
+<ul>
+<li><b><c>break</c></b> immediately leaves the <i>innermost</i> loop or switch.</li>
+<li><b><c>continue</c></b> skips the rest of the current pass and goes to the next one: to the <i>update</i> step in a <c>for</c>, or straight to the <i>test</i> in a <c>while</c>/<c>do-while</c>.</li>
+<li><b><c>goto label;</c></b> jumps to a labelled statement in the same function. Rarely needed; its one defensible use is escaping several nested loops.</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:break_continue--><figcaption><b>What to notice:</b> <c>continue</c> loops back through the update; <c>break</c> goes to the code after the loop, skipping the test.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    int n;
+    for (n = 51; ; n++)                 /* no condition: runs until break */
+        if (n % 7 == 0) break;
+    printf("first multiple of 7 above 50: %d\n", n);
+
+    int sum = 0;
+    for (int i = 1; i <= 10; i++) {
+        if (i % 2 == 0) continue;       /* skip even numbers */
+        sum += i;
+    }
+    printf("sum of odd 1..10 = %d\n", sum);
+
+    for (int i = 1; i <= 3; i++) {
+        for (int j = 1; j <= 3; j++) {
+            if (j == 2) break;          /* leaves only the inner loop */
+            printf("(%d,%d) ", i, j);
+        }
+    }
+    printf("\n");
+
+    for (int i = 1; i <= 3; i++)
+        for (int j = 1; j <= 3; j++)
+            if (i * j == 4) goto found; /* leaves both loops */
+found:
+    printf("goto jumped out of both loops\n");
+    return 0;
+}
+</pre>
+<pre class="out">
+first multiple of 7 above 50: 56
+sum of odd 1..10 = 25
+(1,1) (2,1) (3,1) 
+goto jumped out of both loops
+</pre>
+<p><b>Check:</b> 51 to 55 are not multiples of 7; 56 = 7&times;8. Odd numbers 1+3+5+7+9 = 25. The inner <c>break</c> fires when <c>j</c> reaches 2, so each row prints only <c>j = 1</c>, but the outer loop carries on.</p>
+</div>
+<div class="box mis">
+<p><b>"break leaves all the loops."</b> Only the innermost one (see the third block above).</p>
+<p><b>"continue skips the update too."</b> In a <c>for</c> it does not: the update still runs. But in a <c>while</c>, if the update statement is <i>below</i> the <c>continue</c>, it gets skipped and you loop forever: <c>while (i &lt; 5) { if (i == 2) continue; i++; }</c> sticks at 2.</p>
+</div>
+<p class="fwd">Next: loops need something to chew on. Topic 6 introduces arrays, the natural partner of the <c>for</c> loop.</p>

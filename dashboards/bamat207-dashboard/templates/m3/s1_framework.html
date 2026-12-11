@@ -1,0 +1,88 @@
+<h2 id="m3-hyp">1. Formulating and Testing Hypotheses</h2>
+<p>Estimation (Module 2's sampling distributions) tells us what a statistic <i>usually</i> looks like. Testing turns that around: we are handed one sample and a claim, and we must decide whether the sample is believable under the claim. This section builds the whole machinery once, with the simplest case (a mean, known \(\sigma\)); Sections 2 and 3 only change the statistic and the reference curve.</p>
+<figure id="fig-logic">{% include 'm3/fig/logic_flow.svg' %}
+<figcaption><b>Figure 1.1.</b> The logic of every test in this module. Steps 1 to 3 are bookkeeping; the real decision is step 4, "how surprising is this number if the null claim were true?".</figcaption></figure>
+
+<h3 id="m3-hyp-null">1.1 Hypotheses: null and alternative, simple and composite</h3>
+<div class="box def"><b class="t">Definition: statistical hypothesis</b>
+<p>A <b>statistical hypothesis</b> is a statement about the distribution of a random variable, usually about a parameter (\(\mu\), \(p\), \(\sigma^2\)). A test chooses between two of them:</p>
+<p>&bull; the <b>null hypothesis</b> \(H_0\): the default, "nothing has changed" claim. It always contains the equality (\(=\), \(\le\) or \(\ge\)).<br>&bull; the <b>alternative hypothesis</b> \(H_1\) (or \(H_a\)): what we would accept if the data contradict \(H_0\). It is the claim we are trying to find evidence <i>for</i>.</p></div>
+<div class="box def"><b class="t">Definition: simple and composite</b>
+<p>A hypothesis is <b>simple</b> if it fixes the distribution completely (for a normal population with known \(\sigma\): \(H:\mu=500\)). It is <b>composite</b> if it leaves some freedom (\(H:\mu>500\), \(H:\mu\ne500\)). A one-sided or two-sided alternative is therefore composite.</p></div>
+<div class="box why"><b class="t">Why the null gets the equality, and why it is the one we "protect"</b>
+<p>To compute anything we need one exact curve to measure surprise against, so \(H_0\) must pin down a value (\(\mu=\mu_0\)). Statistics is asymmetric on purpose: \(H_0\) is the cautious default and stays in place unless the evidence is strong, just as a defendant is presumed innocent. The question you want to <i>prove</i> becomes \(H_1\).</p>
+<p><b>One-sided or two-sided?</b> Decide from the question, before seeing the data. "Is the mean different from 500?" gives \(H_1:\mu\ne500\) (two-sided). "Has the new process <i>raised</i> the mean?" gives \(H_1:\mu>500\) (right-tailed). "Is the fill <i>below</i> the label?" gives \(H_1:\mu\lt500\) (left-tailed).</p></div>
+<figure id="fig-sides">{% include 'm3/fig/sides.svg' %}
+<figcaption><b>Figure 1.2.</b> Where the rejection region sits. A two-sided test splits \(\alpha\) between the tails; a one-sided test puts it all in the tail \(H_1\) points to (cut-offs 1.96 each side versus 1.645 one side).</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: writing the hypotheses</b>
+<p>A packing line is set to fill 500 g and the standard deviation is known to be \(\sigma=8\) g.</p>
+<p>(a) The quality manager asks "has the line drifted?": \(H_0:\mu=500\) vs \(H_1:\mu\ne500\). \(H_0\) is simple; \(H_1\) is composite, two-sided.</p>
+<p>(b) A customer group claims packs are underfilled: \(H_0:\mu=500\) vs \(H_1:\mu\lt500\). Some texts write \(H_0:\mu\ge500\); the test is carried out at the boundary \(\mu=500\), where it is hardest for \(H_0\) to survive, so the arithmetic is identical.</p>
+<p>(c) Is "\(H_0:\mu=500\) vs \(H_1:\mu=505\)" a legitimate pair? Yes: both are simple. This is the case Section 1.2 uses to compute error probabilities exactly.</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p>"If the test does not reject, \(H_0\) has been proved." No. Failing to reject means the sample did not give strong enough evidence against it; a small sample can fail to reject a false \(H_0\) simply by being too small. Say "fail to reject \(H_0\)" or "no significant evidence that...", not "\(H_0\) is true". Also never choose the direction of \(H_1\) after peeking at which way the sample mean fell.</p></div>
+
+<h3 id="m3-hyp-err">1.2 Type I and Type II errors, significance level and power</h3>
+<p>A test is a rule that looks at a random sample, so it can be wrong in exactly two ways.</p>
+<figure id="fig-errmat">{% include 'm3/fig/err_matrix.svg' %}
+<figcaption><b>Figure 1.3.</b> Truth against decision. Two outcomes are right, two are errors, and the errors are different kinds of mistake with different costs.</figcaption></figure>
+<div class="box def"><b class="t">Definitions</b>
+<p>&bull; <b>Type I error</b>: rejecting \(H_0\) when it is true. \(\alpha=P(\text{reject }H_0\mid H_0\text{ true})\) is the <b>significance level</b>, chosen in advance (commonly 0.05, 0.01, 0.10).<br>
+&bull; <b>Type II error</b>: failing to reject \(H_0\) when it is false. \(\beta=P(\text{fail to reject}\mid H_1\text{ true})\); it depends on <i>which</i> alternative value is true.<br>
+&bull; <b>Power</b> \(=1-\beta\): the probability of correctly detecting a real effect.</p></div>
+<div class="box why"><b class="t">Why \(\alpha\) and \(\beta\) pull against each other, and how to compute them</b>
+<p>Take \(H_0:\mu=\mu_0\) against \(H_1:\mu=\mu_1>\mu_0\) with known \(\sigma\). The test statistic is \(\bar X\), which is \(N(\mu_0,\sigma^2/n)\) under \(H_0\) and \(N(\mu_1,\sigma^2/n)\) under \(H_1\). Reject when \(\bar X>c\). Then
+\[\alpha=P(\bar X>c\mid\mu_0)\ \Rightarrow\ c=\mu_0+z_\alpha\frac{\sigma}{\sqrt n},\qquad
+\beta=P(\bar X\le c\mid\mu_1)=\Phi\!\left(\frac{c-\mu_1}{\sigma/\sqrt n}\right).\]
+Moving the cut-off \(c\) to the right makes \(\alpha\) smaller but pushes more of the \(H_1\) curve to its left, so \(\beta\) grows. With a fixed sample size you cannot shrink both. The way out is a bigger \(n\): it narrows both curves (\(\sigma/\sqrt n\) falls), so the overlap shrinks.</p></div>
+<figure id="fig-ab">{% include 'm3/fig/alpha_beta.svg' %}
+<figcaption><b>Figure 1.4.</b> The same test with \(n=25\) (left) and \(n=64\) (right). The cut-off is where the orange \(\alpha\) tail of \(H_0\) begins. Everything of the purple curve to the left of it is a missed detection (\(\beta\)); everything to the right is power.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: \(\alpha\), \(\beta\) and power</b>
+<p>\(H_0:\mu=100\) vs \(H_1:\mu=104\), \(\sigma=10\), \(\alpha=0.05\), right-tailed.</p>
+<p><b>\(n=25\):</b> \(\sigma/\sqrt n=2\). Cut-off \(c=100+1.645\times2=103.29\). \(\beta=\Phi\!\left(\frac{103.29-104}{2}\right)=\Phi(-0.355)=0.361\). Power \(=0.639\).</p>
+<p><b>\(n=64\):</b> \(\sigma/\sqrt n=1.25\), \(c=100+1.645\times1.25=102.06\), \(\beta=\Phi\!\left(\frac{102.06-104}{1.25}\right)=\Phi(-1.55)=0.060\). Power \(=0.940\).</p>
+<p><b>Independent check:</b> simulating 200,000 samples of size 25 from \(N(100,10^2)\) rejected \(H_0\) in 4.99% of runs when \(\mu=100\) (matching \(\alpha=0.05\)) and in 63.7% of runs when \(\mu=104\) (matching the computed power 0.639).</p>
+<p><b>Reading the trade-off:</b> raising \(n\) from 25 to 64 lifted the power from 64% to 94% with the same \(\alpha\). Equivalently, you would need roughly 2.6 times as many observations to move from "likely miss" to "very likely catch" an effect of 0.4 standard deviations.</p></div>
+<figure id="fig-power">{% include 'm3/fig/power_curves.svg' %}
+<figcaption><b>Figure 1.5.</b> Power as a function of the <i>true</i> mean. At \(\mu=100\) (the null is actually true) "power" is just \(\alpha=0.05\). For \(n=25\): 0.26 at \(\mu=102\), 0.64 at 104, 0.91 at 106, 0.99 at 108. Small effects are hard to detect; big ones are easy.</figcaption></figure>
+<div class="scroll"><table class="t"><tr><th>To get more power you can...</th><th>Effect</th><th>Price</th></tr>
+<tr><td>increase \(n\)</td><td>narrows both curves, \(\beta\) falls</td><td>cost of more data</td></tr>
+<tr><td>raise \(\alpha\) (e.g. 0.05 to 0.10)</td><td>cut-off moves toward \(H_0\), \(\beta\) falls</td><td>more false alarms</td></tr>
+<tr><td>reduce \(\sigma\) (better measurement)</td><td>narrows both curves</td><td>cost of better instruments</td></tr>
+<tr><td>a bigger true effect \(|\mu_1-\mu_0|\)</td><td>curves separate</td><td>not under your control</td></tr></table></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p>"\(\alpha=0.05\) means there is a 5% chance \(H_0\) is true", or "5% of my <i>rejections</i> are wrong". Neither. \(\alpha\) is the probability of rejecting <i>given</i> that \(H_0\) is true: a property of the procedure in the long run. It does not give the probability that \(H_0\) is true (that needs a prior, as in Bayes' theorem). Also, \(\beta\) is not fixed by \(\alpha\): it is a whole function of the unknown true \(\mu\), which is what Figure 1.5 plots.</p></div>
+
+<h3 id="m3-hyp-proc">1.3 Test procedure: test statistic, critical region and p-value <span class="tag">extra: needed to run any test</span></h3>
+<figure id="fig-recipe">{% include 'm3/fig/recipe.svg' %}
+<figcaption><b>Figure 1.6.</b> The five steps, and the three equivalent ways to decide.</figcaption></figure>
+<div class="box def"><b class="t">Definitions</b>
+<p>&bull; The <b>test statistic</b> is a number computed from the sample whose distribution under \(H_0\) is completely known. For a mean with known \(\sigma\): \(Z=\dfrac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(0,1)\) under \(H_0\).<br>
+&bull; The <b>critical (rejection) region</b> is the set of statistic values for which we reject \(H_0\); its probability under \(H_0\) is \(\alpha\). The boundaries are <b>critical values</b>.<br>
+&bull; The <b>p-value</b> is the probability, <i>computed assuming \(H_0\) is true</i>, of a statistic at least as extreme (in the direction of \(H_1\)) as the one actually observed. Reject \(H_0\) when p-value \(\le\alpha\).</p></div>
+<div class="box why"><b class="t">Why the two rules always agree</b>
+<p>The observed statistic lies in the rejection region exactly when the tail area beyond it is no bigger than the tail area that defines the region, namely \(\alpha\). The p-value is therefore "the smallest \(\alpha\) at which you would have rejected". It carries more information than the bare decision, because it tells you <i>how</i> strongly the data contradict \(H_0\).</p></div>
+<figure id="fig-pval">{% include 'm3/fig/pvalue.svg' %}
+<figcaption><b>Figure 1.7.</b> For a two-sided test the p-value adds both tails beyond \(|z|\). Here \(z=2.1\), each tail holds 0.0179, so \(p=0.0357\).</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: full test of the packing line</b>
+<p>\(H_0:\mu=500\), \(H_1:\mu\ne500\), \(\sigma=8\), \(\alpha=0.05\). A sample of \(n=36\) packs has \(\bar x=502.8\).</p>
+<p><b>Statistic:</b> \(z=\dfrac{502.8-500}{8/\sqrt{36}}=\dfrac{2.8}{1.333}=2.10\).</p>
+<p><b>Critical-value rule:</b> reject if \(|z|>1.96\). Since \(2.10>1.96\), reject \(H_0\).</p>
+<p><b>p-value rule:</b> \(p=2P(Z>2.10)=2(0.0179)=0.0357\le0.05\). Reject \(H_0\). Both rules agree.</p>
+<p><b>Conclusion in words:</b> at the 5% level there is significant evidence that the mean fill differs from 500 g (the sample mean is 2.1 standard errors above it).</p>
+<p><b>What changes at other settings:</b> at \(\alpha=0.01\) the cut-off is 2.576 and \(0.0357>0.01\), so we would <i>not</i> reject: the conclusion depends on \(\alpha\), which is why it must be set beforehand. If the question had been one-sided (\(H_1:\mu>500\)), \(p=0.0179\), half as large.</p>
+<p><b>Independent check:</b> the 95% interval \(502.8\pm1.96\times1.333=(500.19,505.41)\) excludes 500, as a two-sided 5% test requires (Section 4.3 explains why).</p></div>
+<div class="box mis"><b class="t">Misconceptions about p</b>
+<p>&bull; "p = 0.0357 means \(H_0\) has a 3.57% chance of being true." No: it is \(P(\text{data this extreme}\mid H_0)\), not \(P(H_0\mid\text{data})\).<br>
+&bull; "A small p means a big effect." No: with a huge \(n\) a trivial difference gives a tiny p. Look at the size of the difference as well as p.<br>
+&bull; "Pick the \(\alpha\) after seeing p." That makes the long-run error rate meaningless.</p></div>
+<p class="fwd">Next: the same recipe with the statistic and reference curve swapped, for means (z, t), proportions and variances (F). Section 4.3 returns to the link between tests and confidence intervals.</p>
+
+<h4>Section 1 summary</h4>
+<div class="scroll"><table class="t"><tr><th>Idea</th><th>One-line meaning</th><th>Key formula</th></tr>
+<tr><td>\(H_0\), \(H_1\)</td><td>default claim vs what the data must show</td><td>\(H_0\) holds the equality</td></tr>
+<tr><td>simple / composite</td><td>fixes the distribution / leaves a range</td><td>\(\mu=\mu_0\) vs \(\mu>\mu_0\)</td></tr>
+<tr><td>Type I / \(\alpha\)</td><td>false alarm; rate chosen in advance</td><td>\(P(\text{reject}\mid H_0)\)</td></tr>
+<tr><td>Type II / \(\beta\)</td><td>missed effect; depends on true \(\mu\)</td><td>\(\Phi\big(\frac{c-\mu_1}{\sigma/\sqrt n}\big)\)</td></tr>
+<tr><td>power</td><td>detecting a real effect</td><td>\(1-\beta\)</td></tr>
+<tr><td>p-value</td><td>tail probability of the data under \(H_0\)</td><td>reject if \(p\le\alpha\)</td></tr></table></div>

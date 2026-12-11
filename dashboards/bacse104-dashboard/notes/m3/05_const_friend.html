@@ -1,0 +1,241 @@
+<h2 id="m3-constinline">6. Constant and inline member functions</h2>
+
+<h3 id="m3-constfn">6.1 Constant member functions</h3>
+<p class="lead">If you hand someone a document marked "read only", you expect it to come back unchanged. A <b>const member function</b> makes the same promise about an object.</p>
+<div class="box def">
+<p>A member function declared with <c>const</c> <b>after its parameter list</b> promises not to modify the object's data members: <c>double getBalance() const { ... }</c>. Inside it, <c>this</c> has type <c>const ClassName *</c>, so any attempt to assign to a member is a compile error.</p>
+<ul>
+<li>A <b>const object</b> (<c>const Account fixed(10);</c>) can call <b>only</b> const member functions.</li>
+<li>A <b>non-const object</b> can call both kinds.</li>
+<li>A member declared <b><c>mutable</c></b> may be changed even inside a const function (for caches, counters or locks that are not part of the object's logical value).</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:const_member--><figcaption><b>What to notice:</b> only one cell is a compile error: a <i>const object</i> calling a <i>non-const</i> function. That is exactly the case const-correctness is designed to catch.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Account {
+    double balance;
+    mutable int reads;                           // may change even in a const function
+public:
+    Account(double b) : balance(b), reads(0) {}
+    double getBalance() const { reads++; return balance; }   // const: does not change the balance
+    void deposit(double a) { balance += a; }                 // non-const: changes the object
+    int readCount() const { return reads; }
+};
+
+void report(const Account &a) {                  // a const reference: only const members allowed
+    cout << a.getBalance() << "\n";
+    // a.deposit(1);                             // error: deposit is not const
+}
+
+int main() {
+    Account acc(100);
+    acc.deposit(50);
+    report(acc);
+    const Account fixed(10);
+    cout << fixed.getBalance() << "\n";
+    cout << fixed.readCount() << "\n";
+    // fixed.deposit(5);                         // error: const object, non-const function
+}
+</pre>
+<pre class="out">
+150
+10
+1
+</pre>
+<p><b>Check:</b> <c>report</c> receives the account through a <c>const</c> reference, so it can only call <c>getBalance</c>. The <c>mutable</c> counter increments even on the <c>const</c> object <c>fixed</c>; that is the one allowed exception. Passing objects by <c>const &amp;</c> (cheap, no copy, no modification) only works smoothly if the class marks its read-only functions <c>const</c>.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>const</c> at the end means the function returns a constant."</b> It describes the <i>object</i> the function is called on. (A <c>const</c> at the front, <c>const int f()</c>, would concern the return value.)</p>
+<p><b>"Forgetting <c>const</c> on a getter is harmless."</b> It silently makes the getter unusable on const objects and through <c>const &amp;</c> parameters, producing confusing errors far from the cause. Mark every function that does not modify the object as <c>const</c>.</p>
+<p><b>"<c>mutable</c> is a way around <c>const</c>."</b> It is for internal bookkeeping that does not change what the object <i>means</i>. Using it to hide real state changes defeats the promise.</p>
+</div>
+<p class="fwd">Next: another small keyword about functions, this time about speed.</p>
+
+<h3 id="m3-inline">6.2 Inline member functions</h3>
+<p class="lead">Calling a function has a cost: save the current position, jump, set up arguments, jump back. For a function as tiny as "return a * a" the call can cost more than the work.</p>
+<div class="box def">
+<p>An <b>inline function</b> is a request to the compiler to <b>replace each call with the function's body</b>, avoiding the jump. For member functions:</p>
+<ul>
+<li>A function <b>defined inside the class body</b> is <b>implicitly inline</b>.</li>
+<li>A function defined <b>outside</b> becomes inline by writing <c>inline</c> before its return type (the definition must then be visible wherever it is used, so it normally goes in the header).</li>
+</ul>
+<p><c>inline</c> is only a <b>hint</b>: the compiler may refuse (for large or recursive functions) and may inline functions you did not mark.</p>
+</div>
+<figure class="fig"><!--svg:inline_expansion--><figcaption><b>What to notice:</b> inlining trades size for speed. Every use gets its own copy of the body, so inlining a long function in many places makes the program bigger.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+#define SQUARE(x) x * x                      // macro: blind text substitution
+
+inline int square(int x) { return x * x; }   // inline FUNCTION: real arguments, real types
+
+class Circle {
+    double r;
+public:
+    Circle(double r) : r(r) {}
+    double area() const { return 3.14159 * r * r; }   // defined in the class: implicitly inline
+    double diameter() const;
+};
+inline double Circle::diameter() const { return 2 * r; }   // outside: needs the keyword
+
+int main() {
+    int i = 3;
+    cout << SQUARE(i + 1) << " " << square(i + 1) << "\n";
+    Circle c(2);
+    cout << c.diameter() << " " << c.area() << "\n";
+}
+</pre>
+<pre class="out">
+7 16
+4 12.5664
+</pre>
+<p><b>Check:</b> the macro expands to <c>i + 1 * i + 1</c> = 3 + 3 + 1 = 7, because the text is pasted without brackets. The inline function evaluates its argument first (<c>i + 1</c> = 4) and squares it: 16. That is why inline functions are preferred to function-like macros. <c>c.area()</c> is 3.14159 &times; 4 = 12.5664.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>inline</c> always makes code faster."</b> It removes call overhead but can enlarge the program and hurt the instruction cache. Modern compilers usually decide better than the programmer; use it for tiny, frequently called functions.</p>
+<p><b>"The compiler must obey <c>inline</c>."</b> It is a request. A recursive or long function will normally be compiled as an ordinary call.</p>
+<p><b>"Inline functions behave differently from normal ones."</b> The behaviour is identical; only the generated code differs. (That is what separates them from macros.)</p>
+</div>
+<p class="fwd">Next: breaking the privacy wall on purpose, for chosen outsiders only.</p>
+
+<h2 id="m3-friend">7. Friend functions and friend classes</h2>
+<p class="lead">Private data is hidden from everyone outside the class. Occasionally a closely related function or class legitimately needs access. A <b>friend</b> declaration lets the class itself grant it.</p>
+
+<h3 id="m3-friend-func">7.1 Friend functions</h3>
+<div class="box def">
+<p>A <b>friend function</b> is a <b>non-member</b> function that a class declares with the keyword <c>friend</c> inside its body. It can then read and write that class's private and protected members. It is <b>not</b> a member: it has no <c>this</c>, is called like a normal function (<c>total(m, f)</c>, not <c>m.total(f)</c>), and the access specifier it was declared under makes no difference. It is defined <i>outside</i> the class, without <c>friend</c> and without <c>ClassName::</c>.</p>
+<p>Typical uses: a function that needs private data of <b>two different classes</b>, and helper functions (such as the lab exercise 11 pattern of a friend function that reads a private admission counter).</p>
+</div>
+<figure class="fig"><!--svg:friend_access--><figcaption><b>What to notice:</b> friendship is <i>granted by</i> the class (the declaration is inside <c>Meter</c>). An outsider cannot make itself a friend.</figcaption></figure>
+<div class="box ex">
+<p>One function using the private data of two classes:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Feet;                                     // forward declaration: Feet is defined below
+
+class Meter {
+    double m;
+public:
+    Meter(double v) : m(v) {}
+    friend double total(const Meter &, const Feet &);    // friend declaration
+};
+class Feet {
+    double f;
+public:
+    Feet(double v) : f(v) {}
+    friend double total(const Meter &, const Feet &);
+};
+
+double total(const Meter &a, const Feet &b) {   // an ordinary function, but it may touch a.m and b.f
+    return a.m + b.f * 0.3048;                  // result in metres
+}
+
+int main() {
+    Meter m(2);
+    Feet f(10);
+    cout << total(m, f) << "\n";
+}
+</pre>
+<pre class="out">
+5.048
+</pre>
+<p><b>Check:</b> 10 feet = 3.048 m, plus 2 m = 5.048 m. Without friendship <c>total</c> could not read <c>m</c> or <c>f</c>.</p>
+</div>
+<div class="box ex">
+<p>A friend reading a private static counter and modifying a private member (compare lab exercise 11):</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+    static int admitted;                        // private shared counter
+    string name;
+public:
+    Student(const string &n) : name(n) { admitted++; }
+    string getName() const { return name; }
+    friend int admittedCount();
+    friend void setName(Student &s, const string &n);
+};
+int Student::admitted = 0;
+
+int admittedCount() { return Student::admitted; }          // friend: may read the private static
+void setName(Student &s, const string &n) { s.name = n; }  // friend: may write a private member
+
+int main() {
+    Student a("Asha"), b("Ravi"), c("Meena");
+    cout << admittedCount() << "\n";
+    setName(b, "Kiran");
+    cout << b.getName() << "\n";
+}
+</pre>
+<pre class="out">
+3
+Kiran
+</pre>
+</div>
+<div class="box mis">
+<p><b>"A friend function is a member function."</b> It is not: no <c>this</c>, no <c>object.</c> call syntax, and it is defined without <c>ClassName::</c>.</p>
+<p><b>"Friends are free."</b> Every friend widens the set of code that must be checked when the class's invariants break. Use friends sparingly, where a public getter would be clumsy or wrong.</p>
+</div>
+<p class="fwd">Next: handing the key to a whole class at once.</p>
+
+<h3 id="m3-friend-class">7.2 Friend classes</h3>
+<div class="box def">
+<p>Writing <c>friend class B;</c> inside class <c>A</c> makes <b>every member function of <c>B</c></b> a friend of <c>A</c>, so they can use <c>A</c>'s private members. Friendship has three limits:</p>
+<ul>
+<li><b>One-way:</b> if <c>A</c> names <c>B</c> as a friend, <c>A</c> does <i>not</i> gain access to <c>B</c>'s private members.</li>
+<li><b>Not inherited:</b> a class derived from <c>B</c> is not automatically a friend of <c>A</c> (Module 4).</li>
+<li><b>Not transitive:</b> a friend of a friend is not a friend.</li>
+</ul>
+</div>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Engine {
+    int rpm;
+    friend class Mechanic;                      // Mechanic's member functions may use rpm
+public:
+    Engine() : rpm(800) {}
+    int speed() const { return rpm; }
+};
+
+class Mechanic {
+public:
+    void tune(Engine &e) { e.rpm += 200; }      // private access: allowed
+    int peek(const Engine &e) { return e.rpm; }
+};
+
+class Driver {                                  // NOT a friend
+public:
+    // void sneak(Engine &e) { e.rpm = 0; }     // error: 'rpm' is private within this context
+};
+
+int main() {
+    Engine e;
+    Mechanic m;
+    m.tune(e);
+    m.tune(e);
+    cout << m.peek(e) << " " << e.speed() << "\n";
+}
+</pre>
+<pre class="out">
+1200 1200
+</pre>
+<p><b>Check:</b> 800 + 200 + 200 = 1200, read both through the friend (<c>peek</c>) and through the public getter (<c>speed</c>). <c>Mechanic</c> may touch <c>Engine</c>'s private <c>rpm</c>, but <c>Engine</c> has no such access to <c>Mechanic</c>.</p>
+</div>
+<div class="box mis">
+<p><b>"Friendship is mutual."</b> It is one-way, like a house key you give someone.</p>
+<p><b>"Friend classes are the normal way to share data."</b> Often a better design is a public interface. Friend classes suit tightly coupled pairs, such as a container and its iterator, or a list and its node.</p>
+</div>
+<p class="fwd">Next: the <c>::</c> operator that has appeared several times already.</p>

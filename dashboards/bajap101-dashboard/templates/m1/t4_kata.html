@@ -1,0 +1,147 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m1-kata') %}
+
+{% call mac.sub('m1-kata-role') %}
+<p>You already know every <i>sound</i> katakana makes: it is the same 46-character chart as hiragana, with the same beats and the same marks. Only the shapes change, from curved to angular. Learning katakana is therefore mostly a shape-matching job.</p>
+{% call mac.box('def') %}
+<p><b>Katakana (カタカナ)</b> is used for:</p>
+<ul>
+<li><b>Loanwords</b> (外来語 <i>gairaigo</i>), mostly from English: コーヒー, テレビ, ホテル.</li>
+<li><b>Foreign names</b>, including yours: ミーラ, スミス; country names such as インド, アメリカ.</li>
+<li><b>Sound effects and emphasis</b>, like the animal call ワンワン (<i>wanwan</i>, a dog’s bark) or a word you want to stand out, the way English uses italics.</li>
+</ul>
+{% endcall %}
+{% call mac.fig('Both kana systems were simplified from Chinese characters: hiragana from flowing whole characters, katakana from a piece of one.') %}
+<svg viewBox="0 0 720 230" role="img" aria-label="Origins of some hiragana and katakana">
+  <text x="20" y="24" font-size="14" font-weight="700" fill="#c0392b">Hiragana ← cursive form of the whole kanji</text>
+  <g class="jpt" text-anchor="middle" font-size="30">
+    <text x="50" y="68" fill="#6b645a">安</text><text x="90" y="68" fill="#2a2622" font-size="18">→</text><text x="130" y="68" fill="#c0392b">あ</text>
+    <text x="230" y="68" fill="#6b645a">以</text><text x="270" y="68" fill="#2a2622" font-size="18">→</text><text x="310" y="68" fill="#c0392b">い</text>
+    <text x="410" y="68" fill="#6b645a">宇</text><text x="450" y="68" fill="#2a2622" font-size="18">→</text><text x="490" y="68" fill="#c0392b">う</text>
+    <text x="590" y="68" fill="#6b645a">加</text><text x="630" y="68" fill="#2a2622" font-size="18">→</text><text x="670" y="68" fill="#c0392b">か</text>
+  </g>
+  <text x="20" y="124" font-size="14" font-weight="700" fill="#3f8f55">Katakana ← one part of the kanji</text>
+  <g class="jpt" text-anchor="middle" font-size="30">
+    <text x="50" y="168" fill="#6b645a">阿</text><text x="90" y="168" fill="#2a2622" font-size="18">→</text><text x="130" y="168" fill="#3f8f55">ア</text>
+    <text x="230" y="168" fill="#6b645a">伊</text><text x="270" y="168" fill="#2a2622" font-size="18">→</text><text x="310" y="168" fill="#3f8f55">イ</text>
+    <text x="410" y="168" fill="#6b645a">加</text><text x="450" y="168" fill="#2a2622" font-size="18">→</text><text x="490" y="168" fill="#3f8f55">カ</text>
+    <text x="590" y="168" fill="#6b645a">三</text><text x="630" y="168" fill="#2a2622" font-size="18">→</text><text x="670" y="168" fill="#3f8f55">ミ</text>
+  </g>
+  <text x="360" y="212" font-size="13" fill="#6b645a" text-anchor="middle">Keep the idea: katakana has the straight edges of a “cut-out” piece; hiragana keeps the flowing curves.</text>
+</svg>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Which script, and why?</b> Choose for each: <span class="jp">ミルク</span> (milk), <span class="jp">みず</span> (water), <span class="jp">アメリカ</span> (America).</p>
+<ol>
+<li>ミルク: borrowed from English “milk” → katakana.</li>
+<li>みず: a native word, no kanji used here → hiragana (it can also be written 水).</li>
+<li>アメリカ: foreign country name → katakana.</li>
+</ol>
+<p>Check: native Japanese words use hiragana/kanji; foreign-origin words use katakana.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Katakana is English in Japanese letters, so I can guess every word.”</b> Many loanwords are shortened (テレビ is “television”, パソコン is “personal computer”) and some change meaning: マンション is a block of flats, not a mansion; コンセント is an electrical outlet. Learn each as a Japanese word.</p>
+{% endcall %}
+<p class="next">Next: the chart (4.2).</p>
+{% endcall %}
+
+{% call mac.sub('m1-kata-chart') %}
+<p>Same grid, same positions as hiragana: ア is あ’s twin, カ is か’s, and so on. The columns still run a-i-u-e-o and the rows still run a, k, s, t, n, h, m, y, r, w.</p>
+{{ mac.kgrid(kana.kata.basic) }}
+<h4>Voiced and p-sounds (゛ ゜)</h4>
+{{ mac.kgrid(kana.kata.voiced) }}
+<h4>Contracted sounds (small ャ ュ ョ)</h4>
+{{ mac.kgrid(kana.kata.youon, heads=['ya','yu','yo'], cls='yo') }}
+{% call mac.box('def') %}
+<p>All the mechanics from topic 3 carry over unchanged: ゛ and ゜ work the same way, small ャ ュ ョ fuse with the character before them into one beat, and the small <b>ッ</b> adds a silent doubling beat (カップ <i>kappu</i>, “cup”).</p>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Read バス, タクシー and ハンバーガー.</b></p>
+<ol>
+<li>バス: <b>バ</b> (ハ + ゛) + ス → <i>basu</i> (bus).</li>
+<li>タクシー: タ + ク + シ + ー → <i>takushī</i> (taxi); ー stretches シ for a beat.</li>
+<li>ハンバーガー: ハ + ン + バ + ー + ガ + ー → <i>hanbāgā</i> (hamburger).</li>
+</ol>
+<p>Check: a word with ー ought to have longer vowels in speech; the beat count equals the number of characters.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Katakana is optional extra for the exam.”</b> You will meet names, countries and everyday words (コーヒー, レストラン, インド) in the first lesson of any beginner text. Include katakana in your reading practice from day one.</p>
+{% endcall %}
+<p class="next">Next: the look-alike pairs (4.3).</p>
+{% endcall %}
+
+{% call mac.sub('m1-kata-confuse') %}
+<p>Katakana’s shapes are made of a few straight strokes, so several are near-twins. A reliable rule for the worst pairs is the <b>direction of the short strokes</b>.</p>
+<div class="tw"><table>
+<tr><th>Pair</th><th>Sounds</th><th>How to tell</th></tr>
+<tr><td class="k">シ / ツ</td><td>shi / tsu</td><td>シ: the two short strokes lie flat, like a smile. ツ: they stand upright, pointing down.</td></tr>
+<tr><td class="k">ソ / ン</td><td>so / n</td><td>ソ: the short stroke is upright. ン: it lies flat, and the long stroke sweeps up from the lower left.</td></tr>
+<tr><td class="k">ノ / メ</td><td>no / me</td><td>ノ is one slanting stroke; メ has two crossing strokes.</td></tr>
+<tr><td class="k">ウ / ワ</td><td>u / wa</td><td>ウ has a short tick on top; ワ does not.</td></tr>
+<tr><td class="k">ク / タ</td><td>ku / ta</td><td>タ has an extra crossing stroke inside.</td></tr>
+<tr><td class="k">コ / ユ</td><td>ko / yu</td><td>ユ has a bottom bar that sticks out to the right.</td></tr>
+</table></div>
+<p>Also note that several katakana are almost identical to hiragana: <span class="jp">へ / ヘ</span>, <span class="jp">り / リ</span>, <span class="jp">か / カ</span>. Context (the script of the neighbouring characters) tells you which it is.</p>
+{% call mac.box('ex') %}
+<p><b>Decide シ or ツ in <span class="jp">シャツ</span> (shirt).</b></p>
+<ol>
+<li>シャツ: first character has flat dots → シ (<i>shi</i>) + small ャ → <i>sha</i>.</li>
+<li>Last character has upright dots → ツ (<i>tsu</i>).</li>
+<li>Result: <i>shatsu</i>, the English loan “shirt”.</li>
+</ol>
+<p>Check: the word is meaningful only with シ first and ツ last; swapped (ツャシ) is nonsense.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Katakana is just hiragana made square.”</b> Not literally: the shapes are separate and cannot be derived from each other (see the diagram in 4.1). Treat them as a new set and practise them aloud.</p>
+{% endcall %}
+<p class="next">Next: the ー mark and the extra combinations katakana needs for foreign sounds (4.4).</p>
+{% endcall %}
+
+{% call mac.sub('m1-kata-extended') %}
+<p>Japanese sounds are limited, but foreign words contain sounds like “fa” and “ti”. Katakana adds combinations with a small vowel, and it marks long vowels with a dash instead of spelling them out.</p>
+{% call mac.box('def') %}
+<ul>
+<li><b>Long-vowel mark ー (長音符 <i>chōonpu</i>):</b> lengthens the vowel of the previous character by one beat: コーヒー <i>kōhī</i>. It is used in katakana only; hiragana adds a vowel (おかあさん).</li>
+<li><b>Extended combinations:</b> a normal katakana + a <b>small vowel</b> (ァ ィ ゥ ェ ォ) makes a sound outside the basic chart: ファ <i>fa</i>, ティ <i>ti</i>, ウィ <i>wi</i>.</li>
+<li><b>ヴ (<i>vu</i>):</b> a v-sound for foreign words, used occasionally (ヴァイオリン, violin).</li>
+</ul>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Combination</th><th>Sound</th><th>Example word</th></tr>
+{% for r in kana.kata.ext %}{% for c in r.cells %}{% set w = content.ext_words[c.k] %}
+<tr><td class="k"><span class="say" data-say="{{ c.k }}">{{ c.k }}</span></td><td>{{ c.r }}</td><td class="k"><span class="say" data-say="{{ w.word }}">{{ w.word }}</span> <span class="ro">{{ w.romaji }}</span> · {{ w.en }}</td></tr>
+{% endfor %}{% endfor %}
+</table></div>
+{% call mac.fig('Writing a foreign word in katakana: split into sounds, add vowels between consonants, mark long vowels with ー.') %}
+<svg viewBox="0 0 720 230" role="img" aria-label="Converting foreign words to katakana">
+  <g font-size="13" fill="#2a2622" text-anchor="middle">
+    <text x="80" y="24" font-weight="700">English</text><text x="270" y="24" font-weight="700">Split into beats</text><text x="560" y="24" font-weight="700">Katakana</text>
+    <text x="80" y="64">coffee</text><text x="270" y="64">ko · o · hi · i</text><text class="jpt" x="560" y="68" font-size="26">コーヒー</text>
+    <text x="80" y="114">taxi</text><text x="270" y="114">ta · ku · shi · i</text><text class="jpt" x="560" y="118" font-size="26">タクシー</text>
+    <text x="80" y="164">milk</text><text x="270" y="164">mi · ru · ku</text><text class="jpt" x="560" y="168" font-size="26">ミルク</text>
+    <text x="360" y="208" fill="#6b645a">Stray consonants get a vowel (usually u, or o after t/d): l → ru, k → ku.</text>
+  </g>
+  <g stroke="#bdb6a6" stroke-width="2" fill="none"><path d="M125 60 H190"/><path d="M350 60 H480"/><path d="M125 110 H190"/><path d="M350 110 H480"/><path d="M125 160 H190"/><path d="M350 160 H480"/></g>
+</svg>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Write “party” and “sports”.</b></p>
+<ol>
+<li>party → <i>pā-tī</i>: パ + ー (long vowel) + ティ (one unit) + ー → <span class="jp">パーティー</span>.</li>
+<li>sports → <i>su-pō-tsu</i>: ス + ポ + ー + ツ → <span class="jp">スポーツ</span>.</li>
+</ol>
+<p>Check: パーティー = パ · ー · ティ · ー = 4 beats (<i>pa-a-ti-i</i>); スポーツ = ス · ポ · ー · ツ = 4 beats (<i>su-po-o-tsu</i>).</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I can use ー in hiragana words too.”</b> Not in standard spelling: <span class="jp">おかあさん</span> uses あ, not ー. ー belongs to katakana (a few informal or stylised hiragana uses exist, such as in manga, but do not copy them).</p>
+<p><b>“ティ is two beats (ti-i).”</b> It is one beat, like きゃ. The small vowel fuses with the character before it.</p>
+{% endcall %}
+<h4>Practice: read these loanwords</h4>
+{% for g in content.loanwords %}
+<h4 style="font-size:.95rem">{{ g.heading }}</h4>
+{{ mac.words(g.words, key='kata') }}
+{% endfor %}
+<p class="next">Next: kanji, where symbols carry meaning (topic 5).</p>
+{% endcall %}
+
+{% endcall %}

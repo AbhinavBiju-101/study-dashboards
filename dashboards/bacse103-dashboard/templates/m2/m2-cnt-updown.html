@@ -1,3 +1,4 @@
 <p>An up/down counter adds a control U (U=1 count up, U=0 count down). Toggle condition: up needs all lower bits 1; down needs all lower bits 0.</p>
+<figure>{% include 'figs/udsd.svg' %}<figcaption><b>Notice:</b> one ring of 8 states: U = 1 steps clockwise (up), U = 0 steps counter-clockwise (down). 111 wraps to 000 going up; 000 wraps to 111 going down.</figcaption></figure>
 <div class="box ex"><span class="label">WORKED EXAMPLE — 3-BIT, T FLIP-FLOPS</span>T0 = 1; T1 = U·Q0 + U′·Q0′; T2 = U·Q1Q0 + U′·Q1′Q0′. Test: state 011, U=1 → T1=1, T2=1 → next 100 ✓. State 100, U=0 → T1=1, T2=1 → next 011 ✓. State 000, U=0 → wraps to 111 ✓ (checked by code).</div>
 <div class="box mis"><span class="label">MISCONCEPTION</span>"For counting down, just invert the outputs of an up counter." Inverting Q gives the complement of the count (7−n), which does count down, but only as a read-out trick: the stored state still counts up.</div>
