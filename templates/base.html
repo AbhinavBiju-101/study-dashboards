@@ -11,7 +11,8 @@
 <link rel="alternate icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='hub.css') }}">
-<script>try{var c=localStorage.getItem("hub.cls");if(c)document.documentElement.setAttribute("data-cls",c)}catch(e){}</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='hub-chat.css') }}">
+<script>try{var c=localStorage.getItem("hub.theme")==="off"?null:localStorage.getItem("hub.cls");if(c)document.documentElement.setAttribute("data-cls",c)}catch(e){}</script>
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -42,6 +43,7 @@
 <script src="{{ url_for('static', filename='hub-search.js') }}"></script>
 <script src="{{ url_for('static', filename='hub-icons.js') }}"></script>
 <script src="{{ url_for('static', filename='hub-social.js') }}"></script>
+<script src="{{ url_for('static', filename='hub-chat.js') }}"></script>
 <script>HubAuth.on(function(s){var a=document.querySelector('[data-acct]');if(a){var m=s.user&&(s.user.user_metadata||{});a.textContent=s.user?('● '+String((m.full_name||m.name||s.user.email||'You')).split(' ')[0]):'Account';}});HubAuth.init();</script>
 {% block scripts %}{% endblock %}
 </body>

@@ -70,6 +70,21 @@ create table if not exists public.user_titles (
   primary key (user_id, key)
 );
 
+
+-- direct messages between friends (text + optional attachment stored in the private "chat" storage bucket)
+create table if not exists public.messages (
+  id         bigint generated always as identity primary key,
+  sender     uuid not null references auth.users(id) on delete cascade,
+  recipient  uuid not null references auth.users(id) on delete cascade,
+  body       text not null default '' check (char_length(body) <= 2000),
+  att        jsonb,                                  -- {path, name, type, size}
+  created_at timestamptz not null default now(),
+  read_at    timestamptz,
+  deleted    boolean not null default false
+);
+create index if not exists messages_pair on public.messages (least(sender, recipient), greatest(sender, recipient), id);
+create index if not exists messages_unread on public.messages (recipient) where read_at is null;
+
 -- where each user stands in the daily / weekly / monthly league ladders
 create table if not exists public.league_state (
   user_id     uuid not null references auth.users(id) on delete cascade,
@@ -97,6 +112,8 @@ alter table public.activity    enable row level security;
 alter table public.xp_questions enable row level security;
 alter table public.league_state enable row level security;
 alter table public.user_titles  enable row level security;
+alter table public.messages     enable row level security;
+revoke all on public.messages from anon, authenticated;
 revoke all on public.profiles, public.friendships, public.xp_events, public.activity, public.xp_questions, public.league_state, public.user_titles from anon, authenticated;
 
 -- ---------------------------------------------------------------------------------------------------------------
@@ -528,6 +545,111 @@ begin
     'stats', case when full_ then user_stats(t.user_id) end);
 end $$;
 
+-- ---------------------------------------------------------------------------------------------------------------
+-- chat: friends only. Messages are never readable directly; these functions check the friendship every time.
+-- ---------------------------------------------------------------------------------------------------------------
+create or replace function public.are_friends(a uuid, b uuid) returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select exists (select 1 from friendships where status = 'accepted' and least(requester, addressee) = least(a, b) and greatest(requester, addressee) = greatest(a, b)) $$;
+
+create or replace function public.chat_can_read(p_name text) returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select auth.uid() is not null and (
+    (storage.foldername(p_name))[1] = auth.uid()::text
+    or exists (select 1 from messages m where m.att ->> 'path' = p_name and not m.deleted and auth.uid() in (m.sender, m.recipient) and are_friends(m.sender, m.recipient))) $$;
+
+create or replace function public.social_send(p_to text, p_body text, p_att jsonb default null) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); t uuid; b text := coalesce(p_body, ''); a jsonb := null; m messages%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
+  select user_id into t from profiles where username = lower(trim(coalesce(p_to, '')));
+  if t is null or not are_friends(me, t) then raise exception 'not_friends'; end if;
+  if char_length(b) > 2000 then raise exception 'too_long'; end if;
+  if p_att is not null then
+    if jsonb_typeof(p_att) <> 'object' or (p_att ->> 'path') is null or (p_att ->> 'path') not like (me::text || '/%') or position('..' in (p_att ->> 'path')) > 0 then raise exception 'bad_attachment'; end if;
+    a := jsonb_build_object('path', p_att ->> 'path', 'name', left(coalesce(p_att ->> 'name', 'file'), 120), 'type', left(coalesce(p_att ->> 'type', ''), 80),
+                            'size', least(greatest(coalesce((p_att ->> 'size')::bigint, 0), 0), 10485760));
+  end if;
+  if btrim(b) = '' and a is null then raise exception 'empty'; end if;
+  if (select count(*) from messages where sender = me and created_at > now() - interval '1 minute') >= 30 then raise exception 'rate_limited'; end if;
+  insert into messages (sender, recipient, body, att) values (me, t, b, a) returning * into m;
+  return jsonb_build_object('id', m.id, 'mine', true, 'body', m.body, 'att', m.att, 'at', m.created_at, 'read', false, 'deleted', false);
+end $$;
+
+-- every friend with the latest message and the number of unread ones
+create or replace function public.social_inbox() returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  return coalesce((select jsonb_agg(x order by (x ->> 'last_at') desc nulls last, x ->> 'username') from (
+    select jsonb_build_object('username', p.username, 'display_name', p.display_name, 'avatar', p.avatar, 'cls', p.cls,
+      'last_body', case when l.id is null then null when l.deleted then '' else left(l.body, 80) end, 'last_att', l.att is not null and not coalesce(l.deleted, false),
+      'last_mine', l.sender = me, 'last_at', l.created_at,
+      'unread', (select count(*) from messages u where u.sender = p.user_id and u.recipient = me and u.read_at is null and not u.deleted)) as x
+    from friendships f join profiles p on p.user_id = case when f.requester = me then f.addressee else f.requester end
+    left join lateral (select * from messages m where least(m.sender, m.recipient) = least(me, p.user_id) and greatest(m.sender, m.recipient) = greatest(me, p.user_id) order by m.id desc limit 1) l on true
+    where f.status = 'accepted' and me in (f.requester, f.addressee)) q), '[]'::jsonb);
+end $$;
+
+-- a conversation: the latest p_limit messages, or only those after p_after (for polling)
+create or replace function public.social_thread(p_with text, p_after bigint default 0, p_limit int default 60) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); t uuid; lim int := least(greatest(coalesce(p_limit, 60), 1), 200);
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select user_id into t from profiles where username = lower(trim(coalesce(p_with, '')));
+  if t is null or not are_friends(me, t) then raise exception 'not_friends'; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'mine', sender = me, 'body', case when deleted then '' else body end, 'att', case when deleted then null else att end,
+            'at', created_at, 'read', read_at is not null, 'deleted', deleted) order by id) from (
+      select * from messages m where least(m.sender, m.recipient) = least(me, t) and greatest(m.sender, m.recipient) = greatest(me, t)
+        and (coalesce(p_after, 0) = 0 or m.id > p_after) order by m.id desc limit lim) z), '[]'::jsonb);
+end $$;
+
+create or replace function public.social_mark_read(p_with text) returns int
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); t uuid; n int;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select user_id into t from profiles where username = lower(trim(coalesce(p_with, '')));
+  if t is null then return 0; end if;
+  update messages set read_at = now() where sender = t and recipient = me and read_at is null;
+  get diagnostics n = row_count; return n;
+end $$;
+
+create or replace function public.social_unread() returns int language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  return (select count(*) from messages where recipient = me and read_at is null and not deleted and are_friends(sender, recipient));
+end $$;
+
+create or replace function public.social_delete_msg(p_id bigint) returns boolean
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); n int;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  update messages set deleted = true, body = '' where id = p_id and sender = me and not deleted;
+  get diagnostics n = row_count; return n = 1;
+end $$;
+
+-- private storage bucket for attachments (10 MB each); each person can only upload into their own folder
+do $chat$
+begin
+  if to_regclass('storage.buckets') is not null then
+    insert into storage.buckets (id, name, public, file_size_limit) values ('chat', 'chat', false, 10485760)
+      on conflict (id) do update set public = false, file_size_limit = 10485760;
+    drop policy if exists chat_insert on storage.objects;
+    drop policy if exists chat_read   on storage.objects;
+    drop policy if exists chat_delete on storage.objects;
+    create policy chat_insert on storage.objects for insert to authenticated with check (bucket_id = 'chat' and (storage.foldername(name))[1] = auth.uid()::text);
+    create policy chat_read   on storage.objects for select to authenticated using (bucket_id = 'chat' and public.chat_can_read(name));
+    create policy chat_delete on storage.objects for delete to authenticated using (bucket_id = 'chat' and (storage.foldername(name))[1] = auth.uid()::text);
+  end if;
+exception when others then
+  raise notice 'Could not set up the chat storage bucket automatically (%). Create a private bucket named "chat" in Storage and re-run this file.', sqlerrm;
+end $chat$;
+
 create or replace function public.social_delete_me() returns text
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare me uuid := auth.uid();
@@ -539,6 +661,7 @@ begin
   delete from xp_questions where user_id = me;
   delete from league_state where user_id = me;
   delete from user_titles where user_id = me;
+  delete from messages where sender = me or recipient = me;
   delete from profiles where user_id = me;
   return 'deleted';
 end $$;
@@ -549,7 +672,7 @@ declare f text;
 begin
   foreach f in array array['social_me(int)', 'social_create_profile(text,text,text,int,text)', 'social_update_profile(text,text,text,boolean,text)', 'social_backfill()',
     'social_friends()', 'social_find(text)', 'social_request(text)', 'social_respond(text,boolean)', 'social_remove(text)', 'social_leaderboard(text,int)',
-    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_set_class(text)', 'social_set_title(text)', 'social_last_award(text)', 'social_delete_me()'] loop
+    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_set_class(text)', 'social_set_title(text)', 'social_last_award(text)', 'social_delete_me()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
@@ -558,4 +681,5 @@ begin
   revoke all on function public.settle_leagues(uuid, int, boolean) from public, anon, authenticated;
   revoke all on function public.grant_titles(uuid) from public, anon, authenticated;
   revoke all on function public.user_stats(uuid) from public, anon, authenticated;
+  revoke all on function public.are_friends(uuid, uuid) from public, anon, authenticated;
 end $$;

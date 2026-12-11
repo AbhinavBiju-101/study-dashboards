@@ -21,7 +21,7 @@
     polymath: ['Polymath', 'Take quizzes in 5 different subjects', '🧭'], social: ['Social Butterfly', 'Have 3 friends', '🦋'], gold: ['Gold Standard', 'Reach Gold in any league', '🥇'],
     obsidian: ['Obsidian Ascendant', 'Reach Obsidian in any league', '🌑'], chosen: ['Chosen Path', 'Pick a class', '🧙'] };
   var ACH_ORDER = Object.keys(ACH);
-  var MSG2 = { class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.' };
+  var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.' };
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
 
   /* level + tier: tiers are bands of 5 levels; the class gives each tier its own name */
@@ -30,11 +30,13 @@
     var n = Math.max(1, Math.floor((1 + Math.sqrt(1 + xp / 12.5)) / 2)), lo = 50 * n * (n - 1), hi = 50 * (n + 1) * n, ti = I.tierIndex(n), t = I.tierInfo(cls, ti), nx = ti < I.TIERS - 1 ? I.tierInfo(cls, ti + 1) : null;
     return { level: n, title: t.name, tier: ti, tierInfo: t, nextTier: nx, toNextTier: nx ? nx.xp - xp : 0, lo: lo, hi: hi, into: xp - lo, span: hi - lo, need: hi - xp, pct: Math.round(100 * (xp - lo) / (hi - lo)) };
   }
+  function themeOn() { try { return localStorage.getItem('hub.theme') !== 'off'; } catch (e) { return true; } }
+  function setThemeOn(on) { try { if (on) localStorage.removeItem('hub.theme'); else localStorage.setItem('hub.theme', 'off'); } catch (e) {} var m = cached(); applyTheme(m && m.cls ? m.cls : 'none'); }
   function applyTheme(cls) {
-    cls = I.key(cls); var c = I.CLASSES[cls];
-    document.documentElement.setAttribute('data-cls', cls);
+    cls = I.key(cls); var c = I.CLASSES[cls], shown = themeOn() ? cls : 'none';
+    document.documentElement.setAttribute('data-cls', shown);
     try { if (cls === 'none') localStorage.removeItem('hub.cls'); else localStorage.setItem('hub.cls', cls); } catch (e) {}
-    var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', cls === 'none' ? '#faf8f3' : c.tint);
+    var mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.setAttribute('content', shown === 'none' ? '#faf8f3' : c.tint);
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function avatar(p, size) {
@@ -145,7 +147,7 @@
   }
 
   var api = {
-    me: me, level: level, avatar: avatar, esc: esc, friendly: friendly, tz: tz, ACH: ACH, ACH_ORDER: ACH_ORDER, applyTheme: applyTheme, cardSVG: cardSVG, cardPNG: cardPNG,
+    rpc: rpc, me: me, level: level, avatar: avatar, esc: esc, friendly: friendly, tz: tz, ACH: ACH, ACH_ORDER: ACH_ORDER, applyTheme: applyTheme, themeOn: themeOn, setThemeOn: setThemeOn, cardSVG: cardSVG, cardPNG: cardPNG,
     onchange: function (f) { listeners.push(f); },
     createProfile: function (o) { return rpc('social_create_profile', { p_username: o.username, p_display: o.display, p_avatar: o.avatar || '', p_tz: tz(), p_share: o.share || 'basic' }).then(function (m) { setMe(m); return rpc('social_backfill').then(function (b) { return me(true).then(function (m2) { return { me: m2, awarded: (b && b.awarded) || 0 }; }); }); }); },
     updateProfile: function (o) { return rpc('social_update_profile', { p_username: o.username, p_display: o.display, p_avatar: o.avatar || '', p_discoverable: !!o.discoverable, p_share: o.share }).then(function (m) { setMe(m); return m; }); },

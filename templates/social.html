@@ -260,10 +260,12 @@
       '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="sdisc"' + (m.discoverable ? ' checked' : '') + '><span>Let people find me by username<small>Turn off to be invisible to strangers. Friends keep seeing you.</small></span></label>' +
       '<div><b style="font-size:.92rem">Activity feed sharing</b>' + opt('ss', 'basic', 'Basic', 'Level-ups, streaks and “finished a quiz”.', m.share_activity === 'basic') + opt('ss', 'full', 'Full', 'Also the subject and your score.', m.share_activity === 'full') + opt('ss', 'off', 'Nothing', 'Hidden from friends\' feeds.', m.share_activity === 'off') + '</div>' +
       '<div><b style="font-size:.92rem">Class</b><div id="clsbox2" style="margin-top:8px">' + classPicker(m) + '</div></div>' +
+      '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="themeOn"' + (S.themeOn() ? ' checked' : '') + '> <span><b>Colour theme follows my class</b><br><span class="muted small">Turn off to keep the classic green look. Your class, tier and card colours stay. This is saved on this device.</span></span></label>' +
       '<p class="muted small">Friends you accept can always see your name, level, XP and streak in leagues. Your email is never shared.</p>' +
       '<div><button class="btn primary" type="submit">Save</button></div><div class="so-msg" id="sm" role="status"></div></form></div>' +
       '<div class="card section"><h2>Leave the social layer</h2><p class="muted" style="margin:6px 0 12px">Deletes your profile, XP, activity and friendships. Your quizzes and notes stay.</p><button class="btn danger" id="leave">Delete my social data</button></div>';
     bindClass($('clsbox2'), render);
+    $('themeOn').onchange = function () { S.setThemeOn(this.checked); };
     $('sf').onsubmit = function (e) {
       e.preventDefault(); msg('sm', 'Saving…');
       S.updateProfile({ username: $('su').value, display: $('sd').value, avatar: m.avatar, discoverable: $('sdisc').checked, share: root.querySelector('input[name=ss]:checked').value })
