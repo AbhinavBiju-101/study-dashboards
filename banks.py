@@ -37,16 +37,17 @@ def _baeng():
     return sections, questions
 
 
-def _phy():
-    syl = _read("phy", "syllabus.json")["modules"]
+def _flat(slug):
+    """Syllabus-driven layout: {questions:[{module,topic,subtopic,bloom,question,options,answer}]} (phy, bacse104, bamat207 ...)."""
+    syl = _read(slug, "syllabus.json")["modules"]
     mod_title = {m["n"]: m["title"] for m in syl}
     sub_title = {s["id"]: s["title"] for m in syl for t in m["topics"] for s in t["subtopics"]}
     top_title = {t["id"]: t["title"] for m in syl for t in m["topics"]}
     secs, questions = {}, []
-    for q in _read("phy", "quiz_bank.json")["questions"]:
+    for q in _read(slug, "quiz_bank.json")["questions"]:
         sid = q.get("subtopic") or q["topic"]
         title = sub_title.get(sid) or top_title.get(q["topic"], sid)
-        key = f"phy:{sid}"
+        key = f"{slug}:{sid}"
         if key not in secs:
             secs[key] = {"id": key, "group": f"Module {q['module']} · {mod_title.get(int(q['module']), '')}",
                          "label": title, "n": 0}
@@ -65,13 +66,17 @@ def build_bank(subjects):
         "evs": lambda: _by_unit_bank("evs", "W", "Week", evs_titles),
         "be": lambda: _by_unit_bank("be", "M", "Module", be_titles),
         "baeng101": _baeng,
-        "phy": _phy,
+        "phy": lambda: _flat("phy"),
+        "bacse104": lambda: _flat("bacse104"),
+        "bamat207": lambda: _flat("bamat207"),
     }
     out_subjects, out_questions = [], []
     for s in subjects:
         if s["slug"] not in loaders:  # self-graded problem banks (e.g. bamat101) are not MCQ: kept out of the mixed quiz
             continue
         secs, qs = loaders[s["slug"]]()
+        if not qs:  # bank file exists but holds no questions yet
+            continue
         out_subjects.append({"slug": s["slug"], "code": s["code"], "title": s["title"], "accent": s["accent"], "sections": secs})
         for sec_id, level, q, options, answer in qs:
             out_questions.append({"s": s["slug"], "c": sec_id, "l": level, "q": q, "o": options, "a": answer})

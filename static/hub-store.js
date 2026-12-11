@@ -25,7 +25,7 @@
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
   function record(a) {
-    var rows = (a.rows || []).filter(function (r) { return r && r.length === 4; });
+    var rows = (a.rows || []).filter(function (r) { return r && r.length >= 4; });
     if (!rows.length) return null;
     var answered = rows.filter(function (r) { return r[3] !== -1; }).length;
     var correct = rows.filter(function (r) { return r[3] === 1; }).length;

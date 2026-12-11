@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ m.title }} · {{ c.code }} · Common reader{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/common.css">
+{% if m.math %}<link rel="stylesheet" href="/{{ c.slug }}/static/katex/katex.min.css">{% endif %}
+<div class="wrap cr-layout" style="--accent: {{ c.accent }}">
+  <aside class="cr-side">
+    <a class="small" href="/c/{{ c.slug }}">← {{ c.code }} overview</a>
+    <ol class="cr-mods">
+    {% for x in c.modules %}
+      <li{% if x.n == m.n %} class="on"{% endif %}><a href="{{ x.url }}">{{ x.title }}</a>
+        {% if x.n == m.n %}<ul>{% for t in x.topics %}<li><a href="#{{ t.id }}">{{ t.title }}</a></li>{% endfor %}</ul>{% endif %}
+      </li>
+    {% endfor %}
+    </ol>
+  </aside>
+  <article class="cr-body">
+    <p class="eyebrow">{{ c.code }} · {{ c.unit[:-1]|capitalize }} {{ m.n }} · {{ m.minutes }} min read</p>
+    <h1>{{ m.title }}</h1>
+    <div class="cr-content">{{ m.html|safe }}</div>
+    <div class="cr-pager">
+      {% if prev %}<a class="btn" href="{{ prev.url }}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}
+      <a class="btn" href="{{ m.orig }}">Original page</a>
+      {% if nxt %}<a class="btn primary" href="{{ nxt.url }}">{{ nxt.title }} →</a>{% elif c.quiz_url and c.questions %}<a class="btn primary" href="{{ c.quiz_url }}">Take the quiz →</a>{% else %}<a class="btn primary" href="/c/{{ c.slug }}">Overview →</a>{% endif %}
+    </div>
+  </article>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='hub-notes.js') }}" data-page="{{ m.orig }}" data-slug="{{ c.slug }}" data-root=".cr-content"></script>
+<script src="{{ url_for('static', filename='hub-reading.js') }}" data-mode="track" data-slug="{{ c.slug }}"></script>
+{% if m.math %}
+<script src="/{{ c.slug }}/static/katex/katex.min.js"></script>
+<script src="/{{ c.slug }}/static/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.querySelector('.cr-content'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});</script>
+{% endif %}
+{% endblock %}

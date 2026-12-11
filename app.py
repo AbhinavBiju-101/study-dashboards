@@ -41,13 +41,28 @@ _HEAD_END = re.compile(r"</head\s*>", re.I)
 _HAS_ICON = re.compile(r'rel=["\']?(?:shortcut )?icon', re.I)
 
 
+_SUBJ = {s["slug"]: s for s in SUBJECTS}
+_NOTE_RX = {s["slug"]: re.compile(s["note_pattern"]) for s in SUBJECTS}
+
+
 def load_subapp(slug):
     """Import dashboards/<slug>-dashboard/app.py under a unique module name and return its Flask app."""
     path = ROOT / "dashboards" / f"{slug}-dashboard" / "app.py"
     spec = importlib.util.spec_from_file_location(f"dash_{slug}", path)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
-    spec.loader.exec_module(mod)
+    # a dashboard may import helper modules that sit beside its app.py (e.g. notes_loader): make them importable
+    # while it loads, then forget them so two dashboards with same-named helpers never share a module object
+    before = set(sys.modules)
+    sys.path.insert(0, str(path.parent))
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.path.remove(str(path.parent))
+        for name in set(sys.modules) - before:
+            m = sys.modules.get(name)
+            if getattr(m, "__file__", None) and str(path.parent) in str(m.__file__) and name != spec.name:
+                sys.modules.pop(name, None)
     sub = mod.app
 
     # One origin now hosts every dashboard: keep their cookies/secrets apart.
@@ -65,13 +80,20 @@ def load_subapp(slug):
             return resp
         if not _HAS_ICON.search(page):
             page = _HEAD_END.sub(lambda m: FAVICON + m.group(0), page, count=1)
-        tail = HUB_PILL
+        tail = HUB_PILL + '<script src="/static/hub-search.js"></script>'
         selfgraded = slug in SELF_GRADED
+        full = request.script_root + request.path                        # e.g. /evs/week/1
+        if _NOTE_RX[slug].fullmatch(request.path):                       # a notes page: highlights, notes, resume position
+            tail += ('<script src="/static/hub-auth.js"></script><script src="/static/hub-notes.js" data-page="' + full + '" data-slug="' + slug + '"></script>'
+                     '<script src="/static/hub-reading.js" data-mode="track" data-slug="' + slug + '"></script>')
+        elif request.path == "/":                                        # the dashboard's front page: offer to continue reading
+            tail += ('<script>window.HUB=window.HUB||{subjects:' + json.dumps({slug: {"code": _SUBJ[slug]["code"], "accent": _SUBJ[slug]["accent"]}}) + '};</script>'
+                     '<script src="/static/hub-auth.js"></script><script src="/static/hub-reading.js" data-mode="popup" data-slug="' + slug + '"></script>')
         if request.path == "/quiz" and "quiz/start" in page and not selfgraded:  # quiz setup: marking-scheme panel
             tail += '<script src="/static/hub-marking.js" data-mode="setup"></script>'
         if request.path == "/quiz/start" or "hubRecord(" in page:  # quiz result screens call hubRecord() to save progress here
             tail += ('<script src="/static/hub-store.js"></script><script src="/static/hub-marking.js"></script><script src="/static/hub-auth.js"></script>'
-                     f'<script src="/static/hub-record.js" data-slug="{slug}"></script>')
+                     f'<script src="/static/hub-record.js" data-slug="{slug}"></script><script src="/static/hub-icons.js"></script><script src="/static/hub-social.js"></script>')
         resp.set_data(_BODY_END.sub(lambda m: tail + m.group(0), page, count=1))
         return resp
 
@@ -127,7 +149,7 @@ def shared():
     public = {s["slug"]: {"code": s["code"], "title": s["title"], "accent": s["accent"]} for s in SUBJECTS}
     return {"subjects_json": json.dumps(public), "nav": [
         ("home", "/", "Home"), ("subjects", "/subjects", "Subjects"), ("quiz", "/quiz", "Mixed quiz"),
-        ("progress", "/progress", "Progress"), ("search", "/search", "Search"), ("common", "/c", "Common ⚗"), ("account", "/account", "Account")]}
+        ("progress", "/progress", "Progress"), ("social", "/social", "Friends"), ("notes", "/notes", "My notes"), ("account", "/account", "Account")]}
 
 
 def page(template, active, **ctx):
@@ -147,7 +169,7 @@ def subjects():
 
 @hub.route("/c")
 def common_library():
-    return page("common_library.html", "common", courses=READER.library())
+    return redirect("/subjects")
 
 
 @hub.route("/c/<slug>")
@@ -155,7 +177,18 @@ def common_course(slug):
     course = READER.course(slug)
     if not course:
         abort(404)
-    return page("common_course.html", "common", c=course, others=[c for c in READER.library() if c["slug"] != slug])
+    return page("common_course.html", "subjects", c=course)
+
+
+@hub.route("/c/<slug>/<int:n>")
+def common_module(slug, n):
+    course = READER.course(slug)
+    mod = next((m for m in (course or {}).get("modules", []) if m["n"] == n), None)
+    if not mod:
+        abort(404)
+    i = course["modules"].index(mod)
+    ms = course["modules"]
+    return page("common_read.html", "subjects", c=course, m=mod, prev=ms[i - 1] if i else None, nxt=ms[i + 1] if i + 1 < len(ms) else None)
 
 
 @hub.route("/api/common/<slug>.json")
@@ -194,7 +227,26 @@ def api_search():
     subject = request.args.get("subject") or None
     if subject and subject not in SUBAPPS:
         subject = None
-    return jsonify(INDEX.search(q, subject))
+    try:
+        limit = max(1, min(40, int(request.args.get("limit", 40))))
+    except ValueError:
+        limit = 40
+    return jsonify(INDEX.search(q, subject, limit=limit))
+
+
+@hub.route("/api/subjects.json")
+def api_subjects():
+    return jsonify({s["slug"]: {"code": s["code"], "title": s["title"], "accent": s["accent"]} for s in SUBJECTS})
+
+
+@hub.route("/social")
+def social():
+    return page("social.html", "social")
+
+
+@hub.route("/notes")
+def notes():
+    return page("notes.html", "notes")
 
 
 @hub.route("/account")

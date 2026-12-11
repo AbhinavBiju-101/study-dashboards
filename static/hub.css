@@ -206,3 +206,23 @@ table.t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middl
 .si-box h2{margin:0 0 6px;font-size:1.3rem}.si-box p{margin:0 0 16px;color:var(--muted)}
 .si-actions{display:flex;flex-direction:column;gap:10px}.si-actions .btn{justify-content:center;width:100%}
 .si-skip{background:none;border:0;color:var(--muted);font:600 .88rem var(--sans);cursor:pointer;padding:8px;text-decoration:underline}
+.subject .cr-link{position:relative;z-index:2;display:inline-block;margin:10px 0 4px;font-size:.84rem;font-weight:700;color:var(--accent);text-decoration:none}
+.subject .cr-link span{font-weight:500;color:var(--muted)}
+.subject .cr-link:hover{text-decoration:underline}
+/* social layer */
+.nav-xp{margin-left:6px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink);border:1px solid var(--line);font-size:.78rem;font-weight:700;white-space:nowrap}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;position:relative;overflow:hidden;flex:none;vertical-align:middle}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#xp-card{padding:14px 16px}#xp-card .xp-row{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit}
+.xp-main{flex:1;min-width:0}.xp-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.xp-league{margin-left:auto;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--lc,#a9713f);padding:2px 9px;border-radius:999px}
+.xp-bar{height:9px;background:#ebe6d6;border-radius:999px;overflow:hidden;margin:7px 0 6px}.xp-bar i{display:block;height:100%;background:linear-gradient(90deg,#2f6b4f,#6fae7f);border-radius:999px}
+
+/* class themes (set by hub-social.js from the chosen class) */
+html[data-cls=warrior]{--brand:#b23a30;--bg:#fcf8f6;--soft:#f8ece9;--line:#ecdcd7;--line-2:#dfc7c0}
+html[data-cls=archer]{--brand:#2c7d52;--bg:#f8fbf8;--soft:#eaf4ee;--line:#d8e6dc;--line-2:#c2d6c8}
+html[data-cls=wizard]{--brand:#5b47b8;--bg:#faf9fe;--soft:#efecfa;--line:#e0dbf2;--line-2:#cdc6e8}
+html[data-cls] .topbar{border-bottom-color:var(--brand)}
+html[data-cls] .btn.primary{background:var(--brand);border-color:var(--brand)}
+.xp-badge{flex:none;display:block;line-height:0}.xp-lgi{display:inline-block;vertical-align:-3px;margin-right:4px;line-height:0}
+.xp-league{display:inline-flex;align-items:center}

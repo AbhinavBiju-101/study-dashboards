@@ -29,12 +29,4 @@
       '<div class="bar-track"><div class="bar-fill ' + H.cls(p) + '" style="width:' + p + '%"></div></div>' + (extra || '') + '</div>';
   };
 
-  // "/" focuses the search box (unless you're typing somewhere)
-  document.addEventListener('keydown', function (e) {
-    var t = e.target, typing = t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
-    if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      var q = document.getElementById('page-q') || document.getElementById('nav-q');
-      if (q) { e.preventDefault(); q.focus(); q.select(); }
-    }
-  });
 })(window);

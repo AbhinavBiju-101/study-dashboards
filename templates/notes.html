@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}My notes · Study Dashboards{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">My notes</p>
+    <h1>Highlights and notes.</h1>
+    <p class="lede">Select text on any notes page to highlight it or attach a note. Everything you mark lands here, ready to jump back to. <span id="where">Saved in this browser.</span></p>
+  </div>
+
+  <div class="card" id="tools" hidden>
+    <div class="preset-row" style="align-items:center;gap:10px;flex-wrap:wrap">
+      <input id="f-q" type="search" placeholder="Filter your highlights and notes…" autocomplete="off" style="flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff">
+      <select id="f-s" aria-label="Subject" style="padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff"></select>
+      <label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="f-n"> With notes only</label>
+      <button class="btn" id="exp" type="button">Export Markdown</button>
+    </div>
+    <p class="muted small" id="count" style="margin:10px 0 0" aria-live="polite"></p>
+  </div>
+
+  <div id="empty" class="empty" hidden>
+    No highlights yet. Open any notes page, select a sentence, and pick a colour (or <b>✎ Note</b>). Press <kbd>/</kbd> anywhere to search.
+  </div>
+  <div id="list"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='hub-notes.js') }}"></script>
+<script>
+(function () {
+  var H = Hub, N = HubNotes, $ = function (id) { return document.getElementById(id); };
+  var qs = new URLSearchParams(location.search), pageFilter = qs.get('page') || '';
+  var COL = N.COLORS;
+
+  HubAuth.on(function (s) { $('where').textContent = s.user ? 'Synced to your account.' : (s.enabled ? 'Saved in this browser. Sign in on the Account page to keep them on every device.' : 'Saved in this browser.'); });
+  var subjSel = $('f-s');
+  subjSel.innerHTML = '<option value="">All subjects</option>' + Object.keys(H.subjects).map(function (k) { return '<option value="' + k + '">' + H.esc(H.subjects[k].code + ' · ' + H.subjects[k].title) + '</option>'; }).join('');
+
+  function slugOf(it) { return it.slug || (it.page.split('/')[1] || ''); }
+  function filtered() {
+    var q = $('f-q').value.trim().toLowerCase(), s = subjSel.value, nOnly = $('f-n').checked;
+    return N.all().filter(function (it) {
+      if (pageFilter && it.page !== pageFilter) return false;
+      if (s && slugOf(it) !== s) return false;
+      if (nOnly && !it.note) return false;
+      return !q || (it.exact + ' ' + (it.note || '') + ' ' + (it.secTitle || '') + ' ' + (it.title || '')).toLowerCase().indexOf(q) >= 0;
+    }).sort(function (a, b) { return (b.upd || b.ts) - (a.upd || a.ts); });
+  }
+
+  function draw() {
+    var all = N.all(), list = filtered();
+    $('tools').hidden = !all.length; $('empty').hidden = all.length > 0;
+    $('count').innerHTML = list.length + ' of ' + all.length + ' shown' + (pageFilter ? ' · only the page <b>' + H.esc(pageFilter) + '</b> <a href="/notes">show all</a>' : '');
+    var groups = {}, order = [];
+    list.forEach(function (it) { var k = it.page; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(it); });
+    $('list').innerHTML = order.map(function (k) {
+      var g = groups[k], sl = slugOf(g[0]), s = H.subjects[sl] || {};
+      return '<section class="card section" style="--accent:' + (s.accent || '#5f6b63') + ';border-top:3px solid var(--accent)">' +
+        '<div class="section-head"><h2 style="font-size:1.05rem"><span class="tag" style="--accent:' + (s.accent || '#5f6b63') + '">' + H.esc(s.code || sl) + '</span> ' + H.esc(g[0].title || k) + '</h2>' +
+        '<a class="btn sm" href="' + H.esc(k) + '">Open page</a></div>' +
+        g.map(function (it) {
+          return '<div class="hl-card" data-id="' + it.id + '" style="margin-top:12px;padding:10px 12px;border-left:5px solid ' + (COL[it.color] || COL.y) + ';background:#fff;border-radius:8px;border:1px solid var(--line);border-left-width:5px">' +
+            '<div style="font-size:.95rem">“' + H.esc(it.exact.length > 400 ? it.exact.slice(0, 400) + '…' : it.exact) + '”</div>' +
+            (it.note ? '<div class="note" style="margin-top:8px;padding:8px 10px;background:#faf6ea;border-radius:8px;white-space:pre-wrap">' + H.esc(it.note) + '</div>' : '') +
+            '<div class="muted small" style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span>' + (it.secTitle ? H.esc(it.secTitle) + ' · ' : '') + H.ago(it.upd || it.ts) + '</span>' +
+            '<a href="' + H.esc(it.page) + '?hl=' + encodeURIComponent(it.id) + '">Jump to it →</a><button type="button" class="btn sm" data-edit>' + (it.note ? 'Edit note' : 'Add note') + '</button><button type="button" class="btn sm danger" data-del>Delete</button></div></div>';
+        }).join('') + '</section>';
+    }).join('');
+  }
+
+  $('list').addEventListener('click', function (e) {
+    var card = e.target.closest('.hl-card'); if (!card) return;
+    var it = N.get(card.dataset.id); if (!it) return;
+    if (e.target.closest('[data-del]')) { if (confirm('Delete this highlight and its note?')) { N.remove(it.id); draw(); } }
+    else if (e.target.closest('[data-edit]')) {
+      var v = prompt('Note for this highlight:', it.note || '');
+      if (v !== null) { it.note = v; N.upsert(it); draw(); }
+    }
+  });
+  ['f-q', 'f-s', 'f-n'].forEach(function (id) { $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
+  $('exp').onclick = function () {
+    var md = '# My notes\n\n', cur = '';
+    filtered().sort(function (a, b) { return a.page < b.page ? -1 : a.page > b.page ? 1 : a.ts - b.ts; }).forEach(function (it) {
+      if (it.page !== cur) { cur = it.page; md += '\n## ' + (it.title || it.page) + ' (' + it.page + ')\n\n'; }
+      md += '> ' + it.exact.replace(/\n/g, ' ') + '\n' + (it.secTitle ? '\n*' + it.secTitle + '*\n' : '') + (it.note ? '\n' + it.note + '\n' : '') + '\n';
+    });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' })); a.download = 'my-notes.md';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  N.onchange(draw); draw();
+})();
+</script>
+{% endblock %}

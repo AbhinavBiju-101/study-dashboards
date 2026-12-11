@@ -1,0 +1,531 @@
+-- Study Dashboards: social layer (XP, levels, classes, titles, daily/weekly/monthly leagues, friends, activity).
+-- Run AFTER schema.sql, once, in Supabase: SQL Editor -> New query -> paste -> Run.  Safe to run again.
+--
+-- Security model: the four tables below have row level security ON and NO policies, and all rights are revoked from the
+-- browser roles, so the public anon key cannot read or write them directly.  The browser only calls the security-definer
+-- functions at the bottom, and each one checks auth.uid() and returns only what that signed-in user is allowed to see:
+--   * your own profile and history
+--   * name, avatar, level, XP and streak of ACCEPTED friends (never email addresses)
+--   * a stranger only by exact username, and only if they left "discoverable" on
+-- XP is never written by the browser: a trigger awards it when a quiz attempt is saved (see award_xp), with caps, and each
+-- question can earn XP only once per day (xp_questions).  Leagues (daily / weekly / monthly) are settled by settle_leagues.
+
+create table if not exists public.profiles (
+  user_id        uuid primary key references auth.users(id) on delete cascade,
+  username       text not null unique check (username ~ '^[a-z0-9_]{3,20}$'),
+  display_name   text not null default '' check (char_length(display_name) <= 40),
+  avatar         text not null default '' check (char_length(avatar) <= 400),
+  tz_min         int  not null default 0 check (tz_min between -840 and 840),      -- minutes east of UTC, so "today" means the user's today
+  discoverable   boolean not null default true,
+  share_activity text not null default 'basic' check (share_activity in ('off', 'basic', 'full')),
+  xp             bigint not null default 0,
+  streak         int not null default 0,
+  best_streak    int not null default 0,
+  last_day       date,
+  created_at     timestamptz not null default now()
+);
+
+create table if not exists public.friendships (
+  id         bigint generated always as identity primary key,
+  requester  uuid not null references auth.users(id) on delete cascade,
+  addressee  uuid not null references auth.users(id) on delete cascade,
+  status     text not null default 'pending' check (status in ('pending', 'accepted')),
+  created_at timestamptz not null default now(),
+  check (requester <> addressee)
+);
+create unique index if not exists friendships_pair on public.friendships (least(requester, addressee), greatest(requester, addressee));
+create index if not exists friendships_addressee on public.friendships (addressee);
+
+create table if not exists public.xp_events (
+  id         bigint generated always as identity primary key,
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  attempt_id text not null,
+  ts         timestamptz not null,
+  day        date not null,                       -- the user's local day
+  kind       text not null default 'quiz',
+  xp         int not null,
+  unique (user_id, attempt_id)
+);
+alter table public.xp_events add column if not exists fresh   int not null default 0;   -- questions that earned XP in this attempt
+alter table public.xp_events add column if not exists repeats int not null default 0;   -- questions that had already earned XP that day
+create index if not exists xp_events_user_ts on public.xp_events (user_id, ts);
+
+-- one row per question per local day: that question's XP has been paid out for that day
+create table if not exists public.xp_questions (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  day     date not null,
+  qid     text not null,
+  primary key (user_id, day, qid)
+);
+
+alter table public.profiles add column if not exists cls       text check (cls in ('warrior', 'archer', 'wizard'));   -- class, chosen from level 2
+alter table public.profiles add column if not exists title_key text;                                                        -- the earned title shown on the profile card
+alter table public.xp_events add column if not exists perfect boolean not null default false;
+
+-- accomplishments ("titles"); the catalogue (names, descriptions) lives in the browser, the criteria in grant_titles()
+create table if not exists public.user_titles (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  key     text not null,
+  at      timestamptz not null default now(),
+  primary key (user_id, key)
+);
+
+-- where each user stands in the daily / weekly / monthly league ladders
+create table if not exists public.league_state (
+  user_id     uuid not null references auth.users(id) on delete cascade,
+  kind        text not null check (kind in ('day', 'week', 'month')),
+  tier        int  not null default 0 check (tier between 0 and 5),
+  settled     date not null,                 -- start date of the last period that has been settled
+  last_result text,                          -- promoted | demoted | stayed
+  last_xp     int,
+  primary key (user_id, kind)
+);
+
+create table if not exists public.activity (
+  id      bigint generated always as identity primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  ts      timestamptz not null default now(),
+  kind    text not null,                          -- quiz | level | streak | league | class
+  data    jsonb not null default '{}'
+);
+create index if not exists activity_user_ts on public.activity (user_id, ts desc);
+
+alter table public.profiles    enable row level security;
+alter table public.friendships enable row level security;
+alter table public.xp_events   enable row level security;
+alter table public.activity    enable row level security;
+alter table public.xp_questions enable row level security;
+alter table public.league_state enable row level security;
+alter table public.user_titles  enable row level security;
+revoke all on public.profiles, public.friendships, public.xp_events, public.activity, public.xp_questions, public.league_state, public.user_titles from anon, authenticated;
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- helpers
+-- ---------------------------------------------------------------------------------------------------------------
+-- Level n starts at 50*n*(n-1) XP: level 2 = 100, 3 = 300, 4 = 600, 5 = 1000, 10 = 4500 ...
+create or replace function public.level_of(p_xp bigint) returns int language sql immutable as $$
+  select greatest(1, floor((1 + sqrt(1 + p_xp::numeric / 12.5)) / 2))::int
+$$;
+
+-- start of the user's current local day / Monday-based week, as a timestamptz
+create or replace function public.period_start(p_period text, p_tz int) returns timestamptz language sql stable as $$
+  select ((date_trunc(case p_period when 'week' then 'week' when 'month' then 'month' else 'day' end,
+                      (now() at time zone 'UTC') + make_interval(mins => p_tz))
+           - make_interval(mins => p_tz)) at time zone 'UTC')
+$$;
+
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- leagues: six tiers (0 Bronze, 1 Silver, 2 Gold, 3 Platinum, 4 Diamond, 5 Obsidian), a separate ladder for day / week / month.
+-- At the end of each period your XP for that period decides the move: at or above the promotion cut-off you go up a tier,
+-- below the demotion cut-off you go down one, in between you stay.  Bronze cannot be demoted, Obsidian cannot be promoted.
+-- ---------------------------------------------------------------------------------------------------------------
+create or replace function public.league_cut(p_kind text, p_tier int, out promote int, out demote int) language sql immutable as $$
+  select case p_kind when 'day'  then (array[60, 100, 150, 220, 320, null])[p_tier + 1]
+                     when 'week' then (array[300, 500, 800, 1200, 1800, null])[p_tier + 1]
+                     else             (array[1000, 1800, 3000, 4500, 6500, null])[p_tier + 1] end,
+         case p_kind when 'day'  then (array[null, 30, 60, 100, 150, 220])[p_tier + 1]
+                     when 'week' then (array[null, 150, 300, 500, 800, 1200])[p_tier + 1]
+                     else             (array[null, 500, 1000, 1800, 3000, 4500])[p_tier + 1] end
+$$;
+create or replace function public.local_today(p_tz int) returns date language sql stable as $$ select ((now() at time zone 'UTC') + make_interval(mins => p_tz))::date $$;
+create or replace function public.period_floor(p_kind text, p_d date) returns date language sql immutable as $$
+  select case p_kind when 'week' then date_trunc('week', p_d)::date when 'month' then date_trunc('month', p_d)::date else p_d end $$;
+create or replace function public.period_next(p_kind text, p_d date) returns date language sql immutable as $$
+  select case p_kind when 'week' then p_d + 7 when 'month' then (p_d + interval '1 month')::date else p_d + 1 end $$;
+create or replace function public.period_prev(p_kind text, p_d date) returns date language sql immutable as $$
+  select case p_kind when 'week' then p_d - 7 when 'month' then (p_d - interval '1 month')::date else p_d - 1 end $$;
+
+-- applies every finished period since the last visit (lazily, whenever the user opens the app)
+create or replace function public.settle_leagues(p_user uuid, p_tz int, p_emit boolean) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare k text; cur date; st league_state%rowtype; nxt date; n int; xp int; c record; share text; res text;
+begin
+  select share_activity into share from profiles where user_id = p_user;
+  foreach k in array array['day', 'week', 'month'] loop
+    cur := period_floor(k, local_today(p_tz));
+    select * into st from league_state where user_id = p_user and kind = k;
+    if not found then
+      insert into league_state (user_id, kind, tier, settled) values (p_user, k, 0, period_prev(k, cur)) returning * into st;
+    end if;
+    nxt := period_next(k, st.settled); n := 0; res := null;
+    while period_next(k, nxt) <= cur and n < 80 loop
+      select coalesce(sum(e.xp), 0) into xp from xp_events e where e.user_id = p_user and e.day >= nxt and e.day < period_next(k, nxt);
+      select * into c from league_cut(k, st.tier);
+      if c.promote is not null and xp >= c.promote then st.tier := st.tier + 1; res := 'promoted';
+      elsif c.demote is not null and xp < c.demote then st.tier := st.tier - 1; res := 'demoted';
+      else res := 'stayed'; end if;
+      st.last_xp := xp; st.settled := nxt; nxt := period_next(k, nxt); n := n + 1;
+    end loop;
+    if n >= 80 then st.settled := period_prev(k, cur); end if;
+    if n > 0 then
+      update league_state set tier = st.tier, settled = st.settled, last_result = res, last_xp = st.last_xp where user_id = p_user and kind = k;
+      if p_emit and res in ('promoted', 'demoted') and share is distinct from 'off' then
+        insert into activity (user_id, kind, data) values (p_user, 'league', jsonb_build_object('ladder', k, 'tier', st.tier, 'result', res));
+      end if;
+    end if;
+  end loop;
+end $$;
+
+-- titles: evaluated lazily whenever the profile is read (idempotent)
+create or replace function public.grant_titles(p_user uuid) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare pr profiles%rowtype; qn bigint; subj int; fr int; mt int;
+begin
+  select * into pr from profiles where user_id = p_user; if not found then return; end if;
+  select coalesce(sum(fresh), 0) into qn from xp_events where user_id = p_user;
+  select count(distinct subject) into subj from attempts where user_id = p_user;
+  select count(*) into fr from friendships where status = 'accepted' and p_user in (requester, addressee);
+  select coalesce(max(tier), 0) into mt from league_state where user_id = p_user;
+  insert into user_titles (user_id, key)
+  select p_user, k from (values
+    ('first_steps', exists (select 1 from xp_events where user_id = p_user and xp > 0)),
+    ('streak_3',  pr.best_streak >= 3), ('streak_7', pr.best_streak >= 7), ('streak_30', pr.best_streak >= 30),
+    ('flawless',  exists (select 1 from xp_events where user_id = p_user and perfect)),
+    ('q_100', qn >= 100), ('q_1000', qn >= 1000),
+    ('lv_10', level_of(pr.xp) >= 10), ('lv_20', level_of(pr.xp) >= 20), ('lv_30', level_of(pr.xp) >= 30),
+    ('polymath', subj >= 5), ('social', fr >= 3),
+    ('gold', mt >= 2), ('obsidian', mt >= 5),
+    ('chosen', pr.cls is not null)) t(k, ok) where ok
+  on conflict do nothing;
+end $$;
+
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- XP: awarded by the database when a quiz attempt is saved
+--   2 XP per answered question + 3 more per correct one (so right = 5, wrong = 2, skipped = 0)
+--   BUT each question (qid) pays XP only once per local day; repeats the same day are worth 0
+--   quiz of 10+ fresh answers: +20 for 80% or better, +30 for a perfect score (capped at 300 per quiz)
+--   the first paying quiz of each day adds +25 and 5 per streak day (max 7)
+--   nothing for quizzes finished faster than one second per answered question
+-- ---------------------------------------------------------------------------------------------------------------
+create or replace function public.award_xp(p_user uuid, p_attempt text, p_data jsonb, p_ts timestamptz, p_emit boolean)
+returns int language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  pr profiles%rowtype;
+  ans int; cor int; secs numeric; base int := 0; acc int := 0; daily int := 0; total int;
+  fresh_a int := 0; fresh_c int := 0; reps int := 0;
+  d date; first_today boolean; st int; old_lv int; new_lv int; streak_up boolean := false;
+  r jsonb; i int := 0; q text; okv text; rows_ jsonb; ins int;
+begin
+  select * into pr from profiles where user_id = p_user;
+  if not found then return 0; end if;
+  if exists (select 1 from xp_events where user_id = p_user and attempt_id = p_attempt) then return 0; end if;
+
+  ans  := least(greatest(coalesce((p_data ->> 'answered')::int, 0), 0), 200);
+  cor  := least(greatest(coalesce((p_data ->> 'correct')::int, 0), 0), ans);
+  secs := coalesce((p_data ->> 'secs')::numeric, 0);
+  d    := ((p_ts at time zone 'UTC') + make_interval(mins => pr.tz_min))::date;
+  rows_ := case when jsonb_typeof(p_data -> 'rows') = 'array' then p_data -> 'rows' else '[]'::jsonb end;
+
+  if ans > 0 and secs >= ans then
+    if jsonb_array_length(rows_) = 0 then
+      fresh_a := ans; fresh_c := cor;                       -- old attempts without per-question detail
+    else
+      for r in select value from jsonb_array_elements(rows_) loop
+        i := i + 1; exit when i > 200;
+        okv := case when jsonb_typeof(r) = 'array' then r ->> 3 else null end;
+        continue when okv is null or okv not in ('0', '1', 'true', 'false');
+        q := case when jsonb_typeof(r) = 'array' and (r ->> 4) is not null then left(r ->> 4, 80)
+                  else md5(coalesce(p_data ->> 'subject', '') || '|' || coalesce(r ->> 0, '') || '|' || coalesce(r ->> 1, '') || '|' || coalesce(r ->> 2, '') || '|' || i) end;
+        insert into xp_questions (user_id, day, qid) values (p_user, d, q) on conflict do nothing;
+        get diagnostics ins = row_count;
+        if ins = 1 then fresh_a := fresh_a + 1; if okv in ('1', 'true') then fresh_c := fresh_c + 1; end if; else reps := reps + 1; end if;
+      end loop;
+      fresh_a := least(fresh_a, ans); fresh_c := least(fresh_c, fresh_a);
+    end if;
+    base := fresh_a * 2 + fresh_c * 3;
+    if fresh_a >= 10 and fresh_c * 100 >= fresh_a * 80 then acc := case when fresh_c = fresh_a then 30 else 20 end; end if;
+    base := least(base + acc, 300);
+  end if;
+
+  st := pr.streak;
+  first_today := base > 0 and not exists (select 1 from xp_events where user_id = p_user and day = d and xp > 0);
+  if first_today and (pr.last_day is null or d > pr.last_day) then
+    st := case when pr.last_day = d - 1 then pr.streak + 1 else 1 end;
+    streak_up := true;
+  end if;
+  if first_today then daily := 25 + 5 * least(st, 7); end if;
+  total := base + daily;
+
+  insert into xp_events (user_id, attempt_id, ts, day, xp, fresh, repeats, perfect) values (p_user, p_attempt, p_ts, d, total, fresh_a, reps, fresh_a >= 10 and fresh_c = fresh_a);
+  if total > 0 then
+    update profiles set xp = xp + total, streak = st, best_streak = greatest(best_streak, st),
+                        last_day = case when streak_up then d else last_day end
+     where user_id = p_user;
+    old_lv := level_of(pr.xp); new_lv := level_of(pr.xp + total);
+    if p_emit and pr.share_activity <> 'off' then
+      insert into activity (user_id, kind, data) values (p_user, 'quiz',
+        case when pr.share_activity = 'full'
+             then jsonb_build_object('xp', total, 'subject', p_data ->> 'subject', 'answered', fresh_a, 'pct', case when fresh_a > 0 then round(100.0 * fresh_c / fresh_a) else 0 end)
+             else jsonb_build_object('xp', total) end);
+      if new_lv > old_lv then insert into activity (user_id, kind, data) values (p_user, 'level', jsonb_build_object('level', new_lv)); end if;
+      if streak_up and st in (3, 7, 14, 30, 60, 100) then insert into activity (user_id, kind, data) values (p_user, 'streak', jsonb_build_object('days', st)); end if;
+    end if;
+  end if;
+  return total;
+end $$;
+
+create or replace function public.attempts_award() returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  perform award_xp(new.user_id, new.id, new.data, to_timestamp(new.ts / 1000.0), now() - to_timestamp(new.ts / 1000.0) < interval '15 minutes');
+  return new;
+end $$;
+drop trigger if exists attempts_award on public.attempts;
+create trigger attempts_award after insert on public.attempts for each row execute function public.attempts_award();
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- functions the browser calls (all check auth.uid())
+-- ---------------------------------------------------------------------------------------------------------------
+create or replace function public.social_me(p_tz int default 0) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); pr profiles%rowtype; tz int := least(greatest(coalesce(p_tz, 0), -840), 840);
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into pr from profiles where user_id = me;
+  if not found then return null; end if;
+  if pr.tz_min <> tz then update profiles set tz_min = tz where user_id = me; pr.tz_min := tz; end if;
+  perform settle_leagues(me, tz, true);
+  perform grant_titles(me);
+  return jsonb_build_object('username', pr.username, 'cls', pr.cls, 'title_key', pr.title_key,
+    'titles', (select coalesce(jsonb_agg(jsonb_build_object('k', key, 'at', at) order by at), '[]'::jsonb) from user_titles where user_id = me), 'display_name', pr.display_name, 'avatar', pr.avatar, 'discoverable', pr.discoverable,
+    'share_activity', pr.share_activity, 'xp', pr.xp, 'level', level_of(pr.xp), 'streak', pr.streak, 'best_streak', pr.best_streak, 'last_day', pr.last_day,
+    'today_xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('day', tz)),
+    'week_xp',  (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('week', tz)),
+    'month_xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('month', tz)),
+    'tiers',    (select coalesce(jsonb_object_agg(kind, tier), '{}'::jsonb) from league_state where user_id = me));
+end $$;
+
+create or replace function public.social_create_profile(p_username text, p_display text, p_avatar text, p_tz int, p_share text default 'basic') returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); u text := lower(trim(coalesce(p_username, '')));
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if u !~ '^[a-z0-9_]{3,20}$' then raise exception 'bad_username'; end if;
+  if exists (select 1 from profiles where user_id = me) then raise exception 'profile_exists'; end if;
+  if exists (select 1 from profiles where username = u) then raise exception 'username_taken'; end if;
+  insert into profiles (user_id, username, display_name, avatar, tz_min, share_activity)
+  values (me, u, left(trim(coalesce(p_display, '')), 40), left(coalesce(p_avatar, ''), 400), least(greatest(coalesce(p_tz, 0), -840), 840),
+          case when p_share in ('off', 'basic', 'full') then p_share else 'basic' end);
+  return social_me(p_tz);
+end $$;
+
+create or replace function public.social_update_profile(p_username text, p_display text, p_avatar text, p_discoverable boolean, p_share text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); u text := lower(trim(coalesce(p_username, '')));
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
+  if u !~ '^[a-z0-9_]{3,20}$' then raise exception 'bad_username'; end if;
+  if exists (select 1 from profiles where username = u and user_id <> me) then raise exception 'username_taken'; end if;
+  update profiles set username = u, display_name = left(trim(coalesce(p_display, '')), 40), avatar = left(coalesce(p_avatar, ''), 400),
+         discoverable = coalesce(p_discoverable, true), share_activity = case when p_share in ('off', 'basic', 'full') then p_share else share_activity end
+   where user_id = me;
+  return social_me((select tz_min from profiles where user_id = me));
+end $$;
+
+-- one-off: award XP for quiz history saved before the profile existed (idempotent; no feed entries)
+create or replace function public.social_backfill() returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); a record; got int := 0;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  for a in select id, ts, data from attempts where user_id = me order by ts asc loop
+    got := got + award_xp(me, a.id, a.data, to_timestamp(a.ts / 1000.0), false);
+  end loop;
+  return jsonb_build_object('awarded', got);
+end $$;
+
+create or replace function public.social_friends() returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  return coalesce((select jsonb_agg(r order by r ->> 'status', lower(r ->> 'username')) from (
+    select jsonb_build_object('username', o.username, 'display_name', o.display_name, 'avatar', o.avatar, 'status', f.status,
+             'direction', case when f.requester = me then 'out' else 'in' end, 'since', f.created_at,
+             'cls', o.cls, 'title_key', o.title_key, 'xp', case when f.status = 'accepted' then o.xp end, 'level', case when f.status = 'accepted' then level_of(o.xp) end,
+             'streak', case when f.status = 'accepted' then o.streak end) as r
+      from friendships f join profiles o on o.user_id = case when f.requester = me then f.addressee else f.requester end
+     where me in (f.requester, f.addressee)) t), '[]'::jsonb);
+end $$;
+
+create or replace function public.social_find(p_username text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); u text := lower(trim(coalesce(p_username, ''))); t profiles%rowtype; f friendships%rowtype; rel text := 'none';
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into t from profiles where username = u;
+  if not found then return null; end if;
+  if t.user_id = me then rel := 'self'; else
+    select * into f from friendships where least(requester, addressee) = least(me, t.user_id) and greatest(requester, addressee) = greatest(me, t.user_id);
+    if found then rel := case when f.status = 'accepted' then 'friend' when f.requester = me then 'pending_out' else 'pending_in' end;
+    elsif not t.discoverable then return null; end if;
+  end if;
+  return jsonb_build_object('username', t.username, 'display_name', t.display_name, 'avatar', t.avatar, 'relation', rel);
+end $$;
+
+create or replace function public.social_request(p_username text) returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); u text := lower(trim(coalesce(p_username, ''))); t profiles%rowtype; f friendships%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
+  select * into t from profiles where username = u;
+  if not found then raise exception 'not_found'; end if;
+  if t.user_id = me then raise exception 'self'; end if;
+  select * into f from friendships where least(requester, addressee) = least(me, t.user_id) and greatest(requester, addressee) = greatest(me, t.user_id);
+  if found then
+    if f.status = 'pending' and f.addressee = me then update friendships set status = 'accepted' where id = f.id; return 'accepted'; end if;   -- they had already asked you
+    return 'exists';
+  end if;
+  if not t.discoverable then raise exception 'not_found'; end if;
+  if (select count(*) from friendships where requester = me and status = 'pending') >= 50 then raise exception 'too_many_requests'; end if;
+  if (select count(*) from friendships where me in (requester, addressee) and status = 'accepted') >= 200 then raise exception 'too_many_friends'; end if;
+  insert into friendships (requester, addressee) values (me, t.user_id);
+  return 'sent';
+end $$;
+
+create or replace function public.social_respond(p_username text, p_accept boolean) returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); t uuid;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select user_id into t from profiles where username = lower(trim(coalesce(p_username, '')));
+  if t is null then raise exception 'not_found'; end if;
+  if p_accept then
+    update friendships set status = 'accepted' where requester = t and addressee = me and status = 'pending';
+    if not found then raise exception 'not_found'; end if;
+    return 'accepted';
+  end if;
+  delete from friendships where requester = t and addressee = me and status = 'pending';
+  return 'declined';
+end $$;
+
+create or replace function public.social_remove(p_username text) returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); t uuid;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select user_id into t from profiles where username = lower(trim(coalesce(p_username, '')));
+  if t is null then return 'gone'; end if;
+  delete from friendships where (requester = me and addressee = t) or (requester = t and addressee = me);
+  return 'removed';
+end $$;
+
+create or replace function public.social_leaderboard(p_period text, p_tz int) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); tz int := least(greatest(coalesce(p_tz, 0), -840), 840); s timestamptz;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  s := period_start(case p_period when 'week' then 'week' when 'month' then 'month' else 'day' end, tz);
+  return coalesce((select jsonb_agg(r order by (r ->> 'period_xp')::int desc, (r ->> 'xp')::bigint desc, r ->> 'username') from (
+    select jsonb_build_object('username', p.username, 'display_name', p.display_name, 'avatar', p.avatar, 'cls', p.cls, 'title_key', p.title_key, 'xp', p.xp, 'level', level_of(p.xp), 'streak', p.streak,
+             'is_me', p.user_id = me, 'period_xp', coalesce((select sum(e.xp) from xp_events e where e.user_id = p.user_id and e.ts >= s), 0),
+             'tier', coalesce((select l.tier from league_state l where l.user_id = p.user_id and l.kind = case p_period when 'week' then 'week' when 'month' then 'month' else 'day' end), 0)) as r
+      from profiles p
+     where p.user_id = me or p.user_id in (select case when requester = me then addressee else requester end from friendships where status = 'accepted' and me in (requester, addressee))) t), '[]'::jsonb);
+end $$;
+
+create or replace function public.social_feed(p_limit int default 30) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  return coalesce((select jsonb_agg(r order by (r ->> 'ts') desc) from (
+    select jsonb_build_object('id', a.id, 'ts', a.ts, 'kind', a.kind, 'data', a.data, 'username', p.username, 'display_name', p.display_name, 'avatar', p.avatar, 'is_me', p.user_id = me) as r
+      from activity a join profiles p on p.user_id = a.user_id
+     where (a.user_id = me or a.user_id in (select case when requester = me then addressee else requester end from friendships where status = 'accepted' and me in (requester, addressee)))
+       and (a.user_id = me or p.share_activity <> 'off')
+     order by a.ts desc limit least(greatest(coalesce(p_limit, 30), 1), 60)) t), '[]'::jsonb);
+end $$;
+
+-- one league ladder for the signed-in user: tier, this period's XP, both cut-offs, when the period ends, how the last one went
+create or replace function public.social_leagues(p_tz int) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); tz int := least(greatest(coalesce(p_tz, 0), -840), 840); k text; out_ jsonb := '{}'::jsonb; st league_state%rowtype; c record; cur date; xp int;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if not exists (select 1 from profiles where user_id = me) then return null; end if;
+  perform settle_leagues(me, tz, true);
+  foreach k in array array['day', 'week', 'month'] loop
+    select * into st from league_state where user_id = me and kind = k;
+    cur := period_floor(k, local_today(tz));
+    select coalesce(sum(e.xp), 0) into xp from xp_events e where e.user_id = me and e.day >= cur and e.day < period_next(k, cur);
+    select * into c from league_cut(k, st.tier);
+    out_ := out_ || jsonb_build_object(k, jsonb_build_object('tier', st.tier, 'xp', xp, 'promote', c.promote, 'demote', c.demote,
+      'last_result', st.last_result, 'last_xp', st.last_xp,
+      'ends_at', ((period_next(k, cur)::timestamp - make_interval(mins => tz)) at time zone 'UTC'),
+      'cuts', (select jsonb_agg(jsonb_build_array(x.promote, x.demote) order by t) from generate_series(0, 5) t, lateral league_cut(k, t) x)));
+  end loop;
+  return out_;
+end $$;
+
+-- what the last saved attempt earned (for the "+N XP" toast)
+create or replace function public.social_last_award(p_attempt text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); e xp_events%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into e from xp_events where user_id = me and attempt_id = p_attempt;
+  if not found then return null; end if;
+  return jsonb_build_object('xp', e.xp, 'fresh', e.fresh, 'repeats', e.repeats);
+end $$;
+
+-- pick (or change) your class; unlocked at level 2
+create or replace function public.social_set_class(p_class text) returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); pr profiles%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
+  if p_class is not null and p_class not in ('warrior', 'archer', 'wizard') then raise exception 'bad_class'; end if;
+  if p_class is not null and level_of(pr.xp) < 2 then raise exception 'class_locked'; end if;
+  update profiles set cls = p_class where user_id = me;
+  if p_class is not null and pr.cls is null and pr.share_activity <> 'off' then
+    insert into activity (user_id, kind, data) values (me, 'class', jsonb_build_object('cls', p_class));
+  end if;
+  return coalesce(p_class, '');
+end $$;
+
+-- wear one of the titles you have earned (null clears it)
+create or replace function public.social_set_title(p_key text) returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if p_key is not null and not exists (select 1 from user_titles where user_id = me and key = p_key) then raise exception 'title_locked'; end if;
+  update profiles set title_key = p_key where user_id = me;
+  return coalesce(p_key, '');
+end $$;
+
+create or replace function public.social_delete_me() returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  delete from friendships where requester = me or addressee = me;
+  delete from activity where user_id = me;
+  delete from xp_events where user_id = me;
+  delete from xp_questions where user_id = me;
+  delete from league_state where user_id = me;
+  delete from user_titles where user_id = me;
+  delete from profiles where user_id = me;
+  return 'deleted';
+end $$;
+
+-- only signed-in users may call the functions
+do $$
+declare f text;
+begin
+  foreach f in array array['social_me(int)', 'social_create_profile(text,text,text,int,text)', 'social_update_profile(text,text,text,boolean,text)', 'social_backfill()',
+    'social_friends()', 'social_find(text)', 'social_request(text)', 'social_respond(text,boolean)', 'social_remove(text)', 'social_leaderboard(text,int)',
+    'social_feed(int)', 'social_leagues(int)', 'social_set_class(text)', 'social_set_title(text)', 'social_last_award(text)', 'social_delete_me()'] loop
+    execute format('revoke all on function public.%s from public, anon', f);
+    execute format('grant execute on function public.%s to authenticated', f);
+  end loop;
+  revoke all on function public.award_xp(uuid, text, jsonb, timestamptz, boolean) from public, anon, authenticated;
+  revoke all on function public.attempts_award() from public, anon, authenticated;
+  revoke all on function public.settle_leagues(uuid, int, boolean) from public, anon, authenticated;
+  revoke all on function public.grant_titles(uuid) from public, anon, authenticated;
+end $$;

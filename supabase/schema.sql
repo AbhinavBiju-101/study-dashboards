@@ -29,3 +29,33 @@ create policy "own attempts" on public.attempts
 drop policy if exists "own settings" on public.user_settings;
 create policy "own settings" on public.user_settings
   for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+
+-- ---- Highlights, personal notes and reading position (added later; safe to run again) ----
+create table if not exists public.highlights (
+  user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  id         text not null,
+  page       text not null,              -- page path, e.g. /evs/week/1
+  data       jsonb not null,             -- quote, context, colour, note, section...
+  deleted    boolean not null default false,   -- tombstone so deletions sync to other devices
+  updated_at timestamptz not null default now(),
+  primary key (user_id, id)
+);
+create index if not exists highlights_user_page on public.highlights (user_id, page);
+
+create table if not exists public.reading_position (
+  user_id    uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  data       jsonb not null,             -- last place read per subject
+  updated_at timestamptz not null default now()
+);
+
+alter table public.highlights       enable row level security;
+alter table public.reading_position enable row level security;
+
+drop policy if exists "own highlights" on public.highlights;
+create policy "own highlights" on public.highlights
+  for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+drop policy if exists "own reading position" on public.reading_position;
+create policy "own reading position" on public.reading_position
+  for all using (user_id = auth.uid()) with check (user_id = auth.uid());

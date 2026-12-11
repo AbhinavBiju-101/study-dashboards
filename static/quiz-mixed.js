@@ -213,10 +213,13 @@
   /* ---------- results ---------- */
   function status(q) { return q.ans === null ? 'skipped' : q.ans === q.a ? 'correct' : 'wrong'; }
 
+  function qhash(t) { var h = 5381, i; t = String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
+  function qid(q) { return q.s + ':' + qhash(q.q || ''); }   // same id the single-subject quiz derives (hub-record.js)
+
   function finish() {
     var R = run; R.Q[R.i].t += (Date.now() - R.ts) / 1000; R.done = true; clearInterval(tick); window.onbeforeunload = null;
     var secs = R.Q.reduce(function (a, q) { return a + q.t; }, 0);
-    var rows = R.Q.map(function (q) { return [q.s, SECS[q.c].label, q.l, q.ans === null ? -1 : (q.ans === q.a ? 1 : 0)]; });
+    var rows = R.Q.map(function (q) { return [q.s, SECS[q.c].label, q.l, q.ans === null ? -1 : (q.ans === q.a ? 1 : 0), qid(q)]; });
     var sc = window.HubMarking ? HubMarking.score(rows.map(function (r) { return r[3]; })) : null;
     R.marks = sc;
     var saved = HubStore.record({ subject: 'mixed', mode: 'mixed', secs: secs, rows: rows, marks: sc && sc.marks, max: sc && sc.max, scheme: sc && [sc.scheme.c, sc.scheme.w, sc.scheme.u] });

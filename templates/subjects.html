@@ -21,9 +21,10 @@
       <p>{{ s.blurb }}</p>
       <div class="stats">
         <div><b>{{ s.units }}</b><span>{{ s.unit }}</span></div>
-        <div><b>{{ s.questions }}</b><span>{{ s.qlabel|capitalize }}</span></div>
+        <div><b>{{ s.questions or "–" }}</b><span>{{ s.qlabel|capitalize }}</span></div>
         <div><b data-acc>&ndash;</b><span>Your accuracy</span></div>
       </div>
+      <a class="cr-link" href="/c/{{ s.slug }}">Common reader ⚗ <span>notes in one consistent layout</span></a>
       {% if s.pages %}
       <details class="jump"><summary>Jump to a {{ s.unit[:-1] }}</summary>
         <ul>{% for p in s.pages %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
@@ -31,7 +32,7 @@
       {% endif %}
       <div class="actions">
         <a class="btn primary" href="/{{ s.slug }}/">Open notes</a>
-        <a class="btn" href="/{{ s.slug }}/quiz">Take this quiz</a>
+        {% if s.questions and s.get("has_quiz", True) %}<a class="btn" href="/{{ s.slug }}/quiz">Take this quiz</a>{% endif %}
         <a class="btn" href="/search?subject={{ s.slug }}">Search</a>
       </div>
     </li>

@@ -12,6 +12,8 @@
     </form>
   </section>
 
+  <section class="section"><div id="xp-card" class="card" hidden></div></section>
+
   <section class="section" aria-label="Your numbers">
     <dl class="grid cols-4" id="tiles" style="margin:0">
       <div class="card tile"><dt>Day streak</dt><dd id="t-streak">0</dd><small id="t-streak-s">Take a quiz today to start one</small></div>
@@ -51,6 +53,7 @@
 </div>
 {% endblock %}
 {% block scripts %}
+<script src="{{ url_for('static', filename='hub-reading.js') }}" data-mode="popup"></script>
 <div class="si-back" id="si" hidden role="dialog" aria-modal="true" aria-labelledby="si-t">
   <div class="si-box">
     <h2 id="si-t">Keep your progress with you</h2>

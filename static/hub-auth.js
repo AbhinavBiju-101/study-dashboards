@@ -103,16 +103,23 @@
   }
   function deleteCloud() {
     if (!sb || !user) return Promise.resolve();
-    return sb.from('attempts').delete().eq('user_id', user.id).then(function () { return sb.from('user_settings').delete().eq('user_id', user.id); }).then(function () { lastSync = Date.now(); emit(); });
+    var uid = user.id;
+    return sb.from('attempts').delete().eq('user_id', uid).then(function () { return sb.from('user_settings').delete().eq('user_id', uid); })
+      .then(function () { return sb.from('highlights').delete().eq('user_id', uid); })
+      .then(function () { return sb.from('reading_position').delete().eq('user_id', uid); })
+      .then(function () { return sb.rpc('social_delete_me'); })
+      .then(function () { lastSync = Date.now(); emit(); });
   }
+  /* For other hub modules (notes, reading position): the ready client and user, or null when anonymous. Never loads the SDK for anonymous visitors. */
+  function getClient() { return init().then(function () { return sb && user ? { sb: sb, user: user } : null; }); }
 
   /* Save every new quiz to the cloud too (hub pages patch record; dashboard result pages call pushAttempt). */
   function hookStore() {
     if (!w.HubStore || w.HubStore._hooked) return; w.HubStore._hooked = true;
     var rec = w.HubStore.record;
-    w.HubStore.record = function (a) { var att = rec.call(w.HubStore, a); if (att && (user || hasSavedSession())) { ensureClient().then(function () { return pushAttempt(att); }).catch(function (e) { lastError = e.message; emit(); }); } return att; };
+    w.HubStore.record = function (a) { var att = rec.call(w.HubStore, a); if (att && (user || hasSavedSession())) { ensureClient().then(function () { return pushAttempt(att); }).then(function () { document.dispatchEvent(new CustomEvent('hubattempt-pushed', { detail: att })); }).catch(function (e) { lastError = e.message; emit(); }); } return att; };
   }
   hookStore();
 
-  w.HubAuth = { init: init, on: on, state: state, signIn: signIn, signOut: signOut, sync: sync, pushAttempt: pushAttempt, pushSettings: pushSettings, deleteCloud: deleteCloud };
+  w.HubAuth = { init: init, on: on, state: state, signIn: signIn, signOut: signOut, sync: sync, pushAttempt: pushAttempt, pushSettings: pushSettings, deleteCloud: deleteCloud, getClient: getClient };
 })(window);
