@@ -50,39 +50,69 @@
 
   /* ---------- profile card (SVG -> PNG for sharing) ---------- */
   function dur(secs) { var h = secs / 3600; return h >= 10 ? Math.round(h) + ' h' : h >= 1 ? h.toFixed(1) + ' h' : Math.round(secs / 60) + ' min'; }
+  function wrap(text, max) {            // word wrap by character count; very long words are broken
+    var words = String(text).split(/\s+/).filter(Boolean), lines = [], cur = '';
+    words.forEach(function (w0) {
+      while (w0.length > max) { if (cur) { lines.push(cur); cur = ''; } lines.push(w0.slice(0, max)); w0 = w0.slice(max); }
+      if (!cur) cur = w0; else if ((cur + ' ' + w0).length <= max) cur += ' ' + w0; else { lines.push(cur); cur = w0; }
+    });
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
   function cardSVG(m, invite) {
-    var cls = I.key(m.cls), C = I.CLASSES[cls], L = level(m.xp == null ? 50 * (m.level || 1) * ((m.level || 1) - 1) : m.xp, cls), T = m.tiers || {}, st = m.stats, W = 1200, H = 720;
+    var cls = I.key(m.cls), C = I.CLASSES[cls], lvN = m.level || level(m.xp || 0, cls).level, L = level(m.xp == null ? 50 * lvN * (lvN - 1) : m.xp, cls), T = m.tiers || {}, st = m.stats, W = 1200, X0 = 380, CW = 750;
     var titles = (m.titles || []).map(function (t) { return t.k; }).filter(function (k) { return ACH[k]; }), worn = m.title_key && ACH[m.title_key] ? ACH[m.title_key][0] : null;
-    function chip(x, y, big, small) { return '<g transform="translate(' + x + ' ' + y + ')"><rect width="172" height="92" rx="16" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/><text x="18" y="46" font-size="34" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">' + esc(big) + '</text><text x="18" y="74" font-size="18" fill="#fff" fill-opacity=".82" font-family="system-ui,sans-serif">' + esc(small) + '</text></g>'; }
-    function put(svg, x, y) { return svg.replace('<svg ', '<svg x="' + x + '" y="' + y + '" '); }
-    var dash = function (v) { return v == null ? '–' : v; };
-    var acc = st && st.answered ? Math.round(100 * st.correct / st.answered) + '%' : '–';
+    var F = 'font-family="system-ui,sans-serif"', y = 118, o = '';
+    function put(svg, x, yy) { return svg.replace('<svg ', '<svg x="' + x + '" y="' + yy + '" '); }
+    function chip(x, yy, big, small) { return '<g transform="translate(' + x + ' ' + yy + ')"><rect width="172" height="92" rx="16" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/><text x="18" y="46" font-size="' + (String(big).length > 8 ? 26 : 34) + '" font-weight="800" fill="#fff" ' + F + '>' + esc(big) + '</text><text x="18" y="74" font-size="18" fill="#fff" fill-opacity=".82" ' + F + '>' + esc(small) + '</text></g>'; }
+    /* header: class, tier, then the (wrapped) display name */
+    o += '<text x="' + X0 + '" y="' + y + '" font-size="26" fill="#fff" fill-opacity=".8" ' + F + ' letter-spacing="3">' + esc((C.n + ' · ' + L.title).toUpperCase()) + '</text>';
+    var name = (m.display_name || m.username || '').trim(), fs = name.length <= 14 ? 72 : name.length <= 26 ? 54 : 42, per = Math.floor(CW / (fs * .54)), lines = wrap(name, per).slice(0, 3);
+    y += fs + 4; lines.forEach(function (ln, i) { o += '<text x="' + X0 + '" y="' + y + '" font-size="' + fs + '" font-weight="700" fill="#fff">' + esc(ln) + '</text>'; if (i < lines.length - 1) y += Math.round(fs * 1.06); });
+    y += 44; o += '<text x="' + X0 + '" y="' + y + '" font-size="30" fill="#fff" fill-opacity=".85" ' + F + '>@' + esc(m.username) + '</text>';
+    if (worn) { y += 38; o += '<text x="' + X0 + '" y="' + y + '" font-size="26" font-style="italic" fill="#fff" fill-opacity=".9">' + esc(wrap(worn, 40)[0]) + '</text>'; }
+    /* level + XP bar */
+    y += 40;
+    if (m.xp != null) {
+      var pct = Math.max(0, Math.min(1, L.span ? L.into / L.span : 0));
+      o += '<text x="' + X0 + '" y="' + (y + 22) + '" font-size="30" font-weight="800" fill="#fff" ' + F + '>Level ' + L.level + '</text><text x="' + (X0 + CW) + '" y="' + (y + 22) + '" font-size="22" fill="#fff" fill-opacity=".85" text-anchor="end" ' + F + '>' + m.xp.toLocaleString() + ' XP total · ' + L.need.toLocaleString() + ' to level ' + (L.level + 1) + '</text>' +
+        '<rect x="' + X0 + '" y="' + (y + 36) + '" width="' + CW + '" height="20" rx="10" fill="#000" fill-opacity=".25"/><rect x="' + X0 + '" y="' + (y + 36) + '" width="' + Math.max(20, Math.round(CW * pct)) + '" height="20" rx="10" fill="#fff"/>' +
+        '<text x="' + X0 + '" y="' + (y + 82) + '" font-size="18" fill="#fff" fill-opacity=".75" ' + F + '>' + L.into.toLocaleString() + ' / ' + L.span.toLocaleString() + ' XP into this level</text>';
+      y += 108;
+    } else { o += '<text x="' + X0 + '" y="' + (y + 22) + '" font-size="30" font-weight="800" fill="#fff" ' + F + '>Level ' + L.level + '</text>'; y += 56; }
+    /* stats */
+    var dash = function (v) { return v == null ? '–' : v; }, acc = st && st.answered ? Math.round(100 * st.correct / st.answered) + '%' : '–';
+    var chips = [[dash(m.streak == null ? null : m.streak + (m.streak === 1 ? ' day' : ' days')), 'streak'], [dash(m.best_streak == null ? null : m.best_streak + 'd'), 'best streak'], [st ? String(st.quizzes) : '–', 'quizzes'], [st ? st.answered.toLocaleString() : '–', 'questions'],
+      [st ? dur(st.secs) : '–', 'quiz time'], [acc, 'accuracy'], [st ? String(st.subjects) : '–', 'subjects'], [String(titles.length), 'of ' + ACH_ORDER.length + ' titles']];
+    chips.forEach(function (c, i) { o += chip(X0 + (i % 4) * 193, y + Math.floor(i / 4) * 108, c[0], c[1]); });
+    y += 108 * 2 + 14;
+    /* titles with labels */
+    o += '<text x="' + X0 + '" y="' + y + '" font-size="15" font-weight="700" fill="#fff" fill-opacity=".7" ' + F + ' letter-spacing="2">TITLES</text>'; y += 14;
+    if (!titles.length) { o += '<text x="' + X0 + '" y="' + (y + 40) + '" font-size="22" fill="#fff" fill-opacity=".7" ' + F + '>None yet</text>'; y += 64; }
+    else titles.forEach(function (k, i) {
+      var col = i % 5, row = Math.floor(i / 5), cx = X0 + 75 + col * 150, ty = y + row * 112, lab = wrap(ACH[k][0], 14).slice(0, 2);
+      o += (k === m.title_key ? '<rect x="' + (cx - 70) + '" y="' + (ty - 4) + '" width="140" height="104" rx="16" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>' : '') + put(I.title(k, 54), cx - 27, ty) +
+        lab.map(function (ln, j) { return '<text x="' + cx + '" y="' + (ty + 76 + j * 19) + '" font-size="16" font-weight="600" fill="#fff" text-anchor="middle" ' + F + '>' + esc(ln) + '</text>'; }).join('');
+      if (i === titles.length - 1) y = ty + 112;
+    });
+    var H = Math.max(y + 56, 700);
+    /* left column */
     var lg = [['day', 'DAILY'], ['week', 'WEEKLY'], ['month', 'MONTHLY']].map(function (k, i) {
       var t = T[k[0]] || 0, x = 70 + i * 92;
-      return put(I.league(t, 64), x - 2, 436) + '<text x="' + (x + 30) + '" y="520" font-size="13" font-weight="700" fill="#fff" fill-opacity=".8" text-anchor="middle" font-family="system-ui,sans-serif">' + k[1] + '</text><text x="' + (x + 30) + '" y="538" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">' + I.LEAGUES[t].n + '</text>';
+      return put(I.league(t, 64), x - 2, 436) + '<text x="' + (x + 30) + '" y="520" font-size="13" font-weight="700" fill="#fff" fill-opacity=".8" text-anchor="middle" ' + F + '>' + k[1] + '</text><text x="' + (x + 30) + '" y="538" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" ' + F + '>' + I.LEAGUES[t].n + '</text>';
     }).join('');
-    var shown = titles.slice(0, 10), ti = shown.map(function (k, i) { return put(I.title(k, 52), 380 + i * 68, 566) + (k === m.title_key ? '<rect x="' + (378 + i * 68) + '" y="564" width="56" height="56" rx="28" fill="none" stroke="#fff" stroke-width="3"/>' : ''); }).join('') +
-      (titles.length > 10 ? '<text x="' + (380 + 10 * 68) + '" y="602" font-size="22" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">+' + (titles.length - 10) + '</text>' : '');
-    var nm = (m.display_name || m.username || '').slice(0, 22);
     return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="Georgia,\'Times New Roman\',serif">' +
       '<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + C.c + '"/><stop offset="1" stop-color="' + C.d + '"/></linearGradient></defs>' +
-      '<rect width="' + W + '" height="' + H + '" fill="url(#cg)"/><circle cx="1090" cy="80" r="260" fill="#fff" fill-opacity=".06"/><circle cx="160" cy="700" r="220" fill="#fff" fill-opacity=".06"/>' +
-      '<rect x="24" y="24" width="1152" height="672" rx="30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>' +
-      put(I.tier(cls, L.tier, 250), 70, 70) + '<rect x="70" y="334" width="250" height="40" rx="20" fill="#fff" fill-opacity=".18"/><text x="195" y="362" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">' + esc(L.tierInfo.range.toUpperCase()) + '</text>' +
-      '<text x="70" y="418" font-size="14" font-weight="700" fill="#fff" fill-opacity=".7" font-family="system-ui,sans-serif" letter-spacing="2">LEAGUES</text>' + lg +
-      '<text x="380" y="124" font-size="26" fill="#fff" fill-opacity=".8" font-family="system-ui,sans-serif" letter-spacing="3">' + esc((C.n + ' · ' + L.title).toUpperCase()) + '</text>' +
-      '<text x="380" y="204" font-size="74" font-weight="700" fill="#fff">' + esc(nm) + '</text>' +
-      '<text x="380" y="252" font-size="30" fill="#fff" fill-opacity=".85" font-family="system-ui,sans-serif">@' + esc(m.username) + (worn ? '  ·  ' + esc(worn) : '') + '</text>' +
-      chip(380, 284, 'Lv ' + (m.level || L.level), m.xp == null ? 'level' : m.xp.toLocaleString() + ' XP') + chip(572, 284, dash(m.streak == null ? null : m.streak + (m.streak === 1 ? ' day' : ' days')), 'streak') +
-      chip(764, 284, st ? String(st.quizzes) : '–', 'quizzes') + chip(956, 284, st ? st.answered.toLocaleString() : '–', 'questions') +
-      chip(380, 392, st ? dur(st.secs) : '–', 'quiz time') + chip(572, 392, acc, 'accuracy') + chip(764, 392, dash(m.best_streak), 'best streak') + chip(956, 392, String(titles.length), 'of ' + ACH_ORDER.length + ' titles') +
-      '<text x="380" y="548" font-size="14" font-weight="700" fill="#fff" fill-opacity=".7" font-family="system-ui,sans-serif" letter-spacing="2">TITLES</text>' + (titles.length ? ti : '<text x="380" y="600" font-size="22" fill="#fff" fill-opacity=".7" font-family="system-ui,sans-serif">None yet</text>') +
-      (invite ? '<text x="70" y="650" font-size="24" fill="#fff" font-family="system-ui,sans-serif" font-weight="600">Study with me on Study Dashboards</text><text x="70" y="682" font-size="20" fill="#fff" fill-opacity=".8" font-family="system-ui,sans-serif">' + esc(invite.replace(/^https?:\/\//, '')) + '</text>' : '') + '</svg>';
+      '<rect width="' + W + '" height="' + H + '" fill="url(#cg)"/><circle cx="1090" cy="80" r="260" fill="#fff" fill-opacity=".06"/><circle cx="160" cy="' + (H - 20) + '" r="220" fill="#fff" fill-opacity=".06"/>' +
+      '<rect x="24" y="24" width="' + (W - 48) + '" height="' + (H - 48) + '" rx="30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>' +
+      put(I.tier(cls, L.tier, 250), 70, 70) + '<rect x="70" y="334" width="250" height="40" rx="20" fill="#fff" fill-opacity=".18"/><text x="195" y="362" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" ' + F + '>' + esc(L.tierInfo.range.toUpperCase()) + '</text>' +
+      '<text x="70" y="418" font-size="14" font-weight="700" fill="#fff" fill-opacity=".7" ' + F + ' letter-spacing="2">LEAGUES</text>' + lg + o +
+      (invite ? '<text x="70" y="' + (H - 72) + '" font-size="24" fill="#fff" ' + F + ' font-weight="600">Study with me on</text><text x="70" y="' + (H - 44) + '" font-size="24" fill="#fff" ' + F + ' font-weight="600">Study Dashboards</text><text x="70" y="' + (H - 16) + '" font-size="15" fill="#fff" fill-opacity=".8" ' + F + '>' + esc(invite.replace(/^https?:\/\//, '').slice(0, 44)) + '</text>' : '') + '</svg>';
   }
   function cardPNG(svg) {
     return new Promise(function (res, rej) {
       var img = new Image();
-      img.onload = function () { var c = document.createElement('canvas'); c.width = 1200; c.height = 720; c.getContext('2d').drawImage(img, 0, 0); c.toBlob(function (b) { b ? res(b) : rej(new Error('png')); }, 'image/png'); };
+      img.onload = function () { var c = document.createElement('canvas'); c.width = img.naturalWidth || 1200; c.height = img.naturalHeight || 720; c.getContext('2d').drawImage(img, 0, 0); c.toBlob(function (b) { b ? res(b) : rej(new Error('png')); }, 'image/png'); };
       img.onerror = function () { rej(new Error('png')); };
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     });

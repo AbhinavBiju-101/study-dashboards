@@ -58,7 +58,9 @@ create table if not exists public.xp_questions (
   primary key (user_id, day, qid)
 );
 
-alter table public.profiles add column if not exists cls       text check (cls in ('warrior', 'archer', 'wizard'));   -- class, chosen from level 2
+alter table public.profiles add column if not exists cls       text;   -- class, chosen from level 2
+alter table public.profiles drop constraint if exists profiles_cls_check;
+alter table public.profiles add constraint profiles_cls_check check (cls in ('warrior', 'archer', 'wizard', 'engineer', 'striker'));
 alter table public.profiles add column if not exists title_key text;                                                        -- the earned title shown on the profile card
 alter table public.xp_events add column if not exists perfect boolean not null default false;
 
@@ -497,7 +499,7 @@ declare me uuid := auth.uid(); pr profiles%rowtype;
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
-  if p_class is not null and p_class not in ('warrior', 'archer', 'wizard') then raise exception 'bad_class'; end if;
+  if p_class is not null and p_class not in ('warrior', 'archer', 'wizard', 'engineer', 'striker') then raise exception 'bad_class'; end if;
   if p_class is not null and level_of(pr.xp) < 2 then raise exception 'class_locked'; end if;
   update profiles set cls = p_class where user_id = me;
   if p_class is not null and pr.cls is null and pr.share_activity <> 'off' then

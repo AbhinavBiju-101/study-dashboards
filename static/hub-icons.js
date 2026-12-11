@@ -8,8 +8,11 @@
     none:    { n: 'Novice',  c: '#2f6b4f', d: '#1f4a36', tint: '#f3efe3', blurb: 'Choose a class at level 2.', tiers: ['Novice', 'Novice', 'Novice', 'Novice', 'Novice', 'Novice', 'Novice', 'Novice'] },
     warrior: { n: 'Warrior', c: '#b23a30', d: '#7d2219', tint: '#fbefec', blurb: 'Steady and relentless. Wins by showing up every day.', tiers: ['Recruit', 'Fighter', 'Knight', 'Champion', 'Warlord', 'Paladin', 'Titan', 'Immortal'] },
     archer:  { n: 'Archer',  c: '#2c7d52', d: '#1b5236', tint: '#edf6f0', blurb: 'Precise and patient. Aims for accuracy over volume.', tiers: ['Scout', 'Hunter', 'Ranger', 'Sharpshooter', 'Windrunner', 'Warden', 'Deadeye', 'Phantom'] },
+    engineer: { n: 'Engineer', c: '#2a6f97', d: '#184a68', tint: '#ecf4f9', blurb: 'Builds systems. Constructs, energy and technology.', tiers: ['Tinkerer', 'Mechanic', 'Technician', 'Machinist', 'Artificer', 'Architect', 'Mastermind', 'Singularity'] },
+    striker: { n: 'Striker', c: '#c4571a', d: '#8a3a0c', tint: '#fbf0e8', blurb: 'Martial artist. Fists, feet and discipline.', tiers: ['Sparrer', 'Puncher', 'Brawler', 'Kickboxer', 'Black Belt', 'Sensei', 'Grandmaster', 'Fist of Legend'] },
     wizard:  { n: 'Wizard',  c: '#5b47b8', d: '#3b2c85', tint: '#f1eefb', blurb: 'Curious and clever. Collects knowledge across every subject.', tiers: ['Apprentice', 'Mage', 'Sorcerer', 'Enchanter', 'Archmage', 'Warlock', 'Sage', 'Arcane Lord'] }
   };
+  var CLASS_LIST = ['warrior', 'archer', 'wizard', 'engineer', 'striker'];
   var TIER_C = ['#9a9486', '#b0763f', '#8a96a6', '#d0a232', '#2f9fb0', '#4a78d6', '#9a5cc8', '#e8742c'];
   var TIER_SPAN = 5, TIERS = 8;
   var LEAGUES = [{ n: 'Bronze', c: '#b0763f', d: '#7a4b22' }, { n: 'Silver', c: '#9aa5b3', d: '#66717f' }, { n: 'Gold', c: '#d4a62f', d: '#98700f' },
@@ -25,6 +28,9 @@
   function sword(sc) { return '<g transform="translate(32 32) scale(' + sc + ') translate(-32 -32)"><path d="M32 8 36 13V38H28V13Z" fill="#fff"/><rect x="21" y="38" width="22" height="4.2" rx="1.6" fill="#fff"/><rect x="30.2" y="42" width="3.6" height="9" rx="1" fill="#fff"/><circle cx="32" cy="53" r="2.8" fill="#fff"/></g>'; }
   function wingsOf(i, c) { var h = i >= 6 ? 1 : 0; return '<path d="M8 28C-2 24 -1 40 9 46 6 40 8 34 12 31ZM56 28C66 24 65 40 55 46 58 40 56 34 52 31Z" fill="' + c + '"/>' + (h ? '<path d="M7 20C-3 14 -4 34 8 40 4 32 6 26 11 24ZM57 20C67 14 68 34 56 40 60 32 58 26 53 24Z" fill="' + c + '" opacity=".75"/>' : ''); }
   function burst(r1, r2, n) { var p = [], k, a, r; for (k = 0; k < n * 2; k++) { a = Math.PI * k / n - Math.PI / 2; r = k % 2 ? r2 : r1; p.push((32 + r * Math.cos(a)).toFixed(1) + ' ' + (32 + r * Math.sin(a)).toFixed(1)); } return 'M' + p.join('L') + 'Z'; }
+  function fist(f, l) { return '<rect x="17" y="21" width="30" height="26" rx="8" fill="' + f + '"/><path d="M26 21V31M32 21V31M38 21V31" stroke="' + l + '" stroke-width="2.2" stroke-linecap="round"/><path d="M17 36C10 36 10 28 17 27" stroke="' + f + '" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="21" y="47" width="22" height="8" rx="2.4" fill="' + f + '"/>'; }
+  var FIST = fist('#fff', 'K');
+  function gear(R, n, hole, fill) { var o = '<circle cx="32" cy="32" r="' + (R - 4) + '" fill="' + fill + '"/>', k; for (k = 0; k < n; k++) o += '<rect x="28.6" y="' + (32 - R - 1) + '" width="6.8" height="9" rx="1.4" fill="' + fill + '" transform="rotate(' + (k * 360 / n) + ' 32 32)"/>'; return o + (hole ? '<circle cx="32" cy="32" r="' + hole + '" fill="K"/>' : ''); }
   var GL = {
     none: ['<path d="M32 46V31" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 34C32 24 24 22 19 24 19 32 25 37 32 34Z" fill="#fff"/><path d="M32 30C32 21 40 17 46 19 46 28 40 33 32 30Z" fill="#fff"/>'],
     warrior: [
@@ -45,6 +51,24 @@
       '<path d="M44 8C30 12 20 24 17 44L14 56 20 50C36 48 47 35 48 18Z" fill="#fff"/><path d="M20 52C28 38 34 28 44 16" stroke="K" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
       '<path d="M6 32C14 20 24 15 32 15S50 20 58 32C50 44 40 49 32 49S14 44 6 32Z" fill="#fff"/><circle cx="32" cy="32" r="9.5" fill="K"/><circle cx="32" cy="32" r="3.6" fill="#fff"/><path d="M32 4V12M32 52V60M4 32H12M52 32H60" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
       '<path d="M32 9C20 9 14 19 14 31V52L22 46 27 52 32 46 37 52 42 46 50 52V31C50 19 44 9 32 9Z" fill="#fff"/><path d="M22 29 28 33 22 36ZM42 29 36 33 42 36Z" fill="K"/><path d="M32 0 33.6 3.6 37 4.4 33.6 5.4 32 9 30.4 5.4 27 4.4 30.4 3.6Z" fill="#fff"/>'],
+    engineer: [
+      '<path d="M44 12C37 12 33 18 35 24L16 43C13 46 13 50 16 52 19 55 23 54 26 51L45 32C51 33 56 28 54 21L48 27 42 25 40 19 46 13Z" fill="#fff"/>',
+      gear(24, 8, 7, '#fff'),
+      '<rect x="19" y="19" width="26" height="26" rx="4" fill="#fff"/><rect x="25" y="25" width="14" height="14" rx="2" fill="K"/><path d="M25 12V19M32 12V19M39 12V19M25 45V52M32 45V52M39 45V52M12 25H19M12 32H19M12 39H19M45 25H52M45 32H52M45 39H52" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+      '<path d="M37 6 17 35H29L25 58 47 27H34Z" fill="#fff"/>',
+      '<rect x="15" y="20" width="34" height="28" rx="7" fill="#fff"/><circle cx="25" cy="33" r="4.4" fill="K"/><circle cx="39" cy="33" r="4.4" fill="K"/><path d="M26 42H38" stroke="K" stroke-width="2.6" stroke-linecap="round"/><path d="M32 20V12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="10" r="3.4" fill="#fff"/><rect x="10" y="29" width="5" height="9" rx="2" fill="#fff"/><rect x="49" y="29" width="5" height="9" rx="2" fill="#fff"/>',
+      '<ellipse cx="32" cy="32" rx="23" ry="9" fill="none" stroke="#fff" stroke-width="2.6"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(60 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(120 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="32" cy="32" r="5.2" fill="#fff"/>',
+      '<rect x="24" y="24" width="16" height="16" rx="4" fill="#fff"/><path d="M24 28 14 18M40 28 50 18M24 36 14 46M40 36 50 46" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="12" cy="16" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="52" cy="16" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="12" cy="48" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="52" cy="48" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="32" r="3" fill="K"/>',
+      gear(26, 10, 0, '#fff') + '<path d="M35 15 23 35H31L28 50 41 29H33Z" fill="K"/>'],
+    striker: [
+      FIST,
+      '<path d="M20 15C34 8 49 14 49 28V36C49 42 45 44 41 44H27C23 44 20 41 20 36Z" fill="#fff"/><rect x="24" y="45" width="19" height="11" rx="2.4" fill="#fff"/><path d="M20 29C13 29 13 40 22 40" stroke="K" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M26 49H41" stroke="K" stroke-width="2"/>',
+      '<path d="M12 50 34 30 41 37 19 57Z" fill="#fff"/><path d="M34 30 49 20 54 28 41 37Z" fill="#fff"/><path d="M8 34H22M10 41H20M6 27H18" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>',
+      '<path d="M32 4 36 18 50 12 42 25 58 28 43 34 52 48 36 42 32 58 28 42 12 48 21 34 6 28 22 25 14 12 28 18Z" fill="#fff" opacity=".95"/><g transform="translate(32 32) scale(.46) translate(-32 -32)">' + fist('K', '#fff') + '</g>',
+      '<path d="M10 24 54 40V47L10 31Z" fill="#fff"/><path d="M10 40 54 24V31L10 47Z" fill="#fff" opacity=".85"/><rect x="25" y="26" width="14" height="14" rx="3" fill="K" transform="rotate(8 32 33)"/><path d="M54 40 58 52 52 50ZM54 24 58 12 52 14Z" fill="#fff"/>',
+      '<g transform="translate(30 32) scale(.7) translate(-32 -32)">' + FIST + '</g><path d="M46 14C54 20 54 38 46 44M52 8C64 18 64 40 52 50" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+      '<g transform="translate(32 40) scale(.66) translate(-32 -32)">' + FIST + '</g><path d="M32 4C34 12 42 14 42 21 42 26 38 29 32 29S22 26 22 21C22 17 25 15 26 11 27 15 29 15 30 13 31 10 31 7 32 4Z" fill="#fff"/>',
+      '<circle cx="32" cy="32" r="22" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><g transform="translate(32 33) scale(.6) translate(-32 -32)">' + FIST + '</g><path d="M32 2V10M32 54V62M2 32H10M54 32H62M11 11 17 17M53 11 47 17M11 53 17 47M53 53 47 47" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>'],
     wizard: [
       '<path d="M20 48 38 22" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M42 12 44 18 50 20 44 22 42 28 40 22 34 20 40 18Z" fill="#fff"/><circle cx="23" cy="20" r="2" fill="#fff"/><circle cx="48" cy="38" r="1.8" fill="#fff"/>',
       '<path d="M22 52 37 24" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="40" cy="19" r="7" fill="#fff"/><path d="M22 14 23.6 18 27.6 19.6 23.6 21.2 22 25.2 20.4 21.2 16.4 19.6 20.4 18Z" fill="#fff"/><path d="M45 38 46.2 41 49.2 42.2 46.2 43.4 45 46.4 43.8 43.4 40.8 42.2 43.8 41Z" fill="#fff"/>',
@@ -113,5 +137,5 @@
     return svg(size || 48, body, L.n + ' league');
   }
 
-  w.HubIcons = { CLASSES: CLASSES, TIER_C: TIER_C, TIER_SPAN: TIER_SPAN, TIERS: TIERS, LEAGUES: LEAGUES, tierIndex: tierIndex, tierInfo: tierInfo, tier: tier, title: title, cls: cls, league: league, key: key };
+  w.HubIcons = { CLASSES: CLASSES, CLASS_LIST: CLASS_LIST, TIER_C: TIER_C, TIER_SPAN: TIER_SPAN, TIERS: TIERS, LEAGUES: LEAGUES, tierIndex: tierIndex, tierInfo: tierInfo, tier: tier, title: title, cls: cls, league: league, key: key };
 })(window);

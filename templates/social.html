@@ -139,7 +139,7 @@
         '<div class="muted small">' + t.range + ' · from ' + t.xp.toLocaleString() + ' XP</div>' + (st === 'now' && L.nextTier ? '<div class="small">' + L.toNextTier.toLocaleString() + ' XP to ' + E(L.nextTier.name) + '</div>' : '') + '</div></li>';
     }
     $('pane').innerHTML = '<div class="card"><div class="section-head" style="margin-bottom:6px"><h2>Your journey</h2><div class="so-seg" role="group" aria-label="Preview class">' +
-      ['warrior', 'archer', 'wizard'].map(function (c) { return '<button data-pv="' + c + '" aria-pressed="' + (view === c) + '">' + I.CLASSES[c].n + (c === own ? ' ✓' : '') + '</button>'; }).join('') + '</div></div>' +
+      I.CLASS_LIST.map(function (c) { return '<button data-pv="' + c + '" aria-pressed="' + (view === c) + '">' + I.CLASSES[c].n + (c === own ? ' ✓' : '') + '</button>'; }).join('') + '</div></div>' +
       '<p class="muted small" style="margin-bottom:8px">' + (own === 'none' ? 'Reach level 2 and pick a class to start your path. Each class names the tiers differently.' : 'You are level ' + L.level + ', ' + E(L.title) + '. ' + (L.nextTier ? L.toNextTier.toLocaleString() + ' XP until ' + E(L.nextTier.name) + ' (level ' + L.nextTier.lo + ').' : 'You reached the final tier.')) + '</p>' +
       '<div class="rm-wide"><svg viewBox="0 0 1000 290" role="img" aria-label="Tier roadmap" class="rm-svg"><path d="' + d + '" class="rm-path" pathLength="1000"/><path d="' + d + '" class="rm-path on" pathLength="1000" stroke-dasharray="' + Math.round(prog * 1000) + ' 1000" style="stroke:' + I.CLASSES[view].c + '"/>' + nodes + '</svg></div>' +
       '<ol class="rm-list">' + list + '</ol></div>';
@@ -150,7 +150,7 @@
   function classPicker(m) {
     var L = S.level(m.xp, m.cls), own = I.key(m.cls);
     if (L.level < 2) return '<p class="muted">Classes unlock at <b>level 2</b> (' + Math.max(0, 100 - m.xp) + ' XP to go). Each class renames every tier and changes the colour of the site.</p>';
-    return '<div class="cls-grid">' + ['warrior', 'archer', 'wizard'].map(function (c) {
+    return '<div class="cls-grid">' + I.CLASS_LIST.map(function (c) {
       var C = I.CLASSES[c];
       return '<button type="button" class="cls' + (own === c ? ' on' : '') + '" data-cls="' + c + '" style="--cc:' + C.c + '"><span class="cls-ic">' + I.cls(c, 56) + '</span><b>' + C.n + '</b><small>' + E(C.blurb) + '</small><small class="muted">' + C.tiers.slice(0, 4).join(' › ') + ' …</small>' + (own === c ? '<span class="so-badge" style="--lc:' + C.c + '">Current</span>' : '') + '</button>';
     }).join('') + '</div>' + (own !== 'none' ? '<p class="muted small" style="margin-top:8px">You can switch any time. Your level and XP stay, only the names and colours change. <button type="button" class="btn sm" data-cls="">Remove class</button></p>' : '');

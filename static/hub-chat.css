@@ -25,3 +25,11 @@
 .hc-att{font-size:12px;padding:4px 6px 8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.hc-att[hidden]{display:none}.hc-rm{border:0;background:#eee;border-radius:50%;width:18px;height:18px;cursor:pointer;line-height:1}
 .hc-err{color:#b3402a;font-size:12px;padding:4px 4px 0}.hc-err:empty{display:none}
 @media(max-width:520px){#hc{right:0;bottom:0;left:0}.hc-fab{margin:0 16px 16px auto}#hc.open{top:0}.hc-panel{width:100%;height:100%;border-radius:0}}
+.hc-nb{font-size:10px;line-height:16px;height:16px;min-width:16px;margin-left:4px;vertical-align:3px;background:#fff!important;color:var(--brand,#2f6b4f)!important;display:inline-block}
+a[data-unread]{position:relative}a[data-unread]::after{content:attr(data-unread);position:absolute;top:-4px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#d13b2a;color:#fff;font:700 10px/17px system-ui,sans-serif;text-align:center;box-sizing:border-box}
+.hc-fab .hc-badge{animation:hcpop .35s}@keyframes hcpop{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+#hc .av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;position:relative;overflow:hidden;flex:none;vertical-align:middle;line-height:1}
+#hc .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hc *,#hc *::before,#hc *::after{box-sizing:border-box}
+#hc button,#hc textarea{font-family:inherit;letter-spacing:normal;text-transform:none;margin:0}
+#hc p,#hc ul,#hc ol{margin:0}

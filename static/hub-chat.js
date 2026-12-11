@@ -5,6 +5,7 @@
   'use strict';
   var S = w.HubSocial, A = w.HubAuth;
   if (!S || !A || w.HubChat) return;
+  if (/^\/quiz(\/|$)|^\/[a-z0-9_-]+\/quiz(\/|$)/i.test(location.pathname)) return;   // no chat while taking a quiz (mixed quiz or a subject's quiz)
   var MAXB = 10 * 1024 * 1024, BAD = /\.(exe|msi|bat|cmd|scr|com|vbs|js|jar|ps1|apk|dmg|sh)$/i, IMG = /^image\/(png|jpe?g|gif|webp)$/;
   var st = { open: false, cur: null, inbox: [], msgs: [], lastId: 0, unread: 0, pending: null, timer: 0, urls: {} };
   var root, $;
@@ -121,7 +122,11 @@
   }
   function renderBadge() {
     var n = st.inbox.reduce(function (a, f) { return a + (f.unread || 0); }, 0), b = $('.hc-badge');
-    st.unread = n; b.hidden = !n; b.textContent = n > 9 ? '9+' : n;
+    st.unread = n; b.hidden = !n; b.textContent = n > 99 ? '99+' : n;
+    var t0 = d.title.replace(/^\(\d+\+?\) /, ''); d.title = n ? '(' + n + ') ' + t0 : t0;                 // tab title shows the count
+    [].forEach.call(d.querySelectorAll('a[href="/social"], a[href^="/social#"]'), function (a) { if (a.closest('.topbar')) { if (n) a.setAttribute('data-unread', n > 9 ? '9+' : n); else a.removeAttribute('data-unread'); } });
+    var other = st.cur ? n - ((st.inbox.filter(function (f) { return f.username === st.cur; })[0] || {}).unread || 0) : 0, bk = $('.hc-back');
+    bk.innerHTML = '‹' + (other > 0 ? '<span class="hc-n hc-nb">' + other + '</span>' : '');
     $('.hc-fab').setAttribute('aria-label', n ? 'Open chat, ' + n + ' unread' : 'Open chat');
   }
   function err(t) { var e = $('.hc-err'); e.textContent = t || ''; }

@@ -226,3 +226,5 @@ html[data-cls] .topbar{border-bottom-color:var(--brand)}
 html[data-cls] .btn.primary{background:var(--brand);border-color:var(--brand)}
 .xp-badge{flex:none;display:block;line-height:0}.xp-lgi{display:inline-block;vertical-align:-3px;margin-right:4px;line-height:0}
 .xp-league{display:inline-flex;align-items:center}
+html[data-cls=engineer]{--brand:#2a6f97;--bg:#f7fafc;--soft:#e8f1f7;--line:#d5e3ec;--line-2:#bdd2e0}
+html[data-cls=striker]{--brand:#c4571a;--bg:#fcf8f4;--soft:#faebe0;--line:#efdccf;--line-2:#e3c6b2}
