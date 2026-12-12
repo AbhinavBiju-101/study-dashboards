@@ -131,3 +131,10 @@ Needs the Supabase accounts setup above, plus one more SQL file: run `supabase/s
 
 - Composer: the attach and send buttons now sit inside the message field. Hover a message (or tap it on mobile) to see its time. Right-click (long-press on mobile) for React, Copy, Edit and Delete; the full emoji set is behind the + button. Edited messages say "edited". Needs the new `social_edit_msg` and `social_react` functions in `supabase/social.sql` (plus the `message_reactions` table).
 - Share: on phones it opens the system share sheet (any app); on computers it copies the card image to the clipboard. Download saves a PNG.
+
+## Daily chest, new titles, friend moments
+
+- **Daily chest:** earn 150 XP in your local day to fill it, then open it once (home page or Profile tab). The reward is rolled in the database (`social_open_chest`): a chat colour, chat background, chest-only card pattern or chest-only title you do not own yet; rarity is common / rare / epic / legendary, and a longer streak nudges the odds up. If you have found everything you get 60 XP instead. Items live in `chest_items()` in `supabase/social.sql`; the matching art is in `static/hub-icons.js` (patterns, title icons) and `static/hub-social.js` / `hub-chat.css` (chat colours and backgrounds).
+- **Chat style:** pick a message colour and a chat background from what you have found (Profile tab).
+- **New titles:** Hundred Flames, Perfectionist, Five Thousand, Omnivore, Inner Circle, Night Owl, Early Bird, Marathon, Comeback, Time Well Spent, Treasure Hunter, Vault Keeper, Dragon's Hoard, Hype Squad, plus five chest-only titles. New titles are announced to friends (activity feed and chat); the SQL file ends with a quiet catch-up so nobody gets a flood on deploy.
+- **Friend moments in chat:** level ups, new titles, streaks, big chest finds and league promotions of a friend appear in your chat with them, with one-tap Cheer and Nudge (`social_moments`, `social_cheer`). They arrive as small system messages and count as unread.

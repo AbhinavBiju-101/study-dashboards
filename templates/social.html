@@ -151,12 +151,22 @@
   function cardStyle(m) {
     var L = S.level(m.xp, m.cls), pat = m.pattern || 'plain', sc = (m.showcase || []).slice(), got = (m.titles || []).map(function (t) { return t.k; }).filter(function (k) { return S.ACH[k]; });
     var pats = I.PATTERNS.map(function (p) {
-      var lock = p[2] > L.tier, nm = I.tierInfo(m.cls, p[2]).n;
-      return '<button type="button" class="pt' + (pat === p[0] ? ' on' : '') + (lock ? ' lock' : '') + '" data-pat="' + p[0] + '"' + (lock ? ' disabled' : '') + '>' + I.patternSwatch(p[0], m.cls, 130) + '<b>' + p[1] + '</b><small class="muted">' + (lock ? '🔒 Reach ' + E(nm) + ' (Lv ' + (p[2] * 5 + 1) + ')' : pat === p[0] ? 'Selected' : 'Unlocked') + '</small></button>';
+      var chestOnly = p[2] === 99, lock = chestOnly ? (m.owned || []).indexOf('pat:' + p[0]) < 0 : p[2] > L.tier, nm = chestOnly ? '' : I.tierInfo(m.cls, p[2]).n;
+      return '<button type="button" class="pt' + (pat === p[0] ? ' on' : '') + (lock ? ' lock' : '') + '" data-pat="' + p[0] + '"' + (lock ? ' disabled' : '') + '>' + I.patternSwatch(p[0], m.cls, 130) + '<b>' + p[1] + '</b><small class="muted">' + (lock ? (chestOnly ? '🔒 Found in the daily chest' : '🔒 Reach ' + E(nm) + ' (Lv ' + (p[2] * 5 + 1) + ')') : pat === p[0] ? 'Selected' : chestOnly ? '🎁 Chest find' : 'Unlocked') + '</small></button>';
     }).join('');
     var tl = got.length ? got.map(function (k) { var on = sc.indexOf(k) >= 0; return '<button type="button" class="sct' + (on ? ' on' : '') + '" data-sc="' + k + '">' + I.title(k, 30) + '<span>' + E(S.ACH[k][0]) + '</span></button>'; }).join('') : '<p class="muted small">Earn a title first.</p>';
     return '<h3 style="margin:10px 0 6px">Pattern</h3><p class="muted small" style="margin:0 0 8px">New patterns unlock as you reach each tier.</p><div class="pt-grid">' + pats + '</div>' +
       '<h3 style="margin:16px 0 6px">Titles on your card <span class="muted small" id="scn">' + sc.length + '/5</span></h3><p class="muted small" style="margin:0 0 8px">Choose up to 5 of your earned titles. With none chosen, your latest 5 show.</p><div class="sc-grid">' + tl + '</div><span class="so-msg" id="csm"></span>';
+  }
+  function chatStyle(m) {
+    var own = m.owned || [], th = m.chat_theme || 'default', bg = m.chat_bg || 'none';
+    var T = '<button type="button" class="cth' + (th === 'default' ? ' on' : '') + '" data-th="default"><span class="rw-bub" style="background:var(--brand)">Hi!</span><small>Class colour</small></button>' + Object.keys(S.THEMES).map(function (k) {
+      var lock = own.indexOf('theme:' + k) < 0, t = S.THEMES[k];
+      return '<button type="button" class="cth' + (th === k ? ' on' : '') + (lock ? ' lock' : '') + '" data-th="' + k + '"' + (lock ? ' disabled' : '') + '><span class="rw-bub" style="background:' + t[1] + '">Hi!</span><small>' + (lock ? '🔒 ' : '') + E(t[0]) + ' <i style="color:' + S.RARITY[t[2]][1] + '">●</i></small></button>'; }).join('');
+    var B = '<button type="button" class="cth' + (bg === 'none' ? ' on' : '') + '" data-bgk="none"><span class="bgp" style="background:#fff"></span><small>Plain</small></button>' + Object.keys(S.BGS).map(function (k) {
+      var lock = own.indexOf('bg:' + k) < 0, b = S.BGS[k];
+      return '<button type="button" class="cth' + (bg === k ? ' on' : '') + (lock ? ' lock' : '') + '" data-bgk="' + k + '"' + (lock ? ' disabled' : '') + '><span class="bgp" data-hcbg="' + k + '"></span><small>' + (lock ? '🔒 ' : '') + E(b[0]) + ' <i style="color:' + S.RARITY[b[1]][1] + '">●</i></small></button>'; }).join('');
+    return '<p class="muted small" style="margin:0 0 8px">Found in the daily chest. Locked ones are still out there.</p><h3 style="margin:8px 0 6px">Your message colour</h3><div class="cth-grid">' + T + '</div><h3 style="margin:16px 0 6px">Chat background</h3><div class="cth-grid">' + B + '</div><span class="so-msg" id="chm"></span>';
   }
   function classPicker(m) {
     var L = S.level(m.xp, m.cls), own = I.key(m.cls);
@@ -181,10 +191,12 @@
     (m.titles || []).forEach(function (t) { have[t.k] = t.at; });
     $('pane').innerHTML = '<div class="card"><h2>Your card</h2><p class="muted small" style="margin:4px 0 12px">Share it so friends can find you. The invite link adds you as a friend.</p><div class="pcard" id="pcard">' + svg.replace('<svg ', '<svg class="pcard-svg" ') + '</div>' +
       '<div class="preset-row" style="margin-top:12px;gap:8px"><button class="btn primary" id="dl">Download image</button><button class="btn" id="sh">Share</button><button class="btn" id="cl">Copy invite link</button><span class="so-msg ok" id="cm"></span></div></div>' +
+      '<div class="card section" id="chestbox">' + S.chestCard(m) + '</div>' +
       '<div class="card section"><h2>League standings</h2><div id="ranks" class="ranks muted">Loading…</div></div>' +
       '<div class="card section"><h2>Your totals</h2>' + totals(m) + '</div>' +
       '<div class="card section"><h2>Class</h2><div style="margin-top:10px" id="clsbox">' + classPicker(m) + '</div></div>' +
       '<div class="card section"><h2>Card style</h2><div id="cstyle">' + cardStyle(m) + '</div></div>' +
+      '<div class="card section"><h2>Chat style</h2><div id="chstyle">' + chatStyle(m) + '</div></div>' +
       '<div class="card section"><h2>Titles <span class="muted small" style="font-family:system-ui">' + (m.titles || []).length + ' of ' + S.ACH_ORDER.length + ' earned</span></h2><p class="muted small" style="margin:4px 0 12px">Wear one on your card and in leaderboards.</p><div class="ach-grid">' +
       S.ACH_ORDER.map(function (k) {
         var a = S.ACH[k], ok = !!have[k], worn = m.title_key === k; if (a[3] && !ok) a = ['???', 'A hidden quest. Keep exploring.'];
@@ -214,6 +226,9 @@
       }).join('');
     }).catch(function () { $('ranks').textContent = 'Could not load standings.'; });
     bindClass($('clsbox'), render);
+    S.bindChest($('chestbox'), function () { S.me(true).then(function (n) { state.me = n; render(); }); });
+    [].forEach.call($('chstyle').querySelectorAll('[data-th],[data-bgk]'), function (b) { b.onclick = function () {
+      S.setChat(b.dataset.th !== undefined ? b.dataset.th : m.chat_theme, b.dataset.bgk !== undefined ? b.dataset.bgk : m.chat_bg).then(function (n) { state.me = n; render(); }).catch(function (e) { msg('chm', S.friendly(e), 'err'); }); }; });
     function saveCard(pt, sc2) { S.setCard(pt, sc2).then(function (n) { state.me = n; render(); }).catch(function (e) { msg('csm', S.friendly(e), 'err'); }); }
     [].forEach.call($('cstyle').querySelectorAll('[data-pat]'), function (b) { b.onclick = function () { saveCard(b.dataset.pat, m.showcase || []); }; });
     [].forEach.call($('cstyle').querySelectorAll('[data-sc]'), function (b) { b.onclick = function () {
@@ -233,6 +248,8 @@
         if (r.kind === 'quiz') t = who + (r.is_me ? ' finished' : ' finished') + ' a quiz' + (d.subject ? ' in <b>' + E((Hub.subjects[d.subject] || {}).code || d.subject) + '</b>' : '') + (d.pct != null ? ' (' + d.pct + '% of ' + d.answered + ')' : '') + ' <span class="muted">+' + d.xp + ' XP</span>';
         else if (r.kind === 'level') t = who + ' reached <b>level ' + d.level + '</b> 🎉';
         else if (r.kind === 'league') t = who + (d.result === 'promoted' ? ' moved up to ' : ' dropped to ') + '<b>' + I.LEAGUES[d.tier].n + '</b> in the ' + ({ day: 'daily', week: 'weekly', month: 'monthly' }[d.ladder] || '') + ' league ' + (d.result === 'promoted' ? '⬆' : '⬇');
+        else if (r.kind === 'title') t = who + ' earned the title <b>\u201c' + E((S.ACH[d.k] || [d.k])[0]) + '\u201d</b> 🏆';
+        else if (r.kind === 'chest') t = who + ' found a <b>' + E(d.rarity) + '</b> reward in the daily chest 🎁';
         else if (r.kind === 'unlock') t = who + ' discovered a <b>hidden class</b> 🗝';
         else if (r.kind === 'class') t = who + ' chose the <b>' + E((I.CLASSES[I.key(d.cls)] || {}).n) + '</b> path';
         else if (r.kind === 'streak') t = who + ' hit a <b>' + d.days + '-day streak</b> 🔥';

@@ -7,7 +7,7 @@
   if (!S || !A || w.HubChat) return;
   if (/^\/quiz(\/|$)|^\/[a-z0-9_-]+\/quiz(\/|$)/i.test(location.pathname)) return;   // no chat while taking a quiz (mixed quiz or a subject's quiz)
   var MAXB = 10 * 1024 * 1024, BAD = /\.(exe|msi|bat|cmd|scr|com|vbs|js|jar|ps1|apk|dmg|sh)$/i, IMG = /^image\/(png|jpe?g|gif|webp)$/;
-  var st = { editing: null, shown: null, open: false, cur: null, inbox: [], msgs: [], lastId: 0, unread: 0, pending: null, timer: 0, urls: {} };
+  var st = { moments: [], look: { t: 'default', b: 'none' }, editing: null, shown: null, open: false, cur: null, inbox: [], msgs: [], lastId: 0, unread: 0, pending: null, timer: 0, urls: {} };
   var root, $;
   function E(x) { return S.esc(x == null ? '' : String(x)); }
 
@@ -95,7 +95,33 @@
     }
     renderBadge();
   }
+  function who() { var f = st.inbox.filter(function (x) { return x.username === st.cur; })[0] || {}; return f.display_name || f.username || 'them'; }
+  function gerund(ak, d) {
+    d = d || {};
+    if (ak === 'level') return 'reaching level ' + d.level;
+    if (ak === 'title') return 'earning the \u201c' + ((S.ACH[d.k] || [d.k])[0]) + '\u201d title';
+    if (ak === 'streak') return 'a ' + d.days + '-day streak';
+    if (ak === 'chest') return 'finding a ' + d.rarity + ' reward in the daily chest';
+    if (ak === 'league') return 'moving up to ' + ((w.HubIcons.LEAGUES[d.tier] || {}).n || '') + ' in the ' + ({ day: 'daily', week: 'weekly', month: 'monthly' }[d.ladder] || '') + ' league';
+    return 'that';
+  }
+  function moment(mo) {
+    var d = mo.data || {}, ak = mo.kind, t = who(), line =
+      ak === 'level' ? '<b>' + E(t) + '</b> reached <b>level ' + E(d.level) + '</b> 🎉' :
+      ak === 'title' ? '<b>' + E(t) + '</b> earned the title <b>\u201c' + E((S.ACH[d.k] || [d.k])[0]) + '\u201d</b> 🏆' :
+      ak === 'streak' ? '<b>' + E(t) + '</b> hit a <b>' + E(d.days) + '-day streak</b> 🔥' :
+      ak === 'chest' ? '<b>' + E(t) + '</b> found a <b>' + E(d.rarity) + '</b> reward in the daily chest 🎁' :
+      '<b>' + E(t) + '</b> moved up to <b>' + E((w.HubIcons.LEAGUES[d.tier] || {}).n) + '</b> in the ' + ({ day: 'daily', week: 'weekly', month: 'monthly' }[d.ladder] || '') + ' league ⬆';
+    return '<div class="hc-mo" data-act="' + mo.id + '"><div>' + line + '</div><div class="hc-mob"><button type="button" data-k="cheer"' + (mo.cheered ? ' disabled' : '') + '>' + (mo.cheered ? '🎉 Cheered' : '🎉 Cheer') + '</button><button type="button" data-k="nudge"' + (mo.nudged ? ' disabled' : '') + '>' + (mo.nudged ? '👊 Nudged' : '👊 Nudge') + '</button></div></div>';
+  }
+  function cheerHTML(m) {
+    var mt = m.meta || {}, g = gerund(mt.ak, mt.ad), n = who(), line;
+    if (mt.k === 'nudge') line = m.mine ? '👊 You nudged <b>' + E(n) + '</b> (' + E(g) + '): keep it going!' : '👊 <b>' + E(n) + '</b> nudged you (' + E(g) + '): your move!';
+    else line = m.mine ? '🎉 You cheered <b>' + E(n) + '</b> for ' + E(g) : '🎉 <b>' + E(n) + '</b> cheered you for ' + E(g);
+    return '<div class="hc-sys" data-id="' + m.id + '">' + line + '<small>' + when(m.at) + '</small></div>';
+  }
   function msgHTML(m) {
+    if (m.kind === 'cheer') return cheerHTML(m);
     var h = '';
     if (m.deleted) h = '<i class="hc-gone">Message removed</i>';
     else {
@@ -114,7 +140,11 @@
     var box = $('.hc-msgs'); if (!box) return;
     if (st.editing) return;
     var near = box.scrollHeight - box.scrollTop - box.clientHeight < 80 || scroll;
-    box.innerHTML = st.msgs.length ? st.msgs.map(msgHTML).join('') : '<p class="hc-empty">No messages yet. Say hi 👋</p>';
+    var first = st.msgs.length >= 60 ? new Date(st.msgs[0].at).getTime() : 0, items = st.msgs.map(function (m) { return [new Date(m.at).getTime(), msgHTML(m)]; })
+      .concat((st.moments || []).filter(function (mo) { return new Date(mo.ts).getTime() >= first; }).map(function (mo) { return [new Date(mo.ts).getTime(), moment(mo)]; }));
+    items.sort(function (a, b) { return a[0] - b[0]; });
+    box.dataset.hcbg = st.look.b === 'none' ? '' : st.look.b;
+    box.innerHTML = items.length ? items.map(function (x) { return x[1]; }).join('') : '<p class="hc-empty">No messages yet. Say hi 👋</p>';
     [].forEach.call(box.querySelectorAll('.hc-img'), function (a) {
       signed(a.dataset.path).then(function (u) { a.innerHTML = '<img src="' + E(u) + '" alt="' + E(a.dataset.name) + '" loading="lazy">'; a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (near) box.scrollTop = box.scrollHeight; }, function () { a.innerHTML = '<span class="hc-ph">Image unavailable</span>'; });
     });
@@ -194,6 +224,10 @@
     ['touchend', 'touchcancel'].forEach(function (n) { body.addEventListener(n, function () { clearTimeout(lp); }, { passive: true }); });
     body.addEventListener('click', function (e) {
       if (Date.now() - suppress < 700) { e.preventDefault(); return; }
+      var cb = e.target.closest('.hc-mo button');
+      if (cb && !cb.disabled) { var mo = cb.closest('.hc-mo'), act = +mo.dataset.act, k = cb.dataset.k; cb.disabled = true;
+        S.cheer(st.cur, act, k).then(function (msg) { st.msgs.push(msg); st.lastId = Math.max(st.lastId, msg.id); var x = st.moments.filter(function (y) { return y.id === act; })[0]; if (x) x[k === 'nudge' ? 'nudged' : 'cheered'] = true; renderMsgs(true); refreshInbox(); }, function (er) { cb.disabled = false; err(S.friendly(er)); });
+        return; }
       var p = e.target.closest('.hc-rxp'), r = e.target.closest('.hc-r');
       if (p && r) return react(+r.dataset.id, p.dataset.e);
       if (r && !e.target.closest('a,textarea,button')) { var id = +r.dataset.id; st.shown = st.shown === id ? null : id; [].forEach.call(body.querySelectorAll('.hc-r.show'), function (x) { x.classList.remove('show'); }); if (st.shown) r.classList.add('show'); }
@@ -207,14 +241,16 @@
     return S.rpc('social_inbox').then(function (r) { st.inbox = r || []; if (!st.cur) renderAll(); else renderBadge(); }, function () {});
   }
   function openThread(u) {
-    st.cur = u; st.msgs = []; st.lastId = 0; st.pending = null; st.editing = null; st.shown = null; closeMenu(); renderAll(); err('');
+    st.cur = u; st.msgs = []; st.lastId = 0; st.pending = null; st.editing = null; st.shown = null; st.moments = []; closeMenu(); renderAll(); err('');
     var att = $('.hc-att'); att.hidden = true; att.innerHTML = '';
     S.rpc('social_thread', { p_with: u, p_after: 0, p_limit: 60 }).then(function (r) {
       if (st.cur !== u) return;
-      st.msgs = r || []; st.lastId = st.msgs.length ? st.msgs[st.msgs.length - 1].id : 0; renderMsgs(true); markRead();
+      st.msgs = r || []; st.lastId = st.msgs.length ? st.msgs[st.msgs.length - 1].id : 0; renderMsgs(true); markRead(); loadMoments(u);
       $('.hc-form textarea').focus();
     }, function (e) { err(S.friendly(e)); });
   }
+  function msig(a) { return JSON.stringify((a || []).map(function (x) { return [x.id, x.cheered, x.nudged]; })); }
+  function loadMoments(u) { S.moments(u).then(function (r) { if (st.cur !== u || st.editing) return; if (msig(r) !== msig(st.moments)) { st.moments = r || []; renderMsgs(false); } }, function () {}); }
   function markRead() {
     var u = st.cur; if (!u) return;
     S.rpc('social_mark_read', { p_with: u }).then(function () { st.inbox.forEach(function (f) { if (f.username === u) f.unread = 0; }); renderBadge(); });
@@ -228,6 +264,7 @@
       S.rpc('social_thread', { p_with: u, p_after: 0, p_limit: 60 }).then(function (r) {
         if (st.cur !== u || !r || st.editing) return;
         var fresh = r.filter(function (m) { return !st.msgs.some(function (x) { return x.id === m.id; }); });
+        if (st.tick % 3 === 0) loadMoments(u);
         if (sig(r) !== sig(st.msgs)) { st.msgs = r; st.lastId = r.length ? r[r.length - 1].id : 0; renderMsgs(false); if (fresh.some(function (m) { return !m.mine; })) markRead(); }
       }, function () {});
     } else if (st.open || st.tick % 8 === 0) refreshInbox();
@@ -264,10 +301,16 @@
     if (on) { if (!st.cur) refreshInbox().then(renderAll); else { renderAll(); } }
   }
   function open(u) { mount(); root.hidden = false; toggle(true); if (u) { var go = function () { openThread(u); }; if (st.inbox.length) go(); else refreshInbox().then(go); } }
+  function look(m) {
+    var T = S.THEMES[m && m.chat_theme];
+    if (root) root.style.setProperty('--hcmine', T ? T[1] : ''); if (!T && root) root.style.removeProperty('--hcmine');
+    var nb = (m && m.chat_bg && S.BGS[m.chat_bg]) ? m.chat_bg : 'none';
+    if (nb !== st.look.b) { st.look.b = nb; if (root && st.cur) renderMsgs(false); }
+  }
   function sync(m) {
     var on = !!(m && m.username);
     if (!on) { if (root) root.hidden = true; st.open = false; return; }
-    mount(); root.hidden = false;
+    mount(); root.hidden = false; look(m);
     if (!st.timer) { refreshInbox(); st.timer = setInterval(poll, 4000); }
   }
   w.HubChat = { open: open, md: md };

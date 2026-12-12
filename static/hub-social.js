@@ -21,8 +21,14 @@
     polymath: ['Polymath', 'Take quizzes in 5 different subjects', '🧭'], social: ['Social Butterfly', 'Have 3 friends', '🦋'], gold: ['Gold Standard', 'Reach Gold in any league', '🥇'],
     obsidian: ['Obsidian Ascendant', 'Reach Obsidian in any league', '🌑'], chosen: ['Chosen Path', 'Pick a class', '🧙'],
     secret_engineer: ['Blueprint', 'A hidden quest: discover the secret class', '⚙️', 1], secret_striker: ['Iron Fist', 'A hidden quest: discover the secret class', '🥊', 1] };
+  [['streak_100', 'Hundred Flames', 'Reach a 100-day streak', '🔥'], ['perfectionist', 'Perfectionist', 'Score 100% on 10 quizzes of 10+ new questions', '🎯'], ['q_5000', 'Five Thousand', 'Earn XP from 5,000 questions', '🏰'],
+   ['omnivore', 'Omnivore', 'Take quizzes in all 10 subjects', '🌍'], ['inner_circle', 'Inner Circle', 'Have 10 friends', '🫂'], ['night_owl', 'Night Owl', 'Earn XP from a quiz between midnight and 5 am', '🦉'],
+   ['early_bird', 'Early Bird', 'Earn XP from a quiz between 5 and 7 am', '🌅'], ['marathon', 'Marathon', 'Earn XP from 100 new questions in one day', '🏃'], ['comeback', 'Comeback', 'Study again after a break of 7 days or more', '🔄'],
+   ['hours_10', 'Time Well Spent', 'Spend 10 hours on quizzes', '⏳'], ['chest_1', 'Treasure Hunter', 'Open your first daily chest', '🧰'], ['chest_10', 'Vault Keeper', 'Open 10 daily chests', '🗝️'],
+   ['chest_30', 'Dragon\'s Hoard', 'Open 30 daily chests', '🐉'], ['hype', 'Hype Squad', 'Send 10 cheers or nudges', '📣']].forEach(function (a) { ACH[a[0]] = [a[1], a[2], a[3]]; });
+  [['rare_clover', 'Four-Leaf', '🍀'], ['rare_lucky', 'Lucky Charm', '🐴'], ['rare_stardust', 'Stardust', '✨'], ['rare_ticket', 'Golden Ticket', '🎫'], ['rare_jackpot', 'Jackpot', '🎰']].forEach(function (a) { ACH[a[0]] = [a[1], 'Found in the daily chest', a[2], 0, 1]; });
   var ACH_ORDER = Object.keys(ACH);
-  var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.' };
+  var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', chest_not_ready: 'Earn 150 XP today to unlock the chest.', chest_opened: 'You already opened today\'s chest. A new one arrives tomorrow.', item_locked: 'You have not found that yet.', bad_item: 'Unknown item.', already_sent: 'You already sent that.', bad_kind: 'Unknown reaction.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.' };
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
 
   /* level + tier: tiers are bands of 5 levels; the class gives each tier its own name */
@@ -195,8 +201,65 @@
     setTitle: function (k) { return rpc('social_set_title', { p_key: k || null }).then(function () { return me(true); }); },
     leaderboard: function (period) { return rpc('social_leaderboard', { p_period: period, p_tz: tz() }); },
     feed: function (n) { return rpc('social_feed', { p_limit: n || 30 }); },
+    openChest: function () { return rpc('social_open_chest').then(function (r) { return me(true).then(function () { return r; }); }); },
+    setChat: function (t, b) { return rpc('social_set_chat', { p_theme: t || 'default', p_bg: b || 'none' }).then(function () { return me(true); }); },
+    moments: function (u) { return rpc('social_moments', { p_with: u }); },
+    cheer: function (u, act, kind) { return rpc('social_cheer', { p_to: u, p_act: act, p_kind: kind }); },
     leave: function () { return rpc('social_delete_me').then(function () { setMe(null); }); }
   };
+
+  /* ---------- daily chest: cosmetics found in chests ---------- */
+  var THEMES = { ocean: ['Ocean', '#1f6fb2', 'common'], forest: ['Forest', '#2f7d4f', 'common'], berry: ['Berry', '#a23b72', 'common'], sunset: ['Sunset', 'linear-gradient(135deg,#f2994a,#d6336c)', 'rare'],
+    midnight: ['Midnight', '#1d2a55', 'rare'], mono: ['Graphite', '#3a3a3a', 'rare'], aurora: ['Aurora', 'linear-gradient(135deg,#17a589,#6c5ce7)', 'epic'], gold: ['Royal Gold', 'linear-gradient(135deg,#d4a017,#8a6508)', 'legendary'] };
+  var BGS = { dots: ['Dots', 'common'], paper: ['Notebook', 'common'], grid: ['Graph paper', 'common'], waves: ['Waves', 'rare'], stars: ['Stardust', 'rare'], blueprint: ['Blueprint', 'rare'], night: ['Night sky', 'epic'] };
+  var RARITY = { common: ['Common', '#6b7a70'], rare: ['Rare', '#3b7dd8'], epic: ['Epic', '#8e4fd0'], legendary: ['Legendary', '#e0a21b'] };
+  var PATNAME = {}; (I.PATTERNS || []).forEach(function (p) { PATNAME[p[0]] = p[1]; });
+  function chestSVG(sz, st) {
+    var lid = '<path d="M14 38C14 14 82 14 82 38Z" fill="#b57c36"/><rect x="30" y="20" width="6" height="18" fill="#d9a63c"/><rect x="60" y="20" width="6" height="18" fill="#d9a63c"/>';
+    return '<svg class="chest-svg ' + st + '" width="' + sz + '" height="' + Math.round(sz * .83) + '" viewBox="0 0 96 80" aria-hidden="true">' + (st === 'ready' ? '<circle cx="48" cy="44" r="42" fill="#ffd24a" opacity=".3" class="chest-glow"/>' : '') +
+      '<rect x="14" y="38" width="68" height="34" rx="5" fill="#9a6a2e"/><rect x="14" y="38" width="68" height="8" fill="#7d5421"/><rect x="30" y="38" width="6" height="34" fill="#d9a63c"/><rect x="60" y="38" width="6" height="34" fill="#d9a63c"/>' +
+      (st === 'open' ? '<path d="M20 38L76 38 68 6 28 6Z" fill="#fff4b8" opacity=".6"/><g transform="rotate(-62 14 38)">' + lid + '</g>' : lid + '<rect x="42" y="34" width="12" height="15" rx="2.5" fill="#f1c65a"/><circle cx="48" cy="41" r="2.2" fill="#7a5410"/>') + '</svg>';
+  }
+  function rewardInfo(r) {
+    var rar = RARITY[r.rarity] || RARITY.common, k = r.key, name, kind, prev;
+    if (r.kind === 'theme') { name = (THEMES[k] || [k])[0]; kind = 'Chat colour'; prev = '<span class="rw-bub" style="background:' + (THEMES[k] || [0, '#2f6b4f'])[1] + '">Hello!</span>'; }
+    else if (r.kind === 'bg') { name = (BGS[k] || [k])[0]; kind = 'Chat background'; prev = '<span class="bgp" data-hcbg="' + esc(k) + '"></span>'; }
+    else if (r.kind === 'pat') { name = PATNAME[k] || k; kind = 'Card pattern'; prev = I.patternSwatch(k, 'archer', 150); }
+    else if (r.kind === 'title') { name = (ACH[k] || [k])[0]; kind = 'Title'; prev = I.title(k, 84); }
+    else { name = '+' + (r.xp || 60) + ' XP'; kind = 'Bonus (you have found everything!)'; prev = '<span style="font-size:48px">⭐</span>'; }
+    return { name: name, kind: kind, prev: prev, rar: rar };
+  }
+  function chestCard(m, compact) {
+    var c = m.chest || { goal: 150, xp: 0 }, st = c.opened ? 'open' : c.xp >= c.goal ? 'ready' : 'idle', pct = Math.min(100, Math.round(100 * c.xp / c.goal));
+    var msg = c.opened ? (c.reward ? 'Opened today: <b>' + esc(rewardInfo(c.reward).name) + '</b>. A new chest arrives tomorrow.' : 'Opened today. A new chest arrives tomorrow.') : st === 'ready' ? '<b>Your chest is ready!</b> Tap it to open.' : 'Earn <b>' + (c.goal - c.xp) + ' more XP</b> today to unlock it.';
+    return '<div class="chest-card' + (compact ? ' compact' : '') + '"><button type="button" class="hub-chest" data-chest="' + st + '" aria-label="' + (st === 'ready' ? 'Open your daily chest' : 'Daily chest') + '"' + (st === 'ready' ? '' : ' tabindex="-1"') + '>' + chestSVG(compact ? 52 : 84, st) + '</button>' +
+      '<div class="chest-main"><div class="chest-top"><b>Daily chest</b><span class="muted small">' + Math.min(c.xp, c.goal) + ' / ' + c.goal + ' XP' + (c.total ? ' · ' + c.total + ' opened' : '') + '</span></div>' +
+      '<div class="xp-bar chest-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div><div class="small chest-msg">' + msg + '</div></div></div>';
+  }
+  function chestModal(m, done) {
+    var ov = document.createElement('div'); ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Daily chest');
+    ov.innerHTML = '<div class="chest-box"><div class="chest-stage">' + chestSVG(150, 'ready').replace('chest-svg', 'chest-svg shake') + '</div><div class="chest-say">Opening…</div></div>';
+    document.body.appendChild(ov);
+    function close() { ov.remove(); document.removeEventListener('keydown', esck); done && done(); }
+    function esck(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', esck);
+    var wait = new Promise(function (r) { setTimeout(r, 1300); });
+    Promise.all([api.openChest(), wait]).then(function (x) {
+      var r = x[0], info = rewardInfo(r), box = ov.querySelector('.chest-box'), eq = '';
+      if (r.kind === 'theme' || r.kind === 'bg' || r.kind === 'pat' || r.kind === 'title') eq = '<button type="button" class="btn primary" id="rw-eq">' + (r.kind === 'title' ? 'Wear it' : 'Use it now') + '</button>';
+      box.style.setProperty('--rc', info.rar[1]);
+      box.innerHTML = '<div class="chest-stage">' + chestSVG(110, 'open') + '</div><div class="rw ' + r.rarity + '"><div class="rw-prev">' + info.prev + '</div><div class="rw-rar" style="background:' + info.rar[1] + '">' + info.rar[0] + '</div><div class="rw-name">' + esc(info.name) + '</div><div class="muted small">' + esc(info.kind) + '</div></div><div class="chest-act">' + eq + '<button type="button" class="btn" id="rw-x">Close</button></div>';
+      var b = box.querySelector('#rw-eq'); if (b) b.onclick = function () {
+        var p = r.kind === 'theme' ? api.setChat(r.key, m.chat_bg) : r.kind === 'bg' ? api.setChat(m.chat_theme, r.key) : r.kind === 'pat' ? api.setCard(r.key, m.showcase || []) : api.setTitle(r.key);
+        p.then(close, function (e) { b.textContent = friendly(e); });
+      };
+      box.querySelector('#rw-x').onclick = close; (b || box.querySelector('#rw-x')).focus();
+    }).catch(function (e) { ov.querySelector('.chest-say').textContent = friendly(e); setTimeout(close, 2200); });
+  }
+  function bindChest(scope, done) {
+    [].forEach.call(scope.querySelectorAll('.hub-chest[data-chest=ready]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); chestModal(memoSet ? memo : cached(), done); }; });
+  }
+  api.THEMES = THEMES; api.BGS = BGS; api.RARITY = RARITY; api.chestSVG = chestSVG; api.chestCard = chestCard; api.bindChest = bindChest; api.rewardInfo = rewardInfo;
   w.HubSocial = api;
 
   /* ---------- nav chip, home card, XP toast ---------- */
@@ -214,6 +277,7 @@
         '<div class="xp-main"><div class="xp-top"><b>Level ' + L.level + '</b> <span class="muted">' + esc(L.title) + '</span><span class="xp-league" style="--lc:' + lg.c + '"><span class="xp-lgi">' + I.league(wk, 16) + '</span>' + esc(lg.n) + ' league</span></div>' +
         '<div class="xp-bar" role="progressbar" aria-valuenow="' + L.pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + L.pct + '%"></i></div>' +
         '<div class="muted small">' + m.xp.toLocaleString() + ' XP · ' + L.need.toLocaleString() + ' to level ' + (L.level + 1) + ' · ' + (m.today_xp || 0) + ' today · ' + (m.week_xp || 0) + ' this week' + (m.streak ? ' · 🔥 ' + m.streak + '-day streak' : '') + '</div></div></a>';
+      if (m.chest) { card.insertAdjacentHTML('beforeend', '<div class="xp-chest">' + chestCard(m, true) + '</div>'); bindChest(card, function () { paint(); }); }
     }
   }
   function toast(html) {
@@ -230,6 +294,7 @@
       if (la && la.repeats > 0) extra = '<div style="font-weight:500;font-size:12px;opacity:.85">' + la.repeats + ' question' + (la.repeats === 1 ? '' : 's') + ' already earned XP today. Come back tomorrow for those.</div>';
       var newT = (m.titles || []).filter(function (t) { return !(before.titles || []).some(function (b) { return b.k === t.k; }); });
       if (before.titles && newT.length) extra += '<div style="font-weight:600;font-size:12px;margin-top:2px">🏆 New title: ' + esc(newT.map(function (t) { return (ACH[t.k] || [t.k])[0]; }).join(', ')) + '</div>';
+      if (m.chest && before.chest && !before.chest.opened && before.chest.xp < before.chest.goal && m.chest.xp >= m.chest.goal && !m.chest.opened) extra += '<div style="font-weight:700;font-size:12px;margin-top:2px">🎁 Your daily chest is ready! Open it on the home page or Profile.</div>';
       if ((m.unlocked || []).length > (before.unlocked || []).length) extra += '<div style="font-weight:700;font-size:12px;margin-top:2px">🗝 You discovered a hidden class! Check the Profile tab.</div>';
       if (gain <= 0 && !extra) return;
       toast((gain > 0 ? '+' + gain + ' XP' : '0 XP') + (up ? ' · 🎉 Level ' + level(m.xp, m.cls).level + '!' : '') + (up && !m.cls && level(m.xp).level >= 2 ? '<div style="font-size:12px;font-weight:600">Class unlocked: choose one on the Profile tab</div>' : '') + extra);

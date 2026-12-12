@@ -97,6 +97,22 @@ create table if not exists public.message_reactions (
   created_at timestamptz not null default now(),
   primary key (message_id, user_id, emoji)
 );
+alter table public.messages add column if not exists kind text not null default 'msg';   -- msg | cheer
+alter table public.messages add column if not exists meta jsonb;
+alter table public.profiles add column if not exists owned      text[] not null default '{}';   -- cosmetics found in chests: theme:x, bg:x, pat:x
+alter table public.profiles add column if not exists chat_theme text not null default 'default';
+alter table public.profiles add column if not exists chat_bg    text not null default 'none';
+create table if not exists public.chest_log (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  day     date not null,
+  rarity  text not null,
+  kind    text not null,                      -- theme | bg | pat | title | xp
+  key     text,
+  xp      int not null default 0,
+  primary key (user_id, day)
+);
+alter table public.chest_log enable row level security;
+revoke all on public.chest_log from anon, authenticated;
 create index if not exists messages_pair on public.messages (least(sender, recipient), greatest(sender, recipient), id);
 create index if not exists messages_unread on public.messages (recipient) where read_at is null;
 
@@ -204,7 +220,8 @@ end $$;
 -- card patterns: the tier you must reach to use each one
 create or replace function public.pattern_min_tier(p text) returns int language sql immutable as $$
   select case p when 'plain' then 0 when 'dots' then 0 when 'grid' then 0 when 'diagonal' then 0 when 'waves' then 0
-    when 'honeycomb' then 1 when 'chevrons' then 2 when 'scales' then 3 when 'stars' then 4 when 'circuit' then 5 when 'rays' then 6 when 'aurora' then 7 end $$;
+    when 'honeycomb' then 1 when 'chevrons' then 2 when 'scales' then 3 when 'stars' then 4 when 'circuit' then 5 when 'rays' then 6 when 'aurora' then 7
+    when 'topo' then 99 when 'bubbles' then 99 when 'pixels' then 99 when 'lightning' then 99 when 'galaxy' then 99 end $$;
 
 -- hidden classes: discovered by completing a secret quest (nothing in the UI says how)
 --   engineer: quizzes in 4 different subjects on one day;  striker: three flawless quizzes (10+ new questions, all correct)
@@ -228,28 +245,44 @@ begin
   end loop;
 end $$;
 
--- titles: evaluated lazily whenever the profile is read (idempotent)
+-- titles: evaluated lazily whenever the profile is read (idempotent). New titles are announced to friends (activity 'title'),
+-- unless the "hub.quiet" setting is on (used by the one-off catch-up at the end of this file).
 create or replace function public.grant_titles(p_user uuid) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare pr profiles%rowtype; qn bigint; subj int; fr int; mt int;
+declare pr profiles%rowtype; qn bigint; subj int; fr int; mt int; chests int; cheers int; secs numeric; newk text[];
 begin
   perform grant_hidden(p_user);
   select * into pr from profiles where user_id = p_user; if not found then return; end if;
   select coalesce(sum(fresh), 0) into qn from xp_events where user_id = p_user;
-  select count(distinct subject) into subj from attempts where user_id = p_user;
+  select count(distinct subject) into subj from attempts where user_id = p_user and subject <> 'mixed';
   select count(*) into fr from friendships where status = 'accepted' and p_user in (requester, addressee);
   select coalesce(max(tier), 0) into mt from league_state where user_id = p_user;
-  insert into user_titles (user_id, key)
-  select p_user, k from (values
-    ('first_steps', exists (select 1 from xp_events where user_id = p_user and xp > 0)),
-    ('streak_3',  pr.best_streak >= 3), ('streak_7', pr.best_streak >= 7), ('streak_30', pr.best_streak >= 30),
-    ('flawless',  exists (select 1 from xp_events where user_id = p_user and perfect)),
-    ('q_100', qn >= 100), ('q_1000', qn >= 1000),
-    ('lv_10', level_of(pr.xp) >= 10), ('lv_20', level_of(pr.xp) >= 20), ('lv_30', level_of(pr.xp) >= 30),
-    ('polymath', subj >= 5), ('social', fr >= 3),
-    ('gold', mt >= 2), ('obsidian', mt >= 5),
-    ('chosen', pr.cls is not null), ('secret_engineer', 'engineer' = any (pr.hidden_unlocked)), ('secret_striker', 'striker' = any (pr.hidden_unlocked))) t(k, ok) where ok
-  on conflict do nothing;
+  select count(*) into chests from chest_log where user_id = p_user;
+  select count(*) into cheers from messages where sender = p_user and kind = 'cheer';
+  secs := coalesce((user_stats(p_user) ->> 'secs')::numeric, 0);
+  with ins as (
+    insert into user_titles (user_id, key)
+    select p_user, k from (values
+      ('first_steps', exists (select 1 from xp_events where user_id = p_user and xp > 0)),
+      ('streak_3',  pr.best_streak >= 3), ('streak_7', pr.best_streak >= 7), ('streak_30', pr.best_streak >= 30), ('streak_100', pr.best_streak >= 100),
+      ('flawless',  exists (select 1 from xp_events where user_id = p_user and perfect)),
+      ('perfectionist', (select count(*) from xp_events where user_id = p_user and perfect) >= 10),
+      ('q_100', qn >= 100), ('q_1000', qn >= 1000), ('q_5000', qn >= 5000),
+      ('lv_10', level_of(pr.xp) >= 10), ('lv_20', level_of(pr.xp) >= 20), ('lv_30', level_of(pr.xp) >= 30),
+      ('polymath', subj >= 5), ('omnivore', subj >= 10), ('social', fr >= 3), ('inner_circle', fr >= 10),
+      ('gold', mt >= 2), ('obsidian', mt >= 5),
+      ('night_owl', exists (select 1 from xp_events where user_id = p_user and xp > 0 and extract(hour from (ts at time zone 'UTC') + make_interval(mins => pr.tz_min)) < 5)),
+      ('early_bird', exists (select 1 from xp_events where user_id = p_user and xp > 0 and extract(hour from (ts at time zone 'UTC') + make_interval(mins => pr.tz_min)) between 5 and 6)),
+      ('marathon', exists (select 1 from xp_events where user_id = p_user group by day having sum(fresh) >= 100)),
+      ('comeback', exists (select 1 from (select day, lag(day) over (order by day) pd from (select distinct day from xp_events where user_id = p_user and xp > 0) z) y where day - pd >= 7)),
+      ('hours_10', secs >= 36000),
+      ('chest_1', chests >= 1), ('chest_10', chests >= 10), ('chest_30', chests >= 30), ('hype', cheers >= 10),
+      ('chosen', pr.cls is not null), ('secret_engineer', 'engineer' = any (pr.hidden_unlocked)), ('secret_striker', 'striker' = any (pr.hidden_unlocked))) t(k, ok) where ok
+    on conflict do nothing returning key)
+  select array_agg(key) into newk from ins;
+  if newk is not null and pr.share_activity <> 'off' and coalesce(current_setting('hub.quiet', true), '') <> '1' then
+    insert into activity (user_id, kind, data) select p_user, 'title', jsonb_build_object('k', k) from unnest(newk) k where k not like 'secret_%';
+  end if;
 end $$;
 
 
@@ -355,6 +388,11 @@ begin
     'today_xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('day', tz)),
     'week_xp',  (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('week', tz)),
     'month_xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('month', tz)),
+    'owned', (select to_jsonb(owned) from profiles where user_id = me), 'chat_theme', (select chat_theme from profiles where user_id = me), 'chat_bg', (select chat_bg from profiles where user_id = me),
+    'chest', jsonb_build_object('goal', 150, 'xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and day = local_today(tz) and kind <> 'chest'),
+      'opened', exists (select 1 from chest_log where user_id = me and day = local_today(tz)),
+      'reward', (select jsonb_build_object('kind', kind, 'key', key, 'rarity', rarity, 'xp', xp) from chest_log where user_id = me and day = local_today(tz)),
+      'total', (select count(*) from chest_log where user_id = me)),
     'stats',    user_stats(me),
     'tiers',    (select coalesce(jsonb_object_agg(kind, tier), '{}'::jsonb) from league_state where user_id = me));
 end $$;
@@ -396,6 +434,7 @@ begin
   for a in select id, ts, data from attempts where user_id = me order by ts asc loop
     got := got + award_xp(me, a.id, a.data, to_timestamp(a.ts / 1000.0), false);
   end loop;
+  perform set_config('hub.quiet', '1', true); perform grant_titles(me); perform set_config('hub.quiet', '', true);   -- history is not news
   return jsonb_build_object('awarded', got);
 end $$;
 
@@ -560,7 +599,9 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
   if pattern_min_tier(p_pattern) is null then raise exception 'bad_pattern'; end if;
-  if pattern_min_tier(p_pattern) > least(7, (level_of(pr.xp) - 1) / 5) then raise exception 'pattern_locked'; end if;
+  if pattern_min_tier(p_pattern) = 99 then
+    if not ('pat:' || p_pattern = any (pr.owned)) then raise exception 'pattern_locked'; end if;
+  elsif pattern_min_tier(p_pattern) > least(7, (level_of(pr.xp) - 1) / 5) then raise exception 'pattern_locked'; end if;
   if cardinality(sc) > 5 or (select count(distinct x) from unnest(sc) x) <> cardinality(sc) then raise exception 'bad_showcase'; end if;
   foreach k in array sc loop
     if not exists (select 1 from user_titles where user_id = me and key = k) then raise exception 'title_locked'; end if;
@@ -635,7 +676,7 @@ begin
   if btrim(b) = '' and a is null then raise exception 'empty'; end if;
   if (select count(*) from messages where sender = me and created_at > now() - interval '1 minute') >= 30 then raise exception 'rate_limited'; end if;
   insert into messages (sender, recipient, body, att) values (me, t, b, a) returning * into m;
-  return jsonb_build_object('id', m.id, 'mine', true, 'body', m.body, 'att', m.att, 'at', m.created_at, 'read', false, 'deleted', false);
+  return jsonb_build_object('id', m.id, 'mine', true, 'body', m.body, 'att', m.att, 'at', m.created_at, 'read', false, 'deleted', false, 'kind', 'msg', 'meta', null, 'edited', false, 'reactions', '[]'::jsonb);
 end $$;
 
 -- every friend with the latest message and the number of unread ones
@@ -646,7 +687,7 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   return coalesce((select jsonb_agg(x order by (x ->> 'last_at') desc nulls last, x ->> 'username') from (
     select jsonb_build_object('username', p.username, 'display_name', p.display_name, 'avatar', p.avatar, 'cls', p.cls,
-      'last_body', case when l.id is null then null when l.deleted then '' else left(l.body, 80) end, 'last_att', l.att is not null and not coalesce(l.deleted, false),
+      'last_body', case when l.id is null then null when l.deleted then '' when l.kind = 'cheer' then (case when l.meta ->> 'k' = 'nudge' then '👊 Nudge' else '🎉 Cheer' end) else left(l.body, 80) end, 'last_att', l.att is not null and not coalesce(l.deleted, false),
       'last_mine', l.sender = me, 'last_at', l.created_at,
       'unread', (select count(*) from messages u where u.sender = p.user_id and u.recipient = me and u.read_at is null and not u.deleted)) as x
     from friendships f join profiles p on p.user_id = case when f.requester = me then f.addressee else f.requester end
@@ -663,7 +704,7 @@ begin
   select user_id into t from profiles where username = lower(trim(coalesce(p_with, '')));
   if t is null or not are_friends(me, t) then raise exception 'not_friends'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'mine', sender = me, 'body', case when deleted then '' else body end, 'att', case when deleted then null else att end,
-            'at', created_at, 'read', read_at is not null, 'deleted', deleted, 'edited', edited_at is not null,
+            'at', created_at, 'read', read_at is not null, 'deleted', deleted, 'kind', kind, 'meta', meta, 'edited', edited_at is not null,
             'reactions', case when deleted then '[]'::jsonb else coalesce((select jsonb_agg(jsonb_build_object('e', e, 'n', n, 'mine', mine) order by first_at) from (
                 select r.emoji as e, count(*) as n, bool_or(r.user_id = me) as mine, min(r.created_at) as first_at from message_reactions r where r.message_id = z.id group by r.emoji) rr), '[]'::jsonb) end) order by id) from (
       select * from messages m where least(m.sender, m.recipient) = least(me, t) and greatest(m.sender, m.recipient) = greatest(me, t)
@@ -704,7 +745,7 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   if char_length(b) > 2000 then raise exception 'too_long'; end if;
   if b = '' and not exists (select 1 from messages where id = p_id and att is not null) then raise exception 'empty'; end if;
-  update messages set body = b, edited_at = now() where id = p_id and sender = me and not deleted and body is distinct from b;
+  update messages set body = b, edited_at = now() where id = p_id and sender = me and not deleted and kind = 'msg' and body is distinct from b;
   get diagnostics n = row_count; return n = 1;
 end $$;
 
@@ -722,6 +763,100 @@ begin
   end if;
   if (select count(*) from message_reactions where message_id = p_id and user_id = me) >= 8 then raise exception 'too_many_reactions'; end if;
   insert into message_reactions (message_id, user_id, emoji) values (p_id, me, e); return true;
+end $$;
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- daily chest: earn 150 XP in a day (your day), open it once, get a random cosmetic or title you do not own yet
+-- ---------------------------------------------------------------------------------------------------------------
+create or replace function public.chest_items() returns table (item text, rarity text) language sql immutable as $$
+  select * from (values
+    ('theme:ocean','common'), ('theme:forest','common'), ('theme:berry','common'), ('theme:sunset','rare'), ('theme:midnight','rare'), ('theme:mono','rare'), ('theme:aurora','epic'), ('theme:gold','legendary'),
+    ('bg:dots','common'), ('bg:paper','common'), ('bg:grid','common'), ('bg:waves','rare'), ('bg:stars','rare'), ('bg:blueprint','rare'), ('bg:night','epic'),
+    ('pat:topo','rare'), ('pat:bubbles','rare'), ('pat:pixels','epic'), ('pat:lightning','epic'), ('pat:galaxy','legendary'),
+    ('title:rare_clover','rare'), ('title:rare_lucky','rare'), ('title:rare_stardust','epic'), ('title:rare_ticket','epic'), ('title:rare_jackpot','legendary')) v (item, rarity) $$;
+
+create or replace function public.social_open_chest() returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); pr profiles%rowtype; today date; xpd int; r double precision; b double precision; rar text; want int; pick text; prk text; res jsonb;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
+  today := local_today(pr.tz_min);
+  if exists (select 1 from chest_log where user_id = me and day = today) then raise exception 'chest_opened'; end if;
+  select coalesce(sum(xp), 0) into xpd from xp_events where user_id = me and day = today and kind <> 'chest';
+  if xpd < 150 then raise exception 'chest_not_ready'; end if;
+  b := least(pr.streak, 14) * 0.005; r := random();
+  rar := case when r < 0.02 + b / 4 then 'legendary' when r < 0.10 + b / 2 then 'epic' when r < 0.38 + b then 'rare' else 'common' end;
+  want := case rar when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end;
+  select ci.item, ci.rarity into pick, prk from chest_items() ci
+   where not (case when ci.item like 'title:%' then exists (select 1 from user_titles where user_id = me and key = substr(ci.item, 7)) else ci.item = any (pr.owned) end)
+   order by abs((case ci.rarity when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end) - want), (case ci.rarity when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end), random() limit 1;
+  if pick is null then       -- everything found already: XP instead
+    insert into xp_events (user_id, attempt_id, ts, day, kind, xp) values (me, 'chest:' || today, now(), today, 'chest', 60);
+    update profiles set xp = xp + 60 where user_id = me;
+    insert into chest_log (user_id, day, rarity, kind, xp) values (me, today, 'common', 'xp', 60);
+    return jsonb_build_object('kind', 'xp', 'xp', 60, 'rarity', 'common');
+  end if;
+  if pick like 'title:%' then
+    insert into user_titles (user_id, key) values (me, substr(pick, 7)) on conflict do nothing;
+    if pr.share_activity <> 'off' then insert into activity (user_id, kind, data) values (me, 'title', jsonb_build_object('k', substr(pick, 7))); end if;
+  else
+    update profiles set owned = array_append(owned, pick) where user_id = me;
+  end if;
+  insert into chest_log (user_id, day, rarity, kind, key) values (me, today, prk, split_part(pick, ':', 1), substr(pick, position(':' in pick) + 1));
+  if prk in ('epic', 'legendary') and pr.share_activity <> 'off' then insert into activity (user_id, kind, data) values (me, 'chest', jsonb_build_object('rarity', prk)); end if;
+  return jsonb_build_object('kind', split_part(pick, ':', 1), 'key', substr(pick, position(':' in pick) + 1), 'rarity', prk, 'xp', 0);
+end $$;
+
+-- chat look: the colour of your own bubbles and the chat background (only things you have found)
+create or replace function public.social_set_chat(p_theme text, p_bg text) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); pr profiles%rowtype; th text := coalesce(p_theme, 'default'); bg text := coalesce(p_bg, 'none');
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
+  if th <> 'default' and not exists (select 1 from chest_items() where item = 'theme:' || th) then raise exception 'bad_item'; end if;
+  if bg <> 'none' and not exists (select 1 from chest_items() where item = 'bg:' || bg) then raise exception 'bad_item'; end if;
+  if th <> 'default' and not ('theme:' || th = any (pr.owned)) then raise exception 'item_locked'; end if;
+  if bg <> 'none' and not ('bg:' || bg = any (pr.owned)) then raise exception 'item_locked'; end if;
+  update profiles set chat_theme = th, chat_bg = bg where user_id = me;
+end $$;
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- friend moments in a chat (level ups, new titles, streaks, big chest finds, league promotions) and cheers / nudges
+-- ---------------------------------------------------------------------------------------------------------------
+create or replace function public.social_moments(p_with text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); t uuid;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select user_id into t from profiles where username = lower(trim(coalesce(p_with, '')));
+  if t is null or not are_friends(me, t) then raise exception 'not_friends'; end if;
+  return coalesce((select jsonb_agg(x order by (x ->> 'ts') ) from (
+    select jsonb_build_object('id', a.id, 'ts', a.ts, 'kind', a.kind, 'data', a.data,
+      'cheered', exists (select 1 from messages m where m.sender = me and m.kind = 'cheer' and (m.meta ->> 'act')::bigint = a.id and m.meta ->> 'k' = 'cheer'),
+      'nudged',  exists (select 1 from messages m where m.sender = me and m.kind = 'cheer' and (m.meta ->> 'act')::bigint = a.id and m.meta ->> 'k' = 'nudge')) as x
+    from activity a join profiles p on p.user_id = a.user_id
+    where a.user_id = t and p.share_activity <> 'off' and a.ts > now() - interval '14 days'
+      and (a.kind in ('level', 'title', 'streak', 'chest') or (a.kind = 'league' and a.data ->> 'result' = 'promoted'))
+    order by a.ts desc limit 12) q), '[]'::jsonb);
+end $$;
+
+create or replace function public.social_cheer(p_to text, p_act bigint, p_kind text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); t uuid; a activity%rowtype; m messages%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if p_kind not in ('cheer', 'nudge') then raise exception 'bad_kind'; end if;
+  select user_id into t from profiles where username = lower(trim(coalesce(p_to, '')));
+  if t is null or not are_friends(me, t) then raise exception 'not_friends'; end if;
+  select * into a from activity where id = p_act and user_id = t and kind in ('level', 'title', 'streak', 'chest', 'league')
+     and exists (select 1 from profiles where user_id = t and share_activity <> 'off');
+  if a.id is null then raise exception 'not_found'; end if;
+  if exists (select 1 from messages where sender = me and kind = 'cheer' and (meta ->> 'act')::bigint = a.id and meta ->> 'k' = p_kind) then raise exception 'already_sent'; end if;
+  if (select count(*) from messages where sender = me and created_at > now() - interval '1 minute') >= 30 then raise exception 'rate_limited'; end if;
+  insert into messages (sender, recipient, body, kind, meta) values (me, t, '', 'cheer', jsonb_build_object('act', a.id, 'k', p_kind, 'ak', a.kind, 'ad', a.data)) returning * into m;
+  return jsonb_build_object('id', m.id, 'mine', true, 'body', '', 'att', null, 'at', m.created_at, 'read', false, 'deleted', false, 'kind', 'cheer', 'meta', m.meta, 'edited', false, 'reactions', '[]'::jsonb);
 end $$;
 
 -- private storage bucket for attachments (10 MB each); each person can only upload into their own folder
@@ -763,7 +898,7 @@ declare f text;
 begin
   foreach f in array array['social_me(int)', 'social_create_profile(text,text,text,int,text)', 'social_update_profile(text,text,text,boolean,text)', 'social_backfill()',
     'social_friends()', 'social_find(text)', 'social_request(text)', 'social_respond(text,boolean)', 'social_remove(text)', 'social_leaderboard(text,int)',
-    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_edit_msg(bigint, text)', 'social_react(bigint, text)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'social_last_award(text)', 'social_delete_me()'] loop
+    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_edit_msg(bigint, text)', 'social_react(bigint, text)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'social_open_chest()', 'social_set_chat(text, text)', 'social_moments(text)', 'social_cheer(text, bigint, text)', 'social_last_award(text)', 'social_delete_me()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
@@ -773,5 +908,16 @@ begin
   revoke all on function public.grant_titles(uuid) from public, anon, authenticated;
   revoke all on function public.user_stats(uuid) from public, anon, authenticated;
   revoke all on function public.grant_hidden(uuid) from public, anon, authenticated;
+  revoke all on function public.chest_items() from public, anon, authenticated;
   revoke all on function public.are_friends(uuid, uuid) from public, anon, authenticated;
+end $$;
+
+
+-- one-off catch-up: give everyone the titles they already qualify for, without announcing them to friends
+do $$
+declare u uuid;
+begin
+  perform set_config('hub.quiet', '1', true);
+  for u in select user_id from profiles loop perform grant_titles(u); end loop;
+  perform set_config('hub.quiet', '', true);
 end $$;
