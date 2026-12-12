@@ -1,0 +1,163 @@
+/* Class characters: HubChars.svg(cls, tier, pose, opts) -> SVG string (viewBox 0 0 200 260, front-facing, weapon on the right).
+   poses: idle | attack | hit | win | lose.  opts: { size, flip, skin, id }.
+   Tier (0..7) adds gear: trims turn gold, capes, bigger weapons, auras. Cosmetics later can swap skin/outfit palettes via opts. */
+(function (w) {
+  'use strict';
+  var I = w.HubIcons, SKIN = '#f2c9a0', INK = 'rgba(0,0,0,.28)';
+  var GOLD = ['#9c8a6a', '#b8bec6', '#c9d1d9', '#e3b341', '#f1c65a', '#ffd86b', '#ffe9a0', '#fff3c4'];
+  var BELT = ['#f2f2f2', '#f1d54a', '#e08a2b', '#3d9a4a', '#3b6fb5', '#7a4a2a', '#222', '#d4a017'];
+
+  function n(v) { return Math.round(v * 10) / 10; }
+  function limb(x1, y1, x2, y2, wd, col, bend) {
+    var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, l = Math.sqrt(dx * dx + dy * dy) || 1, b = bend || 0;
+    return '<path d="M' + n(x1) + ' ' + n(y1) + 'Q' + n(mx - dy / l * b) + ' ' + n(my + dx / l * b) + ' ' + n(x2) + ' ' + n(y2) + '" fill="none" stroke="' + col + '" stroke-width="' + wd + '" stroke-linecap="round"/>';
+  }
+  function rot(x, y, a, inner) { return '<g transform="translate(' + n(x) + ' ' + n(y) + ') rotate(' + a + ')">' + inner + '</g>'; }
+  function shade(c, k) { // darken (k<0) or lighten (k>0) a #rrggbb colour
+    var v = parseInt(c.slice(1), 16), r = v >> 16, g = (v >> 8) & 255, b = v & 255, f = function (x) { return Math.max(0, Math.min(255, Math.round(k > 0 ? x + (255 - x) * k : x * (1 + k)))); };
+    return '#' + ((1 << 24) + (f(r) << 16) + (f(g) << 8) + f(b)).toString(16).slice(1);
+  }
+
+  /* hand positions and body lean for each pose */
+  var POSE = {
+    idle:   { lean: 0,   F: [128, 146], B: [76, 150], head: 0,  legs: 'stand', eyes: 'open' },
+    attack: { lean: 16,  F: [156, 116], B: [118, 132], head: 4,  legs: 'lunge', eyes: 'fierce' },
+    hit:    { lean: -14, F: [110, 156], B: [84, 158], head: -10, legs: 'back',  eyes: 'hurt' },
+    win:    { lean: 0,   F: [134, 62],  B: [74, 150], head: 0,  legs: 'stand', eyes: 'happy' },
+    lose:   { lean: 8,   F: [112, 188], B: [90, 190], head: 14, legs: 'kneel', eyes: 'dizzy' }
+  };
+
+  function face(cx, cy, eyes, mood) {
+    var e = '', m = '<path d="M' + (cx - 5) + ' ' + (cy + 12) + 'Q' + cx + ' ' + (cy + 16) + ' ' + (cx + 5) + ' ' + (cy + 12) + '" stroke="#5a3a28" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    if (eyes === 'open') e = '<circle cx="' + (cx - 9) + '" cy="' + (cy + 2) + '" r="3.2" fill="#2a2a2a"/><circle cx="' + (cx + 9) + '" cy="' + (cy + 2) + '" r="3.2" fill="#2a2a2a"/>';
+    else if (eyes === 'fierce') { e = '<circle cx="' + (cx - 9) + '" cy="' + (cy + 3) + '" r="3" fill="#2a2a2a"/><circle cx="' + (cx + 9) + '" cy="' + (cy + 3) + '" r="3" fill="#2a2a2a"/><path d="M' + (cx - 16) + ' ' + (cy - 5) + 'L' + (cx - 4) + ' ' + (cy - 1) + 'M' + (cx + 16) + ' ' + (cy - 5) + 'L' + (cx + 4) + ' ' + (cy - 1) + '" stroke="#2a2a2a" stroke-width="2.6" stroke-linecap="round"/>'; m = '<path d="M' + (cx - 6) + ' ' + (cy + 14) + 'Q' + cx + ' ' + (cy + 9) + ' ' + (cx + 6) + ' ' + (cy + 14) + 'Z" fill="#7a2a2a"/>'; }
+    else if (eyes === 'hurt') { e = '<path d="M' + (cx - 13) + ' ' + (cy - 1) + 'L' + (cx - 5) + ' ' + (cy + 3) + 'L' + (cx - 13) + ' ' + (cy + 7) + 'M' + (cx + 13) + ' ' + (cy - 1) + 'L' + (cx + 5) + ' ' + (cy + 3) + 'L' + (cx + 13) + ' ' + (cy + 7) + '" stroke="#2a2a2a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; m = '<ellipse cx="' + cx + '" cy="' + (cy + 14) + '" rx="4" ry="5" fill="#7a2a2a"/>'; }
+    else if (eyes === 'happy') { e = '<path d="M' + (cx - 14) + ' ' + (cy + 4) + 'Q' + (cx - 9) + ' ' + (cy - 3) + ' ' + (cx - 4) + ' ' + (cy + 4) + 'M' + (cx + 4) + ' ' + (cy + 4) + 'Q' + (cx + 9) + ' ' + (cy - 3) + ' ' + (cx + 14) + ' ' + (cy + 4) + '" stroke="#2a2a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>'; m = '<path d="M' + (cx - 7) + ' ' + (cy + 10) + 'Q' + cx + ' ' + (cy + 20) + ' ' + (cx + 7) + ' ' + (cy + 10) + 'Z" fill="#7a2a2a"/>'; }
+    else if (eyes === 'dizzy') { e = '<path d="M' + (cx - 13) + ' ' + (cy - 1) + 'L' + (cx - 5) + ' ' + (cy + 7) + 'M' + (cx - 5) + ' ' + (cy - 1) + 'L' + (cx - 13) + ' ' + (cy + 7) + 'M' + (cx + 5) + ' ' + (cy - 1) + 'L' + (cx + 13) + ' ' + (cy + 7) + 'M' + (cx + 13) + ' ' + (cy - 1) + 'L' + (cx + 5) + ' ' + (cy + 7) + '" stroke="#2a2a2a" stroke-width="2.4" stroke-linecap="round"/>'; m = '<path d="M' + (cx - 5) + ' ' + (cy + 15) + 'Q' + cx + ' ' + (cy + 11) + ' ' + (cx + 5) + ' ' + (cy + 15) + '" stroke="#5a3a28" stroke-width="2" fill="none" stroke-linecap="round"/>'; }
+    return e + m + '<circle cx="' + (cx - 16) + '" cy="' + (cy + 9) + '" r="4" fill="#e88a8a" opacity=".35"/><circle cx="' + (cx + 16) + '" cy="' + (cy + 9) + '" r="4" fill="#e88a8a" opacity=".35"/>';
+  }
+
+  /* ---------- class kits: each returns { back, torso, head, weapon, offhand, fx } given context ---------- */
+  var KITS = {
+    warrior: function (c) {
+      var t = c.t, g = GOLD[t], M = c.m, D = c.d, k = {};
+      k.back = t >= 4 ? '<path d="M' + (c.sx - 16) + ' 108Q' + (c.sx - 34) + ' 170 ' + (c.sx - 22) + ' ' + (206 + t * 2) + 'L' + (c.sx + 30) + ' ' + (206 + t * 2) + 'Q' + (c.sx + 38) + ' 170 ' + (c.sx + 24) + ' 108Z" fill="' + shade(M, -.25) + '"/>' : '';
+      k.torso = '<rect x="' + (c.sx - 22) + '" y="102" width="44" height="58" rx="12" fill="' + M + '"/>' + (t >= 2 ? '<path d="M' + (c.sx - 18) + ' 106H' + (c.sx + 18) + 'L' + (c.sx + 15) + ' 144H' + (c.sx - 15) + 'Z" fill="' + g + '" opacity=".95"/><path d="M' + c.sx + ' 106V144" stroke="' + shade(g, -.3) + '" stroke-width="2"/>' : '<path d="M' + (c.sx - 22) + ' 140H' + (c.sx + 22) + '" stroke="' + D + '" stroke-width="3"/>') +
+        '<rect x="' + (c.sx - 22) + '" y="146" width="44" height="9" fill="' + D + '"/><rect x="' + (c.sx - 5) + '" y="146" width="10" height="9" fill="' + g + '"/>' +
+        (t >= 3 ? '<circle cx="' + (c.sx - 25) + '" cy="110" r="11" fill="' + g + '"/><circle cx="' + (c.sx + 25) + '" cy="110" r="11" fill="' + g + '"/>' : t >= 1 ? '<circle cx="' + (c.sx - 24) + '" cy="110" r="7" fill="' + shade(M, -.2) + '"/><circle cx="' + (c.sx + 24) + '" cy="110" r="7" fill="' + shade(M, -.2) + '"/>' : '');
+      var hx = c.hx, hy = c.hy;
+      if (t === 0) k.head = '<path d="M' + (hx - 26) + ' ' + (hy - 4) + 'A26 24 0 0 1 ' + (hx + 26) + ' ' + (hy - 4) + 'Z" fill="#9a8a6a"/><rect x="' + (hx - 27) + '" y="' + (hy - 6) + '" width="54" height="6" rx="3" fill="#7d6f55"/>';
+      else {
+        k.head = '<path d="M' + (hx - 27) + ' ' + (hy + 6) + 'V' + (hy - 6) + 'A27 26 0 0 1 ' + (hx + 27) + ' ' + (hy - 6) + 'V' + (hy + 6) + 'H' + (hx + 20) + 'V' + (hy - 4) + 'H' + (hx - 20) + 'V' + (hy + 6) + 'Z" fill="' + (t >= 3 ? g : '#b8bec6') + '"/><rect x="' + (hx - 3) + '" y="' + (hy - 6) + '" width="6" height="22" fill="' + (t >= 3 ? g : '#b8bec6') + '"/>';
+        if (t >= 2) k.head += '<path d="M' + hx + ' ' + (hy - 30) + 'Q' + (hx - 6 - t * 2) + ' ' + (hy - 40 - t * 2) + ' ' + (hx - 14 - t * 2) + ' ' + (hy - 28) + 'Q' + (hx - 4) + ' ' + (hy - 28) + ' ' + hx + ' ' + (hy - 30) + 'Z" fill="' + (t >= 4 ? '#c23a30' : M) + '"/>';
+        if (t >= 6) k.head += '<path d="M' + (hx - 26) + ' ' + (hy - 8) + 'Q' + (hx - 46) + ' ' + (hy - 24) + ' ' + (hx - 40) + ' ' + (hy - 2) + 'Q' + (hx - 34) + ' ' + (hy - 10) + ' ' + (hx - 26) + ' ' + (hy - 8) + 'Z" fill="#fff"/><path d="M' + (hx + 26) + ' ' + (hy - 8) + 'Q' + (hx + 46) + ' ' + (hy - 24) + ' ' + (hx + 40) + ' ' + (hy - 2) + 'Q' + (hx + 34) + ' ' + (hy - 10) + ' ' + (hx + 26) + ' ' + (hy - 8) + 'Z" fill="#fff"/>';
+      }
+      var L = 30 + t * 3.5;
+      k.weapon = function (hxp, hyp, a) { return rot(hxp, hyp, a, '<rect x="-3.5" y="-' + n(L) + '" width="7" height="' + n(L) + '" rx="2" fill="' + (t >= 5 ? '#e8f4ff' : '#cfd6dd') + '"/><path d="M-3.5 -' + n(L) + 'L0 -' + n(L + 9) + 'L3.5 -' + n(L) + 'Z" fill="' + (t >= 5 ? '#e8f4ff' : '#cfd6dd') + '"/><rect x="-11" y="-3" width="22" height="6" rx="3" fill="' + g + '"/><rect x="-3" y="3" width="6" height="12" rx="2" fill="#6b4423"/>'); };
+      var R = 14 + Math.floor(t / 2) * 1.5;
+      k.offhand = function (hxp, hyp) { return '<circle cx="' + hxp + '" cy="' + hyp + '" r="' + R + '" fill="' + M + '" stroke="' + g + '" stroke-width="3"/><circle cx="' + hxp + '" cy="' + hyp + '" r="4.5" fill="' + g + '"/>'; };
+      k.wAng = { idle: 18, attack: 88, hit: -10, win: 20, lose: 100 };
+      k.fx = function (p) { return p === 'attack' ? '<path d="M150 76Q196 96 192 150" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/><path d="M158 84Q190 100 186 140" fill="none" stroke="' + M + '" stroke-width="3" stroke-linecap="round" opacity=".7"/>' : ''; };
+      return k;
+    },
+    archer: function (c) {
+      var t = c.t, g = GOLD[t], M = c.m, D = c.d, k = {}, hx = c.hx, hy = c.hy;
+      k.back = '<g transform="rotate(14 ' + (c.sx - 14) + ' 120)"><rect x="' + (c.sx - 26) + '" y="86" width="14" height="46" rx="4" fill="#6b4423"/><path d="M' + (c.sx - 23) + ' 86V74M' + (c.sx - 19) + ' 86V70M' + (c.sx - 15) + ' 86V74" stroke="#d8d2c0" stroke-width="2"/><path d="M' + (c.sx - 23) + ' 74l-2-5 4 0zM' + (c.sx - 19) + ' 70l-2-5 4 0zM' + (c.sx - 15) + ' 74l-2-5 4 0z" fill="' + g + '"/></g>' +
+        (t >= 4 ? '<path d="M' + (c.sx - 18) + ' 108Q' + (c.sx - 32) + ' 160 ' + (c.sx - 20) + ' 200L' + (c.sx + 26) + ' 200Q' + (c.sx + 34) + ' 160 ' + (c.sx + 20) + ' 108Z" fill="' + shade(D, -.1) + '"/>' : '');
+      k.torso = '<rect x="' + (c.sx - 21) + '" y="102" width="42" height="58" rx="12" fill="' + M + '"/><path d="M' + (c.sx - 21) + ' 128L' + (c.sx + 21) + ' 112" stroke="#6b4423" stroke-width="5"/><rect x="' + (c.sx - 21) + '" y="148" width="42" height="8" fill="#6b4423"/><rect x="' + (c.sx - 4) + '" y="148" width="8" height="8" fill="' + g + '"/>' + (t >= 2 ? '<path d="M' + (c.sx - 21) + ' 104H' + (c.sx + 21) + 'L' + (c.sx + 17) + ' 116H' + (c.sx - 17) + 'Z" fill="' + shade(M, .25) + '"/>' : '');
+      k.head = '<path d="M' + (hx - 28) + ' ' + (hy + 18) + 'Q' + (hx - 32) + ' ' + (hy - 30) + ' ' + hx + ' ' + (hy - 30) + 'Q' + (hx + 32) + ' ' + (hy - 30) + ' ' + (hx + 28) + ' ' + (hy + 18) + 'L' + (hx + 20) + ' ' + (hy + 4) + 'Q' + hx + ' ' + (hy - 14) + ' ' + (hx - 20) + ' ' + (hy + 4) + 'Z" fill="' + D + '"/>' + (t >= 3 ? '<path d="M' + (hx + 18) + ' ' + (hy - 22) + 'Q' + (hx + 44) + ' ' + (hy - 40) + ' ' + (hx + 40) + ' ' + (hy - 10) + 'Q' + (hx + 30) + ' ' + (hy - 24) + ' ' + (hx + 18) + ' ' + (hy - 22) + 'Z" fill="#e8e0c0"/>' : '');
+      var S = 28 + t * 2;
+      k.weapon = function (hxp, hyp, a, p) {
+        var ang = p === 'attack' ? 0 : a, bow = rot(hxp, hyp, ang, '<path d="M0 -' + n(S) + 'Q' + n(S * .7) + ' 0 0 ' + n(S) + '" fill="none" stroke="#7a4a22" stroke-width="5" stroke-linecap="round"/><path d="M0 -' + n(S) + 'V' + n(S) + '" stroke="#e8e0c0" stroke-width="1.6"/>' + (t >= 5 ? '<path d="M0 -' + n(S) + 'Q' + n(S * .7) + ' 0 0 ' + n(S) + '" fill="none" stroke="' + g + '" stroke-width="2" opacity=".9"/>' : ''));
+        if (p === 'attack') bow += '<path d="M' + c.bx + ' ' + c.by + 'L' + (hxp + 22) + ' ' + hyp + '" stroke="#d8d2c0" stroke-width="3" stroke-linecap="round"/><path d="M' + (hxp + 22) + ' ' + hyp + 'l-8-5v10z" fill="' + g + '"/>';
+        return bow;
+      };
+      k.offhand = function () { return ''; };
+      k.wAng = { idle: 8, attack: 0, hit: -6, win: 10, lose: 20 };
+      k.fx = function (p) { return p === 'attack' ? '<path d="M176 ' + c.by + 'H200" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M168 ' + (c.by - 8) + 'H196" stroke="' + M + '" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>' : ''; };
+      return k;
+    },
+    wizard: function (c) {
+      var t = c.t, g = GOLD[t], M = c.m, D = c.d, k = {}, hx = c.hx, hy = c.hy;
+      k.back = t >= 4 ? '<path d="M' + (c.sx - 20) + ' 106Q' + (c.sx - 40) + ' 170 ' + (c.sx - 30) + ' 214L' + (c.sx + 38) + ' 214Q' + (c.sx + 44) + ' 170 ' + (c.sx + 22) + ' 106Z" fill="' + shade(D, -.2) + '"/>' : '';
+      k.torso = '<path d="M' + (c.sx - 21) + ' 102H' + (c.sx + 21) + 'L' + (c.sx + 34) + ' 222H' + (c.sx - 34) + 'Z" fill="' + M + '"/><path d="M' + (c.sx - 34) + ' 214H' + (c.sx + 34) + 'L' + (c.sx + 35) + ' 222H' + (c.sx - 35) + 'Z" fill="' + g + '"/><rect x="' + (c.sx - 21) + '" y="140" width="42" height="7" fill="' + g + '"/>' + (t >= 1 ? '<path d="M' + (c.sx - 21) + ' 104Q' + c.sx + ' 120 ' + (c.sx + 21) + ' 104" fill="none" stroke="' + g + '" stroke-width="4"/>' : '') + (t >= 3 ? '<circle cx="' + c.sx + '" cy="122" r="5" fill="' + g + '"/>' : '');
+      k.head = (t >= 5 ? '<path d="M' + (hx - 14) + ' ' + (hy + 14) + 'Q' + hx + ' ' + (hy + 52) + ' ' + (hx + 14) + ' ' + (hy + 14) + 'Q' + hx + ' ' + (hy + 24) + ' ' + (hx - 14) + ' ' + (hy + 14) + 'Z" fill="#eee"/>' : '') +
+        '<ellipse cx="' + hx + '" cy="' + (hy - 8) + '" rx="40" ry="8" fill="' + D + '"/><path d="M' + (hx - 25) + ' ' + (hy - 8) + 'Q' + (hx - 18) + ' ' + (hy - 50) + ' ' + (hx + 10) + ' ' + (hy - 62 - t * 2) + 'Q' + (hx + 2) + ' ' + (hy - 40) + ' ' + (hx + 25) + ' ' + (hy - 8) + 'Z" fill="' + M + '"/><rect x="' + (hx - 25) + '" y="' + (hy - 14) + '" width="50" height="6" fill="' + g + '"/>' +
+        (t >= 2 ? '<path d="M' + (hx - 4) + ' ' + (hy - 30) + 'l2 5 5 .5-4 3 1 5-4-3-4 3 1-5-4-3 5-.5z" fill="' + g + '"/>' : '');
+      var O = 7 + t * 0.9;
+      k.weapon = function (hxp, hyp, a, p) { return rot(hxp, hyp, a, '<rect x="-2.8" y="-62" width="5.6" height="86" rx="2.5" fill="#7a4a22"/><circle cx="0" cy="-66" r="' + n(O + 5) + '" fill="' + M + '" opacity=".25"/><circle cx="0" cy="-66" r="' + n(O) + '" fill="' + (t >= 4 ? '#e9dcff' : '#cdbdf5') + '" stroke="' + g + '" stroke-width="2.4"/>' + (t >= 6 ? '<path d="M-' + n(O + 8) + ' -66h' + n(2 * O + 16) + 'M0 -' + n(O + 74) + 'v' + n(2 * O + 16) + '" stroke="' + g + '" stroke-width="1.6" opacity=".7"/>' : '')); };
+      k.offhand = function () { return ''; };
+      k.wAng = { idle: 8, attack: 62, hit: -6, win: 14, lose: 74 };
+      k.fx = function (p) { return p === 'attack' ? '<circle cx="186" cy="132" r="14" fill="' + M + '" opacity=".55"/><circle cx="186" cy="132" r="7" fill="#fff" opacity=".9"/><path d="M164 130H172M178 112 182 118M178 150 182 144" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' : t >= 4 && p !== 'lose' ? '<circle cx="42" cy="' + (96 - t) + '" r="4" fill="' + g + '" opacity=".8"/><circle cx="160" cy="' + (60 + t) + '" r="3" fill="' + g + '" opacity=".7"/>' : ''; };
+      return k;
+    },
+    engineer: function (c) {
+      var t = c.t, g = GOLD[t], M = c.m, D = c.d, k = {}, hx = c.hx, hy = c.hy, MET = '#9aa7b2';
+      k.back = '<rect x="' + (c.sx - 28) + '" y="100" width="24" height="40" rx="6" fill="#55616b"/><circle cx="' + (c.sx - 20) + '" cy="112" r="7" fill="' + g + '"/><circle cx="' + (c.sx - 20) + '" cy="112" r="3" fill="#55616b"/>' + (t >= 5 ? '<circle cx="' + (c.sx - 34) + '" cy="82" r="9" fill="none" stroke="' + g + '" stroke-width="2.4" opacity=".9"/><circle cx="' + (c.sx - 34) + '" cy="82" r="3" fill="' + M + '"/><path d="M' + (c.sx - 44) + ' 82H' + (c.sx - 24) + '" stroke="' + g + '" stroke-width="2" opacity=".6"/>' : '');
+      k.torso = '<rect x="' + (c.sx - 22) + '" y="102" width="44" height="58" rx="12" fill="' + M + '"/><rect x="' + (c.sx - 14) + '" y="118" width="28" height="30" rx="5" fill="' + shade(M, -.2) + '"/><circle cx="' + (c.sx - 14) + '" cy="106" r="3.2" fill="' + g + '"/><circle cx="' + (c.sx + 14) + '" cy="106" r="3.2" fill="' + g + '"/>' + (t >= 2 ? '<circle cx="' + c.sx + '" cy="133" r="7" fill="' + g + '"/><circle cx="' + c.sx + '" cy="133" r="3" fill="' + D + '"/>' : '<rect x="' + (c.sx - 8) + '" y="128" width="16" height="10" rx="2" fill="' + g + '"/>') + '<rect x="' + (c.sx - 22) + '" y="148" width="44" height="8" fill="#55616b"/>';
+      k.head = '<path d="M' + (hx - 27) + ' ' + (hy - 2) + 'A27 26 0 0 1 ' + (hx + 27) + ' ' + (hy - 2) + 'Z" fill="' + (t >= 4 ? g : '#f1c65a') + '"/><rect x="' + (hx - 29) + '" y="' + (hy - 6) + '" width="58" height="7" rx="3.5" fill="' + shade(t >= 4 ? g : '#f1c65a', -.2) + '"/><rect x="' + (hx - 4) + '" y="' + (hy - 28) + '" width="8" height="12" rx="3" fill="' + shade(t >= 4 ? g : '#f1c65a', -.2) + '"/>' +
+        '<g transform="translate(0 ' + (c.eyes === 'hurt' ? 2 : 0) + ')"><rect x="' + (hx - 24) + '" y="' + (hy - 6) + '" width="48" height="14" rx="7" fill="#3a4650" opacity=".92"/><circle cx="' + (hx - 11) + '" cy="' + (hy + 1) + '" r="7.5" fill="#9fe6ff" stroke="' + g + '" stroke-width="2"/><circle cx="' + (hx + 11) + '" cy="' + (hy + 1) + '" r="7.5" fill="#9fe6ff" stroke="' + g + '" stroke-width="2"/></g>';
+      k.hideEyes = true;
+      var L = 36 + t * 2;
+      k.weapon = function (hxp, hyp, a) { return rot(hxp, hyp, a, '<rect x="-3.4" y="-' + n(L) + '" width="6.8" height="' + n(L + 6) + '" rx="3" fill="' + MET + '"/><path d="M-9 -' + n(L) + 'a9 9 0 1 1 18 0l-4 0a5 5 0 1 0-10 0z" fill="' + MET + '"/><rect x="-3.4" y="-6" width="6.8" height="14" rx="3" fill="' + M + '"/>' + (t >= 6 ? '<circle cx="0" cy="-' + n(L + 2) + '" r="3" fill="#9fe6ff"/>' : '')); };
+      k.offhand = function (hxp, hyp, p) { return t >= 3 ? '<rect x="' + (hxp - 9) + '" y="' + (hyp - 9) + '" width="18" height="18" rx="5" fill="' + MET + '" stroke="' + g + '" stroke-width="2.4"/><circle cx="' + hxp + '" cy="' + hyp + '" r="3.4" fill="' + M + '"/>' : ''; };
+      k.metalBack = t >= 3;
+      k.wAng = { idle: 16, attack: 80, hit: -8, win: 18, lose: 94 };
+      k.fx = function (p) { var d = t >= 5 ? '<g transform="translate(160 40)"><circle r="10" fill="#cfd8de" stroke="' + g + '" stroke-width="2.4"/><path d="M-18 -6H18M-14 -12 14 0M0 -14V-2" stroke="#9aa7b2" stroke-width="2.4"/><circle r="3.4" fill="#9fe6ff"/></g>' : ''; return d + (p === 'attack' ? '<path d="M174 100 190 108 176 112 192 122" fill="none" stroke="#9fe6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="168" cy="112" r="6" fill="#fff" opacity=".7"/>' : ''); };
+      return k;
+    },
+    striker: function (c) {
+      var t = c.t, g = GOLD[t], M = c.m, D = c.d, k = {}, hx = c.hx, hy = c.hy, belt = BELT[t], FIST = t >= 1 ? '#e0432e' : '#f4efe4';
+      k.back = '';
+      k.torso = '<rect x="' + (c.sx - 22) + '" y="102" width="44" height="58" rx="12" fill="#f4efe4"/><path d="M' + (c.sx - 6) + ' 102L' + (c.sx + 4) + ' 132L' + (c.sx + 12) + ' 102Z" fill="' + shade(M, .1) + '" opacity=".8"/><path d="M' + (c.sx - 22) + ' 112Q' + (c.sx - 10) + ' 132 ' + (c.sx + 4) + ' 150" stroke="#d8d0be" stroke-width="2" fill="none"/><rect x="' + (c.sx - 23) + '" y="140" width="46" height="9" rx="2" fill="' + belt + '" stroke="' + INK + '"/><path d="M' + (c.sx + 4) + ' 148 ' + (c.sx + 12) + ' 164M' + (c.sx + 8) + ' 148 ' + (c.sx + 20) + ' 160" stroke="' + belt + '" stroke-width="4" stroke-linecap="round"/>' + (t >= 3 ? '<rect x="' + (c.sx - 22) + '" y="150" width="44" height="8" fill="#3a3a44"/>' : '');
+      k.head = '<path d="M' + (hx - 27) + ' ' + (hy - 10) + 'A27 24 0 0 1 ' + (hx + 27) + ' ' + (hy - 10) + 'L' + (hx + 24) + ' ' + (hy - 20) + 'Q' + hx + ' ' + (hy - 34) + ' ' + (hx - 24) + ' ' + (hy - 20) + 'Z" fill="#3a2a22"/><rect x="' + (hx - 27) + '" y="' + (hy - 13) + '" width="54" height="8" rx="2" fill="' + (t >= 5 ? g : M) + '"/><path d="M' + (hx - 26) + ' ' + (hy - 9) + 'Q' + (hx - 46) + ' ' + (hy - 4) + ' ' + (hx - 52) + ' ' + (hy + 16) + 'L' + (hx - 44) + ' ' + (hy + 6) + 'L' + (hx - 40) + ' ' + (hy + 20) + 'Q' + (hx - 36) + ' ' + (hy - 2) + ' ' + (hx - 24) + ' ' + (hy - 5) + 'Z" fill="' + (t >= 5 ? g : M) + '"/>';
+      k.fist = function (x, y, big) { var r = big ? 9.5 : 8.5; return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + FIST + '" stroke="' + INK + '"/>' + (t >= 6 ? '<path d="M' + (x - 8) + ' ' + (y - 6) + 'Q' + (x - 12) + ' ' + (y - 20) + ' ' + x + ' ' + (y - 24) + 'Q' + (x + 4) + ' ' + (y - 14) + ' ' + (x + 10) + ' ' + (y - 16) + 'Q' + (x + 12) + ' ' + (y - 6) + ' ' + (x + 8) + ' ' + (y - 4) + 'Z" fill="#ffb347" opacity=".9"/>' : ''); };
+      k.weapon = function (hxp, hyp) { return k.fist(hxp, hyp, true); };
+      k.offhand = function (hxp, hyp) { return k.fist(hxp, hyp, false); };
+      k.noWeaponRot = true;
+      k.wAng = { idle: 0, attack: 0, hit: 0, win: 0, lose: 0 };
+      k.fx = function (p) { return p === 'attack' ? '<path d="M172 96Q190 116 172 138" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><path d="M182 88Q206 116 182 146" fill="none" stroke="' + M + '" stroke-width="3" stroke-linecap="round" opacity=".7"/>' : ''; };
+      return k;
+    }
+  };
+
+  function svg(cls, tier, pose, o) {
+    o = o || {}; cls = KITS[cls] ? cls : 'warrior'; tier = Math.max(0, Math.min(7, tier | 0)); pose = POSE[pose] ? pose : 'idle';
+    var C = I.CLASSES[cls], P = POSE[pose], t = tier, skin = o.skin || SKIN, sx = 100 + P.lean * .6, hx = 100 + P.lean, hy = 76 + (pose === 'lose' ? 26 : 0) + (pose === 'hit' ? -2 : 0);
+    var ctx = { t: t, m: C.c, d: C.d, sx: sx, hx: hx, hy: hy, eyes: P.eyes, bx: P.B[0], by: P.B[1] }, K = KITS[cls](ctx), id = 'hc' + (o.id || cls + t + pose), out = '';
+    var gnd = 238, shY = pose === 'lose' ? 232 : 238;
+    // aura
+    if (t >= 5) out += '<defs><radialGradient id="' + id + 'a"><stop offset="0" stop-color="' + C.c + '" stop-opacity=".5"/><stop offset="1" stop-color="' + C.c + '" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="140" r="' + (t >= 7 ? 112 : 96) + '" fill="url(#' + id + 'a)"/>';
+    out += '<ellipse cx="' + (100 + P.lean * .5) + '" cy="' + shY + '" rx="46" ry="8" fill="#000" opacity=".22"/>';
+    out += K.back || '';
+    // legs
+    var legC = shade(C.d, -.15), boot = '#4a3a30', lx = 90 + P.lean * .3, rx = 110 + P.lean * .3;
+    if (cls === 'wizard') { /* robe hides legs; show shoes */ out += '<ellipse cx="' + (sx - 12) + '" cy="226" rx="12" ry="6" fill="' + boot + '"/><ellipse cx="' + (sx + 14) + '" cy="226" rx="12" ry="6" fill="' + boot + '"/>'; }
+    else if (P.legs === 'stand') out += limb(lx, 158, lx - 2, 226, 14, legC) + limb(rx, 158, rx + 2, 226, 14, legC) + '<ellipse cx="' + (lx - 4) + '" cy="231" rx="13" ry="6.5" fill="' + boot + '"/><ellipse cx="' + (rx + 4) + '" cy="231" rx="13" ry="6.5" fill="' + boot + '"/>';
+    else if (P.legs === 'lunge') out += limb(lx, 158, 70, 228, 14, legC) + limb(rx, 158, 142, 214, 14, legC, 6) + '<ellipse cx="66" cy="232" rx="13" ry="6.5" fill="' + boot + '"/><ellipse cx="148" cy="218" rx="13" ry="6.5" fill="' + boot + '"/>';
+    else if (P.legs === 'back') out += limb(lx, 158, 70, 226, 14, legC) + limb(rx, 158, 104, 226, 14, legC) + '<ellipse cx="64" cy="231" rx="13" ry="6.5" fill="' + boot + '"/><ellipse cx="102" cy="231" rx="13" ry="6.5" fill="' + boot + '"/>';
+    else out += limb(lx, 166, 66, 226, 14, legC) + limb(rx, 166, 124, 212, 14, legC, 8) + '<ellipse cx="62" cy="231" rx="13" ry="6.5" fill="' + boot + '"/><ellipse cx="132" cy="226" rx="13" ry="6.5" fill="' + boot + '"/>';
+    // back arm (behind torso) holds offhand
+    var shB = [sx - 22, 112], shF = [sx + 22, 112], armC = (cls === 'engineer' && K.metalBack) ? '#9aa7b2' : (cls === 'striker' ? skin : shade(C.c, -.1));
+    var B = P.B, F = P.F;
+    out += limb(shB[0], shB[1], B[0], B[1], 12, armC, 6);
+    out += K.torso;
+    // head
+    out += '<rect x="' + (hx - 8) + '" y="' + (hy + 18) + '" width="16" height="14" fill="' + skin + '"/><circle cx="' + hx + '" cy="' + hy + '" r="26" fill="' + skin + '"/>';
+    if (!K.hideEyes) out += face(hx, hy, P.eyes); else out += '<path d="M' + (hx - 5) + ' ' + (hy + 12) + 'Q' + hx + ' ' + (P.eyes === 'happy' ? hy + 18 : hy + 15) + ' ' + (hx + 5) + ' ' + (hy + 12) + '" stroke="#5a3a28" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    out += K.head;
+    if (pose === 'hit') out += '<path d="M' + (hx - 18) + ' ' + (hy - 30) + 'l4 9M' + (hx + 4) + ' ' + (hy - 34) + 'l1 9M' + (hx + 24) + ' ' + (hy - 28) + 'l-4 8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+    if (pose === 'lose') out += '<g fill="#f1c65a"><path d="M' + (hx - 20) + ' ' + (hy - 34) + 'l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/><path d="M' + (hx + 16) + ' ' + (hy - 42) + 'l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/></g>';
+    // offhand + front arm with weapon
+    out += K.offhand ? K.offhand(B[0], B[1], pose) : '';
+    out += limb(shF[0], shF[1], F[0], F[1], 12, armC, -6);
+    out += K.weapon(F[0], F[1], K.wAng[pose], pose);
+    if (cls !== 'striker') out += '<circle cx="' + F[0] + '" cy="' + F[1] + '" r="6" fill="' + (cls === 'engineer' && K.metalBack ? '#9aa7b2' : skin) + '"/>';
+    out += K.fx(pose);
+    if (pose === 'win') out += '<g fill="#fff"><path d="M30 60l3 6 6 1-5 4 2 7-6-4-6 4 2-7-5-4 6-1z" opacity=".9"/><path d="M168 36l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/><path d="M176 96l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/></g>';
+    if (t >= 7) out += '<g fill="' + GOLD[7] + '"><circle cx="34" cy="120" r="2.6"/><circle cx="172" cy="180" r="2.6"/><circle cx="26" cy="190" r="2"/><circle cx="176" cy="130" r="2"/></g>';
+    var size = o.size || 200, flip = o.flip ? ' transform="translate(200 0) scale(-1 1)"' : '';
+    return '<svg class="hchar" width="' + Math.round(size * 1.2) + '" height="' + Math.round(size * 1.4) + '" viewBox="-20 -20 240 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + C.n + ' character"><g' + flip + '>' + out + '</g></svg>';
+  }
+  w.HubChars = { svg: svg, POSES: Object.keys(POSE) };
+})(window);

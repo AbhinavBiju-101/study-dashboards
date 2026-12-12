@@ -168,6 +168,14 @@
       return '<button type="button" class="cth' + (bg === k ? ' on' : '') + (lock ? ' lock' : '') + '" data-bgk="' + k + '"' + (lock ? ' disabled' : '') + '><span class="bgp" data-hcbg="' + k + '"></span><small>' + (lock ? '🔒 ' : '') + E(b[0]) + ' <i style="color:' + S.RARITY[b[1]][1] + '">●</i></small></button>'; }).join('');
     return '<p class="muted small" style="margin:0 0 8px">Found in the daily chest. Locked ones are still out there.</p><h3 style="margin:8px 0 6px">Your message colour</h3><div class="cth-grid">' + T + '</div><h3 style="margin:16px 0 6px">Chat background</h3><div class="cth-grid">' + B + '</div><span class="so-msg" id="chm"></span>';
   }
+  function charCard(m) {
+    if (!m.cls || !window.HubChars) return '';
+    var L = S.level(m.xp, m.cls), cls = I.key(m.cls), C = I.CLASSES[cls];
+    var row = C.tiers.map(function (nm, i) { var on = i <= L.tier; return '<div class="chr' + (i === L.tier ? ' cur' : '') + (on ? '' : ' lockd') + '" title="' + E(nm) + (on ? '' : ' (reach level ' + (i * 5 + 1) + ')') + '">' + HubChars.svg(cls, i, 'idle', { size: 70, id: 'r' + i }) + '<small>' + E(nm) + '</small></div>'; }).join('');
+    return '<div class="card section"><h2>Your character</h2><p class="muted small" style="margin:4px 0 8px">The ' + E(C.n) + ' <b>' + E(L.title) + '</b>. Your character gains new gear every tier. This is who will fight your duels.</p><div class="char-stage"><div id="chbox">' + HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main' }) + '</div></div>' +
+      '<div class="preset-row char-btns" style="justify-content:center;gap:8px"><button class="btn" data-pose="attack">Attack</button><button class="btn" data-pose="hit">Hit</button><button class="btn" data-pose="win">Victory</button><button class="btn" data-pose="lose">Defeat</button></div>' +
+      '<h3 style="margin:16px 0 6px">All tiers</h3><div class="char-row">' + row + '</div></div>';
+  }
   function classPicker(m) {
     var L = S.level(m.xp, m.cls), own = I.key(m.cls);
     if (L.level < 2) return '<p class="muted">Classes unlock at <b>level 2</b> (' + Math.max(0, 100 - m.xp) + ' XP to go). Each class renames every tier and changes the colour of the site.</p>';
@@ -195,6 +203,7 @@
       '<div class="card section"><h2>League standings</h2><div id="ranks" class="ranks muted">Loading…</div></div>' +
       '<div class="card section"><h2>Your totals</h2>' + totals(m) + '</div>' +
       '<div class="card section"><h2>Class</h2><div style="margin-top:10px" id="clsbox">' + classPicker(m) + '</div></div>' +
+      charCard(m) +
       '<div class="card section"><h2>Card style</h2><div id="cstyle">' + cardStyle(m) + '</div></div>' +
       '<div class="card section"><h2>Chat style</h2><div id="chstyle">' + chatStyle(m) + '</div></div>' +
       '<div class="card section"><h2>Titles <span class="muted small" style="font-family:system-ui">' + (m.titles || []).length + ' of ' + S.ACH_ORDER.length + ' earned</span></h2><p class="muted small" style="margin:4px 0 12px">Wear one on your card and in leaderboards.</p><div class="ach-grid">' +
@@ -226,6 +235,10 @@
       }).join('');
     }).catch(function () { $('ranks').textContent = 'Could not load standings.'; });
     bindClass($('clsbox'), render);
+    [].forEach.call(root.querySelectorAll('[data-pose]'), function (b) { b.onclick = function () {
+      var box = $('chbox'), L = S.level(m.xp, m.cls), cls = I.key(m.cls); clearTimeout(box._t);
+      box.innerHTML = HubChars.svg(cls, L.tier, b.dataset.pose, { size: 190, id: 'main' });
+      if (b.dataset.pose === 'attack' || b.dataset.pose === 'hit') box._t = setTimeout(function () { box.innerHTML = HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main' }); }, 900); }; });
     S.bindChest($('chestbox'), function () { S.me(true).then(function (n) { state.me = n; render(); }); });
     [].forEach.call($('chstyle').querySelectorAll('[data-th],[data-bgk]'), function (b) { b.onclick = function () {
       S.setChat(b.dataset.th !== undefined ? b.dataset.th : m.chat_theme, b.dataset.bgk !== undefined ? b.dataset.bgk : m.chat_bg).then(function (n) { state.me = n; render(); }).catch(function (e) { msg('chm', S.friendly(e), 'err'); }); }; });

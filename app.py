@@ -93,12 +93,12 @@ def load_subapp(slug):
             tail += '<script src="/static/hub-marking.js" data-mode="setup"></script>'
         if request.path == "/quiz/start" or "hubRecord(" in page:  # quiz result screens call hubRecord() to save progress here
             tail += ('<script src="/static/hub-store.js"></script><script src="/static/hub-marking.js"></script><script src="/static/hub-auth.js"></script>'
-                     f'<script src="/static/hub-record.js" data-slug="{slug}"></script><script src="/static/hub-icons.js"></script><script src="/static/hub-social.js"></script>')
+                     f'<script src="/static/hub-record.js" data-slug="{slug}"></script><script src="/static/hub-icons.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-social.js"></script>')
         if not request.path.startswith("/quiz") and "hubRecord(" not in page:        # friend chat on dashboard pages, but never while taking a quiz
             if "hub-auth.js" not in tail:
                 tail += '<script src="/static/hub-auth.js"></script>'
             if "hub-icons.js" not in tail:
-                tail += '<script src="/static/hub-icons.js"></script>'
+                tail += '<script src="/static/hub-icons.js"></script><script src="/static/hub-chars.js"></script>'
             if "hub-social.js" not in tail:
                 tail += '<script src="/static/hub-social.js"></script>'
             tail += '<link rel="stylesheet" href="/static/hub-chat.css"><script src="/static/hub-chat.js"></script>'

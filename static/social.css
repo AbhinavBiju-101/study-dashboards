@@ -64,3 +64,9 @@
 .cth{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:8px;border:2px solid var(--line,#e6e1d2);border-radius:12px;background:#fff;cursor:pointer;font:inherit;text-align:left}
 .cth.on{border-color:var(--brand,#2f6b4f)}.cth.lock{opacity:.55;cursor:not-allowed}.cth .bgp{width:100%}.cth small{font-weight:600}
 #chestbox .chest-card{gap:18px}
+
+.char-stage{display:flex;justify-content:center;padding:6px 0;background:linear-gradient(#f6f9f3,#e7efe2);border-radius:14px;border:1px solid var(--line,#e6e1d2)}
+.char-stage .hchar{animation:hbob 2.6s ease-in-out infinite;transform-origin:50% 90%}@keyframes hbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.char-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.chr{flex:none;text-align:center;width:84px;padding:4px 2px;border-radius:12px;border:2px solid transparent}.chr small{display:block;font-weight:600;font-size:11px}
+.chr.cur{border-color:var(--brand,#2f6b4f);background:var(--soft,#f1ede0)}.chr.lockd .hchar{filter:brightness(0) opacity(.22)}.chr.lockd small{opacity:.5}
+@media (prefers-reduced-motion:reduce){.char-stage .hchar{animation:none}}
