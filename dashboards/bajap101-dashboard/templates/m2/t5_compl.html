@@ -1,0 +1,153 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m2-compl') %}
+
+{% call mac.sub('m2-compl-phrases') %}
+<p>A compliment in Japanese is usually short: an adjective plus <b>ですね</b>. The small ね turns a statement into an invitation to agree, which is what makes it sound friendly.</p>
+{% call mac.box('def') %}
+<p><b>ね</b> at the end of a sentence means “isn’t it?” or “right?”. <b>〔adjective〕 ですね</b> is the standard compliment frame. Use the noun form for a longer version: <b>すてきな うちですね</b> “what a lovely home”.</p>
+{% endcall %}
+{% call mac.fig('The compliment frame: swap the adjective to match what you are praising.') %}
+<svg viewBox="0 0 720 170" role="img" aria-label="Compliment frame with swappable adjective">
+  <g class="jpt" text-anchor="middle">
+    <rect x="60" y="25" width="280" height="75" rx="12" fill="#e7f4ea" stroke="#3f8f55" stroke-width="3"/><text x="200" y="62" font-size="26">すてき</text><text x="200" y="86" font-size="11" fill="#6b645a" font-family="sans-serif">swap: きれい · いい · ひろい · おいしい …</text>
+    <rect x="365" y="25" width="295" height="75" rx="12" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="512" y="62" font-size="26">ですね。</text><text x="512" y="86" font-size="11" fill="#6b645a" font-family="sans-serif">desu ne · polite + “isn’t it”</text>
+    <text x="360" y="135" font-size="12" fill="#6b645a" font-family="sans-serif">Match the word to the thing: room → きれい / ひろい · food → おいしい · skill → じょうず · pet → かわいい</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.phrases(c2.compliments) }}
+{% call mac.box('ex') %}
+<p><b>Compliment four things in one visit.</b> A flat, a meal, a friend’s Japanese, and her cat.</p>
+<ol>
+<li>Flat: <span class="jp say" data-say="すてきな うちですね。">すてきな うちですね。</span></li>
+<li>Meal: <span class="jp say" data-say="おいしいですね。">おいしいですね。</span></li>
+<li>Japanese skill: <span class="jp say" data-say="にほんごが じょうずですね。">にほんごが じょうずですね。</span></li>
+<li>Cat: <span class="jp say" data-say="かわいいですね。">かわいいですね。</span></li>
+</ol>
+<p>Check: the adjective changes with the thing; ですね stays.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“きれい is only ‘pretty’.”</b> It also means “clean, tidy”, so きれいですね about a room praises its tidiness as well as its looks.</p>
+<p><b>“じょうず can compliment myself.”</b> じょうず is for praising other people. For yourself the modest word is まだまだです or ちょっと だけです.</p>
+<p><b>“ね is the same as ‘no?’ at any pitch.”</b> A short ね with falling tone is agreement-seeking; a rising ね can sound like a real question.</p>
+{% endcall %}
+<p class="next">Next: describing your home with adjectives (5.2).</p>
+{% endcall %}
+
+{% call mac.sub('m2-compl-adj') %}
+<p><span class="tag extra">preview</span> To go beyond one-word compliments you need adjectives. Module 3 treats them fully; here you only need enough to describe a home.</p>
+{% call mac.box('def') %}
+<p>Japanese has two adjective types. <b>い-adjectives</b> end in い and attach straight to a noun (ひろい いえ). <b>な-adjectives</b> need な before the noun (しずかな いえ). They form the negative differently: い-adjectives replace い with <b>くない</b>, な-adjectives add <b>じゃ ありません</b>.</p>
+{% endcall %}
+{% call mac.fig('Two adjective lanes. Notice what changes before a noun and in the negative.') %}
+<svg viewBox="0 0 720 260" role="img" aria-label="い-adjective and な-adjective patterns">
+  <g class="jpt" text-anchor="middle">
+    <rect x="25" y="15" width="320" height="230" rx="12" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="185" y="42" font-size="16">い-adjective (ひろい)</text>
+    <text x="185" y="82" font-size="19">ひろい です</text><text x="185" y="100" font-size="11" fill="#6b645a" font-family="sans-serif">It is spacious.</text>
+    <text x="185" y="140" font-size="19">ひろい いえ</text><text x="185" y="158" font-size="11" fill="#6b645a" font-family="sans-serif">before a noun: unchanged</text>
+    <text x="185" y="198" font-size="19">ひろく ない です</text><text x="185" y="216" font-size="11" fill="#6b645a" font-family="sans-serif">negative: い → くない</text>
+    <rect x="375" y="15" width="320" height="230" rx="12" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="535" y="42" font-size="16">な-adjective (しずか)</text>
+    <text x="535" y="82" font-size="19">しずか です</text><text x="535" y="100" font-size="11" fill="#6b645a" font-family="sans-serif">It is quiet.</text>
+    <text x="535" y="140" font-size="19">しずかな いえ</text><text x="535" y="158" font-size="11" fill="#6b645a" font-family="sans-serif">before a noun: add な</text>
+    <text x="535" y="198" font-size="19">しずか じゃ ありません</text><text x="535" y="216" font-size="11" fill="#6b645a" font-family="sans-serif">negative: じゃ ありません</text>
+  </g>
+</svg>
+{% endcall %}
+<h4>い-adjectives with their opposites</h4>
+<div class="tw"><table>
+<tr><th>い-adjective</th><th>Romaji</th><th>Meaning</th><th>Opposite</th><th>Romaji</th><th>Meaning</th></tr>
+{% for a in c2.adj_i %}<tr><td class="k"><span class="say" data-say="{{ a.a }}">{{ a.a }}</span></td><td>{{ a.a_r }}</td><td>{{ a.en }}</td><td class="k"><span class="say" data-say="{{ a.b }}">{{ a.b }}</span></td><td>{{ a.b_r }}</td><td>{{ a.ben }}</td></tr>{% endfor %}
+</table></div>
+<h4>な-adjectives</h4>
+{{ mac.words(c2.adj_na) }}
+{{ mac.sentences(c2.adj_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Describe a quiet, not-so-spacious kitchen.</b></p>
+<ol>
+<li>“Quiet” is しずか (な-adj): キッチンは しずかです。</li>
+<li>“Not spacious”: ひろい is an い-adj, so ひろく ない: ひろく ないです。</li>
+<li>Together: <span class="jp say" data-say="キッチンは しずかです。ひろく ないです。">キッチンは しずかです。ひろく ないです。</span></li>
+</ol>
+<p>Check: ひろい changed to ひろく ない; しずか would instead be しずか じゃ ありません.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“きれい ends in い, so it is an い-adjective.”</b> It looks like one but is a な-adjective: きれいな へや, きれい じゃ ありません. Other look-alikes you will meet are きらい (dislike) and ゆうめい (famous).</p>
+<p><b>“いい is regular.”</b> いい (good) changes its stem to よ- before endings: よく ない (not good), but いい へや before a noun.</p>
+{% endcall %}
+<p class="next">Next: how to receive a compliment (5.3).</p>
+{% endcall %}
+
+{% call mac.sub('m2-compl-respond') %}
+<p>When someone praises you, the culturally natural first response is <b>modesty</b>, not agreement. Accepting thanks is also normal today, so you have two safe options.</p>
+{% call mac.box('def') %}
+<p><b>Kenson (謙遜):</b> the modest denial that lowers yourself or what is yours. It is an ordinary habit of politeness, not false modesty. The thankful reply <b>ありがとうございます</b> is also fully polite and is increasingly common, especially with people who are not very close.</p>
+{% endcall %}
+{% call mac.fig('Choosing a reply: what kind of praise and how well you know the person.') %}
+<svg viewBox="0 0 720 240" role="img" aria-label="Compliment response flow">
+  <g class="jpt" text-anchor="middle">
+    <rect x="190" y="10" width="340" height="50" rx="25" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="360" y="40" font-size="16">Someone praises you or your home</text>
+    <path d="M300 60 L130 105" stroke="#2b3a67" stroke-width="2" fill="none"/><path d="M360 60 V105" stroke="#2b3a67" stroke-width="2" fill="none"/><path d="M420 60 L590 105" stroke="#2b3a67" stroke-width="2" fill="none"/>
+    <rect x="20" y="105" width="220" height="120" rx="10" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="130" y="130" font-size="13" fill="#6b645a" font-family="sans-serif">Your home or skill</text><text x="130" y="162" font-size="17">いいえ、そんな こと</text><text x="130" y="184" font-size="17">ありません。</text><text x="130" y="208" font-size="11" fill="#6b645a" font-family="sans-serif">modest · wave your hand</text>
+    <rect x="250" y="105" width="220" height="120" rx="10" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="360" y="130" font-size="13" fill="#6b645a" font-family="sans-serif">Polite, any case</text><text x="360" y="170" font-size="16">ありがとう</text><text x="360" y="190" font-size="16">ございます。</text>
+    <rect x="480" y="105" width="220" height="120" rx="10" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="590" y="130" font-size="13" fill="#6b645a" font-family="sans-serif">Close friend</text><text x="590" y="170" font-size="17">そう ですか。</text><text x="590" y="192" font-size="17">うれしい です。</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.phrases(c2.responses) }}
+{% call mac.box('ex') %}
+<p><b>Answer three compliments.</b> (a) A colleague praises your flat. (b) A teacher praises your Japanese. (c) A friend says you look nice.</p>
+<ol><li>(a) <span class="jp say" data-say="いいえ、そんな こと ありません。">いいえ、そんな こと ありません。</span></li><li>(b) <span class="jp say" data-say="まだ まだです。">まだ まだです。</span></li><li>(c) <span class="jp say" data-say="ありがとうございます。">ありがとうございます。</span></li></ol>
+<p>Check: (a) and (b) lower yourself or your things; (c) accepts warmly because the praise is about appearance and from a friend.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Saying thank you is rude because it means I agree I am good.”</b> Not any more; ありがとうございます is accepted everywhere. Using the modest phrase every time can even sound stiff with friends.</p>
+<p><b>“Modest means I have to deny it strongly.”</b> A soft いえいえ with a small smile and wave is enough; a long denial feels awkward.</p>
+{% endcall %}
+<p class="next">Next: putting it all together (5.4).</p>
+{% endcall %}
+
+{% call mac.sub('m2-compl-dialogue') %}
+<p>This final section combines everything: a model description of a flat, a visit dialogue, and a template you can fill in for your own home.</p>
+{% call mac.box('def') %}
+<p>A good description follows a fixed order: <b>type → feel → rooms → what is in them → who lives there → how you feel about it</b>. You already have a sentence frame for each step.</p>
+{% endcall %}
+{% call mac.fig('The six steps of a home description.') %}
+<svg viewBox="0 0 720 160" role="img" aria-label="Six step home description sequence">
+  <g class="jpt" text-anchor="middle" font-size="14">
+    {% for t in [('1','type','マンションです'),('2','feel','しずかです'),('3','rooms','へやが みっつ'),('4','things','〜に 〜が あります'),('5','people','かぞくは よにん'),('6','opinion','うちが すきです')] %}
+    {% set x = 12 + loop.index0 * 116 %}
+    <rect x="{{ x }}" y="30" width="108" height="90" rx="10" fill="{{ ['#fff3d9','#e7f4ea','#e8eefb','#f1e4e1','#fff3d9','#e7f4ea'][loop.index0] }}" stroke="#6b645a"/>
+    <text x="{{ x + 54 }}" y="52" font-size="12" fill="#6b645a" font-family="sans-serif">{{ t[0] }} · {{ t[1] }}</text>
+    <text x="{{ x + 54 }}" y="88" font-size="{{ 12 if t[0] == '4' else 13 }}">{{ t[2] }}</text>
+    {% endfor %}
+    <path d="M30 140 H690" stroke="#bdb6a6" stroke-width="2" stroke-dasharray="5 5"/>
+  </g>
+</svg>
+{% endcall %}
+<h4>Model description</h4>
+{{ mac.sentences(c2.model_home) }}
+<h4>Home visit</h4>
+{{ mac.dialogue(c2.visit_dialogue) }}
+{% call mac.box('ex') %}
+<p><b>Fill in the template for your own home.</b> Model: ____の うちは ____です。 ____です。 へやが ____ あります。 ____に ____が あります。 かぞくは ____にんです。</p>
+<ol>
+<li>Type: わたしの うちは アパートです。</li>
+<li>Feel: ふるいです。 (an い-adjective)</li>
+<li>Rooms: へやが ふたつ あります。</li>
+<li>Thing: へやに ベッドが あります。</li>
+<li>Family: かぞくは さんにんです。</li>
+</ol>
+<p>Check: swap in your own facts; the frames stay. Count the beats aloud once you have the sentences.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I should say すてきな うち in the visit without ね.”</b> Compliments without ね sound like a flat judgement. Say すてきな うちですね.</p>
+<p><b>“I enter and say ‘Hello’.”</b> When you step in, say <b>おじゃまします</b> “I’m intruding”. The host answers ようこそ or どうぞ. On leaving, say <b>しつれいします</b> or <b>おじゃましました</b>.</p>
+<p><b>“Rooms are counted みっつ because it means ‘three rooms’.”</b> みっつ is the general counter for things (ひとつ, ふたつ, みっつ); it only works up to ten. Beyond ten you use plain numbers.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>With a partner, act out the visit dialogue and swap roles. Change the compliment (すてき → きれい, ひろい) and the reply (いいえ → ありがとうございます).</p>
+{% endcall %}
+<p class="next">That is the end of Module 2. Use the self-test checklist below.</p>
+{% endcall %}
+
+{% endcall %}

@@ -1,0 +1,170 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m3-adj') %}
+
+{% call mac.sub('m3-adj-i') %}
+<p>In Module 2 you met adjectives as a preview. Here they become a full system. The good news is that Japanese adjectives <b>change their endings</b> for negative and past, so once you learn the pattern for one, you know it for all.</p>
+{% call mac.box('def') %}
+<p>An <b>い-adjective</b> (けいようし) ends in <b>い</b> and can stand on its own before です. To change its meaning, drop the final <b>い</b> and add a new ending: <b>くない</b> (not), <b>かった</b> (was), <b>くなかった</b> (was not). です stays at the end to keep the sentence polite.</p>
+{% endcall %}
+{% call mac.fig('One stem, four forms. Drop the final い, then add the ending.') %}
+<svg viewBox="0 0 720 250" role="img" aria-label="い-adjective conjugation: oishii to oishikunai, oishikatta, oishikunakatta">
+  <g class="jpt" text-anchor="middle">
+    <rect x="250" y="12" width="220" height="56" rx="10" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="360" y="38" font-size="24">おいしい</text><text x="360" y="58" font-size="11" fill="#6b645a" font-family="sans-serif">oishii · delicious (dictionary form)</text>
+    <path d="M360 68 V90" stroke="#2b3a67" stroke-width="2"/><text x="360" y="108" font-size="14" fill="#6b645a" font-family="sans-serif">drop い → stem おいし</text>
+    <path d="M300 115 L100 150 M340 115 L270 150 M380 115 L450 150 M420 115 L620 150" stroke="#2b3a67" stroke-width="2" fill="none"/>
+    <rect x="15" y="150" width="170" height="80" rx="10" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="100" y="176" font-size="12" fill="#6b645a" font-family="sans-serif">present</text><text x="100" y="200" font-size="18">おいしい</text><text x="100" y="220" font-size="14">です</text>
+    <rect x="195" y="150" width="170" height="80" rx="10" fill="#fbe8e5" stroke="#c0392b" stroke-width="2"/><text x="280" y="176" font-size="12" fill="#6b645a" font-family="sans-serif">negative</text><text x="280" y="200" font-size="18">おいしくない</text><text x="280" y="220" font-size="14">です</text>
+    <rect x="375" y="150" width="170" height="80" rx="10" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="460" y="176" font-size="12" fill="#6b645a" font-family="sans-serif">past</text><text x="460" y="200" font-size="18">おいしかった</text><text x="460" y="220" font-size="14">です</text>
+    <rect x="555" y="150" width="150" height="80" rx="10" fill="#f1e4e1" stroke="#8a3c2e" stroke-width="2"/><text x="630" y="176" font-size="12" fill="#6b645a" font-family="sans-serif">past negative</text><text x="630" y="200" font-size="16">おいしくなかった</text><text x="630" y="220" font-size="14">です</text>
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>い-adjective</th><th>Present</th><th>Negative</th><th>Past</th><th>Past negative</th></tr>
+{% for r in c3.adj_i %}<tr><td class="k"><span class="say" data-say="{{ r.a }}">{{ r.a }}</span><br><small>{{ r.a_r }} · {{ r.en }}</small></td>{% for f in r.forms %}<td class="k"><span class="say" data-say="{{ f.kana }}">{{ f.kana }}</span><br><small>{{ f.romaji }}</small></td>{% endfor %}</tr>{% endfor %}
+</table></div>
+{% call mac.box('why') %}
+<p>The endings carry the meaning: <b>く</b> turns the adjective into an adverb-like stem, <b>ない</b> is the plain negative, and <b>かった</b> is the past marker. です only adds politeness and does not change tense. A common casual spoken form drops です: おいしかった.</p>
+{% endcall %}
+{{ mac.sentences(c3.i_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Conjugate あまい (sweet) into all four forms.</b></p>
+<ol>
+<li>Stem: drop the final い of あまい → あま.</li>
+<li>Present: あまいです. Negative: あま + くない + です = あまくないです.</li>
+<li>Past: あま + かった + です = あまかったです. Past negative: あま + くなかった + です = あまくなかったです.</li>
+</ol>
+<p>Check: the endings くない / かった / くなかった are identical for every い-adjective except いい.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“いい is regular: いくない, いかった.”</b> いい is the one exception: it uses the older form <b>よい</b> for its stem. So negative よくないです, past よかったです, past negative よくなかったです. The present いいです stays.</p>
+<p><b>“Past is だったです or でした.”</b> After an い-adjective, the past is <b>かった + です</b>, never でした. おいしかったです is right; おいしいでした is wrong.</p>
+<p><b>“Negative is じゃ ありません like for nouns.”</b> That belongs to nouns and な-adjectives. An い-adjective changes its own ending: おいしくないです.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Write the four forms for たかい (expensive) and やすい (cheap) and check them against the table above.</p>
+{% endcall %}
+<p class="next">Next: な-adjectives, which keep their form and change only what follows (1.2).</p>
+{% endcall %}
+
+{% call mac.sub('m3-adj-na') %}
+<p>The second group looks like a noun more than an adjective, and it behaves like one: the word itself never changes, only the ending that follows it.</p>
+{% call mac.box('def') %}
+<p>A <b>な-adjective</b> (けいようどうし) does <b>not</b> end in い as a rule. It is followed by です in the present, <b>じゃ ありません</b> in the negative, <b>でした</b> in the past, and <b>じゃ ありませんでした</b> in the past negative. Before a noun it adds <b>な</b>: しずかな みせ.</p>
+{% endcall %}
+{% call mac.fig('The word stays the same; only the tail changes. Compare with the い-adjective on the left.') %}
+<svg viewBox="0 0 720 230" role="img" aria-label="Comparison of i-adjective and na-adjective patterns">
+  <g class="jpt" text-anchor="middle">
+    <rect x="20" y="15" width="330" height="200" rx="12" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="185" y="42" font-size="16">い-adjective: the ending changes</text>
+    <text x="185" y="82" font-size="18">おいしい です</text><text x="185" y="115" font-size="18">おいし<tspan fill="#c0392b" font-weight="700">くない</tspan> です</text>
+    <text x="185" y="148" font-size="18">おいし<tspan fill="#c0392b" font-weight="700">かった</tspan> です</text><text x="185" y="181" font-size="18">おいし<tspan fill="#c0392b" font-weight="700">くなかった</tspan> です</text>
+    <rect x="370" y="15" width="330" height="200" rx="12" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="535" y="42" font-size="16">な-adjective: the word is fixed</text>
+    <text x="535" y="82" font-size="18">しずか です</text><text x="535" y="115" font-size="18">しずか <tspan fill="#c0392b" font-weight="700">じゃ ありません</tspan></text>
+    <text x="535" y="148" font-size="18">しずか <tspan fill="#c0392b" font-weight="700">でした</tspan></text><text x="535" y="181" font-size="18">しずか <tspan fill="#c0392b" font-weight="700">じゃ ありませんでした</tspan></text>
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>な-adjective</th><th>Present</th><th>Negative</th><th>Past</th><th>Past negative</th></tr>
+{% for r in c3.adj_na %}<tr><td class="k"><span class="say" data-say="{{ r.a }}">{{ r.a }}</span><br><small>{{ r.a_r }} · {{ r.en }}</small></td>{% for f in r.forms %}<td class="k"><span class="say" data-say="{{ f.kana }}">{{ f.kana }}</span><br><small>{{ f.romaji }}</small></td>{% endfor %}</tr>{% endfor %}
+</table></div>
+{{ mac.sentences(c3.na_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Say “The restaurant was not quiet.”</b></p>
+<ol>
+<li>“Quiet” is しずか, a な-adjective, so its form never changes.</li>
+<li>Past negative of a な-adjective is じゃ ありませんでした.</li>
+<li>Combine: レストランは しずか じゃ ありませんでした。</li>
+</ol>
+<p>Check: no くなかった here; that belongs to い-adjectives.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Words ending in い are all い-adjectives.”</b> <span class="jp">きれい</span> (pretty, clean) and <span class="jp">きらい</span> (dislike) end in い but are な-adjectives: きれいじゃ ありません, きらいな たべもの. A few more to watch: ゆうめい, すてき, ていねい.</p>
+<p><b>“すき is a verb ‘to like’.”</b> すき and きらい are な-adjectives (“liked”, “disliked”), which is why the liked thing takes が: ラーメンが すきです.</p>
+<p><b>“I can use な before です.”</b> No: しずかです, not しずかなです. The な appears only <b>before a noun</b>.</p>
+{% endcall %}
+{{ mac.words(c3.lookalike_na) }}
+<p class="next">Next: opposites to learn in pairs, and adjectives in front of nouns (1.3).</p>
+{% endcall %}
+
+{% call mac.sub('m3-adj-pairs') %}
+<p>The most efficient way to grow your adjective list is to learn <b>opposites together</b>. Each pair gives you two words for the price of one, and the negative form of one often says the opposite in a softer way.</p>
+{% call mac.box('def') %}
+<p>To place an adjective <b>before a noun</b>: an い-adjective keeps its form (<b>おいしい りょうり</b>); a な-adjective adds な (<b>しずかな みせ</b>). Two い-adjectives can be linked by changing the first one's い to <b>くて</b>: <b>やすくて おいしい</b> “cheap and delicious”.</p>
+{% endcall %}
+{% call mac.fig('Opposite pairs on a scale: tap the cards below to hear each word.') %}
+<svg viewBox="0 0 720 220" role="img" aria-label="Opposite adjective pairs on scales">
+  <g class="jpt" text-anchor="middle">
+    {% for a,b,ra,rb in [('たかい','やすい','expensive','cheap'),('おおきい','ちいさい','big','small'),('ながい','みじかい','long','short'),('あつい','つめたい','hot','cold')] %}
+    {% set y = 25 + loop.index0 * 50 %}
+    <line x1="230" y1="{{ y }}" x2="490" y2="{{ y }}" stroke="#bdb6a6" stroke-width="3"/>
+    <circle cx="230" cy="{{ y }}" r="7" fill="#c0392b"/><circle cx="490" cy="{{ y }}" r="7" fill="#4a6fc4"/>
+    <text x="205" y="{{ y + 6 }}" text-anchor="end" font-size="20">{{ a }}</text><text x="205" y="{{ y + 22 }}" text-anchor="end" font-size="10" fill="#6b645a" font-family="sans-serif">{{ ra }}</text>
+    <text x="515" y="{{ y + 6 }}" text-anchor="start" font-size="20">{{ b }}</text><text x="515" y="{{ y + 22 }}" text-anchor="start" font-size="10" fill="#6b645a" font-family="sans-serif">{{ rb }}</text>
+    {% endfor %}
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Adjective</th><th>Romaji</th><th>Meaning</th><th>Opposite</th><th>Romaji</th><th>Meaning</th></tr>
+{% for a in c3.adj_pairs %}<tr><td class="k"><span class="say" data-say="{{ a.a }}">{{ a.a }}</span></td><td>{{ a.a_r }}</td><td>{{ a.en }}</td><td class="k"><span class="say" data-say="{{ a.b }}">{{ a.b }}</span></td><td>{{ a.b_r }}</td><td>{{ a.ben }}</td></tr>{% endfor %}
+</table></div>
+{{ mac.sentences(c3.noun_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Describe a restaurant in one sentence.</b> It is quiet, cheap and has delicious food.</p>
+<ol>
+<li>“Quiet” is a な-adjective: しずかな. Noun: レストラン.</li>
+<li>“Cheap and delicious”: やすい → やすくて, then おいしい.</li>
+<li>Whole: <span class="jp say" data-say="しずかな レストランです。やすくて おいしいです。">しずかな レストランです。やすくて おいしいです。</span></li>
+</ol>
+<p>Check: the first sentence uses な before the noun; the second uses くて to link two い-adjectives.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“あつい is ‘hot’ in every sense.”</b> There are two あつい: 暑い (hot weather) and 熱い (hot to the touch: soup, tea, a bath). Cold food and drink is つめたい; cold weather is さむい.</p>
+<p><b>“たかい always means expensive.”</b> It also means <i>high</i> or <i>tall</i>. Context tells you: たかい ビル (tall building) vs たかい ランチ (expensive lunch).</p>
+<p><b>“Opposite of おいしい is おいしくない.”</b> Both are possible, but まずい is the real opposite and is blunt. おいしくないです is the softer and more polite way to say it was not good.</p>
+{% endcall %}
+<p class="next">Next: degree words that say how much (1.4).</p>
+{% endcall %}
+
+{% call mac.sub('m3-adj-degree') %}
+<p>Adjectives alone are black and white. Degree words turn them into shades: “very”, “a bit”, “not very”. They go <b>just before the adjective</b>.</p>
+{% call mac.box('def') %}
+<p><b>とても</b> (very) and <b>ちょっと / すこし</b> (a little) go with positive adjectives. <b>あまり</b> (not very) and <b>ぜんぜん</b> (not at all) <b>must be followed by a negative form</b>. The answer comes only at the end of the sentence, so the negative is the signal you listen for.</p>
+{% endcall %}
+{% call mac.fig('How much? From the most to the least: the dashed line marks where the negative begins.') %}
+<svg viewBox="0 0 720 190" role="img" aria-label="Degree words from very to not at all">
+  <defs><linearGradient id="gdeg" x1="0" x2="1"><stop offset="0" stop-color="#c0392b"/><stop offset="1" stop-color="#e8eefb"/></linearGradient></defs>
+  <rect x="40" y="70" width="640" height="26" rx="13" fill="url(#gdeg)" stroke="#bdb6a6"/>
+  <line x1="420" y1="50" x2="420" y2="120" stroke="#2a2622" stroke-width="2" stroke-dasharray="5 4"/>
+  <g class="jpt" text-anchor="middle">
+    <text x="90" y="55" font-size="19">とても</text><text x="90" y="125" font-size="11" fill="#6b645a" font-family="sans-serif">very</text>
+    <text x="250" y="55" font-size="19">ちょっと</text><text x="250" y="125" font-size="11" fill="#6b645a" font-family="sans-serif">a bit</text>
+    <text x="500" y="55" font-size="19">あまり</text><text x="500" y="125" font-size="11" fill="#6b645a" font-family="sans-serif">not very (+ ない)</text>
+    <text x="635" y="55" font-size="19">ぜんぜん</text><text x="635" y="125" font-size="11" fill="#6b645a" font-family="sans-serif">not at all (+ ない)</text>
+    <text x="420" y="170" font-size="12" fill="#6b645a" font-family="sans-serif">left: positive adjective · right: negative adjective</text>
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Word</th><th>Romaji</th><th>Meaning</th><th>Goes with</th><th>Example</th><th>Romaji</th><th>Meaning</th></tr>
+{% for d in c3.degree %}<tr><td class="k"><span class="say" data-say="{{ d.kana }}">{{ d.kana }}</span></td><td>{{ d.romaji }}</td><td>{{ d.en }}</td><td>{{ d.rule }}</td><td class="k"><span class="say" data-say="{{ d.ex }}">{{ d.ex }}</span></td><td>{{ d.ex_r }}</td><td>{{ d.ex_en }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Rate three things.</b> The ramen was very good; the curry was a bit spicy; the coffee was not very good.</p>
+<ol>
+<li>Ramen: とても おいしかったです。</li>
+<li>Curry: ちょっと からかったです。</li>
+<li>Coffee: あまり おいしく ありません (or あまり おいしくないです).</li>
+</ol>
+<p>Check: the first two use a positive form; the third has あまり, so it has to end in a negative form.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“あまり means ‘not much’ so I can drop the negative.”</b> The negative is required: あまり おいしくないです. Without it the sentence is incomplete.</p>
+<p><b>“ちょっと is only ‘a little’.”</b> It is also a gentle way to refuse or complain: ちょっと… = “that’s a bit difficult”. The listener will usually understand the “no” without a clear negative.</p>
+<p><b>“ぜんぜん can be positive like in English slang.”</b> In standard Japanese it is paired with a negative: ぜんぜん からくないです.</p>
+{% endcall %}
+<p class="next">Next: colours (topic 2), which are partly nouns and partly い-adjectives.</p>
+{% endcall %}
+
+{% endcall %}

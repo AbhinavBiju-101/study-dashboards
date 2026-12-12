@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Exam info – BAJAP101{% endblock %}
+{% block content %}
+<header class="hero"><div class="wrap"><h1>Exam information</h1><p>What the syllabus says about assessment.</p></div></header>
+<main class="wrap">
+  <section class="card" style="border-top-color:var(--indigo)">
+    <h2>Mode of evaluation (from the syllabus)</h2>
+    <p>{{ course.evaluation }}.</p>
+    <p class="syl">The syllabus gives no marks split, paper format or list of topics that are not examined.</p>
+  </section>
+  <section class="card pending">
+    <h2>Exam recap: placeholder <span class="tag todo">not supplied</span></h2>
+    <p>No exam recap or model paper was provided, so this page deliberately has no exam format, marking scheme or model answers. Practice questions are in the <a href="{{ url_for('quiz_setup') }}">Question bank</a>; they are drafted from the course notes, not from an official paper.</p>
+    <p><a class="btn" style="text-decoration:none" href="{{ url_for('index') }}">← Dashboard</a></p>
+  </section>
+</main>
+{% endblock %}

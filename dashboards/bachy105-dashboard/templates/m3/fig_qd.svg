@@ -1,0 +1,10 @@
+<svg viewBox="0 0 640 320" role="img" aria-label="Band gap of a CdSe quantum dot versus diameter, effective mass model">
+<line x1="70" y1="20" x2="70" y2="260" stroke="#333" stroke-width="2"/><line x1="70" y1="260" x2="600" y2="260" stroke="#333" stroke-width="2"/>
+<line x1="70" y1="242.0" x2="600" y2="242.0" stroke="#777" stroke-dasharray="5 4"/><text x="80" y="258.0" font-size="12" fill="#555">bulk CdSe: 1.74 eV (≈ 713 nm)</text>
+<polyline points="70.0,78.6 78.5,91.5 87.0,102.9 95.5,113.2 104.0,122.4 112.5,130.7 121.0,138.1 129.5,144.9 138.0,151.1 146.5,156.7 155.0,161.8 163.5,166.5 172.0,170.8 180.5,174.8 189.0,178.4 197.5,181.8 206.0,184.9 214.5,187.8 223.0,190.5 231.5,193.1 240.0,195.4 248.5,197.6 257.0,199.6 265.5,201.5 274.0,203.3 282.5,205.0 291.0,206.6 299.5,208.1 308.0,209.5 316.5,210.8 325.0,212.1 333.5,213.3 342.0,214.4 350.5,215.4 359.0,216.5 367.5,217.4 376.0,218.3 384.5,219.2 393.0,220.0 401.5,220.8 410.0,221.5 418.5,222.2 427.0,222.9 435.5,223.5 444.0,224.1 452.5,224.7 461.0,225.3 469.5,225.8 478.0,226.3 486.5,226.8 495.0,227.3 503.5,227.7 512.0,228.2 520.5,228.6 529.0,229.0 537.5,229.4 546.0,229.7 554.5,230.1 563.0,230.4 571.5,230.8 580.0,231.1" fill="none" stroke="#7a4a8a" stroke-width="3.5"/>
+<g font-size="12" fill="#333"><circle cx="197.5" cy="181.8" r="5" fill="#2a8a4a"/><text x="205.5" y="175.8">4 nm: 2.54 eV → ~490 nm (blue-green)</text>
+<circle cx="367.5" cy="217.4" r="5" fill="#e08a1e"/><text x="375.5" y="207.4">6 nm: 2.07 eV → ~600 nm (orange)</text>
+<circle cx="537.5" cy="229.4" r="5" fill="#c0392b"/><text x="529.5" y="215.4" text-anchor="end">8 nm: 1.91 eV → ~650 nm (red)</text></g>
+<text x="335" y="298" text-anchor="middle" font-size="13">dot diameter d (nm) →</text><text x="28" y="140" transform="rotate(-90 28,140)" text-anchor="middle" font-size="13">band gap E_g (eV)</text>
+<text x="78.5" y="107.5" font-size="12">smaller dot: larger gap, bluer</text>
+</svg>

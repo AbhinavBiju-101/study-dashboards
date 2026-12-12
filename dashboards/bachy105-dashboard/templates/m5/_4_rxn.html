@@ -1,0 +1,59 @@
+<h2 id="m5-rxn">4. Reaction mechanisms by computation</h2>
+<p class="lead">An experimentalist sees reactants go in and products come out. A computational chemist can see what happens in between: which bonds break first, what intermediates form, and, above all, the geometry and energy of the <strong>transition state</strong>, which no experiment can isolate. This section turns the potential-energy-surface ideas of Section 3 into mechanisms and rates.</p>
+
+<h3 id="m5-rxn-ts">4.1 Reaction paths and transition-state searches</h3>
+<p>A reaction is a path from a reactant minimum to a product minimum across the PES (Fig. in 3.2). Moving along the path, the energy rises to a maximum, the <strong>transition state (TS)</strong>, then falls. The path coordinate is the <strong>reaction coordinate</strong>; plotting energy against it gives the familiar energy profile of Module 1.</p>
+<div class="box def"><p>The <strong>transition state</strong> is the first-order saddle point on the PES between reactant and product: the highest-energy point along the lowest-energy path. Its energy relative to the reactants is the <strong>activation (barrier) energy</strong> ΔE‡. It differs from an intermediate, which is a (shallow) minimum.</p></div>
+<h4>How a computer finds a TS</h4>
+<ol><li><strong>Make a guess.</strong> Take the reactant and product geometries, or scan the suspected bond (relaxed scan along the breaking/forming distance) and take the highest point.</li>
+<li><strong>Refine to the saddle point</strong> using methods that climb <em>uphill</em> along one direction (the Hessian’s lowest mode) while minimising in all others: eigenvector-following (P-RFO), quadratic synchronous transit (QST2/QST3), or nudged-elastic-band (NEB) chains of images between the end points.</li>
+<li><strong>Verify with a frequency calculation:</strong> exactly <em>one</em> imaginary frequency (3.4), whose mode points from reactant toward product.</li>
+<li><strong>Confirm with an IRC.</strong> The intrinsic reaction coordinate follows the steepest-descent path downhill in mass-weighted coordinates from the TS in both directions; if it ends at the intended reactant and product, the TS is the right one.</li></ol>
+<div class="box ex"><p><strong>The first reaction PES.</strong> For H + H₂ → H₂ + H, the collinear transition state has both H–H bonds stretched to ≈ 0.94 Å (vs 0.74 Å in H₂) and a barrier of about <strong>40 kJ/mol</strong> (≈ 9.7 kcal/mol). The reactant and product valleys are the two minima in the PES figure of 3.2, and the saddle between them is the symmetrical TS. It is the simplest reaction that can be treated almost exactly, and the testing ground for rate theories.</p></div>
+<h4>A realistic profile: the S<sub>N</sub>2 reaction</h4>
+<figure>
+<svg viewBox="0 0 700 300" role="img" aria-label="Energy profile of an SN2 reaction in the gas phase (double well) and in solution (single barrier)">
+<defs><marker id="r1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<line x1="50" y1="20" x2="50" y2="270" stroke="#333" stroke-width="2"/><line x1="50" y1="270" x2="680" y2="270" stroke="#333" stroke-width="2"/>
+<path d="M60,160 H130 C175,160 185,215 220,215 C260,215 265,135 330,135 C395,135 400,215 440,215 C475,215 485,160 530,160 H600" fill="none" stroke="#3a5fa0" stroke-width="3.5"/>
+<path d="M60,160 H150 C230,160 260,40 330,40 C400,40 430,160 510,160 H600" fill="none" stroke="#b3261e" stroke-width="3.5" stroke-dasharray="7 4"/>
+<g font-size="12" fill="#333"><text x="95" y="180" text-anchor="middle">Cl⁻ + CH₃Cl</text><text x="565" y="180" text-anchor="middle">ClCH₃ + Cl⁻</text>
+<text x="220" y="240" text-anchor="middle">ion–dipole</text><text x="220" y="254" text-anchor="middle">complex</text><text x="440" y="240" text-anchor="middle">complex</text>
+<text x="330" y="125" text-anchor="middle" font-weight="700" fill="#3a5fa0">TS [Cl···C···Cl]⁻</text><text x="330" y="30" text-anchor="middle" font-weight="700" fill="#b3261e">TS in water</text></g>
+<g font-size="12" font-weight="700"><text x="380" y="82" fill="#b3261e">≈ 105 kJ/mol barrier in water</text><text x="610" y="130" fill="#3a5fa0">gas phase:</text><text x="610" y="146" fill="#3a5fa0">complex ≈ −45,</text><text x="610" y="162" fill="#3a5fa0">TS ≈ +10 kJ/mol</text></g>
+<text x="365" y="292" text-anchor="middle" font-size="13">reaction coordinate →</text><text x="22" y="150" transform="rotate(-90 22,150)" text-anchor="middle" font-size="13">energy</text>
+<text x="70" y="40" font-size="11" fill="#777">(schematic; approximate values)</text>
+</svg>
+<figcaption>Cl⁻ + CH₃Cl → ClCH₃ + Cl⁻. In the gas phase the ion first falls into a stabilising ion–dipole complex, producing a <em>double-well</em> profile whose TS lies only slightly above the separated reactants. In water, strong solvation of the small Cl⁻ stabilises the reactants more than the delocalised TS, so the barrier is far higher (single hump). Solvent changes the mechanism’s energetics dramatically.</figcaption></figure>
+<div class="box mis"><p><strong>“The transition state is the highest point of the profile in any reaction.”</strong> The highest point on the profile may be the TS of the second step; the <em>rate-determining</em> step is the one with the highest TS relative to the preceding resting state (the “energetic span”). <strong>“One negative frequency proves the TS is right.”</strong> It shows it is a saddle point; only an IRC (or checking the mode) shows it connects your reactants and products.</p></div>
+
+<h3 id="m5-rxn-barrier">4.2 From a computed barrier to a rate constant <span class="pill">extra</span></h3>
+<p>A calculation gives energies, not rates. Converting needs thermodynamic corrections and <strong>transition-state theory</strong>, which pictures the TS as a species in quasi-equilibrium with the reactants that crosses to products at the universal frequency k<sub>B</sub>T/h:</p>
+<div class="eq">k = (k<sub>B</sub>T/h) · exp(−ΔG‡/RT) &nbsp;&nbsp; (Eyring equation) &nbsp;&nbsp; ΔG‡ = ΔH‡ − TΔS‡</div>
+<p>ΔG‡ is obtained from the TS and reactants by adding ZPE and thermal corrections (from the frequency calculations, 3.4) to the electronic energies. The relation to Module 1’s Arrhenius equation: E<sub>a</sub> = ΔH‡ + RT for a unimolecular reaction (ΔH‡ + 2RT for a gas-phase bimolecular one), and the Arrhenius factor A contains e<sup>ΔS‡/R</sup>(k<sub>B</sub>T/h)·e. At 298 K, k<sub>B</sub>T/h = 6.2 × 10¹² s⁻¹.</p>
+<div class="tbl"><table><tr><th>ΔG‡ (kJ/mol)</th><th>k at 298 K (s⁻¹)</th><th>Half-life</th><th>In practice</th></tr>
+<tr><td>60</td><td>1.9 × 10²</td><td>3.7 ms</td><td>very fast</td></tr><tr><td>80</td><td>0.059</td><td>12 s</td><td>fast on the bench</td></tr><tr><td>100</td><td>1.8 × 10⁻⁵</td><td>10.5 h</td><td>needs heating or hours</td></tr></table></div>
+<div class="box ex"><p><strong>How accurate must the barrier be?</strong> Because of the exponential, each <strong>10 kJ/mol changes k by a factor of 57</strong> at 298 K (e<sup>10 000/2478</sup> = 56.6), and 5.7 kJ/mol changes it by 10. A DFT barrier typically has an error of 5–15 kJ/mol, so absolute computed rates are uncertain by one to two orders of magnitude. But errors often cancel when comparing two <em>similar</em> pathways, so computed <strong>selectivities</strong> are more reliable than absolute rates: two competing pathways whose ΔG‡ differ by 5.7 kJ/mol give a 10 : 1 product ratio; 11.4 kJ/mol gives 100 : 1.</p>
+<p><strong>A catalyst, computed.</strong> If a catalyst lowers the barrier of the rate-limiting step by 25 kJ/mol (Module 1, 5.3), the predicted speed-up is e<sup>25 000/2478</sup> = <strong>2.4 × 10⁴</strong>: the same number as in Module 1, now with the energy coming from a calculation rather than an assumption. Comparing computed barriers of candidate catalysts is exactly how computational catalyst design works.</p></div>
+<ul><li><strong>Equilibrium too:</strong> ΔG of the reaction (products vs reactants) gives K = e<sup>−ΔG/RT</sup> (Module 1, 3.3), so a computed profile gives both <em>where</em> and <em>how fast</em>.</li>
+<li><strong>Light atoms tunnel</strong> through thin barriers (H-transfer reactions); a correction factor κ &gt; 1 (Wigner, Eckart) may be needed.</li>
+<li><strong>Temperature dependence:</strong> computing ΔG‡ at several T and fitting ln(k/T) against 1/T gives ΔH‡ and ΔS‡, comparable to experimental activation parameters.</li></ul>
+<div class="box mis"><p><strong>“A lower barrier means a thermodynamically more stable product.”</strong> Barrier height (kinetics) and reaction energy (thermodynamics) are independent; a very exothermic reaction can still have a large barrier, and the kinetic product may differ from the thermodynamic product. <strong>“Eyring’s k<sub>B</sub>T/h is the collision frequency.”</strong> It is a universal frequency for passing over the saddle, not a count of collisions.</p></div>
+
+<h3 id="m5-rxn-solvent">4.3 Solvent, accuracy and common pitfalls <span class="pill">extra</span></h3>
+<h4>Modelling the solvent</h4>
+<div class="tbl"><table><tr><th>Approach</th><th>Idea</th><th>Strength / limit</th></tr>
+<tr><td><strong>Implicit (continuum)</strong>: PCM, SMD</td><td>solvent is a polarisable dielectric (ε) surrounding a cavity around the solute</td><td>cheap; captures bulk electrostatics; misses specific hydrogen bonds</td></tr>
+<tr><td><strong>Microsolvation</strong></td><td>add a few explicit solvent molecules at key sites (+ continuum)</td><td>captures H-bonding to anions or leaving groups</td></tr>
+<tr><td><strong>Explicit (QM/MM, dynamics)</strong></td><td>hundreds of solvent molecules sampled over time</td><td>most realistic; expensive</td></tr></table></div>
+<h4>Pitfalls and checks</h4>
+<ul>
+<li><strong>Method errors:</strong> standard DFT functionals tend to <em>underestimate</em> barriers (self-interaction error); test against a small benchmark with CCSD(T) or choose a functional validated for the reaction type. Add dispersion (-D3).</li>
+<li><strong>Wrong electronic state:</strong> bond-breaking, diradicals and many transition-metal systems have more than one important electronic configuration; single-reference HF/DFT can fail badly (check S² and try multi-reference).</li>
+<li><strong>Conformer search:</strong> a TS built from a high-energy conformer overestimates the barrier. Search several.</li>
+<li><strong>Standard-state corrections:</strong> programs give gas-phase free energies at 1 atm (24.46 L mol⁻¹ at 298 K). For solution (1 mol L⁻¹) a bimolecular step changes by RT ln(24.46) = <strong>7.9 kJ/mol</strong>: forgetting this error is the same size as the difference between plausible mechanisms.</li>
+<li><strong>Low-frequency modes</strong> (floppy torsions) make harmonic entropies unreliable; use corrected (quasi-harmonic) treatments.</li>
+<li><strong>Always connect to experiment</strong> (a measured rate, a kinetic isotope effect, an observed product ratio) before believing a mechanism.</li></ul>
+<div class="box ex"><p><strong>A responsible conclusion</strong> sounds like: “At B3LYP-D3/6-311+G(d,p) with SMD(water), pathway A has ΔG‡ = 82 kJ/mol and pathway B 96 kJ/mol; the 14 kJ/mol gap (a factor of ≈ 280 in rate, 1 or 2 orders of magnitude if the ≈ 5 kJ/mol method error is included) favours A, consistent with the experimentally observed product.” Report level of theory, solvent model, corrections and the margin of safety.</p></div>
+<div class="box mis"><p><strong>“A computed mechanism that gives the right product is proved.”</strong> Several mechanisms can give the same product; the computation supports one over others only if its barriers are decisively lower and the rate or isotope effect agrees with experiment.</p></div>
+<p class="fwd">Computation can also be used at a much larger scale: screening thousands of candidates. That is where artificial intelligence enters.</p>

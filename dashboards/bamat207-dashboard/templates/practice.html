@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Practice problems - {{ course.code }}{% endblock %}
+{% block body %}
+<header class="hero"><div class="in"><h1>Practice problems</h1><p>{{ total }} problems with worked solutions, Modules 1 to 5</p></div></header>
+<div class="wrap">
+  <div class="box def"><b class="t">Read this first</b>
+    <p>These are <b>my own practice problems</b>, written for these notes. They are not past papers and do not follow any exam format (none was supplied). Every numeric answer was computed in code and cross-checked a second way (scipy, direct formula, numerical integration or regression). Try the problem, open the hint only if stuck, then compare with the solution. "Core" problems match the worked examples; "stretch" ones go a little further.</p></div>
+  <p>{% for g in groups %}<a href="#p-m{{ g.n }}">Module {{ g.n }}</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+  {% for g in groups %}
+  <h2 id="p-m{{ g.n }}">Module {{ g.n }} &middot; {{ g.title }} <a class="btn ghost" href="{{ url_for('module', n=g.n) }}">Open notes</a></h2>
+  {% for p in g['items'] %}
+  <div class="prob" id="p-m{{ g.n }}-{{ loop.index }}">
+    <h3>{{ g.n }}.{{ loop.index }} {{ p.title|safe }}<span class="lv">{{ p.level }}</span></h3>
+    <p>{{ p.q|safe }}</p>
+    <details><summary>Hint</summary><p>{{ p.hint|safe }}</p></details>
+    <details><summary>Worked solution</summary><p>{{ p.sol|safe }}</p><p class="ansline"><b>Answer.</b> {{ p.ans|safe }}</p></details>
+  </div>
+  {% endfor %}
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+<svg class="fig" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yield of 20 plots by fertiliser with group means and the grand mean" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="strip-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="strip-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="700" height="340" fill="#fbf8f1"/>
+<line x1="70.00" y1="270.00" x2="650.00" y2="270.00" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="70.00" y1="210.00" x2="650.00" y2="210.00" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="70.00" y1="150.00" x2="650.00" y2="150.00" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="70.00" y1="90.00" x2="650.00" y2="90.00" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="70.00" y1="30.00" x2="650.00" y2="30.00" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="70.00" y1="270.00" x2="656.00" y2="270.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#strip-ar)"/>
+<line x1="70.00" y1="270.00" x2="70.00" y2="24.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#strip-ar)"/>
+<line x1="66.00" y1="270.00" x2="70.00" y2="270.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="63.00" y="274.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">16</text>
+<line x1="66.00" y1="210.00" x2="70.00" y2="210.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="63.00" y="214.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">20</text>
+<line x1="66.00" y1="150.00" x2="70.00" y2="150.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="63.00" y="154.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">24</text>
+<line x1="66.00" y1="90.00" x2="70.00" y2="90.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="63.00" y="94.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">28</text>
+<line x1="66.00" y1="30.00" x2="70.00" y2="30.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="63.00" y="34.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">32</text>
+<text x="32.00" y="150.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal" font-style="italic" transform="rotate(-90 32.00 150.00)">yield</text>
+<line x1="70.00" y1="147.00" x2="650.00" y2="147.00" stroke="#6b7280" stroke-width="1.6" stroke-opacity="1" stroke-dasharray="6 4"/>
+<text x="76.00" y="141.00" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">grand mean 24.2</text>
+<line x1="112.86" y1="189.00" x2="192.86" y2="189.00" stroke="#1f6f8b" stroke-width="3" stroke-opacity="1"/>
+<circle cx="130.86" cy="210.00" r="4.6" fill="#1f6f8b" fill-opacity="0.85" stroke="#1f6f8b" stroke-width="1"/>
+<circle cx="141.86" cy="165.00" r="4.6" fill="#1f6f8b" fill-opacity="0.85" stroke="#1f6f8b" stroke-width="1"/>
+<circle cx="152.86" cy="225.00" r="4.6" fill="#1f6f8b" fill-opacity="0.85" stroke="#1f6f8b" stroke-width="1"/>
+<circle cx="163.86" cy="150.00" r="4.6" fill="#1f6f8b" fill-opacity="0.85" stroke="#1f6f8b" stroke-width="1"/>
+<circle cx="174.86" cy="195.00" r="4.6" fill="#1f6f8b" fill-opacity="0.85" stroke="#1f6f8b" stroke-width="1"/>
+<text x="152.86" y="290.00" font-size="14" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<text x="152.86" y="307.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">mean 21.4</text>
+<line x1="250.95" y1="138.00" x2="330.95" y2="138.00" stroke="#c2410c" stroke-width="3" stroke-opacity="1"/>
+<circle cx="268.95" cy="150.00" r="4.6" fill="#c2410c" fill-opacity="0.85" stroke="#c2410c" stroke-width="1"/>
+<circle cx="279.95" cy="105.00" r="4.6" fill="#c2410c" fill-opacity="0.85" stroke="#c2410c" stroke-width="1"/>
+<circle cx="290.95" cy="180.00" r="4.6" fill="#c2410c" fill-opacity="0.85" stroke="#c2410c" stroke-width="1"/>
+<circle cx="301.95" cy="120.00" r="4.6" fill="#c2410c" fill-opacity="0.85" stroke="#c2410c" stroke-width="1"/>
+<circle cx="312.95" cy="135.00" r="4.6" fill="#c2410c" fill-opacity="0.85" stroke="#c2410c" stroke-width="1"/>
+<text x="290.95" y="290.00" font-size="14" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<text x="290.95" y="307.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">mean 24.8</text>
+<line x1="389.05" y1="159.00" x2="469.05" y2="159.00" stroke="#2e7d4f" stroke-width="3" stroke-opacity="1"/>
+<circle cx="407.05" cy="195.00" r="4.6" fill="#2e7d4f" fill-opacity="0.85" stroke="#2e7d4f" stroke-width="1"/>
+<circle cx="418.05" cy="135.00" r="4.6" fill="#2e7d4f" fill-opacity="0.85" stroke="#2e7d4f" stroke-width="1"/>
+<circle cx="429.05" cy="165.00" r="4.6" fill="#2e7d4f" fill-opacity="0.85" stroke="#2e7d4f" stroke-width="1"/>
+<circle cx="440.05" cy="120.00" r="4.6" fill="#2e7d4f" fill-opacity="0.85" stroke="#2e7d4f" stroke-width="1"/>
+<circle cx="451.05" cy="180.00" r="4.6" fill="#2e7d4f" fill-opacity="0.85" stroke="#2e7d4f" stroke-width="1"/>
+<text x="429.05" y="290.00" font-size="14" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<text x="429.05" y="307.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">mean 23.4</text>
+<line x1="527.14" y1="102.00" x2="607.14" y2="102.00" stroke="#7a3e9d" stroke-width="3" stroke-opacity="1"/>
+<circle cx="545.14" cy="105.00" r="4.6" fill="#7a3e9d" fill-opacity="0.85" stroke="#7a3e9d" stroke-width="1"/>
+<circle cx="556.14" cy="75.00" r="4.6" fill="#7a3e9d" fill-opacity="0.85" stroke="#7a3e9d" stroke-width="1"/>
+<circle cx="567.14" cy="150.00" r="4.6" fill="#7a3e9d" fill-opacity="0.85" stroke="#7a3e9d" stroke-width="1"/>
+<circle cx="578.14" cy="60.00" r="4.6" fill="#7a3e9d" fill-opacity="0.85" stroke="#7a3e9d" stroke-width="1"/>
+<circle cx="589.14" cy="120.00" r="4.6" fill="#7a3e9d" fill-opacity="0.85" stroke="#7a3e9d" stroke-width="1"/>
+<text x="567.14" y="290.00" font-size="14" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<text x="567.14" y="307.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">mean 27.2</text>
+<text x="350.00" y="330.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">Between-group spread (means vs grand mean) is compared with within-group spread (dots vs their own mean).</text>
+</svg>

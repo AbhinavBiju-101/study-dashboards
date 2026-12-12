@@ -1,0 +1,107 @@
+<h2 id="m1-first">1. Basic terms, zeroth law and first law</h2>
+<p class="lead">Thermodynamics is bookkeeping for energy. Before the laws, we need a precise vocabulary, because almost every mistake in this subject (and in exams) is a sign error or a confusion about <em>what the system is</em>.</p>
+
+<h3 id="m1-first-terms">1.1 Terminologies: system, surroundings, state and path functions</h3>
+<div class="box def"><p>The <strong>system</strong> is the part of the universe we choose to study (a beaker’s contents, a gas in a piston, a battery). Everything else is the <strong>surroundings</strong>. The <strong>boundary</strong> between them may be real or imaginary, fixed or movable.</p></div>
+<figure>
+<svg viewBox="0 0 700 230" role="img" aria-label="Open, closed and isolated systems">
+<defs><marker id="s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a5fd0"/></marker></defs>
+<g font-size="13">
+<rect x="30" y="50" width="170" height="100" rx="8" fill="#eef3f8" stroke="#333" stroke-width="2.5" stroke-dasharray="7 4"/><text x="115" y="95" text-anchor="middle" font-weight="700">system</text>
+<path d="M0,75 H28" stroke="#2a5fd0" stroke-width="3" marker-end="url(#s2)"/><path d="M202,125 H235" stroke="#2a5fd0" stroke-width="3" marker-end="url(#s2)"/>
+<path d="M115,22 V48" stroke="#b3261e" stroke-width="3" marker-end="url(#s1)"/>
+<text x="115" y="185" text-anchor="middle" font-weight="700">OPEN</text><text x="115" y="203" text-anchor="middle">exchanges matter and energy</text><text x="115" y="219" text-anchor="middle" fill="#555">open pot of boiling water</text>
+<rect x="265" y="50" width="170" height="100" rx="8" fill="#eef3f8" stroke="#333" stroke-width="3"/><text x="350" y="95" text-anchor="middle" font-weight="700">system</text>
+<path d="M350,22 V48" stroke="#b3261e" stroke-width="3" marker-end="url(#s1)"/><path d="M350,152 V182" stroke="#b3261e" stroke-width="3" marker-end="url(#s1)" transform="rotate(180 350 167)"/>
+<text x="350" y="205" text-anchor="middle" font-weight="700">CLOSED</text><text x="350" y="222" text-anchor="middle">energy only, no matter</text>
+<rect x="500" y="50" width="170" height="100" rx="8" fill="#e6e6e6" stroke="#333" stroke-width="6"/><text x="585" y="95" text-anchor="middle" font-weight="700">system</text>
+<text x="585" y="185" text-anchor="middle" font-weight="700">ISOLATED</text><text x="585" y="203" text-anchor="middle">neither matter nor energy</text><text x="585" y="219" text-anchor="middle" fill="#555">sealed thermos (ideal)</text>
+</g></svg>
+<figcaption>The Universe is the only truly isolated system. Real flasks leak a little heat, so “isolated” is a good approximation, not a fact.</figcaption></figure>
+<h4>Properties and states</h4>
+<ul>
+<li><strong>Extensive</strong> properties depend on the amount (mass, volume, U, H, S, G). <strong>Intensive</strong> properties don’t (T, p, density, concentration).</li>
+<li>The <strong>state</strong> of a system is fixed by a few variables (for a pure gas: n, p, V, T, linked by an equation of state such as pV = nRT).</li>
+<li>A <strong>state function</strong> depends only on the present state, not on how it got there (U, H, S, G, p, V, T). A <strong>path function</strong> depends on the route (heat q and work w).</li>
+</ul>
+<div class="box ex"><p><strong>Hill-walking analogy.</strong> Climbing from base camp to the summit, your <em>altitude gained</em> is the same by any path (state function: ΔU, ΔH …). The <em>distance walked and sweat produced</em> depend on the path (path functions: q, w). So we write ΔU but never “Δq”, and we write q, not ΔQ.</p></div>
+<h4>Processes</h4>
+<div class="tbl"><table><tr><th>Process</th><th>What is constant</th><th>Example</th></tr>
+<tr><td>Isothermal</td><td>T</td><td>gas in contact with a thermostat bath</td></tr>
+<tr><td>Isobaric</td><td>p</td><td>reaction in an open flask (atmospheric pressure)</td></tr>
+<tr><td>Isochoric</td><td>V</td><td>reaction in a sealed rigid bomb</td></tr>
+<tr><td>Adiabatic</td><td>no heat exchange (q = 0)</td><td>fast compression of gas in a bicycle pump</td></tr>
+<tr><td>Reversible</td><td>system is always infinitesimally close to equilibrium</td><td>idealised, infinitely slow; the limit that gives maximum work</td></tr>
+<tr><td>Cyclic</td><td>returns to its starting state</td><td>Carnot engine (Section 2)</td></tr></table></div>
+<div class="box mis"><p><strong>“Heat and temperature are the same thing.”</strong> Temperature is an intensive <em>property</em> (how hot); heat is <em>energy in transit</em> because of a temperature difference. Objects don’t “contain heat”; they contain internal energy.</p></div>
+
+<h3 id="m1-first-zeroth">1.2 Zeroth law and temperature</h3>
+<div class="box def"><p><strong>Zeroth law:</strong> if system A is in thermal equilibrium with system C, and B is in thermal equilibrium with C, then A and B are in thermal equilibrium with each other.</p></div>
+<p>It sounds obvious, which is why it was named last (after the first and second laws were already established). Its job is to make “temperature” a well-defined property: “equal temperature” means “no net heat flows when in thermal contact”. The thermometer is system C. If it reads the same when placed in A and in B, then A and B are at the same temperature, without ever touching each other.</p>
+<ul><li><strong>Thermal equilibrium</strong> means no net heat flow across a diathermic (heat-conducting) wall.</li>
+<li>Absolute (Kelvin) scale: T/K = t/°C + 273.15. Thermodynamic formulas use K, always.</li></ul>
+<div class="box mis"><p><strong>“Zero °C means no thermal energy.”</strong> Only 0 K is the lower limit; 0 °C is just where water freezes. That is why ratios such as “twice as hot” make no sense in °C but do in K, and why every equation in this module (pV = nRT, ΔS = q/T, Arrhenius) needs kelvin.</p></div>
+
+<h3 id="m1-first-firstlaw">1.3 First law of thermodynamics</h3>
+<div class="box def"><p><strong>First law:</strong> energy can be converted from one form to another but is neither created nor destroyed. For a closed system the <strong>internal energy</strong> U changes only through heat q and work w:</p><div class="eq">ΔU = q + w</div></div>
+<p><strong>Sign convention (IUPAC):</strong> q and w are positive when energy flows <em>into</em> the system, negative when it leaves. <em>Heat absorbed by the system: q &gt; 0. Work done on the system (compression): w &gt; 0. Work done by the system (expansion): w &lt; 0.</em> Some older books write ΔU = q − w (w = work done <em>by</em> the system). Both are correct; check which your textbook uses and stay consistent.</p>
+<ul><li>Internal energy U = total kinetic + potential energy of all the molecules (translation, rotation, vibration, interactions). We can only measure <em>changes</em> ΔU.</li>
+<li>U is a state function, so for a cycle ΔU = 0, hence q = −w: an engine must take in more heat than it turns into work if it discards heat (second law, Section 2).</li>
+<li>For an <em>isolated</em> system q = w = 0, so U is constant.</li></ul>
+<div class="box ex"><p>A gas absorbs 500 J of heat and does 200 J of work on the surroundings. q = +500 J, w = −200 J, so ΔU = 500 − 200 = <strong>+300 J</strong>.</p>
+<p>If instead 200 J of work is done <em>on</em> the gas and 500 J of heat <em>leaves</em>: ΔU = −500 + 200 = <strong>−300 J</strong>.</p></div>
+<div class="box mis"><p><strong>“Perpetual motion of the first kind is just hard to build.”</strong> The first law says it is impossible: a machine returning to its start (ΔU = 0) can’t deliver net work without taking in an equal amount of heat.</p></div>
+
+<h3 id="m1-first-work">1.4 Work in expansion: reversible and irreversible <span class="pill">extra</span></h3>
+<p>The work done in a volume change is w = −∫ p<sub>ext</sub> dV: the minus sign makes w negative for expansion (the system loses energy). Geometrically, |w| is the <em>area under the p–V path</em>, which immediately shows that work is a path function.</p>
+<figure>{% include "m1/fig_pv.svg" %}<figcaption>Same start (A) and end (B), two different paths. Dashing the external pressure down to 1 atm in one go (brown) gives less work than slowly lowering it as the gas expands (green + brown).</figcaption></figure>
+<div class="eq">Reversible isothermal (ideal gas): w = −nRT ln(V₂/V₁) &nbsp;&nbsp; Irreversible, constant p<sub>ext</sub>: w = −p<sub>ext</sub>(V₂ − V₁) &nbsp;&nbsp; Free expansion: w = 0</div>
+<div class="box ex"><p><strong>1 mol ideal gas at 298 K, 5.00 L → 15.0 L.</strong></p>
+<p><em>Reversible:</em> w = −(1)(8.314)(298) ln(15/5) = −2478 × 1.0986 = <strong>−2.72 kJ</strong>.</p>
+<p><em>Against constant p<sub>ext</sub> = 1.00 atm:</em> w = −(1.00 × 101.325 J L⁻¹)(10.0 L) = <strong>−1.01 kJ</strong>.</p>
+<p><em>Free expansion into vacuum:</em> w = 0. For an ideal gas at constant T, ΔU = 0 in all three cases, so q = −w: the gas absorbs 2.72, 1.01 or 0 kJ of heat. Same initial and final state, different q and w: heat and work are path functions, while ΔU is not.</p></div>
+<div class="box mis"><p><strong>“Reversible processes happen in real life.”</strong> They are limits you can approach (very slow, no friction) but never reach. Their use: the reversible path gives the <em>maximum</em> work out (or minimum work in), and ΔS is defined through q<sub>rev</sub> (Section 2).</p></div>
+
+<h3 id="m1-first-enthalpy">1.5 Enthalpy and heat capacity</h3>
+<p>Most chemistry happens in open flasks at constant pressure, where the system also does expansion work against the atmosphere. Tracking that work every time is annoying, so we define a new state function that folds it in.</p>
+<div class="box def"><p><strong>Enthalpy:</strong> H = U + pV. At constant pressure (only expansion work), ΔH = q<sub>p</sub>: <em>the heat absorbed at constant pressure equals the enthalpy change</em>. At constant volume, ΔU = q<sub>V</sub>.</p></div>
+<h4>Derivation</h4>
+<p>ΔU = q + w = q − p ΔV (constant p, only expansion work). Rearranged: q<sub>p</sub> = ΔU + pΔV = Δ(U + pV) = ΔH. For gases in a reaction pΔV = Δn<sub>g</sub>RT, so</p>
+<div class="eq">ΔH = ΔU + Δn<sub>g</sub> RT</div>
+<div class="box ex"><p>N₂ + 3H₂ → 2NH₃ has ΔH = −92.2 kJ (per reaction as written). Δn<sub>g</sub> = 2 − 4 = −2: ΔU = ΔH − Δn<sub>g</sub>RT = −92.2 − (−2)(8.314)(298)/1000 = −92.2 + 4.96 = <strong>−87.2 kJ</strong>. The surroundings compress the gas as 4 moles become 2, doing work on the system, so more heat is released at constant p than the internal energy drops.</p></div>
+<h4>Heat capacity</h4>
+<div class="box def"><p><strong>Heat capacity</strong> C = q/ΔT (J K⁻¹), the heat needed to raise the temperature of a sample by 1 K. Molar heat capacity C<sub>m</sub> (J K⁻¹ mol⁻¹). Specific heat is per gram. C<sub>V</sub> = (∂U/∂T)<sub>V</sub> and C<sub>p</sub> = (∂H/∂T)<sub>p</sub>.</p></div>
+<p>For an ideal gas, H = U + nRT, so differentiating gives <strong>C<sub>p,m</sub> − C<sub>V,m</sub> = R</strong>. A gas heated at constant pressure also does expansion work, so it needs more heat than at constant volume. For a monatomic ideal gas C<sub>V,m</sub> = (3/2)R = 12.47 J K⁻¹ mol⁻¹, C<sub>p,m</sub> = (5/2)R = 20.79 J K⁻¹ mol⁻¹, and γ = C<sub>p</sub>/C<sub>V</sub> = 5/3.</p>
+<div class="box ex"><p><strong>Heating 2 mol of a monatomic ideal gas by 100 K.</strong> At constant V: q = 2 × 12.47 × 100 = <strong>2494 J</strong> (= ΔU). At constant p: q = 2 × 20.79 × 100 = <strong>4157 J</strong> (= ΔH). The extra 1663 J (= nRΔT = 2 × 8.314 × 100) is the expansion work, which checks the algebra.</p>
+<p><strong>Liquid water.</strong> 2.00 mol water (C<sub>p,m</sub> = 75.3 J K⁻¹ mol⁻¹) from 25 °C to 75 °C: q = 2 × 75.3 × 50 = <strong>7530 J</strong>.</p></div>
+<div class="box mis"><p><strong>“ΔH = q always.”</strong> Only at constant pressure (and no non-expansion work). In a sealed bomb calorimeter the heat measured is ΔU, and ΔH must be reconstructed with the Δn<sub>g</sub>RT term.</p></div>
+
+<h3 id="m1-first-apps">1.6 Applications of the first law</h3>
+<div class="tbl"><table><tr><th>Process (ideal gas)</th><th>q</th><th>w</th><th>ΔU</th></tr>
+<tr><td>Isothermal, reversible</td><td>nRT ln(V₂/V₁)</td><td>−nRT ln(V₂/V₁)</td><td>0</td></tr>
+<tr><td>Isochoric</td><td>nC<sub>V</sub>ΔT</td><td>0</td><td>nC<sub>V</sub>ΔT</td></tr>
+<tr><td>Isobaric</td><td>nC<sub>p</sub>ΔT</td><td>−pΔV</td><td>nC<sub>V</sub>ΔT</td></tr>
+<tr><td>Adiabatic</td><td>0</td><td>nC<sub>V</sub>ΔT</td><td>nC<sub>V</sub>ΔT</td></tr>
+<tr><td>Free expansion</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+<p>Note that ΔU = nC<sub>V</sub>ΔT for <em>every</em> ideal-gas process: U of an ideal gas depends only on T (no interactions), whether or not the volume is constant.</p>
+<h4>Reversible adiabatic change</h4>
+<p>With q = 0 the gas pays for expansion from its own internal energy, so it cools: TV<sup>γ−1</sup> = constant, or pV<sup>γ</sup> = constant. Steeper than an isotherm on a p–V plot, which is why the Carnot cycle (Section 2) has isotherms and adiabats cross.</p>
+<div class="box ex"><p><strong>Compress 1 mol of a monatomic gas, 10 L → 5 L, adiabatic and reversible, from 300 K.</strong> γ − 1 = 2/3. T₂ = T₁(V₁/V₂)^(γ−1) = 300 × 2^(2/3) = 300 × 1.587 = <strong>476 K</strong>. w = ΔU = C<sub>V</sub>ΔT = 12.47 × 176 = <strong>+2.2 kJ</strong> (work done on the gas, all of it ends up as extra internal energy). This is the principle of a diesel engine igniting fuel by compression, and of a bicycle pump getting warm.</p></div>
+<h4>Calorimetry</h4>
+<p>A calorimeter measures q for a reaction through the temperature change of a known mass of water: q = m c ΔT. The calorimeter’s own heat capacity is found by a calibration.</p>
+<div class="box ex"><p><strong>Neutralisation.</strong> 50.0 mL of 1.00 M HCl and 50.0 mL of 1.00 M NaOH mix in a coffee-cup calorimeter; T rises 6.9 °C. Treat the 100 g of solution as water (c = 4.18 J g⁻¹ K⁻¹): q = 100 × 4.18 × 6.9 = 2884 J absorbed by the solution, so the reaction released 2884 J. Moles of water formed = 0.0500; ΔH = −2884/0.0500 = −57.7 kJ mol⁻¹, <strong>≈ −58 kJ per mole of H₂O</strong> (literature: −57 kJ), the same for every strong acid–strong base pair, because the net ionic reaction H⁺ + OH⁻ → H₂O is always the same.</p></div>
+<div class="box mis"><p><strong>“Adiabatic means isothermal.”</strong> Opposite: in an adiabatic process no heat is exchanged, so the temperature <em>changes</em>. In an isothermal process T is fixed and heat flows freely to keep it so.</p></div>
+
+<h3 id="m1-first-thermochem">1.7 Thermochemistry: Hess’s law and Kirchhoff’s equation <span class="pill">extra</span></h3>
+<p>Because H is a state function, the enthalpy change of a reaction depends only on reactants and products, not on the route. That’s <strong>Hess’s law</strong>: you can add and subtract reactions (and their ΔH) like algebraic equations.</p>
+<div class="box ex"><p><strong>ΔH for C + ½O₂ → CO</strong> can’t be measured directly (some CO₂ always forms). But: C + O₂ → CO₂ (ΔH = −393.5 kJ) and CO + ½O₂ → CO₂ (ΔH = −283.0 kJ). Subtract the second from the first: ΔH = −393.5 − (−283.0) = <strong>−110.5 kJ mol⁻¹</strong>.</p></div>
+<p><strong>Standard enthalpy of formation</strong> ΔH°<sub>f</sub> is the enthalpy change to form 1 mol of a compound from its elements in their standard states (so ΔH°<sub>f</sub> of an element = 0). Any reaction: ΔH°<sub>rxn</sub> = ΣνΔH°<sub>f</sub>(products) − ΣνΔH°<sub>f</sub>(reactants).</p>
+<div class="box ex"><p>CH₄ + 2O₂ → CO₂ + 2H₂O(l): ΔH° = [−393.5 + 2(−285.8)] − [−74.8 + 0] = −965.1 + 74.8 = <strong>−890.3 kJ mol⁻¹</strong> (the standard enthalpy of combustion of methane).</p></div>
+<h4>Bond enthalpies</h4>
+<p>ΔH ≈ Σ(bonds broken) − Σ(bonds formed): breaking bonds costs energy, forming bonds releases it. This is approximate (values are averages over many molecules) but explains why combustion is exothermic: the O=O and C–H bonds broken cost less than the C=O and O–H bonds formed return.</p>
+<h4>Kirchhoff’s equation</h4>
+<p>Enthalpy changes depend a little on temperature. Differentiating ΔH = ΣH(products) − ΣH(reactants) with (∂H/∂T)<sub>p</sub> = C<sub>p</sub>:</p>
+<div class="eq">ΔH(T₂) = ΔH(T₁) + ∫ ΔC<sub>p</sub> dT ≈ ΔH(T₁) + ΔC<sub>p</sub>(T₂ − T₁)</div>
+<div class="box ex"><p>For N₂ + 3H₂ → 2NH₃, approximate C<sub>p,m</sub> (J K⁻¹ mol⁻¹): NH₃ 35.1, N₂ 29.1, H₂ 28.8. ΔC<sub>p</sub> = 2(35.1) − [29.1 + 3(28.8)] = 70.2 − 115.5 = −45.3 J K⁻¹. At 500 K: ΔH = −92.2 + (−45.3)(202)/1000 = −92.2 − 9.15 = <strong>−101.4 kJ</strong> (approximation of constant ΔC<sub>p</sub> over a 200 K range). The reaction is a little more exothermic at 500 K.</p></div>
+<div class="box mis"><p><strong>“Enthalpies of formation of all substances are positive/negative by nature.”</strong> Unstable compounds (O₃, NO) have positive ΔH°<sub>f</sub>; most stable ones are negative. The zero is just a convention for elements in their standard states (O₂, not O; graphite, not diamond).</p></div>
+<p class="fwd">The first law tells you how much energy changes hands. It cannot say which direction a process will go: a cup of hot coffee warming a cold room would obey the first law too. That needs the second law.</p>

@@ -1,0 +1,73 @@
+<h2 id="m3-ci">4. Confidence Intervals</h2>
+<p>A test answers a yes/no question about one claimed value. Often we would rather ask "what values of the parameter are plausible?". A <b>confidence interval</b> (CI) answers that, and as Section 4.3 shows, it also contains the answer to every two-sided test at once.</p>
+
+<h3 id="m3-ci-build">4.1 Constructing confidence intervals</h3>
+<div class="box def"><b class="t">Definition: confidence interval</b>
+<p>A \(100(1-\alpha)\%\) <b>confidence interval</b> for a parameter \(\theta\) is an interval \((L,U)\) computed from the sample by a rule such that, before the sample is drawn, \(P(L\le\theta\le U)=1-\alpha\). Almost all the intervals in this course have the shape
+\[\text{estimate}\ \pm\ (\text{critical value})\times(\text{standard error}).\]
+The second term is the <b>margin of error</b>.</p>
+<p>&bull; Mean, \(\sigma\) known (or \(n\) large): \(\ \bar x\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}\).<br>
+&bull; Mean, \(\sigma\) unknown, normal population: \(\ \bar x\pm t_{\alpha/2,\,n-1}\dfrac{s}{\sqrt n}\).<br>
+&bull; Proportion (large \(n\)): \(\ \hat p\pm z_{\alpha/2}\sqrt{\dfrac{\hat p(1-\hat p)}{n}}\).</p></div>
+<div class="box why"><b class="t">Why the formula has this shape</b>
+<p>Start from the sampling distribution: \(Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)\). Then
+\[P\!\left(-z_{\alpha/2}\le\frac{\bar X-\mu}{\sigma/\sqrt n}\le z_{\alpha/2}\right)=1-\alpha.\]
+Rearranging the inequality to isolate \(\mu\) (multiply by \(\sigma/\sqrt n\), subtract \(\bar X\), flip signs) gives \(P\!\left(\bar X-z_{\alpha/2}\tfrac{\sigma}{\sqrt n}\le\mu\le\bar X+z_{\alpha/2}\tfrac{\sigma}{\sqrt n}\right)=1-\alpha\). The random quantities are the endpoints; \(\mu\) is a fixed (unknown) number. Replace \(\sigma\) by \(s\) and the normal by \(t_{n-1}\) and you get the t-interval; for a proportion the standard error is \(\sqrt{\hat p(1-\hat p)/n}\) with \(\hat p\) plugged in, because there is no null value to use.</p></div>
+<figure id="fig-cianat">{% include 'm3/fig/ci_anatomy.svg' %}
+<figcaption><b>Figure 4.1.</b> An interval is centred on the estimate and extends one margin of error each way.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example 1: mean with \(\sigma\) known</b>
+<p>Packing line of Section 1.3: \(n=36\), \(\bar x=502.8\), \(\sigma=8\). 95%: margin \(=1.96\times8/6=2.613\); interval \((500.19,\ 505.41)\). 99%: margin \(2.576\times1.333=3.434\); interval \((499.37,\ 506.23)\). 90%: margin \(1.645\times1.333=2.193\); interval \((500.61,\ 504.99)\). Higher confidence, wider interval.</p></div>
+<div class="box ex"><b class="t">Worked example 2: mean with \(\sigma\) unknown</b>
+<p>Bulbs of Section 2.2: \(n=10\), \(\bar x=48.2\), \(s=3.1\). \(t_{0.025,9}=2.262\). Margin \(=2.262\times3.1/\sqrt{10}=2.218\); 95% CI \(=(45.98,\ 50.42)\).</p>
+<p><b>Independent check:</b> with the normal value 1.96 the margin would be 1.92 and the interval too narrow. Simulating 100,000 samples of \(n=5\) from a normal population, the "\(\bar x\pm1.96\,s/\sqrt n\)" interval captured the true mean only 87.9% of the time (not 95%), and even at \(n=25\) only 93.9%. The t-interval at \(n=25\) captured it 95.1% of the time. The small-sample correction is not decoration.</p></div>
+<div class="box ex"><b class="t">Worked example 3: proportion</b>
+<p>Of 200 sampled items, 18 are defective: \(\hat p=0.09\). \(\text{SE}=\sqrt{0.09\times0.91/200}=0.02024\). 95% margin \(=1.96\times0.02024=0.0397\). CI \(=(0.0503,\ 0.1297)\): between about 5.0% and 13.0% defective. (Note the SE is not the \(0.0154\) of the test in 2.1: the test assumes \(p=p_0\); the interval has no such assumption.)</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p>Using \(z\) with a small sample and estimated \(\sigma\) (shown above to under-cover), and using the interval for a <i>single observation</i>: a CI is about the <b>mean</b>, not about where an individual measurement will fall (individuals vary by \(\sigma\), not \(\sigma/\sqrt n\)).</p></div>
+
+<h3 id="m3-ci-interp">4.2 Interpreting confidence intervals</h3>
+<figure id="fig-cicov">{% include 'm3/fig/ci_coverage.svg' %}
+<figcaption><b>Figure 4.2.</b> Twenty samples of size 25 from \(N(100,10^2)\), each with its own 95% interval \(\bar x\pm1.96\times2\). Eighteen capture the true mean 100; two (orange) miss. The interval moves from sample to sample; the true mean never does.</figcaption></figure>
+<div class="box why"><b class="t">What "95% confident" means</b>
+<p>The 95% describes the <b>method</b>, not any one interval. If you repeated the whole procedure (new sample, new interval) many times, about 95% of the intervals would contain \(\mu\). A simulation of 100,000 such samples gave 95.07% coverage. Once you have computed \((500.19,505.41)\) it either contains \(\mu\) or it does not; the probability statement was about the random endpoints <i>before</i> sampling.</p></div>
+<div class="box ex"><b class="t">Worked example: right and wrong readings</b>
+<p>Interval for the mean fill: \((500.19,\ 505.41)\) at 95%.</p>
+<p><b>Acceptable:</b> "We are 95% confident the true mean fill is between 500.19 and 505.41 g" (understood as a statement about the method). "Values from 500.19 to 505.41 are plausible for \(\mu\); 500.0 is not."</p>
+<p><b>Wrong:</b> "95% of packs weigh between 500.19 and 505.41" (that is about individuals; with \(\sigma=8\) most packs lie far outside). "There is a 95% probability that \(\mu\) is in this interval" (taken literally, \(\mu\) is fixed, not random). "A second sample's mean will fall inside with 95% probability" (no: the coverage is for \(\mu\), not for future means).</p></div>
+<div class="scroll"><table class="t"><tr><th>To make the interval narrower you can...</th><th>Effect on margin \(z\sigma/\sqrt n\)</th><th>Cost</th></tr>
+<tr><td>increase \(n\)</td><td>falls like \(1/\sqrt n\)</td><td>more data; four times as much halves it</td></tr>
+<tr><td>lower the confidence level</td><td>smaller \(z\) (1.645 vs 1.96 vs 2.576)</td><td>less assurance</td></tr>
+<tr><td>reduce \(\sigma\)</td><td>smaller standard error</td><td>better measurement</td></tr></table></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "Overlapping 95% intervals for two means mean no significant difference" is not a reliable rule. Test the difference directly.<br>
+&bull; "A 95% interval is the middle 95% of the data." No: that is a range for individuals; the CI shrinks with \(n\), the data's spread does not.<br>
+&bull; "More confidence is always better": 99.99% would give an interval so wide it is useless. Trade width against assurance.</p></div>
+
+<h3 id="m3-ci-link">4.3 Intervals and tests, width and sample size <span class="tag">extra: ties the topic together</span></h3>
+<div class="box why"><b class="t">The duality: a CI is the set of null values a test would not reject</b>
+<p>A two-sided test of \(H_0:\mu=\mu_0\) at level \(\alpha\) rejects exactly when \(|\bar x-\mu_0|>z_{\alpha/2}\,\sigma/\sqrt n\), that is, when \(\mu_0\) lies <i>farther</i> from \(\bar x\) than one margin of error. So "reject" \(\Leftrightarrow\) \(\mu_0\) is <i>outside</i> the \(100(1-\alpha)\%\) interval. Both use the same standardised distance, only read from two directions. The same holds for t. (For a proportion the match is approximate, since the test puts \(p_0\) in the standard error and the interval puts \(\hat p\).)</p></div>
+<figure id="fig-dual">{% include 'm3/fig/duality.svg' %}
+<figcaption><b>Figure 4.3.</b> The bulb example: the 95% interval (45.98, 50.42) contains 50, so a 5% test of \(\mu=50\) does not reject (\(p=0.0996\)); it excludes 52, so a test of \(\mu=52\) rejects.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: one interval, several tests</b>
+<p>Packing line: the 95% interval \((500.19,505.41)\) excludes 500, matching the rejection at 5% in 1.3 (\(p=0.0357\)). The 99% interval \((499.37,506.23)\) <i>includes</i> 500, matching the non-rejection at 1%. The 90% interval \((500.61,504.99)\) excludes 500 comfortably. The interval therefore also tells you which other claimed values (501? 505?) the data cannot rule out.</p>
+<p><b>Independent check:</b> across 2,000 random normal samples of size 12, the rule "t-test rejects \(\mu_0=50\) at 5%" and the rule "50 lies outside the 95% t-interval" agreed on every single sample.</p></div>
+<div class="box def"><b class="t">Choosing the sample size for a target margin</b>
+<p>To estimate a mean to within \(\pm E\) at confidence \(1-\alpha\) with known \(\sigma\), solve \(E=z_{\alpha/2}\sigma/\sqrt n\):
+\[n\ \ge\ \left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2.\]
+For a proportion use \(n\ge z_{\alpha/2}^2\,\hat p(1-\hat p)/E^2\); if there is no prior guess, take \(\hat p=0.5\), the worst case. Always <b>round up</b>.</p></div>
+<figure id="fig-ciw">{% include 'm3/fig/ci_width.svg' %}
+<figcaption><b>Figure 4.4.</b> Margin of error against \(n\) (with \(\sigma=8\)). The curves flatten: early observations help a lot, later ones very little. The dot marks the answer to the example below.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: sample sizes</b>
+<p><b>Mean:</b> \(\sigma=8\), margin \(E=2\), 95%: \(n=(1.96\times8/2)^2=61.47\), so \(n=62\). At 99%: \((2.576\times8/2)^2=106.2\), so \(n=107\). Raising confidence from 95% to 99% costs 45 extra observations.</p>
+<p><b>Proportion:</b> margin \(\pm3\) percentage points, 95%, no prior guess: \(n=(1.96/0.03)^2\times0.25=1067.1\), so \(n=1068\). (This is the familiar "about a thousand people" of opinion polls.)</p>
+<p><b>Check by the width ratio:</b> going from \(n=25\) to \(n=100\) cuts the margin by \(\sqrt{100/25}=2\).</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p>A bigger sample does not fix a <b>biased</b> sample: the margin of error only measures random sampling variation. Also, "power" and "interval width" are two faces of the same fact: a narrow interval around a real effect is what a high-power study delivers.</p></div>
+
+<h4>Section 4 summary</h4>
+<div class="scroll"><table class="t"><tr><th>Parameter</th><th>Interval</th><th>Reference value</th></tr>
+<tr><td>mean, \(\sigma\) known / large \(n\)</td><td>\(\bar x\pm z\,\sigma/\sqrt n\)</td><td>\(z\): 1.645, 1.960, 2.576 for 90, 95, 99%</td></tr>
+<tr><td>mean, \(\sigma\) unknown</td><td>\(\bar x\pm t\,s/\sqrt n\)</td><td>\(t_{n-1}\), e.g. 2.262 for \(n=10\)</td></tr>
+<tr><td>proportion</td><td>\(\hat p\pm z\sqrt{\hat p(1-\hat p)/n}\)</td><td>\(z\) as above</td></tr>
+<tr><td>sample size (mean)</td><td>\(n\ge(z\sigma/E)^2\)</td><td>round up</td></tr>
+<tr><td>link to tests</td><td>reject \(H_0\) \(\Leftrightarrow\) \(\mu_0\) outside the interval</td><td>two-sided, same \(\alpha\)</td></tr></table></div>

@@ -1,0 +1,199 @@
+<h2 id="m1-functions">8. Functions</h2>
+<p class="lead">A function is a named, reusable mini-program. You have already used several: <c>printf</c>, <c>strlen</c>, even <c>main</c>. This topic is about writing your own and about how data travels in and out.</p>
+
+<h3 id="m1-functions-udf">8.1 User-defined functions</h3>
+<p class="lead">Instead of copy-pasting the same ten lines, give them a name and call it. Smaller pieces are easier to test, reuse and reason about (this is <b>modular programming</b>).</p>
+<div class="box def">
+<p>A <b>function</b> is a self-contained block of code with a name, a list of <b>parameters</b> (inputs) and a <b>return type</b> (output). Three pieces:</p>
+<ol>
+<li><b>Declaration / prototype</b>: <c>int max2(int a, int b);</c> tells the compiler the name, parameter types and return type, so calls placed <i>before</i> the definition can be checked.</li>
+<li><b>Definition</b>: <c>int max2(int a, int b) { ... return ...; }</c> the actual body.</li>
+<li><b>Call</b>: <c>max2(14, 9)</c> transfers control to the function. The values passed are <b>actual arguments</b>; the names in the definition are <b>formal parameters</b>.</li>
+</ol>
+<p>A function that returns nothing has return type <c>void</c>. <c>return expr;</c> ends the function at once and hands back <c>expr</c>.</p>
+</div>
+<figure class="fig"><!--svg:call_flow--><figcaption><b>What to notice:</b> <c>x</c> and <c>y</c> belong to <c>main</c>; <c>a</c> and <c>b</c> belong to <c>add</c>. They are different boxes that merely start with equal values.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>Kind</th><th>Example</th></tr>
+<tr><td>no arguments, no return value</td><td><c>void banner(void)</c></td></tr>
+<tr><td>arguments, no return value</td><td><c>void print_line(int n)</c></td></tr>
+<tr><td>no arguments, returns a value</td><td><c>int read_age(void)</c></td></tr>
+<tr><td>arguments and a return value</td><td><c>int max2(int a, int b)</c></td></tr>
+</table></div>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int max2(int a, int b);                    /* prototypes */
+int is_prime(int n);
+void banner(void) { printf("--- result ---\n"); }
+
+int main(void) {
+    banner();
+    printf("max = %d\n", max2(14, 9));
+    for (int n = 10; n <= 20; n++)
+        if (is_prime(n)) printf("%d ", n);
+    printf("\n");
+    return 0;
+}
+int max2(int a, int b) { return a > b ? a : b; }
+int is_prime(int n) {
+    if (n < 2) return 0;
+    for (int d = 2; d * d <= n; d++)       /* only need divisors up to sqrt(n) */
+        if (n % d == 0) return 0;          /* early return: found a divisor */
+    return 1;
+}
+</pre>
+<pre class="out">
+--- result ---
+max = 14
+11 13 17 19 
+</pre>
+<p><b>Check:</b> primes between 10 and 20 are 11, 13, 17, 19. Testing <c>d * d &lt;= n</c> is enough: if <i>n</i> had a divisor larger than &radic;<i>n</i>, its partner divisor would be smaller than &radic;<i>n</i> and already caught.</p>
+</div>
+<div class="box mis">
+<p><b>"A function can return several values."</b> <c>return</c> hands back exactly one value. To deliver more, use pointer parameters (8.3) or a structure (Module 2).</p>
+<p><b>"I can skip the prototype if main comes first."</b> Calling a function the compiler has not yet seen is an error in modern C. Either define it above <c>main</c> or add a prototype.</p>
+<p><b>"Parameter <c>a</c> and my variable <c>a</c> in main are the same."</b> They are separate variables in separate functions (see 9.1).</p>
+</div>
+<p class="fwd">Next: exactly how do the values get from the call into the parameters? By copying.</p>
+
+<h3 id="m1-functions-cbv">8.2 Call by value</h3>
+<div class="box def">
+<p>In <b>call by value</b>, the value of each argument is <b>copied</b> into the matching parameter. The function works on its own copy; changing a parameter cannot change the caller's variable. C always passes arguments this way.</p>
+</div>
+<figure class="fig"><!--svg:swap_value_ref--><figcaption><b>What to notice:</b> in the left panel the swap really happens, but on the copies <c>a</c> and <c>b</c>, which vanish at return. <c>x</c> and <c>y</c> were never touched. (The right panel is the fix, covered in 8.3.)</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+void bump(int n) { n = n + 100; printf("inside bump: n = %d\n", n); }
+void swap_bad(int a, int b) { int t = a; a = b; b = t; }
+void zero_first(int arr[]) { arr[0] = 0; }
+
+int main(void) {
+    int x = 5, y = 9, data[3] = {7, 8, 9};
+    bump(x);
+    printf("after bump: x = %d\n", x);
+    swap_bad(x, y);
+    printf("after swap_bad: x=%d y=%d\n", x, y);
+    zero_first(data);
+    printf("data[0] = %d\n", data[0]);
+    return 0;
+}
+</pre>
+<pre class="out">
+inside bump: n = 105
+after bump: x = 5
+after swap_bad: x=5 y=9
+data[0] = 0
+</pre>
+<p><b>Check:</b> <c>bump</c> changes only its own <c>n</c>. <c>swap_bad</c> swaps copies. The array case is different: <c>data[0]</c> did change, because an array argument is passed as the <b>address</b> of its first element. The address is still copied, but the copy points at the same array. Module 2 explains this fully.</p>
+</div>
+<div class="box mis">
+<p><b>"Changing a parameter changes the caller's variable."</b> Not for ordinary variables. This is the most tested point in this topic.</p>
+<p><b>"Arrays are passed by value like everything else."</b> The array <i>name</i> becomes an address, so the function sees (and can modify) the original elements. It cannot, however, know the array's length: pass the size as a separate parameter.</p>
+</div>
+<p class="fwd">Next: to let a function change the caller's variables, pass <i>where they live</i>.</p>
+
+<h3 id="m1-functions-cbr">8.3 Call by reference</h3>
+<p class="lead">If you lend a friend a photocopy of your notes, scribbles stay on the copy. If you give them your <i>address</i>, they can walk in and change the originals. Passing addresses is how C simulates "call by reference".</p>
+<div class="box def">
+<p>Two new operators (explored fully in Module 2):</p>
+<ul>
+<li><c>&amp;x</c> is the <b>address of</b> <c>x</c>.</li>
+<li>A parameter declared <c>int *p</c> holds an address of an int. <c>*p</c> (<b>dereference</b>) means "the int stored at that address".</li>
+</ul>
+<p><b>Call by reference</b> passes <c>&amp;x</c>; the function changes the caller's variable through <c>*p</c>. Strictly, C still passes by value; the value copied is an address.</p>
+</div>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+void min_max(int arr[], int n, int *mn, int *mx) {   /* two "return values" */
+    *mn = *mx = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] < *mn) *mn = arr[i];
+        if (arr[i] > *mx) *mx = arr[i];
+    }
+}
+int main(void) {
+    int x = 10, y = 20, lo, hi, v[5] = {4, 9, 1, 7, 3};
+    swap(&x, &y);
+    printf("x=%d y=%d\n", x, y);
+    min_max(v, 5, &lo, &hi);
+    printf("min=%d max=%d\n", lo, hi);
+    int *p = &x;                 /* p holds the address of x */
+    *p = *p + 1;                 /* changes x itself */
+    printf("x=%d via pointer\n", x);
+    return 0;
+}
+</pre>
+<pre class="out">
+x=20 y=10
+min=1 max=9
+x=21 via pointer
+</pre>
+<p><b>Check:</b> <c>swap(&amp;x, &amp;y)</c> hands over the addresses, so <c>*a</c> <i>is</i> <c>x</c> and <c>*b</c> <i>is</i> <c>y</c>. After swapping, <c>x</c> = 20; then <c>*p + 1</c> makes it 21. <c>min_max</c> sends two results back through <c>lo</c> and <c>hi</c>, working around the one-return-value limit (8.1).</p>
+</div>
+<div class="tw"><table>
+<tr><th></th><th>Call by value</th><th>Call by reference (pointers)</th></tr>
+<tr><td>Passed</td><td>copy of the value</td><td>copy of the address</td></tr>
+<tr><td>Call looks like</td><td><c>f(x)</c></td><td><c>f(&amp;x)</c></td></tr>
+<tr><td>Parameter</td><td><c>int a</c></td><td><c>int *a</c></td></tr>
+<tr><td>Can change caller's variable?</td><td>no</td><td>yes, via <c>*a</c></td></tr>
+</table></div>
+<div class="box why">
+<p><b>Link back to 4.1:</b> this is exactly why <c>scanf("%d", &amp;n)</c> needs the <c>&amp;</c>. <c>scanf</c> is a function that must <i>change your variable</i>, so you hand it the address. Without <c>&amp;</c> it would get a useless copy.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>swap(x, y)</c> will work if the parameters are pointers."</b> You must pass addresses: <c>swap(&amp;x, &amp;y)</c>. Passing plain ints to <c>int *</c> parameters is an error or a crash.</p>
+<p><b>"The <c>*</c> always means the same thing."</b> In a declaration (<c>int *p</c>) it means "p is a pointer"; in an expression (<c>*p = 5</c>) it means "the thing p points to"; between two values (<c>a * b</c>) it is multiplication.</p>
+</div>
+<p class="fwd">Next: a function that calls <i>itself</i>.</p>
+
+<h3 id="m1-functions-recursion">8.4 Recursion</h3>
+<p class="lead">Standing between two mirrors you see a mirror inside a mirror inside a mirror. Recursion is the same: a problem is solved by solving a smaller copy of itself, until the copy is so small the answer is obvious.</p>
+<div class="box def">
+<p>A <b>recursive function</b> calls itself. Every correct recursive function has:</p>
+<ul>
+<li>a <b>base case</b> that returns an answer directly, without recursing, and</li>
+<li>a <b>recursive case</b> that calls itself on a <i>smaller</i> input, moving toward the base case.</li>
+</ul>
+<p>Each call gets its own set of parameters and locals in a <b>stack frame</b>, so calls do not interfere.</p>
+</div>
+<figure class="fig"><!--svg:recursion_stack--><figcaption><b>What to notice:</b> calls pile up (left) until the base case; then results are multiplied on the way back (right). The last call made is the first to finish.</figcaption></figure>
+<div class="box why">
+<p><b>Why does <c>fact(n) = n * fact(n-1)</c> work?</b> By definition <i>n</i>! = <i>n</i> &times; (<i>n</i>&minus;1)!, and 1! = 1. Suppose <c>fact(n-1)</c> returns the right answer (true for the base case <c>n = 1</c>). Then <c>n * fact(n-1)</c> is right for <i>n</i> as well, so it is right for every <i>n</i> by induction. The base case stops the chain.</p>
+</div>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+long fact(int n)      { return n <= 1 ? 1 : n * fact(n - 1); }
+int  fib(int n)       { return n < 2 ? n : fib(n - 1) + fib(n - 2); }
+int  gcd(int a, int b){ return b == 0 ? a : gcd(b, a % b); }
+
+int main(void) {
+    printf("4! = %ld, 10! = %ld\n", fact(4), fact(10));
+    for (int i = 0; i < 8; i++) printf("%d ", fib(i));
+    printf("\n");
+    printf("gcd(84, 36) = %d\n", gcd(84, 36));
+    return 0;
+}
+</pre>
+<pre class="out">
+4! = 24, 10! = 3628800
+0 1 1 2 3 5 8 13 
+gcd(84, 36) = 12
+</pre>
+<p><b>Trace of gcd(84, 36):</b> 84 % 36 = 12 &rarr; <c>gcd(36, 12)</c>; 36 % 12 = 0 &rarr; <c>gcd(12, 0)</c>; <c>b == 0</c> so return 12. <b>Fibonacci cost:</b> <c>fib(4)</c> makes 9 calls (calls(<i>n</i>) = 1 + calls(<i>n</i>&minus;1) + calls(<i>n</i>&minus;2), with calls(0) = calls(1) = 1), and the count roughly doubles with each extra step, which is why naive recursive Fibonacci is slow for large <i>n</i>.</p>
+</div>
+<div class="tw"><table>
+<tr><th></th><th>Recursion</th><th>Iteration (loop)</th></tr>
+<tr><td>Memory</td><td>one stack frame per call</td><td>constant</td></tr>
+<tr><td>Speed</td><td>function-call overhead</td><td>usually faster</td></tr>
+<tr><td>Best for</td><td>naturally recursive problems (trees, divide and conquer)</td><td>simple counting and accumulating</td></tr>
+</table></div>
+<div class="box mis">
+<p><b>"The base case is optional."</b> Without it the function calls itself forever until the stack is exhausted (stack overflow, a crash). Also make sure each call really moves <i>toward</i> the base case.</p>
+<p><b>"Recursion is faster or uses less memory than a loop."</b> Usually the opposite. It earns its place by making some problems far clearer.</p>
+</div>
+<p class="fwd">Next: we have been saying "belongs to <c>main</c>" and "vanishes at return". Topic 9 makes those ideas exact.</p>

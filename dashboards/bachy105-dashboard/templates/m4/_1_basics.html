@@ -1,0 +1,53 @@
+<h2 id="m4-basics">1. Fundamental concepts: light, matter and structure</h2>
+<p class="lead">All the techniques in this module use the same raw material: <strong>electromagnetic radiation</strong>. What differs is the wavelength you choose and what you watch the radiation do. Get the vocabulary right now and everything later (Beer–Lambert, Bragg, Scherrer) becomes arithmetic.</p>
+
+<h3 id="m4-basics-em">1.1 The electromagnetic spectrum, energy and units</h3>
+<p>Light is a wave and a stream of photons. A photon of frequency ν and wavelength λ carries energy</p>
+<div class="eq">E = hν = hc/λ &nbsp;&nbsp; c = λν &nbsp;&nbsp; ν̃ = 1/λ (wavenumber, cm⁻¹)</div>
+<p>(h = 6.626 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹.) Short wavelength means <em>high</em> energy. A very handy shortcut: <strong>E (eV) = 1240/λ (nm)</strong>, which we have used since Module 2 for band gaps.</p>
+<figure>
+<svg viewBox="0 0 700 250" role="img" aria-label="Electromagnetic spectrum on a logarithmic wavelength axis, with the regions used by each technique">
+<defs><marker id="e1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<text x="350" y="20" text-anchor="middle" font-size="13" font-weight="700">wavelength increases → (logarithmic scale)  ·  photon energy decreases →</text>
+<rect x="40" y="40" width="162" height="50" fill="#d9c8f0" stroke="#555"/><text x="121" y="62" text-anchor="middle" font-size="13" font-weight="700">X-rays</text><text x="121" y="78" text-anchor="middle" font-size="11">0.01–10 nm</text>
+<rect x="202" y="40" width="86" height="50" fill="#b9a2e8" stroke="#555"/><text x="245" y="62" text-anchor="middle" font-size="13" font-weight="700">UV</text><text x="245" y="78" text-anchor="middle" font-size="11">10–400 nm</text>
+<rect x="288" y="40" width="14" height="50" fill="#e8c34a" stroke="#555"/><text x="295" y="108" text-anchor="middle" font-size="11" font-weight="700">visible</text><text x="295" y="121" text-anchor="middle" font-size="10">400–700</text>
+<rect x="302" y="40" width="170" height="50" fill="#e89a8a" stroke="#555"/><text x="387" y="62" text-anchor="middle" font-size="13" font-weight="700">infrared</text><text x="387" y="78" text-anchor="middle" font-size="11">0.7 µm – 1 mm</text>
+<rect x="472" y="40" width="188" height="50" fill="#cfd8e8" stroke="#555"/><text x="566" y="62" text-anchor="middle" font-size="13" font-weight="700">microwave / radio</text><text x="566" y="78" text-anchor="middle" font-size="11">&gt; 1 mm</text>
+<g stroke="#333" stroke-width="2.5" fill="none"><path d="M149,180 V92" marker-end="url(#e1)"/><path d="M262,180 V92" marker-end="url(#e1)"/><path d="M410,180 V92" marker-end="url(#e1)"/><path d="M620,180 V92" marker-end="url(#e1)"/></g>
+<g font-size="12" text-anchor="middle"><text x="149" y="198" font-weight="700">XRD</text><text x="149" y="212">0.154 nm (Cu Kα)</text><text x="149" y="226" fill="#555">atomic spacings</text>
+<text x="262" y="198" font-weight="700">UV–Vis</text><text x="262" y="212">190–800 nm</text><text x="262" y="226" fill="#555">electron transitions</text>
+<text x="410" y="198" font-weight="700">IR</text><text x="410" y="212">2.5–25 µm</text><text x="410" y="226" fill="#555">bond vibrations</text>
+<text x="620" y="198" font-weight="700">NMR / microwave</text><text x="620" y="212">radio waves</text><text x="620" y="226" fill="#555">nuclear spins, rotations</text></g>
+</svg>
+<figcaption>Each region probes a different energy scale in matter. The two used in this course (UV–Vis and X-rays) bracket the visible range.</figcaption></figure>
+<div class="tbl"><table><tr><th>Region</th><th>λ</th><th>Energy per photon</th><th>What it excites / probes</th></tr>
+<tr><td>X-ray</td><td>0.01–10 nm</td><td>0.1–100 keV</td><td>core electrons; scatters from atoms: <strong>diffraction</strong></td></tr>
+<tr><td>Ultraviolet</td><td>10–400 nm</td><td>3–124 eV</td><td>valence electron transitions (σ, π, n)</td></tr>
+<tr><td>Visible</td><td>400–700 nm</td><td>1.8–3.1 eV</td><td>valence electron transitions in coloured compounds, d–d, band gaps</td></tr>
+<tr><td>Infrared</td><td>0.7 µm–1 mm</td><td>1.2 eV–1 meV</td><td>molecular vibrations</td></tr>
+<tr><td>Microwave / radio</td><td>&gt; 1 mm</td><td>&lt; 1 meV</td><td>rotations; nuclear and electron spin flips (NMR, ESR)</td></tr></table></div>
+<div class="box ex"><p><strong>Convert among units.</strong> A 500 nm (green) photon:</p>
+<p>E = 1240/500 = <strong>2.48 eV</strong>; per mole of photons: 2.48 × 96.485 = <strong>239 kJ mol⁻¹</strong> (comparable to a C–C bond energy ≈ 350 kJ mol⁻¹, which is why UV light, with 6 eV = 600 kJ mol⁻¹ at 200 nm, can break bonds and cause sunburn). Frequency ν = c/λ = 3.00 × 10⁸/5.00 × 10⁻⁷ = <strong>6.0 × 10¹⁴ Hz</strong>; wavenumber = 1/(5.00 × 10⁻⁵ cm) = <strong>20 000 cm⁻¹</strong>.</p>
+<p><strong>X-rays.</strong> Cu Kα, λ = 0.15406 nm: E = 1240/0.15406 = <strong>8048 eV ≈ 8.05 keV</strong>, some 3000 times more energetic than a visible photon.</p></div>
+<div class="box mis"><p><strong>“Blue light has a longer wavelength than red because it is more energetic.”</strong> The opposite: more energy means <em>shorter</em> wavelength (E ∝ 1/λ). <strong>“Brighter light has higher energy photons.”</strong> Brightness is the number of photons; energy per photon depends only on colour.</p></div>
+
+<h3 id="m4-basics-interaction">1.2 Interaction of radiation with matter: spectroscopy vs diffraction</h3>
+<p>When radiation meets a sample, three things can happen. Which one you choose to measure defines the technique:</p>
+<div class="tbl"><table><tr><th>Process</th><th>What happens</th><th>What you measure</th><th>Technique</th></tr>
+<tr><td><strong>Absorption</strong></td><td>a photon’s energy exactly matches a gap between two levels and is taken up</td><td>how much light is missing at each wavelength</td><td>UV–Vis (electronic), IR (vibrational)</td></tr>
+<tr><td><strong>Emission</strong></td><td>an excited species drops down and releases a photon</td><td>the wavelengths emitted</td><td>fluorescence, atomic emission</td></tr>
+<tr><td><strong>Scattering / diffraction</strong></td><td>the wave is deflected by atoms; waves from many atoms interfere</td><td>the <em>directions</em> where the intensity is large</td><td>XRD, electron and neutron diffraction</td></tr></table></div>
+<ul><li><strong>Spectroscopy</strong> is about <em>energy</em>: the sample takes photons of specific energies, which fingerprints its energy levels (electrons, bonds). A spectrum is a plot of response against wavelength.</li>
+<li><strong>Diffraction</strong> is about <em>geometry</em>: the sample keeps the photon energy (elastic scattering), but redirects the wave. Because the scattered waves interfere, bright spots appear only at angles set by the spacing of atoms, so the pattern is a map of the crystal’s repeat distances.</li></ul>
+<p><strong>Why different wavelengths?</strong> To see a repeat distance d by diffraction you need λ ≲ 2d, otherwise no diffraction angle exists (see Bragg’s law, 3.1). Atoms in crystals are 0.1–0.4 nm apart, so you need X-rays (0.1 nm) or electrons/neutrons of similar de Broglie wavelength. Visible light (500 nm) is 2000 times too long and sees the crystal as a smooth continuum. For absorption you need photon energy equal to a level spacing: electron levels in molecules are separated by 1.5–6 eV, which is exactly the UV–Vis range.</p>
+<div class="box ex"><p><strong>Match the probe.</strong> Visible light absorbed by Cu²⁺(aq): the d–d gap is ≈ 1.5 eV, so a photon near 800 nm (red/IR) is absorbed and the solution looks blue (the complement). A Si crystal’s atoms are 0.235 nm apart: only X-rays can diffract from them. Neither probe works the other way round: X-rays pass through a solution of Cu²⁺ without a colour change (they are far too energetic to be selectively absorbed by valence transitions), and visible light shows nothing about Si lattice spacing.</p></div>
+<div class="box mis"><p><strong>“XRD and UV–Vis give the same kind of information.”</strong> UV–Vis tells you about <em>electrons</em> (energy gaps, concentration); XRD tells you about <em>atomic arrangement</em> (crystal structure, size). They are complementary; a nanoparticle study (Module 3, 4.6) uses both: the plasmon peak from UV–Vis, the crystallite size from XRD.</p></div>
+
+<h3 id="m4-basics-levels">1.3 Energy levels and selection rules <span class="pill">extra</span></h3>
+<p>Atoms and molecules have <strong>quantised</strong> energy levels (Module 5 will show where they come from). A transition from level E₁ to E₂ occurs only for photons with hν = E₂ − E₁, which is why spectra show <em>bands</em> at particular wavelengths instead of a continuous smear.</p>
+<ul>
+<li><strong>Selection rules</strong> say which transitions are <em>allowed</em> (strong) and which are <em>forbidden</em> (weak). A forbidden transition is not impossible, only unlikely: it happens at ε of 1–100 instead of 10³–10⁵ L mol⁻¹ cm⁻¹.</li>
+<li><strong>Spin rule:</strong> the electron’s spin should not change (ΔS = 0). <strong>Laporte rule:</strong> in centrosymmetric complexes, d–d transitions (g → g) are forbidden, hence the weak colours of many transition-metal ions.</li></ul>
+<div class="box ex"><p><strong>Why is MnO₄⁻ so intensely purple but [Cu(H₂O)₆]²⁺ only pale blue?</strong> In MnO₄⁻, the transition is a charge transfer from O to Mn (allowed): ε ≈ 2 × 10³ L mol⁻¹ cm⁻¹ at 525 nm. In [Cu(H₂O)₆]²⁺, the d–d transition is Laporte-forbidden: ε ≈ 10–15. So a 10⁻³ M MnO₄⁻ solution is deeply coloured, while the same concentration of Cu²⁺ is barely tinted. Intensities differ by a factor of ~100–200 at equal concentration.</p></div>
+<div class="box mis"><p><strong>“Forbidden transitions never happen.”</strong> They happen weakly (through vibrations that break symmetry, or spin–orbit coupling). That weakness is why some mineral colours (like Mn²⁺ salts, pale pink) are so faint.</p></div>

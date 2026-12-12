@@ -1,0 +1,41 @@
+<h2 id="m5-summary">Summary tables and self-test</h2>
+<h3>The computational chemistry workflow</h3>
+<div class="tbl"><table><tr><th>Step</th><th>Question</th><th>Tool / quantity</th></tr>
+<tr><td>1. Build</td><td>what is the structure?</td><td>force-field clean-up; charge and spin</td></tr>
+<tr><td>2. Choose method</td><td>accuracy vs cost?</td><td>DFT with a reasonable basis; benchmark</td></tr>
+<tr><td>3. Optimise</td><td>where is the nearest minimum?</td><td>gradient, quasi-Newton</td></tr>
+<tr><td>4. Frequencies</td><td>minimum or saddle? ZPE, thermochemistry</td><td>Hessian; 0 or 1 imaginary frequency</td></tr>
+<tr><td>5. Analyse</td><td>orbitals, charges, ESP, dipole, spectrum</td><td>HOMO/LUMO, population analysis</td></tr>
+<tr><td>6. Explore</td><td>conformers, scans, transition states</td><td>relaxed scan, TS search, IRC</td></tr>
+<tr><td>7. Convert to chemistry</td><td>ΔG, K, k, selectivity</td><td>ΔG = −RT ln K; Eyring</td></tr>
+<tr><td>8. Compare and verify</td><td>agrees with experiment?</td><td>IR, UV–Vis, XRD, kinetics</td></tr></table></div>
+<h3>Formula sheet</h3>
+<div class="tbl"><table>
+<tr><td>Ĥ Ψ = E Ψ</td><td>E<sub>n</sub> = −13.6/n² eV</td><td>nodes = n − 1 (radial n − l − 1, angular l)</td></tr>
+<tr><td>cos θ = −1/λ²; % s = 1/(1 + λ²)</td><td>BO = ½(n<sub>b</sub> − n<sub>a</sub>)</td><td>E<sub>π</sub> from x = eigenvalues; E = α + xβ</td></tr>
+<tr><td>D₀ = D<sub>e</sub> − ZPE; ZPE = ½Σhν</td><td>ν̃ = (1/2πc)√(k/μ)</td><td>modes: 3N − 6 (3N − 5 linear)</td></tr>
+<tr><td>μ = Σ q r; 1 D = 3.336 × 10⁻³⁰ C m</td><td>1 Ha = 27.211 eV = 2625.5 kJ/mol</td><td>1 kcal/mol = 4.184 kJ/mol</td></tr>
+<tr><td>K = e<sup>−ΔG/RT</sup></td><td>k = (k<sub>B</sub>T/h)e<sup>−ΔG‡/RT</sup></td><td>10 kJ/mol → ×57 at 298 K</td></tr>
+<tr><td>MAE, RMSE, R²</td><td>precision = TP/(TP+FP); recall = TP/(TP+FN)</td><td>ΔG<sub>bind</sub> = RT ln K<sub>d</sub></td></tr></table></div>
+<h3>Self-test checklist</h3>
+<p>Tick when you can do it <em>without looking</em> (ticks are saved in this browser).</p>
+<ul class="check">
+<li><label><input type="checkbox" data-k="a"> Write the Schrödinger equation and explain the Born–Oppenheimer approximation.</label></li>
+<li><label><input type="checkbox" data-k="b"> Rank molecular mechanics, semi-empirical, HF, DFT, MP2 and CCSD(T) by cost and accuracy.</label></li>
+<li><label><input type="checkbox" data-k="c"> Explain basis sets and the variational principle with the hydrogen example.</label></li>
+<li><label><input type="checkbox" data-k="d"> Give the quantum numbers, shapes and nodes of s, p, d orbitals.</label></li>
+<li><label><input type="checkbox" data-k="e"> Derive hybridisation angles from orthogonality and relate them to bond properties.</label></li>
+<li><label><input type="checkbox" data-k="f"> Build the MO diagrams of H₂, N₂ and O₂, with bond order and magnetism.</label></li>
+<li><label><input type="checkbox" data-k="g"> Describe orbital interactions (overlap, energy match, symmetry) and the 2- vs 4-electron cases.</label></li>
+<li><label><input type="checkbox" data-k="h"> Find Hückel energies of ethene, butadiene, benzene and the delocalisation energy.</label></li>
+<li><label><input type="checkbox" data-k="i"> Sketch a diatomic potential curve and label r<sub>e</sub>, D<sub>e</sub>, ZPE, D₀; compute ν̃ from k.</label></li>
+<li><label><input type="checkbox" data-k="j"> Classify stationary points by the Hessian; define a transition state.</label></li>
+<li><label><input type="checkbox" data-k="k"> Describe a geometry optimisation and its convergence criteria.</label></li>
+<li><label><input type="checkbox" data-k="l"> Interpret a frequency calculation: imaginary modes, ZPE, scale factors, thermochemistry.</label></li>
+<li><label><input type="checkbox" data-k="m"> Read an ESP map and compute a dipole moment.</label></li>
+<li><label><input type="checkbox" data-k="n"> Describe the ethane and cyclohexane PE profiles and compute Boltzmann populations.</label></li>
+<li><label><input type="checkbox" data-k="o"> Outline how a TS is found and verified (frequency + IRC) and turn a barrier into a rate.</label></li>
+<li><label><input type="checkbox" data-k="p"> Describe a high-throughput ML screening funnel for semiconductors, with its criteria.</label></li>
+<li><label><input type="checkbox" data-k="q"> Explain why DFT-trained ML models inherit band-gap errors, and how to correct them.</label></li>
+<li><label><input type="checkbox" data-k="r"> Name the main pitfalls (leakage, extrapolation, bias) and how to verify predictions experimentally.</label></li>
+</ul>

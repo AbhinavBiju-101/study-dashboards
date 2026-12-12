@@ -1,0 +1,81 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m3-color') %}
+
+{% call mac.sub('m3-color-words') %}
+<p>Colours are a good test case for the two adjective types, because Japanese colours come in <b>two forms</b>: a noun and (for the basic ones) an い-adjective.</p>
+{% call mac.box('def') %}
+<p>The basic colour words are <b>nouns</b>: あか, あお, きいろ. Six of them (あか, あお, きいろ, しろ, くろ, ちゃいろ) also have an <b>い-adjective form</b> with い added: あかい, あおい, きいろい, しろい, くろい, ちゃいろい. The rest (みどり, ピンク, オレンジ, むらさき, はいいろ) have <b>no い-form</b> and must take の before a noun.</p>
+{% endcall %}
+{% call mac.fig('The colour wheel: solid swatches have an い-adjective form; hatched swatches do not.') %}
+<svg viewBox="0 0 720 230" role="img" aria-label="Colour swatches with Japanese names; some have i-adjective forms">
+  <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="none"/><line x1="0" y1="0" x2="0" y2="8" stroke="#fff" stroke-width="3" opacity=".6"/></pattern></defs>
+  <g class="jpt" text-anchor="middle">
+    {% for n,col,adj,en in [('あか','#d65545','あかい','red'),('あお','#3b6fc4','あおい','blue'),('きいろ','#f3d34a','きいろい','yellow'),('しろ','#ffffff','しろい','white'),('くろ','#2a2622','くろい','black'),('ちゃいろ','#8a5a2e','ちゃいろい','brown'),('みどり','#4f9a45','','green'),('ピンク','#f2a0b8','','pink'),('オレンジ','#f29a2e','','orange'),('むらさき','#7b4fa3','','purple'),('はいいろ','#9a9a9a','','grey')] %}
+    {% set x = 20 + (loop.index0 % 6) * 115 %}{% set y = 15 + (loop.index0 // 6) * 105 %}
+    <rect x="{{ x }}" y="{{ y }}" width="100" height="50" rx="8" fill="{{ col }}" stroke="#6b645a" stroke-width="2"/>
+    {% if not adj %}<rect x="{{ x }}" y="{{ y }}" width="100" height="50" rx="8" fill="url(#hatch)"/>{% endif %}
+    <text x="{{ x + 50 }}" y="{{ y + 72 }}" font-size="17">{{ n }}</text>
+    <text x="{{ x + 50 }}" y="{{ y + 90 }}" font-size="11" fill="#6b645a" font-family="sans-serif">{{ en }}{% if adj %} · {{ adj }}{% endif %}</text>
+    {% endfor %}
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Noun</th><th>Romaji</th><th>い-adjective</th><th>Romaji</th><th>Meaning</th></tr>
+{% for c in c3.colors %}<tr><td class="k"><span class="say" data-say="{{ c.noun }}">{{ c.noun }}</span></td><td>{{ c.noun_r }}</td><td class="k">{% if c.adj %}<span class="say" data-say="{{ c.adj }}">{{ c.adj }}</span>{% else %}–{% endif %}</td><td>{{ c.adj_r or '–' }}</td><td>{{ c.en }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Which colours can be adjectives?</b> Test あか, みどり, ピンク.</p>
+<ol><li>あか: あかい exists → あかい りんご and あかの くるま are both fine.</li><li>みどり: no みどりい → only みどりの ピーマン.</li><li>ピンク: loanword, no い-form → ピンクの はな.</li></ol>
+<p>Check: native basic colours (and ちゃいろ) have い-forms; loanwords and みどり, むらさき do not.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“あお is blue and みどり is green, so あおい must be right for green traffic lights.”</b> Japanese あお covers blue and some green: the “green” traffic light, green apples and fresh leaves are あお. みどり is the plain word for green (みどりの やま), so use context.</p>
+<p><b>“All colours take い.”</b> みどり, ピンク, オレンジ, むらさき and はいいろ do not. Say みどりの, never みどりい.</p>
+<p><b>“ちゃいろ is only a noun.”</b> It has an い-form (ちゃいろい) and a の-form (ちゃいろの), though the form with の is more common for brown.</p>
+{% endcall %}
+<p class="next">Next: using colours in sentences (2.2).</p>
+{% endcall %}
+
+{% call mac.sub('m3-color-use') %}
+<p>With the two forms you can describe anything in front of you, ask “What colour?” and say your favourite colour.</p>
+{% call mac.box('def') %}
+<p><b>なにいろ (何色)</b> asks “what colour?”. To ask for the kind, use <b>どんな いろ</b>. A noun-colour before a noun takes <b>の</b> (みどりの やさい); an い-colour needs no particle (あかい りんご).</p>
+{% endcall %}
+{% call mac.fig('Which pattern? Ask whether the colour has an い-form.') %}
+<svg viewBox="0 0 720 220" role="img" aria-label="Choosing between i-adjective colour and noun colour with no">
+  <g class="jpt" text-anchor="middle">
+    <rect x="240" y="10" width="240" height="50" rx="25" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="360" y="40" font-size="15">Does the colour end in い?</text>
+    <path d="M300 60 L170 100" stroke="#3f8f55" stroke-width="2.5" fill="none"/><path d="M420 60 L550 100" stroke="#4a6fc4" stroke-width="2.5" fill="none"/>
+    <text x="210" y="84" font-size="12" fill="#3f8f55" font-family="sans-serif">yes</text><text x="510" y="84" font-size="12" fill="#4a6fc4" font-family="sans-serif">no</text>
+    <rect x="30" y="100" width="280" height="105" rx="10" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="170" y="132" font-size="22">あかい りんご</text><text x="170" y="152" font-size="11" fill="#6b645a" font-family="sans-serif">akai ringo · adjective directly before noun</text><text x="170" y="182" font-size="13">あかい · あおい · しろい · くろい</text>
+    <rect x="410" y="100" width="280" height="105" rx="10" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="550" y="132" font-size="22">みどり<tspan fill="#c0392b" font-weight="700">の</tspan> ピーマン</text><text x="550" y="152" font-size="11" fill="#6b645a" font-family="sans-serif">midori no pīman · の links colour and noun</text><text x="550" y="182" font-size="13">みどり · ピンク · オレンジ · むらさき</text>
+  </g>
+</svg>
+{% endcall %}
+<h4>Colours of common foods</h4>
+<div class="tw"><table>
+<tr><th>Food</th><th>Romaji</th><th>Colour</th><th>Romaji</th></tr>
+{% for f in c3.color_foods %}<tr><td class="k"><span class="say" data-say="{{ f.food }}">{{ f.food }}</span></td><td>{{ f.food_r }}</td><td class="k"><span class="say" data-say="{{ f.color }}">{{ f.color }}</span></td><td>{{ f.color_r }}</td></tr>{% endfor %}
+</table></div>
+{{ mac.sentences(c3.color_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Describe a lunch box.</b> It has a red tomato, green broccoli and a white egg.</p>
+<ol>
+<li>Red has an い-form: あかい トマト.</li>
+<li>Green does not: みどりの ブロッコリー.</li>
+<li>White has an い-form: しろい たまご.</li>
+</ol>
+<p>Check: <span class="jp say" data-say="あかい トマトと みどりの ブロッコリーと しろい たまごです。">あかい トマトと みどりの ブロッコリーと しろい たまごです。</span> Two colours attach directly; one goes through の.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“なにいろ is ‘what colour’ and どんな いろ is the same.”</b> なにいろ asks which colour from the list (red? blue?). どんな いろ asks about the kind or quality (bright? dark?). In everyday use they overlap, but the answer to どんな is usually an adjective.</p>
+<p><b>“I can say あおいの ふく for ‘blue clothes’.”</b> The い-form is joined directly: あおい ふく. A の after an い-form turns it into a pronoun “the blue one”: あおいのを ください.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Look around you and name the colour of five objects. Use the い-form where one exists and の otherwise.</p>
+{% endcall %}
+<p class="next">Next: food, meals and drink (topic 3).</p>
+{% endcall %}
+
+{% endcall %}

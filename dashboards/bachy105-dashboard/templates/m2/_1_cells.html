@@ -1,0 +1,272 @@
+<h2 id="m2-cells">1. Electrochemical and electrolytic cells</h2>
+<p class="lead">Put a piece of zinc in copper sulfate solution and it quietly gets coated in copper while the solution fades. Electrons jump directly from Zn atoms to Cu²⁺ ions, and the energy is lost as heat. An electrochemical cell is just that same reaction with the two halves <em>pulled apart</em>, so the electrons have to take the long way round, through a wire, where we can use them.</p>
+
+<h3 id="m2-cells-galvanic">1.1 Electrochemical (galvanic) cell</h3>
+<div class="box def"><p>An <strong>electrochemical (galvanic or voltaic) cell</strong> converts the chemical energy of a <em>spontaneous</em> redox reaction into electrical energy. Oxidation and reduction occur in separate half-cells joined by a wire (electrons) and a salt bridge (ions).</p></div>
+
+<figure>
+<svg viewBox="0 0 720 350" role="img" aria-label="Daniell cell with zinc anode, copper cathode, salt bridge and voltmeter">
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f6b"/></marker></defs>
+<rect x="70" y="150" width="190" height="150" fill="#e6eef2" stroke="#555" stroke-width="2"/>
+<rect x="460" y="150" width="190" height="150" fill="#cde6f4" stroke="#555" stroke-width="2"/>
+<rect x="150" y="80" width="26" height="170" fill="#b8b8b8" stroke="#444"/>
+<rect x="540" y="80" width="26" height="170" fill="#c8793f" stroke="#444"/>
+<path d="M163,80 V40 H335 M385,40 H553 V80" fill="none" stroke="#333" stroke-width="2.5"/>
+<circle cx="360" cy="40" r="24" fill="#fff" stroke="#333" stroke-width="2"/><text x="360" y="47" text-anchor="middle" font-size="20" font-family="Georgia">V</text>
+<path d="M200,30 H300" stroke="#b3261e" stroke-width="2.5" marker-end="url(#ar1)" fill="none"/>
+<text x="250" y="20" text-anchor="middle" font-size="13" fill="#b3261e">e⁻ flow</text>
+<path d="M232,215 V112 H488 V215" fill="none" stroke="#9a9a9a" stroke-width="18" stroke-linejoin="round"/>
+<path d="M232,215 V112 H488 V215" fill="none" stroke="#f2eee2" stroke-width="12" stroke-linejoin="round"/>
+<text x="360" y="107" text-anchor="middle" font-size="13" fill="#444">salt bridge (KNO₃ / KCl in gel)</text>
+<text x="360" y="140" text-anchor="middle" font-size="11" fill="#1f6f6b">anions → anode half · cations → cathode half</text>
+<text x="163" y="272" text-anchor="middle" font-size="14" font-weight="700">Zn</text><text x="553" y="272" text-anchor="middle" font-size="14" font-weight="700">Cu</text>
+<text x="108" y="200" text-anchor="middle" font-size="12">ZnSO₄(aq)</text><text x="612" y="200" text-anchor="middle" font-size="12">CuSO₄(aq)</text>
+<text x="165" y="322" text-anchor="middle" font-size="13" font-weight="700">ANODE (−)  oxidation</text>
+<text x="165" y="340" text-anchor="middle" font-size="13">Zn → Zn²⁺ + 2e⁻</text>
+<text x="555" y="322" text-anchor="middle" font-size="13" font-weight="700">CATHODE (+)  reduction</text>
+<text x="555" y="340" text-anchor="middle" font-size="13">Cu²⁺ + 2e⁻ → Cu</text>
+</svg>
+<figcaption><strong>Daniell cell.</strong> Notice: electrons travel only through the wire; ions travel only through the solution and salt bridge. The salt bridge never carries electrons.</figcaption></figure>
+
+<h4>Why the bridge is needed</h4>
+<p>Zn²⁺ builds up on the left and Cu²⁺ is used up on the right. Without a way to restore neutrality, the left becomes positive, and that charge would stop further electrons leaving. The salt bridge supplies negative ions to the left and positive ions to the right, so the reaction can keep going.</p>
+
+<h4>Cell notation</h4>
+<div class="eq">Zn(s) | Zn²⁺(aq, 1 M) ‖ Cu²⁺(aq, 1 M) | Cu(s)</div>
+<p>Anode (oxidation) on the <strong>left</strong>, cathode (reduction) on the <strong>right</strong>, single bar = phase boundary, double bar = salt bridge.</p>
+
+<div class="box ex"><p><strong>Standard EMF of the Daniell cell.</strong> E°(Cu²⁺/Cu) = +0.34 V, E°(Zn²⁺/Zn) = −0.76 V (reduction potentials).</p>
+<p>E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> = 0.34 − (−0.76) = <strong>+1.10 V</strong>.</p>
+<p>Check: positive E° means spontaneous, which matches the observed Zn dissolving. Also sanity check that you used <em>reduction</em> potentials for both electrodes: the sign only flips through the subtraction.</p></div>
+
+<div class="box mis"><p><strong>“The anode is always negative.”</strong> Only in a galvanic cell. The correct rule is <em>anode = oxidation</em>. In a galvanic cell the anode ends up negative because it is releasing electrons; you will see in 1.3 that in an electrolytic cell the anode is positive.</p>
+<p><strong>“Electrons flow through the salt bridge.”</strong> No. Only ions do. Electrons in the wire and ions in the solution together close the circuit.</p></div>
+
+<p class="fwd">Next: the 1.10 V is the <em>maximum</em> push the reaction can give. How that depends on concentration is the Nernst equation, and how it links to free energy is the reason fuel-cell efficiency (Section 3) can be calculated.</p>
+
+<h3 id="m2-cells-nernst">1.2 Cell potential and the Nernst equation</h3>
+<p>Table values are for 1 M solutions. Real cells aren’t: as a battery discharges, concentrations change and the voltage drifts. We need the dependence on concentration, and a link to energy.</p>
+
+<h4>Link to free energy (derivation)</h4>
+<p>Moving charge <em>q</em> through a potential difference <em>E</em> does electrical work <em>qE</em>. For one mole of reaction transferring <em>n</em> moles of electrons, the charge is <em>nF</em> (F = 96 485 C mol⁻¹, the charge on one mole of electrons). The maximum non-expansion work a system can do at constant T, p equals −ΔG (recall from Module 1: Gibbs energy is the “available work”). So:</p>
+<div class="eq">ΔG = −nFE &nbsp;&nbsp;&nbsp;&nbsp; ΔG° = −nFE°</div>
+<p>Spontaneous ⇔ ΔG &lt; 0 ⇔ E &gt; 0.</p>
+
+<h4>Nernst equation</h4>
+<p>Start from ΔG = ΔG° + RT ln Q (Q = reaction quotient). Substituting ΔG = −nFE and ΔG° = −nFE° and dividing by −nF:</p>
+<div class="eq">E = E° − (RT / nF) ln Q &nbsp;&nbsp;→&nbsp;&nbsp; at 25 °C: &nbsp; E = E° − (0.0592 / n) log₁₀ Q</div>
+<p>For the Daniell cell, Q = [Zn²⁺]/[Cu²⁺] (solids don’t appear). At equilibrium E = 0 and Q = K, which is exactly what “a flat battery” is.</p>
+
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-label="Cell voltage versus log of ratio Zn2+ over Cu2+">
+<line x1="70" y1="20" x2="70" y2="205" stroke="#333" stroke-width="2"/><line x1="70" y1="205" x2="610" y2="205" stroke="#333" stroke-width="2"/>
+<line x1="70" y1="120" x2="610" y2="120" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="62" y="124" text-anchor="end" font-size="12">1.10</text><text x="62" y="209" text-anchor="end" font-size="12">0</text>
+<text x="30" y="110" font-size="13" transform="rotate(-90 30,110)" text-anchor="middle">E / V</text>
+<line x1="90" y1="35" x2="590" y2="205" stroke="#1f6f6b" stroke-width="3"/>
+<circle cx="340" cy="120" r="5" fill="#b3261e"/>
+<text x="350" y="112" font-size="12" fill="#b3261e">log Q = 0 → E = E°</text>
+<circle cx="590" cy="205" r="5" fill="#444"/><text x="580" y="190" text-anchor="end" font-size="12" fill="#444">E = 0 when Q = K (flat battery)</text>
+<text x="340" y="235" text-anchor="middle" font-size="13">log Q = log([Zn²⁺]/[Cu²⁺])  →  more product, lower voltage</text>
+<text x="100" y="75" font-size="12" fill="#1f6f6b">fresh cell, Q small</text>
+</svg>
+<figcaption>The line has slope −0.0592/<em>n</em> V per decade of Q. Every tenfold rise in the product/reactant ratio costs about 30 mV for the two-electron Daniell cell.</figcaption></figure>
+
+<div class="box ex"><p><strong>Daniell cell with [Zn²⁺] = 0.01 M and [Cu²⁺] = 1.0 M.</strong></p>
+<p>n = 2, Q = 0.01/1.0 = 0.01, log Q = −2.</p>
+<p>E = 1.10 − (0.0592/2)(−2) = 1.10 + 0.0592 = <strong>1.159 V</strong>.</p>
+<p>Check direction: product concentration is low, so Q &lt; 1 and the reaction is <em>more</em> driven than standard, so E should exceed 1.10. ✓.</p>
+<p><strong>Free energy at standard conditions:</strong> ΔG° = −2 × 96 485 × 1.10 = −212 267 J = <strong>−212.3 kJ mol⁻¹</strong>.</p></div>
+
+<div class="box ex"><p><strong>A different pair: Cu | Ag.</strong> Ag⁺/Ag = +0.80 V is more positive than Cu²⁺/Cu = +0.34 V, so Ag⁺ is reduced, Cu is oxidised: E° = 0.80 − 0.34 = 0.46 V. ΔG° = −2 × 96 485 × 0.46 = −88.8 kJ mol⁻¹.</p>
+<p>Notice: <em>don’t multiply the Ag potential by 2</em> when balancing the half-reactions. E° is an intensive quantity (a “push per charge”), unlike ΔG, which scales with n.</p></div>
+
+<div class="tbl"><table><tr><th>Half-reaction (reduction)</th><th>E° / V (25 °C)</th><th>Role as electrode</th></tr>
+<tr><td>Li⁺ + e⁻ → Li</td><td>−3.04</td><td>very strong reducing agent; basis of Li batteries</td></tr>
+<tr><td>Zn²⁺ + 2e⁻ → Zn</td><td>−0.76</td><td>anode in Daniell / dry cell</td></tr>
+<tr><td>Fe²⁺ + 2e⁻ → Fe</td><td>−0.44</td><td>corrodes before Cu</td></tr>
+<tr><td>2H⁺ + 2e⁻ → H₂</td><td>0.00</td><td>reference (SHE)</td></tr>
+<tr><td>Cu²⁺ + 2e⁻ → Cu</td><td>+0.34</td><td>cathode vs Zn</td></tr>
+<tr><td>Ag⁺ + e⁻ → Ag</td><td>+0.80</td><td>strong oxidiser</td></tr>
+<tr><td>O₂ + 4H⁺ + 4e⁻ → 2H₂O</td><td>+1.23</td><td>cathode of H₂–O₂ fuel cell (Section 3)</td></tr></table></div>
+
+<div class="box mis"><p><strong>“Bigger cell, bigger voltage.”</strong> E° depends on the chemistry, not the size. A huge Daniell cell is still 1.10 V; it just lasts longer (more capacity, see 2.2). To get more volts you connect cells in series.</p></div>
+
+<h3 id="m2-cells-electrolytic">1.3 Electrolytic cell</h3>
+<div class="box def"><p>An <strong>electrolytic cell</strong> uses electrical energy from an external source to drive a <em>non-spontaneous</em> redox reaction (E°<sub>cell</sub> &lt; 0, ΔG &gt; 0). It is a galvanic cell run backwards by force.</p></div>
+
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-label="Galvanic and electrolytic cells side by side">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<text x="190" y="22" text-anchor="middle" font-weight="700" font-size="15">GALVANIC (spontaneous)</text>
+<text x="570" y="22" text-anchor="middle" font-weight="700" font-size="15">ELECTROLYTIC (forced)</text>
+<g>
+<rect x="60" y="150" width="260" height="130" fill="#e6eef2" stroke="#555" stroke-width="2"/>
+<rect x="110" y="80" width="22" height="150" fill="#b8b8b8" stroke="#444"/><rect x="248" y="80" width="22" height="150" fill="#c8793f" stroke="#444"/>
+<path d="M121,80 V50 H160 M220,50 H259 V80" fill="none" stroke="#333" stroke-width="2.5"/>
+<rect x="160" y="34" width="60" height="32" fill="#fff" stroke="#333" stroke-width="2"/><text x="190" y="55" text-anchor="middle" font-size="13">load</text>
+<path d="M126,38 H156" stroke="#b3261e" stroke-width="2.5" marker-end="url(#ar3)" fill="none"/>
+<text x="121" y="248" text-anchor="middle" font-size="12" font-weight="700">anode (−)</text><text x="259" y="248" text-anchor="middle" font-size="12" font-weight="700">cathode (+)</text>
+<text x="190" y="300" text-anchor="middle" font-size="12">cell <tspan font-weight="700">produces</tspan> current</text>
+<text x="190" y="316" text-anchor="middle" font-size="12">ΔG &lt; 0, E &gt; 0</text>
+</g>
+<g transform="translate(380,0)">
+<rect x="60" y="150" width="260" height="130" fill="#f3eadb" stroke="#555" stroke-width="2"/>
+<rect x="110" y="80" width="22" height="150" fill="#b8b8b8" stroke="#444"/><rect x="248" y="80" width="22" height="150" fill="#b8b8b8" stroke="#444"/>
+<path d="M121,80 V50 H150 M230,50 H259 V80" fill="none" stroke="#333" stroke-width="2.5"/>
+<rect x="150" y="34" width="80" height="32" fill="#fff" stroke="#333" stroke-width="2"/><text x="170" y="55" text-anchor="middle" font-size="15" font-weight="700">+</text><text x="190" y="55" text-anchor="middle" font-size="11">DC</text><text x="212" y="55" text-anchor="middle" font-size="15" font-weight="700">−</text>
+<path d="M126,38 H146" stroke="#b3261e" stroke-width="2.5" marker-end="url(#ar3)" fill="none"/>
+<text x="121" y="248" text-anchor="middle" font-size="12" font-weight="700">anode (+)</text><text x="259" y="248" text-anchor="middle" font-size="12" font-weight="700">cathode (−)</text>
+<text x="190" y="300" text-anchor="middle" font-size="12">cell <tspan font-weight="700">consumes</tspan> current</text>
+<text x="190" y="316" text-anchor="middle" font-size="12">ΔG &gt; 0, E<tspan font-size="9" dy="3">cell</tspan><tspan dy="-3"> &lt; 0</tspan></text>
+</g>
+</svg>
+<figcaption>Look at the red arrows. In <em>both</em> cells electrons leave the anode through the wire. What flips is the sign of the electrodes: the source pulls electrons from the anode (making it +) and pushes them onto the cathode (making it −).</figcaption></figure>
+
+<div class="tbl"><table>
+<tr><th></th><th>Galvanic</th><th>Electrolytic</th></tr>
+<tr><td>Energy change</td><td>chemical → electrical</td><td>electrical → chemical</td></tr>
+<tr><td>Reaction</td><td>spontaneous (ΔG &lt; 0)</td><td>non-spontaneous (ΔG &gt; 0)</td></tr>
+<tr><td>Anode</td><td>oxidation, negative</td><td>oxidation, positive</td></tr>
+<tr><td>Cathode</td><td>reduction, positive</td><td>reduction, negative</td></tr>
+<tr><td>Setup</td><td>two half-cells + salt bridge</td><td>usually one vessel</td></tr>
+<tr><td>Example</td><td>Daniell cell, batteries discharging</td><td>electroplating, electrolysis of water, <em>batteries charging</em></td></tr></table></div>
+
+<div class="box ex"><p><strong>Faraday’s law: copper plating.</strong> A current of 2.00 A passes for 965 s through CuSO₄(aq) between inert electrodes. Mass of Cu deposited at the cathode?</p>
+<p>Q = It = 2.00 × 965 = 1930 C. Moles of e⁻ = 1930 / 96 485 = 0.0200 mol.</p>
+<p>Cu²⁺ + 2e⁻ → Cu, so mol Cu = 0.0200/2 = 0.0100 mol. Mass = 0.0100 × 63.55 = <strong>0.636 g</strong>.</p></div>
+
+<div class="box mis"><p><strong>“A rechargeable battery is galvanic.”</strong> Half true. It is galvanic when <em>discharging</em> and electrolytic when <em>charging</em>. This is why in a Li-ion cell (Section 2.3) the physical electrode called “anode” is the one that switches role depending on direction, and why textbooks fix the names by the discharge direction.</p></div>
+
+<h3 id="m2-cells-electrodes">1.4 Electrode materials, with semiconductor examples</h3>
+<p>An electrode is not just “a bit of metal”. It must conduct electrons, survive its electrolyte, and (often) take part in the reaction. What it is made of changes the voltage, the lifetime and the cost.</p>
+<div class="box def"><p><strong>What a good electrode needs:</strong> (1) high electronic conductivity, (2) chemical stability in the electrolyte, (3) a reversible, fast reaction (for rechargeable use), (4) mechanical stability while ions enter and leave, (5) low cost and non-toxic.</p></div>
+<div class="tbl"><table>
+<tr><th>Type</th><th>Examples</th><th>Role / why it is used</th></tr>
+<tr><td>Active metal</td><td>Zn, Li, Pb</td><td>The electrode <em>is</em> the reactant (dissolves or plates)</td></tr>
+<tr><td>Inert metal</td><td>Pt, Au</td><td>Only carries electrons; catalyses H₂ and O₂ reactions (fuel cells)</td></tr>
+<tr><td>Carbon</td><td>graphite, carbon black</td><td>Conductive, cheap; graphite hosts Li⁺ in Li-ion anodes (2.3)</td></tr>
+<tr><td>Metal-oxide semiconductor</td><td>LiCoO₂, LiFePO₄ (cathodes); TiO₂ (DSSC, PEC)</td><td>Allow ions in/out of the lattice (intercalation); TiO₂ absorbs UV and carries photo-electrons</td></tr>
+<tr><td>Elemental semiconductor</td><td>Si (solar cell; Si/graphite composite anodes)</td><td>Band gap lets it absorb light and separate charge (4.1)</td></tr></table></div>
+<p><strong>Why a semiconductor can be an electrode.</strong> A semiconductor has an electronic band gap but still conducts when carriers are present (from doping, light or heat). Doping Si with P or B, or letting a metal oxide hold mixed-valence ions (Co³⁺/Co⁴⁺ in LiCoO₂), gives enough conductivity for current while the material keeps useful chemical or optical properties. Intrinsic vs extrinsic semiconductors are developed in Module 3.</p>
+<div class="box try"><p>Which electrode is the anode and which the cathode in a Zn | Ag cell (E°Ag⁺/Ag = +0.80 V)? Compute E° and ΔG°. <em>(Answer: Zn anode, Ag cathode, E° = 0.80 − (−0.76) = 1.56 V, ΔG° = −2 × 96 485 × 1.56 = −301 kJ mol⁻¹.)</em></p></div>
+
+<hr>
+<p class="fwd"><span class="pill">extra</span> The next six subsections are beyond the one-line syllabus wording but sit directly under “electrochemical cells”. They are what a textbook chapter on this topic would add, and they explain where the numbers in 1.1–1.4 come from.</p>
+
+<h3 id="m2-cells-refs">1.5 Electrode potential, the SHE and reference electrodes <span class="pill">extra</span></h3>
+<p>In 1.1 we quietly used “E° = +0.34 V for Cu²⁺/Cu”. But a voltage is always a <em>difference</em> between two points; a single electrode has no measurable potential on its own. The way out is to agree on one electrode as the zero of the scale and measure everything against it.</p>
+<div class="box def"><p><strong>Standard hydrogen electrode (SHE):</strong> a platinised-platinum foil dipping in 1 M H⁺ (strictly unit activity) with H₂ gas bubbled over it at 1 bar, 25 °C. By international agreement E°(H⁺/H₂) = 0.000 V at all temperatures. The <strong>standard electrode (reduction) potential</strong> of any other half-cell is the EMF of a cell in which that half-cell is the right-hand electrode and the SHE is the left, with all species at unit activity.</p></div>
+<figure>
+<svg viewBox="0 0 640 310" role="img" aria-label="Standard hydrogen electrode">
+<defs><marker id="c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect x="160" y="150" width="320" height="130" fill="#e6eef2" stroke="#555" stroke-width="2"/>
+<rect x="290" y="40" width="60" height="190" fill="none" stroke="#555" stroke-width="2"/>
+<rect x="291" y="130" width="58" height="100" fill="#e6eef2" opacity=".0"/>
+<rect x="305" y="190" width="30" height="40" fill="#8a8a8a" stroke="#333"/><text x="320" y="215" text-anchor="middle" font-size="11" fill="#fff">Pt</text>
+<path d="M320,190 V20" stroke="#333" stroke-width="2.5"/><text x="332" y="24" font-size="12">to external circuit</text>
+<path d="M60,100 H285" stroke="#333" stroke-width="3" marker-end="url(#c1)" fill="none"/><text x="70" y="90" font-size="13" font-weight="700">H₂ gas, 1 bar</text>
+<g fill="#fff" stroke="#666"><circle cx="310" cy="170" r="5"/><circle cx="330" cy="150" r="4"/><circle cx="318" cy="130" r="4"/><circle cx="335" cy="110" r="5"/></g>
+<text x="362" y="205" font-size="12">1 M H⁺(aq)</text><text x="362" y="221" font-size="12">(e.g. 1 M HCl)</text>
+<text x="400" y="110" font-size="13" font-weight="700">2H⁺ + 2e⁻ ⇌ H₂</text><text x="400" y="128" font-size="13">E° ≡ 0.000 V</text>
+<text x="320" y="300" text-anchor="middle" font-size="13">Every tabulated E° is measured against this electrode.</text>
+</svg>
+<figcaption>The Pt is chemically inert: it only supplies a surface where H₂ and H⁺ can swap electrons. The gas, not the metal, is the “electrode material”.</figcaption></figure>
+<h4>Why a reference electrode in practice</h4>
+<p>The SHE is awkward (flammable gas, platinum, exact acidity). Labs use convenient secondary references whose potentials versus SHE are known and stable:</p>
+<div class="tbl"><table><tr><th>Reference electrode</th><th>Half-reaction</th><th>E vs SHE (25 °C)</th><th>Note</th></tr>
+<tr><td>Saturated calomel (SCE)</td><td>Hg₂Cl₂ + 2e⁻ ⇌ 2Hg + 2Cl⁻</td><td>+0.244 V</td><td>sat. KCl; mercury, being phased out</td></tr>
+<tr><td>Silver/silver chloride</td><td>AgCl + e⁻ ⇌ Ag + Cl⁻</td><td>+0.197 V (sat. KCl)</td><td>most common; non-toxic</td></tr></table></div>
+<div class="box ex"><p><strong>Converting scales.</strong> A potentiostat reads E = −0.50 V versus Ag/AgCl (sat. KCl). Versus SHE: E = −0.50 + 0.197 = <strong>−0.303 V</strong>. The rule is simply E(vs SHE) = E(measured) + E(reference vs SHE). Note that the <em>same</em> electrode would read a different number against a different reference electrode, so you must always quote the reference used.</p>
+<p><strong>The SHE at non-standard pH.</strong> For 2H⁺ + 2e⁻ ⇌ H₂ (p<sub>H₂</sub> = 1 bar), the Nernst equation gives E = 0 − (0.0592/2) log(1/[H⁺]²) = −0.0592 pH. At pH 4: E = <strong>−0.237 V</strong>. This is why “reduction potentials” of H⁺-involving half-reactions shift 59 mV per pH unit, which matters for the water-splitting levels in 4.2.</p></div>
+<div class="box mis"><p><strong>“E° = 0 for H⁺/H₂ because hydrogen has no tendency to react.”</strong> No; it is zero purely because we <em>chose</em> it as the origin, like sea level for altitude. All other values are relative to it, and a different choice (say Ag/AgCl) would shift every number by the same constant, leaving every cell EMF unchanged.</p></div>
+
+<h3 id="m2-cells-types">1.6 Types of electrodes and the electrochemical series <span class="pill">extra</span></h3>
+<p>The word “electrode” covers several quite different constructions. Knowing which type you are looking at tells you immediately how to write its Nernst equation.</p>
+<div class="tbl"><table><tr><th>Type</th><th>Construction</th><th>Example / half-reaction</th><th>Nernst form</th></tr>
+<tr><td>Metal–metal ion</td><td>metal in its own ion solution</td><td>Zn²⁺/Zn : Zn²⁺ + 2e⁻ → Zn</td><td>E = E° + (0.0592/2) log[Zn²⁺]</td></tr>
+<tr><td>Gas</td><td>inert metal + gas + ion</td><td>H⁺/H₂/Pt ; Cl₂/Cl⁻/Pt</td><td>E = E° + (0.0592/2) log([H⁺]²/p<sub>H₂</sub>)</td></tr>
+<tr><td>Redox</td><td>inert metal in a solution with two oxidation states</td><td>Pt in Fe³⁺/Fe²⁺ : Fe³⁺ + e⁻ → Fe²⁺</td><td>E = E° + 0.0592 log([Fe³⁺]/[Fe²⁺])</td></tr>
+<tr><td>Metal–insoluble salt</td><td>metal coated with its sparingly soluble salt in a solution of the anion</td><td>Ag/AgCl/Cl⁻ ; calomel</td><td>E = E° − 0.0592 log[Cl⁻]</td></tr>
+<tr><td>Ion-selective (membrane)</td><td>membrane that only one ion crosses</td><td>glass electrode (pH)</td><td>E = const + 0.0592 log a(H⁺) = const − 0.0592 pH</td></tr></table></div>
+<p>The <strong>glass electrode</strong> is the one you meet in every pH meter; its potential changes by 59 mV per pH unit at 25 °C, which is the same slope as the SHE shift above. It is also the working principle of the pH probe in the monitoring projects you may build later.</p>
+<h4>The electrochemical series</h4>
+<p>Arrange all half-reactions by E° and you get the <strong>electrochemical series</strong>.</p>
+<figure>
+<svg viewBox="0 0 700 360" role="img" aria-label="Electrochemical series ladder with reducing and oxidising strength">
+<defs><marker id="c2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f6b"/></marker></defs>
+<line x1="230" y1="20" x2="230" y2="340" stroke="#333" stroke-width="2"/>
+<g font-size="13">
+<line x1="222" y1="30" x2="238" y2="30" stroke="#333"/><text x="248" y="34">F₂ / F⁻ &nbsp; +2.87 V</text>
+<line x1="222" y1="62" x2="238" y2="62" stroke="#333"/><text x="248" y="66">O₂ / H₂O &nbsp; +1.23 V</text>
+<line x1="222" y1="88" x2="238" y2="88" stroke="#333"/><text x="248" y="92">Ag⁺ / Ag &nbsp; +0.80 V</text>
+<line x1="222" y1="108" x2="238" y2="108" stroke="#333"/><text x="248" y="112">Cu²⁺ / Cu &nbsp; +0.34 V</text>
+<line x1="222" y1="140" x2="238" y2="140" stroke="#333"/><text x="248" y="144" font-weight="700">H⁺ / H₂ &nbsp; 0.00 V (reference)</text>
+<line x1="222" y1="172" x2="238" y2="172" stroke="#333"/><text x="248" y="176">Fe²⁺ / Fe &nbsp; −0.44 V</text>
+<line x1="222" y1="196" x2="238" y2="196" stroke="#333"/><text x="248" y="200">Zn²⁺ / Zn &nbsp; −0.76 V</text>
+<line x1="222" y1="238" x2="238" y2="238" stroke="#333"/><text x="248" y="242">Al³⁺ / Al &nbsp; −1.66 V</text>
+<line x1="222" y1="268" x2="238" y2="268" stroke="#333"/><text x="248" y="272">Mg²⁺ / Mg &nbsp; −2.37 V</text>
+<line x1="222" y1="312" x2="238" y2="312" stroke="#333"/><text x="248" y="316">Li⁺ / Li &nbsp; −3.04 V</text>
+</g>
+<text x="20" y="40" font-size="13" fill="#1f6f6b" font-weight="700">Oxidised forms get</text><text x="20" y="58" font-size="13" fill="#1f6f6b" font-weight="700">STRONGER oxidisers ↑</text>
+<text x="20" y="315" font-size="13" fill="#a0402f" font-weight="700">Metals get STRONGER</text><text x="20" y="333" font-size="13" fill="#a0402f" font-weight="700">reducing agents ↓</text>
+<path d="M130,300 V80" stroke="#1f6f6b" stroke-width="2.5" marker-end="url(#c2)" fill="none"/>
+<text x="660" y="226" font-size="12" fill="#555" text-anchor="end">Metals below the H₂ line (E° &lt; 0)</text><text x="660" y="242" font-size="12" fill="#555" text-anchor="end">displace H₂ from dilute acid</text>
+</svg>
+<figcaption>Rules the series gives you: (1) the metal in a lower entry (more negative E°) reduces the ion of any higher entry, so it displaces that metal from solution; (2) metals with E° &lt; 0 dissolve in dilute acid releasing H₂, those with E° &gt; 0 (Cu, Ag, Au) don’t; (3) in any galvanic cell the electrode lower in the series is the anode.</figcaption></figure>
+<div class="box ex"><p><strong>Will zinc displace copper from CuSO₄?</strong> Zn + Cu²⁺ → Zn²⁺ + Cu has E° = 0.34 − (−0.76) = +1.10 V &gt; 0: yes, spontaneous (this is the uncontrolled version of the Daniell cell). <strong>Will copper displace zinc?</strong> Reverse reaction has E° = −1.10 V: no.</p>
+<p><strong>Will Cu dissolve in 1 M HCl?</strong> Cu + 2H⁺ → Cu²⁺ + H₂: E° = 0 − 0.34 = −0.34 V: no. (It does dissolve in nitric acid, because there the oxidiser is NO₃⁻, not H⁺.)</p></div>
+<div class="box mis"><p><strong>“A more negative E° means the metal is more easily <em>reduced</em>.”</strong> The opposite: E° is a <em>reduction</em> potential, so a more negative value means the ion is <em>harder</em> to reduce and the metal is <em>easier to oxidise</em> (stronger reducing agent). Li⁺ is almost impossible to reduce; Li metal gives up its electron eagerly, which is exactly why it makes a high-voltage anode.</p></div>
+
+<h3 id="m2-cells-conc">1.7 Concentration cells <span class="pill">extra</span></h3>
+<p>Can a cell run with <em>identical</em> electrodes? Yes, if the solutions differ. The system simply wants to equalise its concentrations, and it can do that electrochemically.</p>
+<div class="box def"><p>A <strong>concentration cell</strong> has the same electrode material and the same ion on both sides, but at different concentrations. Since E°<sub>cell</sub> = 0, the whole EMF comes from the Nernst term. The more dilute side is the anode (it makes more ions), the more concentrated side is the cathode (it uses ions up), until both sides are equal and E = 0.</p></div>
+<div class="eq">Cu | Cu²⁺(c₁ = 0.01 M) ‖ Cu²⁺(c₂ = 1.0 M) | Cu &nbsp;&nbsp; E = (0.0592/n) log(c<sub>cathode</sub>/c<sub>anode</sub>)</div>
+<div class="box ex"><p><strong>Compute.</strong> n = 2, c<sub>cathode</sub> = 1.0, c<sub>anode</sub> = 0.01. E = (0.0592/2) × log(1.0/0.01) = 0.0296 × 2 = <strong>0.0592 V</strong> ≈ 59 mV.</p>
+<p>Check direction: the Cu at 0.01 M side oxidises (Cu → Cu²⁺ + 2e⁻, raising its concentration), while Cu²⁺ deposits on the 1 M side (lowering it): both sides move toward equal concentration ✓. At equal concentrations, E = 0.</p></div>
+<p>Concentration cells are the working principle of many sensors (including the pH glass electrode viewed as a concentration cell across a membrane) and of the “oxygen concentration” cells that drive some forms of corrosion (1.10).</p>
+<div class="box mis"><p><strong>“A cell with E° = 0 can’t do work.”</strong> It can: E° only tells you the voltage at standard (equal-concentration) conditions. Away from them, Q ≠ 1 and E ≠ 0. The energy comes from <em>mixing entropy</em>, which is the same reason a dissolved sugar cube spreads out.</p></div>
+
+<h3 id="m2-cells-thermo">1.8 Thermodynamics from EMF: ΔS, ΔH and K <span class="pill">extra</span></h3>
+<p>The experiment “Thermodynamic functions from EMF measurements: Zn–Cu system” in your lab list is this subsection in practice. An EMF measurement gives you a window into all the thermodynamic quantities of the cell reaction, not just ΔG.</p>
+<h4>Derivation</h4>
+<p>From Module 1: (∂ΔG/∂T)<sub>p</sub> = −ΔS. With ΔG = −nFE this becomes −nF(∂E/∂T)<sub>p</sub> = −ΔS, so</p>
+<div class="eq">ΔS = nF (∂E/∂T)<sub>p</sub> &nbsp;&nbsp; ΔH = ΔG + TΔS = −nFE + nFT(∂E/∂T)<sub>p</sub> &nbsp;&nbsp; log K = nE° / 0.0592 (25 °C)</div>
+<p>The last relation comes from setting E = 0 and Q = K in the Nernst equation. The temperature coefficient (∂E/∂T) is the slope of an E-vs-T graph you measure by warming the cell in a thermostat.</p>
+<div class="box ex"><p><strong>Illustrative data.</strong> For a cell with n = 2, E = 1.100 V at 298 K and a measured slope (∂E/∂T) = −4.0 × 10⁻⁴ V K⁻¹ (illustrative value, not a measured Daniell figure):</p>
+<p>ΔG = −2 × 96 485 × 1.100 = −212.3 kJ mol⁻¹</p>
+<p>ΔS = 2 × 96 485 × (−4.0 × 10⁻⁴) = <strong>−77.2 J K⁻¹ mol⁻¹</strong></p>
+<p>ΔH = ΔG + TΔS = −212.3 + 298 × (−0.0772) = <strong>−235.3 kJ mol⁻¹</strong></p>
+<p>Interpretation: |ΔH| &gt; |ΔG|, so the cell must release 23.0 kJ per mole of reaction as heat (T|ΔS|) even when run reversibly. The electricity is only the ΔG part.</p>
+<p><strong>Equilibrium constant</strong> (using E° = 1.10 V): log K = 2 × 1.10 / 0.0592 = 37.16, so K = <strong>1.5 × 10³⁷</strong>. This is the Zn + Cu²⁺ → Zn²⁺ + Cu equilibrium: it lies completely to the right, which is why zinc displaces copper “to completion”.</p></div>
+<div class="box mis"><p><strong>“Electrical work = ΔH.”</strong> It is ΔG (that is the whole point of using ΔG = −nFE). The difference TΔS is heat exchanged with the surroundings. A cell with ΔS &gt; 0 can even absorb heat and deliver <em>more</em> electrical energy than |ΔH| (some fuel cells at high T approach this); one with ΔS &lt; 0 warms up.</p></div>
+<p class="fwd">Section 3.1 uses exactly this ΔG/ΔH ratio for the maximum fuel-cell efficiency, and 3.4 shows how it changes at SOFC temperatures.</p>
+
+<h3 id="m2-cells-faraday">1.9 Faraday’s laws and applications of electrolysis <span class="pill">extra</span></h3>
+<div class="box def"><p><strong>Faraday’s first law:</strong> the mass of substance liberated at an electrode is proportional to the charge passed, m ∝ Q. <strong>Second law:</strong> for the same charge, masses of different substances liberated are proportional to their equivalent weights (M/z). Combined:</p>
+<div class="eq">m = (Q / F) × (M / z) = (I t M) / (z F)</div></div>
+<p>Here z is the number of electrons per ion (Cu²⁺: 2; Al³⁺: 3; Ag⁺: 1). We used this in 1.3 without naming it.</p>
+<div class="box ex"><p><strong>Same charge, different metals.</strong> Pass 9650 C (0.1 F) through three cells in series, containing AgNO₃, CuSO₄ and a molten Al³⁺ salt (assume 100 % current efficiency).</p>
+<p>Ag: 0.1 × 107.87/1 = <strong>10.79 g</strong>; Cu: 0.1 × 63.55/2 = <strong>3.18 g</strong>; Al: 0.1 × 26.98/3 = <strong>0.90 g</strong>.</p>
+<p>The check on the second law: the ratio 10.79 : 3.18 : 0.90 = 107.87 : 31.78 : 8.99, i.e. proportional to the equivalent weights ✓.</p>
+<p><strong>Current efficiency.</strong> If only 3.00 g of Cu actually plates in the experiment above, the current efficiency is 3.00/3.18 = <strong>94 %</strong> (the rest of the charge went into side reactions such as H₂ evolution).</p></div>
+<h4>Applications you should be able to explain</h4>
+<ul>
+<li><strong>Electroplating</strong>: the object to be plated is the <em>cathode</em>; the plating metal is the anode (dissolving to replenish ions); electrolyte contains the metal ion. Example: nickel or chromium on steel for corrosion resistance, silver on cutlery.</li>
+<li><strong>Electrolysis of water</strong>: 2H₂O → 2H₂ + O₂ requires at least 1.23 V thermodynamically; in practice about 1.8 V because of overpotential, so each kg of H₂ costs roughly 2 × 96 485 × 1.8 / 2.016 g⁻¹ ≈ 172 MJ ≈ <strong>48 kWh</strong>. This is the “hydrogen from electricity” step that 3.6 returns to.</li>
+<li><strong>Electrorefining of copper</strong>: impure Cu anode dissolves, pure Cu plates on the cathode; less noble impurities (Fe, Zn) stay in solution, more noble ones (Ag, Au) fall off as “anode mud”. The series in 1.6 tells you which is which.</li>
+<li><strong>Charging a battery</strong> is the same as electrolysis (1.3).</li>
+</ul>
+<div class="box mis"><p><strong>“Electroplating uses a salt bridge.”</strong> It doesn’t: it is a single-compartment electrolytic cell. And remember the polarity trap: the object being plated is the <em>cathode</em> even though it is connected to the <em>negative</em> terminal of the supply, which matches the electrolytic column of the 1.3 table.</p></div>
+
+<h3 id="m2-cells-corrosion">1.10 Corrosion as a galvanic cell <span class="pill">extra</span></h3>
+<p>Corrosion is an electrochemical cell you did not intend to build. A piece of iron with a water droplet on it spontaneously forms little anode and cathode regions.</p>
+<div class="box def"><p><strong>Electrochemical corrosion of iron:</strong> anodic sites: Fe → Fe²⁺ + 2e⁻; cathodic sites (neutral/alkaline, with oxygen): O₂ + 2H₂O + 4e⁻ → 4OH⁻. Fe²⁺ and OH⁻ combine to Fe(OH)₂, which is further oxidised by air to hydrated Fe₂O₃ (rust). The iron itself is the wire; the water film is the electrolyte.</p></div>
+<ul>
+<li><strong>Differential aeration</strong> is a concentration cell (1.7): oxygen-poor regions (under a deposit, inside a crevice) become anodes and corrode, while oxygen-rich regions are cathodes.</li>
+<li><strong>Sacrificial anode (cathodic protection):</strong> connect iron to a more active metal (Zn, Mg, Al). Looking at the series, Zn is lower than Fe, so Zn becomes the anode and dissolves while iron is protected. Used for ship hulls, buried pipelines, and in galvanising.</li>
+<li><strong>Coatings:</strong> tin (more noble than Fe) protects only while intact; once scratched, iron becomes the anode and rusts faster. Zinc coating (galvanising) keeps protecting even when scratched.</li>
+</ul>
+<div class="box ex"><p><strong>Is the pair safe?</strong> Fe (−0.44 V) in contact with Cu (+0.34 V) in a wet joint: the cell E = 0.34 − (−0.44) = 0.78 V, Fe is the anode → iron corrodes <em>faster</em> than if it stood alone. With Zn (−0.76 V): E = −0.44 − (−0.76) = 0.32 V, Zn is the anode → iron is protected.</p></div>
+<div class="box mis"><p><strong>“Galvanised iron is protected because zinc doesn’t corrode.”</strong> Zinc corrodes <em>in place of</em> iron. Protection comes from zinc being the more active metal, not from it being inert; once the zinc is used up the protection ends.</p></div>

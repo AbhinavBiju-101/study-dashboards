@@ -1,0 +1,61 @@
+<svg class="fig" viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-fold cross-validation: each fifth of the data takes one turn as the validation set" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="kfold-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="kfold-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="780" height="250" fill="#fbf8f1"/>
+<text x="70.00" y="58.00" font-size="12" text-anchor="end" fill="#1d2433" font-weight="normal">round 1</text>
+<rect x="90.00" y="40.00" width="114.00" height="28.00" rx="4" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="147.00" y="59.00" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="bold">validate</text>
+<rect x="210.00" y="40.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="267.00" y="59.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="330.00" y="40.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="387.00" y="59.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="450.00" y="40.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="507.00" y="59.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="570.00" y="40.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="627.00" y="59.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<text x="70.00" y="94.00" font-size="12" text-anchor="end" fill="#1d2433" font-weight="normal">round 2</text>
+<rect x="90.00" y="76.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="147.00" y="95.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="210.00" y="76.00" width="114.00" height="28.00" rx="4" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="267.00" y="95.00" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="bold">validate</text>
+<rect x="330.00" y="76.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="387.00" y="95.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="450.00" y="76.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="507.00" y="95.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="570.00" y="76.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="627.00" y="95.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<text x="70.00" y="130.00" font-size="12" text-anchor="end" fill="#1d2433" font-weight="normal">round 3</text>
+<rect x="90.00" y="112.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="147.00" y="131.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="210.00" y="112.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="267.00" y="131.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="330.00" y="112.00" width="114.00" height="28.00" rx="4" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="387.00" y="131.00" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="bold">validate</text>
+<rect x="450.00" y="112.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="507.00" y="131.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="570.00" y="112.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="627.00" y="131.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<text x="70.00" y="166.00" font-size="12" text-anchor="end" fill="#1d2433" font-weight="normal">round 4</text>
+<rect x="90.00" y="148.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="147.00" y="167.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="210.00" y="148.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="267.00" y="167.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="330.00" y="148.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="387.00" y="167.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="450.00" y="148.00" width="114.00" height="28.00" rx="4" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="507.00" y="167.00" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="bold">validate</text>
+<rect x="570.00" y="148.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="627.00" y="167.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<text x="70.00" y="202.00" font-size="12" text-anchor="end" fill="#1d2433" font-weight="normal">round 5</text>
+<rect x="90.00" y="184.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="147.00" y="203.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="210.00" y="184.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="267.00" y="203.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="330.00" y="184.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="387.00" y="203.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="450.00" y="184.00" width="114.00" height="28.00" rx="4" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="507.00" y="203.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="normal">train</text>
+<rect x="570.00" y="184.00" width="114.00" height="28.00" rx="4" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="627.00" y="203.00" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="bold">validate</text>
+<text x="390.00" y="24.00" font-size="13" text-anchor="middle" fill="#1d2433" font-weight="bold">data split into 5 folds</text>
+<text x="390.00" y="238.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">CV error = average of the five validation errors; every observation is predicted once by a model that never saw it.</text>
+</svg>

@@ -1,0 +1,96 @@
+<h2 id="m3-magnetic">2. Magnetic materials</h2>
+<p class="lead">Every material responds to a magnetic field, but in five very different ways, from slightly repelled (water) to violently attracted (iron). The cause is always the same: electrons are tiny magnets (through their spin and their orbital motion), and what matters is whether those tiny magnets <em>cancel</em>, <em>line up when asked</em>, or <em>line up by themselves</em>.</p>
+
+<h3 id="m3-magnetic-basics">2.1 Magnetic quantities and the origin of magnetism <span class="pill">extra</span></h3>
+<ul>
+<li><strong>H</strong> (A m⁻¹): the applied magnetising field. <strong>M</strong> (A m⁻¹): magnetisation, the magnetic moment per unit volume the material acquires. <strong>B</strong> (tesla): the resulting flux density, B = μ₀(H + M), with μ₀ = 4π × 10⁻⁷ H m⁻¹.</li>
+<li><strong>Susceptibility</strong> χ = M/H (dimensionless): how strongly the material magnetises. <strong>Relative permeability</strong> μ<sub>r</sub> = 1 + χ, so B = μ₀μ<sub>r</sub>H.</li></ul>
+<h4>Where does the moment come from?</h4>
+<p>An electron has an intrinsic magnetic moment from its <strong>spin</strong> and a smaller one from its <strong>orbital motion</strong>. The natural unit is the <strong>Bohr magneton</strong> μ<sub>B</sub> = eħ/2m<sub>e</sub> = 9.27 × 10⁻²⁴ J T⁻¹. Two electrons in the same orbital have opposite spins, so their moments cancel. Net moment therefore comes from <strong>unpaired electrons</strong>. For a species with n unpaired electrons, the spin-only estimate is</p>
+<div class="eq">μ<sub>s</sub> = √(n(n + 2)) μ<sub>B</sub></div>
+<div class="tbl"><table><tr><th>Species</th><th>d-electrons</th><th>unpaired n</th><th>μ<sub>s</sub> (μ<sub>B</sub>)</th><th>Behaviour</th></tr>
+<tr><td>Zn²⁺</td><td>d¹⁰</td><td>0</td><td>0</td><td>diamagnetic</td></tr>
+<tr><td>Cu²⁺</td><td>d⁹</td><td>1</td><td>√3 = 1.73</td><td>paramagnetic</td></tr>
+<tr><td>Ni²⁺</td><td>d⁸</td><td>2</td><td>√8 = 2.83</td><td>paramagnetic</td></tr>
+<tr><td>Co²⁺ (high spin)</td><td>d⁷</td><td>3</td><td>√15 = 3.87</td><td>paramagnetic</td></tr>
+<tr><td>Fe²⁺ (high spin)</td><td>d⁶</td><td>4</td><td>√24 = 4.90</td><td>paramagnetic</td></tr>
+<tr><td>Fe³⁺, Mn²⁺</td><td>d⁵</td><td>5</td><td>√35 = 5.92</td><td>paramagnetic</td></tr></table></div>
+<div class="box ex"><p>A complex has measured μ = 3.8 μ<sub>B</sub>. Solve n(n+2) = 3.8² = 14.4: n = 3 gives 15 ✓ (3.87). So it has <strong>3 unpaired electrons</strong>, consistent with high-spin Co²⁺. Magnetic measurements are therefore a direct count of unpaired electrons. The same logic with molecular orbitals (Module 5) explains why O₂, with two unpaired electrons in its π* orbitals, is paramagnetic: liquid oxygen sticks to a magnet.</p></div>
+<div class="box mis"><p><strong>“Only metals can be magnetic.”</strong> Oxygen gas, Fe³⁺ salts, Fe₃O₄ (an oxide) and organic radicals are all magnetic; what you need is unpaired electrons, not metallic bonding. <strong>“Magnetism and electricity are unrelated.”</strong> A moving charge makes a field: the spin and orbit moments <em>are</em> tiny current loops.</p></div>
+
+<h3 id="m3-magnetic-types">2.2 Dia-, para-, ferro- and anti-ferromagnetism</h3>
+<figure>
+<svg viewBox="0 0 720 270" role="img" aria-label="Spin arrangements in diamagnetic, paramagnetic, ferromagnetic, antiferromagnetic and ferrimagnetic materials">
+<defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d2a2f"/></marker></defs>
+<g font-size="13" text-anchor="middle" font-weight="700"><text x="70" y="20">Diamagnetic</text><text x="215" y="20">Paramagnetic</text><text x="360" y="20">Ferromagnetic</text><text x="505" y="20">Antiferromagnetic</text><text x="650" y="20">Ferrimagnetic</text></g>
+<g stroke="#1d2a2f" stroke-width="2.5" fill="none">
+<path d="M45,70 V45" marker-end="url(#m1)"/><path d="M60,45 V70" marker-end="url(#m1)"/><path d="M85,70 V45" marker-end="url(#m1)"/><path d="M100,45 V70" marker-end="url(#m1)"/><path d="M45,110 V85" marker-end="url(#m1)"/><path d="M60,85 V110" marker-end="url(#m1)"/><path d="M85,110 V85" marker-end="url(#m1)"/><path d="M100,85 V110" marker-end="url(#m1)"/>
+<path d="M170,60 L190,50" marker-end="url(#m1)"/><path d="M230,60 L240,80" marker-end="url(#m1)"/><path d="M180,110 L165,125" marker-end="url(#m1)"/><path d="M240,120 L255,105" marker-end="url(#m1)"/><path d="M185,160 L205,168" marker-end="url(#m1)"/><path d="M235,170 L225,155" marker-end="url(#m1)"/>
+<path d="M320,60 V40" marker-end="url(#m1)"/><path d="M360,60 V40" marker-end="url(#m1)"/><path d="M400,60 V40" marker-end="url(#m1)"/><path d="M320,110 V90" marker-end="url(#m1)"/><path d="M360,110 V90" marker-end="url(#m1)"/><path d="M400,110 V90" marker-end="url(#m1)"/><path d="M320,160 V140" marker-end="url(#m1)"/><path d="M360,160 V140" marker-end="url(#m1)"/><path d="M400,160 V140" marker-end="url(#m1)"/>
+<path d="M470,60 V40" marker-end="url(#m1)"/><path d="M505,40 V60" marker-end="url(#m1)"/><path d="M540,60 V40" marker-end="url(#m1)"/><path d="M470,90 V110" marker-end="url(#m1)"/><path d="M505,110 V90" marker-end="url(#m1)"/><path d="M540,90 V110" marker-end="url(#m1)"/><path d="M470,140 V160" marker-end="url(#m1)"/><path d="M505,160 V140" marker-end="url(#m1)"/><path d="M540,140 V160" marker-end="url(#m1)"/>
+<path d="M615,75 V32" marker-end="url(#m1)"/><path d="M650,38 V58" marker-end="url(#m1)"/><path d="M685,75 V32" marker-end="url(#m1)"/><path d="M615,90 V108" marker-end="url(#m1)"/><path d="M650,135 V92" marker-end="url(#m1)"/><path d="M685,90 V108" marker-end="url(#m1)"/><path d="M615,165 V122" marker-end="url(#m1)"/><path d="M650,128 V148" marker-end="url(#m1)"/><path d="M685,165 V122" marker-end="url(#m1)"/>
+</g>
+<g font-size="11" text-anchor="middle" fill="#333"><text x="70" y="140">electrons paired (↑↓):</text><text x="70" y="155">no permanent moment;</text><text x="70" y="170">field induces a weak</text><text x="70" y="185">opposing one</text>
+<text x="215" y="200">random, unpaired spins;</text><text x="215" y="214">weak alignment in a field</text>
+<text x="360" y="200">parallel alignment</text><text x="360" y="214">(exchange) → strong net M</text>
+<text x="505" y="200">antiparallel, equal →</text><text x="505" y="214">net M = 0</text>
+<text x="650" y="200">antiparallel, unequal →</text><text x="650" y="214">net M ≠ 0</text></g>
+<g font-size="11" text-anchor="middle" fill="#14524f" font-weight="700"><text x="70" y="240">χ ≈ −10⁻⁵</text><text x="215" y="240">χ ≈ +10⁻⁵ – 10⁻³</text><text x="360" y="240">χ ≈ 10² – 10⁵</text><text x="505" y="240">χ small, +</text><text x="650" y="240">χ large, +</text></g>
+</svg>
+<figcaption>Arrows are atomic magnetic moments. Longer arrows in the ferrimagnet are the larger moments on one sublattice.</figcaption></figure>
+<div class="tbl"><table>
+<tr><th></th><th>Diamagnetism</th><th>Paramagnetism</th><th>Ferromagnetism</th><th>Antiferromagnetism</th></tr>
+<tr><td>Unpaired e⁻</td><td>none</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>Interaction between atoms</td><td>—</td><td>none (random)</td><td>strong parallel coupling (exchange)</td><td>strong antiparallel coupling</td></tr>
+<tr><td>Response to field</td><td>weakly <em>repelled</em></td><td>weakly attracted</td><td>very strongly attracted; keeps magnetism</td><td>very weakly attracted</td></tr>
+<tr><td>χ</td><td>−10⁻⁶ to −10⁻⁵ (negative)</td><td>10⁻⁵ to 10⁻³</td><td>10² to 10⁵ (non-linear)</td><td>small positive</td></tr>
+<tr><td>Effect of T</td><td>independent</td><td>Curie law χ = C/T</td><td>lost above Curie T<sub>C</sub>; then Curie–Weiss χ = C/(T − T<sub>C</sub>)</td><td>maximum at Néel T<sub>N</sub>; paramagnetic above</td></tr>
+<tr><td>Examples</td><td>Cu, Zn, Bi, water, N₂, most organics</td><td>Al, Pt, O₂, Mn²⁺ and Fe³⁺ salts</td><td>Fe, Co, Ni, Gd; alloys (NdFeB)</td><td>MnO, NiO, Cr, FeO</td></tr></table></div>
+<h4>Ferromagnetism and the Curie temperature</h4>
+<p>In Fe, Co and Ni the quantum-mechanical <strong>exchange interaction</strong> makes neighbouring spins prefer to align (a purely electrostatic effect tied to the Pauli principle, not magnetic dipole attraction, which is far too weak). Heat disrupts the alignment; at the <strong>Curie temperature</strong> T<sub>C</sub> it is lost completely and the material becomes paramagnetic.</p>
+<div class="tbl"><table><tr><th>Ferromagnet</th><th>T<sub>C</sub> (K)</th></tr><tr><td>Fe</td><td>1043</td></tr><tr><td>Co</td><td>1388</td></tr><tr><td>Ni</td><td>627</td></tr><tr><td>Gd</td><td>292</td></tr></table></div>
+<div class="box ex"><p><strong>Curie law.</strong> A paramagnetic salt has χ = 3.0 × 10⁻³ at 300 K. Since χ = C/T, at 150 K it is χ = 6.0 × 10⁻³ (twice as large): cooling aligns the moments better against thermal agitation. At 4 K: 0.225, 75 times larger.</p>
+<p><strong>Curie–Weiss.</strong> For nickel above its T<sub>C</sub>: χ = C/(T − 627). As T → 627 K from above, χ diverges, which signals the onset of spontaneous order.</p></div>
+<h4>Antiferromagnets and ferrimagnets</h4>
+<p>In MnO, Mn²⁺ ions are separated by O²⁻ and couple <em>antiparallel</em> through it (superexchange); the two sublattices cancel, so there is no net moment. Above the <strong>Néel temperature</strong> (T<sub>N</sub> = 116 K for MnO) the order disappears. In <strong>ferrimagnets</strong> (magnetite Fe₃O₄, and the ferrites MFe₂O₄) the antiparallel sublattices have <em>unequal</em> moments, leaving a net magnetisation. Ferrites are electrical <em>insulators</em>, so they don’t waste energy in eddy currents at high frequency: used in transformer cores for switching power supplies, antennas and microwave devices.</p>
+<div class="box mis"><p><strong>“Diamagnetism is rare.”</strong> It is present in <em>every</em> material (every electron responds to a field); we only see it when nothing stronger is present. <strong>“Antiferromagnets are non-magnetic.”</strong> They are strongly ordered internally; they just have no net moment, and they are important for spintronics (they pin the reference layer in a GMR read head, 2.4). <strong>“Heating a magnet changes the atoms’ moments.”</strong> It disorders their <em>alignment</em>; the atoms still carry their moments.</p></div>
+
+<h3 id="m3-magnetic-hysteresis">2.3 Domains, hysteresis, soft and hard magnets <span class="pill">extra</span></h3>
+<p>Why isn’t every piece of iron a magnet? Because it splits into <strong>domains</strong>: micrometre-scale regions, each fully magnetised in one direction, separated by <strong>domain walls</strong>. In unmagnetised iron the domains point in different directions and cancel. An applied field makes favourably-oriented domains grow (walls move) and finally rotates the rest: the sample saturates.</p>
+<figure>{% include "m3/fig_hyst.svg" %}<figcaption>Raising H to saturation and bringing it back to zero leaves a <strong>remanent</strong> magnetisation B<sub>r</sub>. A reverse field of magnitude H<sub>c</sub> (the <strong>coercivity</strong>) is needed to erase it. The area enclosed is the energy dissipated per cycle per unit volume.</figcaption></figure>
+<div class="tbl"><table><tr><th></th><th>Soft magnetic materials</th><th>Hard magnetic materials</th></tr>
+<tr><td>Coercivity</td><td>low (≲ 1 kA m⁻¹)</td><td>high (≳ 100 kA m⁻¹)</td></tr>
+<tr><td>Loop</td><td>narrow, tall</td><td>wide, fat</td></tr>
+<tr><td>Behaviour</td><td>magnetise and demagnetise easily</td><td>stay magnetised</td></tr>
+<tr><td>Hysteresis loss</td><td>small</td><td>large (irrelevant; they are not cycled)</td></tr>
+<tr><td>Materials</td><td>Fe–Si steel, mu-metal, soft ferrites (Mn–Zn, Ni–Zn)</td><td>NdFeB, SmCo, Alnico, hard ferrite (BaFe₁₂O₁₉)</td></tr>
+<tr><td>Uses</td><td>transformer and motor cores, inductors, electromagnets, magnetic shielding</td><td>permanent magnets (motors, speakers, MRI, hard-disk media, wind turbines)</td></tr></table></div>
+<div class="box ex"><p><strong>Why transformer cores use soft iron.</strong> A core of volume 0.010 m³ has a loop area of 100 J m⁻³ per cycle and runs on 50 Hz mains. Power lost = area × volume × frequency = 100 × 0.010 × 50 = <strong>50 W</strong> of heat, continuously. A hard magnet with a loop 100 times fatter would lose 5 kW. Transformers are therefore built from thin, laminated silicon-steel sheets: thin to stop eddy currents, silicon-alloyed to narrow the loop.</p>
+<p><strong>Heating destroys permanent magnets.</strong> A magnet heated above its Curie temperature loses all its magnetisation (domains randomise) and does not recover on cooling in zero field: dropping a magnet in a fire demagnetises it.</p></div>
+<div class="box mis"><p><strong>“A strong magnet is one with high susceptibility.”</strong> A strong <em>permanent</em> magnet needs high remanence <em>and</em> high coercivity (hard). Soft iron has the highest susceptibility of all and makes a poor permanent magnet.</p></div>
+
+<h3 id="m3-magnetic-storage">2.4 Applications in storage devices</h3>
+<p>A magnetic bit is simply a region magnetised one way (“1”) or the other (“0”). Information is stored as the <strong>direction of remanent magnetisation</strong>, so the medium must be hard enough to keep it for years, yet soft enough to be rewritten by a small head.</p>
+<figure>
+<svg viewBox="0 0 700 260" role="img" aria-label="Hard-disk recording: write head, read head and magnetised bits on a track">
+<defs><marker id="h1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d2a2f"/></marker></defs>
+<rect x="60" y="160" width="580" height="40" fill="#8a8a8a" stroke="#444"/><text x="350" y="187" text-anchor="middle" font-size="13" fill="#fff">magnetic recording layer (CoCrPt grains in an oxide matrix)</text>
+<rect x="60" y="200" width="580" height="30" fill="#cfd8e8" stroke="#445"/><text x="350" y="220" text-anchor="middle" font-size="12">soft underlayer (returns the flux in perpendicular recording)</text>
+<g stroke="#1d2a2f" stroke-width="3" fill="none">
+<path d="M95,196 V164" marker-end="url(#h1)"/><path d="M140,164 V196" marker-end="url(#h1)"/><path d="M185,196 V164" marker-end="url(#h1)"/><path d="M230,196 V164" marker-end="url(#h1)"/><path d="M275,164 V196" marker-end="url(#h1)"/><path d="M320,196 V164" marker-end="url(#h1)"/><path d="M365,164 V196" marker-end="url(#h1)"/><path d="M410,164 V196" marker-end="url(#h1)"/><path d="M455,196 V164" marker-end="url(#h1)"/><path d="M500,164 V196" marker-end="url(#h1)"/><path d="M545,196 V164" marker-end="url(#h1)"/><path d="M590,164 V196" marker-end="url(#h1)"/></g>
+<rect x="150" y="60" width="130" height="50" fill="#b3261e" opacity=".85"/><text x="215" y="90" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">write head</text><text x="215" y="48" text-anchor="middle" font-size="11">coil → field flips grains</text>
+<rect x="400" y="60" width="130" height="50" fill="#2a5fd0" opacity=".85"/><text x="465" y="90" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">read head</text><text x="465" y="48" text-anchor="middle" font-size="11">GMR/TMR: resistance depends on bit field</text>
+<path d="M30,135 H90" stroke="#555" stroke-width="2" marker-end="url(#h1)"/><text x="30" y="125" font-size="11">disk moves →</text>
+<text x="350" y="252" text-anchor="middle" font-size="12" fill="#555">Each bit ≈ 20–30 grains of ~7 nm. Arrows: up = 1, down = 0.</text>
+</svg>
+<figcaption>Writing and reading are done by two different devices flying a few nanometres above the spinning disk.</figcaption></figure>
+<ul>
+<li><strong>Writing:</strong> a small electromagnet (the write head) produces a field strong enough to exceed the medium’s coercivity under the head, flipping the magnetisation of the grains there.</li>
+<li><strong>Reading:</strong> the <strong>giant magnetoresistance (GMR)</strong> effect (Fert and Grünberg, Nobel Prize in Physics 2007; later tunnelling TMR sensors). A sandwich of two thin ferromagnetic layers around a non-magnetic spacer has low resistance when their magnetisations are parallel and high when antiparallel. One layer is pinned (using an <em>antiferromagnet</em>, see 2.2); the other follows the stray field of the bit below. Resistance changes of 10–50 % turn a feeble field into a clear voltage.</li>
+<li><strong>Perpendicular recording</strong> (magnetisation up/down, as drawn) packs bits much closer than the older longitudinal orientation.</li>
+<li><strong>Other devices:</strong> magnetic tape (γ-Fe₂O₃ or barium-ferrite particles, enormous cheap capacity for archives), credit-card stripes (hard ferrite particles), and MRAM (non-volatile memory whose bit is the relative alignment of two magnetic layers read as resistance). SSDs, by contrast, store charge in flash, not magnetisation.</li></ul>
+<h4>The thermal-stability limit</h4>
+<p>As bits shrink, the grains do too. A grain’s magnetisation flips spontaneously when thermal energy beats the energy barrier K<sub>u</sub>V (K<sub>u</sub> = anisotropy energy density, V = grain volume): the <strong>superparamagnetic limit</strong>. Data survive for ~10 years only if K<sub>u</sub>V/k<sub>B</sub>T ≳ 60.</p>
+<div class="box ex"><p><strong>A grain</strong> with diameter 7 nm and height 15 nm: V = (π/4)(7 × 10⁻⁹)²(15 × 10⁻⁹) = 5.8 × 10⁻²⁵ m³. With K<sub>u</sub> = 5 × 10⁵ J m⁻³: K<sub>u</sub>V = 2.9 × 10⁻¹⁹ J; k<sub>B</sub>T at 300 K = 4.14 × 10⁻²¹ J; ratio = <strong>≈ 70</strong>, stable. If K<sub>u</sub> were only 3 × 10⁵: ratio = <strong>42</strong>, and the bit would decay within months. To shrink grains further one needs a larger K<sub>u</sub>: e.g. FePt (K<sub>u</sub> ≈ 7 × 10⁶ J m⁻³), but its coercivity is then too high for a normal head to write, which led to <strong>heat-assisted magnetic recording (HAMR)</strong>: a laser momentarily heats the spot (lowering coercivity near T<sub>C</sub>) while the head writes, and the bit freezes in as it cools.</p></div>
+<div class="box mis"><p><strong>“Magnets are being replaced by SSDs everywhere.”</strong> Hard disks and tape still store most of the world’s bulk data because the cost per terabyte is far lower. <strong>“A bigger bit is more reliable only because it’s bigger.”</strong> Reliability depends on K<sub>u</sub>V/kT: a smaller bit of a harder material can be just as stable.</p></div>
+<p class="fwd">From storing information to getting rid of heat: the next section.</p>

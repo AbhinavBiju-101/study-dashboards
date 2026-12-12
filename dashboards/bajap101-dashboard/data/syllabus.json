@@ -1,0 +1,776 @@
+{
+ "course": {
+  "code": "BAJAP101",
+  "title": "Japanese Level I",
+  "ltpc": {
+   "L": 1,
+   "T": 0,
+   "P": 2,
+   "C": 2
+  },
+  "prerequisite": "NIL",
+  "syllabus_version": "1.0",
+  "objectives": [
+   "Develop four basic skills related to reading, listening, speaking and writing in the target language.",
+   "Develop the skills to interact in target language in everyday real life situation.",
+   "Develop the understanding of the usages of the target language and culture."
+  ],
+  "outcomes": [
+   "Introduce oneself and setup a basic dialogue in the target language.",
+   "Communicate using the basic grammar and vocabulary levels in the target language.",
+   "Demonstrate comprehension of the spoken/written language in translating simple sentences."
+  ],
+  "lecture_hours": 15,
+  "lab_hours_total": 30,
+  "lab_experiment": "Reading, Writing, Listening, Comprehension, Role play (15 hours listed)",
+  "textbook": "The Japan Foundation, \"Marugoto Japanese Language and Culture Starter A1 Coursebook for Communicative Language Activities\", Goyal Publishers, 1st Edition, 2017",
+  "references": [
+   "The Japan Foundation, \"Marugoto ... Starter A1 Coursebook for Communicative Language Competences\", Goyal Publishers, 1st Edition, 2017",
+   "Kanazawa, Yuto, et al, \"Learn Japanese Book for Beginners: Learn Practical & Conversational Japanese, Hiragana & Katakana\", Jpinsiders, 2nd Edition, 2020",
+   "Ameya, Patki, \"Japanese Kana Script Practice Book Volume 1 Hiragana\", Daiichi Japanese Language Solutions, 1st Edition, 2020"
+  ],
+  "evaluation": "Continuous Assessment Test, Digital Assignment, Quiz, Final Assessment Test, Lab Continuous Assessment, Lab Final Assessment"
+ },
+ "modules": [
+  {
+   "n": 1,
+   "key": "m1",
+   "built": true,
+   "color": "#c8452d",
+   "hours": 3,
+   "title": "Introduction, Hiragana, Katakana, Kanji, Greetings",
+   "short": "Script, sounds & greetings",
+   "scope": "Built in full from the syllabus line (no lesson notes supplied).",
+   "syllabus": "Learn reading and writing of Japanese script, basic rules of Japanese phonetics, greetings, numerals, self introduction, body language, manners and etiquette related words.",
+   "topics": [
+    {
+     "id": "m1-intro",
+     "title": "Introduction to Japanese and its writing system",
+     "summary": "What kind of language Japanese is and why it needs more than one script.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-intro-glance",
+       "title": "Japanese at a glance",
+       "summary": "Word order (verb last), particles, no spaces, and why politeness is built into the language."
+      },
+      {
+       "id": "m1-intro-scripts",
+       "title": "Four ways of writing: hiragana, katakana, kanji, romaji",
+       "summary": "Which script does which job, shown on one real sentence."
+      },
+      {
+       "id": "m1-intro-direction",
+       "title": "Direction, spacing and punctuation",
+       "summary": "Horizontal vs vertical writing, the full stop 。, comma 、 and quotation marks 「」."
+      }
+     ]
+    },
+    {
+     "id": "m1-sound",
+     "title": "Basic rules of Japanese phonetics",
+     "summary": "The sound system: five vowels, the mora beat, and the rules that change meaning.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-sound-vowels",
+       "title": "The five pure vowels",
+       "summary": "a-i-u-e-o: short, steady, never glided like English vowels."
+      },
+      {
+       "id": "m1-sound-mora",
+       "title": "Mora: the beat of Japanese",
+       "summary": "Counting rhythm in beats rather than syllables (Tōkyō = 4 beats)."
+      },
+      {
+       "id": "m1-sound-tricky",
+       "title": "Sounds that need care: shi, chi, tsu, fu, r",
+       "summary": "Consonants that differ from English, plus devoiced vowels and flat pitch."
+      },
+      {
+       "id": "m1-sound-length",
+       "title": "Long vowels, double consonants and ん",
+       "summary": "Three length rules that separate pairs like obasan / obaasan and kata / katta."
+      }
+     ]
+    },
+    {
+     "id": "m1-hira",
+     "title": "Hiragana",
+     "summary": "The 46 basic characters, voiced marks, contracted sounds, stroke order and look-alikes.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-hira-chart",
+       "title": "The 46 basic hiragana",
+       "summary": "The gojūon chart row by row, with a word for every character."
+      },
+      {
+       "id": "m1-hira-strokes",
+       "title": "Writing hiragana: stroke order rules",
+       "summary": "Top to bottom, left to right, horizontal before vertical, and how to practise."
+      },
+      {
+       "id": "m1-hira-voiced",
+       "title": "Dakuten and handakuten: voiced and p-sounds",
+       "summary": "Two small marks that turn か into が and は into ば / ぱ."
+      },
+      {
+       "id": "m1-hira-youon",
+       "title": "Contracted sounds (yōon): きゃ, しゅ, ちょ…",
+       "summary": "A small や・ゆ・よ fuses with the kana before it into one beat."
+      },
+      {
+       "id": "m1-hira-confuse",
+       "title": "Look-alike hiragana",
+       "summary": "Pairs and trios that beginners mix up, with a trick for each."
+      },
+      {
+       "id": "m1-hira-practice",
+       "title": "Reading practice",
+       "summary": "Decoding real words step by step, including the particles は, へ, を."
+      }
+     ]
+    },
+    {
+     "id": "m1-kata",
+     "title": "Katakana",
+     "summary": "The angular twin of hiragana, used for foreign words, names and emphasis.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-kata-role",
+       "title": "What katakana is for",
+       "summary": "Loanwords, foreign names, sounds and emphasis; how it relates to hiragana."
+      },
+      {
+       "id": "m1-kata-chart",
+       "title": "The basic katakana chart",
+       "summary": "All 46 characters with voiced and contracted forms."
+      },
+      {
+       "id": "m1-kata-confuse",
+       "title": "Look-alike katakana",
+       "summary": "シ/ツ, ソ/ン, ノ/メ, ウ/ワ and other traps."
+      },
+      {
+       "id": "m1-kata-extended",
+       "title": "Long vowel mark and sounds for foreign words",
+       "summary": "The ー mark, plus ファ, ティ, チェ and similar extended combinations."
+      }
+     ]
+    },
+    {
+     "id": "m1-kanji",
+     "title": "Kanji",
+     "summary": "Characters borrowed from Chinese: meaning-bearing, with more than one reading.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-kanji-what",
+       "title": "What kanji are",
+       "summary": "Picture-based origins, why they exist alongside kana, and how many you will need."
+      },
+      {
+       "id": "m1-kanji-readings",
+       "title": "On-yomi and kun-yomi readings",
+       "summary": "Why one character can be read in two (or more) ways, and how to choose."
+      },
+      {
+       "id": "m1-kanji-starter",
+       "title": "A starter set of kanji",
+       "summary": "19 high-frequency characters for days, nature, people and school."
+      },
+      {
+       "id": "m1-kanji-mixing",
+       "title": "Kanji in sentences: okurigana and furigana",
+       "summary": "How kanji and kana share a sentence and how readings are shown."
+      }
+     ]
+    },
+    {
+     "id": "m1-greet",
+     "title": "Greetings",
+     "summary": "The set phrases of daily life, organised by when and to whom you say them.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-greet-daily",
+       "title": "Greetings through the day",
+       "summary": "Good morning, hello, good evening, good night, goodbye."
+      },
+      {
+       "id": "m1-greet-home",
+       "title": "At home and at meals",
+       "summary": "Leaving, returning, and the phrases before and after eating."
+      },
+      {
+       "id": "m1-greet-meeting",
+       "title": "Meeting, thanking and apologising",
+       "summary": "How do you do, thank you, sorry, excuse me, please, yes and no."
+      },
+      {
+       "id": "m1-greet-register",
+       "title": "Polite and casual forms",
+       "summary": "Same meaning, different level: who gets which version."
+      }
+     ]
+    },
+    {
+     "id": "m1-num",
+     "title": "Numerals",
+     "summary": "Counting from 0 to 10,000 and using numbers for phone numbers, prices and age.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-num-0-10",
+       "title": "Numbers 0 to 10",
+       "summary": "Readings, kanji and the alternative readings of 0, 4, 7 and 9."
+      },
+      {
+       "id": "m1-num-11-99",
+       "title": "Numbers 11 to 99",
+       "summary": "Build any number from tens and ones: じゅう + いち, よん + じゅう + なな."
+      },
+      {
+       "id": "m1-num-big",
+       "title": "Hundreds, thousands and 万",
+       "summary": "The sound changes at 300, 600, 800, 3000, 8000, and grouping by four digits."
+      },
+      {
+       "id": "m1-num-uses",
+       "title": "Using numbers: phone numbers, prices and age",
+       "summary": "Digit-by-digit phone numbers, 円 prices and the さい age counter."
+      }
+     ]
+    },
+    {
+     "id": "m1-self",
+     "title": "Self-introduction",
+     "summary": "The first conversation you will actually have: name, origin, status, age.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-self-pattern",
+       "title": "The pattern A は B です",
+       "summary": "Topic marker は, です, the question marker か and the negative じゃありません."
+      },
+      {
+       "id": "m1-self-parts",
+       "title": "Building blocks: name, country, status, age",
+       "summary": "The slots you fill in, with country names and common statuses."
+      },
+      {
+       "id": "m1-self-dialogue",
+       "title": "Model introduction and role-play",
+       "summary": "A full model, a fill-in template and a partner role-play."
+      }
+     ]
+    },
+    {
+     "id": "m1-manners",
+     "title": "Body language, manners and etiquette",
+     "summary": "Bowing, gestures, entering a home, eating, and how to address people.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-manners-bow",
+       "title": "Bowing (おじぎ)",
+       "summary": "Three bow depths, when each is used, and what to do with your hands."
+      },
+      {
+       "id": "m1-manners-gestures",
+       "title": "Gestures and silence",
+       "summary": "Beckoning, pointing at yourself, crossing arms, nodding and aizuchi."
+      },
+      {
+       "id": "m1-manners-home",
+       "title": "Entering a home and a classroom",
+       "summary": "The genkan, shoes, slippers and the phrases that go with them."
+      },
+      {
+       "id": "m1-manners-address",
+       "title": "Names, titles and polite words",
+       "summary": "さん, せんせい, お・ご prefixes, and eating etiquette words."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "key": "m2",
+   "built": true,
+   "color": "#2f6f8f",
+   "hours": 3,
+   "title": "My family, My home",
+   "short": "Family, home, food words",
+   "scope": "Built in full from the syllabus line (no lesson notes supplied).",
+   "syllabus": "Learn vocabulary related to vegetables, fruits, body parts, family and home, phrases to give compliments and describe your home.",
+   "topics": [
+    {
+     "id": "m2-food",
+     "title": "Vegetables and fruits",
+     "summary": "The everyday food words, which script they use, and how to say what you like.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-food-veg",
+       "title": "Vegetables (やさい)",
+       "summary": "Twenty-three common vegetables, grouped by whether they are native words or katakana loanwords."
+      },
+      {
+       "id": "m2-food-fruit",
+       "title": "Fruits (くだもの)",
+       "summary": "Nineteen common fruits, with the same script pattern and a few that trip learners up."
+      },
+      {
+       "id": "m2-food-sentences",
+       "title": "Talking about food: と, も, が すきです",
+       "summary": "Joining items with と, adding も, and saying what you like with the particle が."
+      }
+     ]
+    },
+    {
+     "id": "m2-body",
+     "title": "Body parts",
+     "summary": "Names for the parts of the body, from head to feet, and how to say where it hurts.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-body-head",
+       "title": "Head and face",
+       "summary": "Head, hair, face, eyes, ears, nose, mouth, teeth and neck."
+      },
+      {
+       "id": "m2-body-trunk",
+       "title": "Trunk, arms and legs",
+       "summary": "Shoulders, chest, stomach, back, arms, hands, fingers, legs, feet."
+      },
+      {
+       "id": "m2-body-health",
+       "title": "Saying where it hurts",
+       "summary": "The pattern 〔body part〕が いたいです and a few health phrases (extra)."
+      }
+     ]
+    },
+    {
+     "id": "m2-family",
+     "title": "Family",
+     "summary": "Family words come in two sets: one for your own family, one for other people’s.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-family-uchi",
+       "title": "Your family and other people’s family",
+       "summary": "The inside / outside idea (うち・そと) that decides which word you use."
+      },
+      {
+       "id": "m2-family-words",
+       "title": "Family vocabulary",
+       "summary": "Parents, siblings, grandparents, aunts and uncles, children, in both sets of words."
+      },
+      {
+       "id": "m2-family-count",
+       "title": "Counting people and describing your family",
+       "summary": "ひとり, ふたり, さんにん…, family size and a few facts about each member."
+      },
+      {
+       "id": "m2-family-kanji",
+       "title": "Kanji for family and the body",
+       "summary": "Twelve kanji for family members, body parts and “home” (extra)."
+      }
+     ]
+    },
+    {
+     "id": "m2-home",
+     "title": "Home",
+     "summary": "Types of home, rooms, furniture, where things are, and what there is.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-home-rooms",
+       "title": "Types of home and rooms",
+       "summary": "House, apartment, dormitory, and the rooms in a Japanese home."
+      },
+      {
+       "id": "m2-home-things",
+       "title": "Furniture and household items",
+       "summary": "Desk, bed, refrigerator, television and other things in the rooms."
+      },
+      {
+       "id": "m2-home-place",
+       "title": "Position words",
+       "summary": "うえ, した, なか, まえ, うしろ, となり… and how to join them with の."
+      },
+      {
+       "id": "m2-home-exist",
+       "title": "あります and います: what is where",
+       "summary": "The two existence verbs, the pattern 〔place〕に 〔thing〕が あります, and its negative and question."
+      }
+     ]
+    },
+    {
+     "id": "m2-compl",
+     "title": "Compliments and describing your home",
+     "summary": "Saying something nice, answering a compliment, and describing a home with adjectives.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-compl-phrases",
+       "title": "Compliment phrases",
+       "summary": "すてきですね, きれいですね, じょうずですね and the ending ね."
+      },
+      {
+       "id": "m2-compl-adj",
+       "title": "Describing your home with adjectives",
+       "summary": "Two adjective types (い and な), their noun forms and negatives; a preview of Module 3."
+      },
+      {
+       "id": "m2-compl-respond",
+       "title": "Receiving a compliment",
+       "summary": "The modest reply and the thankful reply, and when each fits."
+      },
+      {
+       "id": "m2-compl-dialogue",
+       "title": "Model description, home visit and role-play",
+       "summary": "A model description of a flat, a visit dialogue and a fill-in template."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "key": "m3",
+   "built": true,
+   "color": "#5b7f3a",
+   "hours": 3,
+   "title": "My favorite food",
+   "short": "Adjectives, colours, ordering",
+   "scope": "Built in full from the syllabus line (no lesson notes supplied).",
+   "syllabus": "Learn, adjectives, colors, vocabulary related to food, breakfast, lunch, dinner, how to place order in restaurant and related words.",
+   "topics": [
+    {
+     "id": "m3-adj",
+     "title": "Adjectives",
+     "summary": "The two adjective types in full: present, negative and past, before nouns, and with degree words.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-adj-i",
+       "title": "い-adjectives",
+       "summary": "Ending in い: the four polite forms, the noun form and the special case of いい."
+      },
+      {
+       "id": "m3-adj-na",
+       "title": "な-adjectives",
+       "summary": "Describing words that need な before a noun, their four forms and the look-alikes (きれい, きらい)."
+      },
+      {
+       "id": "m3-adj-pairs",
+       "title": "Opposites and nouns",
+       "summary": "Opposite pairs to learn together, and using an adjective before a noun."
+      },
+      {
+       "id": "m3-adj-degree",
+       "title": "Degree words: とても, あまり, ぜんぜん",
+       "summary": "Very, a little, not very and not at all, and which ones need a negative."
+      }
+     ]
+    },
+    {
+     "id": "m3-color",
+     "title": "Colours",
+     "summary": "Colour words, their noun and adjective forms, and asking what colour something is.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-color-words",
+       "title": "Colour words",
+       "summary": "The common colours, and which ones also end in い."
+      },
+      {
+       "id": "m3-color-use",
+       "title": "Using colours",
+       "summary": "あかい りんご, みどりの やさい and どんな いろ ですか."
+      }
+     ]
+    },
+    {
+     "id": "m3-food",
+     "title": "Food, meals and drink",
+     "summary": "Breakfast, lunch and dinner, the dishes and drinks on the table, how they taste, and eating and drinking verbs.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-food-meals",
+       "title": "Breakfast, lunch and dinner",
+       "summary": "あさごはん, ひるごはん, ばんごはん and what is usually eaten at each."
+      },
+      {
+       "id": "m3-food-dishes",
+       "title": "Dishes and ingredients",
+       "summary": "Rice, noodles, meat, fish, sushi, curry and other common dishes."
+      },
+      {
+       "id": "m3-food-drinks",
+       "title": "Drinks",
+       "summary": "Water, tea, coffee, juice, milk and how to ask for one."
+      },
+      {
+       "id": "m3-food-taste",
+       "title": "Taste and temperature",
+       "summary": "おいしい, あまい, からい, あつい, つめたい and talking about the past (おいしかった)."
+      },
+      {
+       "id": "m3-food-verbs",
+       "title": "Eating and drinking: たべます, のみます",
+       "summary": "The polite verb forms and the particle を (extra)."
+      }
+     ]
+    },
+    {
+     "id": "m3-order",
+     "title": "Ordering in a restaurant",
+     "summary": "Being seated, asking for the menu, ordering with ください, asking the price and paying.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-order-enter",
+       "title": "Entering and being seated",
+       "summary": "いらっしゃいませ, なんめいさま, and the people counter in use."
+      },
+      {
+       "id": "m3-order-place",
+       "title": "Placing an order",
+       "summary": "The pattern 〔item〕を 〔number〕 ください and おねがいします."
+      },
+      {
+       "id": "m3-order-price",
+       "title": "Prices and paying",
+       "summary": "いくらですか and reading prices in yen."
+      },
+      {
+       "id": "m3-order-dialogue",
+       "title": "Model dialogue and role-play",
+       "summary": "A full restaurant visit from entering to paying, and a fill-in menu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "key": "m4",
+   "built": true,
+   "color": "#8a5a9e",
+   "hours": 3,
+   "title": "My routine",
+   "short": "Time, dates, daily routine",
+   "scope": "Built in full from the syllabus line (no lesson notes supplied).",
+   "syllabus": "Learn, vocabulary related to time, dates, days, weeks, months and year, your daily routine, plans, schedule in the week and related words.",
+   "topics": [
+    {
+     "id": "m4-time",
+     "title": "Telling the time",
+     "summary": "Hours, minutes, a.m. and p.m., and the words and particles that go with a clock time.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-time-hours",
+       "title": "Hours and minutes",
+       "summary": "じ for hours, ふん / ぷん for minutes, はん for half past, and the three odd hours (4, 7, 9)."
+      },
+      {
+       "id": "m4-time-ampm",
+       "title": "ごぜん, ごご and asking the time",
+       "summary": "a.m. and p.m., なんじ ですか and reading a few full times aloud."
+      },
+      {
+       "id": "m4-time-words",
+       "title": "Times of day and the particle に",
+       "summary": "あさ, ひる, よる, いま, and when to attach に to a time."
+      }
+     ]
+    },
+    {
+     "id": "m4-date",
+     "title": "Days, weeks, months and years",
+     "summary": "Days of the week, months, the irregular days of the month, years, and relative words like last week and next month.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-date-week",
+       "title": "Days of the week",
+       "summary": "The seven ようび and the elements behind their names."
+      },
+      {
+       "id": "m4-date-month",
+       "title": "Months and seasons",
+       "summary": "いちがつ to じゅうにがつ, with the odd ones しがつ, しちがつ, くがつ, and the four seasons."
+      },
+      {
+       "id": "m4-date-day",
+       "title": "Days of the month",
+       "summary": "ついたち to さんじゅういちにち: the irregular first ten, 14, 20 and 24."
+      },
+      {
+       "id": "m4-date-year",
+       "title": "Years, weeks and relative time words",
+       "summary": "ねん, せんしゅう, こんしゅう, らいしゅう, きのう, あした and the まい- words."
+      }
+     ]
+    },
+    {
+     "id": "m4-routine",
+     "title": "Daily routine",
+     "summary": "Verbs for a typical day, the particles that link them to times and places, and how often you do things.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-routine-verbs",
+       "title": "Daily routine verbs",
+       "summary": "おきます, ねます, いきます, かえります, べんきょうします and how they change."
+      },
+      {
+       "id": "m4-routine-particles",
+       "title": "Particles: に, へ, を, で, から, まで",
+       "summary": "Which particle goes with a time, a destination, an object, a place of action and a range."
+      },
+      {
+       "id": "m4-routine-freq",
+       "title": "How often: まいにち, よく, ときどき",
+       "summary": "Frequency words and where they go in the sentence."
+      },
+      {
+       "id": "m4-routine-day",
+       "title": "Describing your day",
+       "summary": "A model day with clock times, a fill-in template and a partner exchange."
+      }
+     ]
+    },
+    {
+     "id": "m4-plans",
+     "title": "Plans and weekly schedule",
+     "summary": "Talking about tomorrow and the weekend, inviting someone, reading a weekly timetable, and politely saying no.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-plans-invite",
+       "title": "Making plans and inviting: 〜ませんか, 〜ましょう",
+       "summary": "Asking what someone will do, inviting them, and accepting."
+      },
+      {
+       "id": "m4-plans-schedule",
+       "title": "Your weekly schedule",
+       "summary": "Reading and saying a timetable for the week, and asking when you are free."
+      },
+      {
+       "id": "m4-plans-dialogue",
+       "title": "Model dialogues and role-play",
+       "summary": "An invitation accepted, an invitation declined with ちょっと, and a fill-in diary."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "key": "m5",
+   "built": true,
+   "color": "#b8860b",
+   "hours": 3,
+   "title": "Who is this person",
+   "short": "Kore/sore/are, question words",
+   "scope": "Built in full from the syllabus line (no lesson notes supplied).",
+   "syllabus": "Learn the use of demonstrative pronouns – kore, sore, are, dore, etc., and classification of question words – dare, nani, itsu, etc.",
+   "topics": [
+    {
+     "id": "m5-demo",
+     "title": "Demonstratives: これ, それ, あれ, どれ",
+     "summary": "The こ-そ-あ-ど system for things, nouns, places and possession.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-demo-kosoado",
+       "title": "The こ・そ・あ・ど system",
+       "summary": "Near the speaker, near the listener, far from both, and “which?”: one idea behind every demonstrative."
+      },
+      {
+       "id": "m5-demo-pronouns",
+       "title": "これ, それ, あれ, どれ: pointing at things",
+       "summary": "The pronouns that replace a noun, the pattern これは 〜です and asking なんですか."
+      },
+      {
+       "id": "m5-demo-noun",
+       "title": "この, その, あの, どの: with a noun",
+       "summary": "Why これ cannot take a noun and この must."
+      },
+      {
+       "id": "m5-demo-place",
+       "title": "ここ, そこ, あそこ, どこ: places and directions",
+       "summary": "Places, the polite こちら set, and asking where something is."
+      },
+      {
+       "id": "m5-demo-possess",
+       "title": "Ownership with の and だれの",
+       "summary": "わたしの, せんせいの, 〜のです and asking whose something is."
+      }
+     ]
+    },
+    {
+     "id": "m5-ques",
+     "title": "Question words",
+     "summary": "Who, what, when, where, which, why, how many, how: classified by what they ask.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-ques-classify",
+       "title": "Classifying question words",
+       "summary": "Eight families of question words grouped by what they ask (person, thing, time, place, choice, number, reason, manner)."
+      },
+      {
+       "id": "m5-ques-pattern",
+       "title": "Building a question: replace and add か",
+       "summary": "The word order does not change; the question word takes the place of the unknown."
+      },
+      {
+       "id": "m5-ques-nan",
+       "title": "なん or なに? and だれ or どなた?",
+       "summary": "Which form to use before です, の, particles and counters."
+      },
+      {
+       "id": "m5-ques-answer",
+       "title": "Answering: yes-no and question-word questions",
+       "summary": "はい, いいえ, そうです, ちがいます and how to answer a question word with its slot."
+      }
+     ]
+    },
+    {
+     "id": "m5-person",
+     "title": "Who is this person?",
+     "summary": "Introducing and describing a person, then asking who someone in a photo is.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-person-intro",
+       "title": "Introducing and asking about a person",
+       "summary": "こちらは 〜さんです, あの ひとは だれですか and the polite どなた."
+      },
+      {
+       "id": "m5-person-describe",
+       "title": "Describing a person",
+       "summary": "Job, nationality, age, relationship and appearance in a few short sentences."
+      },
+      {
+       "id": "m5-person-dialogue",
+       "title": "Photo dialogue and role-play",
+       "summary": "Two model dialogues (a person in a photo, a lost umbrella) and a guess-who role-play."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

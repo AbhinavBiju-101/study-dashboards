@@ -1,0 +1,112 @@
+<h2 id="m1-io">4. Input / output statements</h2>
+<p class="lead">C has no built-in <c>print</c> or <c>read</c>. Input and output come from the standard library, declared in <c>&lt;stdio.h&gt;</c>. Your keyboard is the <b>standard input</b> stream (<c>stdin</c>) and the screen is the <b>standard output</b> stream (<c>stdout</c>).</p>
+
+<h3 id="m1-io-formatted">4.1 Formatted I/O: printf and scanf</h3>
+<p class="lead">"Formatted" means you describe the shape of the text with a <b>format string</b> containing ordinary characters and <b>conversion specifiers</b> that start with <c>%</c>.</p>
+<div class="box def">
+<p><c>printf(format, arg1, arg2, ...)</c> writes text to the screen, replacing each specifier with the next argument. <c>scanf(format, &amp;var1, &amp;var2, ...)</c> reads text from the keyboard, converts it according to each specifier and stores it <i>at the address</i> of each variable. <c>printf</c> returns the number of characters printed; <c>scanf</c> returns the number of items successfully read.</p>
+</div>
+<div class="tw"><table>
+<tr><th>Specifier</th><th>Meaning</th><th>Specifier</th><th>Meaning</th></tr>
+<tr><td><c>%d</c> <c>%i</c></td><td>int</td><td><c>%c</c></td><td>single character</td></tr>
+<tr><td><c>%u</c></td><td>unsigned int</td><td><c>%s</c></td><td>string</td></tr>
+<tr><td><c>%ld</c></td><td>long</td><td><c>%x</c> <c>%o</c></td><td>hex, octal</td></tr>
+<tr><td><c>%f</c></td><td>float / double (printf)</td><td><c>%e</c></td><td>scientific notation</td></tr>
+<tr><td><c>%lf</c></td><td>double (<b>scanf</b>)</td><td><c>%%</c></td><td>a literal percent sign</td></tr>
+</table></div>
+<p>Escape sequences inside the format string: <c>\n</c> newline, <c>\t</c> tab, <c>\\</c> backslash, <c>\"</c> double quote, <c>\0</c> null character.</p>
+<h4>Controlling the layout of printf</h4>
+<figure class="fig"><!--svg:printf_anatomy--><figcaption><b>What to notice:</b> the order is always <c>%</c>, flags, width, <c>.precision</c>, type. <c>%5d</c> pads an int to 5 columns; <c>%05d</c> pads with zeros; <c>%.2f</c> rounds to two decimals.</figcaption></figure>
+<h4>How scanf reads: the input buffer</h4>
+<p>Keystrokes wait in a buffer. <c>scanf</c> takes what it needs and leaves the rest. Most numeric specifiers (<c>%d</c>, <c>%f</c>) <b>skip leading whitespace</b>, but <c>%c</c> does <b>not</b>: it takes the very next character, even a newline.</p>
+<figure class="fig"><!--svg:scanf_buffer--><figcaption><b>What to notice:</b> pressing Enter after <c>25</c> adds a newline to the buffer. <c>%d</c> stops before it. The next <c>%c</c> then eats that newline instead of waiting for <c>A</c>. A space in the format (<c>" %c"</c>) means "skip any whitespace first".</figcaption></figure>
+<div class="box ex">
+<p>Input typed: <c>42 3.14159 Asha</c></p>
+<pre class="code" data-run data-in="42 3.14159 Asha">
+#include <stdio.h>
+int main(void) {
+    int n; float x; char name[20];
+    int got = scanf("%d %f %19s", &n, &x, name);   /* name needs no & */
+    printf("read %d items\n", got);
+    printf("[%5d] [%-5d] [%05d]\n", n, n, n);
+    printf("[%8.3f] [%.1f]\n", x, x);
+    printf("Hello, %s!\n", name);
+    return 0;
+}
+</pre>
+<pre class="out">
+read 3 items
+[   42] [42   ] [00042]
+[   3.142] [3.1]
+Hello, Asha!
+</pre>
+<p><b>Check:</b> <c>%5d</c> right-justifies 42 in 5 columns; <c>%-5d</c> left-justifies; <c>%05d</c> zero-pads. <c>%8.3f</c> prints 3.142 (5 characters) in 8 columns, so three spaces pad it. <c>%.1f</c> rounds 3.14159 to 3.1. <c>%19s</c> limits the read to 19 characters so a 20-element array cannot overflow. An array name already <i>is</i> an address, so no <c>&amp;</c> is used (7.1).</p>
+</div>
+<div class="box mis">
+<p><b>"scanf("%d", n) works."</b> Without <c>&amp;</c>, <c>scanf</c> receives the <i>value</i> of <c>n</c> (garbage) and tries to write to that address: a crash or silent corruption. <c>scanf</c> needs the <b>address</b> so it can change your variable; the reason is explained in 8.3.</p>
+<p><b>"%f works for a double in scanf."</b> For <c>printf</c> both <c>float</c> and <c>double</c> use <c>%f</c>, because <c>float</c> arguments are promoted to <c>double</c>. For <c>scanf</c>, which stores through a pointer, the size matters: <c>float</c> needs <c>%f</c> but <c>double</c> needs <c>%lf</c>.</p>
+<p><b>"%d will print 3.5 as 3."</b> Mismatched specifiers are undefined behaviour; <c>printf("%d", 3.5)</c> prints nonsense. The specifier must match the argument's type.</p>
+</div>
+<p class="fwd">Next: <c>scanf</c> is awkward for single characters and whole lines; 4.2 covers the dedicated functions.</p>
+
+<h3 id="m1-io-char">4.2 Character and line I/O</h3>
+<p class="lead">Sometimes you want exactly one character, or a whole line including spaces. Specialised functions do this more simply and safely than <c>scanf</c>.</p>
+<div class="box def">
+<div class="tw"><table>
+<tr><th>Function</th><th>Does</th><th>Notes</th></tr>
+<tr><td><c>getchar()</c></td><td>reads one character from stdin</td><td>returns an <c>int</c>; returns <c>EOF</c> (&minus;1) at end of input</td></tr>
+<tr><td><c>putchar(c)</c></td><td>writes one character</td><td></td></tr>
+<tr><td><c>fgets(buf, size, stdin)</c></td><td>reads a line (spaces included), at most <c>size-1</c> characters</td><td>keeps the trailing <c>\n</c> if it fits; always adds <c>\0</c></td></tr>
+<tr><td><c>puts(s)</c></td><td>writes a string and then a newline</td><td></td></tr>
+<tr><td><c>gets(buf)</c></td><td>reads a line</td><td><b>Never use.</b> It cannot limit input length; removed in C11.</td></tr>
+</table></div>
+</div>
+<div class="box ex">
+<p>Echo a line one character at a time while counting characters and vowels. Input: <c>Hello World</c></p>
+<pre class="code" data-run data-in="Hello World\n">
+#include <stdio.h>
+int main(void) {
+    int ch, count = 0, vowels = 0;          /* int, so EOF (-1) is representable */
+    while ((ch = getchar()) != '\n' && ch != EOF) {
+        count++;
+        if (ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u'||
+            ch=='A'||ch=='E'||ch=='I'||ch=='O'||ch=='U')
+            vowels++;
+        putchar(ch);
+    }
+    putchar('\n');
+    printf("chars=%d vowels=%d\n", count, vowels);
+    return 0;
+}
+</pre>
+<pre class="out">
+Hello World
+chars=11 vowels=3
+</pre>
+<p><b>Check:</b> "Hello World" has 11 characters including the space, and the vowels are e, o, o (3).</p>
+</div>
+<div class="box ex">
+<p>Reading a full name with spaces and removing the newline that <c>fgets</c> keeps. Input: <c>Asha Rao</c></p>
+<pre class="code" data-run data-in="Asha Rao\n">
+#include <stdio.h>
+#include <string.h>
+int main(void) {
+    char line[50];
+    fgets(line, sizeof line, stdin);
+    size_t n = strlen(line);
+    if (n > 0 && line[n - 1] == '\n') line[n - 1] = '\0';   /* strip newline */
+    printf("Hello, %s!\n", line);
+    printf("length = %zu\n", strlen(line));
+    return 0;
+}
+</pre>
+<pre class="out">
+Hello, Asha Rao!
+length = 8
+</pre>
+</div>
+<div class="box mis">
+<p><b>"<c>scanf("%s", name)</c> reads a full name."</b> <c>%s</c> stops at the first whitespace, so "Asha Rao" gives only "Asha", leaving " Rao" in the buffer. Use <c>fgets</c> for lines.</p>
+<p><b>"<c>char ch = getchar();</c> is fine."</b> It usually works, but if <c>char</c> is unsigned it can never equal <c>EOF</c> (&minus;1), so a loop waiting for <c>EOF</c> never ends. Store <c>getchar()</c> results in an <c>int</c>.</p>
+</div>
+<p class="fwd">Next: input and output give programs data to work with. Topic 5 lets them decide and repeat.</p>

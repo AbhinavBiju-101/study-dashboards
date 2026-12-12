@@ -1,0 +1,45 @@
+<h2 id="m4-selftest">Module 4 at a glance &amp; self-test checklist</h2>
+<div class="tw"><table>
+<tr><th>Topic</th><th>The one-line rule</th></tr>
+<tr><td>Inheritance</td><td>Derived is-a Base; base part is a sub-object; constructors, destructor, assignment and friends are not inherited.</td></tr>
+<tr><td>Access modes</td><td>Private base members are never accessible; <c>protected</c> is for derived classes; inheritance can only narrow access; class default is private.</td></tr>
+<tr><td>Types</td><td>Single, multiple (several bases), multilevel (chain), hierarchical (one base, many children), multipath/hybrid (diamond).</td></tr>
+<tr><td>Diamond problem</td><td>Two paths = two copies of the common base; fix with <c>Class::member</c> or <c>virtual</c> inheritance in the middle classes.</td></tr>
+<tr><td>Construction</td><td>Base first, then members, then the body; destroy in reverse; bases follow declaration order; virtual bases first, built by the most-derived class.</td></tr>
+<tr><td>Base arguments</td><td>Pass via the initialiser list; no default base constructor means you must call one.</td></tr>
+<tr><td>Function overloading</td><td>Same name, different parameters, same scope; resolved at compile time: exact &gt; promotion &gt; conversion; not by return type.</td></tr>
+<tr><td>Operator overloading</td><td><c>a + b</c> is <c>a.operator+(b)</c>; postfix <c>++</c> has a dummy <c>int</c>; <c>&lt;&lt;</c>/<c>&gt;&gt;</c> are non-members returning the stream; <c>=</c>, <c>[]</c>, <c>()</c> are members.</td></tr>
+<tr><td>Cannot overload</td><td><c>::  .  .*  ?:  sizeof  typeid</c>.</td></tr>
+<tr><td>Static vs dynamic binding</td><td>Without <c>virtual</c> the pointer's type decides; with <c>virtual</c> the object's real type decides, at run time.</td></tr>
+<tr><td>Virtual functions</td><td>vptr and vtable; works through pointers/references only; use <c>override</c>; copying to a base variable slices.</td></tr>
+<tr><td>Virtual destructor</td><td>Needed whenever you delete a derived object through a base pointer.</td></tr>
+<tr><td>Abstract classes</td><td><c>= 0</c> makes a class abstract: no objects, derived classes must override everything to be concrete.</td></tr>
+</table></div>
+
+<h4>Can you do these without looking anything up?</h4>
+<ul class="checklist">
+<li><label><input type="checkbox"> Write a base and a derived class with the correct syntax and say what is and is not inherited.</label></li>
+<li><label><input type="checkbox"> Fill in the access matrix for public, protected and private inheritance.</label></li>
+<li><label><input type="checkbox"> Decide between inheritance (is-a) and a member object (has-a) for a given pair of classes.</label></li>
+<li><label><input type="checkbox"> Draw and name the five types of inheritance and give an example of each.</label></li>
+<li><label><input type="checkbox"> Resolve a name clash in multiple inheritance with <c>A::f()</c> and <c>B::f()</c>.</label></li>
+<li><label><input type="checkbox"> Write a three-level chain whose <c>info()</c> functions each call their parent's.</label></li>
+<li><label><input type="checkbox"> Explain the diamond problem with a memory picture and demonstrate the two copies.</label></li>
+<li><label><input type="checkbox"> Fix the diamond with virtual inheritance and say on which classes <c>virtual</c> is written.</label></li>
+<li><label><input type="checkbox"> Predict the constructor and destructor output order for a derived class with a member object.</label></li>
+<li><label><input type="checkbox"> Write a derived constructor that passes arguments to its base, including with multiple bases.</label></li>
+<li><label><input type="checkbox"> Explain who constructs a virtual base and why the middle classes' calls are ignored.</label></li>
+<li><label><input type="checkbox"> Write overloaded functions and predict which one a call selects (exact, promotion, conversion, ambiguity).</label></li>
+<li><label><input type="checkbox"> State three differences between overloading and overriding.</label></li>
+<li><label><input type="checkbox"> Overload <c>+</c>, unary <c>-</c>, <c>==</c>, <c>+=</c>, and both forms of <c>++</c> for a class.</label></li>
+<li><label><input type="checkbox"> Overload <c>&lt;&lt;</c> and <c>&gt;&gt;</c> for a class and explain why they are non-members.</label></li>
+<li><label><input type="checkbox"> Write a copy assignment operator with the self-assignment check; list the rule of three.</label></li>
+<li><label><input type="checkbox"> Write <c>operator[]</c> and <c>operator()</c> and say which operators cannot be overloaded.</label></li>
+<li><label><input type="checkbox"> Predict output when a non-virtual function is called through a base pointer.</label></li>
+<li><label><input type="checkbox"> Make a function virtual, override it with <c>override</c>, and call it through a base pointer.</label></li>
+<li><label><input type="checkbox"> Draw an object with its vptr and vtable and explain how a virtual call is dispatched.</label></li>
+<li><label><input type="checkbox"> Explain object slicing and how to avoid it.</label></li>
+<li><label><input type="checkbox"> Show why a non-virtual base destructor leaks and fix it.</label></li>
+<li><label><input type="checkbox"> Write an abstract class with a pure virtual function and two concrete subclasses used through a pointer array.</label></li>
+<li><label><input type="checkbox"> Explain why a subclass that overrides only some pure virtual functions is still abstract.</label></li>
+</ul>

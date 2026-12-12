@@ -169,3 +169,23 @@ M6 = dict(n=6,key="m6",title="Contemporary Issues",short="Contemporary Issues",h
   ("quantum","Quantum and neuromorphic computing","What they promise and their limits."),
   ("green","Energy efficiency and sustainability","Performance per watt as the design goal.")])])
 MODULES=[M1,M2,M3,M4,M5,M6]
+
+def _add(M,topic,sub):
+    for t in M["topics"]:
+        if t[0]==topic: t[3].append(sub)
+_add(M1,"codes",("ascii","ASCII and Unicode","Character codes: ASCII layout and UTF-8 basics."))
+_add(M1,"logic",("kmapx","K-maps: don't-cares and product-of-sums","Using X cells and writing POS from the zeros."))
+_add(M1,"logic",("hazard","Hazards in combinational circuits","Glitches from unequal delays; the consensus fix."))
+_add(M1,"comb",("compare","Magnitude comparator","Comparing two binary numbers."))
+_add(M2,"fsm",("reduce","State reduction and state assignment","Merging equivalent states; binary vs one-hot."))
+_add(M2,"reg",("loadreg","Registers with load and enable","Hold, load and shift control."))
+_add(M2,"cnt",("decade","Decade (BCD) counters and cascading","Counting 0 to 9, then 00 to 99."))
+_add(M2,"timing",("meta","Metastability and synchronizers","Crossing between clock domains safely."))
+_add(M3,"mult",("addsub","Addition, subtraction and overflow detection","The hardware overflow rule."))
+_add(M3,"isa",("c2asm","Translating C to assembly","if/else and loops in LEGv8 style."))
+_add(M3,"dp",("pcupdate","PC update and branch logic","The branch path omitted earlier."))
+_add(M4,"cache",("perf","Multi-level caches and the three Cs","AMAT with L1 and L2; kinds of misses."))
+_add(M4,"io",("daisy","Interrupt priority and the daisy chain","Who is served first."))
+_add(M5,"stack",("nvic","Interrupts on Cortex-M: stacking and the NVIC","What the hardware saves automatically."))
+_add(M6,"hetero",("chiplet","Chiplets and advanced packaging","Building big systems from small dies."))
+_add(M6,"emerging",("edge","Edge computing, IoT and TinyML","Computing near the sensor."))

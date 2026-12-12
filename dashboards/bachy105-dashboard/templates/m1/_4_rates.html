@@ -1,0 +1,77 @@
+<h2 id="m1-rates">4. Chemical kinetics: rate, order and molecularity</h2>
+<p class="lead">Thermodynamics said the Haber reaction at 298 K is strongly favourable (K ≈ 6 × 10⁵). Nitrogen and hydrogen sit together for years without forming ammonia. <strong>Kinetics</strong> studies how fast reactions go, what controls the speed, and what route (mechanism) the atoms take.</p>
+
+<h3 id="m1-rates-rate">4.1 Rate of reaction, rate equation, order and molecularity</h3>
+<div class="box def"><p><strong>Rate of reaction</strong> is the change in concentration of a reactant or product per unit time. For aA + bB → cC + dD:</p>
+<div class="eq">rate = −(1/a) d[A]/dt = −(1/b) d[B]/dt = +(1/c) d[C]/dt = +(1/d) d[D]/dt</div>
+<p>The factors 1/a, 1/b … make the rate the same whichever species you follow. Units: mol L⁻¹ s⁻¹ (mol dm⁻³ s⁻¹).</p></div>
+<div class="box ex"><p>N₂ + 3H₂ → 2NH₃. If NH₃ forms at 0.60 mol L⁻¹ s⁻¹, then rate = ½ × 0.60 = <strong>0.30 mol L⁻¹ s⁻¹</strong>; H₂ is consumed at 3 × 0.30 = 0.90 and N₂ at 0.30 mol L⁻¹ s⁻¹.</p></div>
+<p><strong>Average rate</strong> = Δ[A]/Δt over an interval; <strong>instantaneous rate</strong> = slope of the tangent to the [A] vs t curve at that moment. <em>Initial rate</em> is the instantaneous rate at t = 0 (useful for finding orders, 4.3).</p>
+<h4>Rate equation (rate law)</h4>
+<div class="box def"><p>The <strong>rate equation</strong> relates rate to concentrations: <strong>rate = k [A]<sup>m</sup> [B]<sup>n</sup></strong>. The exponents m and n are the <strong>orders</strong> with respect to A and B; the <strong>overall order</strong> is m + n. k is the <strong>rate constant</strong> (depends on T and catalyst but not on concentration). Orders are found by <em>experiment</em>, not from the balanced equation.</p></div>
+<div class="tbl"><table><tr><th>Overall order</th><th>Rate law</th><th>Units of k</th></tr>
+<tr><td>0</td><td>rate = k</td><td>mol L⁻¹ s⁻¹</td></tr>
+<tr><td>1</td><td>rate = k[A]</td><td>s⁻¹</td></tr>
+<tr><td>2</td><td>rate = k[A]² or k[A][B]</td><td>L mol⁻¹ s⁻¹</td></tr>
+<tr><td>3</td><td>rate = k[A]²[B]</td><td>L² mol⁻² s⁻¹</td></tr>
+<tr><td>n</td><td></td><td>(mol L⁻¹)<sup>1−n</sup> s⁻¹</td></tr></table></div>
+<p>The units of k reveal the order at once: a k in s⁻¹ means first order. Orders can be zero (rate independent of that reactant), integer, fractional (typical of chain reactions), or even negative (an inhibitor).</p>
+<h4>Molecularity</h4>
+<div class="box def"><p><strong>Molecularity</strong> is the number of reactant species that collide in a <em>single elementary step</em>: unimolecular (1), bimolecular (2), termolecular (3). It is a theoretical property of one step, always a whole number, rarely above 2 (three-body collisions are rare).</p></div>
+<div class="tbl"><table><tr><th></th><th>Order</th><th>Molecularity</th></tr>
+<tr><td>Found by</td><td>experiment (rate law)</td><td>mechanism (theory)</td></tr>
+<tr><td>Applies to</td><td>overall reaction or each reactant</td><td>one elementary step only</td></tr>
+<tr><td>Values</td><td>0, fractional, negative, integers</td><td>1, 2 (rarely 3), never 0 or fractional</td></tr>
+<tr><td>Equals each other when…</td><td colspan="2">…the reaction is a single elementary step</td></tr></table></div>
+<div class="box ex"><p><strong>Stoichiometry ≠ order.</strong> 2N₂O₅ → 4NO₂ + O₂ looks “second order” but experiment gives rate = k[N₂O₅]: <strong>first order</strong> (the rate-determining step is the unimolecular N₂O₅ → NO₂ + NO₃).</p>
+<p>H₂O₂ + 2I⁻ + 2H⁺ → I₂ + 2H₂O has rate = k[H₂O₂][I⁻]: second order overall, though 5 reactant particles appear in the equation. The slow step involves only H₂O₂ and I⁻.</p>
+<p>Hydrolysis of ethyl acetate in a large excess of water is first order though water is a reactant: see 4.4.</p></div>
+<div class="box mis"><p><strong>“Order = sum of the stoichiometric coefficients.”</strong> Only true by coincidence for elementary steps. <strong>“Molecularity can be zero or fractional.”</strong> No: a molecule count is a whole number. <strong>“Zero order means the reaction doesn’t depend on anything.”</strong> It means the rate doesn’t depend on <em>that reactant’s concentration</em>, as when a catalyst surface is saturated; it still depends on T and the catalyst.</p></div>
+
+<h3 id="m1-rates-integral">4.2 Integral rate equations and half-life</h3>
+<p>The rate law relates rate (a slope) to concentration. We integrate it to get concentration as a function of time: the useful form for “how much is left after t?”.</p>
+<div class="tbl"><table><tr><th>Order</th><th>Differential</th><th>Integrated</th><th>Straight-line plot</th><th>Half-life t<sub>½</sub></th></tr>
+<tr><td>0</td><td>−d[A]/dt = k</td><td>[A] = [A]₀ − kt</td><td>[A] vs t (slope −k)</td><td>[A]₀/(2k)</td></tr>
+<tr><td>1</td><td>−d[A]/dt = k[A]</td><td>ln[A] = ln[A]₀ − kt</td><td>ln[A] vs t (slope −k)</td><td>0.693/k</td></tr>
+<tr><td>2 (one reactant)</td><td>−d[A]/dt = k[A]²</td><td>1/[A] = 1/[A]₀ + kt</td><td>1/[A] vs t (slope +k)</td><td>1/(k[A]₀)</td></tr></table></div>
+<h4>Derivation, first order</h4>
+<p>−d[A]/dt = k[A] ⟹ d[A]/[A] = −k dt. Integrate from [A]₀ at t = 0 to [A] at t: ln([A]/[A]₀) = −kt, i.e. [A] = [A]₀e<sup>−kt</sup> (exponential decay). Rearranged for use with log₁₀: <strong>k = (2.303/t) log([A]₀/[A])</strong>. Setting [A] = [A]₀/2 gives t<sub>½</sub> = ln 2/k = 0.693/k, <em>independent of the starting concentration</em>, the signature of first order (like radioactive decay).</p>
+<h4>Derivation, second order</h4>
+<p>−d[A]/dt = k[A]² ⟹ d[A]/[A]² = −k dt. Integrating from [A]₀ to [A] gives 1/[A] − 1/[A]₀ = kt. At t<sub>½</sub>, [A] = [A]₀/2 so 2/[A]₀ − 1/[A]₀ = kt<sub>½</sub> ⟹ t<sub>½</sub> = 1/(k[A]₀): half-life <em>increases</em> as the reactant is used up.</p>
+<figure>{% include "m1/fig_orders.svg" %}<figcaption>Same initial rate, three different fates. A zero-order reaction ends abruptly; a first-order one keeps falling by a constant <em>fraction</em> per unit time; a second-order reaction slows down the most as it proceeds.</figcaption></figure>
+<div class="box ex"><p><strong>First order.</strong> k = 0.0231 min⁻¹. t<sub>½</sub> = 0.693/0.0231 = <strong>30.0 min</strong>. After 90 min (3 half-lives) 1/8 = 12.5 % remains. After 100 min: [A]/[A]₀ = e<sup>−2.31</sup> = <strong>0.0993 ≈ 9.9 %</strong>. Time for 90 % completion: t = (2.303/k) log(10) = 2.303/0.0231 = <strong>99.7 min</strong> (about 3.3 half-lives).</p>
+<p><strong>Second order.</strong> k = 0.050 L mol⁻¹ s⁻¹, [A]₀ = 0.20 M. t<sub>½</sub> = 1/(0.050 × 0.20) = <strong>100 s</strong>. After 300 s: 1/[A] = 1/0.20 + 0.050 × 300 = 5.0 + 15.0 = 20.0, so [A] = <strong>0.050 M</strong>. (Note: the next half-life is 1/(0.05 × 0.10) = 200 s, twice as long.)</p>
+<p><strong>Zero order.</strong> [A]₀ = 0.50 M, k = 2.5 × 10⁻³ M min⁻¹. t<sub>½</sub> = 0.50/(2 × 2.5 × 10⁻³) = <strong>100 min</strong>; the reaction is complete at t = [A]₀/k = <strong>200 min</strong> (exactly twice the half-life). Typical of reactions on a saturated catalyst surface (decomposition of NH₃ on hot tungsten).</p></div>
+<div class="box mis"><p><strong>“Half-life is always constant.”</strong> Only for first order. For zero order t<sub>½</sub> ∝ [A]₀; for second order t<sub>½</sub> ∝ 1/[A]₀. <strong>“A reaction finishes after two half-lives.”</strong> After two, 25 % remains; after ten, still 0.1 %. A first-order process never <em>exactly</em> finishes.</p></div>
+
+<h3 id="m1-rates-determine">4.3 Finding the order from data <span class="pill">extra</span></h3>
+<h4>Method 1: initial rates</h4>
+<p>Run several experiments changing one concentration at a time, and compare initial rates.</p>
+<div class="tbl"><table><tr><th>Exp.</th><th>[A] (M)</th><th>[B] (M)</th><th>Initial rate (M s⁻¹)</th></tr>
+<tr><td>1</td><td>0.10</td><td>0.10</td><td>2.0 × 10⁻³</td></tr>
+<tr><td>2</td><td>0.20</td><td>0.10</td><td>4.0 × 10⁻³</td></tr>
+<tr><td>3</td><td>0.10</td><td>0.20</td><td>8.0 × 10⁻³</td></tr></table></div>
+<div class="box ex"><p>1→2: [A] ×2, [B] fixed, rate ×2 ⟹ m = <strong>1</strong>. 1→3: [B] ×2, [A] fixed, rate ×4 ⟹ n = <strong>2</strong>. Rate = k[A][B]²: overall order 3. k = 2.0 × 10⁻³ /(0.10 × 0.10²) = <strong>2.0 L² mol⁻² s⁻¹</strong> (units fit order 3 ✓).</p></div>
+<h4>Method 2: integrated rate (graphical)</h4>
+<p>Plot [A], ln[A] and 1/[A] against t; the one that is a straight line gives the order, and its slope gives k.</p>
+<h4>Method 3: half-life</h4>
+<p>t<sub>½</sub> ∝ [A]₀<sup>1−n</sup>. Double [A]₀: if t<sub>½</sub> doubles (n = 0), stays the same (n = 1), halves (n = 2).</p>
+<div class="box ex"><p>[A] = 0.100 M at 0, 0.0500 M at 20 min, 0.0250 M at 40 min. Each halving takes 20 min regardless of the current concentration ⟹ <strong>first order</strong>, k = 0.693/20 = <strong>0.0347 min⁻¹</strong>.</p></div>
+<h4>Isolation method</h4>
+<p>Use a large excess of every reactant but one; the excess reactants’ concentrations stay effectively constant and fold into k, leaving a simple law for the one you follow. The next section is the classic application.</p>
+<div class="box mis"><p><strong>“Doubling a concentration and seeing the rate double proves first order overall.”</strong> It proves first order <em>in that reactant</em>; the others may also matter. Change one at a time.</p></div>
+
+<h3 id="m1-rates-pseudo">4.4 Pseudo-first-order reactions and ester hydrolysis <span class="pill">extra</span></h3>
+<p>Acid-catalysed hydrolysis of ethyl acetate (a lab experiment in this course):</p>
+<div class="eq">CH₃COOC₂H₅ + H₂O → CH₃COOH + C₂H₅OH &nbsp; (H⁺ as catalyst)</div>
+<p>True rate = k[ester][H₂O]. But the ester is dilute (~0.1 M) and water is the solvent (~55 M): over the reaction [H₂O] changes by &lt; 0.2 %. So k[H₂O] is effectively a constant k′:</p>
+<div class="eq">rate = k′[ester] &nbsp;&nbsp; with k′ = k[H₂O] ≈ constant &nbsp; ⟹ &nbsp; <em>pseudo-first-order</em></div>
+<p>Molecularity of the elementary step is two (ester + water); order is one. A clean demonstration that order ≠ molecularity. The inversion of cane sugar (sucrose + water → glucose + fructose) behaves the same way.</p>
+<h4>How the lab experiment finds k</h4>
+<p>Acetic acid is produced, so its concentration rises with time. Withdraw equal aliquots at times t, quench in ice, and titrate with standard NaOH (phenolphthalein). The titre includes the HCl catalyst (a constant V₀ from the t = 0 aliquot) plus the acetic acid formed. Let V<sub>∞</sub> be the titre after complete hydrolysis (heat the sample), and V<sub>t</sub> at time t:</p>
+<div class="eq">[ester]<sub>0</sub> ∝ (V<sub>∞</sub> − V₀) &nbsp;&nbsp; [ester]<sub>t</sub> ∝ (V<sub>∞</sub> − V<sub>t</sub>) &nbsp;&nbsp; ⟹ &nbsp; k′ = (2.303/t) log[(V<sub>∞</sub> − V₀)/(V<sub>∞</sub> − V<sub>t</sub>)]</div>
+<div class="box ex"><p>V₀ = 10.0 mL, V<sub>∞</sub> = 50.0 mL, V<sub>t</sub> = 26.0 mL at t = 30 min. k′ = (2.303/30) × log(40.0/24.0) = 0.07677 × 0.2218 = <strong>0.0170 min⁻¹</strong>. Half-life = 0.693/0.0170 = <strong>40.7 min</strong>. In practice you plot log(V<sub>∞</sub> − V<sub>t</sub>) against t for several times: a straight line confirms first order, and slope = −k′/2.303.</p></div>
+<ul><li><strong>Why quench?</strong> Reaction continues in the pipette; ice slows it so the titre reflects the sampling time.</li>
+<li><strong>Why is V<sub>∞</sub> found by warming?</strong> To force the reaction to completion so the total acid is known.</li>
+<li><strong>Doubling the acid concentration</strong> raises k′ (H⁺ is a catalyst, appearing in the rate law even though it is not consumed).</li></ul>
+<div class="box mis"><p><strong>“Pseudo-first-order means the reaction is really second order and the fit is bad.”</strong> It is second order in principle, but in practice, with excess of one reagent, it obeys a first-order law almost exactly; the fit is excellent, and k′ must be divided by the excess concentration to recover the true k (here k = k′/[H₂O]).</p></div>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ course.code }} Study Dashboard{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body {% block bodyattr %}{% endblock %}>
+<nav class="topnav">
+  <a class="brand" href="{{ url_for('index') }}">{{ course.code }}</a>
+  <a href="{{ url_for('index') }}">Dashboard</a>
+  {% for m in modules if m.available %}<a href="{{ url_for('module', n=m.n) }}">Module {{ m.n }}</a>{% endfor %}
+  <span class="sp"></span>
+  {% block navextra %}{% endblock %}
+  <a href="{{ url_for('quiz_setup') }}">Quiz</a>
+  <a href="{{ url_for('recap') }}">Recap</a>
+</nav>
+{% block content %}{% endblock %}
+<footer>{{ course.code }} &middot; {{ course.title }} &middot; notes written from the syllabus (v{{ course.version }}); no lesson notes were supplied.</footer>
+</body>
+</html>

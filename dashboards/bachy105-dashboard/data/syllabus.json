@@ -1,0 +1,1100 @@
+{
+ "course": "BACHY105",
+ "title": "Applied Chemistry",
+ "modules": [
+  {
+   "n": 1,
+   "key": "thermo-kinetics",
+   "title": "Chemical thermodynamics and kinetics",
+   "short": "Thermo & kinetics",
+   "hours": 9,
+   "color": "#8a5a2b",
+   "built": true,
+   "scope": "Full module",
+   "syllabus": "Introduction-terminologies; zeroth law; first law; enthalpy and heat capacity; applications of the first law; second law; Carnot cycle; third law; Gibbs-Helmholtz equation. Chemical kinetics: rate equation, order, integral rate equations, half-life, molecularity, collision theory, effect of temperature and catalysts; numericals.",
+   "topics": [
+    {
+     "id": "m1-first",
+     "title": "Basic terms, zeroth law and first law",
+     "summary": "The vocabulary of thermodynamics, then energy bookkeeping: internal energy, work, heat, enthalpy and heat capacity.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-first-terms",
+       "title": "Terminologies: system, surroundings, state and path functions",
+       "summary": "Open/closed/isolated systems, properties, processes, state vs path functions.",
+       "extra": false
+      },
+      {
+       "id": "m1-first-zeroth",
+       "title": "Zeroth law and temperature",
+       "summary": "Thermal equilibrium is transitive; why a thermometer works.",
+       "extra": false
+      },
+      {
+       "id": "m1-first-firstlaw",
+       "title": "First law of thermodynamics",
+       "summary": "ΔU = q + w, sign convention, internal energy as a state function.",
+       "extra": false
+      },
+      {
+       "id": "m1-first-work",
+       "title": "Work in expansion: reversible and irreversible",
+       "summary": "P–V work, area under the curve, why reversible gives maximum work.",
+       "extra": true
+      },
+      {
+       "id": "m1-first-enthalpy",
+       "title": "Enthalpy and heat capacity",
+       "summary": "H = U + PV, q at constant p vs constant V, Cₚ, Cᵥ and Cₚ − Cᵥ = R.",
+       "extra": false
+      },
+      {
+       "id": "m1-first-apps",
+       "title": "Applications of the first law",
+       "summary": "Isothermal, adiabatic, isochoric, isobaric processes; free expansion; calorimetry.",
+       "extra": false
+      },
+      {
+       "id": "m1-first-thermochem",
+       "title": "Thermochemistry: Hess's law and Kirchhoff's equation",
+       "summary": "Adding reactions, formation enthalpies, ΔH at another temperature.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m1-second",
+     "title": "Second law, Carnot cycle and third law",
+     "summary": "Why some processes happen and others don't: entropy, the best possible engine, and the absolute zero of entropy.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-second-second",
+       "title": "Second law of thermodynamics and entropy",
+       "summary": "Kelvin–Planck and Clausius statements; ΔSₒₙᵣᵥ ≥ 0.",
+       "extra": false
+      },
+      {
+       "id": "m1-second-carnot",
+       "title": "Carnot cycle",
+       "summary": "Four reversible steps, efficiency 1 − Tᶜ/Tʰ, refrigerators and heat pumps.",
+       "extra": false
+      },
+      {
+       "id": "m1-second-entropy",
+       "title": "Entropy calculations",
+       "summary": "Phase changes, heating, expansion, ΔS of the surroundings.",
+       "extra": true
+      },
+      {
+       "id": "m1-second-third",
+       "title": "Third law and absolute entropy",
+       "summary": "S = 0 for a perfect crystal at 0 K; standard molar entropies and ΔS° of reactions.",
+       "extra": false
+      }
+     ]
+    },
+    {
+     "id": "m1-gibbs",
+     "title": "Free energy and the Gibbs–Helmholtz equation",
+     "summary": "One quantity that combines the first and second laws and decides spontaneity at constant T and p.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-gibbs-gibbs",
+       "title": "Gibbs free energy and spontaneity",
+       "summary": "G = H − TS; the four sign cases of ΔH and ΔS.",
+       "extra": false
+      },
+      {
+       "id": "m1-gibbs-gh",
+       "title": "Gibbs–Helmholtz equation",
+       "summary": "How ΔG changes with temperature, derivation and uses.",
+       "extra": false
+      },
+      {
+       "id": "m1-gibbs-equil",
+       "title": "ΔG°, equilibrium constant and van't Hoff equation",
+       "summary": "ΔG° = −RT ln K and how K moves with T.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m1-rates",
+     "title": "Chemical kinetics: rate, order and molecularity",
+     "summary": "How fast reactions go and how to find out from data.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-rates-rate",
+       "title": "Rate of reaction, rate equation, order and molecularity",
+       "summary": "Rate law, rate constant and units; why order is not the same as molecularity.",
+       "extra": false
+      },
+      {
+       "id": "m1-rates-integral",
+       "title": "Integral rate equations and half-life",
+       "summary": "Zero, first and second order: equations, straight-line plots, t½.",
+       "extra": false
+      },
+      {
+       "id": "m1-rates-determine",
+       "title": "Finding the order from data",
+       "summary": "Initial rates, integrated method, half-life method.",
+       "extra": true
+      },
+      {
+       "id": "m1-rates-pseudo",
+       "title": "Pseudo-first-order reactions and ester hydrolysis",
+       "summary": "The ethyl acetate lab experiment, k from titration data.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m1-theory",
+     "title": "Collision theory, temperature and catalysts",
+     "summary": "Why reactions have activation energies, why heating speeds them up, and how catalysts help.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-theory-collision",
+       "title": "Collision theory of reaction rate",
+       "summary": "Collision frequency, activation energy, orientation (steric) factor.",
+       "extra": false
+      },
+      {
+       "id": "m1-theory-arrhenius",
+       "title": "Effect of temperature: the Arrhenius equation",
+       "summary": "k = A e^(−Ea/RT), two-temperature form and Arrhenius plot.",
+       "extra": false
+      },
+      {
+       "id": "m1-theory-catalyst",
+       "title": "Effect of catalysts",
+       "summary": "Lower Eₐ by a new path; homogeneous, heterogeneous, enzyme; what catalysts cannot do.",
+       "extra": false
+      },
+      {
+       "id": "m1-theory-mechanism",
+       "title": "Reaction mechanisms and the rate-determining step",
+       "summary": "Elementary steps, intermediates, deriving a rate law.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m1-practice",
+     "title": "Practice problems and glossary",
+     "summary": "Numerical problems with verified answers across the module, plus a glossary.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-practice-problems",
+       "title": "Numerical problems with answers",
+       "summary": "Fourteen problems, each with a worked answer.",
+       "extra": true
+      },
+      {
+       "id": "m1-practice-glossary",
+       "title": "Glossary of key terms",
+       "summary": "One-line definitions of every term in the module.",
+       "extra": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "key": "energy-devices",
+   "title": "Energy devices",
+   "short": "Energy devices",
+   "hours": 8,
+   "color": "#1f6f6b",
+   "built": true,
+   "scope": "Full module",
+   "syllabus": "Electrochemical and electrolytic cells; electrode materials with examples (semiconductors); classification of batteries; chemistry of Li-ion secondary batteries; fuel cells: H2-O2 and solid oxide fuel cell (SOFC); solar cells: photovoltaic cell (silicon based), photoelectrochemical cells and dye-sensitized cells.",
+   "topics": [
+    {
+     "id": "m2-cells",
+     "title": "Electrochemical and electrolytic cells",
+     "summary": "How a spontaneous redox reaction gives electricity, how electricity forces a non-spontaneous one, and what electrodes are made of.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-cells-galvanic",
+       "title": "Electrochemical (galvanic) cell",
+       "summary": "Daniell cell, anode/cathode, salt bridge, cell notation, EMF and what it means for spontaneity.",
+       "extra": false
+      },
+      {
+       "id": "m2-cells-nernst",
+       "title": "Cell potential and the Nernst equation",
+       "summary": "E°cell from table values, ΔG = −nFE, and how concentration shifts the voltage.",
+       "extra": false
+      },
+      {
+       "id": "m2-cells-electrolytic",
+       "title": "Electrolytic cell",
+       "summary": "Driving a non-spontaneous reaction with an external supply; polarity flip; side-by-side with galvanic.",
+       "extra": false
+      },
+      {
+       "id": "m2-cells-electrodes",
+       "title": "Electrode materials, with semiconductor examples",
+       "summary": "What a good electrode needs; metals, carbon, and semiconductors such as Si, TiO₂, LiCoO₂.",
+       "extra": false
+      },
+      {
+       "id": "m2-cells-refs",
+       "title": "Electrode potential, the SHE and reference electrodes",
+       "summary": "Where table E° values come from; SHE, calomel, Ag/AgCl; converting between scales.",
+       "extra": true
+      },
+      {
+       "id": "m2-cells-types",
+       "title": "Types of electrodes and the electrochemical series",
+       "summary": "Metal–ion, gas, redox, metal–insoluble-salt and ion-selective electrodes; what the series predicts.",
+       "extra": true
+      },
+      {
+       "id": "m2-cells-conc",
+       "title": "Concentration cells",
+       "summary": "Same metal both sides, different concentrations: EMF with E° = 0.",
+       "extra": true
+      },
+      {
+       "id": "m2-cells-thermo",
+       "title": "Thermodynamics from EMF: ΔS, ΔH and K",
+       "summary": "Temperature coefficient of EMF gives entropy and enthalpy; E° gives the equilibrium constant.",
+       "extra": true
+      },
+      {
+       "id": "m2-cells-faraday",
+       "title": "Faraday's laws and applications of electrolysis",
+       "summary": "Mass–charge relations, current efficiency, electroplating and electrolysis of water.",
+       "extra": true
+      },
+      {
+       "id": "m2-cells-corrosion",
+       "title": "Corrosion as a galvanic cell",
+       "summary": "Why iron rusts, and how sacrificial anodes and coatings use the same cell idea.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m2-batteries",
+     "title": "Classification of batteries and Li-ion chemistry",
+     "summary": "Primary, secondary, reserve; the key numbers (voltage, capacity, energy); and the rocking-chair chemistry of a Li-ion cell.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-batteries-classes",
+       "title": "Classification of batteries",
+       "summary": "Primary vs secondary vs reserve, with examples and when each is used.",
+       "extra": false
+      },
+      {
+       "id": "m2-batteries-metrics",
+       "title": "Battery parameters: voltage, capacity, energy",
+       "summary": "Ah, Wh, C-rate and specific capacity; how to compute them.",
+       "extra": false
+      },
+      {
+       "id": "m2-batteries-liion",
+       "title": "Chemistry of the Li-ion secondary battery",
+       "summary": "LiCoO₂ cathode, graphite anode, intercalation, charge/discharge reactions, the SEI, safety.",
+       "extra": false
+      },
+      {
+       "id": "m2-batteries-specific",
+       "title": "Specific systems: Leclanché, alkaline, lead–acid, Ni–Cd and Ni–MH",
+       "summary": "Electrodes, reactions and voltage of the classic batteries.",
+       "extra": true
+      },
+      {
+       "id": "m2-batteries-materials",
+       "title": "Li-ion materials: cathode and anode families",
+       "summary": "LCO, NMC, LFP, LMO; graphite, LTO, silicon; electrolyte and separator.",
+       "extra": true
+      },
+      {
+       "id": "m2-batteries-performance",
+       "title": "Performance, ageing, safety and battery packs",
+       "summary": "Cycle life, self-discharge, efficiency, thermal runaway, series/parallel packs, BMS.",
+       "extra": true
+      },
+      {
+       "id": "m2-batteries-beyond",
+       "title": "Beyond Li-ion: Na-ion, solid-state, Li–S, flow batteries, supercapacitors",
+       "summary": "What each trades off against Li-ion.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m2-fuelcells",
+     "title": "Fuel cells: H₂–O₂ and SOFC",
+     "summary": "Cells that burn fuel electrochemically and never 'run flat' while fuel is supplied.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-fuelcells-h2o2",
+       "title": "H₂–O₂ fuel cell",
+       "summary": "Anode and cathode reactions, electrolyte options, efficiency from ΔG/ΔH.",
+       "extra": false
+      },
+      {
+       "id": "m2-fuelcells-sofc",
+       "title": "Solid oxide fuel cell (SOFC)",
+       "summary": "Ceramic O²⁻ conductor (YSZ), 600–1000 °C operation, fuel flexibility.",
+       "extra": false
+      },
+      {
+       "id": "m2-fuelcells-types",
+       "title": "Fuel-cell types at a glance",
+       "summary": "PEMFC, AFC, PAFC, MCFC, SOFC compared by electrolyte, ion, temperature and use.",
+       "extra": true
+      },
+      {
+       "id": "m2-fuelcells-thermo",
+       "title": "Fuel-cell thermodynamics and the Nernst voltage",
+       "summary": "Effect of pressure and temperature on voltage; HHV vs LHV efficiency.",
+       "extra": true
+      },
+      {
+       "id": "m2-fuelcells-polar",
+       "title": "Polarization curve and voltage losses",
+       "summary": "Activation, ohmic and concentration losses; stack power and fuel use.",
+       "extra": true
+      },
+      {
+       "id": "m2-fuelcells-dmfc",
+       "title": "Direct methanol fuel cell and hydrogen supply",
+       "summary": "Liquid fuel option; how hydrogen is made and stored.",
+       "extra": true
+      },
+      {
+       "id": "m2-fuelcells-sofcdepth",
+       "title": "SOFC in depth: ionic conduction and cell design",
+       "summary": "Vacancy hopping in doped zirconia, planar vs tubular, internal reforming.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m2-solar",
+     "title": "Solar cells: PV, PEC and dye-sensitized",
+     "summary": "Turning photons into electron flow: the silicon p-n junction, photoelectrochemical cells, and the DSSC.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-solar-pv",
+       "title": "Photovoltaic cell (silicon based)",
+       "summary": "Band gap, p-n junction, photogeneration, I–V curve, fill factor and efficiency.",
+       "extra": false
+      },
+      {
+       "id": "m2-solar-pec",
+       "title": "Photoelectrochemical cell",
+       "summary": "Semiconductor–electrolyte junction; light-driven water splitting.",
+       "extra": false
+      },
+      {
+       "id": "m2-solar-dssc",
+       "title": "Dye-sensitized solar cell (DSSC)",
+       "summary": "Dye, TiO₂, iodide/triiodide, counter electrode; the energy-level cascade.",
+       "extra": false
+      },
+      {
+       "id": "m2-solar-basics",
+       "title": "Semiconductor basics for solar cells",
+       "summary": "Bands, doping, carriers, absorption and the solar spectrum.",
+       "extra": true
+      },
+      {
+       "id": "m2-solar-fab",
+       "title": "From sand to cell: silicon PV manufacture and structure",
+       "summary": "Refining, Siemens process, wafers, emitter, anti-reflection coating, contacts.",
+       "extra": true
+      },
+      {
+       "id": "m2-solar-circuit",
+       "title": "Equivalent circuit and the diode equation",
+       "summary": "Photocurrent, diode, series and shunt resistance; Vₒc formula.",
+       "extra": true
+      },
+      {
+       "id": "m2-solar-losses",
+       "title": "Efficiency limits and loss mechanisms",
+       "summary": "Sub-gap and thermalization loss, Shockley–Queisser limit, temperature effect.",
+       "extra": true
+      },
+      {
+       "id": "m2-solar-gens",
+       "title": "Generations of photovoltaics",
+       "summary": "Wafer Si, thin films (CdTe, CIGS), perovskites, tandems.",
+       "extra": true
+      },
+      {
+       "id": "m2-solar-system",
+       "title": "Modules, arrays and sizing a system",
+       "summary": "Cells in series/parallel, peak-sun-hours, energy yield.",
+       "extra": true
+      },
+      {
+       "id": "m2-solar-pecmat",
+       "title": "PEC materials and solar-to-hydrogen efficiency",
+       "summary": "Candidate photoelectrodes and the STH figure of merit.",
+       "extra": true
+      },
+      {
+       "id": "m2-solar-dsscdepth",
+       "title": "DSSC in depth: components, kinetics and IPCE",
+       "summary": "Dyes, electrolytes, timescales of each step, quantum efficiency.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m2-practice",
+     "title": "Practice problems and glossary",
+     "summary": "Numerical problems with worked answers across the whole module, plus a glossary of every key term.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-practice-problems",
+       "title": "Numerical problems with answers",
+       "summary": "Twelve problems, each with a verified answer and the route to it.",
+       "extra": true
+      },
+      {
+       "id": "m2-practice-glossary",
+       "title": "Glossary of key terms",
+       "summary": "One-line definitions of every term used in the module.",
+       "extra": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "key": "functional-materials",
+   "title": "Functional materials",
+   "short": "Functional materials",
+   "hours": 10,
+   "color": "#7a4a8a",
+   "built": true,
+   "scope": "Full module",
+   "syllabus": "Electrical materials: Ohm's law, resistivity, classification into metals, semiconductors (intrinsic and extrinsic, Si), insulators and superconductors. Magnetic materials: para-, dia-, ferro- and anti-ferromagnetism, applications in storage devices. Liquid cooling: types of coolants, thermal conductivity, applications. Nanomaterials: introduction, top-down and bottom-up synthesis, bulk vs nano (gold), quantum dots.",
+   "topics": [
+    {
+     "id": "m3-electrical",
+     "title": "Electrical materials",
+     "summary": "Why a copper wire, a silicon chip and a glass rod behave so differently, and what happens when resistance disappears.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-electrical-ohm",
+       "title": "Ohm's law, resistance, resistivity and conductivity",
+       "summary": "V = IR, R = ρL/A, drift velocity and mobility.",
+       "extra": false
+      },
+      {
+       "id": "m3-electrical-bands",
+       "title": "Classification: metals, semiconductors, insulators",
+       "summary": "Band theory explains the three families by the size of the gap.",
+       "extra": false
+      },
+      {
+       "id": "m3-electrical-intrinsic",
+       "title": "Intrinsic semiconductors (silicon)",
+       "summary": "Electrons and holes in pure Si, carrier concentration, temperature dependence.",
+       "extra": false
+      },
+      {
+       "id": "m3-electrical-extrinsic",
+       "title": "Extrinsic semiconductors: n-type and p-type doping",
+       "summary": "Donors, acceptors, mass-action law, conductivity of doped Si.",
+       "extra": false
+      },
+      {
+       "id": "m3-electrical-super",
+       "title": "Superconductors",
+       "summary": "Zero resistance, Meissner effect, Type I/II, BCS idea, applications.",
+       "extra": false
+      },
+      {
+       "id": "m3-electrical-temp",
+       "title": "Temperature dependence of resistivity",
+       "summary": "Metals vs semiconductors vs superconductors.",
+       "extra": true
+      },
+      {
+       "id": "m3-electrical-hall",
+       "title": "Hall effect and carrier type",
+       "summary": "How to measure carrier density and sign.",
+       "extra": true
+      },
+      {
+       "id": "m3-electrical-pn",
+       "title": "The p–n junction and semiconductor devices",
+       "summary": "Diode, LED, solar cell, transistor in one page.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m3-magnetic",
+     "title": "Magnetic materials",
+     "summary": "Where magnetism comes from in atoms, the five kinds of magnetic order, and how a hard disk stores bits.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-magnetic-basics",
+       "title": "Magnetic quantities and the origin of magnetism",
+       "summary": "B, H, M, susceptibility, spin and orbital moments, Bohr magneton.",
+       "extra": true
+      },
+      {
+       "id": "m3-magnetic-types",
+       "title": "Dia-, para-, ferro- and anti-ferromagnetism",
+       "summary": "Spin pictures, susceptibilities, Curie and Néel temperatures, ferrimagnetism.",
+       "extra": false
+      },
+      {
+       "id": "m3-magnetic-hysteresis",
+       "title": "Domains, hysteresis, soft and hard magnets",
+       "summary": "B–H loop, coercivity, remanence, transformer cores vs permanent magnets.",
+       "extra": true
+      },
+      {
+       "id": "m3-magnetic-storage",
+       "title": "Applications in storage devices",
+       "summary": "Hard disk, magnetic tape, GMR read heads, MRAM, the thermal-stability limit.",
+       "extra": false
+      }
+     ]
+    },
+    {
+     "id": "m3-cooling",
+     "title": "Liquid cooling",
+     "summary": "How liquids carry heat away from electronics and batteries, and how to choose and size a coolant.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-cooling-heat",
+       "title": "Heat transfer and thermal conductivity",
+       "summary": "Conduction, convection, radiation; Fourier's law.",
+       "extra": false
+      },
+      {
+       "id": "m3-cooling-coolants",
+       "title": "Types of coolants",
+       "summary": "Water, glycol mixtures, dielectric fluids, oils, liquid metals, nanofluids.",
+       "extra": false
+      },
+      {
+       "id": "m3-cooling-selection",
+       "title": "Properties that decide a coolant",
+       "summary": "Specific heat, conductivity, viscosity, freezing/boiling, dielectric strength, corrosion.",
+       "extra": true
+      },
+      {
+       "id": "m3-cooling-sizing",
+       "title": "Sizing a cooling loop: Q = ṁ c ΔT",
+       "summary": "Flow-rate calculations for a CPU, a server rack and an EV battery.",
+       "extra": true
+      },
+      {
+       "id": "m3-cooling-apps",
+       "title": "Applications of liquid cooling",
+       "summary": "Data centres, electric vehicles, power electronics, immersion and two-phase cooling.",
+       "extra": false
+      }
+     ]
+    },
+    {
+     "id": "m3-nano",
+     "title": "Nanomaterials",
+     "summary": "What changes when matter shrinks to the nanometre scale, how it is made, and the gold and quantum-dot examples.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-nano-intro",
+       "title": "Introduction: nanoscale, surface-to-volume ratio, classification",
+       "summary": "0D, 1D, 2D, 3D nanostructures; fullerene, CNT, graphene.",
+       "extra": false
+      },
+      {
+       "id": "m3-nano-topdown",
+       "title": "Top-down synthesis",
+       "summary": "Ball milling, lithography, etching, laser ablation.",
+       "extra": false
+      },
+      {
+       "id": "m3-nano-bottomup",
+       "title": "Bottom-up synthesis",
+       "summary": "Chemical reduction, sol–gel, hydrothermal, CVD, self-assembly; nucleation and growth.",
+       "extra": false
+      },
+      {
+       "id": "m3-nano-gold",
+       "title": "Bulk vs nano: the case of gold",
+       "summary": "Colour, melting point, catalysis, surface plasmon resonance.",
+       "extra": false
+      },
+      {
+       "id": "m3-nano-qd",
+       "title": "Quantum dots",
+       "summary": "Quantum confinement, size-tunable colour, applications.",
+       "extra": false
+      },
+      {
+       "id": "m3-nano-char",
+       "title": "Characterisation, hazards and applications",
+       "summary": "How nanomaterials are measured, safety, and where they are used.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m3-practice",
+     "title": "Practice problems and glossary",
+     "summary": "Numerical problems with verified answers across the module, plus a glossary.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-practice-problems",
+       "title": "Numerical problems with answers",
+       "summary": "Fourteen problems, each with a worked answer.",
+       "extra": true
+      },
+      {
+       "id": "m3-practice-glossary",
+       "title": "Glossary of key terms",
+       "summary": "One-line definitions of every term in the module.",
+       "extra": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "key": "spectroscopy",
+   "title": "Spectroscopic and diffraction techniques",
+   "short": "Spectroscopy & XRD",
+   "hours": 6,
+   "color": "#a0402f",
+   "built": true,
+   "scope": "Full module",
+   "syllabus": "Fundamental concepts in spectroscopic and diffraction techniques. Principle, instrumentation and applications of UV-Visible spectroscopy and powder X-ray diffraction (determination of crystallite size, numericals).",
+   "topics": [
+    {
+     "id": "m4-basics",
+     "title": "Fundamental concepts: light, matter and structure",
+     "summary": "The language shared by every technique in this module: wavelength, energy, and how radiation interacts with electrons and crystals.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-basics-em",
+       "title": "The electromagnetic spectrum, energy and units",
+       "summary": "E = hν = hc/λ, wavenumber, converting nm to eV to kJ/mol.",
+       "extra": false
+      },
+      {
+       "id": "m4-basics-interaction",
+       "title": "Interaction of radiation with matter: spectroscopy vs diffraction",
+       "summary": "Absorption, emission and scattering; why the two families need different wavelengths.",
+       "extra": false
+      },
+      {
+       "id": "m4-basics-levels",
+       "title": "Energy levels and selection rules",
+       "summary": "Quantised transitions, allowed vs forbidden, why intensities differ by 10⁴.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m4-uv",
+     "title": "UV–Visible spectroscopy",
+     "summary": "How molecules and nanomaterials absorb light, how a spectrophotometer measures it, and what you can learn.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-uv-principle",
+       "title": "Principle: electronic transitions and chromophores",
+       "summary": "σ→σ*, n→σ*, π→π*, n→π*, d–d and charge-transfer transitions.",
+       "extra": false
+      },
+      {
+       "id": "m4-uv-beer",
+       "title": "Beer–Lambert law",
+       "summary": "A = εbc, transmittance, linear range, deviations.",
+       "extra": false
+      },
+      {
+       "id": "m4-uv-instrument",
+       "title": "Instrumentation",
+       "summary": "Source, monochromator, cuvette, detector; single- and double-beam designs.",
+       "extra": false
+      },
+      {
+       "id": "m4-uv-apps",
+       "title": "Applications",
+       "summary": "Quantitative analysis, purity, kinetics, nanoparticles, band gaps, water analysis.",
+       "extra": false
+      },
+      {
+       "id": "m4-uv-conjugation",
+       "title": "Conjugation, auxochromes and shifts in λmax",
+       "summary": "Why longer conjugation means longer wavelength; bathochromic and hypsochromic shifts.",
+       "extra": true
+      },
+      {
+       "id": "m4-uv-colorimetry",
+       "title": "Colorimetric analysis and the smartphone digital-imaging method",
+       "summary": "Calibration curves for Ni²⁺ and Fe²⁺ (lab experiments).",
+       "extra": true
+      },
+      {
+       "id": "m4-uv-tauc",
+       "title": "Band gap from a Tauc plot",
+       "summary": "Using absorption spectra of ZnO, Cu₂O and quantum dots.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m4-xrd",
+     "title": "Powder X-ray diffraction",
+     "summary": "How X-rays reveal crystal structure, and how the width of a peak gives the size of the crystallites.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-xrd-principle",
+       "title": "Principle: crystals, planes and Bragg's law",
+       "summary": "Lattice planes, Miller indices, d-spacing and nλ = 2d sinθ.",
+       "extra": false
+      },
+      {
+       "id": "m4-xrd-instrument",
+       "title": "Instrumentation: X-ray source, goniometer, detector",
+       "summary": "How X-rays are produced and how a θ–2θ diffractometer works.",
+       "extra": false
+      },
+      {
+       "id": "m4-xrd-pattern",
+       "title": "Reading a powder pattern",
+       "summary": "Peak positions, intensities and widths; phase identification.",
+       "extra": true
+      },
+      {
+       "id": "m4-xrd-size",
+       "title": "Crystallite size: the Scherrer equation, and numericals",
+       "summary": "D = Kλ/(β cosθ) with worked problems.",
+       "extra": false
+      },
+      {
+       "id": "m4-xrd-indexing",
+       "title": "Indexing cubic patterns and lattice parameter",
+       "summary": "sin²θ ratios, FCC/BCC rules, finding a.",
+       "extra": true
+      },
+      {
+       "id": "m4-xrd-wh",
+       "title": "Strain broadening and the Williamson–Hall plot",
+       "summary": "Separating size from strain.",
+       "extra": true
+      },
+      {
+       "id": "m4-xrd-apps",
+       "title": "Applications and limitations",
+       "summary": "Phase, purity, size, lattice change; what XRD cannot do.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m4-practice",
+     "title": "Practice problems and glossary",
+     "summary": "Numerical problems with verified answers across the module, plus a glossary.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-practice-problems",
+       "title": "Numerical problems with answers",
+       "summary": "Fourteen problems, each with a worked answer.",
+       "extra": true
+      },
+      {
+       "id": "m4-practice-glossary",
+       "title": "Glossary of key terms",
+       "summary": "One-line definitions of every term in the module.",
+       "extra": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "key": "computational",
+   "title": "Computational chemistry basics to applications",
+   "short": "Computational chem",
+   "hours": 10,
+   "color": "#3a5fa0",
+   "built": true,
+   "scope": "Full module",
+   "syllabus": "Introduction: quantum mechanical calculations. Molecular orbital theory: atomic orbitals, molecular orbitals. Orbital interactions and chemical bonding. Potential energy curve/surface, electrostatic potentials, geometry optimisation, frequency, reaction mechanism. Application of AI to screen semiconductors.",
+   "topics": [
+    {
+     "id": "m5-qm",
+     "title": "Quantum mechanical calculations",
+     "summary": "What a computational chemist actually solves, how accurately, and at what cost.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-qm-why",
+       "title": "Introduction: what computational chemistry is and when to use it",
+       "summary": "Experiments vs simulations; the method hierarchy from force fields to coupled cluster.",
+       "extra": false
+      },
+      {
+       "id": "m5-qm-qm",
+       "title": "The Schrödinger equation and the Born–Oppenheimer approximation",
+       "summary": "Wavefunction, Hamiltonian, why nuclei are held fixed, where the potential energy surface comes from.",
+       "extra": false
+      },
+      {
+       "id": "m5-qm-methods",
+       "title": "Hartree–Fock, DFT and beyond: accuracy versus cost",
+       "summary": "SCF idea, electron correlation, functionals, scaling with system size.",
+       "extra": true
+      },
+      {
+       "id": "m5-qm-basis",
+       "title": "Basis sets and the variational principle",
+       "summary": "STO-3G to cc-pVTZ, why bigger is better but costlier.",
+       "extra": true
+      },
+      {
+       "id": "m5-qm-workflow",
+       "title": "A calculation in practice: input, job, output, units",
+       "summary": "Hartree to kJ/mol, what to check before trusting a number.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m5-orbitals",
+     "title": "Atomic orbitals, molecular orbitals and bonding",
+     "summary": "From the hydrogen atom to the bond in O₂: how orbitals combine and why that gives bonds, bond orders and magnetism.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-orbitals-ao",
+       "title": "Atomic orbitals: quantum numbers, shapes and nodes",
+       "summary": "s, p, d orbitals; radial and angular nodes; hydrogen-atom energies.",
+       "extra": false
+      },
+      {
+       "id": "m5-orbitals-config",
+       "title": "Electron configuration and the aufbau rules",
+       "summary": "Pauli, Hund, exceptions; link to magnetism and spectra.",
+       "extra": true
+      },
+      {
+       "id": "m5-orbitals-hybrid",
+       "title": "Hybridisation and orbital contributions",
+       "summary": "sp³, sp², sp; bond angles from orthogonality; the lab visualisation.",
+       "extra": false
+      },
+      {
+       "id": "m5-orbitals-lcao",
+       "title": "Molecular orbital theory: LCAO, bonding and antibonding",
+       "summary": "Constructive and destructive combination, nodes, energy splitting.",
+       "extra": false
+      },
+      {
+       "id": "m5-orbitals-diatomics",
+       "title": "MO diagrams of diatomic molecules and bond order",
+       "summary": "H₂ to Ne₂, N₂ vs O₂, paramagnetism, ions of O₂.",
+       "extra": false
+      },
+      {
+       "id": "m5-orbitals-interactions",
+       "title": "Orbital interactions and chemical bonding",
+       "summary": "Overlap, energy match, symmetry; HOMO–LUMO and donor–acceptor bonding.",
+       "extra": false
+      },
+      {
+       "id": "m5-orbitals-huckel",
+       "title": "Hückel theory of conjugated molecules",
+       "summary": "π levels of ethene, butadiene, benzene; delocalisation energy; link to UV–Vis.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m5-surfaces",
+     "title": "Potential energy surfaces, optimisation, frequencies and electrostatic potentials",
+     "summary": "The map on which all of chemistry happens, and the calculations that explore it.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-surfaces-pec",
+       "title": "Potential energy curve of a diatomic",
+       "summary": "Equilibrium bond length, De, D0, force constant, zero-point energy.",
+       "extra": false
+      },
+      {
+       "id": "m5-surfaces-pes",
+       "title": "Potential energy surfaces: minima and saddle points",
+       "summary": "Gradient, Hessian, reactant, product and transition state.",
+       "extra": false
+      },
+      {
+       "id": "m5-surfaces-opt",
+       "title": "Geometry optimisation",
+       "summary": "Following the gradient downhill; convergence criteria.",
+       "extra": false
+      },
+      {
+       "id": "m5-surfaces-freq",
+       "title": "Frequency calculations",
+       "summary": "Normal modes, imaginary frequencies, ZPE and thermochemistry, scale factors.",
+       "extra": false
+      },
+      {
+       "id": "m5-surfaces-esp",
+       "title": "Electrostatic potential, charges and dipole moments",
+       "summary": "ESP maps, partial charges, predicting reactive sites.",
+       "extra": false
+      },
+      {
+       "id": "m5-surfaces-conformation",
+       "title": "Conformational analysis: ethane and cyclohexane",
+       "summary": "Torsional profiles, chair/boat energies, Boltzmann populations (the lab experiment).",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m5-rxn",
+     "title": "Reaction mechanisms by computation",
+     "summary": "Locating transition states, getting barriers, and turning them into rates.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-rxn-ts",
+       "title": "Reaction paths and transition-state searches",
+       "summary": "Saddle points, IRC, reaction energy profile.",
+       "extra": false
+      },
+      {
+       "id": "m5-rxn-barrier",
+       "title": "From a computed barrier to a rate constant",
+       "summary": "ΔG‡, Eyring equation, 10 kJ/mol = factor 57.",
+       "extra": true
+      },
+      {
+       "id": "m5-rxn-solvent",
+       "title": "Solvent, accuracy and common pitfalls",
+       "summary": "Implicit solvent, errors in barriers, checks before trusting a mechanism.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m5-ai",
+     "title": "Application of AI to screen semiconductors",
+     "summary": "How machine learning turns a million candidate materials into a handful worth making, and where it goes wrong.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-ai-ml",
+       "title": "Machine learning basics for chemistry",
+       "summary": "Descriptors, models, training and testing, error metrics.",
+       "extra": false
+      },
+      {
+       "id": "m5-ai-pipeline",
+       "title": "High-throughput screening pipeline",
+       "summary": "Databases, DFT labels, ML surrogates, the screening funnel.",
+       "extra": false
+      },
+      {
+       "id": "m5-ai-semis",
+       "title": "Screening semiconductors: the criteria",
+       "summary": "Band gap window, stability, abundance, toxicity; solar-absorber example.",
+       "extra": false
+      },
+      {
+       "id": "m5-ai-gap",
+       "title": "The band-gap problem: DFT errors and how screens correct them",
+       "summary": "PBE vs hybrid vs experiment; labels matter.",
+       "extra": true
+      },
+      {
+       "id": "m5-ai-drugs",
+       "title": "Screening materials and drugs: docking, QSAR and Lipinski's rules",
+       "summary": "Same pipeline, different property.",
+       "extra": true
+      },
+      {
+       "id": "m5-ai-lab",
+       "title": "Case study: a screening workflow in code",
+       "summary": "Featurise, train, evaluate, predict, rank.",
+       "extra": true
+      },
+      {
+       "id": "m5-ai-pitfalls",
+       "title": "Pitfalls, ethics and good practice",
+       "summary": "Leakage, extrapolation, reproducibility, verification by XRD and UV–Vis.",
+       "extra": true
+      }
+     ]
+    },
+    {
+     "id": "m5-practice",
+     "title": "Practice problems and glossary",
+     "summary": "Numerical problems with verified answers across the module, plus a glossary.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-practice-problems",
+       "title": "Numerical problems with answers",
+       "summary": "Fourteen problems, each with a worked answer.",
+       "extra": true
+      },
+      {
+       "id": "m5-practice-glossary",
+       "title": "Glossary of key terms",
+       "summary": "One-line definitions of every term in the module.",
+       "extra": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "key": "contemporary",
+   "title": "Contemporary issues",
+   "short": "Contemporary issues",
+   "hours": 2,
+   "color": "#5c6b2f",
+   "built": false,
+   "syllabus": "Contemporary issues (2 hours).",
+   "topics": []
+  }
+ ]
+}

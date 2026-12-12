@@ -1,0 +1,152 @@
+<h2 id="m4-uv">2. UV–Visible spectroscopy</h2>
+<p class="lead">Why is a solution of KMnO₄ purple, chlorophyll green, and a ZnO nanoparticle powder white? Each substance absorbs the photons whose energy matches one of its electronic transitions and transmits the rest. UV–Visible spectroscopy simply measures <em>how much</em> is absorbed at <em>each wavelength</em>, and from that you get concentrations, structures and band gaps.</p>
+
+<h3 id="m4-uv-principle">2.1 Principle: electronic transitions and chromophores</h3>
+<div class="box def"><p>In <strong>UV–Visible absorption spectroscopy</strong> a photon of energy hν = E<sub>excited</sub> − E<sub>ground</sub> is absorbed, promoting an electron from an occupied orbital (usually the highest, HOMO) to an empty one (usually the lowest, LUMO). Photon energies of 1.5–6.5 eV (190–800 nm) match the spacing of valence-electron levels.</p></div>
+<figure>
+<svg viewBox="0 0 800 320" role="img" aria-label="Molecular orbital energy diagram showing sigma to sigma star, n to sigma star, pi to pi star and n to pi star transitions">
+<defs><marker id="u1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<line x1="40" y1="20" x2="40" y2="290" stroke="#333" stroke-width="2"/><text x="26" y="160" transform="rotate(-90 26,160)" text-anchor="middle" font-size="13">energy</text>
+<g stroke="#333" stroke-width="4"><line x1="90" y1="50" x2="190" y2="50"/><line x1="90" y1="95" x2="190" y2="95"/><line x1="90" y1="205" x2="190" y2="205"/><line x1="90" y1="245" x2="190" y2="245"/><line x1="90" y1="285" x2="190" y2="285"/></g>
+<g font-size="14" font-weight="700"><text x="200" y="55">σ*</text><text x="200" y="100">π*</text><text x="200" y="210">n</text><text x="200" y="250">π</text><text x="200" y="290">σ</text></g>
+<g font-size="11" fill="#555"><text x="240" y="55">antibonding σ</text><text x="240" y="100">antibonding π</text><text x="240" y="210">non-bonding (lone pair)</text><text x="240" y="250">bonding π</text><text x="240" y="290">bonding σ</text></g>
+<g stroke="#b3261e" stroke-width="2.5" fill="none"><path d="M120,280 V56" marker-end="url(#u1)"/><path d="M140,200 V56" marker-end="url(#u1)"/><path d="M160,240 V101" marker-end="url(#u1)"/><path d="M175,200 V101" marker-end="url(#u1)"/></g>
+<g font-size="12" fill="#b3261e" font-weight="700"><text x="440" y="75">① σ → σ*   &lt; 150 nm (vacuum UV)</text><text x="440" y="125">② n → σ*   150–250 nm</text><text x="440" y="175">③ π → π*   170–250 nm (isolated); longer if conjugated</text><text x="440" y="225">④ n → π*   250–350+ nm (weak)</text></g><g font-size="12" fill="#b3261e" font-weight="700"><text x="114" y="46">①</text><text x="134" y="46">②</text><text x="154" y="92">③</text><text x="170" y="92">④</text></g>
+<text x="440" y="258" font-size="12" fill="#555">Largest gap = highest energy = shortest wavelength.</text>
+<text x="440" y="275" font-size="12" fill="#555">Only ③ and ④ fall in the routine 200–800 nm range.</text>
+</svg>
+<figcaption>Arrow length ∝ photon energy. Orbitals are simplified from the molecular-orbital picture of Module 5.</figcaption></figure>
+<div class="tbl"><table><tr><th>Transition</th><th>Typical λ</th><th>ε (L mol⁻¹ cm⁻¹)</th><th>Examples</th></tr>
+<tr><td>σ → σ*</td><td>&lt; 150 nm</td><td>—</td><td>alkanes (invisible in ordinary UV–Vis)</td></tr>
+<tr><td>n → σ*</td><td>150–250 nm</td><td>100–3000</td><td>alcohols, amines, alkyl halides, water</td></tr>
+<tr><td>π → π*</td><td>170–250 nm; longer with conjugation</td><td>10³–10⁵ (strong)</td><td>C=C, C≡C, benzene (255 nm), dyes</td></tr>
+<tr><td>n → π*</td><td>250–350 nm</td><td>10–100 (weak, forbidden)</td><td>C=O: acetone 279 nm, ε ≈ 15</td></tr>
+<tr><td>d–d (transition-metal ions)</td><td>visible/near-IR</td><td>1–100 (weak)</td><td>[Cu(H₂O)₆]²⁺, Ni²⁺(aq) green, Co²⁺ pink</td></tr>
+<tr><td>Charge transfer (LMCT/MLCT)</td><td>visible</td><td>10³–10⁴ (strong)</td><td>MnO₄⁻ (525 nm), [Fe(phen)₃]²⁺ (510 nm, ε ≈ 11 000), [Fe(SCN)]²⁺ red</td></tr>
+<tr><td>Band-to-band (solids)</td><td>edge at 1240/E<sub>g</sub></td><td>10⁴–10⁵ cm⁻¹ (α)</td><td>ZnO 3.3 eV, TiO₂ 3.2 eV, Si, quantum dots (Module 3)</td></tr></table></div>
+<ul><li>A <strong>chromophore</strong> is the group responsible for absorption (C=C, C=O, N=N, NO₂, benzene ring); an <strong>auxochrome</strong> (–OH, –NH₂, –OR, –Cl) has lone pairs that interact with the chromophore, shifting λ<sub>max</sub> and raising ε.</li>
+<li><strong>Colour you see = complement of what is absorbed.</strong> If green (≈ 510 nm) is removed from white light, the rest looks red-orange. This is why the spectrum in 2.4 (λ<sub>max</sub> = 510 nm) belongs to a red solution.</li></ul>
+<div class="tbl"><table><tr><th>Absorbed (nm)</th><th>Colour absorbed</th><th>Colour seen</th></tr>
+<tr><td>400–435</td><td>violet</td><td>yellow-green</td></tr><tr><td>435–480</td><td>blue</td><td>yellow</td></tr><tr><td>480–500</td><td>blue-green</td><td>red-orange</td></tr><tr><td>500–560</td><td>green</td><td>purple / red</td></tr><tr><td>560–580</td><td>yellow-green</td><td>violet</td></tr><tr><td>580–600</td><td>yellow-orange</td><td>blue</td></tr><tr><td>600–700</td><td>orange to red</td><td>blue-green</td></tr></table></div>
+<div class="box ex"><p><strong>Ni²⁺(aq) is green</strong> because it absorbs red (≈ 720 nm) and violet (≈ 400 nm) strongly enough to leave green; <strong>Cu²⁺(aq) is blue</strong> because it absorbs red/orange; <strong>KMnO₄ is purple</strong> because it absorbs green (525 nm). From the table, a solution that absorbs at 590 nm will appear blue.</p></div>
+<div class="box mis"><p><strong>“A coloured solution absorbs its own colour.”</strong> It absorbs the <em>complementary</em> colour and transmits its own. <strong>“No colour means no absorption.”</strong> A colourless compound can absorb strongly in the UV (benzene, nucleic acids, nitrate), outside human vision.</p></div>
+
+<h3 id="m4-uv-beer">2.2 Beer–Lambert law</h3>
+<p>As light travels through a sample, each thin layer absorbs the same <em>fraction</em> of what reaches it (so the intensity decays exponentially, as in first-order kinetics, Module 1). Integrating over the path length b gives:</p>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="Light of intensity I0 passes through a cuvette of path length b and emerges with intensity I">
+<defs><marker id="l1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d79a00"/></marker></defs>
+<path d="M30,70 H210" stroke="#d79a00" stroke-width="6" marker-end="url(#l1)" fill="none"/><text x="30" y="55" font-size="14" font-weight="700">I₀ (incident)</text>
+<rect x="210" y="35" width="150" height="80" fill="#e8f0d8" stroke="#333" stroke-width="3"/><text x="285" y="78" text-anchor="middle" font-size="13">solution</text><text x="285" y="94" text-anchor="middle" font-size="12">conc. c, absorptivity ε</text>
+<path d="M360,70 H570" stroke="#d79a00" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#l1)" fill="none"/><text x="470" y="55" font-size="14" font-weight="700">I (transmitted)</text>
+<line x1="210" y1="135" x2="360" y2="135" stroke="#555" stroke-width="1.5"/><line x1="210" y1="128" x2="210" y2="142" stroke="#555"/><line x1="360" y1="128" x2="360" y2="142" stroke="#555"/><text x="285" y="155" text-anchor="middle" font-size="13" font-weight="700">path length b (cm)</text>
+</svg>
+<figcaption>The thicker incident beam becomes thinner after the cuvette: some photons were absorbed.</figcaption></figure>
+<div class="box def"><p><strong>Beer–Lambert law:</strong> <strong>A = log₁₀(I₀/I) = ε b c</strong>. Absorbance A is dimensionless; ε is the <strong>molar absorptivity</strong> (L mol⁻¹ cm⁻¹), b the path length (cm), c the concentration (mol L⁻¹). <strong>Transmittance</strong> T = I/I₀ (%T = 100T); A = −log T = 2 − log(%T).</p></div>
+<div class="tbl"><table><tr><th>A</th><th>0</th><th>0.1</th><th>0.3</th><th>0.5</th><th>1</th><th>2</th><th>3</th></tr><tr><th>%T</th><td>100</td><td>79</td><td>50</td><td>32</td><td>10</td><td>1</td><td>0.1</td></tr></table></div>
+<p><strong>Derivation sketch.</strong> The fraction absorbed in a thin slice dx is proportional to c dx: dI/I = −k c dx. Integrating from 0 to b: ln(I₀/I) = k c b; converting to base 10 gives A = (k/2.303) c b = εbc. Absorbance is <em>additive</em> for several absorbers: A<sub>total</sub> = Σ ε<sub>i</sub> b c<sub>i</sub>.</p>
+<div class="box ex"><p><strong>Find c from A.</strong> A = 0.60 at the λ<sub>max</sub> of a dye with ε = 1.2 × 10⁴ L mol⁻¹ cm⁻¹ in a 1.00 cm cell: c = A/(εb) = 0.60/(1.2 × 10⁴ × 1.00) = <strong>5.0 × 10⁻⁵ M</strong>. %T = 10<sup>−0.60</sup> × 100 = <strong>25 %</strong>.</p>
+<p><strong>Permanganate.</strong> ε(525 nm) ≈ 2.3 × 10³; a 2.0 × 10⁻⁴ M solution in 1 cm: A = 2300 × 2.0 × 10⁻⁴ = <strong>0.46</strong>, T = 10<sup>−0.46</sup> = <strong>35 %</strong>.</p>
+<p><strong>Out of range.</strong> A reading of 1.5 means 3 % transmitted, too little light for a trustworthy reading. Dilute 5-fold: A = 0.30 (50 % T), then multiply the concentration by 5.</p>
+<p><strong>Two absorbers.</strong> A mixture of X and Y read at two wavelengths (b = 1 cm): ε<sub>X</sub>(λ₁) = 1000, ε<sub>Y</sub>(λ₁) = 200, ε<sub>X</sub>(λ₂) = 100, ε<sub>Y</sub>(λ₂) = 900; A(λ₁) = 0.350, A(λ₂) = 0.450. Solving 1000c<sub>X</sub> + 200c<sub>Y</sub> = 0.350 and 100c<sub>X</sub> + 900c<sub>Y</sub> = 0.450 gives c<sub>Y</sub> = <strong>4.72 × 10⁻⁴ M</strong>, c<sub>X</sub> = <strong>2.56 × 10⁻⁴ M</strong>.</p></div>
+<h4>When the law fails (deviations)</h4>
+<ul><li><strong>High concentration</strong> (≳ 0.01 M): molecules interact, changing ε; the calibration plot bends toward the concentration axis.</li>
+<li><strong>Chemical changes:</strong> association, dissociation or pH-dependent forms (chromate/dichromate; acid–base indicators) make ε depend on c.</li>
+<li><strong>Instrumental:</strong> light is not perfectly monochromatic; <em>stray light</em> reaching the detector sets a ceiling on measurable A (typically 2–3).</li>
+<li><strong>Scattering:</strong> particles or turbidity scatter light, which the detector reads as “absorption” (the same effect used in turbidity sensors).</li></ul>
+<p><strong>Best practice:</strong> work at A = 0.1–1.0 (ideal 0.2–0.8), where relative error is smallest, and always use a blank.</p>
+<div class="box mis"><p><strong>“Absorbance is the fraction of light absorbed.”</strong> That is 1 − T. A = 1 means 90 % absorbed. <strong>“Doubling the path length doubles the transmittance.”</strong> It doubles <em>A</em>; T falls from 10 % to 1 %. <strong>“ε depends on the sample’s concentration.”</strong> It is a property of the substance, wavelength and solvent; only A depends on c.</p></div>
+
+<h3 id="m4-uv-instrument">2.3 Instrumentation</h3>
+<figure>
+<svg viewBox="0 0 720 280" role="img" aria-label="Block diagram of a double-beam UV-Visible spectrophotometer">
+<defs><marker id="i1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d79a00"/></marker></defs>
+<g font-size="12" text-anchor="middle">
+<rect x="20" y="100" width="90" height="70" fill="#fff4cf" stroke="#333" stroke-width="2"/><text x="65" y="128" font-weight="700">source</text><text x="65" y="145">D₂ lamp (UV)</text><text x="65" y="160">W–halogen (vis)</text>
+<rect x="150" y="100" width="100" height="70" fill="#e6eef2" stroke="#333" stroke-width="2"/><text x="200" y="128" font-weight="700">monochromator</text><text x="200" y="145">slit + grating</text><text x="200" y="160">picks one λ</text>
+<rect x="290" y="115" width="60" height="40" fill="#cfd8e8" stroke="#333" stroke-width="2"/><text x="320" y="139" font-weight="700">beam splitter</text>
+<rect x="400" y="50" width="100" height="50" fill="#e8f0d8" stroke="#333" stroke-width="2"/><text x="450" y="72" font-weight="700">sample cell</text><text x="450" y="88">(analyte)</text>
+<rect x="400" y="170" width="100" height="50" fill="#f0f0f0" stroke="#333" stroke-width="2"/><text x="450" y="192" font-weight="700">reference cell</text><text x="450" y="208">(blank solvent)</text>
+<rect x="550" y="100" width="70" height="70" fill="#d9c8f0" stroke="#333" stroke-width="2"/><text x="585" y="128" font-weight="700">detector</text><text x="585" y="145">PMT / diode</text>
+<rect x="650" y="100" width="60" height="70" fill="#cfe0f0" stroke="#333" stroke-width="2"/><text x="680" y="128" font-weight="700">readout</text><text x="680" y="145">A vs λ</text>
+</g>
+<g stroke="#d79a00" stroke-width="3" fill="none"><path d="M110,135 H150" marker-end="url(#i1)"/><path d="M250,135 H290" marker-end="url(#i1)"/><path d="M350,125 L380,75 H400" marker-end="url(#i1)"/><path d="M350,145 L380,195 H400" marker-end="url(#i1)"/><path d="M500,75 L535,120 H550" marker-end="url(#i1)"/><path d="M500,195 L535,150 H550" marker-end="url(#i1)"/><path d="M620,135 H650" marker-end="url(#i1)"/></g>
+<text x="360" y="250" text-anchor="middle" font-size="12" fill="#555">Double-beam: sample and reference measured almost simultaneously, so lamp drift and solvent absorption cancel.</text>
+</svg>
+<figcaption>Single-beam instruments omit the splitter and reference cell: you measure the blank first (I₀), then the sample (I).</figcaption></figure>
+<div class="tbl"><table><tr><th>Component</th><th>Function</th><th>Details</th></tr>
+<tr><td><strong>Source</strong></td><td>broad continuous light</td><td>deuterium lamp for 190–400 nm; tungsten–halogen for 320–1100 nm (the instrument switches at ≈ 340–360 nm); xenon flash lamp in some</td></tr>
+<tr><td><strong>Monochromator</strong></td><td>selects one narrow band of wavelengths</td><td>entrance slit, <em>diffraction grating</em> (≈ 1200 lines mm⁻¹; prism in older designs), exit slit; bandwidth 0.5–2 nm. Narrower slit = better resolution, less light.</td></tr>
+<tr><td><strong>Sample holder (cuvette)</strong></td><td>holds liquid in a precise path length</td><td>1.00 cm; <em>quartz</em> (transparent from 190 nm) for UV; glass or plastic (&gt; 340 nm) for visible only; two clear faces, handle by the frosted sides</td></tr>
+<tr><td><strong>Detector</strong></td><td>converts light intensity to an electrical signal</td><td>photomultiplier tube (very sensitive), photodiode, or CCD / photodiode array</td></tr>
+<tr><td><strong>Readout</strong></td><td>computes A = log(I₀/I)</td><td>spectrum A vs λ, or A at one λ</td></tr></table></div>
+<ul><li><strong>Double-beam</strong>: a chopper or splitter alternates the beam between sample and reference; the detector compares them, giving a stable baseline. Used in routine research instruments.</li>
+<li><strong>Diode-array</strong> (multichannel): white light passes through the sample <em>first</em>, then is dispersed onto an array of detectors, so the whole spectrum is recorded in a second. Fast, good for kinetics, slightly lower resolution.</li></ul>
+<h4>Solvent choice</h4>
+<p>The solvent must not absorb where you measure. Approximate UV cut-offs: water 190 nm; acetonitrile 190; hexane 195; ethanol 205; chloroform 245; benzene 280; acetone 330 nm. Hence acetone is useless for UV work although perfectly good for dissolving things.</p>
+<div class="box ex"><p><strong>Good practice checklist.</strong> Warm up the lamp (15–30 min); run a <em>baseline</em> (blank vs blank); match cells; rinse the cuvette with the sample; wipe the faces; remove bubbles; keep A within 0.1–1.0; work at λ<sub>max</sub> (largest ε and flattest response, so small wavelength errors matter least).</p></div>
+<div class="box mis"><p><strong>“Quartz is just a fancy glass cuvette.”</strong> Ordinary glass and plastic absorb below ≈ 340 nm, so a measurement at 260 nm (DNA) in a glass cuvette is meaningless. <strong>“Slit as narrow as possible is always best.”</strong> Narrow slits starve the detector, increasing noise; the natural band width of most molecules (20–50 nm) makes 1–2 nm adequate.</p></div>
+
+<h3 id="m4-uv-apps">2.4 Applications</h3>
+<figure>{% include "m4/fig_spec.svg" %}<figcaption>A UV–Vis spectrum: λ<sub>max</sub> identifies the species, the height at λ<sub>max</sub> gives the concentration. (Shape here resembles the Fe²⁺–phenanthroline complex.)</figcaption></figure>
+<div class="tbl"><table><tr><th>Application</th><th>How UV–Vis is used</th><th>Example</th></tr>
+<tr><td><strong>Quantitative analysis</strong></td><td>A at λ<sub>max</sub> + calibration curve (or ε)</td><td>Fe²⁺ with 1,10-phenanthroline (510 nm); KMnO₄ (525 nm); nitrate in water at 220 nm</td></tr>
+<tr><td><strong>Qualitative / identification</strong></td><td>λ<sub>max</sub> and ε characterise a chromophore</td><td>conjugated dienes, carbonyls, aromatics</td></tr>
+<tr><td><strong>Purity check</strong></td><td>unexpected bands, or characteristic ratios</td><td>A₂₆₀/A₂₈₀ ≈ 1.8 for pure DNA; A₂₆₀ = 1.0 ≈ 50 µg mL⁻¹ double-stranded DNA</td></tr>
+<tr><td><strong>Reaction kinetics</strong></td><td>follow A against time at a fixed wavelength</td><td>first-order plot of ln(A<sub>∞</sub> − A<sub>t</sub>) vs t (Module 1, 4.2)</td></tr>
+<tr><td><strong>Equilibria and pK<sub>a</sub></strong></td><td>acid/base forms absorb differently; an <em>isosbestic point</em> (all spectra crossing at one λ) shows exactly two interconverting species</td><td>indicators: methyl orange red (≈ 507 nm) vs yellow (≈ 464 nm)</td></tr>
+<tr><td><strong>Mixtures</strong></td><td>solve simultaneous Beer–Lambert equations at two or more λ</td><td>the X/Y example in 2.2</td></tr>
+<tr><td><strong>Nanomaterials</strong></td><td>plasmon peak tracks size and aggregation; excitonic peak and edge track quantum-dot size and band gap</td><td>Au NPs ≈ 520 nm; Ag NPs ≈ 400 nm; ZnO edge ≈ 375 nm (Module 3, 4.4–4.5)</td></tr>
+<tr><td><strong>Band gaps</strong></td><td>Tauc plot of the absorption edge</td><td>2.7 below</td></tr>
+<tr><td><strong>Water and environmental analysis</strong></td><td>colour-forming reagents turn invisible ions into absorbers</td><td>Fe (phenanthroline, 510 nm); Cr(VI) with diphenylcarbazide (≈ 540 nm); phosphate as molybdenum blue (≈ 880 nm); residual chlorine with DPD (≈ 515 nm); nitrate at 220 nm</td></tr></table></div>
+<div class="box ex"><p><strong>A kinetics example.</strong> A dye bleaches by a first-order reaction; A falls from 0.800 to 0.400 in 12 min. Since A ∝ c, t<sub>½</sub> = 12 min and k = 0.693/12 = <strong>0.058 min⁻¹</strong>, no need to know ε at all. This is why UV–Vis is the favourite way to follow reactions with a colour change.</p></div>
+<div class="box mis"><p><strong>“UV–Vis can identify any compound.”</strong> The bands are broad (20–50 nm) and many compounds look alike; it identifies <em>chromophores</em>, not whole molecules. For structure one adds IR, NMR and mass spectrometry. Its strength is <em>quantitative</em> analysis, where it is cheap, fast and sensitive (down to ~10⁻⁶ M).</p></div>
+
+<h3 id="m4-uv-conjugation">2.5 Conjugation, auxochromes and shifts in λ<sub>max</sub> <span class="pill">extra</span></h3>
+<p>Chemists read structure from where the band sits. The key rule: <strong>the longer the conjugated π system, the smaller the HOMO–LUMO gap and the longer the wavelength</strong> (the electrons are free to roam in a longer “box”, as for the particle in a box of Module 3, 4.5).</p>
+<div class="tbl"><table><tr><th>Compound</th><th>Conjugated C=C</th><th>λ<sub>max</sub> (nm)</th><th>Colour</th></tr>
+<tr><td>Ethene</td><td>1</td><td>≈ 165</td><td>colourless (far UV)</td></tr><tr><td>1,3-Butadiene</td><td>2</td><td>217</td><td>colourless</td></tr><tr><td>1,3,5-Hexatriene</td><td>3</td><td>258</td><td>colourless</td></tr><tr><td>1,3,5,7-Octatetraene</td><td>4</td><td>290</td><td>colourless</td></tr>
+<tr><td>β-Carotene</td><td>11</td><td>≈ 450–480</td><td>orange (absorbs blue)</td></tr></table></div>
+<div class="box ex"><p><strong>Substituents.</strong> Alkyl groups on a diene raise λ<sub>max</sub> by about 5 nm each: 2,3-dimethylbutadiene absorbs at 226 nm vs 217 nm for butadiene (+9, from two methyls). Carrots are orange because β-carotene’s eleven conjugated double bonds push the π → π* band into the visible; tomatoes are red because lycopene absorbs at a longer wavelength still (≈ 470–505 nm).</p></div>
+<h4>Names of shifts</h4>
+<div class="tbl"><table><tr><th>Term</th><th>Meaning</th><th>Typical cause</th></tr>
+<tr><td><strong>Bathochromic</strong> (red shift)</td><td>λ<sub>max</sub> moves to <em>longer</em> wavelength</td><td>extra conjugation, auxochrome, polar solvent (for π → π*)</td></tr>
+<tr><td><strong>Hypsochromic</strong> (blue shift)</td><td>to <em>shorter</em> wavelength</td><td>removing conjugation; polar H-bonding solvent for n → π* (acetone: 279 nm in hexane, 265 nm in water)</td></tr>
+<tr><td><strong>Hyperchromic</strong></td><td>ε increases</td><td>a more allowed transition</td></tr>
+<tr><td><strong>Hypochromic</strong></td><td>ε decreases</td><td>loss of planarity, steric twisting</td></tr></table></div>
+<div class="box mis"><p><strong>“Blue shift means the compound turns blue.”</strong> It means the absorption band moves toward shorter wavelength (toward the blue/UV end); the visible colour can change from red to orange, say. <strong>“Red shift is a Doppler effect.”</strong> Here it is only a naming convention for movement toward the red end of the spectrum.</p></div>
+
+<h3 id="m4-uv-colorimetry">2.6 Colorimetric analysis and the smartphone digital-imaging method <span class="pill">extra</span></h3>
+<p><strong>Colorimetry</strong> is quantitative UV–Vis in the visible range: you convert an ion into a coloured complex and measure its colour. Your lab list has this twice (Ni²⁺ and Fe²⁺), each “using conventional and smartphone digital-imaging methods”.</p>
+<h4>The standard recipe</h4>
+<ol><li>Prepare a <strong>blank</strong> (everything except analyte) and 5–6 <strong>standards</strong> spanning the expected range.</li>
+<li>Add the colour-developing reagent and wait the stated time (e.g. Fe²⁺ + 1,10-phenanthroline → red [Fe(phen)₃]²⁺, with hydroxylamine to reduce Fe³⁺ to Fe²⁺ and acetate buffer; for Ni²⁺ use the complexing reagent in your lab manual).</li>
+<li>Measure A of each at λ<sub>max</sub>, zeroing on the blank. Plot A against concentration: a straight line through the origin (Beer–Lambert) is the <strong>calibration curve</strong>.</li>
+<li>Measure the unknown in the same way and read c from the line (never extrapolate beyond the standards).</li></ol>
+<figure>{% include "m4/fig_calib.svg" %}<figcaption>Calibration curve for Fe²⁺–phenanthroline. Slope = ε·b per ppm; the unknown’s A is interpolated.</figcaption></figure>
+<div class="box ex"><p><strong>Fe²⁺ determination.</strong> ε(510 nm) ≈ 1.1 × 10⁴ L mol⁻¹ cm⁻¹ and 1 mg L⁻¹ Fe = 1.79 × 10⁻⁵ M, so in a 1 cm cell each ppm gives A = 1.1 × 10⁴ × 1.79 × 10⁻⁵ = <strong>0.197</strong>. Standards 0–5 ppm give A = 0, 0.197, 0.394, 0.590, 0.790, 0.980. An unknown reads A = 0.540: c = 0.540/0.197 = <strong>2.74 mg L⁻¹</strong> (= 4.9 × 10⁻⁵ M). If the sample was diluted 10-fold beforehand, the original is 27.4 mg L⁻¹.</p>
+<p><strong>Detection limit.</strong> LOD ≈ 3s/m, where s is the standard deviation of blank readings (say 0.003) and m the slope (0.197 per ppm): LOD ≈ 3 × 0.003/0.197 = <strong>0.046 mg L⁻¹</strong>.</p></div>
+<h4>Smartphone digital imaging</h4>
+<p>A phone camera is a cheap three-channel colorimeter: each pixel records red, green and blue intensities. The method:</p>
+<ol><li>Photograph all standards and the unknown <strong>together</strong>, in the same lighting (a small box with a diffuse white LED and a plain white background helps), with <strong>fixed</strong> exposure and white balance.</li>
+<li>Extract mean R, G and B values over the solution region (ImageJ or a phone app).</li>
+<li>Pick the channel <em>complementary</em> to the solution colour, i.e. the one it absorbs (a red-orange Fe–phen solution absorbs green → use G; a blue Ni–ammine solution absorbs red → use R).</li>
+<li>Compute a pseudo-absorbance A = −log₁₀(I<sub>sample</sub>/I<sub>blank</sub>) for that channel and plot against concentration, exactly as in the spectrophotometer.</li></ol>
+<div class="box ex"><p>Blank gives G = 200; a standard gives G = 80: A = log₁₀(200/80) = log₁₀ 2.5 = <strong>0.40</strong>. Plot the standards’ A against c; read the unknown. Typical channel bandwidths are broad (R ≈ 600–700 nm, G ≈ 500–600, B ≈ 440–500), so linearity holds over a narrower range than with a monochromator, but the result for mid-range samples is often within a few percent of the spectrophotometer.</p></div>
+<div class="tbl"><table><tr><th></th><th>Spectrophotometer</th><th>Smartphone</th></tr>
+<tr><td>Wavelength selection</td><td>narrow band (1–2 nm)</td><td>broad R/G/B (≈ 100 nm)</td></tr>
+<tr><td>Cost, portability</td><td>instrument; lab only</td><td>cheap, portable, field-usable</td></tr>
+<tr><td>Calibration</td><td>stable, instrument-corrected</td><td>needs same-lighting standards every time</td></tr>
+<tr><td>Main error sources</td><td>stray light, cuvette</td><td>ambient light, auto-exposure, JPEG gamma</td></tr>
+<tr><td>Best use</td><td>accurate quantitation</td><td>screening, teaching, field kits</td></tr></table></div>
+<div class="box mis"><p><strong>“A phone photo of a solution gives its concentration directly.”</strong> Only after calibrating against standards photographed in the same conditions; otherwise brightness and white balance dominate. <strong>“Use the same colour channel as the solution.”</strong> Use the <em>complementary</em> one: the channel that the solution dims.</p></div>
+
+<h3 id="m4-uv-tauc">2.7 Band gap from a Tauc plot <span class="pill">extra</span></h3>
+<p>For semiconductors and nanoparticles (your ZnO and Cu₂O experiments) the absorption <em>edge</em> carries the band gap. A first estimate is E<sub>g</sub> ≈ 1240/λ<sub>edge</sub>; a more careful one uses the <strong>Tauc relation</strong> near the edge:</p>
+<div class="eq">(αhν)<sup>1/n</sup> = B (hν − E<sub>g</sub>) &nbsp;&nbsp; n = ½ for direct allowed transitions, n = 2 for indirect allowed</div>
+<p>α is the absorption coefficient (for a film of thickness t: α = 2.303A/t; for powders, use diffuse-reflectance and the Kubelka–Munk function F(R) = (1 − R)²/2R in place of α). ZnO is a direct-gap semiconductor, so plot (αhν)² against hν. Si and anatase TiO₂ are indirect, so plot (αhν)<sup>1/2</sup>.</p>
+<figure>{% include "m4/fig_tauc.svg" %}<figcaption>Tangent to the steep linear part, extended to the energy axis: the intercept is E<sub>g</sub>.</figcaption></figure>
+<div class="box ex"><p><strong>Reading a Tauc plot.</strong> Two points on the straight part: (hν, (αhν)²) = (3.40 eV, 4.0 × 10¹⁰) and (3.50 eV, 8.0 × 10¹⁰) (units arbitrary). Slope = 4.0 × 10¹⁰/0.10 = 4.0 × 10¹¹. The line reaches zero at hν = 3.40 − 4.0 × 10¹⁰/4.0 × 10¹¹ = <strong>3.30 eV</strong>. For ZnO (bulk 3.37 eV), a value of 3.30 eV is consistent with the literature range 3.2–3.4 eV.</p>
+<p><strong>Quick check.</strong> An absorption onset at 375 nm → 1240/375 = 3.31 eV. For Cu₂O (bulk ≈ 2.1 eV, onset 590 nm): smaller particles show an edge at shorter wavelength, e.g. 2.4 eV → 517 nm. That blue-shift is the size-dependent colour effect measured in the Cu₂O experiment (Module 3, 4.5).</p></div>
+<div class="box mis"><p><strong>“Pick the peak as the band gap.”</strong> The gap is the <em>onset</em> of the rising edge, found by extrapolation, not a peak maximum. <strong>“The same plot works for any material.”</strong> Choosing n wrongly (direct vs indirect) shifts E<sub>g</sub> by tenths of an eV; justify the choice from the material’s known band structure.</p></div>
+<p class="fwd">UV–Vis tells us about electrons. For atoms in a crystal we need a very different probe.</p>

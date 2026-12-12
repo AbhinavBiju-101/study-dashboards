@@ -1,0 +1,332 @@
+<h2 id="m2-structs">3. Structures</h2>
+<p class="lead">An array groups values of the <i>same</i> type. A student record has an integer id, a text name and a real-valued mark: <i>different</i> types that belong together. A <b>structure</b> bundles them into one named type.</p>
+
+<h3 id="m2-structs-basics">3.1 Structure basics</h3>
+<div class="box def">
+<p>A <b>structure</b> is a user-defined type that groups named <b>members</b> (fields) of possibly different types:</p>
+<pre class="code cx">
+struct Student {          /* a TYPE: declares the shape, reserves no memory */
+    int   id;
+    char  name[20];
+    float marks;
+};                        /* note the semicolon */
+struct Student s;         /* a VARIABLE of that type: memory is reserved */
+</pre>
+<ul>
+<li>Access a member with the <b>dot operator</b>: <c>s.id</c>, <c>s.marks</c>.</li>
+<li>Initialise in order <c>{101, "Asha", 88.5f}</c> or by name (C99) <c>{.id = 7, .marks = 60.0f}</c>; members not mentioned become zero.</li>
+<li><c>typedef</c> gives the type a shorter name: <c>typedef struct { ... } Student;</c> then <c>Student s;</c>.</li>
+<li>Assigning one structure to another (<c>q = p;</c>) copies <b>all members</b>.</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:struct_layout--><figcaption><b>What to notice:</b> members are stored in declaration order, but the compiler inserts <b>padding</b> so each starts at a suitable address. The same three members take 12 bytes in one order and 8 in another.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+#include <string.h>
+struct Point { int x, y; };
+typedef struct { int id; char name[20]; float marks; } Student;
+struct A { char a; int b; char c; };
+struct B { int b; char a; char c; };
+
+int main(void) {
+    struct Point p = {3, 4}, q;
+    q = p;                              /* member-wise copy */
+    q.x = 10;
+    printf("p=(%d,%d) q=(%d,%d)\n", p.x, p.y, q.x, q.y);
+
+    Student s = {101, "Asha", 88.5f};
+    strcpy(s.name, "Asha Rao");         /* arrays cannot be assigned: use strcpy */
+    printf("%d %s %.1f\n", s.id, s.name, s.marks);
+
+    Student t = {.id = 7, .marks = 60.0f};     /* the rest are zero */
+    printf("%d '%s' %.1f\n", t.id, t.name, t.marks);
+
+    printf("%zu %zu %zu\n", sizeof(struct A), sizeof(struct B), sizeof(Student));
+    return 0;
+}
+</pre>
+<pre class="out">
+p=(3,4) q=(10,4)
+101 Asha Rao 88.5
+7 '' 60.0
+12 8 28
+</pre>
+<p><b>Check:</b> <c>q</c> is an independent copy, so changing <c>q.x</c> leaves <c>p</c> alone. <c>Student</c> is 4 + 20 + 4 = 28 bytes with no padding needed. <c>struct A</c> is 12 and <c>struct B</c> is 8, as in the figure.</p>
+</div>
+<div class="box mis">
+<p><b><c>s.name = "Asha";</c></b> is an error: an array is not assignable. Use <c>strcpy(s.name, "Asha")</c>.</p>
+<p><b><c>if (p == q)</c> compares two structures.</b> C has no structure comparison (padding bytes make bytewise comparison unreliable). Compare member by member.</p>
+<p><b>"The struct declaration creates a variable."</b> <c>struct Student { ... };</c> only describes a type. Memory exists only when you declare a variable of it.</p>
+<p><b>"<c>sizeof</c> a struct is the sum of its members."</b> It can be larger because of padding. Always write <c>sizeof(struct ...)</c>.</p>
+</div>
+<p class="fwd">Next: one record is rarely enough; the natural thing is a table of them.</p>
+
+<h3 id="m2-structs-array">3.2 Array of structures</h3>
+<div class="box def">
+<p>An <b>array of structures</b> <c>struct Student s[3];</c> is a row of records stored one after another. <c>s[i]</c> is the <i>i</i>-th record and <c>s[i].marks</c> a member of it. It is the in-memory equivalent of a table: each array element is a row, each member a column.</p>
+</div>
+<figure class="fig"><!--svg:struct_array--><figcaption><b>What to notice:</b> the whole record <c>s[1]</c> is one unit (it can be copied or swapped), and <c>.marks</c> then picks one field of it.</figcaption></figure>
+<div class="box ex">
+<p>Read three records, find the topper and sort by marks (descending). Input: <c>101 Asha 88.5 102 Ravi 72 103 Meena 91</c></p>
+<pre class="code" data-run data-in="101 Asha 88.5 102 Ravi 72 103 Meena 91">
+#include <stdio.h>
+typedef struct { int id; char name[20]; float marks; } Student;
+int main(void) {
+    Student s[3];
+    for (int i = 0; i < 3; i++)
+        scanf("%d %19s %f", &s[i].id, s[i].name, &s[i].marks);
+
+    int top = 0;
+    for (int i = 1; i < 3; i++)
+        if (s[i].marks > s[top].marks) top = i;
+    printf("topper: %s (%.1f)\n", s[top].name, s[top].marks);
+
+    for (int i = 0; i < 2; i++)                    /* bubble sort on a member */
+        for (int j = 0; j < 2 - i; j++)
+            if (s[j].marks < s[j + 1].marks) {
+                Student t = s[j]; s[j] = s[j + 1]; s[j + 1] = t;   /* swap whole records */
+            }
+    printf("%-4s %-8s %5s\n", "ID", "Name", "Marks");
+    for (int i = 0; i < 3; i++)
+        printf("%-4d %-8s %5.1f\n", s[i].id, s[i].name, s[i].marks);
+    return 0;
+}
+</pre>
+<pre class="out">
+topper: Meena (91.0)
+ID   Name     Marks
+103  Meena     91.0
+101  Asha      88.5
+102  Ravi      72.0
+</pre>
+<p><b>Check:</b> note <c>&amp;s[i].id</c> and <c>&amp;s[i].marks</c> for <c>scanf</c> but plain <c>s[i].name</c> (an array is already an address). The sort compares the <c>marks</c> member but swaps <i>entire</i> records, so each name stays with its own id and marks.</p>
+</div>
+<div class="box mis">
+<p><b>Sorting only the key.</b> Swapping just <c>s[j].marks</c> would scramble which marks belong to which student. Swap whole structures.</p>
+<p><b>Forgetting that each element has its own members.</b> <c>s.marks</c> is wrong for an array; it is <c>s[i].marks</c>.</p>
+</div>
+<p class="fwd">Next: a member can itself be a structure.</p>
+
+<h3 id="m2-structs-nested">3.3 Nested structures</h3>
+<div class="box def">
+<p>A <b>nested structure</b> is a structure that has another structure as a member. Access chains the dot operator from the outside in: <c>s.dob.year</c>. Define the inner type first (or declare it inline inside the outer one).</p>
+</div>
+<figure class="fig"><!--svg:nested_struct--><figcaption><b>What to notice:</b> <c>dob</c> is stored <i>inside</i> the outer structure, so the outer size includes the inner size.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+struct Date { int day, month, year; };
+struct Student { int id; char name[20]; struct Date dob; };
+int main(void) {
+    struct Student s = {101, "Asha", {14, 3, 2006}};     /* inner braces for dob */
+    printf("%s born %02d/%02d/%d\n", s.name, s.dob.day, s.dob.month, s.dob.year);
+    s.dob.year++;
+    printf("year now %d\n", s.dob.year);
+    struct Student *p = &s;
+    printf("%d\n", p->dob.month);
+    printf("%zu\n", sizeof s);
+    return 0;
+}
+</pre>
+<pre class="out">
+Asha born 14/03/2006
+year now 2007
+3
+36
+</pre>
+<p><b>Check:</b> size = 4 (<c>id</c>) + 20 (<c>name</c>) + 12 (<c>struct Date</c>, three ints) = 36. Through a pointer, only the first link needs the arrow: <c>p-&gt;dob.month</c>.</p>
+</div>
+<div class="box mis">
+<p><b>"A structure can contain itself."</b> <c>struct Node { int v; struct Node next; };</c> would have infinite size and is an error. It can contain a <i>pointer</i> to its own type (3.5).</p>
+<p><b><c>s.dob = {1, 2, 2000};</c></b> is not valid assignment syntax; brace lists work only in initialisers. Use a compound literal, <c>s.dob = (struct Date){1, 2, 2000};</c>, or set members one by one.</p>
+</div>
+<p class="fwd">Next: handing whole structures to functions.</p>
+
+<h3 id="m2-structs-functions">3.4 Structures with functions</h3>
+<div class="box def">
+<p>Structures follow the same rules as other types: passed <b>by value</b> they are copied member by member (the function works on a copy); passed <b>by pointer</b> the function can modify the original and no copy is made. A function may also <b>return</b> a structure by value. For large structures prefer a pointer, adding <c>const</c> if the function only reads.</p>
+</div>
+<div class="tw"><table>
+<tr><th></th><th>by value <c>f(Vec v)</c></th><th>by pointer <c>f(Vec *v)</c></th></tr>
+<tr><td>Caller's object changed?</td><td>no</td><td>yes (use <c>const Vec *</c> to prevent it)</td></tr>
+<tr><td>Cost</td><td>copies the whole structure</td><td>copies one address</td></tr>
+<tr><td>Member access</td><td><c>v.x</c></td><td><c>v-&gt;x</c></td></tr>
+</table></div>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+typedef struct { double x, y; } Vec;
+Vec add(Vec a, Vec b) { Vec r = {a.x + b.x, a.y + b.y}; return r; }   /* returns a struct */
+void scale(Vec *v, double k) { v->x *= k; v->y *= k; }               /* modifies the original */
+void show(const Vec *v) { printf("(%.1f, %.1f)\n", v->x, v->y); }    /* read only */
+double dot_scaled(Vec a, Vec b) { a.x *= 2; return a.x * b.x + a.y * b.y; }  /* edits a COPY */
+
+int main(void) {
+    Vec a = {1, 2}, b = {3, 4};
+    Vec c = add(a, b);
+    show(&c);
+    scale(&c, 0.5);
+    show(&c);
+    printf("%.1f\n", dot_scaled(a, b));
+    show(&a);
+    return 0;
+}
+</pre>
+<pre class="out">
+(4.0, 6.0)
+(2.0, 3.0)
+14.0
+(1.0, 2.0)
+</pre>
+<p><b>Check:</b> <c>add</c> builds and returns a new vector (4, 6); <c>scale</c> halves it through the pointer. <c>dot_scaled</c> doubles <c>a.x</c> to 2 on its private copy: 2&times;3 + 2&times;4 = 14, and the caller's <c>a</c> is still (1, 2).</p>
+</div>
+<div class="box mis">
+<p><b>"Structures are passed by reference like arrays."</b> No: arrays decay to an address, structures are copied. (Surprise: a structure containing an array copies the whole array too.)</p>
+<p><b>Using <c>.</c> on a pointer.</b> <c>v.x</c> when <c>v</c> is a <c>Vec *</c> does not compile; use <c>v-&gt;x</c>.</p>
+</div>
+<p class="fwd">Next: a pointer member that points to the same kind of structure builds chains.</p>
+
+<h3 id="m2-structs-selfref">3.5 Self-referential structures</h3>
+<div class="box def">
+<p>A <b>self-referential structure</b> contains a <b>pointer to a structure of its own type</b>. Linking such structures gives dynamic data structures that grow one node at a time: <b>linked lists</b>, stacks, queues, trees.</p>
+<pre class="code cx">
+struct Node {
+    int data;
+    struct Node *next;     /* a pointer is a fixed size, so this is allowed */
+};
+</pre>
+<p>A <b>singly linked list</b> keeps a <c>head</c> pointer to the first node; each node's <c>next</c> points to the following one; the last node's <c>next</c> is <c>NULL</c>.</p>
+</div>
+<figure class="fig"><!--svg:linked_list--><figcaption><b>What to notice:</b> inserting at the front changes just two pointers (the new node's <c>next</c>, then <c>head</c>); no elements are shifted, unlike in an array.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int data; struct Node *next; };
+
+struct Node *push(struct Node *head, int v) {       /* insert at the front */
+    struct Node *n = malloc(sizeof *n);
+    if (n == NULL) exit(1);
+    n->data = v;
+    n->next = head;                                 /* new node points at the old first */
+    return n;                                       /* ... and becomes the new head */
+}
+int main(void) {
+    struct Node *head = NULL;                       /* empty list */
+    for (int i = 1; i <= 4; i++) head = push(head, i * 10);
+
+    for (struct Node *p = head; p != NULL; p = p->next)    /* traverse */
+        printf("%d -> ", p->data);
+    printf("NULL\n");
+
+    int count = 0, found = 0;
+    for (struct Node *p = head; p; p = p->next) { count++; if (p->data == 20) found = 1; }
+    printf("count=%d found20=%d\n", count, found);
+
+    while (head) { struct Node *t = head->next; free(head); head = t; }   /* free all */
+    return 0;
+}
+</pre>
+<pre class="out">
+40 -> 30 -> 20 -> 10 -> NULL
+count=4 found20=1
+</pre>
+<p><b>Check:</b> each push puts the new value in front, so the list reads in reverse insertion order. When freeing, save <c>head-&gt;next</c> <i>before</i> <c>free(head)</c>; afterwards the node is gone and its <c>next</c> cannot be read.</p>
+</div>
+<div class="tw"><table>
+<tr><th></th><th>Array</th><th>Linked list</th></tr>
+<tr><td>Size</td><td>fixed (or realloc)</td><td>grows node by node</td></tr>
+<tr><td>Access element <i>k</i></td><td>instant: <c>a[k]</c></td><td>walk <i>k</i> links</td></tr>
+<tr><td>Insert at front</td><td>shift everything</td><td>two pointer changes</td></tr>
+<tr><td>Extra memory</td><td>none</td><td>one pointer per node</td></tr>
+</table></div>
+<div class="box mis">
+<p><b>Losing the head.</b> Overwriting <c>head</c> without saving it orphans the whole list (a leak). Traverse with a separate pointer.</p>
+<p><b>Forgetting the terminator.</b> A last node whose <c>next</c> is not <c>NULL</c> (it is garbage) sends a traversal into random memory. Set <c>n-&gt;next</c> every time.</p>
+</div>
+<p class="fwd">Next: sometimes even an <c>int</c> is more storage than a value needs.</p>
+
+<h3 id="m2-structs-bitfields">3.6 Bit fields</h3>
+<div class="box def">
+<p>A <b>bit field</b> is a structure member that occupies a specified number of <i>bits</i>: <c>unsigned mode : 3;</c> holds values 0 to 7 (2<sup>3</sup> &minus; 1). The compiler packs adjacent bit fields into one storage unit. Used for flags, hardware registers and compact formats. Rules: the member type is <c>int</c> or <c>unsigned int</c> (also <c>_Bool</c>); width must fit the type; you cannot take the address of a bit field (<c>&amp;s.mode</c> is an error); layout order is implementation-defined.</p>
+</div>
+<figure class="fig"><!--svg:bitfield_layout--><figcaption><b>What to notice:</b> three fields share one byte. The values 1, 5 and 9 are stored as the bit patterns <c>1</c>, <c>101</c> and <c>1001</c>.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+struct Status { unsigned ready : 1; unsigned mode : 3; unsigned level : 4; };
+struct Packed { unsigned day : 5; unsigned month : 4; unsigned year : 12; };
+
+int main(void) {
+    struct Status s = {1, 5, 9};
+    printf("%u %u %u\n", s.ready, s.mode, s.level);
+    s.mode = 9;                 /* 9 needs 4 bits: only the low 3 bits (001) fit */
+    printf("mode=%u\n", s.mode);
+    s.level = 15;
+    s.level++;                  /* 16 wraps: only 4 bits */
+    printf("level=%u\n", s.level);
+    struct Packed d = {14, 3, 2006};
+    printf("%u/%u/%u size=%zu vs three ints=%zu\n", d.day, d.month, d.year, sizeof d, 3 * sizeof(int));
+    return 0;
+}
+</pre>
+<pre class="out">
+1 5 9
+mode=1
+level=0
+14/3/2006 size=4 vs three ints=12
+</pre>
+<p><b>Check:</b> 9 is binary 1001; keeping only the low three bits leaves 001 = 1. For an unsigned field 15 + 1 = 16 wraps to 0 in 4 bits. The packed date needs 5 + 4 + 12 = 21 bits and fits in one 4-byte unit, versus 12 bytes for three ints. (Your compiler may warn about the out-of-range assignment; that is the lesson.)</p>
+</div>
+<div class="box mis">
+<p><b>"Bit fields always save memory and time."</b> They save data space but make code slower (extra shifting and masking), and padding can eat the savings. Use them when bits really matter.</p>
+<p><b>"I can write a bit-field structure to a file and read it on another machine."</b> The bit order is implementation-defined, so the layout differs between compilers. Do not exchange bit-field data across platforms.</p>
+</div>
+<p class="fwd">Next: records are often handled through pointers, especially dynamically allocated ones.</p>
+
+<h3 id="m2-structs-pointers">3.7 Pointers to structures</h3>
+<div class="box def">
+<p>A <b>pointer to a structure</b> holds a structure's address: <c>struct Student *p = &amp;s;</c>. To reach a member use the <b>arrow operator</b>: <c>p-&gt;id</c>, which is shorthand for <c>(*p).id</c>. The brackets in <c>(*p).id</c> matter because <c>.</c> binds tighter than <c>*</c>.</p>
+</div>
+<figure class="fig"><!--svg:struct_ptr--><figcaption><b>What to notice:</b> use <c>.</c> when you have the structure itself and <c>-&gt;</c> when you have its address.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct { int id; char name[20]; float marks; } Student;
+void bump(Student *p) { p->marks += 5; }            /* modifies the caller's record */
+
+int main(void) {
+    Student s = {7, "Asha", 88.5f};
+    Student *p = &s;
+    printf("%d %s\n", p->id, (*p).name);             /* two spellings, same meaning */
+    bump(p);
+    printf("%.1f\n", s.marks);
+
+    int n = 3;
+    Student *arr = malloc(n * sizeof *arr);          /* a dynamic array of records */
+    for (int i = 0; i < n; i++) {
+        arr[i].id = i + 1;
+        sprintf(arr[i].name, "S%d", i + 1);
+        arr[i].marks = 50.0f + 10 * i;
+    }
+    for (Student *q = arr; q < arr + n; q++)         /* walk with a pointer */
+        printf("%d:%s:%.0f ", q->id, q->name, q->marks);
+    printf("\n");
+    free(arr);
+    return 0;
+}
+</pre>
+<pre class="out">
+7 Asha
+93.5
+1:S1:50 2:S2:60 3:S3:70 
+</pre>
+<p><b>Check:</b> <c>bump(p)</c> changed <c>s.marks</c> from 88.5 to 93.5 because it received the address. <c>arr[i].id</c> uses <c>.</c> because <c>arr[i]</c> <i>is</i> a structure (the subscript already dereferenced); <c>q-&gt;id</c> uses <c>-&gt;</c> because <c>q</c> is a pointer.</p>
+</div>
+<div class="box mis">
+<p><b><c>*p.id</c></b> parses as <c>*(p.id)</c>, and <c>p</c> is not a structure, so it does not compile. Write <c>p-&gt;id</c> or <c>(*p).id</c>.</p>
+<p><b>"<c>arr[i]-&gt;id</c> works too."</b> No: <c>arr[i]</c> is a structure, not a pointer. Dot after a subscript, arrow after a pointer.</p>
+</div>
+<p class="fwd">Next: structures keep every member separately. Unions deliberately make them share.</p>

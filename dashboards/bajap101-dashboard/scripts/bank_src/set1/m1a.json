@@ -1,0 +1,873 @@
+[
+ {
+  "sub": "m1-intro-glance",
+  "level": "Remember",
+  "q": "In which position does the verb (or です) come in a Japanese sentence?",
+  "options": [
+   "First in the sentence",
+   "Last in the sentence",
+   "Last, but only after a question word",
+   "Between subject and object"
+  ],
+  "answer": "B",
+  "evidence": "the verb (or です) comes last"
+ },
+ {
+  "sub": "m1-intro-glance",
+  "level": "Understand",
+  "q": "Why can the verb sit at the end of a Japanese sentence while the other phrases can move around?",
+  "options": [
+   "The subject must always be dropped first",
+   "Japanese has no word order at all",
+   "Verbs in Japanese carry no meaning of their own",
+   "Particles mark each phrase's role, so position is not needed to show it"
+  ],
+  "answer": "D",
+  "evidence": "English fixes roles by position; Japanese fixes them with particles, so the verb can sit at the end."
+ },
+ {
+  "sub": "m1-intro-glance",
+  "level": "Apply",
+  "q": "Which sentence says \"I am a student\" in correct Japanese word order?",
+  "options": [
+   "です わたしは がくせい。",
+   "わたしを がくせいです。",
+   "わたしは がくせいです。",
+   "がくせい わたしは です。"
+  ],
+  "answer": "C",
+  "evidence": "Result: わたしは がくせいです。"
+ },
+ {
+  "sub": "m1-intro-glance",
+  "level": "Analyze",
+  "q": "A learner says \"Japanese is just English backwards, so I can reverse everything.\" What is wrong with this claim?",
+  "options": [
+   "Only the verb is pinned to the end; other phrases can move because particles label them",
+   "Japanese actually keeps English order except for です",
+   "Japanese reverses only the subject and object",
+   "Japanese has no fixed position for any word, including the verb"
+  ],
+  "answer": "A",
+  "evidence": "only the verb is pinned to the end"
+ },
+ {
+  "sub": "m1-intro-glance",
+  "level": "Apply",
+  "q": "In わたしは コーヒーを のみます, how are the particles は and を pronounced?",
+  "options": [
+   "は as ha and を as wo",
+   "は as wa and を as o",
+   "は as wa and を as wo",
+   "は as ha and を as o"
+  ],
+  "answer": "B",
+  "evidence": "the particle を is pronounced o, and へ (direction) is pronounced e"
+ },
+ {
+  "sub": "m1-intro-scripts",
+  "level": "Remember",
+  "q": "How many characters are on Japan's official list of everyday kanji (jōyō kanji)?",
+  "options": [
+   "46",
+   "1,026",
+   "2,136",
+   "2,963"
+  ],
+  "answer": "C",
+  "evidence": "has 2,136 characters"
+ },
+ {
+  "sub": "m1-intro-scripts",
+  "level": "Understand",
+  "q": "Which of these is NOT a typical use of katakana?",
+  "options": [
+   "Writing particles and verb endings",
+   "Writing foreign loanwords",
+   "Writing foreign names",
+   "Emphasis or sound effects"
+  ],
+  "answer": "A",
+  "evidence": "Used for foreign loanwords, foreign names, and for emphasis or sound effects."
+ },
+ {
+  "sub": "m1-intro-scripts",
+  "level": "Apply",
+  "q": "In ミーラさんは学生です。 which part is written in kanji?",
+  "options": [
+   "ミーラ",
+   "さん",
+   "です",
+   "学生"
+  ],
+  "answer": "D",
+  "evidence": "学生: dense characters with meaning"
+ },
+ {
+  "sub": "m1-intro-scripts",
+  "level": "Understand",
+  "q": "In 飲みます, why is 飲 in kanji while みます is in hiragana?",
+  "options": [
+   "Kanji marks the topic and hiragana marks the object",
+   "Kanji carries the meaning core and hiragana supplies the verb ending",
+   "Hiragana is used for foreign words and kanji for endings",
+   "Both spellings are interchangeable choices"
+  ],
+  "answer": "B",
+  "evidence": "Kanji = the meaning core · Hiragana = grammar glue"
+ },
+ {
+  "sub": "m1-intro-scripts",
+  "level": "Analyze",
+  "q": "Why is writing everything in romaji a poor choice for a learner of this course?",
+  "options": [
+   "It hides distinctions such as obasan vs obaasan, and reading and writing are course skills",
+   "It has more than 46 letters to learn",
+   "It cannot be typed on a keyboard",
+   "Romaji is used only for foreign names"
+  ],
+  "answer": "A",
+  "evidence": "Romaji hides distinctions that matter"
+ },
+ {
+  "sub": "m1-intro-scripts",
+  "level": "Evaluate",
+  "q": "Which learner plan for romaji is best?",
+  "options": [
+   "Keep romaji permanently since it is simplest",
+   "Use romaji only for kanji and skip the kana",
+   "Use it as a bridge and remove it as soon as the kana are known",
+   "Avoid romaji entirely, including signs and typing"
+  ],
+  "answer": "C",
+  "evidence": "treat romaji only as a bridge that you remove as soon as you know the kana"
+ },
+ {
+  "sub": "m1-intro-direction",
+  "level": "Remember",
+  "q": "What is the name of the middle dot used to separate foreign names or list items?",
+  "options": [
+   "kagikakko",
+   "kuten",
+   "tōten",
+   "nakaguro"
+  ],
+  "answer": "D",
+  "evidence": "middle dot separating foreign names or list items"
+ },
+ {
+  "sub": "m1-intro-direction",
+  "level": "Understand",
+  "q": "Which kind of material is typically written vertically (tategaki)?",
+  "options": [
+   "Novels, newspapers and manga",
+   "Textbooks",
+   "Websites",
+   "Forms"
+  ],
+  "answer": "A",
+  "evidence": "Used in novels, newspapers, manga and some signs."
+ },
+ {
+  "sub": "m1-intro-direction",
+  "level": "Apply",
+  "q": "A vertical block has three columns: ミーラ on the left, ございます in the middle, おはよう on the right. In what order is it read?",
+  "options": [
+   "ミーラ, ございます, おはよう",
+   "ございます, おはよう, ミーラ",
+   "おはよう, ございます, ミーラ",
+   "おはよう, ミーラ, ございます"
+  ],
+  "answer": "C",
+  "evidence": "Start at the right column and read downward"
+ },
+ {
+  "sub": "m1-intro-direction",
+  "level": "Analyze",
+  "q": "Which is the normal way to write \"Are you a university student?\" in standard Japanese writing?",
+  "options": [
+   "だいがくせいです？",
+   "だいがくせいですか。",
+   "だいがくせいですか、",
+   "だいがくせいか！"
+  ],
+  "answer": "B",
+  "evidence": "a question normally ends with か and 。"
+ },
+ {
+  "sub": "m1-intro-direction",
+  "level": "Evaluate",
+  "q": "Which statement about 。 is correct?",
+  "options": [
+   "It is the same as a filled full-stop dot",
+   "It marks a pause like a comma",
+   "It sits at the top-left of horizontal lines",
+   "It is a different character from a dot and is written by hand as a small open circle"
+  ],
+  "answer": "D",
+  "evidence": "make it a small open circle, not a filled dot"
+ },
+ {
+  "sub": "m1-sound-vowels",
+  "level": "Remember",
+  "q": "How many vowels does Japanese have?",
+  "options": [
+   "Five",
+   "Three",
+   "Six",
+   "Ten"
+  ],
+  "answer": "A",
+  "evidence": "Only five exist"
+ },
+ {
+  "sub": "m1-sound-vowels",
+  "level": "Understand",
+  "q": "What does it mean that Japanese vowels are \"pure\"?",
+  "options": [
+   "They are always long",
+   "They glide to a \"w\" at the end",
+   "You start in one mouth position and stay there, with no glide",
+   "They change sound depending on position"
+  ],
+  "answer": "C",
+  "evidence": "you start in one mouth position and stay there"
+ },
+ {
+  "sub": "m1-sound-vowels",
+  "level": "Apply",
+  "q": "How should きいろ (yellow) be said?",
+  "options": [
+   "Two beats, \"key-ro\"",
+   "Three equal beats ki – i – ro, with a clean short い both times",
+   "Three beats with the second い dropped",
+   "Three beats with a gliding \"oh-w\" at the end"
+  ],
+  "answer": "B",
+  "evidence": "Split into beats: ki – i – ro."
+ },
+ {
+  "sub": "m1-sound-vowels",
+  "level": "Analyze",
+  "q": "A learner pronounces う like English \"oo\" with pushed-forward rounded lips. What is the difference from Japanese う?",
+  "options": [
+   "Japanese う is much longer",
+   "Japanese う is spoken further forward in the mouth like い",
+   "Japanese う is the same as English \"oo\"",
+   "Japanese う keeps the lips relaxed and flat"
+  ],
+  "answer": "D",
+  "evidence": "Japanese う keeps the lips relaxed and flat"
+ },
+ {
+  "sub": "m1-sound-vowels",
+  "level": "Evaluate",
+  "q": "Which statement about the Japanese vowels is correct?",
+  "options": [
+   "Each is short, steady and sounds the same wherever it appears",
+   "Each ends in a glide like English \"go\"",
+   "Each changes quality at the end of a word",
+   "Each is pronounced longer when first in a word"
+  ],
+  "answer": "A",
+  "evidence": "Each is short, steady and has the same sound wherever it appears"
+ },
+ {
+  "sub": "m1-sound-mora",
+  "level": "Remember",
+  "q": "What is the timing unit of Japanese, where each beat gets the same time?",
+  "options": [
+   "Syllable",
+   "Mora",
+   "Stress",
+   "Pitch"
+  ],
+  "answer": "B",
+  "evidence": "Japanese is counted in mora (拍 haku)"
+ },
+ {
+  "sub": "m1-sound-mora",
+  "level": "Understand",
+  "q": "Which items each add one beat of their own?",
+  "options": [
+   "Small ゃ, ゅ and ょ",
+   "Every consonant sound",
+   "The small っ, the ん and the second half of a long vowel",
+   "Only the small っ"
+  ],
+  "answer": "C",
+  "evidence": "The small っ, the ん and the second half of a long vowel each add one beat of their own."
+ },
+ {
+  "sub": "m1-sound-mora",
+  "level": "Apply",
+  "q": "How many beats does にっぽん have?",
+  "options": [
+   "2",
+   "3",
+   "5",
+   "4"
+  ],
+  "answer": "D",
+  "evidence": "にっぽん (Nippon) = 4 beats: に · っ · ぽ · ん"
+ },
+ {
+  "sub": "m1-sound-mora",
+  "level": "Analyze",
+  "q": "A learner counts がっこう as 3 beats because っ is silent. What is the error?",
+  "options": [
+   "っ is its own beat: が · っ · こ · う makes 4",
+   "The う is not counted but っ is",
+   "がっこう has only 2 beats like English \"gak-ko\"",
+   "The long vowel counts as two extra beats"
+  ],
+  "answer": "A",
+  "evidence": "Split every kana, treating っ as its own"
+ },
+ {
+  "sub": "m1-sound-mora",
+  "level": "Evaluate",
+  "q": "Which view of Japanese rhythm is correct?",
+  "options": [
+   "It has strong stress on the first beat",
+   "It has no pitch and no rhythm",
+   "It has pitch patterns and even beats, not strong stress",
+   "It stresses long vowels harder"
+  ],
+  "answer": "C",
+  "evidence": "It has pitch patterns (high and low), not strong stress"
+ },
+ {
+  "sub": "m1-sound-tricky",
+  "level": "Remember",
+  "q": "How is the particle を pronounced?",
+  "options": [
+   "wo",
+   "Exactly like お (o)",
+   "u",
+   "Like ぬ"
+  ],
+  "answer": "B",
+  "evidence": "sounds exactly like お"
+ },
+ {
+  "sub": "m1-sound-tricky",
+  "level": "Understand",
+  "q": "Why does です sound like \"dess\"?",
+  "options": [
+   "The u is deleted and the beat is lost",
+   "The s becomes a long sound",
+   "The e is dropped instead",
+   "The u is devoiced after a voiceless consonant, though its beat remains"
+  ],
+  "answer": "D",
+  "evidence": "The beat is still there; you just do not voice the vowel."
+ },
+ {
+  "sub": "m1-sound-tricky",
+  "level": "Apply",
+  "q": "How should します be pronounced?",
+  "options": [
+   "shi-mas, with shi like \"she\" and the final u whispered",
+   "si-ma-su with every vowel loud",
+   "ti-ma-su with a hard t",
+   "shi-ma-su with a rolled r"
+  ],
+  "answer": "A",
+  "evidence": "final u whispered"
+ },
+ {
+  "sub": "m1-sound-tricky",
+  "level": "Analyze",
+  "q": "A learner says りんご as \"lingo\" with a long l or rolled r. What is the correct Japanese r?",
+  "options": [
+   "A rolled r repeated several times",
+   "An English l with the tongue held on the ridge",
+   "One quick tongue-tip tap, like the \"tt\" in \"butter\"",
+   "An English r with rounded lips"
+  ],
+  "answer": "C",
+  "evidence": "one quick tap of the tongue tip behind the upper teeth"
+ },
+ {
+  "sub": "m1-sound-tricky",
+  "level": "Evaluate",
+  "q": "Which learner pronounces ふ correctly?",
+  "options": [
+   "The one who presses the teeth on the lip like English f",
+   "The one who blows lightly between both lips",
+   "The one who says \"hu\" with a hard h",
+   "The one who says \"su\""
+  ],
+  "answer": "B",
+  "evidence": "blow lightly between both lips (not teeth)"
+ },
+ {
+  "sub": "m1-sound-length",
+  "level": "Remember",
+  "q": "How is ほんや written in romaji, and why?",
+  "options": [
+   "honya, with no mark",
+   "hon-ya, with a hyphen",
+   "hoñya, with a tilde",
+   "hon'ya, because ん before a vowel or y takes an apostrophe"
+  ],
+  "answer": "D",
+  "evidence": "ん before a vowel or y is written with an apostrophe in romaji"
+ },
+ {
+  "sub": "m1-sound-length",
+  "level": "Understand",
+  "q": "What does the small っ do?",
+  "options": [
+   "It is a silent beat that doubles the following consonant",
+   "It lengthens the preceding vowel",
+   "It adds a nasal beat",
+   "It joins two kana into one beat"
+  ],
+  "answer": "A",
+  "evidence": "a silent beat that doubles the following consonant"
+ },
+ {
+  "sub": "m1-sound-length",
+  "level": "Apply",
+  "q": "Which spelling gives ゆうき (courage) from ゆき (snow) by adding a long vowel?",
+  "options": [
+   "Add あ after ゆ: ゆあき",
+   "Add う after ゆ: ゆうき",
+   "Add っ after ゆ: ゆっき",
+   "Add ん after ゆ: ゆんき"
+  ],
+  "answer": "B",
+  "evidence": "う-column + う"
+ },
+ {
+  "sub": "m1-sound-length",
+  "level": "Analyze",
+  "q": "A learner reads とうきょう as \"to-u-kyo-u\". What is wrong?",
+  "options": [
+   "The う should be silent",
+   "The kyo should be a small っ",
+   "おう is read as one long ō, so it is Tōkyō",
+   "おう is always read with two separate beats"
+  ],
+  "answer": "C",
+  "evidence": "read as one long ō"
+ },
+ {
+  "sub": "m1-sound-length",
+  "level": "Evaluate",
+  "q": "A learner writes きて to mean \"postage stamp\". Which judgement is correct?",
+  "options": [
+   "Wrong: it needs the small っ, giving きって",
+   "Right: the length is not part of spelling",
+   "Wrong: it needs a long あ, giving きあて",
+   "Wrong: it needs ん, giving きんて"
+  ],
+  "answer": "A",
+  "evidence": "きって kitte postage stamp"
+ },
+ {
+  "sub": "m1-hira-chart",
+  "level": "Remember",
+  "q": "How many characters does the modern hiragana chart hold?",
+  "options": [
+   "50",
+   "45",
+   "46",
+   "51"
+  ],
+  "answer": "C",
+  "evidence": "so the modern chart holds 46 characters"
+ },
+ {
+  "sub": "m1-hira-chart",
+  "level": "Understand",
+  "q": "Why does the 5 × 10 gojūon chart hold 46 characters instead of 50?",
+  "options": [
+   "Some slots are empty (no yi, ye, wi, wu, we), plus ん is added",
+   "Some vowels are not used in Japanese",
+   "The characters ゐ and ゑ are included",
+   "Only nine rows are in use, with no ん"
+  ],
+  "answer": "A",
+  "evidence": "Some slots are empty (no yi, ye, wi, wu, we)"
+ },
+ {
+  "sub": "m1-hira-chart",
+  "level": "Apply",
+  "q": "Using the chart, how is ほし (star) read?",
+  "options": [
+   "hosi",
+   "hoki",
+   "foshi",
+   "hoshi"
+  ],
+  "answer": "D",
+  "evidence": "ほほしhoshistar"
+ },
+ {
+  "sub": "m1-hira-chart",
+  "level": "Analyze",
+  "q": "A learner says \"を is wo and ん is nu.\" Which correction is accurate?",
+  "options": [
+   "を is nu and ん is wo",
+   "を sounds like お and is only the object particle; ん is a nasal n, while nu is ぬ",
+   "を is spoken wo only in particles; ん is nu before vowels",
+   "を is silent; ん is read as ぬ"
+  ],
+  "answer": "B",
+  "evidence": "を is spoken exactly like お and used only for the object particle"
+ },
+ {
+  "sub": "m1-hira-chart",
+  "level": "Evaluate",
+  "q": "Which study plan best matches the notes?",
+  "options": [
+   "Learn all 46 at once and skip writing",
+   "Read only romaji until all are known",
+   "One row a day, say each aloud, write it five times, then cover the romaji and self-test",
+   "Study ゐ and ゑ first, then the rest"
+  ],
+  "answer": "C",
+  "evidence": "one row a day (あ, か, さ, た, な, は, ま, や, ら, わ)"
+ },
+ {
+  "sub": "m1-hira-strokes",
+  "level": "Remember",
+  "q": "Which are the three finishes of kana shapes?",
+  "options": [
+   "tome (stop), hane (flick) and harai (sweep)",
+   "tome (stop), kaki (write) and harai (sweep)",
+   "hane (flick), mora (beat) and tome (stop)",
+   "harai (sweep), tome (stop) and maru (circle)"
+  ],
+  "answer": "A",
+  "evidence": "tome (stop), hane (flick) and harai (sweep)"
+ },
+ {
+  "sub": "m1-hira-strokes",
+  "level": "Remember",
+  "q": "Which rule applies where horizontal and vertical strokes cross, as in 十?",
+  "options": [
+   "Vertical before horizontal",
+   "Right before left",
+   "Bottom before top",
+   "Horizontal before vertical"
+  ],
+  "answer": "D",
+  "evidence": "Horizontal before vertical when they cross."
+ },
+ {
+  "sub": "m1-hira-strokes",
+  "level": "Understand",
+  "q": "Why should stroke order be learned from the start?",
+  "options": [
+   "Printed text changes with the order used",
+   "Wrong order gives uneven handwriting, and strokes are counted in dictionaries and exams",
+   "Strokes are never counted anywhere",
+   "It only matters for katakana"
+  ],
+  "answer": "B",
+  "evidence": "in handwriting a wrong order produces uneven shapes"
+ },
+ {
+  "sub": "m1-hira-strokes",
+  "level": "Apply",
+  "q": "What is the first stroke of に?",
+  "options": [
+   "The top short bar",
+   "The bottom short bar",
+   "The long vertical on the left",
+   "One continuous curve"
+  ],
+  "answer": "C",
+  "evidence": "the long vertical on the left first, then the two short bars"
+ },
+ {
+  "sub": "m1-hira-strokes",
+  "level": "Analyze",
+  "q": "For enclosures such as 日, which stroke comes last?",
+  "options": [
+   "The closing bottom stroke",
+   "The left side",
+   "The middle bar",
+   "The top stroke"
+  ],
+  "answer": "A",
+  "evidence": "the closing bottom stroke last"
+ },
+ {
+  "sub": "m1-hira-strokes",
+  "level": "Evaluate",
+  "q": "A learner says \"A character is a picture, so any order is fine.\" Which judgement is best?",
+  "options": [
+   "Right: print looks the same so order never matters",
+   "Right: order matters only in kanji, never kana",
+   "Wrong: but order only matters for dictionaries",
+   "Wrong: it affects handwriting and counting, and unlearning a wrong order is hard"
+  ],
+  "answer": "D",
+  "evidence": "unlearning it is much harder"
+ },
+ {
+  "sub": "m1-hira-voiced",
+  "level": "Remember",
+  "q": "What does the handakuten (゜) turn h into?",
+  "options": [
+   "b",
+   "p",
+   "g",
+   "d"
+  ],
+  "answer": "B",
+  "evidence": "a small circle on the h-row only, turning h into p"
+ },
+ {
+  "sub": "m1-hira-voiced",
+  "level": "Understand",
+  "q": "Using the throat test, which set of kana hums (is voiced)?",
+  "options": [
+   "か, さ, た, ぱ",
+   "が, さ, た, ぱ",
+   "が, ざ, だ, ば",
+   "か, ざ, た, は"
+  ],
+  "answer": "C",
+  "evidence": "が, ざ, だ, ば hum; か, さ, た, ぱ do not."
+ },
+ {
+  "sub": "m1-hira-voiced",
+  "level": "Apply",
+  "q": "Which kana is read bu?",
+  "options": [
+   "ぶ",
+   "ぷ",
+   "ふ",
+   "ぼ"
+  ],
+  "answer": "A",
+  "evidence": "ぶ (ふ + ゛)"
+ },
+ {
+  "sub": "m1-hira-voiced",
+  "level": "Analyze",
+  "q": "A learner writes か with a circle ゜ hoping to get pa. What is wrong?",
+  "options": [
+   "゜ makes か into ga",
+   "゜ is allowed on か, さ and た",
+   "か with ゜ gives ba",
+   "゜ goes only on the は row; か takes ゛ to become が"
+  ],
+  "answer": "D",
+  "evidence": "゜ never goes on か, さ or た"
+ },
+ {
+  "sub": "m1-hira-voiced",
+  "level": "Evaluate",
+  "q": "Which statement about じ and ぢ is accurate?",
+  "options": [
+   "They are different sounds, ji and di",
+   "Both are ji; ordinary spelling uses じ, and ぢ appears in a few words like はなぢ",
+   "Both are ji, and ぢ is the usual spelling",
+   "ぢ is obsolete and never used"
+  ],
+  "answer": "B",
+  "evidence": "ぢ and づ appear in a few words such as つづく"
+ },
+ {
+  "sub": "m1-hira-youon",
+  "level": "Remember",
+  "q": "How many beats is きゃ (kya)?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "0"
+  ],
+  "answer": "A",
+  "evidence": "きゃ = kya · 1 beat"
+ },
+ {
+  "sub": "m1-hira-youon",
+  "level": "Understand",
+  "q": "Which kana can combine with a small ゃ, ゅ or ょ?",
+  "options": [
+   "A u-column kana such as く",
+   "A kana from the あ row only",
+   "An i-column kana such as き, し or ち",
+   "Only ん"
+  ],
+  "answer": "C",
+  "evidence": "an i-column kana (き, し, ち, に, ひ, み, り, ぎ, じ, び, ぴ)"
+ },
+ {
+  "sub": "m1-hira-youon",
+  "level": "Apply",
+  "q": "Which writing spells gyu as a single beat?",
+  "options": [
+   "ぎゆ",
+   "ぎゅ",
+   "きゅ",
+   "ぎゅう"
+  ],
+  "answer": "B",
+  "evidence": "ぎゃgyaぎゅgyuぎょgyo"
+ },
+ {
+  "sub": "m1-hira-youon",
+  "level": "Analyze",
+  "q": "A learner writes びよういん (full-size よ) meaning \"hospital\". What is the problem?",
+  "options": [
+   "Nothing; size makes no difference",
+   "The ん should be a small っ",
+   "A full-size よ fuses and adds no beat",
+   "Size changes the word: びょういん is hospital, while びよういん is beauty salon"
+  ],
+  "answer": "D",
+  "evidence": "Size changes the word: びょういん (hospital) vs びよういん (beauty salon)"
+ },
+ {
+  "sub": "m1-hira-youon",
+  "level": "Evaluate",
+  "q": "Which statement about small kana is correct?",
+  "options": [
+   "Small ゃゅょ fuse into one beat, but small っ is a separate silent beat",
+   "Small ゃゅょ and small っ both fuse kana",
+   "Small ゃゅょ are silent beats like っ",
+   "Small ゃゅょ are optional decoration"
+  ],
+  "answer": "A",
+  "evidence": "do not confuse small ゃゅょ (fusing) with small っ (silent beat, 2.4)"
+ },
+ {
+  "sub": "m1-hira-confuse",
+  "level": "Remember",
+  "q": "Which character ends in a small loop, ぬ or め?",
+  "options": [
+   "め",
+   "ぬ",
+   "Both",
+   "Neither"
+  ],
+  "answer": "B",
+  "evidence": "ぬ ends in a small loop; め ends in a plain curve."
+ },
+ {
+  "sub": "m1-hira-confuse",
+  "level": "Understand",
+  "q": "How does ほ differ from は?",
+  "options": [
+   "ほ has one extra horizontal bar",
+   "ほ has an extra vertical stroke",
+   "ほ ends in a small loop",
+   "ほ has two crossbars"
+  ],
+  "answer": "A",
+  "evidence": "ほ has one extra horizontal bar."
+ },
+ {
+  "sub": "m1-hira-confuse",
+  "level": "Apply",
+  "q": "Of わ, れ and ね, which one ends in an outward flick?",
+  "options": [
+   "わ",
+   "ね",
+   "れ",
+   "None of them"
+  ],
+  "answer": "C",
+  "evidence": "れ ends in an outward flick"
+ },
+ {
+  "sub": "m1-hira-confuse",
+  "level": "Analyze",
+  "q": "A learner reads いぬ as \"ime\". Which pair was confused, and what shows the mistake?",
+  "options": [
+   "い and り; ime would be a real word",
+   "わ and れ; ime would be a real word",
+   "ぬ and め; ime means dog",
+   "ぬ and め; ime would be a nonsense word"
+  ],
+  "answer": "D",
+  "evidence": "a swap (ime, nugame) would be nonsense"
+ },
+ {
+  "sub": "m1-hira-confuse",
+  "level": "Evaluate",
+  "q": "A learner says \"I will recognise look-alikes from context.\" Which judgement is best?",
+  "options": [
+   "Wise: context always shows the right word",
+   "Unwise: one wrong character gives a different word with no context clue, so train the pairs",
+   "Wise: look-alikes never occur in real words",
+   "Unwise: but only for katakana"
+  ],
+  "answer": "B",
+  "evidence": "a single wrong character produces a different word with no context clue"
+ },
+ {
+  "sub": "m1-hira-practice",
+  "level": "Remember",
+  "q": "How is the particle へ read?",
+  "options": [
+   "he",
+   "wa",
+   "o",
+   "e"
+  ],
+  "answer": "D",
+  "evidence": "は → wa, を → o, へ → e"
+ },
+ {
+  "sub": "m1-hira-practice",
+  "level": "Understand",
+  "q": "In りょこう (travel), what does the small ょ do?",
+  "options": [
+   "It joins the previous kana into one beat",
+   "It adds a separate beat",
+   "It makes a silent pause",
+   "It voices the り"
+  ],
+  "answer": "A",
+  "evidence": "A small や・ゆ・よ joins the character before it into one beat."
+ },
+ {
+  "sub": "m1-hira-practice",
+  "level": "Apply",
+  "q": "How are こんばんは read in the greeting?",
+  "options": [
+   "konban ha",
+   "konban o",
+   "konban wa, with は read wa",
+   "konban e"
+  ],
+  "answer": "C",
+  "evidence": "The greetings こんにちは and こんばんは keep an old particle は read wa."
+ },
+ {
+  "sub": "m1-hira-practice",
+  "level": "Analyze",
+  "q": "In which word is は read ha rather than wa?",
+  "options": [
+   "わたしは (as a particle)",
+   "はな (flower)",
+   "こんにちは (greeting)",
+   "こんばんは (greeting)"
+  ],
+  "answer": "B",
+  "evidence": "Inside a word, は is still ha: はな (flower) is hana"
+ },
+ {
+  "sub": "m1-hira-practice",
+  "level": "Evaluate",
+  "q": "Which reading strategy is best for kana?",
+  "options": [
+   "Guess the word from its shape",
+   "Read at full speed from the start",
+   "Skip small kana as decoration",
+   "Sound out beat by beat first, then speed up"
+  ],
+  "answer": "D",
+  "evidence": "Always sound out beat by beat first, speed up afterwards."
+ }
+]

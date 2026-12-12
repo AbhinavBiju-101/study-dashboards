@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Quiz setup | {{ course.code }}{% endblock %}
+{% block content %}
+<header class="hero"><div class="in"><span class="tag">Practice</span><h1>Quiz</h1>
+<p>Pick modules, topics or single subtopics; choose Bloom levels and how many questions. Options are reshuffled every time a question appears.</p></div></header>
+<main class="wrap">
+{% if msg %}<div class="note">{{ msg }}</div>{% endif %}
+{% if not has_quiz %}
+  <div class="card"><b>No question bank has been added yet.</b>
+  <p>Nothing is invented here: the quiz needs MCQs to draw from. Put question files (<code>.json</code> or <code>.csv</code>) in <code>data/source/</code>,
+  run <code>python scripts/build_quiz_bank.py</code>, and this page fills in. See the README for the file format.</p>
+  <a class="btn" href="{{ url_for('index') }}">&larr; Dashboard</a></div>
+{% else %}
+<form method="post" action="{{ url_for('quiz_start') }}" id="qf">
+ <div class="qgrid">
+  <div class="qbox qtree">
+   <div class="toolbar"><b>What to include</b><button type="button" id="selAll">Select all</button><button type="button" id="selNone">Clear</button></div>
+   {% for m in modules if qcount.get('m' ~ m.n) %}
+   <details open><summary><label><input type="checkbox" class="pm" data-m="{{ m.n }}"> <b>Module {{ m.n }}</b> {{ m.short }} <span class="cnt">({{ qcount['m' ~ m.n] }})</span></label></summary>
+    {% for t in m.topics if qcount.get(t.id) %}
+    <details><summary><label><input type="checkbox" class="pt" data-t="{{ t.id }}" data-m="{{ m.n }}"> {{ t.title }} <span class="cnt">({{ qcount[t.id] }})</span></label></summary>
+      {% for s in t.subtopics if qcount.get(s.id) %}
+      <div style="margin-left:1.4rem"><label><input type="checkbox" name="sub" value="{{ s.id }}" class="ps" data-t="{{ t.id }}" data-m="{{ m.n }}"> {{ s.title }} <span class="cnt">({{ qcount[s.id] }})</span></label></div>
+      {% endfor %}
+    </details>
+    {% endfor %}
+   </details>
+   {% endfor %}
+  </div>
+  <div class="qbox">
+   <b>Bloom levels</b>
+   <div>{% for b in ['Remember','Understand','Apply','Analyze','Evaluate','Create'] %}<label style="display:block"><input type="checkbox" name="bloom" value="{{ b }}" class="pb" checked> {{ b }}</label>{% endfor %}</div>
+   <p><label><b>Number of questions</b><br><input type="number" name="count" id="count" min="1" value="10" style="width:6rem"></label>
+      <br><span class="cnt" id="avail"></span></p>
+   <p><label><input type="checkbox" name="back" value="1" checked> Allow going back to earlier questions</label></p>
+   <button class="primary" id="go">Start quiz</button>
+  </div>
+ </div>
+</form>
+<script>
+window.QMETA={{ qmeta|tojson }}; window.PRE={{ pre|tojson }};
+(function(){
+ var f=document.getElementById('qf'), S=[].slice.call(f.querySelectorAll('.ps')), T=[].slice.call(f.querySelectorAll('.pt')), M=[].slice.call(f.querySelectorAll('.pm'));
+ function sync(){
+  T.forEach(function(t){var c=S.filter(function(s){return s.dataset.t===t.dataset.t});var n=c.filter(function(s){return s.checked}).length;t.checked=n===c.length;t.indeterminate=n>0&&n<c.length});
+  M.forEach(function(m){var c=S.filter(function(s){return s.dataset.m===m.dataset.m});var n=c.filter(function(s){return s.checked}).length;m.checked=n===c.length;m.indeterminate=n>0&&n<c.length});
+  var subs={},bl={};S.forEach(function(s){if(s.checked)subs[s.value]=1});
+  [].slice.call(f.querySelectorAll('.pb')).forEach(function(b){if(b.checked)bl[b.value]=1});
+  var n=QMETA.filter(function(q){return subs[q.s]&&bl[q.b]}).length, c=document.getElementById('count');
+  document.getElementById('avail').textContent=n+' question'+(n===1?'':'s')+' available'; c.max=n; if(+c.value>n)c.value=Math.max(1,n);
+  document.getElementById('go').disabled=n===0;
+ }
+ T.forEach(function(t){t.onchange=function(){S.forEach(function(s){if(s.dataset.t===t.dataset.t)s.checked=t.checked});sync()}});
+ M.forEach(function(m){m.onchange=function(){S.forEach(function(s){if(s.dataset.m===m.dataset.m)s.checked=m.checked});sync()}});
+ f.addEventListener('change',sync);
+ document.getElementById('selAll').onclick=function(){S.forEach(function(s){s.checked=true});sync()};
+ document.getElementById('selNone').onclick=function(){S.forEach(function(s){s.checked=false});sync()};
+ var p=PRE, any=p.module||p.topic||p.subtopic;
+ S.forEach(function(s){s.checked=!any||(p.subtopic?s.value===p.subtopic:p.topic?s.dataset.t===p.topic:s.dataset.m===p.module)});
+ sync();
+})();
+</script>
+{% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,144 @@
+<div class="note" style="margin-top:0"><b>About these notes.</b> No lesson notes were supplied, so Module 3 is written fresh from the syllabus. From here on the language is <b>C++</b>. Every program was compiled with <c>g++ -std=c++17</c> and run (with address and undefined-behaviour sanitizers on) to check its output. Module 1 and 2 ideas (functions, pointers, structures, <c>malloc</c>/<c>free</c>) are the foundation; a <c>class</c> is best understood as a structure that has grown functions and access rules.</div>
+
+<h2 id="m3-oop">1. Features of object-oriented programming</h2>
+<p class="lead">In Modules 1 and 2 a program was a set of <b>functions</b> acting on <b>data</b>. Object-oriented programming (OOP) turns this around: the program is a set of <b>objects</b>, each owning its data and the functions allowed to touch it.</p>
+
+<h3 id="m3-oop-paradigm">1.1 Features of object-oriented programming</h3>
+<p class="lead">Think of a car. You drive it with a steering wheel and pedals; you do not reach into the engine and move pistons by hand. The car <i>bundles</i> its machinery and shows you a small, safe set of controls. OOP builds software the same way.</p>
+<div class="box def">
+<p><b>Object-oriented programming</b> organises software around <b>objects</b>: self-contained units that combine <b>data</b> (their state) with the <b>functions</b> (their behaviour) that operate on it. Objects are created from <b>classes</b>. The main features:</p>
+<ul>
+<li><b>Class and object:</b> a class is the blueprint (a user-defined type); an object is one instance built from it.</li>
+<li><b>Encapsulation:</b> data and the functions that use it are bundled in one class, and internals can be hidden (<c>private</c>).</li>
+<li><b>Data hiding / abstraction:</b> users see <i>what</i> an object does through a small public interface, not <i>how</i>.</li>
+<li><b>Inheritance:</b> a new class can reuse and extend an existing one (Module 4).</li>
+<li><b>Polymorphism:</b> one interface, many behaviours, chosen by the type of object at compile time or at run time (Module 4).</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:proc_vs_oop--><figcaption><b>What to notice:</b> on the left any function, including a buggy one, can change <c>balance</c>. On the right the data sits behind a wall, so every change must pass through code that can check it.</figcaption></figure>
+<figure class="fig"><!--svg:oop_pillars--><figcaption><b>What to notice:</b> this module builds the first two ideas (classes, encapsulation, abstraction) and all the tools around them. Inheritance and polymorphism come next, in Module 4.</figcaption></figure>
+<div class="tw"><table>
+<tr><th></th><th>Procedural (C)</th><th>Object-oriented (C++)</th></tr>
+<tr><td>Program is built from</td><td>functions</td><td>objects and classes</td></tr>
+<tr><td>Data and functions</td><td>separate</td><td>bundled in a class</td></tr>
+<tr><td>Data protection</td><td>little (anyone can change a global or a struct member)</td><td><c>private</c> members, checked by the compiler</td></tr>
+<tr><td>Reuse</td><td>copy functions, call them</td><td>inheritance and templates</td></tr>
+<tr><td>Design question</td><td>"What steps must happen?"</td><td>"What things exist and what can each do?"</td></tr>
+</table></div>
+<div class="box ex">
+<p>A bank account whose balance cannot be corrupted from outside:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Account {
+    double balance = 0;                    // private by default in a class
+public:
+    void deposit(double a) { if (a > 0) balance += a; }
+    double getBalance() const { return balance; }
+};
+
+int main() {
+    Account acc;
+    acc.deposit(500);
+    acc.deposit(-20);                      // the class itself rejects this
+    cout << acc.getBalance() << endl;
+    // acc.balance = -999;                 // error: 'balance' is private
+}
+</pre>
+<pre class="out">
+500
+</pre>
+<p><b>Check:</b> the rule "deposits must be positive" lives <i>inside</i> the class, so it applies to every user of <c>Account</c>. With a plain C structure, any line of code could write a negative balance directly.</p>
+</div>
+<div class="box mis">
+<p><b>"OOP means using classes."</b> Classes are the tool; the idea is modelling a program as cooperating objects with hidden internals. A class with all-public data and no behaviour is just a C structure.</p>
+<p><b>"C++ is C with classes."</b> C++ keeps most of C, but idiomatic C++ also has references, templates, exceptions and a rich standard library (Module 5). Writing C inside a C++ file works but misses most of the language.</p>
+<p><b>"Hiding data is for secrecy."</b> It is for <i>correctness</i>: if only a few functions can change a value, only those few need to be checked when something goes wrong.</p>
+</div>
+<p class="fwd">Next: a short tour of the C++ features the examples need before we can write our first class.</p>
+
+<h3 id="m3-oop-cpp-basics">1.2 From C to C++: the minimum you need <span class="tag-extra">extra</span></h3>
+<p class="lead">The syllabus jumps straight to classes, but the examples need a few C++ basics. This is just enough to read and write the programs in this module.</p>
+<div class="box def"><p>C++ input and output use <b>streams</b>: <c>cout</c> (standard output) and <c>cin</c> (standard input) from <c>&lt;iostream&gt;</c>, written with the <b>insertion</b> operator <c>&lt;&lt;</c> and the <b>extraction</b> operator <c>&gt;&gt;</c>. A <b>reference</b> <c>T &amp;r = x;</c> is an alternative name (alias) for an existing variable. <c>new</c> and <c>delete</c> allocate and release memory from the heap and, for class types, also run constructors and destructors.</p></div>
+<div class="tw"><table>
+<tr><th>Task</th><th>C (Modules 1&ndash;2)</th><th>C++</th></tr>
+<tr><td>Header</td><td><c>#include &lt;stdio.h&gt;</c></td><td><c>#include &lt;iostream&gt;</c></td></tr>
+<tr><td>Print</td><td><c>printf("%d\n", n);</c></td><td><c>cout &lt;&lt; n &lt;&lt; "\n";</c></td></tr>
+<tr><td>Read</td><td><c>scanf("%d", &amp;n);</c></td><td><c>cin &gt;&gt; n;</c> (no format letters, no <c>&amp;</c>)</td></tr>
+<tr><td>Text</td><td><c>char s[20];</c> + <c>strcpy</c></td><td><c>string s;</c> with <c>+</c>, <c>==</c>, <c>.length()</c></td></tr>
+<tr><td>True/false</td><td>int 0 / non-zero</td><td><c>bool</c> with <c>true</c> / <c>false</c></td></tr>
+<tr><td>Heap memory</td><td><c>malloc</c> / <c>free</c></td><td><c>new</c> / <c>delete</c> (<c>new[]</c> / <c>delete[]</c> for arrays)</td></tr>
+<tr><td>Alias</td><td>(pass a pointer)</td><td>reference: <c>int &amp;r = x;</c></td></tr>
+</table></div>
+<p><c>cout</c> and <c>cin</c> live in the namespace <c>std</c>. Writing <c>using namespace std;</c> lets you drop the <c>std::</c> prefix (the notes do this for readability; section 8.1 explains namespaces). <c>&lt;&lt;</c> and <c>&gt;&gt;</c> can be <b>chained</b> because each returns the stream.</p>
+<figure class="fig"><!--svg:ref_vs_ptr--><figcaption><b>What to notice:</b> a reference is not a new variable but a second <i>name</i> for an existing one. That is why a reference parameter lets a function change the caller's variable without any <c>*</c> or <c>&amp;</c> at the call.</figcaption></figure>
+<div class="box ex">
+<p>Input typed: <c>Asha 19</c></p>
+<pre class="code cpp" data-run data-cpp data-in="Asha 19">
+#include <iostream>
+#include <string>
+using namespace std;
+
+void addOne(int &n) { n++; }                   // reference parameter: changes the caller's variable
+
+int main() {
+    string name;
+    int age;
+    cin >> name >> age;
+    cout << "Hello, " << name << "! Next year you will be " << age + 1 << "." << endl;
+
+    int x = 5;
+    int &r = x;                                // r is another name for x
+    r = 9;
+    addOne(x);
+    cout << x << " " << r << '\n';
+
+    int *p = new int(42);                      // allocate and initialise one int
+    cout << *p << '\n';
+    delete p;                                  // every new needs a matching delete
+
+    bool ok = x > 5;
+    cout << boolalpha << ok << '\n';           // boolalpha prints true/false instead of 1/0
+}
+</pre>
+<pre class="out">
+Hello, Asha! Next year you will be 20.
+10 10
+42
+true
+</pre>
+<p><b>Check:</b> <c>r = 9</c> changes <c>x</c>; <c>addOne(x)</c> makes it 10; <c>r</c> is the same variable so it also reads 10. <c>endl</c> prints a newline <i>and flushes</i> the output; <c>'\n'</c> only prints the newline.</p>
+</div>
+<div class="box ex">
+<p>Strings and array allocation:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+int main() {
+    string a = "Hello", b = "World";
+    string c = a + ", " + b + "!";                  // + joins strings
+    cout << c << " (" << c.length() << " chars)\n";
+    cout << c.substr(7, 5) << " " << (a == "Hello") << "\n";   // == compares contents
+
+    int n = 4;
+    int *arr = new int[n];                          // like malloc(n * sizeof(int))
+    for (int i = 0; i < n; i++) arr[i] = i * i;
+    for (int i = 0; i < n; i++) cout << arr[i] << " ";
+    cout << "\n";
+    delete[] arr;                                   // new[] pairs with delete[]
+}
+</pre>
+<pre class="out">
+Hello, World! (13 chars)
+World 1
+0 1 4 9 
+</pre>
+</div>
+<div class="box mis">
+<p><b>"A reference is just a pointer with nicer syntax."</b> A reference must be bound when declared, can never be re-bound to another variable, and can never be null. A pointer can do all of those.</p>
+<p><b>"I can mix <c>malloc</c> with <c>delete</c>."</b> No. Memory from <c>new</c> must be released with <c>delete</c>, from <c>new[]</c> with <c>delete[]</c>, and from <c>malloc</c> with <c>free</c>. <c>new</c> also runs constructors (section 3), which <c>malloc</c> does not.</p>
+<p><b><c>using namespace std;</c> everywhere.</b> Fine for small programs, but in large code or in header files it can cause name clashes. Writing <c>std::cout</c> is always safe.</p>
+</div>
+<p class="fwd">Next: the class itself.</p>

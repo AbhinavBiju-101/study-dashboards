@@ -1,0 +1,76 @@
+{% extends "base.html" %}{% block title %}BACSE103 — Formula sheet{% endblock %}{% block content %}
+<header class="hero"><div class="inner"><div class="kicker">BACSE103 · Quick revision</div><h1>Formula and rule sheet</h1><p>The key formulas, tables and rules from Modules 1 to 6 on one page. Each links back to its section for the full explanation and worked example.</p></div></header>
+<div class="wrap">
+<section><h2><span class="num">1</span>Module 1: Digital systems</h2>
+<table><tr><th>Topic</th><th>Rule</th></tr>
+<tr><td>2's complement (n bits)</td><td>−x = invert + 1; range −2ⁿ⁻¹ … 2ⁿ⁻¹ − 1</td></tr>
+<tr><td>Signed overflow</td><td>V = c<sub>n−1</sub> ⊕ c<sub>n</sub> (same-sign operands, opposite-sign result)</td></tr>
+<tr><td>IEEE 754 single</td><td>(−1)<sup>S</sup> × 1.f × 2<sup>E−127</sup>; fields 1 | 8 | 23</td></tr>
+<tr><td>De Morgan</td><td>(AB)′ = A′ + B′;  (A+B)′ = A′B′</td></tr>
+<tr><td>Consensus</td><td>AB + A′C + BC = AB + A′C</td></tr>
+<tr><td>Absorption</td><td>A + AB = A;  A + A′B = A + B</td></tr>
+<tr><td>Minterm ↔ maxterm</td><td>Σm(indices) = ΠM(missing indices)</td></tr>
+<tr><td>Gray code</td><td>g<sub>i</sub> = b<sub>i+1</sub> ⊕ b<sub>i</sub>, top bit copied</td></tr>
+<tr><td>Full adder</td><td>S = A⊕B⊕Cin;  Cout = AB + Cin(A⊕B)</td></tr>
+<tr><td>Carry look-ahead</td><td>G = AB, P = A⊕B; C<sub>i+1</sub> = G<sub>i</sub> + P<sub>i</sub>C<sub>i</sub></td></tr>
+<tr><td>Full subtractor</td><td>D = A⊕B⊕Bin;  Bout = A′B + A′Bin + B·Bin</td></tr>
+<tr><td>Decoder / MUX</td><td>n → 2ⁿ decoder; 2ⁿ:1 MUX implements any (n+1)-variable function</td></tr></table></section>
+<section><h2><span class="num">2</span>Module 2: Sequential circuits</h2>
+<table><tr><th>Flip-flop</th><th>Characteristic</th><th>Excitation (Q → Q⁺)</th></tr>
+<tr><td>D</td><td>Q⁺ = D</td><td>D = Q⁺</td></tr>
+<tr><td>T</td><td>Q⁺ = T ⊕ Q</td><td>T = Q ⊕ Q⁺</td></tr>
+<tr><td>JK</td><td>Q⁺ = JQ′ + K′Q</td><td>0→0: 0×; 0→1: 1×; 1→0: ×1; 1→1: ×0</td></tr>
+<tr><td>SR</td><td>Q⁺ = S + R′Q (SR = 0)</td><td>0→0: 0×; 0→1: 10; 1→0: 01; 1→1: ×0</td></tr></table>
+<table><tr><th>Item</th><th>Rule</th></tr>
+<tr><td>Max clock</td><td>T<sub>clk</sub> ≥ t<sub>cq</sub> + t<sub>comb,max</sub> + t<sub>su</sub>;  hold: t<sub>cq,min</sub> + t<sub>comb,min</sub> ≥ t<sub>h</sub></td></tr>
+<tr><td>Ripple counter</td><td>n bits divide by 2ⁿ; settling ≈ n × t<sub>pd</sub></td></tr>
+<tr><td>Sync counter (T FFs)</td><td>T<sub>0</sub> = 1, T<sub>k</sub> = Q<sub>k−1</sub>…Q<sub>0</sub></td></tr>
+<tr><td>Mod-N async</td><td>clear on the first unwanted state N</td></tr>
+<tr><td>Johnson / ring</td><td>n bits → 2n / n states</td></tr>
+<tr><td>States → flip-flops</td><td>⌈log₂ n⌉ (binary) or n (one-hot)</td></tr>
+<tr><td>Moore vs Mealy</td><td>output = f(state) / f(state, input)</td></tr></table></section>
+<section><h2><span class="num">3</span>Module 3: Architecture and arithmetic</h2>
+<table><tr><th>Item</th><th>Rule</th></tr>
+<tr><td>CPU time</td><td>IC × CPI × T<sub>clk</sub></td></tr>
+<tr><td>Amdahl</td><td>S = 1 / ((1−f) + f/s)</td></tr>
+<tr><td>Booth (Q0, Q−1)</td><td>10: A−M;  01: A+M;  00/11: none; then arithmetic shift right</td></tr>
+<tr><td>Radix-4 Booth digits</td><td>000:0, 001:+1, 010:+1, 011:+2, 100:−2, 101:−1, 110:−1, 111:0</td></tr>
+<tr><td>Restoring division</td><td>shift, A ← A−M; if A&lt;0: Q0=0, restore; else Q0=1</td></tr>
+<tr><td>Non-restoring</td><td>shift; A&lt;0 → A+M else A−M; Q0 = 1 if A≥0; final fix if A&lt;0</td></tr>
+<tr><td>LEGv8 R format</td><td>opcode 11 | Rm 5 | shamt 6 | Rn 5 | Rd 5</td></tr>
+<tr><td>I / D / B / CB</td><td>10·12·5·5 / 11·9·2·5·5 / 6·26 / 8·19·5</td></tr>
+<tr><td>Branch target</td><td>PC + 4 × offset;  PCSrc = Uncond OR (Branch AND Zero)</td></tr>
+<tr><td>Single-cycle clock</td><td>slowest instruction (load): sum of its stage delays</td></tr>
+<tr><td>Multicycle time</td><td>average CPI × longest-stage clock (CPI R 4, LDUR 5, STUR 4, CBZ 3)</td></tr></table></section>
+<section><h2><span class="num">4</span>Module 4: Memory and I/O</h2>
+<table><tr><th>Item</th><th>Rule</th></tr>
+<tr><td>Capacity</td><td>2ⁿ words × w bits for n address lines</td></tr>
+<tr><td>Chip expansion</td><td>chips = (words ÷ chip words) × (bits ÷ chip bits)</td></tr>
+<tr><td>Direct-mapped address</td><td>tag | index (log₂ lines) | offset (log₂ block bytes)</td></tr>
+<tr><td>AMAT</td><td>hit time + miss rate × miss penalty</td></tr>
+<tr><td>Two-level AMAT</td><td>T<sub>L1</sub> + MR<sub>L1</sub>(T<sub>L2</sub> + MR<sub>L2</sub>·T<sub>mem</sub>)</td></tr>
+<tr><td>Set-associative</td><td>set = block mod (sets); fully associative: one set</td></tr>
+<tr><td>Refresh interval</td><td>retention time ÷ number of rows</td></tr>
+<tr><td>Polling cost</td><td>polls/s × cycles per poll ÷ clock rate</td></tr>
+<tr><td>Paging</td><td>VA = VPN | offset; PA = frame | offset (offset unchanged)</td></tr>
+<tr><td>Replacement</td><td>FIFO, LRU, Optimal; FIFO can show Belady's anomaly</td></tr></table></section>
+<section><h2><span class="num">5</span>Module 5: Advanced architecture</h2>
+<table><tr><th>Item</th><th>Rule</th></tr>
+<tr><td>Timer period</td><td>(prescaler × reload) ÷ f<sub>clk</sub></td></tr>
+<tr><td>ADC step</td><td>V<sub>ref</sub> ÷ 2ⁿ;  PWM average = duty × supply</td></tr>
+<tr><td>UART 8N1</td><td>10 bits per byte; bytes/s = baud ÷ 10</td></tr>
+<tr><td>LED resistor</td><td>R = (V<sub>s</sub> − V<sub>f</sub>) ÷ I</td></tr>
+<tr><td>ARM conditions</td><td>EQ Z · NE ¬Z · HS C · LO ¬C · HI C¬Z · LS ¬C+Z · GE N=V · LT N≠V · GT ¬Z·(N=V) · LE Z+(N≠V)</td></tr>
+<tr><td>Calling convention</td><td>args R0–R3, result R0, R4–R11 callee-saved, LR = return address</td></tr>
+<tr><td>Cortex-M exception frame</td><td>8 words = 32 bytes (R0–R3, R12, LR, PC, xPSR)</td></tr>
+<tr><td>Speedup / efficiency</td><td>S = T₁/T<sub>p</sub>;  E = S/p</td></tr>
+<tr><td>Amdahl / Gustafson</td><td>1/((1−f)+f/p);  p − α(p−1)</td></tr>
+<tr><td>Pipeline cycles</td><td>k + n − 1 (k stages, n instructions)</td></tr>
+<tr><td>Branch CPI</td><td>1 + branch fraction × mispredict rate × penalty</td></tr>
+<tr><td>Load-use hazard</td><td>1 stall even with forwarding</td></tr></table></section>
+<section><h2><span class="num">6</span>Module 6: Contemporary issues</h2>
+<table><tr><th>Item</th><th>Rule</th></tr>
+<tr><td>Dynamic power</td><td>P ≈ C·V²·f;  if V ∝ f then P ∝ f³ (0.8× frequency → 0.512× power)</td></tr>
+<tr><td>Yield (illustrative)</td><td>Y = e<sup>−D·A</sup></td></tr>
+<tr><td>Energy</td><td>energy = power × time (the faster design is not always the more efficient)</td></tr></table></section>
+</div>{% endblock %}

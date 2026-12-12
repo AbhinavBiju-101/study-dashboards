@@ -1,0 +1,225 @@
+<h2 id="m3-ctor">3. Constructors and destructors</h2>
+<p class="lead">A C structure starts out as garbage until you fill it in. A C++ class can guarantee that every object is <i>born valid</i> (constructor) and <i>dies tidily</i> (destructor).</p>
+
+<h3 id="m3-ctor-constructors">3.1 Constructors</h3>
+<div class="box def">
+<p>A <b>constructor</b> is a special member function that runs <b>automatically</b> when an object is created. It has the <b>same name as the class</b> and <b>no return type</b> (not even <c>void</c>). A class can have several constructors with different parameter lists (<b>overloading</b>).</p>
+<ul>
+<li><b>Default constructor:</b> callable with no arguments. If you write <i>no</i> constructor at all, the compiler supplies one that does nothing for built-in members.</li>
+<li><b>Parameterised constructor:</b> takes arguments used to initialise the object.</li>
+<li><b>Copy constructor:</b> builds an object from another one of the same class (3.2).</li>
+</ul>
+<p>The <b>member initialiser list</b> <c>Box(int s) : l(s), w(s), h(s) { }</c> initialises members <i>before</i> the body runs. It is the only way to initialise <c>const</c> and reference members, and is preferred for everything else.</p>
+</div>
+<figure class="fig"><!--svg:ctor_kinds--><figcaption><b>What to notice:</b> you never call a constructor by name. The declaration of the object, and the arguments you supply, select which one runs.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Box {
+    int l, w, h;
+public:
+    Box() : l(1), w(1), h(1) { cout << "default\n"; }
+    Box(int s) : l(s), w(s), h(s) { cout << "cube " << s << "\n"; }
+    Box(int a, int b, int c) : l(a), w(b), h(c) {
+        cout << "box " << a << "x" << b << "x" << c << "\n";
+    }
+    int volume() const { return l * w * h; }
+};
+
+int main() {
+    Box a;                                 // default constructor
+    Box b(3);                              // one-argument constructor
+    Box c(2, 3, 4);                        // three-argument constructor
+    cout << a.volume() << " " << b.volume() << " " << c.volume() << "\n";
+    Box arr[2];                            // the default constructor runs for each element
+}
+</pre>
+<pre class="out">
+default
+cube 3
+box 2x3x4
+1 27 24
+default
+default
+</pre>
+<p><b>Check:</b> the three messages appear at the declarations, <i>before</i> the volume line. An array of objects needs a default constructor because no arguments can be given per element.</p>
+</div>
+<div class="box ex">
+<p>Why the initialiser list matters: <c>const</c> and reference members cannot be assigned later, only initialised.</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Tag {
+    const int id;                          // must be initialised, can never be assigned
+    int &counter;                          // a reference must be bound immediately
+public:
+    Tag(int i, int &c) : id(i), counter(c) { counter++; }
+    int getId() const { return id; }
+};
+
+int main() {
+    int made = 0;
+    Tag t1(7, made), t2(8, made);
+    cout << t1.getId() << t2.getId() << " " << made << "\n";
+}
+</pre>
+<pre class="out">
+78 2
+</pre>
+<p><b>Check:</b> each constructor bumped the shared counter, so <c>made</c> is 2. Writing <c>id = i;</c> inside the body would be an error, because by then <c>id</c> already exists and is <c>const</c>.</p>
+</div>
+<div class="box mis">
+<p><b>"A constructor returns the object."</b> It has no return type at all; it initialises the object that is already being created.</p>
+<p><b>"I always get a default constructor."</b> Only if you declare <i>no</i> constructors. The moment you write <c>Box(int s)</c>, <c>Box a;</c> stops compiling unless you also write <c>Box()</c> (or give defaults: <c>Box(int s = 1)</c>, or write <c>Box() = default;</c>).</p>
+<p><b>"Assigning in the body is the same as initialising."</b> The body assigns to members that were already created (default-initialised first), which is slower for classes and impossible for <c>const</c>/reference members. Members are initialised in the order they are <i>declared</i> in the class, not the order in the initialiser list.</p>
+</div>
+<p class="fwd">Next: building a new object from an existing one.</p>
+
+<h3 id="m3-ctor-copy">3.2 Copy constructors</h3>
+<div class="box def">
+<p>A <b>copy constructor</b> has the form <c>ClassName(const ClassName &amp;other)</c> and initialises a <i>new</i> object from an existing one. It runs when:</p>
+<ul>
+<li>you write <c>Box b = a;</c> or <c>Box b(a);</c> (initialisation, <b>not</b> assignment),</li>
+<li>an object is <b>passed by value</b> to a function,</li>
+<li>an object is <b>returned by value</b> (though compilers often skip the copy).</li>
+</ul>
+<p>If you do not write one, the compiler generates a copy constructor that copies <b>each member</b> (a <b>shallow copy</b>). That is correct for plain values but wrong for a class that owns memory through a pointer: both objects end up pointing at the <i>same</i> block. A <b>deep copy</b> allocates a new block and copies the contents.</p>
+</div>
+<figure class="fig"><!--svg:copy_shallow_deep--><figcaption><b>What to notice:</b> with a shallow copy, <c>b.set(0, 99)</c> secretly changes <c>a</c> too, and when the two objects die the single array is freed twice (a crash). The deep copy avoids both problems.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Buf {
+    int *data;
+    int n;
+public:
+    Buf(int n_) : data(new int[n_]()), n(n_) {}            // () zero-fills
+    Buf(const Buf &o) : data(new int[o.n]), n(o.n) {       // deep copy: its OWN array
+        for (int i = 0; i < n; i++) data[i] = o.data[i];
+        cout << "deep copy\n";
+    }
+    ~Buf() { delete[] data; }
+    void set(int i, int v) { data[i] = v; }
+    int get(int i) const { return data[i]; }
+};
+
+int main() {
+    Buf a(3);
+    a.set(0, 10);
+    Buf b = a;                                             // copy constructor, not assignment
+    b.set(0, 99);
+    cout << a.get(0) << " " << b.get(0) << "\n";
+}
+</pre>
+<pre class="out">
+deep copy
+10 99
+</pre>
+<p><b>Check:</b> changing <c>b</c> left <c>a</c> alone, and each destructor frees its own array. Remove the copy constructor and the program would print <c>99 99</c> and then free the same array twice.</p>
+</div>
+<div class="box ex">
+<p>Exactly when does the copy constructor run? Count the messages.</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Noisy {
+public:
+    Noisy() { cout << "default\n"; }
+    Noisy(const Noisy &) { cout << "copy\n"; }
+};
+void byValue(Noisy n) {}                   // parameter is a COPY
+void byRef(const Noisy &n) {}              // no copy: just another name
+
+int main() {
+    Noisy a;                               // default
+    Noisy b = a;                           // copy
+    Noisy c(a);                            // copy
+    byValue(a);                            // copy
+    byRef(a);                              // nothing
+}
+</pre>
+<pre class="out">
+default
+copy
+copy
+copy
+</pre>
+<p><b>Check:</b> three copies, none for <c>byRef</c>. That is why large objects are normally passed by <c>const</c> reference.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>Box b = a;</c> uses the assignment operator."</b> In a <i>declaration</i> the <c>=</c> is initialisation, so the copy constructor runs. Assignment is <c>b = a;</c> on an existing object, which uses <c>operator=</c> (a topic for Module 4).</p>
+<p><b>"The copy constructor can take its argument by value."</b> Then copying the argument would need the copy constructor, which would copy its argument, forever. It must take a <i>reference</i>.</p>
+<p><b>"The default copy is always fine."</b> Fine for plain data; dangerous when a member is a raw pointer owning memory. The <b>rule of three</b>: if a class needs a custom destructor, it almost certainly needs a custom copy constructor and copy assignment too.</p>
+</div>
+<p class="fwd">Next: the other end of an object's life.</p>
+
+<h3 id="m3-dtor">3.3 Destructors</h3>
+<div class="box def">
+<p>A <b>destructor</b> is a special member function <c>~ClassName()</c> that runs <b>automatically</b> when an object's lifetime ends. It takes no parameters, has no return type, and a class has at most one. Use it to release what the constructor acquired: memory, files, locks.</p>
+<p>When does it run?</p>
+<ul>
+<li>A local object: when the block it was declared in ends.</li>
+<li>An object created with <c>new</c>: when you call <c>delete</c> on it (it is <i>not</i> destroyed otherwise).</li>
+<li>A global object: after <c>main</c> returns.</li>
+</ul>
+<p>Objects are destroyed in the <b>reverse order of construction</b>.</p>
+</div>
+<figure class="fig"><!--svg:ctor_dtor_order--><figcaption><b>What to notice:</b> it is a stack: last built, first destroyed. A global object is built before <c>main</c> and outlives all the locals.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Tracer {
+    string name;
+public:
+    Tracer(string n) : name(n) { cout << "construct " << name << "\n"; }
+    ~Tracer() { cout << "destroy " << name << "\n"; }
+};
+
+Tracer global("G");
+
+int main() {
+    cout << "main start\n";
+    Tracer a("A");
+    {
+        Tracer b("B");
+        cout << "inner block\n";
+    }                                      // b destroyed here
+    Tracer *p = new Tracer("heap");
+    delete p;                              // heap object destroyed only by delete
+    Tracer c("C");
+    cout << "main end\n";
+}                                          // c, then a, then (after main) global
+</pre>
+<pre class="out">
+construct G
+main start
+construct A
+construct B
+inner block
+destroy B
+construct heap
+destroy heap
+construct C
+main end
+destroy C
+destroy A
+destroy G
+</pre>
+<p><b>Check:</b> <c>B</c> dies at the closing brace of its block, not at the end of <c>main</c>. At the end of <c>main</c> the order is <c>C</c>, <c>A</c>, then the global <c>G</c>.</p>
+</div>
+<p>The destructor is what makes the <b>RAII</b> idea work (<i>Resource Acquisition Is Initialisation</i>): acquire the resource in the constructor, release it in the destructor, and cleanup can never be forgotten, even if the function returns early. The <c>Buf</c> class in 3.2 is exactly this: its constructor does <c>new int[]</c>, its destructor does <c>delete[]</c>.</p>
+<div class="box mis">
+<p><b>"A <c>new</c>'d object is destroyed at the end of the block."</b> Only the <i>pointer</i> goes away. Without <c>delete p;</c> the object (and its destructor call) never happen: a memory leak.</p>
+<p><b>"I need to call the destructor myself."</b> Almost never. Calling <c>delete</c> or leaving scope does it. Calling it explicitly on an ordinary object would run it twice.</p>
+<p><b>"Destructors can be overloaded."</b> No: one per class, no parameters. (When you delete derived objects through a base pointer the destructor must be <c>virtual</c>: Module 4.)</p>
+</div>
+<p class="fwd">Next: a member function somehow knows which object it belongs to. How?</p>

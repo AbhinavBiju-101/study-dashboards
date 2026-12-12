@@ -1,0 +1,329 @@
+<h2 id="m5-stl">3. Standard Template Library</h2>
+<p class="lead">Almost every program needs a growable array, a sorted collection, a lookup table, and ways to sort and search them. Instead of rewriting them (as you did for linked lists in Module 2) C++ ships them, tested and fast, as templates: the <b>Standard Template Library (STL)</b>.</p>
+<div class="box def">
+<p>The STL has three cooperating parts:</p>
+<ul>
+<li><b>Containers</b> hold collections of elements: <c>vector</c>, <c>list</c>, <c>set</c>, <c>map</c> (and more).</li>
+<li><b>Iterators</b> are generalised pointers that walk through a container's elements.</li>
+<li><b>Algorithms</b> (<c>sort</c>, <c>find</c>, <c>count_if</c>, ...) operate on <i>ranges</i> given by two iterators.</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:stl_overview--><figcaption><b>What to notice:</b> the algorithms never mention a container, only iterators. That is why one <c>sort</c> or <c>find</c> works on many different containers.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>Container</th><th>Header</th><th>Structure</th><th>Order</th><th>Duplicates</th></tr>
+<tr><td><c>vector&lt;T&gt;</c></td><td><c>&lt;vector&gt;</c></td><td>dynamic array</td><td>insertion order</td><td>yes</td></tr>
+<tr><td><c>list&lt;T&gt;</c></td><td><c>&lt;list&gt;</c></td><td>doubly linked list</td><td>insertion order</td><td>yes</td></tr>
+<tr><td><c>set&lt;T&gt;</c></td><td><c>&lt;set&gt;</c></td><td>balanced tree</td><td>sorted</td><td>no</td></tr>
+<tr><td><c>map&lt;K,V&gt;</c></td><td><c>&lt;map&gt;</c></td><td>balanced tree of pairs</td><td>sorted by key</td><td>keys unique</td></tr>
+</table></div>
+
+<h3 id="m5-stl-vector">3.1 vector</h3>
+<div class="box def">
+<p><b><c>vector&lt;T&gt;</c></b> is a <b>dynamic array</b>: elements are stored contiguously like a C array, but it grows automatically and knows its own size. Key operations:</p>
+<ul>
+<li><c>push_back(x)</c> / <c>pop_back()</c> add or remove at the end (amortised constant time).</li>
+<li><c>v[i]</c> unchecked access; <c>v.at(i)</c> checked (throws <c>out_of_range</c>); <c>front()</c>, <c>back()</c>.</li>
+<li><c>size()</c> number of elements; <c>capacity()</c> room before the next reallocation; <c>reserve(n)</c>, <c>resize(n)</c>, <c>empty()</c>, <c>clear()</c>.</li>
+<li><c>insert(position, x)</c> and <c>erase(position)</c> take <b>iterators</b> (<c>v.begin() + i</c>); they shift later elements.</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:vector_layout--><figcaption><b>What to notice:</b> the vector keeps spare capacity so most <c>push_back</c>s cost nothing extra. When it fills, one reallocation moves everything, which invalidates old pointers and iterators.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> v;
+    for (int i = 1; i <= 5; i++) v.push_back(i * 10);
+    cout << v.size() << " " << v.front() << " " << v.back() << " " << v[2] << "\n";
+    v.pop_back();                                    // 10 20 30 40
+    v.insert(v.begin() + 1, 15);                     // 10 15 20 30 40
+    v.erase(v.begin());                              // 15 20 30 40
+    for (int x : v) cout << x << " ";
+    cout << "\n";
+
+    vector<int> w(3, 7);                             // three sevens
+    w.resize(5);                                     // new elements are value-initialised (0)
+    for (int x : w) cout << x << " ";
+    cout << "\n";
+
+    vector<vector<int>> grid(2, vector<int>(3, 0));  // 2 rows x 3 columns of zeros
+    grid[1][2] = 9;
+    cout << grid.size() << "x" << grid[0].size() << " " << grid[1][2] << "\n";
+
+    vector<int> c;
+    size_t last = 0; int changes = 0;
+    for (int i = 0; i < 100; i++) {
+        c.push_back(i);
+        if (c.capacity() != last) { changes++; last = c.capacity(); }
+    }
+    cout << boolalpha << (changes < 20) << "\n";     // far fewer reallocations than push_backs
+}
+</pre>
+<pre class="out">
+5 10 50 30
+15 20 30 40 
+7 7 7 0 0 
+2x3 9
+true
+</pre>
+<p><b>Check:</b> five pushes give 10..50 (size 5, front 10, back 50, <c>v[2]</c> = 30). After the pop, insert and erase the vector holds 15 20 30 40. <c>grid</c> is a vector of 2 vectors, each with 3 zeros. A hundred pushes cause only a handful of reallocations (about log<sub>2</sub> 100), the exact number depending on the library.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>v[i]</c> checks bounds."</b> Only <c>at(i)</c> does; <c>v[i]</c> past the end is undefined behaviour.</p>
+<p><b>"<c>v.size() - 1</c> is the last index."</b> <c>size()</c> is unsigned: on an empty vector <c>size() - 1</c> wraps to a huge number. Test <c>empty()</c> first.</p>
+<p><b>Holding an iterator or reference across <c>push_back</c>.</b> If the vector reallocates, it dangles. Re-fetch it, or <c>reserve</c> in advance.</p>
+<p><b>Inserting in the middle is cheap.</b> It shifts every later element: O(<i>n</i>). Use <c>list</c> (3.2) if that is your main operation.</p>
+</div>
+<p class="fwd">Next: when insertions in the middle dominate.</p>
+
+<h3 id="m5-stl-list">3.2 list</h3>
+<div class="box def">
+<p><b><c>list&lt;T&gt;</c></b> is a <b>doubly linked list</b> (Module 2, section 3.5, but with two links per node and all the plumbing done for you). Each element is a separate node, so:</p>
+<ul>
+<li>inserting or erasing <i>anywhere</i> is constant time once you hold an iterator there, and no other element moves;</li>
+<li>there is <b>no random access</b>: no <c>l[i]</c>; reaching the <i>k</i>-th element takes <i>k</i> steps;</li>
+<li>extras: <c>push_front</c>, <c>pop_front</c>, <c>remove(value)</c>, <c>sort()</c>, <c>reverse()</c>, <c>unique()</c>, <c>splice()</c> (move nodes between lists without copying).</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:list_nodes--><figcaption><b>What to notice:</b> inserting 15 only rewires four pointers. No element is copied or shifted, and the iterators to 10 and 20 remain valid.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <list>
+using namespace std;
+
+int main() {
+    list<int> l = {30, 10, 20};
+    l.push_front(5);
+    l.push_back(40);
+    for (int x : l) cout << x << " ";                // 5 30 10 20 40
+    cout << "\n";
+
+    l.sort();                                        // member sort: 5 10 20 30 40
+    auto it = l.begin();
+    ++it; ++it;                                      // third element (20)
+    l.insert(it, 15);                                // before 20
+    l.remove(30);                                    // erase every element equal to 30
+    l.reverse();
+    for (int x : l) cout << x << " ";
+    cout << "\n";
+
+    list<int> a = {1, 2}, b = {3, 4};
+    a.splice(a.end(), b);                            // move b's nodes onto the end of a
+    cout << a.size() << " " << b.size() << "\n";
+
+    list<int> d = {1, 1, 2, 2, 2, 3, 1};
+    d.unique();                                      // collapses CONSECUTIVE duplicates
+    for (int x : d) cout << x << " ";
+    cout << "\n";
+}
+</pre>
+<pre class="out">
+5 30 10 20 40 
+40 20 15 10 5 
+4 0
+1 2 3 1 
+</pre>
+<p><b>Check:</b> after sorting, 15 was inserted before 20, 30 removed and the list reversed: 40 20 15 10 5. <c>splice</c> moved the nodes, so <c>b</c> is left empty. <c>unique</c> removes only <i>adjacent</i> duplicates, so the final 1 survives.</p>
+</div>
+<div class="tw"><table>
+<tr><th></th><th><c>vector</c></th><th><c>list</c></th></tr>
+<tr><td>Access <i>k</i>-th element</td><td>instant <c>v[k]</c></td><td>walk <i>k</i> nodes</td></tr>
+<tr><td>Insert/erase at the end</td><td>fast</td><td>fast</td></tr>
+<tr><td>Insert/erase in the middle</td><td>shifts elements (slow for large <i>n</i>)</td><td>constant, given an iterator</td></tr>
+<tr><td>Memory</td><td>compact, cache-friendly</td><td>extra two pointers per element</td></tr>
+<tr><td>Iterators after insertion</td><td>may be invalidated</td><td>stay valid</td></tr>
+<tr><td>Default choice</td><td><b>yes</b></td><td>when many middle insertions/removals or stable iterators</td></tr>
+</table></div>
+<div class="box mis">
+<p><b>"<c>l[2]</c> works like a vector."</b> A list has no subscript operator.</p>
+<p><b>"<c>sort(l.begin(), l.end())</c> sorts a list."</b> The generic <c>sort</c> needs random-access iterators, which a list lacks. Use the member <c>l.sort()</c>.</p>
+<p><b>"A list is always faster for insertion."</b> Because of per-node allocation and poor cache behaviour, a vector often wins in practice even for moderate insertions. Measure before choosing a list.</p>
+</div>
+<p class="fwd">Next: a container that keeps its elements sorted and unique.</p>
+
+<h3 id="m5-stl-set">3.3 set</h3>
+<div class="box def">
+<p><b><c>set&lt;T&gt;</c></b> stores <b>unique</b> elements in <b>sorted order</b>, typically as a balanced binary search tree. Operations take O(log <i>n</i>) time.</p>
+<ul>
+<li><c>insert(x)</c> returns a <c>pair&lt;iterator, bool&gt;</c>: the bool is <c>false</c> if <c>x</c> was already present.</li>
+<li><c>find(x)</c> returns an iterator to the element or <c>end()</c>; <c>count(x)</c> is 0 or 1; <c>erase(x)</c> removes it.</li>
+<li><c>lower_bound(x)</c> is the first element not less than <c>x</c>.</li>
+<li>Iterating visits elements in sorted order. Another ordering: <c>set&lt;int, greater&lt;int&gt;&gt;</c>. <c>multiset</c> allows duplicates.</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:set_tree--><figcaption><b>What to notice:</b> reading the tree left, node, right gives sorted order for free. A duplicate is rejected because the search finds the value already there.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <set>
+#include <string>
+#include <functional>
+using namespace std;
+
+int main() {
+    set<int> s = {50, 20, 40, 20, 10};              // the second 20 is ignored
+    for (int x : s) cout << x << " ";
+    cout << "\n";
+
+    auto r1 = s.insert(30);                         // new
+    auto r2 = s.insert(40);                         // already there
+    cout << r1.second << r2.second << " " << s.size() << "\n";
+    cout << s.count(20) << s.count(99) << "\n";
+    if (s.find(40) != s.end()) cout << "found 40\n";
+    s.erase(20);
+    cout << *s.lower_bound(25) << "\n";             // first element >= 25
+
+    set<int, greater<int>> d(s.begin(), s.end());   // same data, descending order
+    for (int x : d) cout << x << " ";
+    cout << "\n";
+
+    set<string> names = {"Ravi", "Asha", "Meena"};
+    for (const string &n : names) cout << n << " ";
+    cout << "\n";
+}
+</pre>
+<pre class="out">
+10 20 40 50 
+10 5
+10
+found 40
+30
+50 40 30 10 
+Asha Meena Ravi 
+</pre>
+<p><b>Check:</b> the first <c>insert</c> succeeded (1) and the second did not (0); the size is 5 (10 20 30 40 50). After erasing 20, the first element that is at least 25 is 30. Strings are ordered alphabetically.</p>
+</div>
+<div class="box mis">
+<p><b>"A set remembers insertion order."</b> It is always sorted, so insertion order is lost.</p>
+<p><b>"I can change an element inside a set."</b> Elements are <c>const</c>, because changing one could break the ordering. Erase the old value and insert the new one.</p>
+<p><b>"<c>s[i]</c> gives the <i>i</i>-th element."</b> A set has no subscript; use iterators.</p>
+</div>
+<p class="fwd">Next: a set that stores a value alongside each key.</p>
+
+<h3 id="m5-stl-map">3.4 map</h3>
+<div class="box def">
+<p><b><c>map&lt;K, V&gt;</c></b> is an <b>associative container</b>: a collection of <b>key-value pairs</b> kept <b>sorted by key</b>, each key appearing once. Each element is a <c>pair&lt;const K, V&gt;</c>, so an iterator <c>it</c> gives <c>it-&gt;first</c> (key) and <c>it-&gt;second</c> (value).</p>
+<ul>
+<li><c>m[key]</c>: access the value; <b>inserts a default-constructed value if the key is missing</b>.</li>
+<li><c>m.at(key)</c>: access, but <b>throws</b> <c>out_of_range</c> if missing.</li>
+<li><c>m.find(key)</c>: iterator or <c>end()</c> (does not insert); <c>m.count(key)</c>; <c>m.insert({key, value})</c>; <c>m.erase(key)</c>.</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:map_pairs--><figcaption><b>What to notice:</b> three ways to look up a key differ in what they do when it is <i>missing</i>: insert, throw, or report.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <map>
+#include <string>
+#include <sstream>
+#include <stdexcept>
+using namespace std;
+
+int main() {
+    map<string, int> marks;
+    marks["Asha"] = 88;
+    marks["Ravi"] = 72;
+    marks.insert({"Meena", 91});
+    marks["Asha"] += 2;                              // update an existing entry
+    for (const auto &p : marks) cout << p.first << "=" << p.second << " ";
+    cout << "\n";                                    // sorted by key
+    cout << marks.size() << " " << marks.count("Ravi") << marks.count("Kiran") << "\n";
+
+    cout << marks["Kiran"] << " " << marks.size() << "\n";   // [] INSERTED Kiran with value 0
+    auto it = marks.find("Ravi");
+    if (it != marks.end()) cout << it->first << " has " << it->second << "\n";
+    try { cout << marks.at("Zed") << "\n"; }
+    catch (const out_of_range &) { cout << "no such key\n"; }
+
+    map<string, int> freq;                           // classic use: counting words
+    istringstream in("to be or not to be");
+    string w;
+    while (in >> w) freq[w]++;                       // a new word starts at 0, then becomes 1
+    for (const auto &p : freq) cout << p.first << ":" << p.second << " ";
+    cout << "\n";
+}
+</pre>
+<pre class="out">
+Asha=90 Meena=91 Ravi=72 
+3 10
+0 4
+Ravi has 72
+no such key
+be:2 not:1 or:1 to:2 
+</pre>
+<p><b>Check:</b> keys print alphabetically. Reading <c>marks["Kiran"]</c> created that entry (value 0), so the size became 4. The word counter relies on exactly that behaviour: <c>freq[w]++</c> starts new words at 0.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>m[key]</c> just reads."</b> It inserts a default value when the key is absent, which can silently grow the map. Use <c>find</c> or <c>count</c> to test, or <c>at</c> to demand presence.</p>
+<p><b>"A map keeps insertion order."</b> It is sorted by key. (<c>unordered_map</c> is a hash table: faster average lookup, no order.)</p>
+<p><b>"Two entries can share a key."</b> Keys are unique; assigning to an existing key replaces the value. (<c>multimap</c> allows duplicates.)</p>
+</div>
+<p class="fwd">Next: the common way to walk any of these containers.</p>
+
+<h3 id="m5-stl-iterators">3.5 Iterators for traversing containers</h3>
+<div class="box def">
+<p>An <b>iterator</b> is an object that refers to one element of a container and can move to the next, behaving like a pointer: <c>*it</c> is the element, <c>++it</c> advances, <c>it-&gt;member</c> reaches a member, <c>==</c> and <c>!=</c> compare.</p>
+<ul>
+<li><c>c.begin()</c> refers to the <b>first</b> element; <c>c.end()</c> to <b>one past the last</b> (never dereference it). The range <c>[begin, end)</c> is <b>half-open</b>; an empty container has <c>begin() == end()</c>.</li>
+<li><c>cbegin()</c>/<c>cend()</c> give <b>const iterators</b> (read only); <c>rbegin()</c>/<c>rend()</c> give <b>reverse iterators</b> (<c>++</c> moves backwards).</li>
+<li><b>Categories:</b> <i>forward</i> (<c>++</c> only), <i>bidirectional</i> (<c>++</c>, <c>--</c>: <c>list</c>, <c>set</c>, <c>map</c>), <i>random access</i> (<c>it + n</c>, <c>it2 - it1</c>, <c>&lt;</c>: <c>vector</c>).</li>
+<li>The <b>range-based <c>for</c></b> (<c>for (int x : v)</c>) is shorthand for an iterator loop over <c>begin()</c> to <c>end()</c>.</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:iterator_range--><figcaption><b>What to notice:</b> <c>end()</c> points <i>after</i> the last element, which is why loops test <c>it != v.end()</c> and why <c>end() - begin()</c> is the size.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <vector>
+#include <list>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+    vector<int> v = {10, 20, 30, 40};
+    for (vector<int>::iterator it = v.begin(); it != v.end(); ++it) *it += 1;   // write through it
+    for (auto it = v.begin(); it != v.end(); ++it) cout << *it << " ";
+    cout << "\n";
+    for (auto it = v.rbegin(); it != v.rend(); ++it) cout << *it << " ";        // backwards
+    cout << "\n";
+    auto mid = v.begin() + 2;                        // random access: jump
+    cout << *mid << " " << (v.end() - v.begin()) << "\n";
+
+    list<string> names = {"Asha", "Ravi"};
+    for (auto it = names.begin(); it != names.end(); ++it) cout << it->size() << " ";   // -> reaches the element's member
+    cout << "\n";
+
+    map<int, char> m = {{1, 'a'}, {2, 'b'}};
+    for (auto it = m.cbegin(); it != m.cend(); ++it) cout << it->first << it->second << " ";
+    cout << "\n";
+
+    vector<int> w = {1, 2, 3, 4, 5, 6};              // erase while iterating: use the returned iterator
+    for (auto it = w.begin(); it != w.end(); ) {
+        if (*it % 2 == 0) it = w.erase(it);          // erase returns the next valid iterator
+        else ++it;
+    }
+    for (int x : w) cout << x << " ";
+    cout << "\n";
+}
+</pre>
+<pre class="out">
+11 21 31 41 
+41 31 21 11 
+31 4
+4 4 
+1a 2b 
+1 3 5 
+</pre>
+<p><b>Check:</b> the first loop added 1 to each element through <c>*it</c>. The reverse loop printed them backwards. <c>v.begin() + 2</c> is the third element (31), and <c>end() - begin()</c> is the size, 4. The last loop erased the even numbers; assigning <c>it = w.erase(it)</c> keeps the iterator valid, whereas <c>w.erase(it)</c> alone would leave <c>it</c> dangling.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>*v.end()</c> is the last element."</b> It is one <i>past</i> the last; dereferencing it is undefined. The last element is <c>*(v.end() - 1)</c> or <c>v.back()</c>.</p>
+<p><b>"I can write <c>it &lt; v.end()</c> for every container."</b> Only random-access iterators support <c>&lt;</c>. <c>!=</c> works for all, so always use it.</p>
+<p><b>Using an iterator after the container changed.</b> <c>push_back</c>, <c>insert</c> and <c>erase</c> can invalidate iterators (all of a <c>vector</c>'s after a reallocation; the erased element's for a <c>list</c>). Re-obtain them.</p>
+</div>
+<p class="fwd">Next: using iterator ranges with the library's ready-made algorithms.</p>

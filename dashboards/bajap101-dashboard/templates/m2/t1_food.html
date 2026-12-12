@@ -1,0 +1,128 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m2-food') %}
+
+{% call mac.sub('m2-food-veg') %}
+<p>Food words are a good first vocabulary set because you meet them every day, and they show a pattern you will see across the whole language: <b>old Japanese words are written in hiragana, foreign-origin words in katakana</b>.</p>
+{% call mac.box('def') %}
+<p><b>やさい (野菜)</b> is the general word for vegetables. A <b>gairaigo (外来語)</b> is a loanword; it is written in katakana, so トマト (tomato) and キャベツ (cabbage) are easy to spot on a menu or label.</p>
+{% endcall %}
+{% call mac.fig('Sorting vegetable words by script: the spelling tells you where the word came from.') %}
+<svg viewBox="0 0 720 230" role="img" aria-label="Vegetable words sorted into hiragana and katakana bins">
+  <g class="jpt" text-anchor="middle">
+    <rect x="30" y="20" width="310" height="190" rx="12" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/>
+    <text x="185" y="46" font-size="15">Native words → hiragana</text>
+    <text x="185" y="68" font-size="11" fill="#6b645a" font-family="sans-serif">(kanji exists, but kana is common)</text>
+    <text x="95" y="112" font-size="22">にんじん</text><text x="95" y="130" font-size="11" fill="#6b645a">ninjin</text>
+    <text x="185" y="112" font-size="22">なす</text><text x="185" y="130" font-size="11" fill="#6b645a">nasu</text>
+    <text x="275" y="112" font-size="22">ねぎ</text><text x="275" y="130" font-size="11" fill="#6b645a">negi</text>
+    <text x="95" y="175" font-size="22">だいこん</text><text x="95" y="193" font-size="11" fill="#6b645a">daikon</text>
+    <text x="185" y="175" font-size="22">きのこ</text><text x="185" y="193" font-size="11" fill="#6b645a">kinoko</text>
+    <text x="275" y="175" font-size="22">かぼちゃ</text><text x="275" y="193" font-size="11" fill="#6b645a">kabocha</text>
+    <rect x="380" y="20" width="310" height="190" rx="12" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/>
+    <text x="535" y="46" font-size="15">Foreign-origin words → katakana</text>
+    <text x="535" y="68" font-size="11" fill="#6b645a" font-family="sans-serif">(borrowed with the vegetable itself)</text>
+    <text x="445" y="112" font-size="22">トマト</text><text x="445" y="130" font-size="11" fill="#6b645a">tomato</text>
+    <text x="535" y="112" font-size="22">レタス</text><text x="535" y="130" font-size="11" fill="#6b645a">retasu</text>
+    <text x="625" y="112" font-size="22">オクラ</text><text x="625" y="130" font-size="11" fill="#6b645a">okura</text>
+    <text x="436" y="175" font-size="17">キャベツ</text><text x="436" y="193" font-size="11" fill="#6b645a">kyabetsu</text>
+    <text x="524" y="175" font-size="17">ピーマン</text><text x="524" y="193" font-size="11" fill="#6b645a">pīman</text>
+    <text x="634" y="175" font-size="17">ブロッコリー</text><text x="634" y="193" font-size="11" fill="#6b645a">burokkorī</text>
+    </g>
+</svg>
+{% endcall %}
+<h4>Native words (hiragana)</h4>
+{{ mac.words(c2.veg.native) }}
+<h4>Loanwords (katakana)</h4>
+{{ mac.words(c2.veg.loan) }}
+{% call mac.box('ex') %}
+<p><b>Read a shopping list.</b> The list says: トマト、にんじん、たまねぎ、きのこ.</p>
+<ol>
+<li>トマト: katakana, so a loanword. Read <i>to-ma-to</i>: tomato.</li>
+<li>にんじん: hiragana, with ん in the middle that gets its own beat: <i>ni-n-ji-n</i>: carrot.</li>
+<li>たまねぎ: <i>ta-ma-ne-gi</i> “ball + green onion”: onion.</li>
+<li>きのこ: <i>ki-no-ko</i>: mushroom.</li>
+</ol>
+<p>Check: four items, four beats of reading each; the only katakana word is the tomato.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“ねぎ, ピーマン and ブロッコリー are all the same kind of word.”</b> The first is a native word; the other two are borrowed (ピーマン from French <i>piment</i>, ブロッコリー from English or Italian). Katakana marks origin, not importance.</p>
+<p><b>“Long vowels can be skipped.”</b> ブロッコリー needs the long ー (<i>burokkorī</i>); without it you have a different spelling. The small っ makes the doubled <i>kk</i>.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Turn on <b>Hide meanings</b> in the bar above and go through the cards. Tap a card to hear it and reveal the meaning. Aim to name 15 of the 23 without peeking.</p>
+{% endcall %}
+<p class="next">Next: fruit words (1.2), which follow the same pattern.</p>
+{% endcall %}
+
+{% call mac.sub('m2-food-fruit') %}
+<p>Fruit words follow the same two-script rule as vegetables. Learn the general word first, then the fruits you are most likely to say.</p>
+{% call mac.box('def') %}
+<p><b>くだもの (果物)</b> means fruit in general. Japanese shops often sell fruit by the piece, so each item tends to be named individually: りんご, みかん, ぶどう.</p>
+{% endcall %}
+{% call mac.fig('Five fruits as a quick visual anchor.') %}
+<svg viewBox="0 0 720 190" role="img" aria-label="Apple, banana, grapes, strawberry and orange with their Japanese names">
+  <g class="jpt" text-anchor="middle" font-size="20">
+    <circle cx="90" cy="80" r="40" fill="#d65545" stroke="#8a2a20" stroke-width="2"/><path d="M90 40 q6 -18 20 -20" stroke="#5b7f3a" stroke-width="4" fill="none"/><ellipse cx="108" cy="30" rx="12" ry="6" fill="#6aa84f"/>
+    <text x="90" y="150">りんご</text><text x="90" y="170" font-size="11" fill="#6b645a" font-family="sans-serif">ringo · apple</text>
+    <path d="M200 60 q40 -30 80 30 q-30 10 -70 5 q-15 -15 -10 -35z" fill="#f3d34a" stroke="#a68a10" stroke-width="2"/>
+    <text x="240" y="150">バナナ</text><text x="240" y="170" font-size="11" fill="#6b645a" font-family="sans-serif">banana · banana</text>
+    <g fill="#7b4fa3" stroke="#4a2c6b"><circle cx="360" cy="55" r="13"/><circle cx="385" cy="55" r="13"/><circle cx="410" cy="55" r="13"/><circle cx="372" cy="80" r="13"/><circle cx="397" cy="80" r="13"/><circle cx="385" cy="104" r="13"/></g>
+    <text x="385" y="150">ぶどう</text><text x="385" y="170" font-size="11" fill="#6b645a" font-family="sans-serif">budō · grapes</text>
+    <path d="M510 50 q40 -10 40 25 q-10 40 -40 50 q-30 -10 -40 -50 q0 -35 40 -25z" fill="#e04a5a" stroke="#8a2030" stroke-width="2"/><path d="M490 48 l20 -14 l20 14z" fill="#5b9a45"/>
+    <text x="510" y="150">いちご</text><text x="510" y="170" font-size="11" fill="#6b645a" font-family="sans-serif">ichigo · strawberry</text>
+    <circle cx="640" cy="82" r="38" fill="#f29a2e" stroke="#a65d0a" stroke-width="2"/><ellipse cx="652" cy="46" rx="11" ry="5" fill="#6aa84f"/>
+    <text x="640" y="150">みかん</text><text x="640" y="170" font-size="11" fill="#6b645a" font-family="sans-serif">mikan · mandarin</text>
+  </g>
+</svg>
+{% endcall %}
+<h4>Native words (hiragana)</h4>
+{{ mac.words(c2.fruit.native) }}
+<h4>Loanwords (katakana)</h4>
+{{ mac.words(c2.fruit.loan) }}
+{% call mac.box('ex') %}
+<p><b>Which word for “orange”?</b> There are two: みかん (a small Japanese mandarin, eaten in winter) and オレンジ (the orange of the shops, also the colour and the juice).</p>
+<ol><li>Mandarin on the kotatsu table: みかん.</li><li>Orange juice: オレンジ ジュース.</li></ol>
+<p>Check: the native word is the everyday fruit; the katakana one is the imported fruit and flavour.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“なし means ‘nothing’, so it can’t be a fruit.”</b> なし (梨) is the <b>Japanese pear</b>. It sounds like the “none” in ない/なし, but it is a different word with a different kanji. Likewise もも is the peach, not a general word for fruit.</p>
+<p><b>“かき is a sea creature.”</b> かき is the persimmon (柿). Oyster is also かき (牡蠣): same sound, different word and kanji.</p>
+{% endcall %}
+<p class="next">Next: sentences that say what you like (1.3).</p>
+{% endcall %}
+
+{% call mac.sub('m2-food-sentences') %}
+<p>Names alone are not enough; you need to say you like a fruit, ask someone, and list several. Three small words do the work: <b>が</b>, <b>と</b> and <b>も</b>.</p>
+{% call mac.box('def') %}
+<p><b>が (ga)</b> marks what is liked: <i>X が すきです</i> “X is liked”. <b>と (to)</b> joins nouns like “and”. <b>も (mo)</b> means “also / too” and replaces は or が. <b>だいすき</b> is “love” (a stronger すき).</p>
+{% endcall %}
+{% call mac.fig('The “like” frame. Swap the middle box for any food word.') %}
+<svg viewBox="0 0 720 150" role="img" aria-label="Sentence frame: watashi wa, noun ga, suki desu">
+  <g class="jpt" text-anchor="middle">
+    <rect x="30" y="30" width="170" height="70" rx="10" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="115" y="62" font-size="22">わたしは</text><text x="115" y="84" font-size="11" fill="#6b645a" font-family="sans-serif">topic (I)</text>
+    <rect x="225" y="30" width="200" height="70" rx="10" fill="#e7f4ea" stroke="#3f8f55" stroke-width="3"/><text x="325" y="62" font-size="22">りんごが</text><text x="325" y="84" font-size="11" fill="#6b645a" font-family="sans-serif">what is liked + が (swap me)</text>
+    <rect x="450" y="30" width="240" height="70" rx="10" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="570" y="62" font-size="22">すきです</text><text x="570" y="84" font-size="11" fill="#6b645a" font-family="sans-serif">liked + polite ending</text>
+    <path d="M325 108 v20 M285 128 h80" stroke="#2b3a67" stroke-width="2" fill="none"/>
+    <text x="325" y="144" font-size="12" fill="#6b645a" font-family="sans-serif">いちご · トマト · バナナ · …</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.sentences(c2.food_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Say “I like tomatoes and cucumbers, and I don’t like green peppers.”</b></p>
+<ol>
+<li>Join the two liked items with と: トマトときゅうり.</li>
+<li>Add が and すきです: トマトときゅうりが すきです。</li>
+<li>Negative for peppers: ピーマンが すきじゃ ありません。</li>
+<li>Put it together with a pause: <span class="jp say" data-say="トマトときゅうりが すきです。ピーマンは すきじゃ ありません。">トマトときゅうりが すきです。ピーマンは すきじゃ ありません。</span></li>
+</ol>
+<p>Check: the second sentence uses は because the pepper is now being contrasted.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“が すき means ‘like’ the way a verb does.”</b> すき is an adjective-like word, so the liked thing takes が, not を. Say りんごが すきです, never りんごを すきです.</p>
+<p><b>“も and が can be used together.”</b> も <i>replaces</i> が or は: わたしも トマトが すきです, not わたしは も.</p>
+{% endcall %}
+<p class="next">Next: body parts (topic 2).</p>
+{% endcall %}
+
+{% endcall %}

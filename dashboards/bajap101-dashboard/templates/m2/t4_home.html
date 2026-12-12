@@ -1,0 +1,171 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m2-home') %}
+
+{% call mac.sub('m2-home-rooms') %}
+<p>To describe a home you first need to say what kind it is and what rooms it has. Japanese homes have a few rooms with no English equivalent, so these words are worth learning exactly.</p>
+{% call mac.box('def') %}
+<p><b>いえ (家)</b> is the house as a building; <b>うち</b> is “home”, the place where you live (and also “my family”). <b>へや (部屋)</b> is a room. A <b>わしつ (和室)</b> is a Japanese-style room with tatami floor; a <b>ようしつ (洋室)</b> is a Western-style room with a wooden floor.</p>
+{% endcall %}
+{% call mac.fig('A small apartment plan with the room names. The genkan is a step lower than the floor.') %}
+<svg viewBox="0 0 720 300" role="img" aria-label="Floor plan of an apartment with Japanese room names">
+  <rect x="30" y="20" width="660" height="260" fill="#fff" stroke="#2a2622" stroke-width="4"/>
+  <g stroke="#2a2622" stroke-width="3" fill="none"><path d="M270 20 V170"/><path d="M270 170 H690"/><path d="M470 170 V280"/><path d="M130 170 H270"/><path d="M130 170 V280"/></g>
+  <rect x="270" y="20" width="420" height="150" fill="#fff3d9" opacity=".6"/>
+  <rect x="30" y="20" width="240" height="150" fill="#e8dcb8" opacity=".7"/>
+  <rect x="130" y="170" width="340" height="110" fill="#e7f4ea" opacity=".6"/>
+  <rect x="30" y="170" width="100" height="110" fill="#e3e0d8"/><rect x="470" y="170" width="100" height="110" fill="#e8eefb"/><rect x="570" y="170" width="120" height="110" fill="#f1e4e1"/>
+  <g class="jpt" text-anchor="middle" font-size="19">
+    <text x="150" y="85">わしつ</text><text x="150" y="104" font-size="11" fill="#6b645a" font-family="sans-serif">washitsu · tatami room</text>
+    <text x="480" y="85">リビング</text><text x="480" y="104" font-size="11" fill="#6b645a" font-family="sans-serif">ribingu · living room</text>
+    <text x="300" y="215">キッチン</text><text x="300" y="234" font-size="11" fill="#6b645a" font-family="sans-serif">kitchin · kitchen</text>
+    <text x="80" y="215" font-size="16">げんかん</text><text x="80" y="234" font-size="11" fill="#6b645a" font-family="sans-serif">genkan · entrance</text>
+    <text x="520" y="215" font-size="17">おふろ</text><text x="520" y="234" font-size="11" fill="#6b645a" font-family="sans-serif">ofuro · bath</text>
+    <text x="630" y="215" font-size="17">トイレ</text><text x="630" y="234" font-size="11" fill="#6b645a" font-family="sans-serif">toire · toilet</text>
+  </g>
+</svg>
+{% endcall %}
+<h4>Types of home</h4>
+{{ mac.words(c2.homes) }}
+<h4>Rooms and parts of the home</h4>
+{{ mac.words(c2.rooms) }}
+{% call mac.box('ex') %}
+<p><b>Say what kind of home and what rooms.</b> You live in a two-room apartment with a kitchen.</p>
+<ol><li>Type: わたしの うちは マンションです。</li><li>Rooms: へやが ふたつ あります。 (ふたつ “two things”; see the counting box in 4.4.)</li><li>Kitchen: キッチンも あります。</li></ol>
+<p>Check: “an apartment” and “a house” are both nouns, so the sentence ends with です and needs no word for “a”.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“マンション is a mansion.”</b> It means an apartment or condominium, usually concrete and owned or rented long-term. A smaller, often wooden or light-steel rental building is an アパート.</p>
+<p><b>“おふろ and トイレ are one room.”</b> In most Japanese homes the bath, the toilet and the washbasin are separate rooms; トイレ is the toilet only.</p>
+{% endcall %}
+<p class="next">Next: the furniture and things inside them (4.2).</p>
+{% endcall %}
+
+{% call mac.sub('m2-home-things') %}
+<p>Now fill the rooms. A useful trick is to learn furniture <b>by room</b>, so each word comes with a place you can picture.</p>
+{% call mac.box('def') %}
+<p>Most appliances are katakana loanwords (テレビ, エアコン, ベッド), while older furniture is native (つくえ, いす, たな). The same two-script pattern as vegetables (1.1) applies.</p>
+{% endcall %}
+{% call mac.fig('Where things usually live: the same furniture words grouped by room.') %}
+<svg viewBox="0 0 720 200" role="img" aria-label="Furniture grouped into living room, bedroom and kitchen">
+  <g class="jpt" text-anchor="middle">
+    <rect x="20" y="15" width="220" height="170" rx="10" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="130" y="42" font-size="16">リビング</text>
+    <text x="130" y="82" font-size="17">テレビ · ソファ</text><text x="130" y="108" font-size="17">テーブル · エアコン</text><text x="130" y="134" font-size="17">カーテン · とけい</text>
+    <rect x="250" y="15" width="220" height="170" rx="10" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="360" y="42" font-size="16">しんしつ / へや</text>
+    <text x="360" y="82" font-size="17">ベッド · ふとん</text><text x="360" y="108" font-size="17">つくえ · いす</text><text x="360" y="134" font-size="17">ほんだな · かがみ</text>
+    <rect x="480" y="15" width="220" height="170" rx="10" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="590" y="42" font-size="16">キッチン</text>
+    <text x="590" y="82" font-size="17">れいぞうこ</text><text x="590" y="108" font-size="17">すいはんき</text><text x="590" y="134" font-size="17">でんしレンジ</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.words(c2.things) }}
+{% call mac.box('ex') %}
+<p><b>Name what is in a student room.</b> A desk, a chair, a bed and a shelf.</p>
+<ol><li>つくえ, いす, ベッド, たな.</li><li>Join with と: つくえと いすと ベッドと たなが あります。</li></ol>
+<p>Check: one katakana word (ベッド) among three native words, as expected for a Western bed. In a Japanese room the bedding is ふとん.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“でんき and エアコン are both electrical things, so either word means ‘air conditioner’.”</b> エアコン is the air conditioner. でんき means both “electricity” and “the light”; say でんきを つけます for “turn on the light”.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Use <b>Hide meanings</b> and name everything in your own room. Then say what is missing: <span class="jp">ソファが ありません</span> if you have no sofa.</p>
+{% endcall %}
+<p class="next">Next: position words that say where things are (4.3).</p>
+{% endcall %}
+
+{% call mac.sub('m2-home-place') %}
+<p>To say where something is you need a place word, and Japanese has a clever rule: <b>the place word is a noun</b> and it attaches to the reference object with の.</p>
+{% call mac.box('def') %}
+<p><b>〔object〕の 〔position〕</b> works like “the desk’s top” = “on the desk”. うえ (above), した (below), なか (inside), そと (outside), まえ (front), うしろ (behind), よこ (beside), となり (next door, adjacent), ちかく (near), あいだ (between).</p>
+{% endcall %}
+{% call mac.fig('Position words around a box, seen from the side.') %}
+<svg viewBox="0 0 720 300" role="img" aria-label="Position words around a box">
+  <rect x="290" y="115" width="140" height="75" rx="6" fill="#fff3d9" stroke="#c28a10" stroke-width="3"/>
+  <g class="jpt" text-anchor="middle">
+    <text x="360" y="138" font-size="15">はこ</text><circle cx="360" cy="166" r="9" fill="#d65545"/>
+    <text x="378" y="170" font-size="15" text-anchor="start">なか</text>
+    <text x="360" y="34" font-size="19">うえ</text><text x="360" y="50" font-size="10" fill="#6b645a" font-family="sans-serif">ue · on / above</text><circle cx="360" cy="80" r="14" fill="#d65545"/>
+    <circle cx="360" cy="230" r="14" fill="#d65545"/><text x="360" y="274" font-size="19">した</text><text x="360" y="290" font-size="10" fill="#6b645a" font-family="sans-serif">shita · under</text>
+    <circle cx="170" cy="152" r="14" fill="#d65545"/><text x="170" y="196" font-size="19">ひだり</text><text x="170" y="212" font-size="10" fill="#6b645a" font-family="sans-serif">hidari · left</text>
+    <circle cx="550" cy="152" r="14" fill="#d65545"/><text x="550" y="196" font-size="19">みぎ</text><text x="550" y="212" font-size="10" fill="#6b645a" font-family="sans-serif">migi · right</text>
+    <text x="235" y="146" font-size="15">よこ</text><text x="485" y="146" font-size="15">よこ</text>
+  </g>
+</svg>
+{% endcall %}
+{% call mac.fig('Front and behind, seen from above. Which side is “front” depends on what the object faces.') %}
+<svg viewBox="0 0 720 200" role="img" aria-label="Front and behind from above">
+  <rect x="300" y="60" width="120" height="80" rx="6" fill="#e8eefb" stroke="#4a6fc4" stroke-width="3"/>
+  <path d="M360 140 v18" stroke="#4a6fc4" stroke-width="4"/><polygon points="350,152 370,152 360,166" fill="#4a6fc4"/>
+  <g class="jpt" text-anchor="middle" font-size="18">
+    <text x="360" y="105">いす</text>
+    <circle cx="360" cy="185" r="10" fill="#d65545"/><text x="385" y="191" text-anchor="start">まえ · in front (the chair faces this way)</text>
+    <circle cx="360" cy="30" r="10" fill="#d65545"/><text x="385" y="36" text-anchor="start">うしろ · behind</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.words(c2.positions) }}
+{{ mac.sentences(c2.position_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Place a bag.</b> The bag is under the desk, beside the chair.</p>
+<ol><li>Reference object and position: つくえの した (under the desk).</li><li>Add the place particle に: つくえの したに.</li><li>The thing and verb: かばんが あります。</li><li>Whole: <span class="jp say" data-say="つくえの したに かばんが あります。">つくえの したに かばんが あります。</span></li></ol>
+<p>Check: object + の + position + に + thing + が + あります. For “beside the chair” swap in いすの よこ.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Put the position first as in English: ‘on desk the’.”</b> The order is reversed: <i>desk の on</i>. Reading it as “the desk’s top” helps.</p>
+<p><b>“となり and よこ are the same.”</b> となり is next door or the next one of the same kind (the neighbour); よこ is simply the side of something. A house is 〜の となり; a cup is a plate の よこ.</p>
+{% endcall %}
+<p class="next">Next: the verbs あります and います that put these words to work (4.4).</p>
+{% endcall %}
+
+{% call mac.sub('m2-home-exist') %}
+<p>English uses one “there is / there are” for everything. Japanese has two verbs, and the choice depends on <b>whether the thing is alive and moves</b>.</p>
+{% call mac.box('def') %}
+<p><b>あります</b> says that an object, a plant or an event <i>exists</i>. <b>います</b> says that a person or an animal <i>exists</i>. Both are paired with the particle が for the thing and に for the place. Negatives: <b>ありません</b>, <b>いません</b>.</p>
+{% endcall %}
+{% call mac.fig('Which verb? Ask one question about the thing.') %}
+<svg viewBox="0 0 720 230" role="img" aria-label="Decision flow for あります versus います">
+  <g class="jpt" text-anchor="middle">
+    <rect x="240" y="15" width="240" height="60" rx="30" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="360" y="42" font-size="16">Can it move by itself?</text><text x="360" y="62" font-size="11" fill="#6b645a" font-family="sans-serif">(person or animal)</text>
+    <path d="M280 75 L150 130" stroke="#3f8f55" stroke-width="2.5" fill="none"/><path d="M440 75 L570 130" stroke="#4a6fc4" stroke-width="2.5" fill="none"/>
+    <text x="195" y="100" font-size="13" fill="#3f8f55" font-family="sans-serif">yes</text><text x="525" y="100" font-size="13" fill="#4a6fc4" font-family="sans-serif">no</text>
+    <rect x="30" y="130" width="240" height="85" rx="10" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="150" y="162" font-size="24">います</text><text x="150" y="182" font-size="12" fill="#6b645a" font-family="sans-serif">imasu · ひと, ねこ, いぬ, かぞく</text><text x="150" y="200" font-size="11" fill="#6b645a" font-family="sans-serif">neg: いません</text>
+    <rect x="450" y="130" width="240" height="85" rx="10" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="570" y="162" font-size="24">あります</text><text x="570" y="182" font-size="12" fill="#6b645a" font-family="sans-serif">arimasu · つくえ, はな, トマト, ほん</text><text x="570" y="200" font-size="11" fill="#6b645a" font-family="sans-serif">neg: ありません</text>
+  </g>
+</svg>
+{% endcall %}
+{% call mac.fig('The existence frame: place に + thing が + verb.') %}
+<svg viewBox="0 0 720 150" role="img" aria-label="Existence frame: place ni thing ga arimasu/imasu">
+  <g class="jpt" text-anchor="middle">
+    <rect x="30" y="30" width="200" height="70" rx="10" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="130" y="62" font-size="21">つくえの うえに</text><text x="130" y="84" font-size="11" fill="#6b645a" font-family="sans-serif">where + に</text>
+    <rect x="250" y="30" width="200" height="70" rx="10" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="350" y="62" font-size="21">ほんが</text><text x="350" y="84" font-size="11" fill="#6b645a" font-family="sans-serif">what + が</text>
+    <rect x="470" y="30" width="220" height="70" rx="10" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="580" y="62" font-size="21">あります / います</text><text x="580" y="84" font-size="11" fill="#6b645a" font-family="sans-serif">verb</text>
+    <text x="360" y="130" font-size="13" fill="#6b645a" font-family="sans-serif">Topic version: ほんは つくえの うえに あります。 (“As for the book, it is on the desk.”)</text>
+  </g>
+</svg>
+{% endcall %}
+{% call mac.box('def', 'Counting things (ひとつ, ふたつ…)') %}
+<p>Objects, rooms and many other non-living things use the native counting set below, up to ten. It needs no counter word: みっつ already means “three (things)”. People use 〜にん (3.3).</p>
+{% endcall %}
+{{ mac.words(c2.thing_count) }}
+{{ mac.words(c2.animals) }}
+{{ mac.sentences(c2.exist_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Describe a refrigerator and a garden.</b> There are tomatoes in the refrigerator, but no dog in the garden.</p>
+<ol>
+<li>Tomatoes are food, not alive: あります. れいぞうこの なかに トマトが あります。</li>
+<li>A dog is an animal: います, negative いません. にわに いぬが いません。</li>
+<li>Question for the first: れいぞうこの なかに トマトが ありますか。 Answer: はい、あります。</li>
+</ol>
+<p>Check: thing / plant → あります, person / animal → います, in both positive and negative.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Plants are alive, so use います.”</b> They do not move by themselves, so plants take あります: はなが あります. A <i>fish in a tank</i>, a <i>dog in a house</i> are います.</p>
+<p><b>“I say 「ねこは います」 to mean ‘there is a cat’.”</b> That puts the cat in the topic slot; it is fine as an answer (“the cat is [there]”) but to introduce a new thing say ねこが います.</p>
+<p><b>“Use が in both directions.”</b> The place takes に, the thing takes が. If the thing is the topic (known to both), は replaces が.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Look at your room and write four existence sentences: two with あります, one with います, one negative.</p>
+{% endcall %}
+<p class="next">Next: compliments and describing your home (topic 5).</p>
+{% endcall %}
+
+{% endcall %}

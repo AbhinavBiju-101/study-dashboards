@@ -1,0 +1,78 @@
+<h2 id="m1-fn">5. Functions of One-Dimensional Random Variables</h2>
+<p>Engineers constantly transform measurements: a voltage \(X\) becomes a power \(Y=X^2/R\); a log-scale reading becomes \(Y=e^X\); a temperature changes units, \(Y=1.8X+32\). If you know the distribution of \(X\), what is the distribution of \(Y=g(X)\)? There are three tools, chosen by the situation, plus a shortcut when you only need an average.</p>
+<table class="t"><tr><th>Situation</th><th>Tool</th><th>Section</th></tr>
+<tr><td>\(X\) discrete</td><td>add the masses of all \(x\) that give the same \(y\)</td><td>5.1</td></tr>
+<tr><td>\(X\) continuous, any \(g\) (including non-monotone like \(x^2\))</td><td>CDF method: find \(P(Y\le y)\), differentiate</td><td>5.2</td></tr>
+<tr><td>\(X\) continuous, \(g\) strictly increasing or decreasing</td><td>change-of-variables formula (a shortcut for 5.2)</td><td>5.3</td></tr>
+<tr><td>You only need \(E[g(X)]\)</td><td>skip the distribution of \(Y\) entirely</td><td>5.4</td></tr></table>
+
+<h3 id="m1-fn-disc">5.1 Discrete case</h3>
+<div class="box def"><b class="t">Rule</b>
+<p>If \(X\) is discrete and \(Y=g(X)\), then \(Y\) is discrete with
+\[p_Y(y)=P(Y=y)=\sum_{x:\,g(x)=y}p_X(x).\]
+Find every \(x\) that \(g\) sends to \(y\) and add their probabilities.</p></div>
+<div class="box ex"><b class="t">Worked example: \(Y=X^2\)</b>
+<p>Let \(X\) take values \(-2,-1,0,1,2\) with probabilities \(0.10,\,0.20,\,0.30,\,0.25,\,0.15\) (they add to 1). \(Y=X^2\) can be 0, 1 or 4.</p>
+<p>\(p_Y(0)=p_X(0)=0.30\). \(p_Y(1)=p_X(-1)+p_X(1)=0.20+0.25=0.45\). \(p_Y(4)=p_X(-2)+p_X(2)=0.10+0.15=0.25\).</p>
+<p><b>Check:</b> \(0.30+0.45+0.25=1.00\).</p></div>
+<figure id="fig-dc">{% include 'm1/fig/discrete_collapse.svg' %}
+<figcaption><b>Figure 5.1.</b> Arrows show which \(x\) land on which \(y\). Where two arrows meet, the masses add. This is the "many-to-one" effect that makes squaring (or absolute value) lose information about the sign.</figcaption></figure>
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"Square the values, keep the probabilities."</i> That would list \(y=4\) twice, with 0.10 and 0.15, and the PMF would not be a function of \(y\). Merge equal \(y\) values and add.</p></div>
+
+<h3 id="m1-fn-cdfm">5.2 CDF (distribution function) method</h3>
+<div class="box def"><b class="t">Method</b>
+<p>(1) Write \(F_Y(y)=P(Y\le y)=P(g(X)\le y)\). (2) Turn the inequality \(g(X)\le y\) into a statement about \(X\) (an interval or union of intervals) and evaluate it with \(F_X\). (3) Differentiate: \(f_Y(y)=F_Y'(y)\). (4) State the range of \(y\).</p></div>
+<div class="box ex"><b class="t">Worked example A: a monotone case</b>
+<p>\(X\) has density \(f_X(x)=2x\) on \([0,1]\), so \(F_X(x)=x^2\). Let \(Y=X^2\), which takes values in \([0,1]\). For \(0\le y\le1\):
+\[F_Y(y)=P(X^2\le y)=P(X\le\sqrt y)=F_X(\sqrt y)=(\sqrt y)^2=y.\]
+So \(f_Y(y)=1\): \(Y\) is <b>uniform on \([0,1]\)</b>. (We only needed \(X\le\sqrt y\) because \(X\ge0\).) A quick simulation of 400,000 draws gave mean \(\approx0.4999\) and variance \(\approx0.0833\), matching the uniform values \(\tfrac12\) and \(\tfrac1{12}\).</p></div>
+<div class="box ex"><b class="t">Worked example B: a non-monotone case</b>
+<p>\(X\) is uniform on \([-1,1]\) (density \(\tfrac12\)), \(Y=X^2\in[0,1]\). Now \(X^2\le y\) means <b>both</b> signs are allowed: \(-\sqrt y\le X\le\sqrt y\) (Figure 5.2, left). So
+\[F_Y(y)=\int_{-\sqrt y}^{\sqrt y}\tfrac12\,dx=\sqrt y,\qquad f_Y(y)=\frac{d}{dy}\sqrt y=\frac1{2\sqrt y},\quad 0 \lt y \lt 1.\]
+<b>Checks:</b> \(\int_0^1\frac1{2\sqrt y}dy=\sqrt y\big|_0^1=1\); and \(E[Y]=\int_0^1y\cdot\frac1{2\sqrt y}dy=\int_0^1\tfrac12\sqrt y\,dy=\tfrac13\), the same as \(E[X^2]=\int_{-1}^1\tfrac{x^2}{2}dx=\tfrac13\). A simulation gave \(F_Y(0.49)\approx0.7002\) versus \(\sqrt{0.49}=0.7\).</p></div>
+<figure id="fig-cm">{% include 'm1/fig/cdf_method.svg' %}
+<figcaption><b>Figure 5.2.</b> <b>Left:</b> the event \(\{Y\le0.49\}\) for \(Y=X^2\) is the red interval \([-0.7,0.7]\) on the \(x\)-axis. <b>Right:</b> the resulting density \(1/(2\sqrt y)\): piled up near 0 because squaring pushes small \(|x|\) to very small \(y\). The density is unbounded near 0, but its area is finite and equals 1.</figcaption></figure>
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"\(f_Y(y)=f_X(\sqrt y)\)."</i> Substituting into the density does not work: densities are rates per unit length, and the length scale changes under \(g\) (that is the Jacobian factor of 5.3). Also, for \(Y=X^2\) with \(X\) on both sides of 0, ignoring the \(-\sqrt y\) branch loses half the probability, and the resulting density would integrate to \(\tfrac12\) instead of 1.</p></div>
+
+<h3 id="m1-fn-chg">5.3 Change-of-variables formula for monotone \(g\)</h3>
+<div class="box def"><b class="t">Theorem</b>
+<p>Let \(X\) be continuous with density \(f_X\), and \(g\) strictly monotone and differentiable with inverse \(x=h(y)=g^{-1}(y)\). Then \(Y=g(X)\) has density
+\[f_Y(y)=f_X\big(h(y)\big)\,\Big|\frac{dh}{dy}\Big|=f_X\big(h(y)\big)\Big|\frac{dx}{dy}\Big|\]
+for \(y\) in the image of \(g\), and 0 elsewhere.</p></div>
+<div class="box why"><b class="t">Why: it is the CDF method done once for all monotone \(g\)</b>
+<p><b>Increasing \(g\):</b> \(g(X)\le y\iff X\le h(y)\), so \(F_Y(y)=F_X(h(y))\). Differentiate with the chain rule: \(f_Y(y)=f_X(h(y))\,h'(y)\), and \(h'>0\).</p>
+<p><b>Decreasing \(g\):</b> \(g(X)\le y\iff X\ge h(y)\), so \(F_Y(y)=1-F_X(h(y))\), giving \(f_Y(y)=-f_X(h(y))\,h'(y)\), and \(h' \lt 0\), so this is again positive. The absolute value covers both cases.</p>
+<p><b>The picture (Figure 5.3):</b> probability in a thin band is conserved: \(f_Y(y)\,dy=f_X(x)\,dx\). Where \(g\) stretches the axis (\(dy>dx\)) the same probability is spread over a longer interval, so the density drops by the factor \(dx/dy\).</p></div>
+<figure id="fig-cv">{% include 'm1/fig/change_vars.svg' %}
+<figcaption><b>Figure 5.3.</b> \(Y=e^X\) with \(X\) uniform on \([0,1]\). Two bands of equal width 0.1 on the \(x\)-axis carry equal probability 0.1. The curve is steeper on the right, so the right band stretches to \(\Delta y\approx0.223\) but the left only to \(0.122\); the right band's density is lower (about \(0.45\) vs \(0.82\)), exactly \(1/y\).</figcaption></figure>
+<div class="box ex"><b class="t">Worked example A: a linear map</b>
+<p>\(f_X(x)=x^2/9\) on \([0,3]\) and \(Y=2X+1\), so \(y\in[1,7]\), \(x=h(y)=\frac{y-1}{2}\), \(\frac{dx}{dy}=\tfrac12\):
+\[f_Y(y)=\frac{\big(\frac{y-1}{2}\big)^2}{9}\cdot\frac12=\frac{(y-1)^2}{72},\quad 1\le y\le7.\]
+<b>Checks:</b> \(\int_1^7\frac{(y-1)^2}{72}dy=\frac{6^3}{3\cdot72}=\frac{72}{72}=1\). And \(E[Y]=\int_1^7\frac{y(y-1)^2}{72}dy\): put \(u=y-1\), \(\int_0^6\frac{(u+1)u^2}{72}du=\frac{324+72}{72}=5.5=2(2.25)+1\), as linearity of expectation predicts.</p></div>
+<div class="box ex"><b class="t">Worked example B: exponential transform</b>
+<p>\(X\sim\) uniform on \([0,1]\) (\(f_X=1\)) and \(Y=e^X\in[1,e]\). Then \(x=\ln y\), \(\frac{dx}{dy}=\frac1y\), so \(f_Y(y)=1\cdot\frac1y=\frac1y\) on \([1,e]\).
+<b>Checks:</b> \(\int_1^e\frac{dy}{y}=\ln e=1\). And \(P(Y\le2)=\int_1^2\frac{dy}y=\ln2\approx0.693\), which equals \(P(X\le\ln2)=\ln2\) directly (simulation: 0.6932).</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p>Forgetting the Jacobian \(|dx/dy|\), or using it without the absolute value (a decreasing \(g\) would then give a negative density). And applying the formula when \(g\) is <i>not</i> monotone (such as \(x^2\) on \([-1,1]\)): there you must use the CDF method, or split the domain into monotone pieces and add the contributions.</p></div>
+
+<h3 id="m1-fn-lotus">5.4 Expectation of \(g(X)\)</h3>
+<div class="box def"><b class="t">Rule (law of the unconscious statistician)</b>
+<p>\[E[g(X)]=\sum_x g(x)\,p_X(x)\quad\text{or}\quad E[g(X)]=\int g(x)\,f_X(x)\,dx.\]
+You do <b>not</b> need the distribution of \(Y=g(X)\) to find its mean.</p></div>
+<div class="box why"><b class="t">Why it works</b>
+<p>By definition \(E[Y]=\sum_y y\,p_Y(y)=\sum_y y\sum_{x:\,g(x)=y}p_X(x)=\sum_y\sum_{x:\,g(x)=y}g(x)\,p_X(x)\), and the double sum visits every \(x\) exactly once, which is \(\sum_xg(x)p_X(x)\). This is the "group by \(y\)" idea of 5.1 run in reverse.</p></div>
+<div class="box ex"><b class="t">Worked example: two routes agree</b>
+<p><b>Discrete:</b> with the PMF of 5.1, \(E[X^2]=4(0.10)+1(0.20)+0+1(0.25)+4(0.15)=1.45\). Via \(p_Y\): \(0(0.30)+1(0.45)+4(0.25)=1.45\). \(\checkmark\)</p>
+<p><b>Continuous:</b> \(X\) uniform on \([0,1]\), \(Y=e^X\): \(E[Y]=\int_0^1e^xdx=e-1\approx1.718\). Via \(f_Y=1/y\) from 5.3: \(\int_1^ey\cdot\frac1ydy=e-1\). \(\checkmark\) Note that \(g(E[X])=e^{0.5}\approx1.649\ne1.718\): the misconception warned about in 4.1, now measured.</p>
+<p><b>Variance of \(g(X)\):</b> \(\operatorname{Var}(g(X))=E[g(X)^2]-(E[g(X)])^2\) uses the same rule twice. For \(Y=X^2\) above, \(E[Y^2]=E[X^4]=16(0.10)+0.20+0.25+16(0.15)=4.45\), so \(\operatorname{Var}(Y)=4.45-1.45^2=2.3475\).</p></div>
+<div class="box try"><b class="t">Try it</b>
+<p>\(X\) is uniform on \([0,3]\) (density \(\tfrac13\)). Find the density of \(Y=3X\) with 5.3, and \(E[Y^2]\) with 5.4. <i>Answer:</i> \(x=y/3\), \(dx/dy=\tfrac13\), so \(f_Y=\tfrac19\) on \([0,9]\) (uniform again). \(E[Y^2]=\int_0^3(3x)^2\tfrac13dx=\int_0^33x^2dx=27\). Check with \(f_Y\): \(\int_0^9y^2\tfrac19dy=\tfrac{729}{27}=27\).</p></div>
+
+<h4>Section 5 summary</h4>
+<table class="t"><tr><th>Goal</th><th>Recipe</th><th>Watch out for</th></tr>
+<tr><td>PMF of \(g(X)\)</td><td>\(p_Y(y)=\sum_{g(x)=y}p_X(x)\)</td><td>many-to-one: add, do not list twice</td></tr>
+<tr><td>PDF of \(g(X)\), any \(g\)</td><td>\(F_Y=P(g(X)\le y)\), then differentiate</td><td>both branches for \(x^2\); state the range of \(y\)</td></tr>
+<tr><td>PDF, monotone \(g\)</td><td>\(f_Y=f_X(h(y))\,|h'(y)|\)</td><td>absolute value; \(g\) must be monotone</td></tr>
+<tr><td>Mean of \(g(X)\)</td><td>\(\sum g(x)p(x)\) or \(\int g f\)</td><td>\(E[g(X)]\ne g(E[X])\) unless \(g\) is linear</td></tr></table>

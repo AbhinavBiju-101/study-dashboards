@@ -42,6 +42,7 @@
 <script src="{{ url_for('static', filename='hub.js') }}"></script>
 <script src="{{ url_for('static', filename='hub-search.js') }}"></script>
 <script src="{{ url_for('static', filename='hub-icons.js') }}"></script>
+<script src="{{ url_for('static', filename='hub-chars.js') }}"></script>
 <script src="{{ url_for('static', filename='hub-social.js') }}"></script>
 <script src="{{ url_for('static', filename='hub-chat.js') }}"></script>
 <script>HubAuth.on(function(s){var a=document.querySelector('[data-acct]');if(a){var m=s.user&&(s.user.user_metadata||{});a.textContent=s.user?('● '+String((m.full_name||m.name||s.user.email||'You')).split(' ')[0]):'Account';}});HubAuth.init();</script>

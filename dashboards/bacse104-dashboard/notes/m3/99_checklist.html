@@ -1,0 +1,50 @@
+<h2 id="m3-selftest">Module 3 at a glance &amp; self-test checklist</h2>
+<div class="tw"><table>
+<tr><th>Topic</th><th>The one-line rule</th></tr>
+<tr><td>OOP features</td><td>Objects bundle data and behaviour; encapsulation and abstraction hide internals; inheritance and polymorphism come in Module 4.</td></tr>
+<tr><td>C++ basics</td><td><c>cout &lt;&lt;</c> / <c>cin &gt;&gt;</c>, <c>string</c>, references are aliases, <c>new</c>/<c>delete</c> (and <c>[]</c> forms) pair up.</td></tr>
+<tr><td>Classes and objects</td><td>A class is a type; objects hold the data, the functions are shared; define outside with <c>Class::</c>.</td></tr>
+<tr><td>Access specifiers</td><td><c>private</c> (class default), <c>protected</c>, <c>public</c>; access is checked per class, not per object.</td></tr>
+<tr><td>Constructors</td><td>Same name as the class, no return type, run automatically; prefer the initialiser list; none declared means a default one is supplied.</td></tr>
+<tr><td>Copy constructors</td><td><c>X(const X &amp;)</c>; the default is shallow; classes owning memory need a deep copy.</td></tr>
+<tr><td>Destructors</td><td><c>~X()</c>, one per class, reverse order of construction; <c>new</c>'d objects need <c>delete</c>.</td></tr>
+<tr><td><c>this</c></td><td>Hidden pointer to the current object; <c>return *this</c> (by reference) enables chaining.</td></tr>
+<tr><td>Static data member</td><td>One shared copy; define it outside the class; use <c>Class::member</c>.</td></tr>
+<tr><td>Static member function</td><td>No <c>this</c>; touches only static members; call as <c>Class::f()</c>.</td></tr>
+<tr><td>Static objects</td><td>Global: before/after main; static local: first use until exit; destroyed in reverse order.</td></tr>
+<tr><td>const member function</td><td><c>f() const</c> cannot change members; a const object can call only these; <c>mutable</c> is the exception.</td></tr>
+<tr><td>inline</td><td>A request to paste the body; in-class definitions are implicitly inline; safer than macros.</td></tr>
+<tr><td>Friends</td><td>Granted by the class; function = non-member with access; class = all its members; one-way, not inherited, not transitive.</td></tr>
+<tr><td>Scope resolution</td><td><c>::x</c> global, <c>Class::member</c>, <c>ns::name</c>, and <c>Class::f</c> in out-of-class definitions.</td></tr>
+<tr><td>Lambdas</td><td><c>[capture](params) -&gt; ret { body }</c>; <c>[x]</c> copy, <c>[&amp;x]</c> reference, <c>mutable</c> to change a copy; beware dangling references.</td></tr>
+</table></div>
+
+<h4>Can you do these without looking anything up?</h4>
+<ul class="checklist">
+<li><label><input type="checkbox"> List the features of OOP and say which two of them are covered in Module 4.</label></li>
+<li><label><input type="checkbox"> Explain, with the Account example, why hiding data makes a program easier to get right.</label></li>
+<li><label><input type="checkbox"> Translate a small C program using <c>printf</c>/<c>scanf</c>/<c>malloc</c> into <c>cout</c>/<c>cin</c>/<c>new</c>.</label></li>
+<li><label><input type="checkbox"> State two differences between a reference and a pointer.</label></li>
+<li><label><input type="checkbox"> Write a class with data members and member functions, one defined inside and one outside with <c>::</c>.</label></li>
+<li><label><input type="checkbox"> Explain why <c>sizeof(Rectangle)</c> does not include its functions.</label></li>
+<li><label><input type="checkbox"> Decide which members of a class should be <c>public</c> and which <c>private</c>, and write a validating setter.</label></li>
+<li><label><input type="checkbox"> Explain why one object can read another object's private member of the same class.</label></li>
+<li><label><input type="checkbox"> Write default, parameterised and overloaded constructors and say which runs for each declaration.</label></li>
+<li><label><input type="checkbox"> Use an initialiser list, and explain why <c>const</c> and reference members require it.</label></li>
+<li><label><input type="checkbox"> Say when the copy constructor runs (three situations) and write a deep-copy one.</label></li>
+<li><label><input type="checkbox"> Explain shallow vs deep copy and why the default copy double-frees an owned array.</label></li>
+<li><label><input type="checkbox"> Predict the exact output order of constructor and destructor messages for a program with local, <c>new</c>'d and global objects.</label></li>
+<li><label><input type="checkbox"> Explain RAII using a class that allocates in its constructor.</label></li>
+<li><label><input type="checkbox"> Explain what <c>this</c> is and write a chainable <c>add(...).twice()</c> pair of functions.</label></li>
+<li><label><input type="checkbox"> Write a class with a static counter and a static function that reads it, including the out-of-class definition.</label></li>
+<li><label><input type="checkbox"> Generate unique serial numbers (starting at 1001) with a static data member.</label></li>
+<li><label><input type="checkbox"> Explain when a static local object and a global object are constructed and destroyed.</label></li>
+<li><label><input type="checkbox"> Make a getter <c>const</c> and explain what happens if a const object calls a non-const function.</label></li>
+<li><label><input type="checkbox"> Explain inline functions, their trade-offs, and why <c>SQUARE(i + 1)</c> gives the wrong answer as a macro.</label></li>
+<li><label><input type="checkbox"> Write a friend function that uses the private data of two classes, and a friend class.</label></li>
+<li><label><input type="checkbox"> List the limits of friendship (one-way, not inherited, not transitive).</label></li>
+<li><label><input type="checkbox"> Use <c>::</c> for a hidden global, an out-of-class member definition, a static member and a namespace member.</label></li>
+<li><label><input type="checkbox"> Write a lambda that sorts descending and one that counts matching elements.</label></li>
+<li><label><input type="checkbox"> Choose between <c>[x]</c>, <c>[&amp;x]</c>, <c>[=]</c>, <c>[&amp;]</c>, <c>[this]</c> and explain when <c>mutable</c> is needed.</label></li>
+<li><label><input type="checkbox"> Explain why a lambda capturing a local by reference must not outlive that local.</label></li>
+</ul>

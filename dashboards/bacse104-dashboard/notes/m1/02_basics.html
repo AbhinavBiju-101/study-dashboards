@@ -1,0 +1,170 @@
+<h2 id="m1-basics">2. Variables, reserved words &amp; data types</h2>
+<p class="lead">A program is data plus instructions. This topic is about the data: how to name a place to keep it, which words you may not use as names, and how the <i>type</i> decides how many bytes the place has and how to read them.</p>
+
+<h3 id="m1-basics-variables">2.1 Variables</h3>
+<p class="lead">Imagine a row of numbered lockers. A variable is a locker you have labelled: the label is its <b>name</b>, the locker number is its <b>address</b>, what is inside is its <b>value</b>, and the locker size is fixed by its <b>type</b>.</p>
+
+<div class="box def">
+<p>A <b>variable</b> is a named location in memory that holds a value of a particular type, and whose value can change while the program runs.</p>
+<ul>
+<li><b>Declaration</b> tells the compiler the name and type: <c>int age;</c></li>
+<li><b>Definition</b> reserves the memory (for ordinary local variables, a declaration is also a definition).</li>
+<li><b>Initialisation</b> gives the first value: <c>int age = 21;</c></li>
+</ul>
+</div>
+
+<figure class="fig"><!--svg:variable_box--><figcaption><b>What to notice:</b> <c>age</c> is four boxes wide and <c>grade</c> one. The same bits mean different things depending on the type, which is why every variable needs one.</figcaption></figure>
+
+<h4>Rules for naming (identifiers)</h4>
+<ul>
+<li>Use letters, digits and underscore only; the first character cannot be a digit.</li>
+<li>Names are <b>case-sensitive</b>: <c>Total</c> and <c>total</c> are different variables.</li>
+<li>A keyword cannot be a name (section 2.2). No spaces or symbols such as <c>-</c>.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Name</th><th>Valid?</th><th>Why</th></tr>
+<tr><td><c>total_1</c></td><td>yes</td><td>letters, digit, underscore; does not start with a digit</td></tr>
+<tr><td><c>_count</c></td><td>yes</td><td>may start with underscore (avoid <c>__</c> prefixes, reserved for the system)</td></tr>
+<tr><td><c>1total</c></td><td>no</td><td>starts with a digit</td></tr>
+<tr><td><c>my-var</c></td><td>no</td><td><c>-</c> is the minus operator, so this reads <c>my - var</c></td></tr>
+<tr><td><c>float</c></td><td>no</td><td>keyword</td></tr>
+<tr><td><c>Total</c> vs <c>total</c></td><td>both</td><td>different variables</td></tr>
+</table></div>
+
+<h4>Constants</h4>
+<p>A <b>literal</b> is a value written directly: <c>25</c>, <c>0x1F</c> (hex), <c>031</c> (octal), <c>3.14</c>, <c>1e3</c> (1000.0), <c>'A'</c>, <c>"hi"</c>. A <b>named constant</b> gives a literal a meaning:</p>
+<div class="tw"><table>
+<tr><th>Way</th><th>Example</th><th>Notes</th></tr>
+<tr><td>Preprocessor</td><td><c>#define TAX 0.18</c></td><td>text replacement before compiling; no type, no memory, no <c>;</c></td></tr>
+<tr><td><c>const</c> variable</td><td><c>const int LIMIT = 500;</c></td><td>a real, typed variable the compiler stops you changing</td></tr>
+</table></div>
+
+<div class="box ex">
+<p>An order of 3 items at Rs 250 each, plus 18% tax. Does it qualify for free delivery over Rs 500?</p>
+<pre class="code" data-run>
+#include <stdio.h>
+#define TAX 0.18                       /* symbolic constant */
+int main(void) {
+    int qty = 3;
+    float price = 250.0f, total;       /* total is declared, not yet set */
+    const int free_limit = 500;
+    total = qty * price;               /* 750.0 */
+    total = total + total * TAX;       /* 750 + 135 = 885 */
+    printf("total = %.2f\n", total);
+    printf("free delivery? %d\n", total >= free_limit);
+    return 0;
+}
+</pre>
+<pre class="out">
+total = 885.00
+free delivery? 1
+</pre>
+<p><b>Check:</b> 750 &times; 0.18 = 135, so 750 + 135 = 885. The comparison <c>885 &gt;= 500</c> is true, which C prints as <c>1</c> (relational results are 1 or 0, see 3.1).</p>
+</div>
+
+<div class="box mis">
+<p><b>"A new variable starts at 0."</b> Only for some. An ordinary local variable that is declared but not initialised holds <b>garbage</b> (whatever bits were there before). Reading it is a bug. Globals and <c>static</c> variables <i>are</i> zeroed (section 9.2). The safe habit: initialise at the point of declaration.</p>
+<p><b>"<c>=</c> means equals."</b> In C, <c>=</c> is <i>assignment</i>: "evaluate the right side and store it in the left." Equality is tested with <c>==</c>.</p>
+</div>
+<div class="box try"><p>Predict what <c>int x; printf("%d", x);</c> prints. There is no single right answer, and that is the point: different runs or compilers can print different numbers.</p></div>
+<p class="fwd">Next: the special words you must not use as variable names.</p>
+
+<h3 id="m1-basics-reserved">2.2 Reserved words (keywords)</h3>
+<p class="lead">C gives a handful of words a fixed meaning. If you could name a variable <c>while</c>, the compiler could not tell whether you meant the loop or the variable, so those words are off limits.</p>
+
+<div class="box def">
+<p>A <b>reserved word</b> (keyword) is an identifier with a special meaning to the compiler. It cannot be used as the name of a variable, function or label. Standard C (C89/C90) has <b>32</b> keywords, all in lower case.</p>
+</div>
+
+<div class="tw"><table>
+<tr><th>Job</th><th>Keywords</th><th>#</th></tr>
+<tr><td>Basic types and modifiers</td><td><c>char</c> <c>int</c> <c>float</c> <c>double</c> <c>void</c> <c>short</c> <c>long</c> <c>signed</c> <c>unsigned</c></td><td>9</td></tr>
+<tr><td>Type qualifiers</td><td><c>const</c> <c>volatile</c></td><td>2</td></tr>
+<tr><td>Storage classes</td><td><c>auto</c> <c>register</c> <c>static</c> <c>extern</c></td><td>4</td></tr>
+<tr><td>Decisions, loops, jumps</td><td><c>if</c> <c>else</c> <c>switch</c> <c>case</c> <c>default</c> <c>for</c> <c>while</c> <c>do</c> <c>break</c> <c>continue</c> <c>goto</c> <c>return</c></td><td>12</td></tr>
+<tr><td>User-defined types</td><td><c>struct</c> <c>union</c> <c>enum</c> <c>typedef</c></td><td>4</td></tr>
+<tr><td>Operator</td><td><c>sizeof</c></td><td>1</td></tr>
+<tr><td colspan="2"><b>Total</b></td><td><b>32</b></td></tr>
+</table></div>
+<p class="mini">Later standards add a few more (for example <c>inline</c> and <c>restrict</c> in C99). <span class="tag-extra">extra</span> The syllabus asks for "reserved words" without a count; 32 is the classic list.</p>
+
+<div class="box ex">
+<p>Which of these are legal variable names?</p>
+<div class="tw"><table>
+<tr><th>Name</th><th>Legal?</th><th>Reason</th></tr>
+<tr><td><c>int</c></td><td>no</td><td>keyword</td></tr>
+<tr><td><c>Int</c></td><td>yes</td><td>capital I: case-sensitive, so not the keyword</td></tr>
+<tr><td><c>for1</c></td><td>yes</td><td>a keyword is a <i>whole</i> word; <c>for1</c> is a different token</td></tr>
+<tr><td><c>else if</c></td><td>no</td><td>two keywords with a space; also not a single identifier</td></tr>
+<tr><td><c>class</c></td><td>yes in C</td><td>not a C keyword (but it <i>is</i> one in C++, which you meet in Module 3)</td></tr>
+<tr><td><c>main</c></td><td>legal but unwise</td><td>not a keyword, yet the program's entry point has this name</td></tr>
+</table></div>
+</div>
+
+<div class="box mis">
+<p><b>"<c>main</c> and <c>printf</c> are keywords."</b> They are ordinary identifiers: <c>main</c> is the name of the entry function and <c>printf</c> is a library function. Keywords are built into the language grammar itself. Likewise <c>include</c> in <c>#include</c> is a preprocessor word, not one of the 32.</p>
+</div>
+<p class="fwd">Next: the type keywords (<c>int</c>, <c>char</c>, <c>float</c>, <c>double</c>, <c>void</c> and the modifiers) in detail.</p>
+
+<h3 id="m1-basics-datatypes">2.3 Data types</h3>
+<p class="lead">Memory is just a long strip of bytes. A type tells the compiler two things: how many bytes make up one value, and how to interpret those bits (as a whole number, a character code, or a number with a fractional part).</p>
+
+<div class="box def">
+<p>A <b>data type</b> specifies the size of a variable, how its bits are interpreted, and which operations are allowed on it.</p>
+<ul>
+<li><b>Basic:</b> <c>char</c>, <c>int</c>, <c>float</c>, <c>double</c>, plus <c>void</c> (no value).</li>
+<li><b>Modifiers</b> change size or sign: <c>short</c>, <c>long</c>, <c>signed</c>, <c>unsigned</c>.</li>
+<li><b>Derived and user-defined</b> (arrays, pointers, structures, unions, enumerations) are built from these; arrays are in Topic 6, the rest in Module 2.</li>
+</ul>
+</div>
+
+<figure class="fig"><!--svg:type_sizes--><figcaption><b>What to notice:</b> more bytes means a wider range (integers) or more significant digits (floating point). <c>float</c> and <c>int</c> are both 4 bytes but store completely different kinds of values.</figcaption></figure>
+
+<div class="tw"><table>
+<tr><th>Type</th><th>Typical size</th><th>Range (typical)</th><th>printf / scanf</th></tr>
+<tr><td><c>char</c></td><td>1</td><td>-128 to 127</td><td><c>%c</c> (or <c>%d</c> for the code)</td></tr>
+<tr><td><c>unsigned char</c></td><td>1</td><td>0 to 255</td><td><c>%c</c> / <c>%u</c></td></tr>
+<tr><td><c>short</c></td><td>2</td><td>-32,768 to 32,767</td><td><c>%hd</c></td></tr>
+<tr><td><c>int</c></td><td>4</td><td>-2,147,483,648 to 2,147,483,647</td><td><c>%d</c></td></tr>
+<tr><td><c>unsigned int</c></td><td>4</td><td>0 to 4,294,967,295</td><td><c>%u</c></td></tr>
+<tr><td><c>long</c></td><td>8 (4 on Windows)</td><td>about &plusmn;9.2 &times; 10<sup>18</sup></td><td><c>%ld</c></td></tr>
+<tr><td><c>float</c></td><td>4</td><td>about 6&ndash;7 significant digits</td><td><c>%f</c> / <c>%f</c></td></tr>
+<tr><td><c>double</c></td><td>8</td><td>about 15&ndash;16 significant digits</td><td><c>%f</c> / <c>%lf</c></td></tr>
+</table></div>
+
+<div class="box why">
+<p><b>Where do the ranges come from?</b> With <i>n</i> bits there are 2<sup>n</sup> patterns. An <i>unsigned</i> type uses them for 0 &hellip; 2<sup>n</sup>&minus;1. A <i>signed</i> type (two's complement) splits them about zero: &minus;2<sup>n&minus;1</sup> &hellip; 2<sup>n&minus;1</sup>&minus;1. For <c>char</c>, <i>n</i> = 8, so 2<sup>8</sup> = 256 patterns: unsigned 0 to 255, signed &minus;128 to 127. For <c>int</c>, <i>n</i> = 32, so signed max = 2<sup>31</sup>&minus;1 = 2,147,483,647.</p>
+</div>
+
+<div class="box ex">
+<p>Wrap-around, characters as numbers, and integer vs real division, all in one run:</p>
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    unsigned char u = 250;
+    char ch = 'A';
+    float f = 10.0f / 4;
+    int i = 10 / 4;
+    u = u + 10;                          /* 260 does not fit in 8 bits */
+    printf("u = %d\n", u);
+    printf("ch+1 = %c (code %d)\n", ch + 1, ch + 1);
+    printf("f = %.2f, i = %d\n", f, i);
+    printf("sizeof: char %zu short %zu int %zu long %zu float %zu double %zu\n",
+           sizeof(char), sizeof(short), sizeof(int), sizeof(long), sizeof(float), sizeof(double));
+    return 0;
+}
+</pre>
+<pre class="out">
+u = 4
+ch+1 = B (code 66)
+f = 2.50, i = 2
+sizeof: char 1 short 2 int 4 long 8 float 4 double 8
+</pre>
+<p><b>Check:</b> 250 + 10 = 260, and 260 mod 256 = 4: unsigned arithmetic wraps. <c>'A'</c> is stored as 65, so <c>ch + 1</c> is 66, which <c>%c</c> shows as <c>B</c>. <c>10.0f / 4</c> is real division (2.5); <c>10 / 4</c> is integer division (2). The last line is for a typical 64-bit Linux/macOS machine; on Windows <c>long</c> prints 4.</p>
+</div>
+
+<div class="box mis">
+<p><b>"<c>float</c> stores decimals exactly."</b> Computers store floating-point numbers in binary, and many decimal fractions (like 0.1) have no exact binary form. So <c>0.1 + 0.2 == 0.3</c> is <b>false</b> in C. Never compare floating-point values with <c>==</c>; test whether the difference is tiny, for example <c>fabs(a - b) &lt; 1e-9</c>.</p>
+<p><b>"A <c>char</c> is just a letter."</b> It is a small <i>integer</i> that happens to be printed as a letter when you use <c>%c</c>. That is why <c>'a' + 2</c> works and gives <c>'c'</c>.</p>
+</div>
+<p class="fwd">Next: now that we can store values, Topic 3 shows how to combine them with operators.</p>

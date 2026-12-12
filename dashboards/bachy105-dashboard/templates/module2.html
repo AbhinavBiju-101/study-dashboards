@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Module 2 · Energy devices · BACHY105{% endblock %}
+{% block accent %}{{ m.color }}{% endblock %}
+{% block body %}
+<header class="hero"><div style="max-width:900px;margin:0 auto">
+  <h1>Module 2 · Energy devices</h1>
+  <p>Cells, batteries, fuel cells and solar cells: one idea (electrons forced through an outside circuit) used four ways. {{ m.hours }} lecture hours; this version adds a full textbook layer on top of the syllabus topics.</p>
+</div></header>
+<main class="wrap">
+<div class="modnav"><a class="btn" href="{{ url_for('index') }}">← Dashboard</a>
+  <span>{% if prev_m %}<a class="btn" href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% endif %}
+  <a class="btn" href="{{ url_for('quiz') }}">Quiz</a></span></div>
+
+<article>
+<div class="card toc"><strong>In this module</strong> <span class="t-sum" style="margin:0">(items marked <span class="chip">extra</span> go beyond the one-line syllabus wording)</span>
+{% for t in m.topics %}<details class="topic"><summary><span class="chev">▸</span><a class="t-title" href="#{{ t.id }}">{{ loop.index }}. {{ t.title }}</a></summary>
+{% for sb in t.subtopics %}<a class="sub" style="display:block" href="#{{ sb.id }}">{{ loop.index }}. {{ sb.title }}{% if sb.extra %}<span class="chip">extra</span>{% endif %}</a>{% endfor %}</details>{% endfor %}
+<a href="#m2-summary">Summary tables and self-test</a></div>
+
+<p class="lead">The whole module hangs on one picture. A chemical (or light-driven) process wants to move electrons from one place to another. If we let the electrons travel through a wire we can use them. Every device here is a different way of arranging that. Keep this question in mind throughout: <em>what is being oxidised, what is being reduced, and where do the electrons go in between?</em></p>
+<div class="box def"><p><strong>Two words to fix before anything else.</strong> <em>Oxidation</em> = loss of electrons; <em>reduction</em> = gain of electrons. The electrode where oxidation happens is the <strong>anode</strong>; where reduction happens is the <strong>cathode</strong>. This definition (not “positive” or “negative”) is the only one that never changes.</p></div>
+
+{% include "m2/_1_cells.html" %}
+{% include "m2/_2_batteries.html" %}
+{% include "m2/_3_fuelcells.html" %}
+{% include "m2/_4_solar.html" %}
+{% include "m2/_6_practice.html" %}
+{% include "m2/_5_summary.html" %}
+</article>
+
+<div class="modnav"><a class="btn" href="{{ url_for('index') }}">← Dashboard</a>
+  <span>{% if prev_m %}<a class="btn" href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% endif %}
+  <a class="btn" href="{{ url_for('quiz') }}">Quiz</a></span></div>
+</main>
+<script>
+try{document.querySelectorAll('ul.check input').forEach(function(c){var k='bachy105-m2-'+c.dataset.k;c.checked=localStorage.getItem(k)==='1';c.addEventListener('change',function(){localStorage.setItem(k,c.checked?'1':'0')})})}catch(e){}
+</script>
+{% endblock %}

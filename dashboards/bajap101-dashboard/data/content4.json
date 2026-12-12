@@ -1,0 +1,1945 @@
+{
+ "hours": [
+  {
+   "n": 1,
+   "kana": "いちじ",
+   "romaji": "ichiji",
+   "odd": false
+  },
+  {
+   "n": 2,
+   "kana": "にじ",
+   "romaji": "niji",
+   "odd": false
+  },
+  {
+   "n": 3,
+   "kana": "さんじ",
+   "romaji": "sanji",
+   "odd": false
+  },
+  {
+   "n": 4,
+   "kana": "よじ",
+   "romaji": "yoji",
+   "odd": true
+  },
+  {
+   "n": 5,
+   "kana": "ごじ",
+   "romaji": "goji",
+   "odd": false
+  },
+  {
+   "n": 6,
+   "kana": "ろくじ",
+   "romaji": "rokuji",
+   "odd": false
+  },
+  {
+   "n": 7,
+   "kana": "しちじ",
+   "romaji": "shichiji",
+   "odd": true
+  },
+  {
+   "n": 8,
+   "kana": "はちじ",
+   "romaji": "hachiji",
+   "odd": false
+  },
+  {
+   "n": 9,
+   "kana": "くじ",
+   "romaji": "kuji",
+   "odd": true
+  },
+  {
+   "n": 10,
+   "kana": "じゅうじ",
+   "romaji": "jūji",
+   "odd": false
+  },
+  {
+   "n": 11,
+   "kana": "じゅういちじ",
+   "romaji": "jūichiji",
+   "odd": false
+  },
+  {
+   "n": 12,
+   "kana": "じゅうにじ",
+   "romaji": "jūniji",
+   "odd": false
+  }
+ ],
+ "minutes": [
+  {
+   "n": 1,
+   "kana": "いっぷん",
+   "romaji": "ippun",
+   "p": true
+  },
+  {
+   "n": 2,
+   "kana": "にふん",
+   "romaji": "nifun",
+   "p": false
+  },
+  {
+   "n": 3,
+   "kana": "さんぷん",
+   "romaji": "sanpun",
+   "p": true
+  },
+  {
+   "n": 4,
+   "kana": "よんぷん",
+   "romaji": "yonpun",
+   "p": true
+  },
+  {
+   "n": 5,
+   "kana": "ごふん",
+   "romaji": "gofun",
+   "p": false
+  },
+  {
+   "n": 6,
+   "kana": "ろっぷん",
+   "romaji": "roppun",
+   "p": true
+  },
+  {
+   "n": 7,
+   "kana": "ななふん",
+   "romaji": "nanafun",
+   "p": false
+  },
+  {
+   "n": 8,
+   "kana": "はっぷん",
+   "romaji": "happun",
+   "p": true
+  },
+  {
+   "n": 9,
+   "kana": "きゅうふん",
+   "romaji": "kyūfun",
+   "p": false
+  },
+  {
+   "n": 10,
+   "kana": "じゅっぷん",
+   "romaji": "juppun",
+   "p": true
+  },
+  {
+   "n": 15,
+   "kana": "じゅうごふん",
+   "romaji": "jūgofun",
+   "p": false
+  },
+  {
+   "n": 20,
+   "kana": "にじゅっぷん",
+   "romaji": "nijuppun",
+   "p": true
+  },
+  {
+   "n": 25,
+   "kana": "にじゅうごふん",
+   "romaji": "nijūgofun",
+   "p": false
+  },
+  {
+   "n": 30,
+   "kana": "さんじゅっぷん",
+   "romaji": "sanjuppun",
+   "p": true
+  },
+  {
+   "n": 40,
+   "kana": "よんじゅっぷん",
+   "romaji": "yonjuppun",
+   "p": true
+  },
+  {
+   "n": 45,
+   "kana": "よんじゅうごふん",
+   "romaji": "yonjūgofun",
+   "p": false
+  },
+  {
+   "n": 50,
+   "kana": "ごじゅっぷん",
+   "romaji": "gojuppun",
+   "p": true
+  }
+ ],
+ "clocks": [
+  {
+   "h": 4,
+   "m": 0,
+   "ampm": null,
+   "en": "4:00",
+   "kana": "よじ",
+   "romaji": "yoji"
+  },
+  {
+   "h": 7,
+   "m": 0,
+   "ampm": null,
+   "en": "7:00",
+   "kana": "しちじ",
+   "romaji": "shichiji"
+  },
+  {
+   "h": 9,
+   "m": 0,
+   "ampm": null,
+   "en": "9:00",
+   "kana": "くじ",
+   "romaji": "kuji"
+  },
+  {
+   "h": 4,
+   "m": 30,
+   "ampm": null,
+   "en": "4:30",
+   "kana": "よじはん",
+   "romaji": "yojihan"
+  },
+  {
+   "h": 8,
+   "m": 15,
+   "ampm": null,
+   "en": "8:15",
+   "kana": "はちじ じゅうごふん",
+   "romaji": "hachiji jūgofun"
+  },
+  {
+   "h": 3,
+   "m": 5,
+   "ampm": null,
+   "en": "3:05",
+   "kana": "さんじ ごふん",
+   "romaji": "sanji gofun"
+  },
+  {
+   "h": 6,
+   "m": 10,
+   "ampm": null,
+   "en": "6:10",
+   "kana": "ろくじ じゅっぷん",
+   "romaji": "rokuji juppun"
+  },
+  {
+   "h": 12,
+   "m": 45,
+   "ampm": null,
+   "en": "12:45",
+   "kana": "じゅうにじ よんじゅうごふん",
+   "romaji": "jūniji yonjūgofun"
+  },
+  {
+   "h": 7,
+   "m": 30,
+   "ampm": "am",
+   "en": "7:30 a.m.",
+   "kana": "ごぜん しちじはん",
+   "romaji": "gozen shichijihan"
+  },
+  {
+   "h": 6,
+   "m": 20,
+   "ampm": "pm",
+   "en": "6:20 p.m.",
+   "kana": "ごご ろくじ にじゅっぷん",
+   "romaji": "gogo rokuji nijuppun"
+  }
+ ],
+ "time_words": [
+  {
+   "kana": "いま",
+   "romaji": "ima",
+   "en": "now"
+  },
+  {
+   "kana": "あさ",
+   "romaji": "asa",
+   "en": "morning"
+  },
+  {
+   "kana": "ひる",
+   "romaji": "hiru",
+   "en": "noon; daytime"
+  },
+  {
+   "kana": "ゆうがた",
+   "romaji": "yūgata",
+   "en": "evening (late afternoon)"
+  },
+  {
+   "kana": "よる",
+   "romaji": "yoru",
+   "en": "night"
+  },
+  {
+   "kana": "ばん",
+   "romaji": "ban",
+   "en": "evening; night"
+  },
+  {
+   "kana": "ごぜん",
+   "romaji": "gozen",
+   "en": "a.m."
+  },
+  {
+   "kana": "ごご",
+   "romaji": "gogo",
+   "en": "p.m."
+  },
+  {
+   "kana": "はん",
+   "romaji": "han",
+   "en": "half (past the hour)"
+  },
+  {
+   "kana": "すぎ",
+   "romaji": "sugi",
+   "en": "past (after)"
+  },
+  {
+   "kana": "まえ",
+   "romaji": "mae",
+   "en": "before (to)"
+  },
+  {
+   "kana": "ころ",
+   "romaji": "koro",
+   "en": "about (time)"
+  },
+  {
+   "kana": "ぐらい",
+   "romaji": "gurai",
+   "en": "about (amount)"
+  }
+ ],
+ "time_sentences": [
+  {
+   "label": "Ask",
+   "kana": "いまは なんじですか。",
+   "romaji": "Ima wa nanji desu ka.",
+   "en": "What time is it now?"
+  },
+  {
+   "label": "Answer",
+   "kana": "ごご さんじです。",
+   "romaji": "Gogo sanji desu.",
+   "en": "It is 3 p.m."
+  },
+  {
+   "label": "Half past",
+   "kana": "ごぜん くじはんです。",
+   "romaji": "Gozen kujihan desu.",
+   "en": "It is 9:30 a.m."
+  },
+  {
+   "label": "Ask",
+   "kana": "なんじに おきますか。",
+   "romaji": "Nanji ni okimasu ka.",
+   "en": "What time do you get up?"
+  },
+  {
+   "label": "Answer",
+   "kana": "ろくじはんに おきます。",
+   "romaji": "Rokujihan ni okimasu.",
+   "en": "I get up at 6:30."
+  },
+  {
+   "label": "Range",
+   "kana": "がっこうは くじから ごじまでです。",
+   "romaji": "Gakkō wa kuji kara goji made desu.",
+   "en": "School is from 9 to 5."
+  },
+  {
+   "label": "Approx.",
+   "kana": "じゅうじごろ ねます。",
+   "romaji": "Jūji goro nemasu.",
+   "en": "I go to bed around 10."
+  },
+  {
+   "label": "Before / after",
+   "kana": "しちじごふんまえです。",
+   "romaji": "Shichiji gofun mae desu.",
+   "en": "It is five to seven."
+  }
+ ],
+ "time_q": [
+  {
+   "kana": "なんじ",
+   "romaji": "nanji",
+   "en": "what time"
+  },
+  {
+   "kana": "なんぷん",
+   "romaji": "nanpun",
+   "en": "how many minutes"
+  },
+  {
+   "kana": "いつ",
+   "romaji": "itsu",
+   "en": "when"
+  },
+  {
+   "kana": "なんようび",
+   "romaji": "nan'yōbi",
+   "en": "what day of the week"
+  }
+ ],
+ "weekdays": [
+  {
+   "n": 0,
+   "kana": "にちようび",
+   "romaji": "nichiyōbi",
+   "kanji": "日曜日",
+   "en": "Sunday",
+   "element": "sun 日"
+  },
+  {
+   "n": 1,
+   "kana": "げつようび",
+   "romaji": "getsuyōbi",
+   "kanji": "月曜日",
+   "en": "Monday",
+   "element": "moon 月"
+  },
+  {
+   "n": 2,
+   "kana": "かようび",
+   "romaji": "kayōbi",
+   "kanji": "火曜日",
+   "en": "Tuesday",
+   "element": "fire 火"
+  },
+  {
+   "n": 3,
+   "kana": "すいようび",
+   "romaji": "suiyōbi",
+   "kanji": "水曜日",
+   "en": "Wednesday",
+   "element": "water 水"
+  },
+  {
+   "n": 4,
+   "kana": "もくようび",
+   "romaji": "mokuyōbi",
+   "kanji": "木曜日",
+   "en": "Thursday",
+   "element": "tree 木"
+  },
+  {
+   "n": 5,
+   "kana": "きんようび",
+   "romaji": "kin'yōbi",
+   "kanji": "金曜日",
+   "en": "Friday",
+   "element": "gold 金"
+  },
+  {
+   "n": 6,
+   "kana": "どようび",
+   "romaji": "doyōbi",
+   "kanji": "土曜日",
+   "en": "Saturday",
+   "element": "earth 土"
+  }
+ ],
+ "months": [
+  {
+   "n": 1,
+   "kana": "いちがつ",
+   "romaji": "ichigatsu",
+   "odd": false
+  },
+  {
+   "n": 2,
+   "kana": "にがつ",
+   "romaji": "nigatsu",
+   "odd": false
+  },
+  {
+   "n": 3,
+   "kana": "さんがつ",
+   "romaji": "sangatsu",
+   "odd": false
+  },
+  {
+   "n": 4,
+   "kana": "しがつ",
+   "romaji": "shigatsu",
+   "odd": true
+  },
+  {
+   "n": 5,
+   "kana": "ごがつ",
+   "romaji": "gogatsu",
+   "odd": false
+  },
+  {
+   "n": 6,
+   "kana": "ろくがつ",
+   "romaji": "rokugatsu",
+   "odd": false
+  },
+  {
+   "n": 7,
+   "kana": "しちがつ",
+   "romaji": "shichigatsu",
+   "odd": true
+  },
+  {
+   "n": 8,
+   "kana": "はちがつ",
+   "romaji": "hachigatsu",
+   "odd": false
+  },
+  {
+   "n": 9,
+   "kana": "くがつ",
+   "romaji": "kugatsu",
+   "odd": true
+  },
+  {
+   "n": 10,
+   "kana": "じゅうがつ",
+   "romaji": "jūgatsu",
+   "odd": false
+  },
+  {
+   "n": 11,
+   "kana": "じゅういちがつ",
+   "romaji": "jūichigatsu",
+   "odd": false
+  },
+  {
+   "n": 12,
+   "kana": "じゅうにがつ",
+   "romaji": "jūnigatsu",
+   "odd": false
+  }
+ ],
+ "seasons": [
+  {
+   "kana": "はる",
+   "romaji": "haru",
+   "en": "spring",
+   "months": "3-5"
+  },
+  {
+   "kana": "なつ",
+   "romaji": "natsu",
+   "en": "summer",
+   "months": "6-8"
+  },
+  {
+   "kana": "あき",
+   "romaji": "aki",
+   "en": "autumn",
+   "months": "9-11"
+  },
+  {
+   "kana": "ふゆ",
+   "romaji": "fuyu",
+   "en": "winter",
+   "months": "12-2"
+  }
+ ],
+ "days": [
+  {
+   "n": 1,
+   "kana": "ついたち",
+   "romaji": "tsuitachi",
+   "special": true
+  },
+  {
+   "n": 2,
+   "kana": "ふつか",
+   "romaji": "futsuka",
+   "special": true
+  },
+  {
+   "n": 3,
+   "kana": "みっか",
+   "romaji": "mikka",
+   "special": true
+  },
+  {
+   "n": 4,
+   "kana": "よっか",
+   "romaji": "yokka",
+   "special": true
+  },
+  {
+   "n": 5,
+   "kana": "いつか",
+   "romaji": "itsuka",
+   "special": true
+  },
+  {
+   "n": 6,
+   "kana": "むいか",
+   "romaji": "muika",
+   "special": true
+  },
+  {
+   "n": 7,
+   "kana": "なのか",
+   "romaji": "nanoka",
+   "special": true
+  },
+  {
+   "n": 8,
+   "kana": "ようか",
+   "romaji": "yōka",
+   "special": true
+  },
+  {
+   "n": 9,
+   "kana": "ここのか",
+   "romaji": "kokonoka",
+   "special": true
+  },
+  {
+   "n": 10,
+   "kana": "とおか",
+   "romaji": "tōka",
+   "special": true
+  },
+  {
+   "n": 11,
+   "kana": "じゅういちにち",
+   "romaji": "jūichinichi",
+   "special": false
+  },
+  {
+   "n": 12,
+   "kana": "じゅうににち",
+   "romaji": "jūninichi",
+   "special": false
+  },
+  {
+   "n": 13,
+   "kana": "じゅうさんにち",
+   "romaji": "jūsannichi",
+   "special": false
+  },
+  {
+   "n": 14,
+   "kana": "じゅうよっか",
+   "romaji": "jūyokka",
+   "special": true
+  },
+  {
+   "n": 15,
+   "kana": "じゅうごにち",
+   "romaji": "jūgonichi",
+   "special": false
+  },
+  {
+   "n": 16,
+   "kana": "じゅうろくにち",
+   "romaji": "jūrokunichi",
+   "special": false
+  },
+  {
+   "n": 17,
+   "kana": "じゅうしちにち",
+   "romaji": "jūshichinichi",
+   "special": false
+  },
+  {
+   "n": 18,
+   "kana": "じゅうはちにち",
+   "romaji": "jūhachinichi",
+   "special": false
+  },
+  {
+   "n": 19,
+   "kana": "じゅうくにち",
+   "romaji": "jūkunichi",
+   "special": false
+  },
+  {
+   "n": 20,
+   "kana": "はつか",
+   "romaji": "hatsuka",
+   "special": true
+  },
+  {
+   "n": 21,
+   "kana": "にじゅういちにち",
+   "romaji": "nijūichinichi",
+   "special": false
+  },
+  {
+   "n": 22,
+   "kana": "にじゅうににち",
+   "romaji": "nijūninichi",
+   "special": false
+  },
+  {
+   "n": 23,
+   "kana": "にじゅうさんにち",
+   "romaji": "nijūsannichi",
+   "special": false
+  },
+  {
+   "n": 24,
+   "kana": "にじゅうよっか",
+   "romaji": "nijūyokka",
+   "special": true
+  },
+  {
+   "n": 25,
+   "kana": "にじゅうごにち",
+   "romaji": "nijūgonichi",
+   "special": false
+  },
+  {
+   "n": 26,
+   "kana": "にじゅうろくにち",
+   "romaji": "nijūrokunichi",
+   "special": false
+  },
+  {
+   "n": 27,
+   "kana": "にじゅうしちにち",
+   "romaji": "nijūshichinichi",
+   "special": false
+  },
+  {
+   "n": 28,
+   "kana": "にじゅうはちにち",
+   "romaji": "nijūhachinichi",
+   "special": false
+  },
+  {
+   "n": 29,
+   "kana": "にじゅうくにち",
+   "romaji": "nijūkunichi",
+   "special": false
+  },
+  {
+   "n": 30,
+   "kana": "さんじゅうにち",
+   "romaji": "sanjūnichi",
+   "special": false
+  },
+  {
+   "n": 31,
+   "kana": "さんじゅういちにち",
+   "romaji": "sanjūichinichi",
+   "special": false
+  }
+ ],
+ "full_dates": [
+  {
+   "m": 12,
+   "d": 25,
+   "kana": "じゅうにがつ にじゅうごにち",
+   "romaji": "jūnigatsu nijūgonichi"
+  },
+  {
+   "m": 1,
+   "d": 1,
+   "kana": "いちがつ ついたち",
+   "romaji": "ichigatsu tsuitachi"
+  },
+  {
+   "m": 4,
+   "d": 1,
+   "kana": "しがつ ついたち",
+   "romaji": "shigatsu tsuitachi"
+  },
+  {
+   "m": 7,
+   "d": 7,
+   "kana": "しちがつ なのか",
+   "romaji": "shichigatsu nanoka"
+  },
+  {
+   "m": 8,
+   "d": 14,
+   "kana": "はちがつ じゅうよっか",
+   "romaji": "hachigatsu jūyokka"
+  },
+  {
+   "m": 9,
+   "d": 20,
+   "kana": "くがつ はつか",
+   "romaji": "kugatsu hatsuka"
+  },
+  {
+   "m": 3,
+   "d": 3,
+   "kana": "さんがつ みっか",
+   "romaji": "sangatsu mikka"
+  },
+  {
+   "m": 10,
+   "d": 24,
+   "kana": "じゅうがつ にじゅうよっか",
+   "romaji": "jūgatsu nijūyokka"
+  }
+ ],
+ "years": [
+  {
+   "n": 1999,
+   "kana": "せんきゅうひゃくきゅうじゅうきゅうねん",
+   "romaji": "senkyūhyakukyūjūkyūnen"
+  },
+  {
+   "n": 2000,
+   "kana": "にせんねん",
+   "romaji": "nisennen"
+  },
+  {
+   "n": 2004,
+   "kana": "にせんよねん",
+   "romaji": "nisen'yonen"
+  },
+  {
+   "n": 2007,
+   "kana": "にせんななねん",
+   "romaji": "nisennananen"
+  },
+  {
+   "n": 2019,
+   "kana": "にせんじゅうきゅうねん",
+   "romaji": "nisenjūkyūnen"
+  },
+  {
+   "n": 2024,
+   "kana": "にせんにじゅうよねん",
+   "romaji": "nisennijūyonen"
+  },
+  {
+   "n": 2025,
+   "kana": "にせんにじゅうごねん",
+   "romaji": "nisennijūgonen"
+  },
+  {
+   "n": 2026,
+   "kana": "にせんにじゅうろくねん",
+   "romaji": "nisennijūrokunen"
+  },
+  {
+   "n": 2027,
+   "kana": "にせんにじゅうななねん",
+   "romaji": "nisennijūnananen"
+  },
+  {
+   "n": 2029,
+   "kana": "にせんにじゅうきゅうねん",
+   "romaji": "nisennijūkyūnen"
+  }
+ ],
+ "date_sentences": [
+  {
+   "label": "Ask day",
+   "kana": "きょうは なんようびですか。",
+   "romaji": "Kyō wa nan'yōbi desu ka.",
+   "en": "What day is today?"
+  },
+  {
+   "label": "Answer",
+   "kana": "きょうは すいようびです。",
+   "romaji": "Kyō wa suiyōbi desu.",
+   "en": "Today is Wednesday."
+  },
+  {
+   "label": "Ask date",
+   "kana": "きょうは なんがつ なんにちですか。",
+   "romaji": "Kyō wa nangatsu nannichi desu ka.",
+   "en": "What is today’s date?"
+  },
+  {
+   "label": "Answer",
+   "kana": "じゅうにがつ にじゅうごにちです。",
+   "romaji": "Jūnigatsu nijūgonichi desu.",
+   "en": "It is December 25."
+  },
+  {
+   "label": "Ask birthday",
+   "kana": "たんじょうびは いつですか。",
+   "romaji": "Tanjōbi wa itsu desu ka.",
+   "en": "When is your birthday?"
+  },
+  {
+   "label": "Answer",
+   "kana": "さんがつ ふつかです。",
+   "romaji": "Sangatsu futsuka desu.",
+   "en": "It is March 2."
+  },
+  {
+   "label": "Year",
+   "kana": "わたしは にせんいちねんに うまれました。",
+   "romaji": "Watashi wa nisen'ichinen ni umaremashita.",
+   "en": "I was born in 2001."
+  },
+  {
+   "label": "Next week",
+   "kana": "らいしゅうの もくようびです。",
+   "romaji": "Raishū no mokuyōbi desu.",
+   "en": "It is next Thursday."
+  }
+ ],
+ "rel_days": [
+  {
+   "kana": "おととい",
+   "romaji": "ototoi",
+   "en": "the day before yesterday"
+  },
+  {
+   "kana": "きのう",
+   "romaji": "kinō",
+   "en": "yesterday"
+  },
+  {
+   "kana": "きょう",
+   "romaji": "kyō",
+   "en": "today"
+  },
+  {
+   "kana": "あした",
+   "romaji": "ashita",
+   "en": "tomorrow"
+  },
+  {
+   "kana": "あさって",
+   "romaji": "asatte",
+   "en": "the day after tomorrow"
+  },
+  {
+   "kana": "まいにち",
+   "romaji": "mainichi",
+   "en": "every day"
+  }
+ ],
+ "rel_weeks": [
+  {
+   "kana": "せんしゅう",
+   "romaji": "senshū",
+   "en": "last week"
+  },
+  {
+   "kana": "こんしゅう",
+   "romaji": "konshū",
+   "en": "this week"
+  },
+  {
+   "kana": "らいしゅう",
+   "romaji": "raishū",
+   "en": "next week"
+  },
+  {
+   "kana": "まいしゅう",
+   "romaji": "maishū",
+   "en": "every week"
+  },
+  {
+   "kana": "しゅうまつ",
+   "romaji": "shūmatsu",
+   "en": "weekend"
+  },
+  {
+   "kana": "へいじつ",
+   "romaji": "heijitsu",
+   "en": "weekday"
+  }
+ ],
+ "rel_months": [
+  {
+   "kana": "せんげつ",
+   "romaji": "sengetsu",
+   "en": "last month"
+  },
+  {
+   "kana": "こんげつ",
+   "romaji": "kongetsu",
+   "en": "this month"
+  },
+  {
+   "kana": "らいげつ",
+   "romaji": "raigetsu",
+   "en": "next month"
+  },
+  {
+   "kana": "まいつき",
+   "romaji": "maitsuki",
+   "en": "every month"
+  }
+ ],
+ "rel_years": [
+  {
+   "kana": "きょねん",
+   "romaji": "kyonen",
+   "en": "last year"
+  },
+  {
+   "kana": "ことし",
+   "romaji": "kotoshi",
+   "en": "this year"
+  },
+  {
+   "kana": "らいねん",
+   "romaji": "rainen",
+   "en": "next year"
+  },
+  {
+   "kana": "まいとし",
+   "romaji": "maitoshi",
+   "en": "every year"
+  }
+ ],
+ "verbs": [
+  {
+   "masu": "おきます",
+   "romaji": "okimasu",
+   "en": "get up; wake up",
+   "forms": [
+    {
+     "kana": "おきます",
+     "romaji": "okimasu"
+    },
+    {
+     "kana": "おきません",
+     "romaji": "okimasen"
+    },
+    {
+     "kana": "おきました",
+     "romaji": "okimashita"
+    },
+    {
+     "kana": "おきませんでした",
+     "romaji": "okimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "ねます",
+   "romaji": "nemasu",
+   "en": "go to bed; sleep",
+   "forms": [
+    {
+     "kana": "ねます",
+     "romaji": "nemasu"
+    },
+    {
+     "kana": "ねません",
+     "romaji": "nemasen"
+    },
+    {
+     "kana": "ねました",
+     "romaji": "nemashita"
+    },
+    {
+     "kana": "ねませんでした",
+     "romaji": "nemasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "たべます",
+   "romaji": "tabemasu",
+   "en": "eat",
+   "forms": [
+    {
+     "kana": "たべます",
+     "romaji": "tabemasu"
+    },
+    {
+     "kana": "たべません",
+     "romaji": "tabemasen"
+    },
+    {
+     "kana": "たべました",
+     "romaji": "tabemashita"
+    },
+    {
+     "kana": "たべませんでした",
+     "romaji": "tabemasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "のみます",
+   "romaji": "nomimasu",
+   "en": "drink",
+   "forms": [
+    {
+     "kana": "のみます",
+     "romaji": "nomimasu"
+    },
+    {
+     "kana": "のみません",
+     "romaji": "nomimasen"
+    },
+    {
+     "kana": "のみました",
+     "romaji": "nomimashita"
+    },
+    {
+     "kana": "のみませんでした",
+     "romaji": "nomimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "いきます",
+   "romaji": "ikimasu",
+   "en": "go",
+   "forms": [
+    {
+     "kana": "いきます",
+     "romaji": "ikimasu"
+    },
+    {
+     "kana": "いきません",
+     "romaji": "ikimasen"
+    },
+    {
+     "kana": "いきました",
+     "romaji": "ikimashita"
+    },
+    {
+     "kana": "いきませんでした",
+     "romaji": "ikimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "きます",
+   "romaji": "kimasu",
+   "en": "come",
+   "forms": [
+    {
+     "kana": "きます",
+     "romaji": "kimasu"
+    },
+    {
+     "kana": "きません",
+     "romaji": "kimasen"
+    },
+    {
+     "kana": "きました",
+     "romaji": "kimashita"
+    },
+    {
+     "kana": "きませんでした",
+     "romaji": "kimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "かえります",
+   "romaji": "kaerimasu",
+   "en": "return home",
+   "forms": [
+    {
+     "kana": "かえります",
+     "romaji": "kaerimasu"
+    },
+    {
+     "kana": "かえりません",
+     "romaji": "kaerimasen"
+    },
+    {
+     "kana": "かえりました",
+     "romaji": "kaerimashita"
+    },
+    {
+     "kana": "かえりませんでした",
+     "romaji": "kaerimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "でます",
+   "romaji": "demasu",
+   "en": "leave; go out",
+   "forms": [
+    {
+     "kana": "でます",
+     "romaji": "demasu"
+    },
+    {
+     "kana": "でません",
+     "romaji": "demasen"
+    },
+    {
+     "kana": "でました",
+     "romaji": "demashita"
+    },
+    {
+     "kana": "でませんでした",
+     "romaji": "demasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "はたらきます",
+   "romaji": "hatarakimasu",
+   "en": "work",
+   "forms": [
+    {
+     "kana": "はたらきます",
+     "romaji": "hatarakimasu"
+    },
+    {
+     "kana": "はたらきません",
+     "romaji": "hatarakimasen"
+    },
+    {
+     "kana": "はたらきました",
+     "romaji": "hatarakimashita"
+    },
+    {
+     "kana": "はたらきませんでした",
+     "romaji": "hatarakimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "べんきょうします",
+   "romaji": "benkyōshimasu",
+   "en": "study",
+   "forms": [
+    {
+     "kana": "べんきょうします",
+     "romaji": "benkyōshimasu"
+    },
+    {
+     "kana": "べんきょうしません",
+     "romaji": "benkyōshimasen"
+    },
+    {
+     "kana": "べんきょうしました",
+     "romaji": "benkyōshimashita"
+    },
+    {
+     "kana": "べんきょうしませんでした",
+     "romaji": "benkyōshimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "します",
+   "romaji": "shimasu",
+   "en": "do",
+   "forms": [
+    {
+     "kana": "します",
+     "romaji": "shimasu"
+    },
+    {
+     "kana": "しません",
+     "romaji": "shimasen"
+    },
+    {
+     "kana": "しました",
+     "romaji": "shimashita"
+    },
+    {
+     "kana": "しませんでした",
+     "romaji": "shimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "みます",
+   "romaji": "mimasu",
+   "en": "watch; see",
+   "forms": [
+    {
+     "kana": "みます",
+     "romaji": "mimasu"
+    },
+    {
+     "kana": "みません",
+     "romaji": "mimasen"
+    },
+    {
+     "kana": "みました",
+     "romaji": "mimashita"
+    },
+    {
+     "kana": "みませんでした",
+     "romaji": "mimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "ききます",
+   "romaji": "kikimasu",
+   "en": "listen",
+   "forms": [
+    {
+     "kana": "ききます",
+     "romaji": "kikimasu"
+    },
+    {
+     "kana": "ききません",
+     "romaji": "kikimasen"
+    },
+    {
+     "kana": "ききました",
+     "romaji": "kikimashita"
+    },
+    {
+     "kana": "ききませんでした",
+     "romaji": "kikimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "あびます",
+   "romaji": "abimasu",
+   "en": "take (a shower)",
+   "forms": [
+    {
+     "kana": "あびます",
+     "romaji": "abimasu"
+    },
+    {
+     "kana": "あびません",
+     "romaji": "abimasen"
+    },
+    {
+     "kana": "あびました",
+     "romaji": "abimashita"
+    },
+    {
+     "kana": "あびませんでした",
+     "romaji": "abimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "はじまります",
+   "romaji": "hajimarimasu",
+   "en": "begin",
+   "forms": [
+    {
+     "kana": "はじまります",
+     "romaji": "hajimarimasu"
+    },
+    {
+     "kana": "はじまりません",
+     "romaji": "hajimarimasen"
+    },
+    {
+     "kana": "はじまりました",
+     "romaji": "hajimarimashita"
+    },
+    {
+     "kana": "はじまりませんでした",
+     "romaji": "hajimarimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "おわります",
+   "romaji": "owarimasu",
+   "en": "end",
+   "forms": [
+    {
+     "kana": "おわります",
+     "romaji": "owarimasu"
+    },
+    {
+     "kana": "おわりません",
+     "romaji": "owarimasen"
+    },
+    {
+     "kana": "おわりました",
+     "romaji": "owarimashita"
+    },
+    {
+     "kana": "おわりませんでした",
+     "romaji": "owarimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "あいます",
+   "romaji": "aimasu",
+   "en": "meet",
+   "forms": [
+    {
+     "kana": "あいます",
+     "romaji": "aimasu"
+    },
+    {
+     "kana": "あいません",
+     "romaji": "aimasen"
+    },
+    {
+     "kana": "あいました",
+     "romaji": "aimashita"
+    },
+    {
+     "kana": "あいませんでした",
+     "romaji": "aimasendeshita"
+    }
+   ]
+  },
+  {
+   "masu": "やすみます",
+   "romaji": "yasumimasu",
+   "en": "rest; be absent",
+   "forms": [
+    {
+     "kana": "やすみます",
+     "romaji": "yasumimasu"
+    },
+    {
+     "kana": "やすみません",
+     "romaji": "yasumimasen"
+    },
+    {
+     "kana": "やすみました",
+     "romaji": "yasumimashita"
+    },
+    {
+     "kana": "やすみませんでした",
+     "romaji": "yasumimasendeshita"
+    }
+   ]
+  }
+ ],
+ "verb_sentences": [
+  {
+   "label": "Time + verb",
+   "kana": "ろくじはんに おきます。",
+   "romaji": "Rokujihan ni okimasu.",
+   "en": "I get up at 6:30."
+  },
+  {
+   "label": "Object + verb",
+   "kana": "あさごはんを たべます。",
+   "romaji": "Asagohan o tabemasu.",
+   "en": "I eat breakfast."
+  },
+  {
+   "label": "Shower",
+   "kana": "シャワーを あびます。",
+   "romaji": "Shawā o abimasu.",
+   "en": "I take a shower."
+  },
+  {
+   "label": "Destination",
+   "kana": "がっこうへ いきます。",
+   "romaji": "Gakkō e ikimasu.",
+   "en": "I go to school."
+  },
+  {
+   "label": "Return",
+   "kana": "ごじに うちへ かえります。",
+   "romaji": "Goji ni uchi e kaerimasu.",
+   "en": "I go home at five."
+  },
+  {
+   "label": "Negative",
+   "kana": "あしたは がっこうへ いきません。",
+   "romaji": "Ashita wa gakkō e ikimasen.",
+   "en": "I won’t go to school tomorrow."
+  },
+  {
+   "label": "Past",
+   "kana": "きのうは はたらきました。",
+   "romaji": "Kinō wa hatarakimashita.",
+   "en": "I worked yesterday."
+  },
+  {
+   "label": "Past negative",
+   "kana": "きのうは べんきょうしませんでした。",
+   "romaji": "Kinō wa benkyōshimasendeshita.",
+   "en": "I did not study yesterday."
+  }
+ ],
+ "particles": [
+  {
+   "p": "に",
+   "role": "a point in time",
+   "kana": "しちじに おきます。",
+   "romaji": "Shichiji ni okimasu.",
+   "en": "I get up at 7."
+  },
+  {
+   "p": "に / へ",
+   "role": "destination",
+   "kana": "がっこうへ いきます。",
+   "romaji": "Gakkō e ikimasu.",
+   "en": "I go to school."
+  },
+  {
+   "p": "を",
+   "role": "object of the verb",
+   "kana": "テレビを みます。",
+   "romaji": "Terebi o mimasu.",
+   "en": "I watch TV."
+  },
+  {
+   "p": "で",
+   "role": "place where an action happens",
+   "kana": "としょかんで べんきょうします。",
+   "romaji": "Toshokan de benkyōshimasu.",
+   "en": "I study at the library."
+  },
+  {
+   "p": "で",
+   "role": "means or vehicle",
+   "kana": "バスで いきます。",
+   "romaji": "Basu de ikimasu.",
+   "en": "I go by bus."
+  },
+  {
+   "p": "から",
+   "role": "starting from",
+   "kana": "くじから はじまります。",
+   "romaji": "Kuji kara hajimarimasu.",
+   "en": "It begins at nine."
+  },
+  {
+   "p": "まで",
+   "role": "until",
+   "kana": "ごじまで はたらきます。",
+   "romaji": "Goji made hatarakimasu.",
+   "en": "I work until five."
+  },
+  {
+   "p": "と",
+   "role": "together with",
+   "kana": "ともだちと ごはんを たべます。",
+   "romaji": "Tomodachi to gohan o tabemasu.",
+   "en": "I eat with a friend."
+  }
+ ],
+ "freq": [
+  {
+   "kana": "まいにち",
+   "romaji": "mainichi",
+   "en": "every day"
+  },
+  {
+   "kana": "まいあさ",
+   "romaji": "maiasa",
+   "en": "every morning"
+  },
+  {
+   "kana": "まいばん",
+   "romaji": "maiban",
+   "en": "every evening"
+  },
+  {
+   "kana": "いつも",
+   "romaji": "itsumo",
+   "en": "always"
+  },
+  {
+   "kana": "よく",
+   "romaji": "yoku",
+   "en": "often"
+  },
+  {
+   "kana": "ときどき",
+   "romaji": "tokidoki",
+   "en": "sometimes"
+  },
+  {
+   "kana": "たまに",
+   "romaji": "tamani",
+   "en": "once in a while"
+  },
+  {
+   "kana": "あまり",
+   "romaji": "amari",
+   "en": "not often (+ negative)"
+  },
+  {
+   "kana": "ぜんぜん",
+   "romaji": "zenzen",
+   "en": "never (+ negative)"
+  }
+ ],
+ "freq_sentences": [
+  {
+   "kana": "いつも ろくじに おきます。",
+   "romaji": "Itsumo rokuji ni okimasu.",
+   "en": "I always get up at six."
+  },
+  {
+   "kana": "よく ともだちと ごはんを たべます。",
+   "romaji": "Yoku tomodachi to gohan o tabemasu.",
+   "en": "I often eat with friends."
+  },
+  {
+   "kana": "ときどき えいがを みます。",
+   "romaji": "Tokidoki eiga o mimasu.",
+   "en": "I sometimes watch a film."
+  },
+  {
+   "kana": "あまり テレビを みません。",
+   "romaji": "Amari terebi o mimasen.",
+   "en": "I do not watch TV much."
+  },
+  {
+   "kana": "ぜんぜん おさけを のみません。",
+   "romaji": "Zenzen osake o nomimasen.",
+   "en": "I never drink alcohol."
+  }
+ ],
+ "routine": [
+  {
+   "digital": "6:30 am",
+   "time": "ごぜん ろくじはん",
+   "time_r": "gozen rokujihan",
+   "kana": "おきます。",
+   "romaji": "Okimasu."
+  },
+  {
+   "digital": "7:00 am",
+   "time": "ごぜん しちじ",
+   "time_r": "gozen shichiji",
+   "kana": "あさごはんを たべます。",
+   "romaji": "Asagohan o tabemasu."
+  },
+  {
+   "digital": "8:00 am",
+   "time": "ごぜん はちじ",
+   "time_r": "gozen hachiji",
+   "kana": "バスで がっこうへ いきます。",
+   "romaji": "Basu de gakkō e ikimasu."
+  },
+  {
+   "digital": "9:00 am",
+   "time": "ごぜん くじ",
+   "time_r": "gozen kuji",
+   "kana": "じゅぎょうが はじまります。",
+   "romaji": "Jugyō ga hajimarimasu."
+  },
+  {
+   "digital": "12:30 pm",
+   "time": "ごご じゅうにじはん",
+   "time_r": "gogo jūnijihan",
+   "kana": "ひるごはんを たべます。",
+   "romaji": "Hirugohan o tabemasu."
+  },
+  {
+   "digital": "5:00 pm",
+   "time": "ごご ごじ",
+   "time_r": "gogo goji",
+   "kana": "うちへ かえります。",
+   "romaji": "Uchi e kaerimasu."
+  },
+  {
+   "digital": "7:00 pm",
+   "time": "ごご しちじ",
+   "time_r": "gogo shichiji",
+   "kana": "ばんごはんを たべます。",
+   "romaji": "Bangohan o tabemasu."
+  },
+  {
+   "digital": "10:30 pm",
+   "time": "ごご じゅうじはん",
+   "time_r": "gogo jūjihan",
+   "kana": "ねます。",
+   "romaji": "Nemasu."
+  }
+ ],
+ "routine_dialogue": [
+  {
+   "who": "A",
+   "kana": "まいあさ なんじに おきますか。",
+   "romaji": "Maiasa nanji ni okimasu ka.",
+   "en": "What time do you get up every morning?"
+  },
+  {
+   "who": "B",
+   "kana": "ろくじはんに おきます。",
+   "romaji": "Rokujihan ni okimasu.",
+   "en": "At 6:30."
+  },
+  {
+   "who": "A",
+   "kana": "なんじに がっこうへ いきますか。",
+   "romaji": "Nanji ni gakkō e ikimasu ka.",
+   "en": "What time do you go to school?"
+  },
+  {
+   "who": "B",
+   "kana": "はちじに いきます。バスで いきます。",
+   "romaji": "Hachiji ni ikimasu. Basu de ikimasu.",
+   "en": "At 8. I go by bus."
+  },
+  {
+   "who": "A",
+   "kana": "ごごは なにを しますか。",
+   "romaji": "Gogo wa nani o shimasu ka.",
+   "en": "What do you do in the afternoon?"
+  },
+  {
+   "who": "B",
+   "kana": "としょかんで べんきょうします。",
+   "romaji": "Toshokan de benkyōshimasu.",
+   "en": "I study at the library."
+  },
+  {
+   "who": "A",
+   "kana": "なんじに うちへ かえりますか。",
+   "romaji": "Nanji ni uchi e kaerimasu ka.",
+   "en": "What time do you go home?"
+  },
+  {
+   "who": "B",
+   "kana": "ごじごろ かえります。",
+   "romaji": "Goji goro kaerimasu.",
+   "en": "Around five."
+  }
+ ],
+ "invite": [
+  {
+   "label": "Ask plans",
+   "kana": "あしたは なにを しますか。",
+   "romaji": "Ashita wa nani o shimasu ka.",
+   "en": "What are you doing tomorrow?"
+  },
+  {
+   "label": "Ask plans",
+   "kana": "しゅうまつは なにを しますか。",
+   "romaji": "Shūmatsu wa nani o shimasu ka.",
+   "en": "What are you doing at the weekend?"
+  },
+  {
+   "label": "Answer",
+   "kana": "えいがを みます。",
+   "romaji": "Eiga o mimasu.",
+   "en": "I am going to watch a film."
+  },
+  {
+   "label": "Free?",
+   "kana": "どようびは ひまですか。",
+   "romaji": "Doyōbi wa hima desu ka.",
+   "en": "Are you free on Saturday?"
+  },
+  {
+   "label": "Invite",
+   "kana": "いっしょに ごはんを たべませんか。",
+   "romaji": "Issho ni gohan o tabemasen ka.",
+   "en": "Would you like to eat together?"
+  },
+  {
+   "label": "Propose",
+   "kana": "いっしょに いきましょう。",
+   "romaji": "Issho ni ikimashō.",
+   "en": "Let’s go together."
+  },
+  {
+   "label": "Accept",
+   "kana": "いいですね。",
+   "romaji": "Ii desu ne.",
+   "en": "That sounds good."
+  },
+  {
+   "label": "Accept",
+   "kana": "はい、ぜひ。",
+   "romaji": "Hai, zehi.",
+   "en": "Yes, I’d love to."
+  },
+  {
+   "label": "Decline",
+   "kana": "すみません、ちょっと…。",
+   "romaji": "Sumimasen, chotto….",
+   "en": "Sorry, that is a bit difficult…"
+  },
+  {
+   "label": "Decline + reason",
+   "kana": "すみません、どようびは アルバイトが あります。",
+   "romaji": "Sumimasen, doyōbi wa arubaito ga arimasu.",
+   "en": "Sorry, I have a part-time job on Saturday."
+  },
+  {
+   "label": "Alternative",
+   "kana": "にちようびは どうですか。",
+   "romaji": "Nichiyōbi wa dō desu ka.",
+   "en": "How about Sunday?"
+  }
+ ],
+ "schedule": [
+  {
+   "day": "げつようび",
+   "day_r": "getsuyōbi",
+   "kanji": "月曜日",
+   "kana": "がっこう",
+   "romaji": "gakkō"
+  },
+  {
+   "day": "かようび",
+   "day_r": "kayōbi",
+   "kanji": "火曜日",
+   "kana": "アルバイト",
+   "romaji": "arubaito"
+  },
+  {
+   "day": "すいようび",
+   "day_r": "suiyōbi",
+   "kanji": "水曜日",
+   "kana": "にほんごの じゅぎょう",
+   "romaji": "nihongo no jugyō"
+  },
+  {
+   "day": "もくようび",
+   "day_r": "mokuyōbi",
+   "kanji": "木曜日",
+   "kana": "がっこう",
+   "romaji": "gakkō"
+  },
+  {
+   "day": "きんようび",
+   "day_r": "kin'yōbi",
+   "kanji": "金曜日",
+   "kana": "ともだちと ばんごはん",
+   "romaji": "tomodachi to bangohan"
+  },
+  {
+   "day": "どようび",
+   "day_r": "doyōbi",
+   "kanji": "土曜日",
+   "kana": "かいもの",
+   "romaji": "kaimono"
+  },
+  {
+   "day": "にちようび",
+   "day_r": "nichiyōbi",
+   "kanji": "日曜日",
+   "kana": "やすみ",
+   "romaji": "yasumi"
+  }
+ ],
+ "schedule_sentences": [
+  {
+   "kana": "げつようびは がっこうです。",
+   "romaji": "Getsuyōbi wa gakkō desu.",
+   "en": "Monday is school."
+  },
+  {
+   "kana": "かようびは アルバイトが あります。",
+   "romaji": "Kayōbi wa arubaito ga arimasu.",
+   "en": "On Tuesday there is a part-time job."
+  },
+  {
+   "kana": "すいようびは にほんごの じゅぎょうが あります。",
+   "romaji": "Suiyōbi wa Nihongo no jugyō ga arimasu.",
+   "en": "On Wednesday there is Japanese class."
+  },
+  {
+   "kana": "もくようびは なにが ありますか。",
+   "romaji": "Mokuyōbi wa nani ga arimasu ka.",
+   "en": "What is there on Thursday?"
+  },
+  {
+   "kana": "どようびは かいものを します。",
+   "romaji": "Doyōbi wa kaimono o shimasu.",
+   "en": "On Saturday I go shopping."
+  },
+  {
+   "kana": "にちようびは やすみです。",
+   "romaji": "Nichiyōbi wa yasumi desu.",
+   "en": "Sunday is a day off."
+  },
+  {
+   "kana": "きんようびは ともだちと ばんごはんを たべます。",
+   "romaji": "Kin'yōbi wa tomodachi to bangohan o tabemasu.",
+   "en": "On Friday I eat dinner with a friend."
+  }
+ ],
+ "dialogue_yes": [
+  {
+   "who": "A",
+   "kana": "たなかさん、どようびは ひまですか。",
+   "romaji": "Tanaka-san, doyōbi wa hima desu ka.",
+   "en": "Tanaka-san, are you free on Saturday?"
+  },
+  {
+   "who": "B",
+   "kana": "はい、ひまです。",
+   "romaji": "Hai, hima desu.",
+   "en": "Yes, I’m free."
+  },
+  {
+   "who": "A",
+   "kana": "いっしょに えいがを みませんか。",
+   "romaji": "Issho ni eiga o mimasen ka.",
+   "en": "Would you like to see a film together?"
+  },
+  {
+   "who": "B",
+   "kana": "いいですね。なんじからですか。",
+   "romaji": "Ii desu ne. Nanji kara desu ka.",
+   "en": "Sounds good. From what time?"
+  },
+  {
+   "who": "A",
+   "kana": "ごご さんじからです。",
+   "romaji": "Gogo sanji kara desu.",
+   "en": "From 3 p.m."
+  },
+  {
+   "who": "B",
+   "kana": "わかりました。にじはんに えきで あいましょう。",
+   "romaji": "Wakarimashita. Nijihan ni eki de aimashō.",
+   "en": "Understood. Let’s meet at the station at 2:30."
+  },
+  {
+   "who": "A",
+   "kana": "はい、そうしましょう。",
+   "romaji": "Hai, sō shimashō.",
+   "en": "Yes, let’s do that."
+  }
+ ],
+ "dialogue_no": [
+  {
+   "who": "A",
+   "kana": "たなかさん、にちようびは いそがしいですか。",
+   "romaji": "Tanaka-san, nichiyōbi wa isogashii desu ka.",
+   "en": "Tanaka-san, are you busy on Sunday?"
+  },
+  {
+   "who": "B",
+   "kana": "にちようびは ちょっと…。",
+   "romaji": "Nichiyōbi wa chotto….",
+   "en": "Sunday is a bit…"
+  },
+  {
+   "who": "A",
+   "kana": "そうですか。じゃあ、どようびは どうですか。",
+   "romaji": "Sō desu ka. Jā, doyōbi wa dō desu ka.",
+   "en": "I see. Then how about Saturday?"
+  },
+  {
+   "who": "B",
+   "kana": "どようびは ひまです。いっしょに ひるごはんを たべませんか。",
+   "romaji": "Doyōbi wa hima desu. Issho ni hirugohan o tabemasen ka.",
+   "en": "I’m free on Saturday. Shall we eat lunch together?"
+  },
+  {
+   "who": "A",
+   "kana": "はい、ぜひ。",
+   "romaji": "Hai, zehi.",
+   "en": "Yes, gladly."
+  }
+ ]
+}

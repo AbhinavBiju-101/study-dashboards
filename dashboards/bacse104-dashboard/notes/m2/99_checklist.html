@@ -1,0 +1,53 @@
+<h2 id="m2-selftest">Module 2 at a glance &amp; self-test checklist</h2>
+<div class="tw"><table>
+<tr><th>Topic</th><th>The one-line rule</th></tr>
+<tr><td>Pointers</td><td><c>&amp;x</c> is an address, <c>*p</c> is the object it points to; initialise pointers; never dereference NULL.</td></tr>
+<tr><td>Pointer arithmetic</td><td><c>p + n</c> moves <c>n * sizeof(*p)</c> bytes; subtract only pointers into the same array.</td></tr>
+<tr><td>Pointers and arrays</td><td><c>a[i]</c> is <c>*(a + i)</c>; an array name is not a variable; parameters <c>int a[]</c> are pointers.</td></tr>
+<tr><td>Pointers and functions</td><td>Pass addresses to modify; never return the address of a local; use <c>const</c> for read-only.</td></tr>
+<tr><td>Function pointers</td><td><c>int (*fp)(int, int)</c>; assign the bare name; call <c>fp(a, b)</c>; enables callbacks and dispatch tables.</td></tr>
+<tr><td>malloc / calloc</td><td><c>p = malloc(n * sizeof *p)</c>; check NULL; calloc zeroes; every success needs a <c>free</c>.</td></tr>
+<tr><td>realloc / free</td><td>Use a temporary for <c>realloc</c>; set <c>p = NULL</c> after <c>free</c>; no double free, no use after free.</td></tr>
+<tr><td>Structures</td><td>Members of different types; dot operator; assignment copies; padding makes size &ge; sum.</td></tr>
+<tr><td>Array / nested / functions</td><td><c>s[i].m</c>; <c>s.inner.m</c>; by value copies, by pointer modifies.</td></tr>
+<tr><td>Self-referential</td><td>A node holds a pointer to its own type; build lists with <c>malloc</c>; keep the head.</td></tr>
+<tr><td>Bit fields</td><td><c>unsigned x : n</c> holds 0 to 2<sup>n</sup>&minus;1; no address-of; layout is compiler-dependent.</td></tr>
+<tr><td>Pointer to structure</td><td><c>p-&gt;m</c> equals <c>(*p).m</c>.</td></tr>
+<tr><td>Unions</td><td>Members share memory; size = largest member; one valid member at a time; tag it.</td></tr>
+<tr><td>Text files</td><td><c>fopen</c> &rarr; check NULL &rarr; <c>fprintf/fscanf/fgets</c> &rarr; <c>fclose</c>; <c>"w"</c> erases, <c>"a"</c> appends; test read return values, not <c>feof</c>.</td></tr>
+<tr><td>Binary files</td><td><c>fwrite/fread(ptr, size, count, fp)</c> in <c>"rb"/"wb"</c>; returns items transferred.</td></tr>
+<tr><td>Random access</td><td>Record <i>n</i> is at <c>n * sizeof(rec)</c>; <c>fseek</c> + <c>SEEK_SET/CUR/END</c>; <c>ftell</c>, <c>rewind</c>.</td></tr>
+<tr><td>Command line</td><td><c>argc</c> counts the program name; <c>argv[i]</c> are strings; convert and validate.</td></tr>
+</table></div>
+
+<h4>Can you do these without looking anything up?</h4>
+<ul class="checklist">
+<li><label><input type="checkbox"> Draw two boxes showing <c>int x = 42; int *p = &amp;x;</c> and state the values of <c>&amp;x</c>, <c>p</c>, <c>*p</c>.</label></li>
+<li><label><input type="checkbox"> Explain why <c>int *a, b;</c> declares only one pointer.</label></li>
+<li><label><input type="checkbox"> Compute <c>p + 3</c> for <c>int *p</c> at address 1000 and for <c>double *p</c>.</label></li>
+<li><label><input type="checkbox"> Evaluate <c>*p++</c>, <c>(*p)++</c> and <c>*++p</c> on a small array.</label></li>
+<li><label><input type="checkbox"> Prove with notation that <c>a[i]</c>, <c>*(a+i)</c> and <c>p[i]</c> are the same element, and say how an array differs from a pointer.</label></li>
+<li><label><input type="checkbox"> Write <c>strlen</c> using only pointers.</label></li>
+<li><label><input type="checkbox"> Distinguish <c>const int *p</c>, <c>int *const p</c> and <c>const int *const p</c>.</label></li>
+<li><label><input type="checkbox"> Explain why returning the address of a local variable is a bug and give two fixes.</label></li>
+<li><label><input type="checkbox"> Declare a function pointer, an array of function pointers, and a function taking a callback.</label></li>
+<li><label><input type="checkbox"> Write <c>qsort</c>'s comparison function for descending integers.</label></li>
+<li><label><input type="checkbox"> Allocate an array of <i>n</i> ints with <c>malloc</c>, check it, fill it and free it; then do the same with <c>calloc</c>.</label></li>
+<li><label><input type="checkbox"> Allocate a <i>rows</i> &times; <i>cols</i> matrix dynamically and free it correctly.</label></li>
+<li><label><input type="checkbox"> Grow an array with <c>realloc</c> without leaking when <c>realloc</c> fails.</label></li>
+<li><label><input type="checkbox"> Name and fix a leak, a dangling pointer and a double free.</label></li>
+<li><label><input type="checkbox"> Define a structure, initialise it two ways, copy it, and explain why <c>sizeof</c> may exceed the member total.</label></li>
+<li><label><input type="checkbox"> Read <i>n</i> records into an array of structures, find the maximum and sort by a member.</label></li>
+<li><label><input type="checkbox"> Access a member of a nested structure and write the declaration.</label></li>
+<li><label><input type="checkbox"> Pass a structure by value and by pointer; say what each does to the caller's data.</label></li>
+<li><label><input type="checkbox"> Write a node structure and insert at the front, traverse and free a linked list.</label></li>
+<li><label><input type="checkbox"> Declare a bit-field structure and list its restrictions.</label></li>
+<li><label><input type="checkbox"> Convert between <c>p-&gt;m</c> and <c>(*p).m</c>; allocate an array of structures with <c>malloc</c>.</label></li>
+<li><label><input type="checkbox"> State the size of a given union and structure and explain the difference.</label></li>
+<li><label><input type="checkbox"> Build a tagged union (such as the patient record) and read the right member.</label></li>
+<li><label><input type="checkbox"> Choose the right <c>fopen</c> mode (<c>r</c>, <c>w</c>, <c>a</c>, <c>r+</c>, <c>rb</c>, <c>wb</c>) for a task and say what happens to existing data.</label></li>
+<li><label><input type="checkbox"> Read a text file to the end correctly (without the <c>feof</c> bug).</label></li>
+<li><label><input type="checkbox"> Write and read an array of structures with <c>fwrite</c>/<c>fread</c>; explain why the file is not portable.</label></li>
+<li><label><input type="checkbox"> Use <c>fseek</c> to read or update record <i>n</i> and compute the file's record count with <c>ftell</c>.</label></li>
+<li><label><input type="checkbox"> Write <c>main(int argc, char *argv[])</c> that validates its arguments and converts them with <c>strtol</c>.</label></li>
+</ul>

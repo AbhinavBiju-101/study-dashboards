@@ -1,0 +1,81 @@
+<h2 id="m4-mlr">3. Multiple Linear Regression</h2>
+<p>Sales depend on more than one thing. This section uses 12 stores: weekly <b>sales</b> \(y\) (units), <b>advertising</b> spend \(x_1\) (thousands), and number of <b>salespeople</b> \(x_2\).</p>
+<div class="scroll"><table class="t"><tr><th>store</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+<tr><td>\(x_1\)</td><td>3</td><td>5</td><td>4</td><td>8</td><td>6</td><td>10</td><td>7</td><td>12</td><td>9</td><td>11</td><td>14</td><td>13</td></tr>
+<tr><td>\(x_2\)</td><td>3</td><td>3</td><td>4</td><td>6</td><td>2</td><td>4</td><td>5</td><td>6</td><td>5</td><td>5</td><td>8</td><td>7</td></tr>
+<tr><td>\(y\)</td><td>41</td><td>52</td><td>50</td><td>65</td><td>47</td><td>62</td><td>65</td><td>80</td><td>66</td><td>70</td><td>99</td><td>86</td></tr></table></div>
+<p class="meta">Illustrative data made up for teaching (not from any real company).</p>
+
+<h3 id="m4-mlr-mmodel">3.1 Model and estimation</h3>
+<div class="box def"><b class="t">Definition: multiple linear regression</b>
+<p>With \(k\) predictors,
+\[y_i=\beta_0+\beta_1x_{i1}+\dots+\beta_kx_{ik}+\varepsilon_i,\qquad \varepsilon_i\ \text{iid}\ N(0,\sigma^2).\]
+In matrix form, \(\mathbf y=X\boldsymbol\beta+\boldsymbol\varepsilon\), where \(\mathbf y\) is \(n\times1\), \(X\) is the \(n\times(k+1)\) <b>design matrix</b> (a first column of ones, then one column per predictor), and \(\boldsymbol\beta=(\beta_0,\dots,\beta_k)^T\). The assumptions are those of Section 2.1, plus: the predictors are not exact linear combinations of each other.</p></div>
+<div class="box why"><b class="t">Why \(b=(X^TX)^{-1}X^T\mathbf y\)</b>
+<p>Least squares again minimises \(\text{SSE}=(\mathbf y-X\mathbf b)^T(\mathbf y-X\mathbf b)\). Setting the gradient to zero gives the <b>normal equations</b>
+\[X^TX\,\mathbf b=X^T\mathbf y\ \ \Longrightarrow\ \ \mathbf b=(X^TX)^{-1}X^T\mathbf y.\]
+This is the same idea as Section 2.2: \(X^T\mathbf e=\mathbf 0\) says the residuals are uncorrelated with every column (including the column of ones, so \(\sum e_i=0\)). With one predictor the matrix formula collapses to \(b_1=S_{xy}/S_{xx}\). The inverse exists only if the columns of \(X\) are linearly independent, which is why an exactly duplicated predictor breaks the fit (and a nearly duplicated one damages it, Section 4.3). The variance estimate is \(s^2=\text{SSE}/(n-k-1)\), and \(\operatorname{Var}(\mathbf b)=\sigma^2(X^TX)^{-1}\), the matrix version of \(\sigma^2/S_{xx}\).</p></div>
+<div class="box ex"><b class="t">Worked example: fitting the stores model</b>
+<p>Sums: \(n=12\), \(\sum x_1=102\), \(\sum x_2=58\), \(\sum y=783\). The normal equations use
+\[X^TX=\begin{pmatrix}12&102&58\\102&1010&550\\58&550&314\end{pmatrix},\qquad X^T\mathbf y=\begin{pmatrix}783\\7288\\4090\end{pmatrix}.\]
+Solving \(X^TX\,\mathbf b=X^T\mathbf y\) gives
+\[\hat y=20.61+2.479\,x_1+4.877\,x_2.\]
+<b>Independent checks:</b> (1) the residuals are orthogonal to every column of \(X\) (\(X^T\mathbf e\) is zero to eight decimals); (2) the 12 fitted values have squared correlation \(0.9707\) with \(y\), equal to \(R^2\); (3) the trace of the hat matrix \(X(X^TX)^{-1}X^T\) is exactly 3, the number of fitted coefficients; (4) a separate least-squares routine (<code>lstsq</code>) gives the same coefficients.</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p>"A multiple regression is just several simple regressions." It is not: the coefficient of \(x_1\) changes depending on which other predictors are in the model (next subsection). The model is fitted jointly.</p></div>
+
+<h3 id="m4-mlr-mint">3.2 Interpreting the coefficients</h3>
+<div class="box def"><b class="t">Reading a coefficient</b>
+<p>\(\beta_j\) is the change in the <b>average</b> of \(y\) for a one-unit increase in \(x_j\), <b>with all the other predictors in the model held constant</b>. The intercept is the fitted \(y\) when every predictor is 0 (often outside the data).</p></div>
+<div class="box why"><b class="t">Why it differs from the simple slope, and what "held fixed" means</b>
+<p>Regressing \(y\) on \(x_1\) alone, the slope absorbs everything that rises with \(x_1\), including the effect of \(x_2\) when the two are correlated. In the multiple model the coefficient of \(x_1\) is the slope of the plot of <b>\(y\) with \(x_2\)'s influence removed</b> against <b>\(x_1\) with \(x_2\)'s influence removed</b> (Figure 3.2): it compares stores that are alike in salespeople. This is exactly the partial correlation of Section 1.3 turned into a slope.</p></div>
+<figure id="fig-peffect">{% include 'm4/fig/partial_effect.svg' %}
+<figcaption><b>Figure 3.1.</b> Dashed grey: simple regression of sales on advertising (slope 4.42). Solid: the multiple regression's lines drawn at 3, 5 and 7 salespeople. They are parallel, with slope 2.48, and the points are coloured by salespeople count: richer-staffed stores sit higher.</figcaption></figure>
+<figure id="fig-avp">{% include 'm4/fig/added_variable.svg' %}
+<figcaption><b>Figure 3.2.</b> The added-variable (partial regression) plot for advertising. Its fitted slope is exactly the multiple-regression coefficient \(b_1=2.479\).</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: interpretation and a prediction</b>
+<p>\(b_1=2.479\): among stores with the same number of salespeople, \(\$1000\) more advertising goes with about 2.5 more units of weekly sales on average. \(b_2=4.877\): among stores with the same advertising, each extra salesperson goes with about 4.9 more units.</p>
+<p><b>Compare with simple regressions on the same data:</b> sales on advertising alone gives slope \(4.42\) (\(R^2=0.888\)); sales on salespeople alone gives slope \(9.07\) (\(R^2=0.880\)). Each simple slope is about twice the partial one, because each predictor carries along the other's effect.</p>
+<p><b>Prediction</b> at \(x_1=10,\ x_2=5\): \(\hat y=20.61+24.79+24.38=69.78\). With \(h_0=\mathbf x_0^T(X^TX)^{-1}\mathbf x_0=0.116\): 95% CI for the mean \(69.78\pm2.47\), PI for one store \(69.78\pm7.65\) (same formulas as Section 2.4 with \(h_0\) replaced by the matrix form, and \(t_{0.025,9}=2.262\)).</p>
+<p><b>Independent check:</b> the added-variable slope in Figure 3.2, computed by regressing residuals on residuals, is \(2.4791\), identical to \(b_1\) from the joint fit.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; A coefficient has no meaning outside its model: add or remove a predictor and it can change a lot, even flip sign.<br>
+&bull; Coefficients are in different units, so a bigger \(b\) does not mean a more important predictor. (Compare standardised coefficients, or look at \(t\)-values and the drop in fit.)<br>
+&bull; "Holding the others fixed" can be impossible in practice when predictors move together (Section 4.3).</p></div>
+
+<h3 id="m4-mlr-minf">3.3 Overall F-test, t-tests and adjusted R&sup2;</h3>
+<div class="box def"><b class="t">Overall F-test</b>
+<p>\(H_0:\beta_1=\dots=\beta_k=0\) (no predictor helps) against \(H_1\): at least one \(\beta_j\ne0\).
+\[F=\frac{\text{SSR}/k}{\text{SSE}/(n-k-1)}=\frac{\text{MSR}}{\text{MSE}}\sim F_{k,\;n-k-1}\ \text{under }H_0.\]
+<b>Individual tests:</b> \(H_0:\beta_j=0\), \(t=b_j/\text{SE}(b_j)\sim t_{n-k-1}\), tested with the other predictors present. <b>Adjusted \(R^2\):</b>
+\[R^2_{adj}=1-\frac{\text{SSE}/(n-k-1)}{\text{SST}/(n-1)}=1-(1-R^2)\frac{n-1}{n-k-1}.\]</p></div>
+<div class="box why"><b class="t">Why we need adjusted \(R^2\)</b>
+<p>\(R^2=1-\text{SSE}/\text{SST}\) can <b>never decrease</b> when a predictor is added: even a column of pure noise lets the line bend a little toward the data. So \(R^2\) cannot be used to decide whether a new variable earns its place. Adjusted \(R^2\) divides each sum of squares by its degrees of freedom, so adding a variable costs a df; it rises only if the variable reduces SSE by more than a noise column would. The overall \(F\) is the formal test that the model as a whole beats "just use \(\bar y\)", and a single \(t\) is the formal test that one variable adds something given the rest (and \(t^2\) equals the partial \(F\) for adding that variable).</p></div>
+<figure id="fig-adjr2">{% include 'm4/fig/adjr2.svg' %}
+<figcaption><b>Figure 3.3.</b> Starting from the stores model, 0 to 6 columns of pure random noise were added, 3,000 times each. \(R^2\) climbs steadily from 0.971 to 0.990 for nothing; adjusted \(R^2\) stays at about 0.964.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: stores model</b>
+<p>\(\text{SSE}=92.30\), \(\text{SST}=3150.25\), \(\text{SSR}=3057.95\); \(k=2\), \(n-k-1=9\); \(s^2=10.256\), \(s=3.202\).</p>
+<div class="scroll"><table class="t"><tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th></tr>
+<tr><td>Regression</td><td>3057.95</td><td>2</td><td>1528.97</td><td>149.1</td></tr>
+<tr><td>Residual</td><td>92.30</td><td>9</td><td>10.256</td><td></td></tr>
+<tr><td>Total</td><td>3150.25</td><td>11</td><td></td><td></td></tr></table></div>
+<p><b>Overall F:</b> \(149.1\) against \(F_{0.05;2,9}=4.26\); \(p=1.3\times10^{-7}\): reject, the model explains far more than chance. \(R^2=0.9707\), \(R^2_{adj}=1-\dfrac{92.30/9}{3150.25/11}=0.9642\).</p>
+<div class="scroll"><table class="t"><tr><th>term</th><th>estimate</th><th>SE</th><th>t</th><th>p</th><th>95% CI</th></tr>
+<tr><td>intercept</td><td>20.61</td><td>2.827</td><td>7.29</td><td>4.6e-5</td><td></td></tr>
+<tr><td>\(x_1\) advertising</td><td>2.479</td><td>0.470</td><td>5.28</td><td>5.1e-4</td><td>(1.42, 3.54)</td></tr>
+<tr><td>\(x_2\) salespeople</td><td>4.877</td><td>0.968</td><td>5.04</td><td>7.0e-4</td><td>(2.69, 7.07)</td></tr></table></div>
+<p>Both predictors are significant given the other (critical \(t_{0.025,9}=2.262\)).</p>
+<p><b>Independent checks:</b> (1) the partial \(F\) for adding \(x_2\) to a model that already has \(x_1\) is \(25.39\), and \(t_2^2=5.038^2=25.39\); (2) \(R^2\) from the correlations in Section 1.3 is also \(0.9707\); (3) <b>noise column test:</b> adding one fixed arbitrary column (4, 1, 3, 2, 5, 1, 4, 2, 3, 5, 1, 2) raises \(R^2\) from \(0.9707\) to \(0.9715\) but <i>lowers</i> \(R^2_{adj}\) from \(0.9642\) to \(0.9608\), and that column's \(t\) is \(-0.47\): correctly flagged as useless.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; A significant overall \(F\) does not mean every predictor matters; read the individual \(t\)'s.<br>
+&bull; An insignificant \(t\) does <i>not</i> mean the variable is unrelated to \(y\): with correlated predictors each can look unnecessary given the other (Section 4.3). Drop one variable at a time, not several at once.<br>
+&bull; Do not choose a model by the highest \(R^2\): use adjusted \(R^2\) or, better, out-of-sample error (Section 4.4).</p></div>
+<p class="fwd">Next: every number above is only as trustworthy as the assumptions behind it. Section 4 shows how to check them.</p>
+
+<h4>Section 3 summary</h4>
+<div class="scroll"><table class="t"><tr><th>Item</th><th>Formula</th><th>Stores data</th></tr>
+<tr><td>estimates</td><td>\(\mathbf b=(X^TX)^{-1}X^T\mathbf y\)</td><td>20.61, 2.479, 4.877</td></tr>
+<tr><td>\(s^2\)</td><td>\(\text{SSE}/(n-k-1)\)</td><td>10.256</td></tr>
+<tr><td>overall F</td><td>\(\text{MSR}/\text{MSE}\sim F_{k,n-k-1}\)</td><td>149.1 on (2, 9)</td></tr>
+<tr><td>one coefficient</td><td>\(b_j/\text{SE}(b_j)\sim t_{n-k-1}\)</td><td>\(t=5.28,\ 5.04\)</td></tr>
+<tr><td>adjusted \(R^2\)</td><td>\(1-(1-R^2)\frac{n-1}{n-k-1}\)</td><td>0.9642</td></tr></table></div>

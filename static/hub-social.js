@@ -102,7 +102,7 @@
         lab.map(function (ln, j) { return '<text x="' + cx + '" y="' + (ty + 76 + j * 19) + '" font-size="16" font-weight="600" fill="#fff" text-anchor="middle" ' + F + '>' + esc(ln) + '</text>'; }).join('');
       if (i === shown.length - 1) y = ty + 112;
     });
-    var H = Math.max(y + 56, 700);
+    var H = Math.max(y + 150, 860);
     /* left column */
     var lg = [['day', 'DAILY'], ['week', 'WEEKLY'], ['month', 'MONTHLY']].map(function (k, i) {
       var t = T[k[0]] || 0, x = 70 + i * 92;
@@ -114,8 +114,9 @@
       '<rect x="24" y="24" width="' + (W - 48) + '" height="' + (H - 48) + '" rx="30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>' +
       put(I.tier(cls, L.tier, 250), 70, 70) + '<rect x="70" y="334" width="250" height="40" rx="20" fill="#fff" fill-opacity=".18"/><text x="195" y="362" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" ' + F + '>' + esc(L.tierInfo.range.toUpperCase()) + '</text>' +
       '<text x="70" y="418" font-size="14" font-weight="700" fill="#fff" fill-opacity=".7" ' + F + ' letter-spacing="2">LEAGUES</text>' + lg + o +
-      '<g opacity=".6" transform="translate(70 ' + (H - 128) + ')"><rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="none" stroke="#fff" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="14" y="12" width="36" height="7" rx="3.5"/><rect x="14" y="23" width="27" height="7" rx="3.5"/><rect x="14" y="34" width="32" height="7" rx="3.5"/><rect x="14" y="45" width="20" height="7" rx="3.5"/></g></g>' +
-      '<g opacity=".6" fill="#fff" ' + F + ' font-weight="600"><text x="146" y="' + (H - 100) + '" font-size="20">Study with me on</text><text x="146" y="' + (H - 72) + '" font-size="20">Study Dashboards</text></g></svg>';
+      (w.HubChars ? put(w.HubChars.svg(cls, L.tier, 'idle', { size: Math.min(200, (H - 48 - 560) / 1.4), id: 'card' }), 70 + (250 - Math.round(Math.min(200, (H - 48 - 560) / 1.4) * 1.2)) / 2, 556) : '') +
+      '<g opacity=".6" transform="translate(' + (W - 330) + ' ' + (H - 120) + ')"><rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="none" stroke="#fff" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="14" y="12" width="36" height="7" rx="3.5"/><rect x="14" y="23" width="27" height="7" rx="3.5"/><rect x="14" y="34" width="32" height="7" rx="3.5"/><rect x="14" y="45" width="20" height="7" rx="3.5"/></g></g>' +
+      '<g opacity=".6" fill="#fff" ' + F + ' font-weight="600"><text x="' + (W - 330 + 76) + '" y="' + (H - 92) + '" font-size="20">Study with me on</text><text x="' + (W - 330 + 76) + '" y="' + (H - 64) + '" font-size="20">Study Dashboards</text></g></svg>';
   }
   function cardPNG(svg) {
     return new Promise(function (res, rej) {

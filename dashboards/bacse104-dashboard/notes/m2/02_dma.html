@@ -1,0 +1,158 @@
+<h2 id="m2-dma">2. Dynamic memory allocation</h2>
+<p class="lead">So far every array had a size fixed in the source code. But how many records will a user enter? Unknown until the program runs. <b>Dynamic memory allocation</b> lets a program request exactly as much memory as it needs, when it needs it, and give it back afterwards.</p>
+
+<h3 id="m2-dma-alloc">2.1 malloc and calloc</h3>
+<div class="box def">
+<p>The functions are declared in <c>&lt;stdlib.h&gt;</c> and take memory from the <b>heap</b>:</p>
+<ul>
+<li><c>void *malloc(size_t bytes)</c> allocates a block of <c>bytes</c> bytes; contents are <b>uninitialised</b> (garbage).</li>
+<li><c>void *calloc(size_t count, size_t size)</c> allocates <c>count &times; size</c> bytes, all set to <b>zero</b>.</li>
+<li>Both return <b><c>NULL</c> if memory cannot be provided</b>; always check.</li>
+<li>The memory stays yours until you call <c>free(p)</c>.</li>
+</ul>
+<p>The safest idiom: <c>p = malloc(n * sizeof *p);</c>, where <c>sizeof *p</c> is the element size whatever <c>p</c>'s type is.</p>
+</div>
+<figure class="fig"><!--svg:memory_map--><figcaption><b>What to notice:</b> the <b>heap</b> grows upward from the middle, the <b>stack</b> downward. Local variables vanish with their function; heap blocks stay until you free them.</figcaption></figure>
+<div class="tw"><table>
+<tr><th></th><th>Stack (locals)</th><th>Heap (malloc/calloc)</th></tr>
+<tr><td>Size known</td><td>at compile time</td><td>at run time</td></tr>
+<tr><td>Lifetime</td><td>until the function returns</td><td>until <c>free</c> is called</td></tr>
+<tr><td>Managed by</td><td>compiler (automatic)</td><td>the programmer</td></tr>
+<tr><td>Typical limit</td><td>small (about a few MB)</td><td>large (most of RAM)</td></tr>
+</table></div>
+<div class="box ex">
+<p>Read <i>n</i>, allocate exactly <i>n</i> ints, average them. Input: <c>5 10 20 30 40 50</c></p>
+<pre class="code" data-run data-in="5 10 20 30 40 50">
+#include <stdio.h>
+#include <stdlib.h>
+int main(void) {
+    int n;
+    if (scanf("%d", &n) != 1 || n <= 0) return 1;
+    int *a = malloc(n * sizeof *a);           /* room for n ints */
+    if (a == NULL) { printf("out of memory\n"); return 1; }
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    int sum = 0;
+    for (int i = 0; i < n; i++) sum += a[i];
+    printf("n=%d sum=%d avg=%.2f\n", n, sum, (double)sum / n);
+    free(a);                                  /* give it back */
+
+    int *z = calloc(4, sizeof *z);            /* zero-filled */
+    printf("calloc: %d %d %d %d\n", z[0], z[1], z[2], z[3]);
+    free(z);
+    return 0;
+}
+</pre>
+<pre class="out">
+n=5 sum=150 avg=30.00
+calloc: 0 0 0 0
+</pre>
+</div>
+<div class="box ex">
+<p>A matrix whose size is chosen at run time: an array of row pointers, each row allocated separately. Free in the reverse order.</p>
+<pre class="code" data-run>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+int main(void) {
+    int rows = 3, cols = 4;
+    int **m = malloc(rows * sizeof *m);               /* the row pointers */
+    for (int r = 0; r < rows; r++) m[r] = calloc(cols, sizeof **m);
+    for (int r = 0; r < rows; r++)
+        for (int c = 0; c < cols; c++) m[r][c] = r * cols + c;
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) printf("%3d", m[r][c]);
+        printf("\n");
+    }
+    for (int r = 0; r < rows; r++) free(m[r]);        /* rows first ... */
+    free(m);                                          /* ... then the row table */
+
+    const char *src = "dynamic";
+    char *copy = malloc(strlen(src) + 1);             /* +1 for the '\0' */
+    strcpy(copy, src);
+    printf("%s (%zu chars)\n", copy, strlen(copy));
+    free(copy);
+    return 0;
+}
+</pre>
+<pre class="out">
+  0  1  2  3
+  4  5  6  7
+  8  9 10 11
+dynamic (7 chars)
+</pre>
+<p><b>Check:</b> the element <c>m[r][c]</c> works because <c>m[r]</c> is a pointer to a row and <c>[c]</c> indexes it, just like a static 2-D array. Duplicating a string needs <c>strlen + 1</c> bytes so the terminator fits.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>malloc</c> gives zeroed memory."</b> Only <c>calloc</c> does. Reading malloc'd memory before writing to it is reading garbage.</p>
+<p><b>"<c>malloc(n)</c> allocates n ints."</b> It allocates <i>n bytes</i>. Multiply by the element size: <c>malloc(n * sizeof *a)</c>.</p>
+<p><b>"<c>sizeof(a)</c> tells me how big my malloc'd block is."</b> For a pointer it returns the pointer's size (8), not the block's. Keep the count in a variable.</p>
+<p><b>"I must cast the result of malloc."</b> Not in C: <c>void *</c> converts to any pointer type automatically (the cast is required in C++, Module 3).</p>
+</div>
+<p class="fwd">Next: resizing a block, releasing it, and the ways this goes wrong.</p>
+
+<h3 id="m2-dma-realloc">2.2 realloc, free and common errors</h3>
+<div class="box def">
+<ul>
+<li><c>void *realloc(void *p, size_t newsize)</c> changes the size of a block. The old contents are preserved (up to the smaller size). The block may be extended <i>in place</i> or <b>moved</b> to a new address, in which case the old block is freed for you. It returns <c>NULL</c> on failure, and then the old block is <b>still valid</b>.</li>
+<li><c>void free(void *p)</c> returns a block to the heap. <c>free(NULL)</c> does nothing.</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:realloc_diagram--><figcaption><b>What to notice:</b> after a move, any other pointer that still holds the old address is dangling. New cells are uninitialised.</figcaption></figure>
+<div class="box ex">
+<p>Read non-negative numbers until a negative one, growing the array by doubling its capacity. Input: <c>4 8 15 16 23 42 -1</c></p>
+<pre class="code" data-run data-in="4 8 15 16 23 42 -1">
+#include <stdio.h>
+#include <stdlib.h>
+int main(void) {
+    int cap = 2, n = 0, x;
+    int *a = malloc(cap * sizeof *a);
+    if (a == NULL) return 1;
+    while (scanf("%d", &x) == 1 && x >= 0) {
+        if (n == cap) {                               /* full: grow */
+            cap *= 2;
+            int *tmp = realloc(a, cap * sizeof *a);   /* temporary keeps 'a' safe */
+            if (tmp == NULL) { free(a); return 1; }
+            a = tmp;
+        }
+        a[n++] = x;
+    }
+    printf("read %d values, capacity %d\n", n, cap);
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
+    printf("\n");
+    free(a);
+    a = NULL;                                         /* no dangling pointer left */
+    return 0;
+}
+</pre>
+<pre class="out">
+read 6 values, capacity 8
+4 8 15 16 23 42 
+</pre>
+<p><b>Check:</b> capacity goes 2 &rarr; 4 (when the third value arrives) &rarr; 8 (when the fifth arrives). Doubling keeps the number of reallocations small compared with growing by one each time.</p>
+</div>
+<figure class="fig"><!--svg:heap_lifecycle--><figcaption><b>What to notice:</b> every block must be reachable by a pointer until it is freed. Losing the pointer (panel 3) leaks the block; keeping a pointer after the free (not drawn: the dashed block in panel 2) makes it dangle.</figcaption></figure>
+<h4>The five classic heap errors</h4>
+<div class="tw"><table>
+<tr><th>Error</th><th>What happens</th><th>Prevention</th></tr>
+<tr><td><b>Memory leak</b></td><td>block never freed (or pointer overwritten); memory use grows</td><td>one <c>free</c> per successful allocation</td></tr>
+<tr><td><b>Dangling pointer / use after free</b></td><td>reading or writing memory that has been released</td><td>set <c>p = NULL</c> after <c>free(p)</c></td></tr>
+<tr><td><b>Double free</b></td><td><c>free(p)</c> twice: corrupts the heap, often crashes</td><td>NULL after free (<c>free(NULL)</c> is safe)</td></tr>
+<tr><td><b>Buffer overflow</b></td><td>writing past the end of the block</td><td>track sizes; <c>n * sizeof *p</c></td></tr>
+<tr><td><b>Freeing a non-heap pointer</b></td><td><c>free(&amp;x)</c> or freeing the middle of a block: undefined behaviour</td><td>free only the exact pointer malloc returned</td></tr>
+</table></div>
+<pre class="code cx">
+int *p = malloc(10 * sizeof *p);
+p = malloc(20 * sizeof *p);      /* LEAK: the first block is now unreachable            */
+free(p);
+free(p);                         /* DOUBLE FREE: p still holds the old address          */
+int *q = malloc(sizeof *q);
+free(q);
+*q = 5;                          /* USE AFTER FREE: dangling pointer                     */
+</pre>
+<p class="mini">Tools: compile with <c>gcc -fsanitize=address -g</c> or run under <c>valgrind</c> to report leaks, overflows and use-after-free with line numbers. All programs in these notes were checked this way.</p>
+<div class="box mis">
+<p><b>"<c>free(p)</c> sets <c>p</c> to NULL."</b> It does not; <c>p</c> keeps its old value (now invalid). That is why you assign <c>NULL</c> yourself.</p>
+<p><b><c>p = realloc(p, n)</c> is the standard idiom.</b> It is a classic bug: if <c>realloc</c> fails it returns <c>NULL</c> and you have overwritten (leaked) your only pointer. Use a temporary as in the example.</p>
+<p><b>"The OS cleans up, so leaks do not matter."</b> They do for long-running programs and loops. A leak inside a function called a million times can exhaust memory.</p>
+</div>
+<p class="fwd">Next: with pointers and the heap in hand, we can build our own data types. Structures come first.</p>

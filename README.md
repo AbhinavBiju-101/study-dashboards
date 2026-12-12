@@ -138,3 +138,7 @@ Needs the Supabase accounts setup above, plus one more SQL file: run `supabase/s
 - **Chat style:** pick a message colour and a chat background from what you have found (Profile tab).
 - **New titles:** Hundred Flames, Perfectionist, Five Thousand, Omnivore, Inner Circle, Night Owl, Early Bird, Marathon, Comeback, Time Well Spent, Treasure Hunter, Vault Keeper, Dragon's Hoard, Hype Squad, plus five chest-only titles. New titles are announced to friends (activity feed and chat); the SQL file ends with a quiet catch-up so nobody gets a flood on deploy.
 - **Friend moments in chat:** level ups, new titles, streaks, big chest finds and league promotions of a friend appear in your chat with them, with one-tap Cheer and Nudge (`social_moments`, `social_cheer`). They arrive as small system messages and count as unread.
+
+## Class characters
+
+`static/hub-chars.js` draws each class as a front-facing character (`HubChars.svg(cls, tier, pose, {size, flip, skin})`), with poses `idle`, `attack`, `hit`, `win`, `lose`. Every tier adds gear (trims turn gold, capes, bigger weapons, an aura from tier 6). The character stands on the profile card (below the leagues) and in the Profile tab ("Your character": pose buttons and all eight tiers, future ones as silhouettes). It is the base for the duel screen; landscapes and character cosmetics (skin, outfit palettes) plug in through the `opts` argument later.

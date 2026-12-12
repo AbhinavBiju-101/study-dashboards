@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Module {{ m.n }} – not built yet{% endblock %}
+{% block content %}
+<header class="hero"><div class="wrap"><h1>Module {{ m.n }}: {{ m.title }}</h1><p>{{ m.hours }} lecture hours</p></div></header>
+<main class="wrap">
+  <section class="card pending" style="border-top-color:{{ m.color }}">
+    <h2>Not built yet</h2>
+    <p class="syl"><b>Syllabus:</b> {{ m.syllabus }}</p>
+    <p>Notes for this module have not been written. Send your lesson notes, or ask for it next, and it will follow the same layout as Module 1.</p>
+    <p><a class="btn" style="text-decoration:none" href="{{ url_for('index') }}">← Dashboard</a></p>
+  </section>
+</main>
+{% endblock %}

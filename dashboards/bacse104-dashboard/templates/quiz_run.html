@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Quiz | {{ course.code }}{% endblock %}
+{% block content %}
+<main class="wrap">
+ <div id="runbox">
+  <div class="toolbar"><b id="prog"></b><span class="sp" style="flex:1"></span><span id="timer" class="badge">0:00</span></div>
+  <div class="qgrid">
+   <div class="qbox">
+    <div id="qmeta" style="font-size:.8rem;color:var(--mute)"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <div class="toolbar">
+      <button id="prev">&larr; Previous</button><button id="next">Next &rarr;</button>
+      <button id="clear">Clear answer</button><button id="flag">&#9873; Flag for review</button>
+    </div>
+   </div>
+   <div class="qbox"><b>Questions</b><div class="palette" id="pal"></div>
+     <p style="font-size:.8rem;color:var(--mute)">green = answered &middot; gold edge = flagged</p>
+     <button class="primary" id="submit">Submit quiz</button></div>
+  </div>
+ </div>
+ <div id="results" hidden></div>
+</main>
+<script>window.QUIZ={{ {"questions": questions, "back": back}|tojson }}; window.META={{ meta|tojson }}; window.SETUP_URL={{ url_for('quiz_setup')|tojson }};</script>
+<script src="{{ url_for('static', filename='quiz.js') }}"></script>
+{% endblock %}
