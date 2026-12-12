@@ -25,3 +25,12 @@ Quiz (round 4): /quiz (setup) and /quiz/start. 1,274 MCQs (Set 1: 625, Set 2: 64
 Setup lets you pick whole modules or individual subtopics, Set 1 / Set 2, Bloom's levels and the number of questions; options are reshuffled every attempt.
 The run page (adapted from the EVS quiz) has a question palette, flagging, timer, optional backtracking and a results breakdown by module, subtopic and Bloom's level.
 Source banks: /mnt/user-data/outputs/BACSE103_MCQ_Question_Bank_Set1.* and _Set2.md. To add a Set 3, add questions to data/quiz_bank.json with "set": 3 and add a Set 3 checkbox in templates/quiz_setup.html.
+
+Verification log (final round)
+- Facts checked against sources: Boole 1847/1854, De Morgan 1847, Jevons (inclusive or), Peirce 1886, Shannon 1937 (published 1938), Shestakov, transistor 1947, Kilby 1958 / Noyce 1959, Intel 4004 1971, Moore 1965, Karnaugh 1953 / Veitch 1952,
+  Leibniz 1703, EDVAC report 1945, Spectre/Meltdown Jan 2018, Rowhammer 2014, RISC-V (Berkeley 2010, RISC-V International), ARM cores vs versions, LEGv8 formats/opcodes, ARM PC+8/+4, latency table (orders of magnitude).
+  ENIAC wording corrected to "completed 1945" (public use 1946).
+- All worked-example numbers recomputed by code; 105 SVGs parse as valid XML; every page loads with no console errors; all in-page anchors resolve.
+- Quiz bank: 1,274 questions (Set 1: 625, Set 2: 649), every answer read against the notes; one wrong question fixed; 5 Set 2 questions that repeated Set 1 facts replaced;
+  ~590 questions had the right answer noticeably longer than the wrong ones, so their wrong options were rewritten (right answer is now the longest option ~37% of the time, was 82%).
+- Browser tests: full quiz run (answer all, submit, results by module/topic/level) passes; no horizontal overflow at 375, 768 and 1280 px.

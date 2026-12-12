@@ -468,3 +468,11 @@
 .box.try{border-color:var(--slate);background:var(--slate-bg)}.box svg{max-width:420px;display:block;margin:10px auto}.box .label{display:block}
 .box.def .label,.box.why .label,.box.ex .label,.box.mis .label{text-transform:uppercase}
 figure svg{max-width:640px;margin:0 auto}
+
+/* small screens: wide tables scroll inside their own box instead of widening the page */
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{max-width:100%;overflow-x:auto}
+figure{max-width:100%;overflow-x:auto}
+svg{max-width:100%;height:auto}
+.box{overflow-wrap:anywhere}
+td,th{overflow-wrap:normal;word-break:normal}
