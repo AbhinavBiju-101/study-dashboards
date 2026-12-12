@@ -1,7 +1,7 @@
 /* Mixed cross-subject quiz: setup -> run -> results, all in the page.  Results go to HubStore. */
 (function () {
   'use strict';
-  var H = Hub, esc = H.esc, app = document.getElementById('app');
+  var H = Hub, esc = H.esc, app = document.getElementById('app'), DUEL = window.HUB_DUEL || null;   /* duel mode: same picker, but it hands the chosen questions to the duel page */
   var LV = ['Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate', 'Create'], LETTERS = 'ABCDEFGH';
 
   var BANK, SECS = {}, CELL = {}, SUBJ_TOTAL = {}, LEVELS = [];
@@ -55,11 +55,11 @@
     stopRun();
     var weakN = HubStore.weakSections(HubStore.summarize()).length;
     app.innerHTML =
-      '<div class="page-head"><p class="eyebrow">Mixed quiz</p><h1>Build your quiz.</h1><p class="lede">Tick any mix of subjects and topics. Options are reshuffled every attempt, and results land on your Progress page.</p></div>' +
+      (DUEL ? '<div class="page-head"><p class="eyebrow">Duel</p><h1>Pick what you fight over.</h1><p class="lede">Choose subjects, topics and levels like in a mixed quiz. Number of questions is the maximum for the duel. In the next step you invite your opponent and set the arena and timers.</p></div>' : '<div class="page-head"><p class="eyebrow">Mixed quiz</p><h1>Build your quiz.</h1><p class="lede">Tick any mix of subjects and topics. Options are reshuffled every attempt, and results land on your Progress page.</p></div>') +
       (notice ? '<div class="card" style="border-color:#e9d7a6;background:#fffaeb;margin-bottom:16px">' + esc(notice) + '</div>' : '') +
       '<div class="quiz-layout"><section class="picker" aria-label="Choose topics">' +
         '<div class="preset-row"><button class="chip" data-act="quick">⚡ Quick 10 from everything</button>' +
-        '<button class="chip" data-act="weak"' + (weakN ? '' : ' disabled style="opacity:.5;cursor:not-allowed"') + '>🎯 Weak areas' + (weakN ? ' (' + weakN + ')' : '') + '</button>' +
+        (DUEL ? '' : '<button class="chip" data-act="weak"' + (weakN ? '' : ' disabled style="opacity:.5;cursor:not-allowed"') + '>🎯 Weak areas' + (weakN ? ' (' + weakN + ')' : '') + '</button>') +
         '<button class="chip" data-act="all">Select everything</button><button class="chip" data-act="none">Clear</button></div>' +
         BANK.subjects.map(subjectHtml).join('') +
       '</section>' +
@@ -69,11 +69,10 @@
           '<div class="chips" style="margin-top:8px">' + [10, 20, 30, 50].map(function (n) { return '<button class="chip" data-n="' + n + '">' + n + '</button>'; }).join('') + '<button class="chip" data-n="all">All</button></div></div>' +
         '<div class="field"><span class="lbl">Bloom\'s levels</span><div class="chips" id="lvls">' + LEVELS.map(function (l) { return '<button class="chip" data-l="' + esc(l) + '" aria-pressed="' + !!lvlOn[l] + '">' + esc(l) + '</button>'; }).join('') + '</div></div>' +
         '<label class="toggle"><input type="checkbox" id="bal"' + (opts.balance ? ' checked' : '') + '><span>Balance across subjects<small>Take a similar number from each ticked subject instead of fully random.</small></span></label>' +
-        '<label class="toggle"><input type="checkbox" id="back"' + (opts.back ? ' checked' : '') + '><span>Allow going back<small>Turn off to lock questions once you move on.</small></span></label>' +
-        '<div id="hm-slot"></div>' +
-        '<button class="btn primary" id="go" style="width:100%;justify-content:center;margin-top:6px">Start quiz →</button>' +
+        (DUEL ? '' : '<label class="toggle"><input type="checkbox" id="back"' + (opts.back ? ' checked' : '') + '><span>Allow going back<small>Turn off to lock questions once you move on.</small></span></label><div id="hm-slot"></div>') +
+        '<button class="btn primary" id="go" style="width:100%;justify-content:center;margin-top:6px">' + (DUEL ? 'Create duel →' : 'Start quiz →') + '</button>' +
       '</aside></div>';
-    if (window.HubMarking) HubMarking.panel(document.getElementById('hm-slot'));
+    if (window.HubMarking && !DUEL) HubMarking.panel(document.getElementById('hm-slot'));
     notice = '';
     sync();
   }
@@ -150,10 +149,16 @@
       while (chosen.length < count) { var took = false; keys.forEach(function (k) { if (chosen.length < count && by[k].length) { chosen.push(by[k].pop()); took = true; } }); if (!took) break; }
       shuffle(chosen);
     } else chosen = shuffle(pool.slice()).slice(0, count);
+    if (DUEL) chosen = chosen.slice(0, 60);
     var Q = chosen.map(function (src) {
       var order = shuffle(src.o.map(function (_, i) { return i; }));
       return { src: src, s: src.s, c: src.c, l: src.l, q: src.q, o: order.map(function (i) { return src.o[i]; }), a: order.indexOf(src.a), ans: null, flag: false, t: 0 };
     });
+    if (DUEL) {
+      if (Q.length < 3) { notice = 'A duel needs at least 3 questions. Tick more topics.'; return setup(); }
+      app.querySelector('#go') && (app.querySelector('#go').disabled = true);
+      return DUEL.onPicked(Q.map(function (q) { return { q: q.q, o: q.o, a: q.a, s: q.s, c: SECS[q.c] ? SECS[q.c].label : '', l: q.l }; }), function (msg) { notice = msg; setup(); });
+    }
     run = { Q: Q, i: 0, t0: Date.now(), ts: Date.now(), done: false, back: retry ? opts.back : opts.back };
     history.replaceState(null, '', '/quiz');
     drawRun();

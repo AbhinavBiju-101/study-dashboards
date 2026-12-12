@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Duel · Study Dashboards{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='duel.css') }}">
+<div class="wrap">
+  <div class="duel-top card" id="duel-top" hidden></div>
+  <div id="app" aria-live="polite"><div class="page-head"><p class="eyebrow">Duel</p><h1>Loading questions…</h1></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+window.HUB_DUEL = { onPicked: function (list, fail) {
+  var S = window.HubSocial;
+  S.rpc('duel_create', { p_settings: { landscape: 'meadow', q_time: 20, total_time: 300, hp: 100 }, p_questions: list }).then(function (r) { location.href = '/duel/' + r.code; }, function (e) { fail(S.friendly(e)); });
+} };
+(function () {
+  var S = window.HubSocial, top = document.getElementById('duel-top');
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function show(cur) {
+    top.hidden = false;
+    top.innerHTML = '<div class="duel-join"><div><b>Have an invite code?</b><div class="muted small">Paste the code or the whole link.</div></div><form id="jf"><input id="jc" placeholder="e.g. 3F9A12BC" maxlength="80" aria-label="Duel code"><button class="btn primary" type="submit">Join</button></form></div>' +
+      (cur ? '<div class="duel-resume">⚔️ You are in a duel (' + (cur.status === 'active' ? 'running' : 'waiting in the lobby') + '). <a class="btn" href="/duel/' + esc(cur.code) + '">Go back to it</a></div>' : '');
+    document.getElementById('jf').onsubmit = function (e) { e.preventDefault(); var v = document.getElementById('jc').value.trim(); var m = v.match(/([0-9A-Fa-f]{8})\/?$/); if (m) location.href = '/duel/' + m[1].toUpperCase(); };
+  }
+  function boot() { if (!S) return; S.rpc('duel_current').then(show, function () { show(null); }); }
+  if (window.HubAuth) HubAuth.on(function (s) { if (s.user && !top.dataset.on) { top.dataset.on = 1; boot(); } });
+})();
+</script>
+<script src="{{ url_for('static', filename='quiz-mixed.js') }}"></script>
+{% endblock %}

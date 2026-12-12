@@ -892,13 +892,297 @@ begin
   return 'deleted';
 end $$;
 
+-- ---------------------------------------------------------------------------------------------------------------
+-- duels: two players, the same questions at the same moment. First CORRECT answer wins the question:
+--   attack question -> the winner strikes the opponent (20), heal question -> the winner restores their own HP (15).
+--   5% crit chance on every successful action (double). A wrong answer locks you out of that question.
+--   Ends when someone reaches 0 HP, or when the shared timer / the questions run out (higher HP wins, equal HP = draw).
+--   The correct answers live only in duel_questions, which no client can read; the database decides who was first.
+-- ---------------------------------------------------------------------------------------------------------------
+create table if not exists public.duels (
+  id           uuid primary key default gen_random_uuid(),
+  code         text not null unique,
+  host         uuid not null references auth.users(id) on delete cascade,
+  guest        uuid references auth.users(id) on delete set null,
+  status       text not null default 'lobby' check (status in ('lobby', 'active', 'done', 'cancelled')),
+  settings     jsonb not null,
+  hp_host      int not null,
+  hp_guest     int not null,
+  cur          int not null default 0,
+  q_started_at timestamptz,
+  started_at   timestamptz,
+  ended_at     timestamptz,
+  winner       uuid,
+  result       text,
+  created_at   timestamptz not null default now()
+);
+create table if not exists public.duel_questions (
+  duel_id uuid not null references public.duels(id) on delete cascade,
+  idx     int not null,
+  kind    text not null check (kind in ('attack', 'heal')),
+  body    jsonb not null,
+  answer  int not null,
+  wrong   uuid[] not null default '{}',
+  done    boolean not null default false,
+  primary key (duel_id, idx)
+);
+create table if not exists public.duel_events (
+  id      bigint generated always as identity primary key,
+  duel_id uuid not null references public.duels(id) on delete cascade,
+  idx     int not null,
+  kind    text not null,                 -- strike | heal | miss
+  actor   uuid,
+  amount  int not null default 0,
+  crit    boolean not null default false,
+  hp_host int not null,
+  hp_guest int not null,
+  ans     int,
+  at      timestamptz not null default now()
+);
+create index if not exists duel_events_duel on public.duel_events (duel_id, id);
+alter table public.duels          enable row level security;
+alter table public.duel_questions enable row level security;
+alter table public.duel_events    enable row level security;
+revoke all on public.duels, public.duel_questions, public.duel_events from anon, authenticated;
+
+create or replace function public.duel_clean(p_set jsonb) returns jsonb language plpgsql immutable as $$
+declare ls text := coalesce(p_set ->> 'landscape', 'meadow'); qt int := coalesce((p_set ->> 'q_time')::int, 20); tt int := coalesce((p_set ->> 'total_time')::int, 300); hp int := coalesce((p_set ->> 'hp')::int, 100);
+begin
+  if ls not in ('meadow', 'desert', 'night', 'snow', 'volcano') then raise exception 'bad_settings'; end if;
+  if qt not between 8 and 90 or tt not between 60 and 3600 or hp not in (60, 100, 150) then raise exception 'bad_settings'; end if;
+  return jsonb_build_object('landscape', ls, 'q_time', qt, 'total_time', tt, 'hp', hp);
+end $$;
+
+create or replace function public.duel_player(p_user uuid) returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
+  select jsonb_build_object('username', username, 'display_name', display_name, 'avatar', avatar, 'cls', cls, 'level', level_of(xp), 'tier', least(7, (level_of(xp) - 1) / 5), 'title_key', title_key, 'card_pattern', card_pattern)
+    from profiles where user_id = p_user $$;
+
+create or replace function public.duel_create(p_settings jsonb, p_questions jsonb) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); st jsonb; n int; i int; q jsonb; o jsonb; d duels%rowtype; cd text; kd text;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
+  st := duel_clean(coalesce(p_settings, '{}'::jsonb));
+  if jsonb_typeof(p_questions) <> 'array' then raise exception 'bad_questions'; end if;
+  n := jsonb_array_length(p_questions); if n not between 3 and 60 then raise exception 'bad_questions'; end if;
+  for i in 0 .. n - 1 loop
+    q := p_questions -> i; o := q -> 'o';
+    if jsonb_typeof(o) <> 'array' or jsonb_array_length(o) not between 2 and 6 or char_length(coalesce(q ->> 'q', '')) not between 1 and 800 or (q ->> 'a') !~ '^[0-9]+$' or (q ->> 'a')::int >= jsonb_array_length(o) then raise exception 'bad_questions'; end if;
+    if exists (select 1 from jsonb_array_elements(o) e where jsonb_typeof(e) <> 'string' or char_length(e #>> '{}') > 400) then raise exception 'bad_questions'; end if;
+  end loop;
+  update duels set status = 'cancelled' where host = me and status = 'lobby';     -- one open lobby at a time
+  loop
+    cd := upper(substr(md5(random()::text || clock_timestamp()::text), 1, 8));
+    begin
+      insert into duels (code, host, settings, hp_host, hp_guest) values (cd, me, st, (st ->> 'hp')::int, (st ->> 'hp')::int) returning * into d; exit;
+    exception when unique_violation then null; end;
+  end loop;
+  for i in 0 .. n - 1 loop
+    q := p_questions -> i; kd := case when i > 0 and random() < 0.25 then 'heal' else 'attack' end;
+    insert into duel_questions (duel_id, idx, kind, body, answer) values (d.id, i, kd,
+      jsonb_build_object('q', left(q ->> 'q', 800), 'o', q -> 'o', 's', left(coalesce(q ->> 's', ''), 40), 'c', left(coalesce(q ->> 'c', ''), 80), 'l', left(coalesce(q ->> 'l', ''), 30)), (q ->> 'a')::int);
+  end loop;
+  return jsonb_build_object('id', d.id, 'code', d.code);
+end $$;
+
+create or replace function public.duel_join(p_code text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); d duels%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
+  select * into d from duels where code = upper(trim(coalesce(p_code, ''))) for update;
+  if not found or d.status in ('cancelled') then raise exception 'duel_not_found'; end if;
+  if d.host = me or d.guest = me then return jsonb_build_object('id', d.id, 'code', d.code); end if;
+  if d.status <> 'lobby' or d.guest is not null then raise exception 'duel_full'; end if;
+  update duels set guest = me where id = d.id;
+  return jsonb_build_object('id', d.id, 'code', d.code);
+end $$;
+
+create or replace function public.duel_set(p_id uuid, p_settings jsonb) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); d duels%rowtype; st jsonb;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into d from duels where id = p_id for update;
+  if not found or d.host <> me then raise exception 'duel_not_found'; end if;
+  if d.status <> 'lobby' then raise exception 'duel_started'; end if;
+  st := duel_clean(coalesce(p_settings, '{}'::jsonb));
+  update duels set settings = st, hp_host = (st ->> 'hp')::int, hp_guest = (st ->> 'hp')::int where id = d.id;
+  return st;
+end $$;
+
+create or replace function public.duel_start(p_id uuid) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); d duels%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into d from duels where id = p_id for update;
+  if not found or d.host <> me then raise exception 'duel_not_found'; end if;
+  if d.status <> 'lobby' or d.guest is null then raise exception 'duel_not_ready'; end if;
+  update duels set status = 'active', cur = 0, q_started_at = now() + interval '4 seconds', started_at = now() + interval '4 seconds' where id = d.id;
+end $$;
+
+-- ends a duel: decides the winner (or draw), pays a little XP (max 5 duels a day, none for forfeits), tells friends about wins
+create or replace function public.duel_finish(p_id uuid, p_result text, p_forced uuid default null) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare d duels%rowtype; w uuid; l uuid; u uuid; xpv int; acts int; tzm int; dday date;
+begin
+  select * into d from duels where id = p_id for update; if not found or d.status <> 'active' then return; end if;
+  if p_forced is not null then w := p_forced;
+  elsif d.hp_host <= 0 and d.hp_guest <= 0 then w := null;
+  elsif d.hp_host <= 0 then w := d.guest;
+  elsif d.hp_guest <= 0 then w := d.host;
+  elsif d.hp_host > d.hp_guest then w := d.host;
+  elsif d.hp_guest > d.hp_host then w := d.guest;
+  else w := null; end if;
+  update duels set status = 'done', winner = w, result = p_result, ended_at = now() where id = d.id;
+  select count(*) into acts from duel_events where duel_id = d.id and kind in ('strike', 'heal');
+  if p_result <> 'forfeit' and acts >= 2 then
+    foreach u in array array[d.host, d.guest] loop
+      continue when u is null;
+      xpv := case when w is null then 25 when w = u then 40 else 15 end;
+      select tz_min into tzm from profiles where user_id = u; dday := local_today(coalesce(tzm, 0));
+      if (select count(*) from xp_events x where x.user_id = u and x.kind = 'duel' and x.day = dday) < 5 then
+        insert into xp_events (user_id, attempt_id, ts, day, kind, xp) values (u, 'duel:' || d.id, now(), dday, 'duel', xpv) on conflict do nothing;
+        update profiles set xp = xp + xpv where user_id = u;
+      end if;
+    end loop;
+  end if;
+  if w is not null then
+    l := case when w = d.host then d.guest else d.host end;
+    insert into activity (user_id, kind, data) select w, 'duel', jsonb_build_object('vs', (select display_name from profiles where user_id = l), 'won', true)
+      where (select share_activity from profiles where user_id = w) <> 'off';
+  end if;
+end $$;
+
+-- moves a running duel forward: question timeouts, the shared timer, running out of questions
+create or replace function public.duel_advance(p_id uuid) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare d duels%rowtype; q duel_questions%rowtype; qt int; tt int; dl timestamptz; guard int := 0;
+begin
+  select * into d from duels where id = p_id for update; if not found or d.status <> 'active' then return; end if;
+  qt := (d.settings ->> 'q_time')::int; tt := (d.settings ->> 'total_time')::int;
+  loop
+    guard := guard + 1; exit when guard > 90;
+    if now() >= d.started_at + make_interval(secs => tt) then perform duel_finish(d.id, 'time'); return; end if;
+    select * into q from duel_questions where duel_id = d.id and idx = d.cur;
+    if q.idx is null then perform duel_finish(d.id, 'questions'); return; end if;
+    dl := d.q_started_at + make_interval(secs => qt);
+    if now() < dl then return; end if;
+    update duel_questions set done = true where duel_id = d.id and idx = d.cur;
+    insert into duel_events (duel_id, idx, kind, hp_host, hp_guest, ans) values (d.id, d.cur, 'miss', d.hp_host, d.hp_guest, q.answer);
+    update duels set cur = cur + 1, q_started_at = dl + interval '2.5 seconds' where id = d.id returning * into d;
+  end loop;
+end $$;
+
+create or replace function public.duel_answer(p_id uuid, p_idx int, p_choice int) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); d duels%rowtype; q duel_questions%rowtype; qt int; crit boolean; amt int; mx int; nq int; host_side boolean; tgt int;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  perform duel_advance(p_id);
+  select * into d from duels where id = p_id for update;
+  if not found or me not in (d.host, coalesce(d.guest, d.host)) then raise exception 'duel_not_found'; end if;
+  if d.status <> 'active' then return jsonb_build_object('accepted', false, 'why', 'over'); end if;
+  qt := (d.settings ->> 'q_time')::int; mx := (d.settings ->> 'hp')::int; host_side := (me = d.host);
+  select * into q from duel_questions where duel_id = d.id and idx = d.cur;
+  if q.idx is null or p_idx <> d.cur or q.done or now() < d.q_started_at or now() >= d.q_started_at + make_interval(secs => qt) or me = any (q.wrong) then
+    return jsonb_build_object('accepted', false, 'why', 'late');
+  end if;
+  if p_choice is distinct from q.answer then
+    update duel_questions set wrong = array_append(wrong, me) where duel_id = d.id and idx = d.cur;
+    if cardinality(q.wrong) + 1 >= 2 then          -- both missed it
+      update duel_questions set done = true where duel_id = d.id and idx = d.cur;
+      insert into duel_events (duel_id, idx, kind, hp_host, hp_guest, ans) values (d.id, d.cur, 'miss', d.hp_host, d.hp_guest, q.answer);
+      update duels set cur = cur + 1, q_started_at = now() + interval '2.5 seconds' where id = d.id;
+      perform duel_advance(d.id);
+    end if;
+    return jsonb_build_object('accepted', true, 'correct', false);
+  end if;
+  crit := random() < 0.05;
+  update duel_questions set done = true where duel_id = d.id and idx = d.cur;
+  if q.kind = 'attack' then
+    amt := 20 * (case when crit then 2 else 1 end);
+    if host_side then update duels set hp_guest = greatest(0, hp_guest - amt) where id = d.id; else update duels set hp_host = greatest(0, hp_host - amt) where id = d.id; end if;
+  else
+    amt := 15 * (case when crit then 2 else 1 end);
+    if host_side then update duels set hp_host = least(mx, hp_host + amt) where id = d.id; else update duels set hp_guest = least(mx, hp_guest + amt) where id = d.id; end if;
+  end if;
+  select * into d from duels where id = d.id;
+  insert into duel_events (duel_id, idx, kind, actor, amount, crit, hp_host, hp_guest, ans) values (d.id, d.cur, case when q.kind = 'attack' then 'strike' else 'heal' end, me, amt, crit, d.hp_host, d.hp_guest, q.answer);
+  if d.hp_host <= 0 or d.hp_guest <= 0 then perform duel_finish(d.id, 'ko');
+  else
+    update duels set cur = cur + 1, q_started_at = now() + interval '2.5 seconds' where id = d.id;
+    perform duel_advance(d.id);
+  end if;
+  return jsonb_build_object('accepted', true, 'correct', true, 'amount', amt, 'crit', crit);
+end $$;
+
+create or replace function public.duel_leave(p_id uuid) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); d duels%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into d from duels where id = p_id for update;
+  if not found or me not in (d.host, coalesce(d.guest, d.host)) then raise exception 'duel_not_found'; end if;
+  if d.status = 'lobby' then
+    if d.host = me then update duels set status = 'cancelled' where id = d.id; else update duels set guest = null where id = d.id; end if;
+  elsif d.status = 'active' then
+    perform duel_finish(d.id, 'forfeit', case when me = d.host then d.guest else d.host end);
+  end if;
+end $$;
+
+create or replace function public.duel_state(p_id uuid, p_after bigint default 0) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); d duels%rowtype; q duel_questions%rowtype; qt int; tt int; nq int; qj jsonb := null; side text; ev jsonb; starts numeric; left_ms numeric; tl numeric := null;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  perform duel_advance(p_id);
+  select * into d from duels where id = p_id;
+  if not found or me not in (d.host, coalesce(d.guest, d.host)) then raise exception 'duel_not_found'; end if;
+  side := case when me = d.host then 'host' else 'guest' end;
+  qt := (d.settings ->> 'q_time')::int; tt := (d.settings ->> 'total_time')::int;
+  select count(*) into nq from duel_questions where duel_id = d.id;
+  if d.status = 'active' then
+    select * into q from duel_questions where duel_id = d.id and idx = d.cur;
+    if q.idx is not null then
+      starts := extract(epoch from (d.q_started_at - now())) * 1000; left_ms := extract(epoch from (d.q_started_at + make_interval(secs => qt) - now())) * 1000;
+      qj := jsonb_build_object('idx', q.idx, 'kind', q.kind, 'starts_in', greatest(0, round(starts)), 'left', greatest(0, round(left_ms)),
+        'text', case when starts <= 0 then q.body ->> 'q' else null end, 'options', case when starts <= 0 then q.body -> 'o' else null end,
+        'subject', case when starts <= 0 then q.body ->> 's' else null end, 'section', case when starts <= 0 then q.body ->> 'c' else null end, 'level', case when starts <= 0 then q.body ->> 'l' else null end,
+        'locked', me = any (q.wrong), 'other_locked', exists (select 1 from unnest(q.wrong) w where w <> me));
+    end if;
+    tl := greatest(0, round(extract(epoch from (d.started_at + make_interval(secs => tt) - now())) * 1000));
+  end if;
+  select coalesce(jsonb_agg(jsonb_build_object('id', e.id, 'idx', e.idx, 'kind', e.kind, 'side', case when e.actor is null then null when e.actor = d.host then 'host' else 'guest' end, 'amount', e.amount, 'crit', e.crit,
+      'hp_host', e.hp_host, 'hp_guest', e.hp_guest, 'ans', e.ans, 'qkind', (select kind from duel_questions x where x.duel_id = e.duel_id and x.idx = e.idx)) order by e.id), '[]'::jsonb)
+    into ev from duel_events e where e.duel_id = d.id and e.id > coalesce(p_after, 0);
+  return jsonb_build_object('id', d.id, 'code', d.code, 'status', d.status, 'side', side, 'settings', d.settings, 'total', nq, 'cur', d.cur,
+    'host', duel_player(d.host), 'guest', case when d.guest is null then null else duel_player(d.guest) end,
+    'hp_host', d.hp_host, 'hp_guest', d.hp_guest, 'hp_max', (d.settings ->> 'hp')::int, 'q', qj, 'time_left', tl,
+    'winner', case when d.status <> 'done' then null when d.winner is null then 'draw' when d.winner = d.host then 'host' else 'guest' end, 'result', d.result, 'events', ev);
+end $$;
+
+-- the duel you are in right now (lobby or running), if any
+create or replace function public.duel_current() returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); d duels%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into d from duels where status in ('lobby', 'active') and me in (host, coalesce(guest, host)) and created_at > now() - interval '3 hours' order by created_at desc limit 1;
+  if not found then return null; end if;
+  return jsonb_build_object('id', d.id, 'code', d.code, 'status', d.status);
+end $$;
+
 -- only signed-in users may call the functions
 do $$
 declare f text;
 begin
   foreach f in array array['social_me(int)', 'social_create_profile(text,text,text,int,text)', 'social_update_profile(text,text,text,boolean,text)', 'social_backfill()',
     'social_friends()', 'social_find(text)', 'social_request(text)', 'social_respond(text,boolean)', 'social_remove(text)', 'social_leaderboard(text,int)',
-    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_edit_msg(bigint, text)', 'social_react(bigint, text)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'social_open_chest()', 'social_set_chat(text, text)', 'social_moments(text)', 'social_cheer(text, bigint, text)', 'social_last_award(text)', 'social_delete_me()'] loop
+    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_edit_msg(bigint, text)', 'social_react(bigint, text)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'duel_create(jsonb, jsonb)', 'duel_join(text)', 'duel_set(uuid, jsonb)', 'duel_start(uuid)', 'duel_answer(uuid, int, int)', 'duel_leave(uuid)', 'duel_state(uuid, bigint)', 'duel_current()', 'social_open_chest()', 'social_set_chat(text, text)', 'social_moments(text)', 'social_cheer(text, bigint, text)', 'social_last_award(text)', 'social_delete_me()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
@@ -909,6 +1193,10 @@ begin
   revoke all on function public.user_stats(uuid) from public, anon, authenticated;
   revoke all on function public.grant_hidden(uuid) from public, anon, authenticated;
   revoke all on function public.chest_items() from public, anon, authenticated;
+  revoke all on function public.duel_clean(jsonb) from public, anon, authenticated;
+  revoke all on function public.duel_player(uuid) from public, anon, authenticated;
+  revoke all on function public.duel_finish(uuid, text, uuid) from public, anon, authenticated;
+  revoke all on function public.duel_advance(uuid) from public, anon, authenticated;
   revoke all on function public.are_friends(uuid, uuid) from public, anon, authenticated;
 end $$;
 

@@ -157,7 +157,7 @@ def shared():
     public = {s["slug"]: {"code": s["code"], "title": s["title"], "accent": s["accent"]} for s in SUBJECTS}
     return {"subjects_json": json.dumps(public), "nav": [
         ("home", "/", "Home"), ("subjects", "/subjects", "Subjects"), ("quiz", "/quiz", "Mixed quiz"),
-        ("progress", "/progress", "Progress"), ("social", "/social", "Friends"), ("notes", "/notes", "My notes"), ("account", "/account", "Account")]}
+        ("progress", "/progress", "Progress"), ("social", "/social", "Friends"), ("duel", "/duel", "Duel"), ("notes", "/notes", "My notes"), ("account", "/account", "Account")]}
 
 
 def page(template, active, **ctx):
@@ -250,6 +250,16 @@ def api_subjects():
 @hub.route("/social")
 def social():
     return page("social.html", "social")
+
+
+@hub.route("/duel")
+def duel_host():
+    return page("duel_host.html", "duel")
+
+
+@hub.route("/duel/<code>")
+def duel_arena(code):
+    return page("duel_arena.html", "duel", code=code.upper()[:12])
 
 
 @hub.route("/notes")

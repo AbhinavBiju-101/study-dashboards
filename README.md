@@ -142,3 +142,11 @@ Needs the Supabase accounts setup above, plus one more SQL file: run `supabase/s
 ## Class characters
 
 `static/hub-chars.js` draws each class as a front-facing character (`HubChars.svg(cls, tier, pose, {size, flip, skin})`), with poses `idle`, `attack`, `hit`, `win`, `lose`. Every tier adds gear (trims turn gold, capes, bigger weapons, an aura from tier 6). The character stands on the profile card (below the leagues) and in the Profile tab ("Your character": pose buttons and all eight tiers, future ones as silhouettes). It is the base for the duel screen; landscapes and character cosmetics (skin, outfit palettes) plug in through the `opts` argument later.
+
+## Friend duels
+
+Open **Duel** in the menu. The host picks questions with the same picker as the Mixed quiz (subjects, topics, levels, count 3–60), gets an invite link/code, and sets the arena in the lobby: landscape (meadow, desert, night forest, snowfield, volcano), time per question, total timer (default 5 min) and HP.
+
+Rules: each question has a timer; the first player to answer **correctly** acts. Attack rounds deal 20 damage to the opponent, heal rounds restore 15 HP to you. 5% crit chance for both sides (double). A wrong answer locks you out of that question. The match ends on a knockout, when the total timer runs out (higher HP wins), or when questions run out. XP: 40 win, 25 draw, 15 loss (max 5 duels/day, none for forfeits).
+
+Setup: re-run `supabase/social.sql` (new tables `duels`, `duel_questions`, `duel_events` and `duel_*` functions). Live updates use Supabase Realtime Broadcast on channel `duel:<id>`, with 1–2 s polling as a fallback, so nothing else needs enabling. Correct answers never reach the browser of the guest; the host's browser chooses the questions, so a host could in theory peek.
