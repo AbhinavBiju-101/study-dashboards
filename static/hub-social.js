@@ -27,8 +27,13 @@
    ['hours_10', 'Time Well Spent', 'Spend 10 hours on quizzes', '⏳'], ['chest_1', 'Treasure Hunter', 'Open your first daily chest', '🧰'], ['chest_10', 'Vault Keeper', 'Open 10 daily chests', '🗝️'],
    ['chest_30', 'Dragon\'s Hoard', 'Open 30 daily chests', '🐉'], ['hype', 'Hype Squad', 'Send 10 cheers or nudges', '📣']].forEach(function (a) { ACH[a[0]] = [a[1], a[2], a[3]]; });
   [['rare_clover', 'Four-Leaf', '🍀'], ['rare_lucky', 'Lucky Charm', '🐴'], ['rare_stardust', 'Stardust', '✨'], ['rare_ticket', 'Golden Ticket', '🎫'], ['rare_jackpot', 'Jackpot', '🎰']].forEach(function (a) { ACH[a[0]] = [a[1], 'Found in the daily chest', a[2], 0, 1]; });
+  [['duel_1', 'Into the Arena', 'Finish your first duel', '⚔️'], ['duel_win_1', 'First Blood', 'Win a duel', '🩸'], ['duel_win_5', 'Rising Blade', 'Win 5 duels', '🗡️'], ['duel_win_10', 'Duelist', 'Win 10 duels', '🤺'],
+   ['duel_win_25', 'Gladiator', 'Win 25 duels', '🏟️'], ['duel_win_50', 'Warlord', 'Win 50 duels', '👹'], ['duel_regular', 'Arena Regular', 'Finish 20 duels', '🎪'], ['duel_streak_3', 'Hot Streak', 'Win 3 duels in a row', '🔥'],
+   ['duel_streak_5', 'Unbroken', 'Win 5 duels in a row', '⛓️'], ['duel_ko_10', 'Knockout Artist', 'Win 10 duels by knockout', '🥊'], ['duel_untouched', 'Untouchable', 'Win a duel without losing any HP', '🛡️'],
+   ['duel_phoenix', 'Phoenix', 'Win a duel after dropping to 20% HP or less', '🐦‍🔥'], ['duel_crit_10', 'Critical Mind', 'Land 10 critical hits or heals', '💥'], ['duel_medic', 'Field Medic', 'Win 25 heal rounds', '💚']].forEach(function (a) { ACH[a[0]] = [a[1], a[2], a[3]]; });
+  [['rare_gauntlet', 'Iron Gauntlet', '🧤'], ['rare_ghost', 'Arena Ghost', '👻'], ['rare_warbanner', 'War Banner', '🚩']].forEach(function (a) { ACH[a[0]] = [a[1], 'Found in the daily chest', a[2], 0, 1]; });
   var ACH_ORDER = Object.keys(ACH);
-  var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', chest_not_ready: 'Earn 150 XP today to unlock the chest.', chest_opened: 'You already opened today\'s chest. A new one arrives tomorrow.', item_locked: 'You have not found that yet.', bad_item: 'Unknown item.', already_sent: 'You already sent that.', bad_kind: 'Unknown reaction.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.', duel_not_found: 'That duel does not exist any more, or you are not in it.', duel_full: 'This duel already has two players.', duel_started: 'The duel has already started.', duel_not_ready: 'Wait for your opponent to join first.', bad_settings: 'Those duel settings are not allowed.', bad_questions: 'The question set was not accepted. Pick between 3 and 60 questions.' };
+  var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', chest_not_ready: 'Earn 150 XP today to unlock the chest.', chest_opened: 'You already opened today\'s chest. A new one arrives tomorrow.', item_locked: 'You have not found that yet.', bad_item: 'Unknown item.', already_sent: 'You already sent that.', bad_kind: 'Unknown reaction.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.', duel_not_found: 'That duel does not exist any more, or you are not in it.', duel_full: 'This duel already has two players.', duel_started: 'The duel has already started.', duel_not_ready: 'Wait for your opponent to join first.', bad_settings: 'Those duel settings are not allowed.', bad_cosmetics: 'That combination does not work. You can wear one cosmetic per slot (5 max) from your class.', bad_questions: 'The question set was not accepted. Pick between 3 and 60 questions.' };
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
 
   /* level + tier: tiers are bands of 5 levels; the class gives each tier its own name */
@@ -114,7 +119,7 @@
       '<rect x="24" y="24" width="' + (W - 48) + '" height="' + (H - 48) + '" rx="30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>' +
       put(I.tier(cls, L.tier, 250), 70, 70) + '<rect x="70" y="334" width="250" height="40" rx="20" fill="#fff" fill-opacity=".18"/><text x="195" y="362" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" ' + F + '>' + esc(L.tierInfo.range.toUpperCase()) + '</text>' +
       '<text x="70" y="418" font-size="14" font-weight="700" fill="#fff" fill-opacity=".7" ' + F + ' letter-spacing="2">LEAGUES</text>' + lg + o +
-      (w.HubChars ? put(w.HubChars.svg(cls, L.tier, 'idle', { size: Math.min(200, (H - 48 - 560) / 1.4), id: 'card' }), 70 + (250 - Math.round(Math.min(200, (H - 48 - 560) / 1.4) * 1.2)) / 2, 556) : '') +
+      (w.HubChars ? put(w.HubChars.svg(cls, L.tier, 'idle', { size: Math.min(200, (H - 48 - 560) / 1.4), id: 'card', cos: m.cos }), 70 + (250 - Math.round(Math.min(200, (H - 48 - 560) / 1.4) * 1.2)) / 2, 556) : '') +
       '<g opacity=".6" transform="translate(' + (W - 330) + ' ' + (H - 120) + ')"><rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="none" stroke="#fff" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="14" y="12" width="36" height="7" rx="3.5"/><rect x="14" y="23" width="27" height="7" rx="3.5"/><rect x="14" y="34" width="32" height="7" rx="3.5"/><rect x="14" y="45" width="20" height="7" rx="3.5"/></g></g>' +
       '<g opacity=".6" fill="#fff" ' + F + ' font-weight="600"><text x="' + (W - 330 + 76) + '" y="' + (H - 92) + '" font-size="20">Study with me on</text><text x="' + (W - 330 + 76) + '" y="' + (H - 64) + '" font-size="20">Study Dashboards</text></g></svg>';
   }
@@ -203,6 +208,7 @@
     leaderboard: function (period) { return rpc('social_leaderboard', { p_period: period, p_tz: tz() }); },
     feed: function (n) { return rpc('social_feed', { p_limit: n || 30 }); },
     openChest: function () { return rpc('social_open_chest').then(function (r) { return me(true).then(function () { return r; }); }); },
+    setCos: function (ids) { return rpc('social_set_cos', { p_ids: ids || [] }).then(function () { return me(true); }); },
     setChat: function (t, b) { return rpc('social_set_chat', { p_theme: t || 'default', p_bg: b || 'none' }).then(function () { return me(true); }); },
     moments: function (u) { return rpc('social_moments', { p_with: u }); },
     cheer: function (u, act, kind) { return rpc('social_cheer', { p_to: u, p_act: act, p_kind: kind }); },
@@ -211,8 +217,9 @@
 
   /* ---------- daily chest: cosmetics found in chests ---------- */
   var THEMES = { ocean: ['Ocean', '#1f6fb2', 'common'], forest: ['Forest', '#2f7d4f', 'common'], berry: ['Berry', '#a23b72', 'common'], sunset: ['Sunset', 'linear-gradient(135deg,#f2994a,#d6336c)', 'rare'],
-    midnight: ['Midnight', '#1d2a55', 'rare'], mono: ['Graphite', '#3a3a3a', 'rare'], aurora: ['Aurora', 'linear-gradient(135deg,#17a589,#6c5ce7)', 'epic'], gold: ['Royal Gold', 'linear-gradient(135deg,#d4a017,#8a6508)', 'legendary'] };
-  var BGS = { dots: ['Dots', 'common'], paper: ['Notebook', 'common'], grid: ['Graph paper', 'common'], waves: ['Waves', 'rare'], stars: ['Stardust', 'rare'], blueprint: ['Blueprint', 'rare'], night: ['Night sky', 'epic'] };
+    midnight: ['Midnight', '#1d2a55', 'rare'], mono: ['Graphite', '#3a3a3a', 'rare'], aurora: ['Aurora', 'linear-gradient(135deg,#17a589,#6c5ce7)', 'epic'], gold: ['Royal Gold', 'linear-gradient(135deg,#d4a017,#8a6508)', 'legendary'],
+    steel: ['Steel', '#51607a', 'common'], crimson: ['Crimson', '#a8242f', 'rare'], ember: ['Ember', 'linear-gradient(135deg,#f2812b,#b3261e)', 'rare'], venom: ['Venom', 'linear-gradient(135deg,#2fb84a,#6b2fa8)', 'epic'], champion: ['Champion', 'linear-gradient(135deg,#ffd54a,#d4371e)', 'legendary'] };
+  var BGS = { dots: ['Dots', 'common'], paper: ['Notebook', 'common'], grid: ['Graph paper', 'common'], waves: ['Waves', 'rare'], stars: ['Stardust', 'rare'], blueprint: ['Blueprint', 'rare'], night: ['Night sky', 'epic'], shields: ['Shield wall', 'rare'], arena: ['Arena sand', 'rare'], blades: ['Crossed blades', 'epic'], colosseum: ['Colosseum', 'epic'], lava: ['Lava flow', 'legendary'] };
   var RARITY = { common: ['Common', '#6b7a70'], rare: ['Rare', '#3b7dd8'], epic: ['Epic', '#8e4fd0'], legendary: ['Legendary', '#e0a21b'] };
   var PATNAME = {}; (I.PATTERNS || []).forEach(function (p) { PATNAME[p[0]] = p[1]; });
   function chestSVG(sz, st) {
@@ -227,6 +234,7 @@
     else if (r.kind === 'bg') { name = (BGS[k] || [k])[0]; kind = 'Chat background'; prev = '<span class="bgp" data-hcbg="' + esc(k) + '"></span>'; }
     else if (r.kind === 'pat') { name = PATNAME[k] || k; kind = 'Card pattern'; prev = I.patternSwatch(k, 'archer', 150); }
     else if (r.kind === 'title') { name = (ACH[k] || [k])[0]; kind = 'Title'; prev = I.title(k, 84); }
+    else if (r.kind === 'cos' && w.HubCos && w.HubCos.BY[k]) { var cc = w.HubCos.BY[k]; name = cc.name; kind = 'Class cosmetic · ' + w.HubCos.SLOTS[cc.slot]; prev = w.HubChars ? w.HubChars.svg(cc.cls, 3, 'win', { size: 110, id: 'rw', cos: [k] }) : '<span style="font-size:48px">🎩</span>'; }
     else { name = '+' + (r.xp || 60) + ' XP'; kind = 'Bonus (you have found everything!)'; prev = '<span style="font-size:48px">⭐</span>'; }
     return { name: name, kind: kind, prev: prev, rar: rar };
   }

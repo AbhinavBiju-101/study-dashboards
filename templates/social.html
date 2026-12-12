@@ -168,12 +168,40 @@
       return '<button type="button" class="cth' + (bg === k ? ' on' : '') + (lock ? ' lock' : '') + '" data-bgk="' + k + '"' + (lock ? ' disabled' : '') + '><span class="bgp" data-hcbg="' + k + '"></span><small>' + (lock ? '🔒 ' : '') + E(b[0]) + ' <i style="color:' + S.RARITY[b[1]][1] + '">●</i></small></button>'; }).join('');
     return '<p class="muted small" style="margin:0 0 8px">Found in the daily chest. Locked ones are still out there.</p><h3 style="margin:8px 0 6px">Your message colour</h3><div class="cth-grid">' + T + '</div><h3 style="margin:16px 0 6px">Chat background</h3><div class="cth-grid">' + B + '</div><span class="so-msg" id="chm"></span>';
   }
+  var wardSlot = 'all', tryOn = null;
+  function cosHint(c, C) {
+    if (c.req === 'chest') return 'Found in the daily chest';
+    var k = c.req.split(':')[1];
+    if (c.req.indexOf('tier:') === 0) return 'Reach ' + C.tiers[+k] + ' (level ' + (+k * 5 + 1) + ')';
+    return 'Earn the title “' + ((S.ACH[k] || [k])[0]) + '”';
+  }
+  function wardrobe(m, cls, C, L) {
+    var all = HubCos.forClass(cls), have = m.cos_have || [], worn = m.cos || [];
+    var list = all.filter(function (c) { return wardSlot === 'all' || c.slot === wardSlot; });
+    var order = { common: 0, rare: 1, epic: 2, legendary: 3 };
+    list.sort(function (a, b) { return (have.indexOf(b.id) >= 0) - (have.indexOf(a.id) >= 0) || order[a.rarity] - order[b.rarity]; });
+    var tabs = [['all', 'All']].concat(Object.keys(HubCos.SLOTS).map(function (k) { return [k, HubCos.SLOTS[k]]; })).map(function (t) { return '<button type="button" class="chip' + (wardSlot === t[0] ? ' on' : '') + '" data-ws="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+    var cards = list.map(function (c) {
+      var own = have.indexOf(c.id) >= 0, on = worn.indexOf(c.id) >= 0, R = S.RARITY[c.rarity];
+      return '<div class="cosc' + (on ? ' worn' : '') + (own ? '' : ' lockd') + (tryOn === c.id ? ' try' : '') + '" style="--rc:' + R[1] + '"><div class="cosp">' + HubChars.svg(cls, L.tier, 'idle', { size: 78, id: 'w' + c.id, cos: [c.id] }) + '</div>' +
+        '<div class="cosi"><b>' + E(c.name) + '</b><span class="cosr">' + R[0] + ' · ' + HubCos.SLOTS[c.slot] + '</span><span class="cosd">' + E(c.desc) + '</span>' +
+        '<span class="cosh">' + (own ? '✓ Unlocked' : '🔒 ' + E(cosHint(c, C))) + '</span>' +
+        (own ? '<button type="button" class="btn sm' + (on ? '' : ' primary') + '" data-cos="' + c.id + '">' + (on ? 'Take off' : 'Equip') + '</button>' : '<button type="button" class="btn sm" data-try="' + c.id + '">' + (tryOn === c.id ? 'Stop preview' : 'Preview') + '</button>') + '</div></div>';
+    }).join('');
+    var owned = all.filter(function (c) { return have.indexOf(c.id) >= 0; }).length;
+    return '<div class="ward"><div class="ward-h"><h3>Wardrobe <span class="muted small">' + owned + ' / ' + all.length + ' unlocked</span></h3><div class="ward-t">' + tabs + '</div></div><div class="ward-grid" id="wardgrid">' + cards + '</div></div>';
+  }
   function charCard(m) {
     if (!m.cls || !window.HubChars) return '';
-    var L = S.level(m.xp, m.cls), cls = I.key(m.cls), C = I.CLASSES[cls];
+    var L = S.level(m.xp, m.cls), cls = I.key(m.cls), C = I.CLASSES[cls], worn = m.cos || [];
+    var show = tryOn ? worn.filter(function (id) { return HubCos.BY[id].slot !== HubCos.BY[tryOn].slot; }).slice(0, 2).concat([tryOn]) : worn;
+    var slots = worn.map(function (id) { var c = HubCos.BY[id]; return c && c.cls === cls ? '<span class="cos-chip" style="--rc:' + S.RARITY[c.rarity][1] + '">' + E(c.name) + '</span>' : ''; }).join('');
     var row = C.tiers.map(function (nm, i) { var on = i <= L.tier; return '<div class="chr' + (i === L.tier ? ' cur' : '') + (on ? '' : ' lockd') + '" title="' + E(nm) + (on ? '' : ' (reach level ' + (i * 5 + 1) + ')') + '">' + HubChars.svg(cls, i, 'idle', { size: 70, id: 'r' + i }) + '<small>' + E(nm) + '</small></div>'; }).join('');
-    return '<div class="card section"><h2>Your character</h2><p class="muted small" style="margin:4px 0 8px">The ' + E(C.n) + ' <b>' + E(L.title) + '</b>. Your character gains new gear every tier. This is who will fight your duels.</p><div class="char-stage"><div id="chbox">' + HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main' }) + '</div></div>' +
-      '<div class="preset-row char-btns" style="justify-content:center;gap:8px"><button class="btn" data-pose="attack">Attack</button><button class="btn" data-pose="hit">Hit</button><button class="btn" data-pose="win">Victory</button><button class="btn" data-pose="lose">Defeat</button></div>' +
+    return '<div class="card section"><h2>Your character</h2><p class="muted small" style="margin:4px 0 8px">The ' + E(C.n) + ' <b>' + E(L.title) + '</b>. Your character gains new gear every tier. This is who will fight your duels.</p>' +
+      '<div class="char-split"><div class="char-left"><div class="char-stage"><div id="chbox">' + HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main', cos: show }) + '</div></div>' +
+      '<div class="cos-worn"><span class="muted small">Wearing ' + worn.length + ' / 5</span> ' + (slots || '<span class="muted small">nothing yet</span>') + '</div>' +
+      '<div class="preset-row char-btns" style="justify-content:center;gap:8px"><button class="btn" data-pose="attack">Attack</button><button class="btn" data-pose="hit">Hit</button><button class="btn" data-pose="win">Victory</button><button class="btn" data-pose="lose">Defeat</button></div></div>' +
+      wardrobe(m, cls, C, L) + '</div><span class="so-msg err" id="wdm"></span>' +
       '<h3 style="margin:16px 0 6px">All tiers</h3><div class="char-row">' + row + '</div></div>';
   }
   function classPicker(m) {
@@ -237,8 +265,15 @@
     bindClass($('clsbox'), render);
     [].forEach.call(root.querySelectorAll('[data-pose]'), function (b) { b.onclick = function () {
       var box = $('chbox'), L = S.level(m.xp, m.cls), cls = I.key(m.cls); clearTimeout(box._t);
-      box.innerHTML = HubChars.svg(cls, L.tier, b.dataset.pose, { size: 190, id: 'main' });
-      if (b.dataset.pose === 'attack' || b.dataset.pose === 'hit') box._t = setTimeout(function () { box.innerHTML = HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main' }); }, 900); }; });
+      box.innerHTML = HubChars.svg(cls, L.tier, b.dataset.pose, { size: 190, id: 'main', cos: m.cos });
+      if (b.dataset.pose === 'attack' || b.dataset.pose === 'hit') box._t = setTimeout(function () { box.innerHTML = HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main', cos: m.cos }); }, 900); }; });
+    [].forEach.call(root.querySelectorAll('[data-ws]'), function (b) { b.onclick = function () { wardSlot = b.dataset.ws; render(); }; });
+    [].forEach.call(root.querySelectorAll('[data-try]'), function (b) { b.onclick = function () { tryOn = tryOn === b.dataset.try ? null : b.dataset.try; render(); }; });
+    [].forEach.call(root.querySelectorAll('[data-cos]'), function (b) { b.onclick = function () {
+      var id = b.dataset.cos, c = HubCos.BY[id], cur = (m.cos || []).filter(function (x) { return HubCos.BY[x] && HubCos.BY[x].cls === c.cls; }), i = cur.indexOf(id);
+      if (i >= 0) cur.splice(i, 1);
+      else { cur = cur.filter(function (x) { return HubCos.BY[x].slot !== c.slot; });  cur.push(id); }
+      tryOn = null; S.setCos(cur).then(function (n) { state.me = n; render(); }).catch(function (e) { msg('wdm', S.friendly(e), 'err'); }); }; });
     S.bindChest($('chestbox'), function () { S.me(true).then(function (n) { state.me = n; render(); }); });
     [].forEach.call($('chstyle').querySelectorAll('[data-th],[data-bgk]'), function (b) { b.onclick = function () {
       S.setChat(b.dataset.th !== undefined ? b.dataset.th : m.chat_theme, b.dataset.bgk !== undefined ? b.dataset.bgk : m.chat_bg).then(function (n) { state.me = n; render(); }).catch(function (e) { msg('chm', S.friendly(e), 'err'); }); }; });

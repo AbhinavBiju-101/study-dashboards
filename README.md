@@ -150,3 +150,10 @@ Open **Duel** in the menu. The host picks questions with the same picker as the 
 Rules: each question has a timer; the first player to answer **correctly** acts. Attack rounds deal 20 damage to the opponent, heal rounds restore 15 HP to you. 5% crit chance for both sides (double). A wrong answer locks you out of that question. The match ends on a knockout, when the total timer runs out (higher HP wins), or when questions run out. XP: 40 win, 25 draw, 15 loss (max 5 duels/day, none for forfeits).
 
 Setup: re-run `supabase/social.sql` (new tables `duels`, `duel_questions`, `duel_events` and `duel_*` functions). Live updates use Supabase Realtime Broadcast on channel `duel:<id>`, with 1–2 s polling as a fallback, so nothing else needs enabling. Correct answers never reach the browser of the guest; the host's browser chooses the questions, so a host could in theory peek.
+
+## Duel cosmetics, titles and class cosmetics
+
+- **Duel rewards**: 14 duel titles (first duel, wins 1/5/10/25/50, win streaks, knockouts, untouched win, comeback from 20% HP, 10 crits, 25 heals) are granted automatically after every duel. New chest-only items: 5 chat colours, 5 chat backgrounds, 5 card patterns, 3 titles, all arena-themed.
+- **Class cosmetics** (`static/hub-cos.js`, generated): 13 per class (head, back, chest, aura, weapon). A character wears up to 5, at most one per slot, only from its own class. Each one has a description and an unlock rule: reach a tier, earn a title, or find it in the daily chest. The Friends > Profile tab has a wardrobe grid (scrollable, filter by slot, Preview for locked items).
+- Cosmetics show on the profile card, profile character and duel fighters.
+- **To change or add cosmetics** edit `tools/gen_cosmetics.py` and run `python3 tools/gen_cosmetics.py`: it rewrites `static/hub-cos.js` and the catalogue block in `supabase/social.sql` (between `COSMETICS-BEGIN` and `COSMETICS-END`). Re-run `social.sql` afterwards.

@@ -80,6 +80,12 @@ a[data-unread]{position:relative}a[data-unread]::after{content:attr(data-unread)
 .bgp[data-hcbg=stars],#hc .hc-msgs[data-hcbg=stars]{background:radial-gradient(#7a5cc2 1.4px,transparent 1.8px) 8px 10px/38px 38px,radial-gradient(#b7a3ea 1px,transparent 1.4px) 27px 28px/38px 38px #f1edfb}
 .bgp[data-hcbg=blueprint],#hc .hc-msgs[data-hcbg=blueprint]{background:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px) 0 0/22px 22px #1f4f8f}
 .bgp[data-hcbg=night],#hc .hc-msgs[data-hcbg=night]{background:radial-gradient(#fff 1.2px,transparent 1.6px) 6px 9px/46px 46px,radial-gradient(#9fb3ff 1px,transparent 1.4px) 30px 30px/46px 46px #14172e}
+.bgp[data-hcbg=shields],#hc .hc-msgs[data-hcbg=shields]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='54'%3E%3Cpath d='M23 5 40 11V27C40 38 31 44 23 48 15 44 6 38 6 27V11Z' fill='none' stroke='%237a8aa8' stroke-opacity='.35' stroke-width='1.6'/%3E%3C/svg%3E") #eef1f7}
+.bgp[data-hcbg=arena],#hc .hc-msgs[data-hcbg=arena]{background:radial-gradient(circle at 50% 120%,transparent 0 28%,rgba(150,100,40,.22) 28% 29%,transparent 29% 40%,rgba(150,100,40,.18) 40% 41%,transparent 41% 54%,rgba(150,100,40,.14) 54% 55%,transparent 55%) #f3e3bd}
+.bgp[data-hcbg=blades],#hc .hc-msgs[data-hcbg=blades]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M14 14 50 50M50 14 14 50' stroke='%23fff' stroke-opacity='.16' stroke-width='3'/%3E%3C/svg%3E") #2b3040}
+.bgp[data-hcbg=colosseum],#hc .hc-msgs[data-hcbg=colosseum]{background:repeating-linear-gradient(90deg,rgba(60,40,20,.18) 0 2px,transparent 2px 46px),repeating-linear-gradient(rgba(60,40,20,.18) 0 2px,transparent 2px 22px) #d9c39a}
+.bgp[data-hcbg=lava],#hc .hc-msgs[data-hcbg=lava]{background:radial-gradient(circle at 20% 110%,rgba(255,140,40,.55),transparent 45%),radial-gradient(circle at 80% 105%,rgba(255,90,30,.5),transparent 40%) #2a1514}
+#hc .hc-msgs[data-hcbg=blades] .hc-empty,#hc .hc-msgs[data-hcbg=lava] .hc-empty{color:#fff}
 #hc .hc-msgs[data-hcbg=blueprint] .hc-empty,#hc .hc-msgs[data-hcbg=night] .hc-empty{color:#fff}
 
 .hc-mo{align-self:center;max-width:92%;background:rgba(255,255,255,.94);color:#222;border:1px dashed var(--hcb);border-radius:14px;padding:7px 10px;font-size:13px;text-align:center}

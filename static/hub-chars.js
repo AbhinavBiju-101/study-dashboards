@@ -126,10 +126,13 @@
     var C = I.CLASSES[cls], P = POSE[pose], t = tier, skin = o.skin || SKIN, sx = 100 + P.lean * .6, hx = 100 + P.lean, hy = 76 + (pose === 'lose' ? 26 : 0) + (pose === 'hit' ? -2 : 0);
     var ctx = { t: t, m: C.c, d: C.d, sx: sx, hx: hx, hy: hy, eyes: P.eyes, bx: P.B[0], by: P.B[1] }, K = KITS[cls](ctx), id = 'hc' + (o.id || cls + t + pose), out = '';
     var gnd = 238, shY = pose === 'lose' ? 232 : 238;
+    var CL = (o.cos && w.HubCos) ? w.HubCos.layers(cls, o.cos, { hx: hx, hy: hy, sx: sx, gx: 100 + P.lean * .5, fx: P.F[0], fy: P.F[1], wa: K.wAng[pose], atk: pose === 'attack' }) : { aura: '', back: '', chest: '', head: '', weapon: '' };
     // aura
     if (t >= 5) out += '<defs><radialGradient id="' + id + 'a"><stop offset="0" stop-color="' + C.c + '" stop-opacity=".5"/><stop offset="1" stop-color="' + C.c + '" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="140" r="' + (t >= 7 ? 112 : 96) + '" fill="url(#' + id + 'a)"/>';
     out += '<ellipse cx="' + (100 + P.lean * .5) + '" cy="' + shY + '" rx="46" ry="8" fill="#000" opacity=".22"/>';
+    out += CL.aura;
     out += K.back || '';
+    out += CL.back;
     // legs
     var legC = shade(C.d, -.15), boot = '#4a3a30', lx = 90 + P.lean * .3, rx = 110 + P.lean * .3;
     if (cls === 'wizard') { /* robe hides legs; show shoes */ out += '<ellipse cx="' + (sx - 12) + '" cy="226" rx="12" ry="6" fill="' + boot + '"/><ellipse cx="' + (sx + 14) + '" cy="226" rx="12" ry="6" fill="' + boot + '"/>'; }
@@ -146,12 +149,14 @@
     out += '<rect x="' + (hx - 8) + '" y="' + (hy + 18) + '" width="16" height="14" fill="' + skin + '"/><circle cx="' + hx + '" cy="' + hy + '" r="26" fill="' + skin + '"/>';
     if (!K.hideEyes) out += face(hx, hy, P.eyes); else out += '<path d="M' + (hx - 5) + ' ' + (hy + 12) + 'Q' + hx + ' ' + (P.eyes === 'happy' ? hy + 18 : hy + 15) + ' ' + (hx + 5) + ' ' + (hy + 12) + '" stroke="#5a3a28" stroke-width="2" fill="none" stroke-linecap="round"/>';
     out += K.head;
+    out += CL.chest + CL.head;
     if (pose === 'hit') out += '<path d="M' + (hx - 18) + ' ' + (hy - 30) + 'l4 9M' + (hx + 4) + ' ' + (hy - 34) + 'l1 9M' + (hx + 24) + ' ' + (hy - 28) + 'l-4 8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
     if (pose === 'lose') out += '<g fill="#f1c65a"><path d="M' + (hx - 20) + ' ' + (hy - 34) + 'l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/><path d="M' + (hx + 16) + ' ' + (hy - 42) + 'l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/></g>';
     // offhand + front arm with weapon
     out += K.offhand ? K.offhand(B[0], B[1], pose) : '';
     out += limb(shF[0], shF[1], F[0], F[1], 12, armC, -6);
     out += K.weapon(F[0], F[1], K.wAng[pose], pose);
+    out += CL.weapon;
     if (cls !== 'striker') out += '<circle cx="' + F[0] + '" cy="' + F[1] + '" r="6" fill="' + (cls === 'engineer' && K.metalBack ? '#9aa7b2' : skin) + '"/>';
     out += K.fx(pose);
     if (pose === 'win') out += '<g fill="#fff"><path d="M30 60l3 6 6 1-5 4 2 7-6-4-6 4 2-7-5-4 6-1z" opacity=".9"/><path d="M168 36l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/><path d="M176 96l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/></g>';

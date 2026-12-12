@@ -116,6 +116,23 @@
     chest_10: ['#8a5a1f', '<rect x="14" y="29" width="36" height="21" rx="3" fill="#fff"/><path d="M14 31C14 17 50 17 50 31Z" fill="#fff"/><rect x="28.5" y="30" width="7" height="9" rx="1.5" fill="#8a5a1f"/><path d="M14 31H50" stroke="#8a5a1f" stroke-width="2"/>'],
     chest_30: ['#6b4310', '<rect x="14" y="29" width="36" height="21" rx="3" fill="#fff"/><path d="M14 31C14 17 50 17 50 31Z" fill="#fff"/><rect x="28.5" y="30" width="7" height="9" rx="1.5" fill="#6b4310"/><path d="M14 31H50" stroke="#6b4310" stroke-width="2"/>'],
     hype: ['#d4573a', '<path d="M15 26H25L45 15V49L25 38H15Z" fill="#fff"/><path d="M20 38 24 51H30L28 40" fill="#fff"/><path d="M50 24Q54 32 50 40" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>'],
+    duel_1: ['#5a6b86', '<path d="M18 46 42 22M46 46 22 22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M40 18H48V26M24 18H16V26" stroke="#fff" stroke-width="3.5" fill="none"/>'],
+    duel_win_1: ['#b3261e', '<path d="M32 10C40 22 48 28 48 38A16 16 0 0 1 16 38C16 28 24 22 32 10Z" fill="#fff"/>'],
+    duel_win_5: ['#6b7a90', '<path d="M32 8 38 38H26ZM22 40H42V45H22ZM29 45H35V54H29Z" fill="#fff"/>'],
+    duel_win_10: ['#3f5aa8', '<path d="M18 48 40 24M46 48 24 24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="18" r="6" fill="#fff"/>'],
+    duel_win_25: ['#a8742a', '<path d="M12 50V26L32 14 52 26V50M20 50V30M32 50V22M44 50V30M10 50H54" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+    duel_win_50: ['#5c1f1f', '<path d="M14 20 22 30 32 14 42 30 50 20V40C50 50 42 54 32 54 22 54 14 50 14 40Z" fill="#fff"/><circle cx="26" cy="38" r="3" fill="#5c1f1f"/><circle cx="38" cy="38" r="3" fill="#5c1f1f"/>'],
+    duel_regular: ['#4f7f6e', '<path d="M10 44 32 14 54 44Z" fill="#fff"/><path d="M32 14V6M32 6 42 9 32 12" stroke="#fff" stroke-width="3" fill="none"/>'],
+    duel_streak_3: ['#d4572a', '<path d="M32 9C35 18 44 22 44 31 44 37 40 41 36 43 38 39 36 36 34 34 33 37 30 37 29 33 25 36 22 40 22 44 20 41 20 37 22 31 25 24 31 20 32 9Z" fill="#fff"/>'],
+    duel_streak_5: ['#3a3f4f', '<circle cx="22" cy="32" r="9" fill="none" stroke="#fff" stroke-width="5"/><circle cx="42" cy="32" r="9" fill="none" stroke="#fff" stroke-width="5"/>'],
+    duel_ko_10: ['#a33a2a', '<circle cx="30" cy="34" r="14" fill="#fff"/><rect x="40" y="24" width="12" height="20" rx="5" fill="#fff"/><path d="M14 22 22 28M16 14 24 22" stroke="#fff" stroke-width="3.5"/>'],
+    duel_untouched: ['#2f6fb2', '<path d="M32 8 52 16V32C52 44 42 52 32 56 22 52 12 44 12 32V16Z" fill="#fff"/><path d="M24 32 30 38 41 26" stroke="#2f6fb2" stroke-width="4.5" fill="none" stroke-linecap="round"/>'],
+    duel_phoenix: ['#d4572a', '<path d="M32 10 38 24 54 20 44 32 50 48 32 40 14 48 20 32 10 20 26 24Z" fill="#fff"/>'],
+    duel_crit_10: ['#c8921a', '<path d="M32 6 38 24 58 22 42 34 50 54 32 42 14 54 22 34 6 22 26 24Z" fill="#fff"/>'],
+    duel_medic: ['#2f9a5a', '<path d="M26 12H38V26H52V38H38V52H26V38H12V26H26Z" fill="#fff"/>'],
+    rare_gauntlet: ['#56627a', '<path d="M20 52V32L16 22 22 18 26 26V14H32V26V12H38V26V16H44V30L48 26 52 30 44 44V52Z" fill="#fff"/>'],
+    rare_ghost: ['#6b6fa8', '<path d="M16 52V30C16 18 24 10 32 10S48 18 48 30V52L42 46 36 52 32 46 28 52 22 46Z" fill="#fff"/><circle cx="26" cy="30" r="3.5" fill="#6b6fa8"/><circle cx="38" cy="30" r="3.5" fill="#6b6fa8"/>'],
+    rare_warbanner: ['#a8242f', '<path d="M18 8V56M18 12H50L42 24 50 36H18" stroke="#fff" stroke-width="4" fill="#fff"/>'],
     rare_clover: ['#2f8f4a', '<circle cx="26" cy="25" r="9" fill="#fff"/><circle cx="38" cy="25" r="9" fill="#fff"/><circle cx="26" cy="37" r="9" fill="#fff"/><circle cx="38" cy="37" r="9" fill="#fff"/><path d="M32 40Q33 50 40 54" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'],
     rare_lucky: ['#4a6fc0', '<path d="M20 50V30A12 12 0 0 1 44 30V50" stroke="#fff" stroke-width="8" fill="none"/><circle cx="20" cy="38" r="2" fill="#4a6fc0"/><circle cx="44" cy="38" r="2" fill="#4a6fc0"/><circle cx="20" cy="46" r="2" fill="#4a6fc0"/><circle cx="44" cy="46" r="2" fill="#4a6fc0"/>'],
     rare_stardust: ['#7a4fc0', '<path d="M30 10 35 26 51 31 35 36 30 52 25 36 9 31 25 26Z" fill="#fff"/><path d="M48 10 50 15 55 17 50 19 48 24 46 19 41 17 46 15Z" fill="#fff"/>'],
@@ -142,7 +159,7 @@
   function title(k, size) { var g = TG[k] || TG.gold; return svg(size || 40, '<circle cx="32" cy="32" r="29" fill="' + g[0] + '" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>' + g[1], k); }
 
   /* ---------- card background patterns (new ones unlock with each tier) ---------- */
-  var PATTERNS = [['plain', 'Plain', 0], ['dots', 'Dots', 0], ['grid', 'Grid', 0], ['diagonal', 'Stripes', 0], ['waves', 'Waves', 0], ['honeycomb', 'Honeycomb', 1], ['chevrons', 'Chevrons', 2], ['scales', 'Scales', 3], ['stars', 'Stars', 4], ['circuit', 'Circuit', 5], ['rays', 'Rays', 6], ['aurora', 'Aurora', 7], ['topo', 'Contours', 99], ['bubbles', 'Bubbles', 99], ['pixels', 'Pixels', 99], ['lightning', 'Storm', 99], ['galaxy', 'Galaxy', 99]];
+  var PATTERNS = [['plain', 'Plain', 0], ['dots', 'Dots', 0], ['grid', 'Grid', 0], ['diagonal', 'Stripes', 0], ['waves', 'Waves', 0], ['honeycomb', 'Honeycomb', 1], ['chevrons', 'Chevrons', 2], ['scales', 'Scales', 3], ['stars', 'Stars', 4], ['circuit', 'Circuit', 5], ['rays', 'Rays', 6], ['aurora', 'Aurora', 7], ['topo', 'Contours', 99], ['bubbles', 'Bubbles', 99], ['pixels', 'Pixels', 99], ['lightning', 'Storm', 99], ['galaxy', 'Galaxy', 99], ['blades', 'Crossed blades', 99], ['shields', 'Shields', 99], ['arenaring', 'Arena', 99], ['flames', 'Flames', 99], ['crowns', 'Crowns', 99]];
   function hexP(cx, cy, r) { var p = [], k; for (k = 0; k < 6; k++) p.push((cx + r * Math.cos(k * Math.PI / 3)).toFixed(1) + ' ' + (cy + r * Math.sin(k * Math.PI / 3)).toFixed(1)); return 'M' + p.join('L') + 'Z'; }
   function pattern(id, w, h, uid) {
     var u = 'pt' + (uid || ''), L = 'fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="1.6"', LW = function (sw) { return 'fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="' + sw + '"'; }, tile = function (tw, th, inner) { return '<defs><pattern id="' + u + '" width="' + tw + '" height="' + th + '" patternUnits="userSpaceOnUse">' + inner + '</pattern></defs><rect width="' + w + '" height="' + h + '" fill="url(#' + u + ')"/>'; }, k, o;
@@ -164,6 +181,11 @@
       case 'lightning': return tile(130, 130, '<path d="M66 8 40 64H60L50 122 92 54H70Z" fill="#fff" fill-opacity=".1"/><path d="M112 20 104 40H114L110 60 126 34H116Z" fill="#fff" fill-opacity=".07"/>');
       case 'galaxy': o = ''; for (k = 0; k < 90; k++) { var gx = (Math.sin(k * 12.9898) * 43758.5453 % 1 + 1) % 1, gy = (Math.sin(k * 78.233 + 1) * 24634.6345 % 1 + 1) % 1; o += '<circle cx="' + (gx * w).toFixed(0) + '" cy="' + (gy * h).toFixed(0) + '" r="' + (k % 7 === 0 ? 2.8 : 1.4) + '" fill="#fff" fill-opacity="' + (k % 7 === 0 ? .4 : .22) + '"/>'; }
         return '<ellipse cx="' + w * .62 + '" cy="' + h * .45 + '" rx="' + w * .42 + '" ry="' + h * .16 + '" transform="rotate(-24 ' + w * .62 + ' ' + h * .45 + ')" fill="#fff" fill-opacity=".07"/><ellipse cx="' + w * .62 + '" cy="' + h * .45 + '" rx="' + w * .26 + '" ry="' + h * .09 + '" transform="rotate(-24 ' + w * .62 + ' ' + h * .45 + ')" fill="#fff" fill-opacity=".08"/>' + o;
+      case 'blades': return tile(90, 90, '<path d="M20 20 70 70M70 20 20 70" ' + LW(3) + '/><path d="M16 28 28 16M62 74 74 62M16 62 28 74M62 16 74 28" ' + LW(3) + '/>');
+      case 'shields': return tile(70, 84, '<path d="M35 8 62 18V42C62 58 48 68 35 74 22 68 8 58 8 42V18Z" ' + LW(2.4) + '/><path d="M35 22V60M20 38H50" ' + LW(1.6) + '/>');
+      case 'arenaring': o = ''; for (k = 1; k <= 6; k++) o += '<circle cx="' + w * .5 + '" cy="' + h * 1.1 + '" r="' + (k * Math.max(w, h) * .13) + '" ' + LW(k % 2 ? 2.4 : 1.4) + '/>'; return o;
+      case 'flames': return tile(80, 80, '<path d="M40 8C46 22 62 28 62 46 62 58 52 68 40 70 28 68 18 58 18 46 18 38 24 32 28 26 30 32 34 34 36 30 40 24 40 8 40 8Z" fill="#fff" fill-opacity=".09"/><path d="M40 40C43 46 50 48 50 56 50 62 45 66 40 66 35 66 30 62 30 56 30 50 37 46 40 40Z" fill="#fff" fill-opacity=".1"/>');
+      case 'crowns': return tile(84, 64, '<path d="M14 46 18 20 32 34 42 14 52 34 66 20 70 46Z" fill="#fff" fill-opacity=".1"/><path d="M14 52H70" ' + LW(2.6) + '/>');
       default: return '';
     }
   }

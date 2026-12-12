@@ -102,6 +102,7 @@ alter table public.messages add column if not exists meta jsonb;
 alter table public.profiles add column if not exists owned      text[] not null default '{}';   -- cosmetics found in chests: theme:x, bg:x, pat:x
 alter table public.profiles add column if not exists chat_theme text not null default 'default';
 alter table public.profiles add column if not exists chat_bg    text not null default 'none';
+alter table public.profiles add column if not exists cos        text[] not null default '{}';   -- equipped class cosmetics (max 5, one per slot)
 create table if not exists public.chest_log (
   user_id uuid not null references auth.users(id) on delete cascade,
   day     date not null,
@@ -221,7 +222,8 @@ end $$;
 create or replace function public.pattern_min_tier(p text) returns int language sql immutable as $$
   select case p when 'plain' then 0 when 'dots' then 0 when 'grid' then 0 when 'diagonal' then 0 when 'waves' then 0
     when 'honeycomb' then 1 when 'chevrons' then 2 when 'scales' then 3 when 'stars' then 4 when 'circuit' then 5 when 'rays' then 6 when 'aurora' then 7
-    when 'topo' then 99 when 'bubbles' then 99 when 'pixels' then 99 when 'lightning' then 99 when 'galaxy' then 99 end $$;
+    when 'topo' then 99 when 'bubbles' then 99 when 'pixels' then 99 when 'lightning' then 99 when 'galaxy' then 99
+    when 'blades' then 99 when 'shields' then 99 when 'arenaring' then 99 when 'flames' then 99 when 'crowns' then 99 end $$;
 
 -- hidden classes: discovered by completing a secret quest (nothing in the UI says how)
 --   engineer: quizzes in 4 different subjects on one day;  striker: three flawless quizzes (10+ new questions, all correct)
@@ -247,9 +249,33 @@ end $$;
 
 -- titles: evaluated lazily whenever the profile is read (idempotent). New titles are announced to friends (activity 'title'),
 -- unless the "hub.quiet" setting is on (used by the one-off catch-up at the end of this file).
+-- duel stats used by the duel titles
+create or replace function public.duel_stats(p_user uuid) returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+begin
+  return (with mine as (
+    select d.id, (d.settings ->> 'hp')::int as hp_max, d.result, d.ended_at, (d.winner = p_user) as won,
+           case when d.host = p_user then 'host' else 'guest' end as side,
+           case when d.host = p_user then d.hp_host else d.hp_guest end as hp_end
+      from duels d where d.status = 'done' and p_user in (d.host, d.guest) and d.result <> 'forfeit'
+       and (select count(*) from duel_events e where e.duel_id = d.id and e.kind in ('strike', 'heal')) >= 2),
+  seq as (select won, ended_at, row_number() over (order by ended_at) - row_number() over (partition by won order by ended_at) grp from mine),
+  runs as (select count(*) n from seq where won group by grp)
+  select jsonb_build_object(
+    'played', (select count(*) from mine),
+    'wins',   (select count(*) from mine where won),
+    'streak', coalesce((select max(n) from runs), 0),
+    'kos',    (select count(*) from mine where won and result = 'ko'),
+    'flawless', (select count(*) from mine where won and hp_end >= hp_max),
+    'phoenix', (select count(*) from mine m where won and exists (select 1 from duel_events e where e.duel_id = m.id and (case when m.side = 'host' then e.hp_host else e.hp_guest end) * 5 <= m.hp_max)),
+    'crits',  (select count(*) from duel_events e join mine m on m.id = e.duel_id where e.actor = p_user and e.crit and e.kind in ('strike', 'heal')),
+    'heals',  (select count(*) from duel_events e join mine m on m.id = e.duel_id where e.actor = p_user and e.kind = 'heal')));
+end $$;
+revoke all on function public.duel_stats(uuid) from public, anon, authenticated;
+
 create or replace function public.grant_titles(p_user uuid) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare pr profiles%rowtype; qn bigint; subj int; fr int; mt int; chests int; cheers int; secs numeric; newk text[];
+declare pr profiles%rowtype; qn bigint; subj int; fr int; mt int; chests int; cheers int; secs numeric; newk text[]; ds jsonb;
 begin
   perform grant_hidden(p_user);
   select * into pr from profiles where user_id = p_user; if not found then return; end if;
@@ -260,6 +286,7 @@ begin
   select count(*) into chests from chest_log where user_id = p_user;
   select count(*) into cheers from messages where sender = p_user and kind = 'cheer';
   secs := coalesce((user_stats(p_user) ->> 'secs')::numeric, 0);
+  ds := duel_stats(p_user);
   with ins as (
     insert into user_titles (user_id, key)
     select p_user, k from (values
@@ -277,6 +304,10 @@ begin
       ('comeback', exists (select 1 from (select day, lag(day) over (order by day) pd from (select distinct day from xp_events where user_id = p_user and xp > 0) z) y where day - pd >= 7)),
       ('hours_10', secs >= 36000),
       ('chest_1', chests >= 1), ('chest_10', chests >= 10), ('chest_30', chests >= 30), ('hype', cheers >= 10),
+      ('duel_1', (ds ->> 'played')::int >= 1), ('duel_win_1', (ds ->> 'wins')::int >= 1), ('duel_win_5', (ds ->> 'wins')::int >= 5), ('duel_win_10', (ds ->> 'wins')::int >= 10),
+      ('duel_win_25', (ds ->> 'wins')::int >= 25), ('duel_win_50', (ds ->> 'wins')::int >= 50), ('duel_regular', (ds ->> 'played')::int >= 20),
+      ('duel_streak_3', (ds ->> 'streak')::int >= 3), ('duel_streak_5', (ds ->> 'streak')::int >= 5), ('duel_ko_10', (ds ->> 'kos')::int >= 10),
+      ('duel_untouched', (ds ->> 'flawless')::int >= 1), ('duel_phoenix', (ds ->> 'phoenix')::int >= 1), ('duel_crit_10', (ds ->> 'crits')::int >= 10), ('duel_medic', (ds ->> 'heals')::int >= 25),
       ('chosen', pr.cls is not null), ('secret_engineer', 'engineer' = any (pr.hidden_unlocked)), ('secret_striker', 'striker' = any (pr.hidden_unlocked))) t(k, ok) where ok
     on conflict do nothing returning key)
   select array_agg(key) into newk from ins;
@@ -382,7 +413,7 @@ begin
   if pr.tz_min <> tz then update profiles set tz_min = tz where user_id = me; pr.tz_min := tz; end if;
   perform settle_leagues(me, tz, true);
   perform grant_titles(me);
-  return jsonb_build_object('username', pr.username, 'cls', pr.cls, 'title_key', pr.title_key, 'pattern', pr.card_pattern, 'showcase', to_jsonb(pr.showcase), 'unlocked', (select to_jsonb(hidden_unlocked) from profiles where user_id = me),
+  return jsonb_build_object('username', pr.username, 'cls', pr.cls, 'title_key', pr.title_key, 'pattern', pr.card_pattern, 'cos', to_jsonb(pr.cos), 'cos_have', to_jsonb(cos_have(me)), 'showcase', to_jsonb(pr.showcase), 'unlocked', (select to_jsonb(hidden_unlocked) from profiles where user_id = me),
     'titles', (select coalesce(jsonb_agg(jsonb_build_object('k', key, 'at', at) order by at), '[]'::jsonb) from user_titles where user_id = me), 'display_name', pr.display_name, 'avatar', pr.avatar, 'discoverable', pr.discoverable,
     'share_activity', pr.share_activity, 'xp', pr.xp, 'level', level_of(pr.xp), 'streak', pr.streak, 'best_streak', pr.best_streak, 'last_day', pr.last_day,
     'today_xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('day', tz)),
@@ -641,7 +672,7 @@ begin
     elsif not t.discoverable then return null; end if;
   end if;
   full_ := rel in ('self', 'friend');
-  return jsonb_build_object('username', t.username, 'display_name', t.display_name, 'avatar', t.avatar, 'relation', rel, 'cls', t.cls, 'title_key', t.title_key, 'pattern', t.card_pattern, 'showcase', to_jsonb(t.showcase),
+  return jsonb_build_object('username', t.username, 'display_name', t.display_name, 'avatar', t.avatar, 'relation', rel, 'cls', t.cls, 'title_key', t.title_key, 'pattern', t.card_pattern, 'cos', to_jsonb(t.cos), 'showcase', to_jsonb(t.showcase),
     'level', level_of(t.xp), 'xp', case when full_ then t.xp end, 'streak', case when full_ then t.streak end, 'best_streak', case when full_ then t.best_streak end,
     'tiers', (select coalesce(jsonb_object_agg(kind, tier), '{}'::jsonb) from league_state where user_id = t.user_id),
     'titles', (select coalesce(jsonb_agg(jsonb_build_object('k', key, 'at', at) order by at), '[]'::jsonb) from user_titles where user_id = t.user_id),
@@ -768,12 +799,87 @@ end $$;
 -- ---------------------------------------------------------------------------------------------------------------
 -- daily chest: earn 150 XP in a day (your day), open it once, get a random cosmetic or title you do not own yet
 -- ---------------------------------------------------------------------------------------------------------------
+-- COSMETICS-BEGIN (generated by tools/gen_cosmetics.py)
+create or replace function public.cos_catalog() returns table (id text, cls text, slot text, rarity text, req text) language sql immutable as $$
+  select * from (values
+    ('warrior_plume','warrior','head','common','tier:1'),
+    ('warrior_horns','warrior','head','rare','title:duel_win_5'),
+    ('warrior_laurel','warrior','head','epic','chest'),
+    ('warrior_cape','warrior','back','common','tier:2'),
+    ('warrior_banner','warrior','back','rare','title:duel_win_25'),
+    ('warrior_axes','warrior','back','epic','title:duel_ko_10'),
+    ('warrior_medal','warrior','chest','common','tier:3'),
+    ('warrior_pauldrons','warrior','chest','rare','chest'),
+    ('warrior_embers','warrior','aura','rare','tier:4'),
+    ('warrior_bloodmoon','warrior','aura','legendary','tier:6'),
+    ('warrior_flameblade','warrior','weapon','rare','tier:5'),
+    ('warrior_hammer','warrior','weapon','epic','title:duel_win_50'),
+    ('warrior_moonblade','warrior','weapon','legendary','chest'),
+    ('archer_feather','archer','head','common','tier:1'),
+    ('archer_leafcrown','archer','head','rare','title:early_bird'),
+    ('archer_falcon','archer','head','epic','chest'),
+    ('archer_quiver','archer','back','common','tier:2'),
+    ('archer_windcloak','archer','back','rare','title:perfectionist'),
+    ('archer_wings','archer','back','epic','title:q_1000'),
+    ('archer_bandolier','archer','chest','common','tier:3'),
+    ('archer_brooch','archer','chest','rare','chest'),
+    ('archer_leaffall','archer','aura','rare','tier:4'),
+    ('archer_gale','archer','aura','legendary','tier:6'),
+    ('archer_vinebow','archer','weapon','rare','tier:5'),
+    ('archer_crystalbow','archer','weapon','epic','title:streak_7'),
+    ('archer_sunbow','archer','weapon','legendary','chest'),
+    ('wizard_crescent','wizard','head','common','tier:1'),
+    ('wizard_starhalo','wizard','head','rare','title:night_owl'),
+    ('wizard_owl','wizard','head','epic','chest'),
+    ('wizard_starcloak','wizard','back','common','tier:2'),
+    ('wizard_tome','wizard','back','rare','title:polymath'),
+    ('wizard_arcanewings','wizard','back','epic','title:lv_20'),
+    ('wizard_amulet','wizard','chest','common','tier:3'),
+    ('wizard_runecollar','wizard','chest','rare','chest'),
+    ('wizard_runecircle','wizard','aura','rare','tier:4'),
+    ('wizard_orbs','wizard','aura','legendary','tier:6'),
+    ('wizard_crook','wizard','weapon','rare','tier:5'),
+    ('wizard_moonstaff','wizard','weapon','epic','title:omnivore'),
+    ('wizard_starstaff','wizard','weapon','legendary','chest'),
+    ('engineer_goggles','engineer','head','common','tier:1'),
+    ('engineer_propeller','engineer','head','rare','title:marathon'),
+    ('engineer_antenna','engineer','head','epic','chest'),
+    ('engineer_gearpack','engineer','back','common','tier:2'),
+    ('engineer_jetpack','engineer','back','rare','title:hours_10'),
+    ('engineer_drone','engineer','back','epic','title:chest_10'),
+    ('engineer_toolbelt','engineer','chest','common','tier:3'),
+    ('engineer_core','engineer','chest','rare','chest'),
+    ('engineer_sparks','engineer','aura','rare','tier:4'),
+    ('engineer_hologram','engineer','aura','legendary','tier:6'),
+    ('engineer_goldwrench','engineer','weapon','rare','tier:5'),
+    ('engineer_plasma','engineer','weapon','epic','title:lv_30'),
+    ('engineer_tesla','engineer','weapon','legendary','chest'),
+    ('striker_headband','striker','head','common','tier:1'),
+    ('striker_mohawk','striker','head','rare','title:duel_streak_3'),
+    ('striker_flamecrest','striker','head','epic','chest'),
+    ('striker_gymbag','striker','back','common','tier:2'),
+    ('striker_gloves','striker','back','rare','title:flawless'),
+    ('striker_shockcape','striker','back','epic','title:duel_untouched'),
+    ('striker_dogtags','striker','chest','common','tier:3'),
+    ('striker_belt','striker','chest','rare','chest'),
+    ('striker_dust','striker','aura','rare','tier:4'),
+    ('striker_lightning','striker','aura','legendary','tier:6'),
+    ('striker_redgloves','striker','weapon','rare','tier:5'),
+    ('striker_spikes','striker','weapon','epic','title:duel_streak_5'),
+    ('striker_goldgloves','striker','weapon','legendary','chest')) v (id, cls, slot, rarity, req) $$;
+-- COSMETICS-END
+
 create or replace function public.chest_items() returns table (item text, rarity text) language sql immutable as $$
   select * from (values
     ('theme:ocean','common'), ('theme:forest','common'), ('theme:berry','common'), ('theme:sunset','rare'), ('theme:midnight','rare'), ('theme:mono','rare'), ('theme:aurora','epic'), ('theme:gold','legendary'),
     ('bg:dots','common'), ('bg:paper','common'), ('bg:grid','common'), ('bg:waves','rare'), ('bg:stars','rare'), ('bg:blueprint','rare'), ('bg:night','epic'),
+    ('theme:steel','common'), ('theme:crimson','rare'), ('theme:ember','rare'), ('theme:venom','epic'), ('theme:champion','legendary'),
+    ('bg:shields','rare'), ('bg:arena','rare'), ('bg:blades','epic'), ('bg:colosseum','epic'), ('bg:lava','legendary'),
+    ('pat:blades','rare'), ('pat:shields','rare'), ('pat:arenaring','epic'), ('pat:flames','epic'), ('pat:crowns','legendary'),
+    ('title:rare_gauntlet','rare'), ('title:rare_ghost','epic'), ('title:rare_warbanner','legendary'),
     ('pat:topo','rare'), ('pat:bubbles','rare'), ('pat:pixels','epic'), ('pat:lightning','epic'), ('pat:galaxy','legendary'),
-    ('title:rare_clover','rare'), ('title:rare_lucky','rare'), ('title:rare_stardust','epic'), ('title:rare_ticket','epic'), ('title:rare_jackpot','legendary')) v (item, rarity) $$;
+    ('title:rare_clover','rare'), ('title:rare_lucky','rare'), ('title:rare_stardust','epic'), ('title:rare_ticket','epic'), ('title:rare_jackpot','legendary')) v (item, rarity)
+  union all select 'cos:' || c.id, c.rarity from cos_catalog() c where c.req = 'chest' $$;
 
 create or replace function public.social_open_chest() returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
@@ -789,7 +895,8 @@ begin
   rar := case when r < 0.02 + b / 4 then 'legendary' when r < 0.10 + b / 2 then 'epic' when r < 0.38 + b then 'rare' else 'common' end;
   want := case rar when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end;
   select ci.item, ci.rarity into pick, prk from chest_items() ci
-   where not (case when ci.item like 'title:%' then exists (select 1 from user_titles where user_id = me and key = substr(ci.item, 7)) else ci.item = any (pr.owned) end)
+   where (ci.item not like 'cos:%' or split_part(substr(ci.item, 5), '_', 1) = coalesce(pr.cls, ''))
+     and not (case when ci.item like 'title:%' then exists (select 1 from user_titles where user_id = me and key = substr(ci.item, 7)) else ci.item = any (pr.owned) end)
    order by abs((case ci.rarity when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end) - want), (case ci.rarity when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end), random() limit 1;
   if pick is null then       -- everything found already: XP instead
     insert into xp_events (user_id, attempt_id, ts, day, kind, xp) values (me, 'chest:' || today, now(), today, 'chest', 60);
@@ -820,6 +927,34 @@ begin
   if th <> 'default' and not ('theme:' || th = any (pr.owned)) then raise exception 'item_locked'; end if;
   if bg <> 'none' and not ('bg:' || bg = any (pr.owned)) then raise exception 'item_locked'; end if;
   update profiles set chat_theme = th, chat_bg = bg where user_id = me;
+end $$;
+
+
+-- class cosmetics: available = found in a chest, or the unlock requirement (tier / title) is met
+create or replace function public.cos_have(p_user uuid) returns text[]
+language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce(array_agg(c.id order by c.id), '{}') from cos_catalog() c, profiles pr
+   where pr.user_id = p_user and (
+     'cos:' || c.id = any (pr.owned)
+     or (c.req like 'tier:%' and least(7, (level_of(pr.xp) - 1) / 5) >= substr(c.req, 6)::int)
+     or (c.req like 'title:%' and exists (select 1 from user_titles t where t.user_id = p_user and t.key = substr(c.req, 7)))) $$;
+
+create or replace function public.social_set_cos(p_ids text[]) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); pr profiles%rowtype; ids text[] := coalesce(p_ids, '{}'); have text[]; x text; slots text[] := '{}'; sl text;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
+  if cardinality(ids) > 5 or (select count(distinct v) from unnest(ids) v) <> cardinality(ids) then raise exception 'bad_cosmetics'; end if;
+  have := cos_have(me);
+  foreach x in array ids loop
+    select slot into sl from cos_catalog() where id = x and cls = pr.cls;
+    if sl is null then raise exception 'bad_cosmetics'; end if;
+    if not (x = any (have)) then raise exception 'item_locked'; end if;
+    if sl = any (slots) then raise exception 'bad_cosmetics'; end if;
+    slots := array_append(slots, sl);
+  end loop;
+  update profiles set cos = ids where user_id = me;
 end $$;
 
 -- ---------------------------------------------------------------------------------------------------------------
@@ -954,7 +1089,7 @@ begin
 end $$;
 
 create or replace function public.duel_player(p_user uuid) returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
-  select jsonb_build_object('username', username, 'display_name', display_name, 'avatar', avatar, 'cls', cls, 'level', level_of(xp), 'tier', least(7, (level_of(xp) - 1) / 5), 'title_key', title_key, 'card_pattern', card_pattern)
+  select jsonb_build_object('username', username, 'display_name', display_name, 'avatar', avatar, 'cls', cls, 'level', level_of(xp), 'tier', least(7, (level_of(xp) - 1) / 5), 'title_key', title_key, 'card_pattern', card_pattern, 'cos', to_jsonb(cos))
     from profiles where user_id = p_user $$;
 
 create or replace function public.duel_create(p_settings jsonb, p_questions jsonb) returns jsonb
@@ -1050,6 +1185,8 @@ begin
       end if;
     end loop;
   end if;
+  perform set_config('hub.quiet', '', true);
+  perform grant_titles(d.host); if d.guest is not null then perform grant_titles(d.guest); end if;
   if w is not null then
     l := case when w = d.host then d.guest else d.host end;
     insert into activity (user_id, kind, data) select w, 'duel', jsonb_build_object('vs', (select display_name from profiles where user_id = l), 'won', true)
@@ -1182,7 +1319,7 @@ declare f text;
 begin
   foreach f in array array['social_me(int)', 'social_create_profile(text,text,text,int,text)', 'social_update_profile(text,text,text,boolean,text)', 'social_backfill()',
     'social_friends()', 'social_find(text)', 'social_request(text)', 'social_respond(text,boolean)', 'social_remove(text)', 'social_leaderboard(text,int)',
-    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_edit_msg(bigint, text)', 'social_react(bigint, text)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'duel_create(jsonb, jsonb)', 'duel_join(text)', 'duel_set(uuid, jsonb)', 'duel_start(uuid)', 'duel_answer(uuid, int, int)', 'duel_leave(uuid)', 'duel_state(uuid, bigint)', 'duel_current()', 'social_open_chest()', 'social_set_chat(text, text)', 'social_moments(text)', 'social_cheer(text, bigint, text)', 'social_last_award(text)', 'social_delete_me()'] loop
+    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_set_cos(text[])', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_edit_msg(bigint, text)', 'social_react(bigint, text)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'duel_create(jsonb, jsonb)', 'duel_join(text)', 'duel_set(uuid, jsonb)', 'duel_start(uuid)', 'duel_answer(uuid, int, int)', 'duel_leave(uuid)', 'duel_state(uuid, bigint)', 'duel_current()', 'social_open_chest()', 'social_set_chat(text, text)', 'social_moments(text)', 'social_cheer(text, bigint, text)', 'social_last_award(text)', 'social_delete_me()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
@@ -1190,6 +1327,8 @@ begin
   revoke all on function public.attempts_award() from public, anon, authenticated;
   revoke all on function public.settle_leagues(uuid, int, boolean) from public, anon, authenticated;
   revoke all on function public.grant_titles(uuid) from public, anon, authenticated;
+  revoke all on function public.cos_have(uuid) from public, anon, authenticated;
+  revoke all on function public.cos_catalog() from public, anon, authenticated;
   revoke all on function public.user_stats(uuid) from public, anon, authenticated;
   revoke all on function public.grant_hidden(uuid) from public, anon, authenticated;
   revoke all on function public.chest_items() from public, anon, authenticated;

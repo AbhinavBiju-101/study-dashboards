@@ -80,7 +80,7 @@
     setPose('host', 'idle'); setPose('guest', 'idle');
     document.getElementById('dff').onclick = function () { if (confirm('Forfeit this duel? You lose, and no XP is given.')) S.rpc('duel_leave', { p_id: id }).then(poll, fail); };
   }
-  function fighter(side) { var p = st[side]; return C.svg(p.cls, p.tier || 0, pose[side], { size: 220, flip: side === 'guest', id: 'f' + side }); }
+  function fighter(side) { var p = st[side]; return C.svg(p.cls, p.tier || 0, pose[side], { size: 220, flip: side === 'guest', id: 'f' + side, cos: p.cos }); }
   function setPose(side, p) { pose[side] = p; var el = document.getElementById('f' + side); if (el && st[side]) el.innerHTML = fighter(side); }
   function float(side, text, cls) {
     var fx = document.getElementById('dfx'); if (!fx) return; var n = document.createElement('div'); n.className = 'dl-float ' + cls + ' ' + side; n.textContent = text; fx.appendChild(n); setTimeout(function () { n.remove(); }, 1400);
