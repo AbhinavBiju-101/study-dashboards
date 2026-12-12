@@ -91,3 +91,5 @@ a[data-unread]{position:relative}a[data-unread]::after{content:attr(data-unread)
 .hc-mo{align-self:center;max-width:92%;background:rgba(255,255,255,.94);color:#222;border:1px dashed var(--hcb);border-radius:14px;padding:7px 10px;font-size:13px;text-align:center}
 .hc-mob{display:flex;gap:6px;justify-content:center;margin-top:5px}.hc-mob button{border:1px solid var(--line,#e6e1d2);background:#fff;border-radius:999px;padding:2px 10px;font:600 12px system-ui;cursor:pointer;color:#222}.hc-mob button:hover:not(:disabled){background:var(--soft,#f1ede0)}.hc-mob button:disabled{opacity:.55;cursor:default}
 .hc-sys{align-self:center;max-width:92%;background:rgba(255,255,255,.9);color:#333;border-radius:999px;padding:4px 12px;font-size:12px;text-align:center}.hc-sys small{margin-left:6px;opacity:.55}
+
+.chest-card.silver .chest-bar i{background:linear-gradient(90deg,#6f7b8a,#c9d3df) !important}.chest-card.silver + .chest-card,.chest-card + .chest-card.silver{margin-top:12px}

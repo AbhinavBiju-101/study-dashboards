@@ -207,7 +207,7 @@
     setTitle: function (k) { return rpc('social_set_title', { p_key: k || null }).then(function () { return me(true); }); },
     leaderboard: function (period) { return rpc('social_leaderboard', { p_period: period, p_tz: tz() }); },
     feed: function (n) { return rpc('social_feed', { p_limit: n || 30 }); },
-    openChest: function () { return rpc('social_open_chest').then(function (r) { return me(true).then(function () { return r; }); }); },
+    openChest: function (tier) { return rpc('social_open_chest', { p_tier: tier || 'daily' }).then(function (r) { return me(true).then(function () { return r; }); }); },
     setCos: function (ids) { return rpc('social_set_cos', { p_ids: ids || [] }).then(function () { return me(true); }); },
     setChat: function (t, b) { return rpc('social_set_chat', { p_theme: t || 'default', p_bg: b || 'none' }).then(function () { return me(true); }); },
     moments: function (u) { return rpc('social_moments', { p_with: u }); },
@@ -222,11 +222,12 @@
   var BGS = { dots: ['Dots', 'common'], paper: ['Notebook', 'common'], grid: ['Graph paper', 'common'], waves: ['Waves', 'rare'], stars: ['Stardust', 'rare'], blueprint: ['Blueprint', 'rare'], night: ['Night sky', 'epic'], shields: ['Shield wall', 'rare'], arena: ['Arena sand', 'rare'], blades: ['Crossed blades', 'epic'], colosseum: ['Colosseum', 'epic'], lava: ['Lava flow', 'legendary'] };
   var RARITY = { common: ['Common', '#6b7a70'], rare: ['Rare', '#3b7dd8'], epic: ['Epic', '#8e4fd0'], legendary: ['Legendary', '#e0a21b'] };
   var PATNAME = {}; (I.PATTERNS || []).forEach(function (p) { PATNAME[p[0]] = p[1]; });
-  function chestSVG(sz, st) {
-    var lid = '<path d="M14 38C14 14 82 14 82 38Z" fill="#b57c36"/><rect x="30" y="20" width="6" height="18" fill="#d9a63c"/><rect x="60" y="20" width="6" height="18" fill="#d9a63c"/>';
-    return '<svg class="chest-svg ' + st + '" width="' + sz + '" height="' + Math.round(sz * .83) + '" viewBox="0 0 96 80" aria-hidden="true">' + (st === 'ready' ? '<circle cx="48" cy="44" r="42" fill="#ffd24a" opacity=".3" class="chest-glow"/>' : '') +
-      '<rect x="14" y="38" width="68" height="34" rx="5" fill="#9a6a2e"/><rect x="14" y="38" width="68" height="8" fill="#7d5421"/><rect x="30" y="38" width="6" height="34" fill="#d9a63c"/><rect x="60" y="38" width="6" height="34" fill="#d9a63c"/>' +
-      (st === 'open' ? '<path d="M20 38L76 38 68 6 28 6Z" fill="#fff4b8" opacity=".6"/><g transform="rotate(-62 14 38)">' + lid + '</g>' : lid + '<rect x="42" y="34" width="12" height="15" rx="2.5" fill="#f1c65a"/><circle cx="48" cy="41" r="2.2" fill="#7a5410"/>') + '</svg>';
+  function chestSVG(sz, st, tier) {
+    var P = tier === 'silver' ? { lid: '#9aa6b5', band: '#e4ebf3', body: '#7c8797', dark: '#626d7c', lock: '#f4f7fb', keyh: '#5a6472', glow: '#cfe8ff' } : { lid: '#b57c36', band: '#d9a63c', body: '#9a6a2e', dark: '#7d5421', lock: '#f1c65a', keyh: '#7a5410', glow: '#ffd24a' };
+    var lid = '<path d="M14 38C14 14 82 14 82 38Z" fill="' + P.lid + '"/><rect x="30" y="20" width="6" height="18" fill="' + P.band + '"/><rect x="60" y="20" width="6" height="18" fill="' + P.band + '"/>';
+    return '<svg class="chest-svg ' + st + '" width="' + sz + '" height="' + Math.round(sz * .83) + '" viewBox="0 0 96 80" aria-hidden="true">' + (st === 'ready' ? '<circle cx="48" cy="44" r="42" fill="' + P.glow + '" opacity=".3" class="chest-glow"/>' : '') +
+      '<rect x="14" y="38" width="68" height="34" rx="5" fill="' + P.body + '"/><rect x="14" y="38" width="68" height="8" fill="' + P.dark + '"/><rect x="30" y="38" width="6" height="34" fill="' + P.band + '"/><rect x="60" y="38" width="6" height="34" fill="' + P.band + '"/>' +
+      (st === 'open' ? '<path d="M20 38L76 38 68 6 28 6Z" fill="#fff4b8" opacity=".6"/><g transform="rotate(-62 14 38)">' + lid + '</g>' : lid + '<rect x="42" y="34" width="12" height="15" rx="2.5" fill="' + P.lock + '"/><circle cx="48" cy="41" r="2.2" fill="' + P.keyh + '"/>') + '</svg>';
   }
   function rewardInfo(r) {
     var rar = RARITY[r.rarity] || RARITY.common, k = r.key, name, kind, prev;
@@ -238,26 +239,29 @@
     else { name = '+' + (r.xp || 60) + ' XP'; kind = 'Bonus (you have found everything!)'; prev = '<span style="font-size:48px">⭐</span>'; }
     return { name: name, kind: kind, prev: prev, rar: rar };
   }
-  function chestCard(m, compact) {
-    var c = m.chest || { goal: 150, xp: 0 }, st = c.opened ? 'open' : c.xp >= c.goal ? 'ready' : 'idle', pct = Math.min(100, Math.round(100 * c.xp / c.goal));
-    var msg = c.opened ? (c.reward ? 'Opened today: <b>' + esc(rewardInfo(c.reward).name) + '</b>. A new chest arrives tomorrow.' : 'Opened today. A new chest arrives tomorrow.') : st === 'ready' ? '<b>Your chest is ready!</b> Tap it to open.' : 'Earn <b>' + (c.goal - c.xp) + ' more XP</b> today to unlock it.';
-    return '<div class="chest-card' + (compact ? ' compact' : '') + '"><button type="button" class="hub-chest" data-chest="' + st + '" aria-label="' + (st === 'ready' ? 'Open your daily chest' : 'Daily chest') + '"' + (st === 'ready' ? '' : ' tabindex="-1"') + '>' + chestSVG(compact ? 52 : 84, st) + '</button>' +
-      '<div class="chest-main"><div class="chest-top"><b>Daily chest</b><span class="muted small">' + Math.min(c.xp, c.goal) + ' / ' + c.goal + ' XP' + (c.total ? ' · ' + c.total + ' opened' : '') + '</span></div>' +
+  function chestOne(c, tier, compact) {
+    var silver = tier === 'silver', nm = silver ? 'Silver chest' : 'Daily chest', st = c.opened ? 'open' : c.xp >= c.goal ? 'ready' : 'idle', pct = Math.min(100, Math.round(100 * c.xp / c.goal));
+    var msg = c.opened ? (c.reward ? 'Opened today: <b>' + esc(rewardInfo(c.reward).name) + '</b>. A new chest arrives tomorrow.' : 'Opened today. A new chest arrives tomorrow.') : st === 'ready' ? '<b>Your ' + nm.toLowerCase() + ' is ready!</b> Tap it to open.' : 'Earn <b>' + (c.goal - c.xp) + ' more XP</b> today to unlock it.' + (silver ? ' Better odds: rare or better.' : '');
+    return '<div class="chest-card' + (compact ? ' compact' : '') + (silver ? ' silver' : '') + '"><button type="button" class="hub-chest" data-chest="' + st + '" data-tier="' + tier + '" aria-label="' + (st === 'ready' ? 'Open your ' + nm.toLowerCase() : nm) + '"' + (st === 'ready' ? '' : ' tabindex="-1"') + '>' + chestSVG(compact ? 52 : 84, st, tier) + '</button>' +
+      '<div class="chest-main"><div class="chest-top"><b>' + nm + '</b><span class="muted small">' + Math.min(c.xp, c.goal) + ' / ' + c.goal + ' XP' + (!silver && c.total ? ' · ' + c.total + ' opened' : '') + '</span></div>' +
       '<div class="xp-bar chest-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div><div class="small chest-msg">' + msg + '</div></div></div>';
   }
-  function chestModal(m, done) {
+  function chestCard(m, compact) {
+    return chestOne(m.chest || { goal: 150, xp: 0 }, 'daily', compact) + (m.silver ? chestOne(m.silver, 'silver', compact) : '');
+  }
+  function chestModal(m, done, tier) {
     var ov = document.createElement('div'); ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Daily chest');
-    ov.innerHTML = '<div class="chest-box"><div class="chest-stage">' + chestSVG(150, 'ready').replace('chest-svg', 'chest-svg shake') + '</div><div class="chest-say">Opening…</div></div>';
+    ov.innerHTML = '<div class="chest-box"><div class="chest-stage">' + chestSVG(150, 'ready', tier).replace('chest-svg', 'chest-svg shake') + '</div><div class="chest-say">Opening…</div></div>';
     document.body.appendChild(ov);
     function close() { ov.remove(); document.removeEventListener('keydown', esck); done && done(); }
     function esck(e) { if (e.key === 'Escape') close(); }
     document.addEventListener('keydown', esck);
     var wait = new Promise(function (r) { setTimeout(r, 1300); });
-    Promise.all([api.openChest(), wait]).then(function (x) {
+    Promise.all([api.openChest(tier), wait]).then(function (x) {
       var r = x[0], info = rewardInfo(r), box = ov.querySelector('.chest-box'), eq = '';
       if (r.kind === 'theme' || r.kind === 'bg' || r.kind === 'pat' || r.kind === 'title') eq = '<button type="button" class="btn primary" id="rw-eq">' + (r.kind === 'title' ? 'Wear it' : 'Use it now') + '</button>';
       box.style.setProperty('--rc', info.rar[1]);
-      box.innerHTML = '<div class="chest-stage">' + chestSVG(110, 'open') + '</div><div class="rw ' + r.rarity + '"><div class="rw-prev">' + info.prev + '</div><div class="rw-rar" style="background:' + info.rar[1] + '">' + info.rar[0] + '</div><div class="rw-name">' + esc(info.name) + '</div><div class="muted small">' + esc(info.kind) + '</div></div><div class="chest-act">' + eq + '<button type="button" class="btn" id="rw-x">Close</button></div>';
+      box.innerHTML = '<div class="chest-stage">' + chestSVG(110, 'open', tier) + '</div><div class="rw ' + r.rarity + '"><div class="rw-prev">' + info.prev + '</div><div class="rw-rar" style="background:' + info.rar[1] + '">' + info.rar[0] + '</div><div class="rw-name">' + esc(info.name) + '</div><div class="muted small">' + esc(info.kind) + '</div></div><div class="chest-act">' + eq + '<button type="button" class="btn" id="rw-x">Close</button></div>';
       var b = box.querySelector('#rw-eq'); if (b) b.onclick = function () {
         var p = r.kind === 'theme' ? api.setChat(r.key, m.chat_bg) : r.kind === 'bg' ? api.setChat(m.chat_theme, r.key) : r.kind === 'pat' ? api.setCard(r.key, m.showcase || []) : api.setTitle(r.key);
         p.then(close, function (e) { b.textContent = friendly(e); });
@@ -266,7 +270,7 @@
     }).catch(function (e) { ov.querySelector('.chest-say').textContent = friendly(e); setTimeout(close, 2200); });
   }
   function bindChest(scope, done) {
-    [].forEach.call(scope.querySelectorAll('.hub-chest[data-chest=ready]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); chestModal(memoSet ? memo : cached(), done); }; });
+    [].forEach.call(scope.querySelectorAll('.hub-chest[data-chest=ready]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); chestModal(memoSet ? memo : cached(), done, b.dataset.tier); }; });
   }
   api.THEMES = THEMES; api.BGS = BGS; api.RARITY = RARITY; api.chestSVG = chestSVG; api.chestCard = chestCard; api.bindChest = bindChest; api.rewardInfo = rewardInfo;
   w.HubSocial = api;

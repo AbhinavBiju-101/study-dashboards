@@ -175,6 +175,11 @@
     if (c.req.indexOf('tier:') === 0) return 'Reach ' + C.tiers[+k] + ' (level ' + (+k * 5 + 1) + ')';
     return 'Earn the title “' + ((S.ACH[k] || [k])[0]) + '”';
   }
+  /* what the big character wears: equipped items, with a previewed (locked) item swapped into its slot */
+  function shownCos(m) {
+    var worn = m.cos || []; if (!tryOn || !window.HubCos || !HubCos.BY[tryOn]) return worn;
+    return worn.filter(function (id) { return HubCos.BY[id] && HubCos.BY[id].slot !== HubCos.BY[tryOn].slot; }).concat([tryOn]);
+  }
   function wardrobe(m, cls, C, L) {
     var all = HubCos.forClass(cls), have = m.cos_have || [], worn = m.cos || [];
     var list = all.filter(function (c) { return wardSlot === 'all' || c.slot === wardSlot; });
@@ -194,7 +199,7 @@
   function charCard(m) {
     if (!m.cls || !window.HubChars) return '';
     var L = S.level(m.xp, m.cls), cls = I.key(m.cls), C = I.CLASSES[cls], worn = m.cos || [];
-    var show = tryOn ? worn.filter(function (id) { return HubCos.BY[id].slot !== HubCos.BY[tryOn].slot; }).slice(0, 2).concat([tryOn]) : worn;
+    var show = shownCos(m);
     var slots = worn.map(function (id) { var c = HubCos.BY[id]; return c && c.cls === cls ? '<span class="cos-chip" style="--rc:' + S.RARITY[c.rarity][1] + '">' + E(c.name) + '</span>' : ''; }).join('');
     var row = C.tiers.map(function (nm, i) { var on = i <= L.tier; return '<div class="chr' + (i === L.tier ? ' cur' : '') + (on ? '' : ' lockd') + '" title="' + E(nm) + (on ? '' : ' (reach level ' + (i * 5 + 1) + ')') + '">' + HubChars.svg(cls, i, 'idle', { size: 70, id: 'r' + i }) + '<small>' + E(nm) + '</small></div>'; }).join('');
     return '<div class="card section"><h2>Your character</h2><p class="muted small" style="margin:4px 0 8px">The ' + E(C.n) + ' <b>' + E(L.title) + '</b>. Your character gains new gear every tier. This is who will fight your duels.</p>' +
@@ -265,8 +270,8 @@
     bindClass($('clsbox'), render);
     [].forEach.call(root.querySelectorAll('[data-pose]'), function (b) { b.onclick = function () {
       var box = $('chbox'), L = S.level(m.xp, m.cls), cls = I.key(m.cls); clearTimeout(box._t);
-      box.innerHTML = HubChars.svg(cls, L.tier, b.dataset.pose, { size: 190, id: 'main', cos: m.cos });
-      if (b.dataset.pose === 'attack' || b.dataset.pose === 'hit') box._t = setTimeout(function () { box.innerHTML = HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main', cos: m.cos }); }, 900); }; });
+      box.innerHTML = HubChars.svg(cls, L.tier, b.dataset.pose, { size: 190, id: 'main', cos: shownCos(m) });
+      if (b.dataset.pose === 'attack' || b.dataset.pose === 'hit') box._t = setTimeout(function () { box.innerHTML = HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main', cos: shownCos(m) }); }, 900); }; });
     [].forEach.call(root.querySelectorAll('[data-ws]'), function (b) { b.onclick = function () { wardSlot = b.dataset.ws; render(); }; });
     [].forEach.call(root.querySelectorAll('[data-try]'), function (b) { b.onclick = function () { tryOn = tryOn === b.dataset.try ? null : b.dataset.try; render(); }; });
     [].forEach.call(root.querySelectorAll('[data-cos]'), function (b) { b.onclick = function () {

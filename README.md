@@ -157,3 +157,8 @@ Setup: re-run `supabase/social.sql` (new tables `duels`, `duel_questions`, `duel
 - **Class cosmetics** (`static/hub-cos.js`, generated): 13 per class (head, back, chest, aura, weapon). A character wears up to 5, at most one per slot, only from its own class. Each one has a description and an unlock rule: reach a tier, earn a title, or find it in the daily chest. The Friends > Profile tab has a wardrobe grid (scrollable, filter by slot, Preview for locked items).
 - Cosmetics show on the profile card, profile character and duel fighters.
 - **To change or add cosmetics** edit `tools/gen_cosmetics.py` and run `python3 tools/gen_cosmetics.py`: it rewrites `static/hub-cos.js` and the catalogue block in `supabase/social.sql` (between `COSMETICS-BEGIN` and `COSMETICS-END`). Re-run `social.sql` afterwards.
+
+## Silver chest, more cosmetics
+
+- **Silver chest**: a second daily chest that opens at 450 XP earned today (the normal one stays at 150). Both can be opened every day. The silver chest never gives common items: about 12% legendary, 30% epic, the rest rare. If you have found everything it pays 180 XP. `social_open_chest(p_tier)` takes `'daily'` or `'silver'`; `chest_log` now has a `tier` column (the SQL migrates the primary key).
+- **Cosmetics**: 23 per class (115 total), including common/rare/epic/legendary heads, backs, chests, auras and weapons. Poses (attack, hit, victory, defeat) now show equipped cosmetics and the previewed one.
