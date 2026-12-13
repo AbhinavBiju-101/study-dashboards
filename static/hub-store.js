@@ -32,6 +32,7 @@
     var att = { id: uid(), ts: Date.now(), subject: a.subject, mode: a.mode || 'subject', secs: Math.round(a.secs || 0),
                 total: rows.length, answered: answered, correct: correct, rows: rows };
     if (a.preset) att.preset = a.preset;
+    if (a.review && a.review.length) att.review = a.review.slice(0, 60);      // the questions you missed or skipped, for the Review log
     if (typeof a.marks === 'number') { att.marks = a.marks; att.max = a.max; att.scheme = a.scheme; }
     var d = read();
     d.attempts.push(att);

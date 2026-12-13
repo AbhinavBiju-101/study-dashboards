@@ -34,7 +34,7 @@
   [['rare_gauntlet', 'Iron Gauntlet', '🧤'], ['rare_ghost', 'Arena Ghost', '👻'], ['rare_warbanner', 'War Banner', '🚩']].forEach(function (a) { ACH[a[0]] = [a[1], 'Found in the daily chest', a[2], 0, 1]; });
   var ACH_ORDER = Object.keys(ACH);
   var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', chest_not_ready: 'Earn 150 XP today to unlock the chest.', chest_opened: 'You already opened today\'s chest. A new one arrives tomorrow.', item_locked: 'You have not found that yet.', bad_item: 'Unknown item.', already_sent: 'You already sent that.', bad_kind: 'Unknown reaction.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.', duel_not_found: 'That duel does not exist any more, or you are not in it.', duel_full: 'This duel already has two players.', duel_started: 'The duel has already started.', duel_not_ready: 'Wait for your opponent to join first.', bad_settings: 'Those duel settings are not allowed.', bad_cosmetics: 'That combination does not work. You can wear one cosmetic per slot (5 max) from your class.', bad_questions: 'The question set was not accepted. Pick between 3 and 60 questions.' };
-  MSG2.no_item = 'You do not have that item.'; MSG2.boost_active = 'A different booster is already running. Let it finish first.'; MSG2.bad_item = 'Unknown item.'; MSG2.quest_not_done = 'That quest is not finished yet.'; MSG2.quest_claimed = 'You already claimed that reward.'; MSG2.bad_quest = 'Unknown quest.'; MSG2.breakthrough_not_ready = 'You need twice the promotion XP for a breakthrough.'; MSG2.league_top = 'You are already in the top league.'; MSG2.bad_league = 'Unknown league.';
+  MSG2.no_item = 'You do not have that item.'; MSG2.boost_active = 'A different booster is already running. Let it finish first.'; MSG2.bad_item = 'Unknown item.'; MSG2.bonus_not_ready = 'The check-in bonus is not ready yet.'; MSG2.quest_not_done = 'That quest is not finished yet.'; MSG2.quest_claimed = 'You already claimed that reward.'; MSG2.bad_quest = 'Unknown quest.'; MSG2.breakthrough_not_ready = 'You need twice the promotion XP for a breakthrough.'; MSG2.league_top = 'You are already in the top league.'; MSG2.bad_league = 'Unknown league.';
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
   /* consumables: only the daily chest drops them */
   var ITEMS = { freeze: ['Streak freeze', '🧊', 'common', 'Saves your streak if you miss a day. Used automatically.'], freeze2: ['Double freeze', '🧊', 'rare', 'Two streak freezes in one.'],
@@ -217,6 +217,8 @@
     openChest: function (tier) { return rpc('social_open_chest', { p_tier: tier || 'daily' }).then(function (r) { return me(true).then(function () { return r; }); }); },
     useItem: function (k) { return rpc('social_use_item', { p_item: k }).then(function () { return me(true); }); },
     breakthrough: function (k) { return rpc('social_breakthrough', { p_kind: k, p_tz: tz() }).then(function (r) { return me(true).then(function () { return r; }); }); },
+    bonusClaim: function () { return rpc('social_bonus_claim', {}); },
+    chestLog: function (before, n) { return rpc('social_chest_log', { p_before: before || null, p_limit: n || 40 }); },
     quests: function () { return rpc('social_quests', { p_tz: tz() }); },
     questEvent: function (k) { return rpc('social_quest_event', { p_kind: k }).catch(function () {}); },
     questClaim: function (id) { return rpc('social_quest_claim', { p_id: id }); },
@@ -258,12 +260,9 @@
   function chestOne(c, tier, compact) {
     var silver = tier === 'silver', nm = silver ? 'Silver chest' : 'Daily chest', st = c.opened ? 'open' : c.xp >= c.goal ? 'ready' : 'idle', pct = Math.min(100, Math.round(100 * c.xp / c.goal));
     var all = silver && c.opened, nth = silver ? ' ' + Math.min(c.n || 1, 3) + ' of 3' : ' #' + (c.n || 1);
-    var msg = all ? 'All 3 silver chests opened' + (c.reward ? ' (latest: <b>' + esc(rewardInfo(c.reward).name) + '</b>)' : '') + '. New ones tomorrow.' : st === 'ready' ? '<b>Your ' + nm.toLowerCase() + ' is ready!</b> Tap it to open.' : 'Earn <b>' + (c.goal - c.xp) + ' more XP</b> today to unlock it.' + (silver ? ' Better odds: rare or better.' : ' Some hold boosters and streak freezes.');
-    if (!all && c.done && c.reward && st !== 'ready') msg = (silver ? 'Silver chest ' : 'Chest ') + c.done + ' gave <b>' + esc(rewardInfo(c.reward).name) + '</b>. ' + msg;
-    if (!all && c.done) msg += ' Each chest costs 50 XP more than the last.';
     return '<div class="chest-card' + (compact ? ' compact' : '') + (silver ? ' silver' : '') + '"><button type="button" class="hub-chest" data-chest="' + st + '" data-tier="' + tier + '" aria-label="' + (st === 'ready' ? 'Open your ' + nm.toLowerCase() : nm) + '"' + (st === 'ready' ? '' : ' tabindex="-1"') + '>' + chestSVG(compact ? 52 : 84, st, tier) + '</button>' +
-      '<div class="chest-main"><div class="chest-top"><b>' + nm + nth + '</b><span class="muted small">' + Math.min(c.xp, c.goal) + ' / ' + c.goal + ' XP' + (!silver && c.total ? ' · ' + c.total + ' opened' : '') + '</span></div>' +
-      '<div class="xp-bar chest-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div><div class="small chest-msg">' + msg + '</div></div></div>';
+      '<div class="chest-main"><div class="chest-top"><b>' + nm + nth + '</b><span class="muted small">' + (all ? 'all 3 opened' : Math.min(c.xp, c.goal) + ' / ' + c.goal + ' XP' + (st === 'ready' ? ' · tap to open' : '')) + '</span></div>' +
+      '<div class="xp-bar chest-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div></div></div>';
   }
   function chestCard(m, compact) {
     return chestOne(m.chest || { goal: 150, xp: 0 }, 'daily', compact) + (m.silver ? chestOne(m.silver, 'silver', compact) : '');
@@ -291,8 +290,45 @@
   function bindChest(scope, done) {
     [].forEach.call(scope.querySelectorAll('.hub-chest[data-chest=ready]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); chestModal(memoSet ? memo : cached(), done, b.dataset.tier); }; });
   }
-  api.THEMES = THEMES; api.BGS = BGS; api.RARITY = RARITY; api.chestSVG = chestSVG; api.chestCard = chestCard; api.bindChest = bindChest; api.rewardInfo = rewardInfo; api.ITEMS = ITEMS; api.ITEM_ORDER = ITEM_ORDER;
+  api.THEMES = THEMES; api.BGS = BGS; api.RARITY = RARITY; api.chestSVG = chestSVG; api.chestCard = chestCard; api.bindChest = bindChest; api.rewardInfo = rewardInfo; api.mountQuests = mountQuests; api.QT = QT; api.ITEMS = ITEMS; api.ITEM_ORDER = ITEM_ORDER;
   w.HubSocial = api;
+
+
+  /* ---------- daily quests + check-in bonus (home page) ---------- */
+  var QT = { answer20: 'Answer 20 questions', answer50: 'Answer 50 questions', mixed: 'Finish a mixed quiz', subject: 'Finish a subject quiz', subjects2: 'Quizzes in 2 subjects', weak: 'Weak-topics quiz', acc80: 'Score 80%+', perfect: 'Perfect score', read_weak: 'Open a weak topic', read10: 'Read 10 minutes', read25: 'Read 25 minutes', share: 'Share your invite link', weakfix: 'Fix your weak topics', weak3: 'Practise 3 weak topics', duel: 'Play a duel', duel3: 'Play 3 duels', duelwin: 'Win a duel', duelwin2: 'Win 2 duels', chat: 'Message a friend', all: 'Whole quest board cleared' };
+  var QIC = { answer20: '✏️', answer50: '📚', mixed: '🔀', subject: '📘', subjects2: '🧭', weak: '🎯', acc80: '🏅', perfect: '💯', read_weak: '📖', read10: '⏱️', read25: '⏱️', share: '🔗', weakfix: '🩹', weak3: '🩹', duel: '⚔️', duel3: '⚔️', duelwin: '🏆', duelwin2: '🏆', chat: '💬' };
+  function timeLeft(ms) {
+    var m = Math.max(0, Math.round((ms - Date.now()) / 60000)), h = Math.floor(m / 60);
+    return h ? h + 'h ' + (m % 60) + 'm' : (m % 60) + 'm';
+  }
+  function mountQuests(box, onChange) {
+    if (!box) return Promise.resolve();
+    var timer = null;
+    function draw() {
+      return api.quests().then(function (q) {
+        clearTimeout(timer);
+        if (!q) { box.hidden = true; return; }
+        box.hidden = false;
+        var todo = q.quests.filter(function (x) { return !x.claimed; }).length, b = q.bonus || {}, ends = new Date(q.ends_at).getTime();
+        box.innerHTML = '<div class="qhead"><h2>Daily quests</h2><span class="muted small">' + todo + ' to go · ' + timeLeft(ends) + ' left</span></div>' +
+          '<div class="qrow qbonus' + (b.ready ? ' ready' : '') + '"><span class="q-ic">🎟️</span><div class="q-tx"><b>Check-in bonus</b><span class="muted small">' + (b.ready ? 'Ready to claim. Another one arrives every ' + b.every_h + ' hours.' : 'Next one in <span id="qb-t">' + timeLeft(b.next_at) + '</span>') + '</span></div>' +
+            (b.ready ? '<button class="btn sm primary" data-bonus>Claim +' + b.xp + ' XP</button>' : '<span class="q-xp">+' + b.xp + ' XP</span>') + '</div>' +
+          q.quests.map(function (x) {
+            var pct = Math.round(100 * x.progress / x.target);
+            return '<div class="qrow' + (x.claimed ? ' claimed' : '') + '"><span class="q-ic">' + (QIC[x.id] || '⭐') + '</span><div class="q-tx"><b>' + esc(x.title) + '</b><div class="xp-bar q-bar"><i style="width:' + pct + '%"></i></div><span class="muted small">' + x.progress + ' / ' + x.target + '</span></div>' +
+              (x.claimed ? '<span class="q-done">✓ +' + x.xp + ' XP</span>' : x.done ? '<button class="btn sm primary" data-claim="' + x.id + '">Claim +' + x.xp + ' XP</button>' : '<span class="q-xp">+' + x.xp + ' XP</span>') + '</div>';
+          }).join('') +
+          '<div class="qrow qall' + (q.all.claimed ? ' claimed' : '') + '"><span class="q-ic">🎁</span><div class="q-tx"><b>Clear the whole board</b><span class="muted small">Bonus for finishing every quest today</span></div>' +
+            (q.all.claimed ? '<span class="q-done">✓ +' + q.all.xp + ' XP</span>' : q.all.done ? '<button class="btn sm primary" data-claim="all">Claim +' + q.all.xp + ' XP</button>' : '<span class="q-xp">+' + q.all.xp + ' XP</span>') + '</div><div class="so-msg" id="qm" role="status"></div>';
+        function after() { return me(true).then(function (m) { if (onChange) onChange(m); return draw(); }); }
+        function fail(btn, e) { btn.disabled = false; var el = box.querySelector('#qm'); if (el) { el.className = 'so-msg err'; el.textContent = api.friendly(e); } }
+        [].forEach.call(box.querySelectorAll('[data-claim]'), function (btn) { btn.onclick = function () { btn.disabled = true; api.questClaim(btn.dataset.claim).then(after).catch(function (e) { fail(btn, e); }); }; });
+        var bb = box.querySelector('[data-bonus]'); if (bb) bb.onclick = function () { bb.disabled = true; api.bonusClaim().then(after).catch(function (e) { fail(bb, e); }); };
+        if (!b.ready && b.next_at) timer = setTimeout(draw, Math.min(60000, Math.max(1000, b.next_at - Date.now() + 500)));
+      }).catch(function (e) { box.hidden = false; box.innerHTML = '<h2>Daily quests</h2><p class="so-msg err">' + esc(api.friendly(e)) + '</p>'; });
+    }
+    return draw();
+  }
 
   /* ---------- nav chip, home card, XP toast ---------- */
   function paint() {
@@ -300,6 +336,8 @@
     if (chip) {
       if (m && m.username) { chip.hidden = false; chip.textContent = 'Lv ' + level(m.xp, m.cls).level; chip.title = m.xp.toLocaleString() + ' XP'; } else chip.hidden = true;
     }
+    var qc = document.getElementById('quest-card');
+    if (qc) { if (!m || !m.username) qc.hidden = true; else if (!qc.dataset.mounted) { qc.dataset.mounted = '1'; mountQuests(qc, function () { paint(); }); } }
     var card = document.getElementById('xp-card');
     if (card) {
       if (!m || !m.username) { card.hidden = true; return; }

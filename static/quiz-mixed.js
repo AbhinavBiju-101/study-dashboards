@@ -227,7 +227,9 @@
     var rows = R.Q.map(function (q) { return [q.s, SECS[q.c].label, q.l, q.ans === null ? -1 : (q.ans === q.a ? 1 : 0), qid(q)]; });
     var sc = window.HubMarking ? HubMarking.score(rows.map(function (r) { return r[3]; })) : null;
     R.marks = sc;
-    var saved = HubStore.record({ subject: 'mixed', mode: 'mixed', preset: weakRun ? 'weak' : '', secs: secs, rows: rows, marks: sc && sc.marks, max: sc && sc.max, scheme: sc && [sc.scheme.c, sc.scheme.w, sc.scheme.u] });
+    var review = [];
+    R.Q.forEach(function (q, i) { if (q.ans === q.a) return; review.push({ q: String(q.q).slice(0, 600), o: (q.o || []).map(function (x) { return String(x).slice(0, 240); }), a: q.a, c: q.ans === null ? null : q.ans, sec: SECS[q.c].label, lv: q.l, r: q.ans === null ? -1 : 0, s: q.s }); });
+    var saved = HubStore.record({ subject: 'mixed', mode: 'mixed', preset: weakRun ? 'weak' : '', secs: secs, rows: rows, review: review, marks: sc && sc.marks, max: sc && sc.max, scheme: sc && [sc.scheme.c, sc.scheme.w, sc.scheme.u] });
     R.saved = !!saved; R.secs = secs; R.filter = 'all';
     drawResults();
     window.scrollTo(0, 0);

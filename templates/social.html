@@ -83,7 +83,7 @@
   function leagues() {
     var P = pk(state.period);
     $('pane').innerHTML = '<div class="so-seg lg-seg" role="group" aria-label="League">' + PERIODS.map(function (x) { return '<button data-p="' + x[0] + '" aria-pressed="' + (state.period === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-      '<div id="qcard" class="card">Loading…</div><div id="lgcard" class="card lg-card">Loading…</div><div class="card section"><h2>Ranking with friends</h2><p class="muted small" id="lg-note" style="margin:4px 0 8px"></p><div id="lg">Loading…</div></div>' +
+      '<div id="lgcard" class="card lg-card">Loading…</div><div class="card section"><h2>Ranking with friends</h2><p class="muted small" id="lg-note" style="margin:4px 0 8px"></p><div id="lg">Loading…</div></div>' +
       '<div class="card section" id="gbox">Loading…</div>' +
       '<div class="card section"><h2>The ' + P[1].toLowerCase() + ' ladder</h2><p class="muted small" style="margin:4px 0 12px">Cut-offs are fixed XP amounts, so you are never competing against anyone. Finish a ' + (state.period === 'day' ? 'day' : state.period === 'week' ? 'week' : 'month') + ' above the promotion line to move up, below the demotion line to move down.</p><div id="ladder"></div></div>' +
       '<details class="card section"><summary style="cursor:pointer;font-weight:700">How XP, levels and leagues work</summary>' + rules() + '</details>';
@@ -112,7 +112,7 @@
           '<span class="small">' + (c[0] != null ? '▲ ' + c[0].toLocaleString() : '—') + '</span><span class="small muted">' + (c[1] != null ? '▼ <' + c[1].toLocaleString() : '—') + '</span></div>';
       }).join('') + '</div>';
     }).catch(function (e) { $('lgcard').innerHTML = '<p class="so-msg err">' + E(S.friendly(e)) + '</p>'; });
-    quests(); globalBoard();
+    globalBoard();
     S.leaderboard(state.period).then(function (rows) {
       $('lg-note').textContent = state.period === 'day' ? 'Resets at midnight in your time zone.' : state.period === 'week' ? 'Weeks run Monday to Sunday in your time zone.' : 'Months follow the calendar in your time zone.';
       $('lg').innerHTML = rows.map(function (r, i) {
@@ -122,25 +122,6 @@
       }).join('') + (rows.length < 2 ? '<p class="muted" style="margin-top:14px">It is just you so far. <a href="#friends" data-go="friends">Add friends</a> to compare.</p>' : '');
       var go = $('lg').querySelector('[data-go]'); if (go) go.onclick = function (e) { e.preventDefault(); state.tab = 'friends'; history.replaceState(null, '', '#friends'); render(); };
     }).catch(function (e) { $('lg').innerHTML = '<p class="so-msg err">' + E(S.friendly(e)) + '</p>'; });
-  }
-  /* ---------- daily quests ---------- */
-  var QIC = { answer20: '✏️', answer50: '📚', mixed: '🔀', subject: '📘', subjects2: '🧭', weak: '🎯', acc80: '🏅', read_weak: '📖', share: '🔗', duel: '⚔️', duelwin: '🏆', chat: '💬' };
-  function quests() {
-    var box = $('qcard'); if (!box) return;
-    S.quests().then(function (q) {
-      if (!q) { box.innerHTML = ''; return; }
-      var todo = q.quests.filter(function (x) { return !x.claimed; }).length;
-      box.innerHTML = '<div class="section-head" style="margin-bottom:6px"><h2>Daily quests</h2><span class="muted small">' + todo + ' to go · ' + left(q.ends_at) + '</span></div>' +
-        q.quests.map(function (x) {
-          var pct = Math.round(100 * x.progress / x.target);
-          return '<div class="qrow' + (x.claimed ? ' claimed' : '') + '"><span class="q-ic">' + (QIC[x.id] || '⭐') + '</span><div class="q-tx"><b>' + E(x.title) + '</b><div class="xp-bar q-bar"><i style="width:' + pct + '%"></i></div><span class="muted small">' + x.progress + ' / ' + x.target + '</span></div>' +
-            (x.claimed ? '<span class="q-done">✓ +' + x.xp + ' XP</span>' : x.done ? '<button class="btn sm primary" data-claim="' + x.id + '">Claim +' + x.xp + ' XP</button>' : '<span class="q-xp">+' + x.xp + ' XP</span>') + '</div>';
-        }).join('') +
-        '<div class="qrow qall' + (q.all.claimed ? ' claimed' : '') + '"><span class="q-ic">🎁</span><div class="q-tx"><b>Finish all four</b><span class="muted small">Bonus for clearing the whole board</span></div>' +
-          (q.all.claimed ? '<span class="q-done">✓ +' + q.all.xp + ' XP</span>' : q.all.done ? '<button class="btn sm primary" data-claim="all">Claim +' + q.all.xp + ' XP</button>' : '<span class="q-xp">+' + q.all.xp + ' XP</span>') + '</div><div class="so-msg" id="qm" role="status"></div>';
-      [].forEach.call(box.querySelectorAll('[data-claim]'), function (b) { b.onclick = function () {
-        b.disabled = true; S.questClaim(b.dataset.claim).then(function () { return S.me(true); }).then(function (n) { state.me = n; state.lgData = null; render(); }).catch(function (e) { b.disabled = false; msg('qm', S.friendly(e), 'err'); }); }; });
-    }).catch(function (e) { box.innerHTML = '<h2>Daily quests</h2><p class="so-msg err">' + E(S.friendly(e)) + '</p>'; });
   }
   /* ---------- global league board ---------- */
   var gscope = 'league';
@@ -164,7 +145,7 @@
       '<tr><th>Quiz of 10+ new answers</th><td>+20 XP for 80% or better, +30 for a perfect score (a quiz earns at most 300 from these)</td></tr>' +
       '<tr><th>First quiz of the day</th><td>+25 XP, plus 5 per streak day (up to 7)</td></tr><tr><th>Too fast</th><td>Finishing quicker than a second per answer earns nothing</td></tr>' +
       '<tr><th>Levels</th><td>Level <i>n</i> starts at 50·n·(n−1) XP: 100 for level 2, 300 for 3, 1,000 for 5</td></tr><tr><th>Tiers &amp; classes</th><td>Every 5 levels you reach a new tier. From level 2 pick Warrior, Archer or Wizard: each has its own tier names and colour theme.</td></tr>' +
-      '<tr><th>Weekends</th><td>Saturday and Sunday pay double XP (it does not stack with a booster; a ×3 booster still wins)</td></tr><tr><th>Daily quests</th><td>Four quests a day, each pays XP when you claim it, plus a bonus for clearing all four</td></tr><tr><th>Daily chests</th><td>No limit: the first needs 150 XP earned today, and each one after costs 50 XP more (150, 200, 250 …). Silver chests: up to 3 a day, 450 XP for the first and 50 more each time.</td></tr><tr><th>Leagues</th><td>Daily, weekly and monthly ladders (Bronze to Obsidian). Finish a period above the promotion cut-off to move up, below the demotion cut-off to move down.</td></tr><tr><th>Breakthrough</th><td>With double the promotion XP you can cash it in to move up a tier immediately. You start the new league at 0 XP for that period and cannot be demoted until it ends.</td></tr><tr><th>Skipped</th><td>Unanswered questions earn 0, never a penalty. Your marking scheme only affects your marks.</td></tr></table>' +
+      '<tr><th>Weekends</th><td>Saturday and Sunday pay double XP (it does not stack with a booster; a ×3 booster still wins)</td></tr><tr><th>Daily quests</th><td>Five quests a day, each pays XP when you claim it, plus 150 XP for clearing them all. A check-in bonus of 50 XP can be claimed every 5 hours. Reading your notes actively earns 1 XP a minute (up to 45 a day)</td></tr><tr><th>Daily chests</th><td>No limit: the first needs 150 XP earned today, and each one after costs 50 XP more (150, 200, 250 …). Silver chests: up to 3 a day, 450 XP for the first and 50 more each time.</td></tr><tr><th>Leagues</th><td>Daily, weekly and monthly ladders (Bronze to Obsidian). Finish a period above the promotion cut-off to move up, below the demotion cut-off to move down.</td></tr><tr><th>Breakthrough</th><td>With double the promotion XP you can cash it in to move up a tier immediately. You start the new league at 0 XP for that period and cannot be demoted until it ends.</td></tr><tr><th>Skipped</th><td>Unanswered questions earn 0, never a penalty. Your marking scheme only affects your marks.</td></tr></table>' +
       '<p class="muted small" style="margin-top:8px">XP is awarded by the server when a quiz is saved to your account, so quizzes taken while signed out do not count until you sign in on that device.</p>';
   }
 
@@ -358,7 +339,7 @@
       (rows || '<p class="muted small">Nothing yet. Open daily chests to find some.</p>') + '<div class="so-msg" id="itm" role="status"></div></div>';
   }
   /* ---------- XP log ---------- */
-  var xpl = { rows: [], more: false, busy: false };
+  var xpl = { rows: [], more: false, busy: false, view: 'xp' };
   function xpTime(ts) { return new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
   function xpDay(d) { var t = new Date(d + 'T12:00:00'); return t.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }); }
   function xpWhat(r) {
@@ -376,13 +357,16 @@
       return [title, bits];
     }
     if (r.kind === 'chest') return ['Chest bonus', ['Everything cosmetic was already found']];
+    if (r.kind === 'read') return ['Active reading', [Math.floor(((mt && mt.secs) || 0) / 60) + ' min of reading today']];
+    if (r.kind === 'bonus') return ['Check-in bonus', []];
+    if (r.kind === 'quest') return ['Daily quest', [E((S.QT || {})[mt && mt.quest] || 'Quest reward')]];
     if (r.kind === 'duel') return ['Duel', []];
     return [E(r.kind || 'XP'), []];
   }
   function xplogLoad(append) {
     if (xpl.busy) return; xpl.busy = true;
     var before = append && xpl.rows.length ? xpl.rows[xpl.rows.length - 1].id : null;
-    S.xpLog(before, 40).then(function (r) { xpl.rows = append ? xpl.rows.concat(r.rows) : r.rows; xpl.more = r.more; xpl.busy = false; if (state.tab === 'xplog') xplogDraw(); })
+    S.xpLog(before, 40).then(function (r) { xpl.rows = append ? xpl.rows.concat(r.rows) : r.rows; xpl.more = r.more; xpl.busy = false; if (state.tab === 'xplog' && xpl.view !== 'chests') xplogDraw(); })
       .catch(function (e) { xpl.busy = false; if ($('xl')) $('xl').innerHTML = '<p class="so-msg err">' + E(S.friendly(e)) + '</p>'; });
   }
   function xplogDraw() {
@@ -395,9 +379,32 @@
     }).join('') + (xpl.more ? '<button class="btn" id="xm" style="margin-top:10px">Load older</button>' : '') : '<p class="muted">No XP yet. Answer some quiz questions and each reward is listed here.</p>';
     var b = $('xm'); if (b) b.onclick = function () { b.disabled = true; xplogLoad(true); };
   }
+  /* chest history */
+  var chl = { rows: [], more: false, busy: false };
+  function chestLoad(append) {
+    if (chl.busy) return; chl.busy = true;
+    var before = append && chl.rows.length ? chl.rows[chl.rows.length - 1].ts : null;
+    S.chestLog(before, 40).then(function (r) { chl.rows = append ? chl.rows.concat(r.rows) : r.rows; chl.more = r.more; chl.busy = false; if (state.tab === 'xplog' && xpl.view === 'chests') chestDraw(); })
+      .catch(function (e) { chl.busy = false; if ($('xl')) $('xl').innerHTML = '<p class="so-msg err">' + E(S.friendly(e)) + '</p>'; });
+  }
+  function chestDraw() {
+    var days = [], idx = {};
+    chl.rows.forEach(function (r) { var k = new Date(r.ts).toDateString(); if (!(k in idx)) { idx[k] = days.length; days.push({ ts: r.ts, rows: [] }); } days[idx[k]].rows.push(r); });
+    $('xl').innerHTML = days.length ? days.map(function (d) {
+      return '<div class="xl-day"><div class="xl-dh"><b>' + E(new Date(d.ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })) + '</b><span class="muted small">' + d.rows.length + ' chest' + (d.rows.length === 1 ? '' : 's') + '</span></div>' + d.rows.map(function (r) {
+        var ri = S.rewardInfo(r);
+        return '<div class="xl-row"><span class="xl-t muted small">' + xpTime(r.ts) + '</span><div class="xl-w"><b>' + E(ri.name) + ' <i style="color:' + ri.rar[1] + ';font-style:normal" title="' + ri.rar[0] + '">●</i></b><span class="muted small">' + (r.tier === 'silver' ? 'Silver chest' : 'Daily chest') + ' · ' + E(ri.rar[0]) + ' · ' + E(String(ri.kind).split(' · ')[0]) + '</span></div></div>';
+      }).join('') + '</div>';
+    }).join('') + (chl.more ? '<button class="btn" id="xm" style="margin-top:10px">Load older</button>' : '') : '<p class="muted">No chests opened yet. Earn XP to unlock your first one.</p>';
+    var b = $('xm'); if (b) b.onclick = function () { b.disabled = true; chestLoad(true); };
+  }
   function xplog() {
-    $('pane').innerHTML = '<div class="card"><div class="section-head" style="margin-bottom:6px"><h2>XP log</h2><button class="btn sm" id="xr">Refresh</button></div><p class="muted small" style="margin:0 0 8px">Every quiz and chest that gave you XP, newest first. Rewards from before this log existed show only the answer counts.</p><div id="xl">Loading…</div></div>';
-    $('xr').onclick = function () { xplogLoad(false); }; xpl.busy = false; xplogLoad(false);
+    $('pane').innerHTML = '<div class="card"><div class="section-head" style="margin-bottom:6px"><h2>' + (xpl.view === 'chests' ? 'Chest log' : 'XP log') + '</h2><button class="btn sm" id="xr">Refresh</button></div>' +
+      '<div class="so-seg" role="group" aria-label="Log" style="margin-bottom:8px"><button data-xv="xp" aria-pressed="' + (xpl.view !== 'chests') + '">XP</button><button data-xv="chests" aria-pressed="' + (xpl.view === 'chests') + '">Chests</button></div>' +
+      '<p class="muted small" style="margin:0 0 8px">' + (xpl.view === 'chests' ? 'Everything your chests have given you, newest first.' : 'Quizzes, quests, reading and bonuses that gave you XP, newest first. Rewards from before this log existed show only the answer counts.') + '</p><div id="xl">Loading…</div></div>';
+    [].forEach.call($('pane').querySelectorAll('[data-xv]'), function (b) { b.onclick = function () { xpl.view = b.dataset.xv; xplog(); }; });
+    if (xpl.view === 'chests') { $('xr').onclick = function () { chestLoad(false); }; chl.busy = false; chestLoad(false); }
+    else { $('xr').onclick = function () { xplogLoad(false); }; xpl.busy = false; xplogLoad(false); }
   }
 
   /* ---------- activity ---------- */
@@ -407,7 +414,7 @@
     S.feed(40).then(function (rows) {
       $('fd').innerHTML = rows.length ? rows.map(function (r) {
         var who = r.is_me ? 'You' : '<b data-user="' + E(r.username) + '" tabindex="0" class="hcu">' + E(r.display_name || r.username) + '</b>', d = r.data || {}, t;
-        if (r.kind === 'quiz') t = who + (r.is_me ? ' finished' : ' finished') + ' a quiz' + (d.subject ? ' in <b>' + E((Hub.subjects[d.subject] || {}).code || d.subject) + '</b>' : '') + (d.pct != null ? ' (' + d.pct + '% of ' + d.answered + ')' : '') + ' <span class="muted">+' + d.xp + ' XP</span>';
+        if (r.kind === 'quiz') t = who + (r.is_me ? ' finished' : ' finished') + ' a quiz' + (d.subject ? ' in <b>' + E((Hub.subjects[d.subject] || {}).code || d.subject) + '</b>' : '') + (d.pct != null ? ' (' + d.pct + '% of ' + d.answered + ')' : '');
         else if (r.kind === 'level') t = who + ' reached <b>level ' + d.level + '</b> 🎉';
         else if (r.kind === 'league') t = who + (d.result === 'promoted' ? ' moved up to ' : ' dropped to ') + '<b>' + I.LEAGUES[d.tier].n + '</b> in the ' + ({ day: 'daily', week: 'weekly', month: 'monthly' }[d.ladder] || '') + ' league ' + (d.result === 'promoted' ? '⬆' : '⬇');
         else if (r.kind === 'title') t = who + ' earned the title <b>\u201c' + E((S.ACH[d.k] || [d.k])[0]) + '\u201d</b> 🏆';

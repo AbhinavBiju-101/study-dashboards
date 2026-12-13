@@ -181,3 +181,13 @@ Setup: re-run `supabase/social.sql` (new tables `duels`, `duel_questions`, `duel
 - **Weekend double XP**: Saturday and Sunday (user's local day) pay ×2 on quiz XP; it does not stack with boosters (the larger multiplier wins). Switch via `is_bonus_day()` in `social.sql`.
 - Cosmetic cards now always show the unlock condition, with a tick once unlocked.
 - Re-run `supabase/social.sql` after updating.
+
+## Reading XP, review log, more quests, check-in bonus
+
+- **Active reading time** (`static/hub-reading.js`, on every notes page and the Common reader): time counts only while the tab is visible and focused, you touched the page in the last 90 s, and you scrolled (or used the arrow / page keys) in the last 3 minutes. Signed-in users earn **1 XP per active minute, up to 45 XP a day**; a small "📖 n min read today" chip appears after each save. The server (`social_read_ping`) caps every report by the real time since the previous one, so it cannot be inflated by sending big numbers. Reading XP does not get weekend or booster multipliers.
+- **Review log** (`/review`, nav "Review"): every question you miss or skip is saved with the options, the answer you picked and the right one (single-subject quizzes read the page's `QUESTIONS` / `answers`, the mixed quiz saves them itself). Filter by subject, age (over a week / month / 3 months), missed vs skipped, search text, and hide the answers to self-test. Quizzes taken before this update only have scores, so they are not listed. Quizzes on dashboards that do not expose `QUESTIONS` (for example BAMAT207's own page) log scores only.
+- **Daily quests** moved to the home page and are now five a day from a pool of 19, including duels (play 1 or 3, win 1 or 2), weak-topic quests (get 8 answers right in a weak topic, practise 3 weak topics; "weak" = a section under 70% over at least 5 earlier answers), a perfect score, and reading 10 or 25 minutes. Clearing the board pays **150 XP**.
+- **Check-in bonus**: 50 XP you claim yourself, once every 5 hours (home page, above the quests).
+- **Chest log** on Friends → XP log → Chests; the one-liners under the chests are gone. XP log also lists reading, check-in bonuses and quest rewards; the Activity tab no longer shows XP.
+- **Mixed quiz and BAJAP101**: `banks.py` had no loader for BAJAP101 (its bank is `questions.json` with modules/topics, not `quiz_bank.json`), so it was skipped. Added `_jap()`; sections are labelled `M1 · topic` like the dashboard's own result screen. A missing or unreadable bank file now skips that subject instead of failing the whole hub.
+- Re-run `supabase/social.sql` after updating.

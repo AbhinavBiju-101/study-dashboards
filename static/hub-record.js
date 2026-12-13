@@ -30,6 +30,16 @@
       extra = { marks: sc.marks, max: sc.max, scheme: [sc.scheme.c, sc.scheme.w, sc.scheme.u] };
       setTimeout(function () { try { w.HubMarking.banner(rows.map(function (r) { return r[3]; })); } catch (e) {} }, 80);
     }
-    w.HubStore.record({ subject: slug, mode: 'subject', secs: a.secs, rows: rows, marks: extra.marks, max: extra.max, scheme: extra.scheme });
+    var review = [];     // wrong or skipped questions with the options, so the Review log can show them later
+    try {
+      var ans = (function () { try { return typeof answers !== 'undefined' && Array.isArray(answers) && answers.length === src.length ? answers : null; } catch (e) { return null; } })();
+      if (qs) src.forEach(function (r, i) {
+        if (r[2] !== 0 && r[2] !== -1) return;
+        var q = qs[i], o = q.options || q.o, a2 = q.answer != null ? q.answer : q.a, c = ans && ans[i] != null ? ans[i] : (q.ans != null ? q.ans : null);
+        if (!stem(q)) return;
+        review.push({ q: String(stem(q)).slice(0, 600), o: Array.isArray(o) ? o.map(function (x) { return String(x).slice(0, 240); }) : null, a: typeof a2 === 'number' ? a2 : null, c: typeof c === 'number' ? c : null, sec: String(r[0]), lv: String(r[1]), r: r[2] });
+      });
+    } catch (e) {}
+    w.HubStore.record({ subject: slug, mode: 'subject', secs: a.secs, rows: rows, review: review, marks: extra.marks, max: extra.max, scheme: extra.scheme });
   };
 })(window);

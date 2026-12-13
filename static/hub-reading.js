@@ -58,7 +58,46 @@
       title: (h1 ? h1.textContent : document.title).replace(/\s+/g, ' ').trim().slice(0, 120), secId: sec.id, secTitle: sec.title, pct: pct, ts: Date.now() };
     var d = read(); d.last = pos; d.bySlug[D.slug] = pos; write(d); cloudPut(d);
   }
+  /* ---- active reading time: counts only while the tab is visible and focused, you interacted in the last 90 s,
+   *      and the page has been scrolled (or navigated by keyboard) in the last 3 minutes. Signed-in users earn 1 XP per active minute (45 a day). ---- */
+  var act = { last: 0, moved: 0, secs: 0, sent: 0, busy: false, pill: null, fade: 0 };
+  function mark(e) {
+    var t = Date.now(); act.last = t;
+    var k = e && e.type === 'keydown' ? e.key : '';
+    if (!e || e.type === 'scroll' || e.type === 'wheel' || e.type === 'touchmove' || (k && /^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| )$/.test(k))) act.moved = t;
+  }
+  function pill(r) {
+    if (!r) return;
+    if (!act.pill) {
+      act.pill = document.createElement('div'); act.pill.setAttribute('role', 'status');
+      act.pill.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483000;background:rgba(28,36,32,.88);color:#fff;border-radius:999px;padding:6px 12px;font:600 12px system-ui,-apple-system,sans-serif;pointer-events:none;transition:opacity .4s;opacity:0';
+      document.body.appendChild(act.pill);
+    }
+    var m = Math.floor(r.secs / 60);
+    act.pill.textContent = '📖 ' + m + ' min read today · +' + r.xp + ' XP' + (r.xp >= r.cap ? ' (daily max)' : '');
+    act.pill.style.opacity = '1'; clearTimeout(act.fade); act.fade = setTimeout(function () { act.pill.style.opacity = '0'; }, 5000);
+  }
+  function flush(final) {
+    var delta = act.secs - act.sent;
+    if (delta < (final ? 5 : 30) || act.busy || !w.HubAuth) return;
+    act.busy = true; var send = Math.min(delta, 120);
+    w.HubAuth.getClient().then(function (c) {
+      if (!c) { act.sent = act.secs; return; }                         // not signed in: nothing to claim
+      return c.sb.rpc('social_read_ping', { p_secs: send, p_slug: D.slug || null }).then(function (r) { if (!r.error) { act.sent += send; pill(r.data); } });
+    }).catch(function () {}).then(function () { act.busy = false; });
+  }
+  function trackActive() {
+    ['scroll', 'wheel', 'touchmove', 'keydown', 'pointerdown', 'mousemove'].forEach(function (n) { w.addEventListener(n, mark, { passive: true, capture: true }); });
+    setInterval(function () {
+      var t = Date.now();
+      if (document.visibilityState === 'visible' && document.hasFocus() && t - act.last < 90000 && t - act.moved < 180000) act.secs += 5;
+    }, 5000);
+    setInterval(function () { flush(false); }, 60000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(true); });
+    w.addEventListener('pagehide', function () { flush(true); });
+  }
   function track() {
+    trackActive();
     setInterval(function () { if (document.visibilityState === 'visible') save(false); }, EVERY);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(false); });
     w.addEventListener('pagehide', function () { save(false); });

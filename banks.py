@@ -56,6 +56,26 @@ def _flat(slug):
     return list(secs.values()), questions
 
 
+def _jap():
+    """BAJAP101 layout: questions.json = {structure:[{n,title,topics:[{id,title}]}], questions:[{m,t,s,lv,q,o,a}]}.
+    Sections are per topic and labelled "M1 · topic", exactly as the dashboard's own quiz-result screen labels them."""
+    data = _read("bajap101", "questions.json")
+    mod_title, top = {}, {}
+    for m in data["structure"]:
+        mod_title[m["n"]] = m["title"]
+        for t in m["topics"]:
+            top[t["id"]] = (m["n"], t["title"])
+    secs, questions = {}, []
+    for q in data["questions"]:
+        mod, title = top.get(q["t"], (q["m"], q["t"]))
+        key = f"bajap101:{q['t']}"
+        if key not in secs:
+            secs[key] = {"id": key, "group": f"Module {mod} · {mod_title.get(mod, '')}".strip(" ·"), "label": f"M{mod} · {title}", "n": 0}
+        secs[key]["n"] += 1
+        questions.append((key, q["lv"], q["q"], q["o"], q["a"]))
+    return list(secs.values()), questions
+
+
 def build_bank(subjects):
     """Return the JSON-serialisable payload for /api/bank."""
     evs = sys.modules.get("dash_evs")
@@ -69,12 +89,17 @@ def build_bank(subjects):
         "phy": lambda: _flat("phy"),
         "bacse104": lambda: _flat("bacse104"),
         "bamat207": lambda: _flat("bamat207"),
+        "bajap101": _jap,
     }
     out_subjects, out_questions = [], []
     for s in subjects:
         if s["slug"] not in loaders:  # self-graded problem banks (e.g. bamat101) are not MCQ: kept out of the mixed quiz
             continue
-        secs, qs = loaders[s["slug"]]()
+        try:
+            secs, qs = loaders[s["slug"]]()
+        except (OSError, KeyError, ValueError) as exc:     # an older / partial dashboard copy: leave it out of the mixed quiz instead of breaking the hub
+            print(f"[banks] {s['slug']}: quiz bank not loaded ({exc!r})", file=sys.stderr)
+            continue
         if not qs:  # bank file exists but holds no questions yet
             continue
         out_subjects.append({"slug": s["slug"], "code": s["code"], "title": s["title"], "accent": s["accent"], "sections": secs})
