@@ -16,7 +16,7 @@
 (function () {
   var S = HubSocial, I = HubIcons, $ = function (id) { return document.getElementById(id); }, root = $('root');
   var E = S.esc, state = { me: undefined, tab: (location.hash || '#leagues').slice(1), period: 'week', friends: [], busy: false, lgData: null, prev: null };
-  if (['leagues', 'journey', 'profile', 'activity', 'friends', 'settings'].indexOf(state.tab) < 0) state.tab = 'leagues';
+  if (['leagues', 'journey', 'profile', 'xplog', 'activity', 'friends', 'settings'].indexOf(state.tab) < 0) state.tab = 'leagues';
   var addParam = new URLSearchParams(location.search).get('add');
 
   function msg(id, text, cls) { var el = $(id); if (el) { el.textContent = text || ''; el.className = 'so-msg ' + (cls || ''); } }
@@ -40,16 +40,17 @@
       '<div><b>Level ' + L.level + '</b> · ' + E(L.title) + (m.cls ? ' <span class="muted">(' + I.CLASSES[I.key(m.cls)].n + ')</span>' : '') + (m.title_key && S.ACH[m.title_key] ? ' · <i>' + E(S.ACH[m.title_key][0]) + '</i>' : '') + '<span class="so-badge" style="--lc:' + lg.c + '">' + I.league(wk, 14) + ' ' + lg.n + ' league</span></div>' +
       '<div class="xp-bar" style="margin:8px 0 4px"><i style="width:' + L.pct + '%"></i></div>' +
       '<div class="muted small">' + m.xp.toLocaleString() + ' XP · ' + L.need.toLocaleString() + ' more for level ' + (L.level + 1) + (L.nextTier ? ' · ' + L.toNextTier.toLocaleString() + ' to ' + E(L.nextTier.name) : '') + '</div>' +
+      boostLine(m) +
       '<div class="so-stats"><div><b>' + (m.today_xp || 0) + '</b><span class="muted small">XP today</span></div><div><b>' + (m.week_xp || 0) + '</b><span class="muted small">XP this week</span></div>' +
       '<div><b>' + (m.streak ? '🔥 ' + m.streak : '0') + '</b><span class="muted small">day streak</span></div><div><b>' + (m.best_streak || 0) + '</b><span class="muted small">best streak</span></div></div></div></div>' +
-      '<div class="so-tabs" role="tablist">' + [['leagues', 'Leagues'], ['journey', 'Journey'], ['profile', 'Profile'], ['activity', 'Activity'], ['friends', 'Friends'], ['settings', 'Settings']].map(function (t) {
+      '<div class="so-tabs" role="tablist">' + [['leagues', 'Leagues'], ['journey', 'Journey'], ['profile', 'Profile'], ['xplog', 'XP log'], ['activity', 'Activity'], ['friends', 'Friends'], ['settings', 'Settings']].map(function (t) {
         var n = t[0] === 'friends' ? state.friends.filter(function (f) { return f.status === 'pending' && f.direction === 'in'; }).length : 0;
         return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (state.tab === t[0]) + '">' + t[1] + (n ? '<span class="dot">' + n + '</span>' : '') + '</button>';
       }).join('') + '</div><div id="pane"></div>';
     [].forEach.call(root.querySelectorAll('[data-tab]'), function (b) { b.onclick = function () { state.tab = b.dataset.tab; history.replaceState(null, '', '#' + state.tab); render(); }; });
     pane();
   }
-  function pane() { ({ leagues: leagues, journey: journey, profile: profile, activity: activity, friends: friends, settings: settings })[state.tab](); }
+  function pane() { ({ leagues: leagues, journey: journey, profile: profile, xplog: xplog, activity: activity, friends: friends, settings: settings })[state.tab](); }
 
   /* ---------- onboarding ---------- */
   function renderSetup() {
@@ -233,6 +234,7 @@
     $('pane').innerHTML = '<div class="card"><h2>Your card</h2><p class="muted small" style="margin:4px 0 12px">Share it so friends can find you. The invite link adds you as a friend.</p><div class="pcard" id="pcard">' + svg.replace('<svg ', '<svg class="pcard-svg" ') + '</div>' +
       '<div class="preset-row" style="margin-top:12px;gap:8px"><button class="btn primary" id="dl">Download image</button><button class="btn" id="sh">Share</button><button class="btn" id="cl">Copy invite link</button><span class="so-msg ok" id="cm"></span></div></div>' +
       '<div class="card section" id="chestbox">' + S.chestCard(m) + '</div>' +
+      itemsCard(m) +
       '<div class="card section"><h2>League standings</h2><div id="ranks" class="ranks muted">Loading…</div></div>' +
       '<div class="card section"><h2>Your totals</h2>' + totals(m) + '</div>' +
       '<div class="card section"><h2>Class</h2><div style="margin-top:10px" id="clsbox">' + classPicker(m) + '</div></div>' +
@@ -279,6 +281,8 @@
       if (i >= 0) cur.splice(i, 1);
       else { cur = cur.filter(function (x) { return HubCos.BY[x].slot !== c.slot; });  cur.push(id); }
       tryOn = null; S.setCos(cur).then(function (n) { state.me = n; render(); }).catch(function (e) { msg('wdm', S.friendly(e), 'err'); }); }; });
+    [].forEach.call($('pane').querySelectorAll('[data-use]'), function (b) { b.onclick = function () {
+      b.disabled = true; S.useItem(b.dataset.use).then(function (n) { state.me = n; render(); }).catch(function (e) { b.disabled = false; msg('itm', S.friendly(e), 'err'); }); }; });
     S.bindChest($('chestbox'), function () { S.me(true).then(function (n) { state.me = n; render(); }); });
     [].forEach.call($('chstyle').querySelectorAll('[data-th],[data-bgk]'), function (b) { b.onclick = function () {
       S.setChat(b.dataset.th !== undefined ? b.dataset.th : m.chat_theme, b.dataset.bgk !== undefined ? b.dataset.bgk : m.chat_bg).then(function (n) { state.me = n; render(); }).catch(function (e) { msg('chm', S.friendly(e), 'err'); }); }; });
@@ -289,6 +293,66 @@
       saveCard(m.pattern || 'plain', sc2); }; });
     [].forEach.call($('pane').querySelectorAll('[data-t]'), function (b) { b.onclick = function () {
       S.setTitle(m.title_key === b.dataset.t ? null : b.dataset.t).then(function (n) { state.me = n; render(); }).catch(function (e) { alert(S.friendly(e)); }); }; });
+  }
+
+  /* ---------- consumables ---------- */
+  function boostLeft(m) { return m.boost && m.boost.until > Date.now() ? Math.ceil((m.boost.until - Date.now()) / 60000) : 0; }
+  function boostLine(m) {
+    var n = boostLeft(m), f = (m.inv && m.inv.freeze) || 0;
+    if (!n && !f) return '';
+    return '<div class="small boost-line">' + (n ? '<span class="chip-b">⚡ XP ×' + m.boost.mult + ' · ' + (n >= 60 ? Math.floor(n / 60) + ' h ' + (n % 60) + ' min' : n + ' min') + ' left</span> ' : '') + (f ? '<span class="chip-b">🧊 ' + f + ' streak freeze' + (f > 1 ? 's' : '') + '</span>' : '') + '</div>';
+  }
+  function itemsCard(m) {
+    var inv = m.inv || {}, keys = S.ITEM_ORDER.filter(function (k) { return inv[k] > 0; }), n = boostLeft(m);
+    var rows = keys.map(function (k) {
+      var it = S.ITEMS[k], r = S.RARITY[it[2]], boost = /^xp/.test(k);
+      return '<div class="item-row"><span class="item-ic">' + it[1] + '</span><div class="item-tx"><b>' + E(it[0]) + '</b> <span class="rar-tag" style="background:' + r[1] + '">' + r[0] + '</span><span class="muted small">' + E(it[3]) + '</span></div><span class="item-n">×' + inv[k] + '</span>' +
+        (boost ? '<button class="btn sm primary" data-use="' + k + '">Use</button>' : '<span class="muted small">auto</span>') + '</div>';
+    }).join('');
+    return '<div class="card section"><h2>Items</h2><p class="muted small" style="margin:4px 0 8px">Boosters, streak freezes and charms drop from the <b>daily</b> chest. ' + (n ? 'A ×' + m.boost.mult + ' booster is running; using the same kind adds time.' : 'Boosters multiply every XP you earn while they run.') + '</p>' +
+      (rows || '<p class="muted small">Nothing yet. Open daily chests to find some.</p>') + '<div class="so-msg" id="itm" role="status"></div></div>';
+  }
+  /* ---------- XP log ---------- */
+  var xpl = { rows: [], more: false, busy: false };
+  function xpTime(ts) { return new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+  function xpDay(d) { var t = new Date(d + 'T12:00:00'); return t.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }); }
+  function xpWhat(r) {
+    var mt = r.meta, bits = [];
+    if (r.kind === 'quiz') {
+      var title = 'Quiz' + (mt && mt.subject ? ' · ' + E(String(mt.subject).toUpperCase()) : '');
+      if (mt) {
+        if (mt.answered != null) bits.push(mt.correct + '/' + mt.answered + ' correct');
+        if (mt.base) bits.push(mt.base + ' answers');
+        if (mt.acc) bits.push('+' + mt.acc + ' accuracy');
+        if (mt.daily) bits.push('+' + mt.daily + ' first quiz of the day');
+        if (mt.mult > 1) bits.push('×' + mt.mult + ' booster');
+        if (mt.freeze) bits.push('🧊 ' + mt.freeze + ' freeze' + (mt.freeze > 1 ? 's' : '') + ' saved your streak');
+      } else { bits.push((r.fresh || 0) + ' new answer' + (r.fresh === 1 ? '' : 's') + (r.repeats ? ', ' + r.repeats + ' repeated (no XP)' : '')); }
+      return [title, bits];
+    }
+    if (r.kind === 'chest') return ['Chest bonus', ['Everything cosmetic was already found']];
+    if (r.kind === 'duel') return ['Duel', []];
+    return [E(r.kind || 'XP'), []];
+  }
+  function xplogLoad(append) {
+    if (xpl.busy) return; xpl.busy = true;
+    var before = append && xpl.rows.length ? xpl.rows[xpl.rows.length - 1].id : null;
+    S.xpLog(before, 40).then(function (r) { xpl.rows = append ? xpl.rows.concat(r.rows) : r.rows; xpl.more = r.more; xpl.busy = false; if (state.tab === 'xplog') xplogDraw(); })
+      .catch(function (e) { xpl.busy = false; if ($('xl')) $('xl').innerHTML = '<p class="so-msg err">' + E(S.friendly(e)) + '</p>'; });
+  }
+  function xplogDraw() {
+    var days = [], idx = {};
+    xpl.rows.forEach(function (r) { if (!(r.day in idx)) { idx[r.day] = days.length; days.push({ day: r.day, tot: 0, rows: [] }); } var d = days[idx[r.day]]; d.tot += r.xp; d.rows.push(r); });
+    $('xl').innerHTML = days.length ? days.map(function (d, i) {
+      return '<div class="xl-day"><div class="xl-dh"><b>' + E(xpDay(d.day)) + '</b><span class="muted small">' + (xpl.more && i === days.length - 1 ? 'so far ' : '') + '+' + d.tot.toLocaleString() + ' XP</span></div>' + d.rows.map(function (r) {
+        var w = xpWhat(r); return '<div class="xl-row"><span class="xl-t muted small">' + xpTime(r.ts) + '</span><div class="xl-w"><b>' + w[0] + '</b>' + (w[1].length ? '<span class="muted small">' + w[1].map(E).join(' · ') + '</span>' : '') + '</div><b class="xl-x">+' + r.xp + '</b></div>';
+      }).join('') + '</div>';
+    }).join('') + (xpl.more ? '<button class="btn" id="xm" style="margin-top:10px">Load older</button>' : '') : '<p class="muted">No XP yet. Answer some quiz questions and each reward is listed here.</p>';
+    var b = $('xm'); if (b) b.onclick = function () { b.disabled = true; xplogLoad(true); };
+  }
+  function xplog() {
+    $('pane').innerHTML = '<div class="card"><div class="section-head" style="margin-bottom:6px"><h2>XP log</h2><button class="btn sm" id="xr">Refresh</button></div><p class="muted small" style="margin:0 0 8px">Every quiz and chest that gave you XP, newest first. Rewards from before this log existed show only the answer counts.</p><div id="xl">Loading…</div></div>';
+    $('xr').onclick = function () { xplogLoad(false); }; xpl.busy = false; xplogLoad(false);
   }
 
   /* ---------- activity ---------- */

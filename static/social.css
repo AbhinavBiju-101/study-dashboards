@@ -86,3 +86,21 @@
 .cosi{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:.8rem}.cosi b{font-size:.92rem}
 .cosr{font-weight:700;font-size:.7rem;color:var(--rc)}.cosd{opacity:.75;line-height:1.35}.cosh{font-size:.72rem;opacity:.8}.cosi .btn{align-self:flex-start;margin-top:4px}
 @media(max-width:820px){.char-split{grid-template-columns:1fr}.ward-grid{max-height:380px}}
+
+/* consumables + XP log */
+.boost-line{margin:6px 0 2px;display:flex;gap:6px;flex-wrap:wrap}
+.chip-b{background:var(--card-2,#eef3ef);border:1px solid var(--line,#d6ded8);border-radius:999px;padding:2px 9px;font-weight:600}
+.item-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line,#e3e8e4)}
+.item-row:first-of-type{border-top:0}
+.item-ic{font-size:1.6rem;width:36px;text-align:center}
+.item-tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.item-n{font-weight:700}
+.rar-tag{color:#fff;font-size:.68rem;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+.xl-day{margin-top:14px}
+.xl-dh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--line,#d6ded8);padding-bottom:4px}
+.xl-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line,#eef1ee)}
+.xl-t{width:64px;flex:none}
+.xl-w{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.xl-x{color:var(--green,#2f6b4f)}
+.item-tx .rar-tag{align-self:flex-start;display:inline-block;width:auto;margin:0}
+.item-tx{align-items:flex-start}

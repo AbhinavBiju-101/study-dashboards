@@ -162,3 +162,11 @@ Setup: re-run `supabase/social.sql` (new tables `duels`, `duel_questions`, `duel
 
 - **Silver chest**: a second daily chest that opens at 450 XP earned today (the normal one stays at 150). Both can be opened every day. The silver chest never gives common items: about 12% legendary, 30% epic, the rest rare. If you have found everything it pays 180 XP. `social_open_chest(p_tier)` takes `'daily'` or `'silver'`; `chest_log` now has a `tier` column (the SQL migrates the primary key).
 - **Cosmetics**: 23 per class (115 total), including common/rare/epic/legendary heads, backs, chests, auras and weapons. Poses (attack, hit, victory, defeat) now show equipped cosmetics and the previewed one.
+
+## Consumables, three daily chests, XP log
+
+- **Three daily chests**: the daily chest can be opened up to 3 times a day, at 150 / 300 / 450 XP earned that day. The silver chest stays separate (450 XP, never gives consumables).
+- **Consumables** drop only from daily chests (about 1 in 3): streak freeze (common), double freeze (rare), XP ×2 for 30 / 90 min (common / rare), Lucky Charm (rare, next daily chest is one rarity better), XP ×3 for 1 h (epic) and 3 h (legendary).
+- Streak freezes are used automatically when you miss days (one per missed day). Boosters are started from **Friends → Profile → Items**; the multiplier applies to all XP from attempts made while it runs. A different booster can't start while one runs; the same kind adds time.
+- **XP log** (Friends → XP log): every XP award newest first, grouped by day, with a breakdown (answers, accuracy bonus, first-quiz bonus, booster, freeze). Rows from before this update show only answer counts. SQL: `social_use_item`, `social_xp_log`; `award_xp` stores a `meta` breakdown.
+- Re-run `supabase/social.sql` after updating.

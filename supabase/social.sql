@@ -47,7 +47,8 @@ create table if not exists public.xp_events (
   unique (user_id, attempt_id)
 );
 alter table public.xp_events add column if not exists fresh   int not null default 0;   -- questions that earned XP in this attempt
-alter table public.xp_events add column if not exists repeats int not null default 0;   -- questions that had already earned XP that day
+alter table public.xp_events add column if not exists repeats int not null default 0;
+alter table public.xp_events add column if not exists meta    jsonb;                       -- breakdown shown in the XP log (subject, correct, bonuses, boost, freezes)   -- questions that had already earned XP that day
 create index if not exists xp_events_user_ts on public.xp_events (user_id, ts);
 
 -- one row per question per local day: that question's XP has been paid out for that day
@@ -102,6 +103,10 @@ alter table public.messages add column if not exists meta jsonb;
 alter table public.profiles add column if not exists owned      text[] not null default '{}';   -- cosmetics found in chests: theme:x, bg:x, pat:x
 alter table public.profiles add column if not exists chat_theme text not null default 'default';
 alter table public.profiles add column if not exists chat_bg    text not null default 'none';
+alter table public.profiles add column if not exists inv        jsonb not null default '{}';   -- consumables: freeze, xp2_30, xp2_90, xp3_60, xp3_180, lucky
+alter table public.profiles add column if not exists boost_mult  int not null default 1;
+alter table public.profiles add column if not exists boost_from  timestamptz;
+alter table public.profiles add column if not exists boost_until timestamptz;
 alter table public.profiles add column if not exists cos        text[] not null default '{}';   -- equipped class cosmetics (max 5, one per slot)
 create table if not exists public.chest_log (
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -112,6 +117,7 @@ create table if not exists public.chest_log (
   xp      int not null default 0,
   primary key (user_id, day)
 );
+alter table public.chest_log add column if not exists at timestamptz not null default now();
 alter table public.chest_log add column if not exists tier text not null default 'daily';   -- daily | silver
 do $$ begin
   if not exists (select 1 from pg_index i join pg_attribute a on a.attrelid = i.indrelid and a.attnum = any (i.indkey) where i.indrelid = 'public.chest_log'::regclass and i.indisprimary and a.attname = 'tier') then
@@ -339,7 +345,7 @@ declare
   ans int; cor int; secs numeric; base int := 0; acc int := 0; daily int := 0; total int;
   fresh_a int := 0; fresh_c int := 0; reps int := 0;
   d date; first_today boolean; st int; old_lv int; new_lv int; streak_up boolean := false;
-  r jsonb; i int := 0; q text; okv text; rows_ jsonb; ins int;
+  r jsonb; i int := 0; q text; okv text; rows_ jsonb; ins int; gap int; used int := 0; frz int; mult int := 1;
 begin
   select * into pr from profiles where user_id = p_user;
   if not found then return 0; end if;
@@ -375,16 +381,22 @@ begin
   st := pr.streak;
   first_today := base > 0 and not exists (select 1 from xp_events where user_id = p_user and day = d and xp > 0);
   if first_today and (pr.last_day is null or d > pr.last_day) then
-    st := case when pr.last_day = d - 1 then pr.streak + 1 else 1 end;
+    frz := coalesce((pr.inv ->> 'freeze')::int, 0); gap := case when pr.last_day is null then 0 else d - pr.last_day - 1 end;
+    if pr.last_day = d - 1 then st := pr.streak + 1;
+    elsif gap >= 1 and gap <= frz and pr.streak > 0 then st := pr.streak + 1; used := gap;      -- streak freezes cover the missed days
+    else st := 1; end if;
     streak_up := true;
   end if;
   if first_today then daily := 25 + 5 * least(st, 7); end if;
-  total := base + daily;
+  if pr.boost_until is not null and p_ts >= pr.boost_from and p_ts <= pr.boost_until then mult := greatest(pr.boost_mult, 1); end if;
+  total := (base + daily) * mult;
 
-  insert into xp_events (user_id, attempt_id, ts, day, xp, fresh, repeats, perfect) values (p_user, p_attempt, p_ts, d, total, fresh_a, reps, fresh_a >= 10 and fresh_c = fresh_a);
+  insert into xp_events (user_id, attempt_id, ts, day, xp, fresh, repeats, perfect, meta) values (p_user, p_attempt, p_ts, d, total, fresh_a, reps, fresh_a >= 10 and fresh_c = fresh_a,
+    jsonb_build_object('subject', left(coalesce(p_data ->> 'subject', ''), 40), 'answered', ans, 'correct', fresh_c, 'base', base - acc, 'acc', acc, 'daily', daily, 'mult', mult, 'freeze', used));
   if total > 0 then
     update profiles set xp = xp + total, streak = st, best_streak = greatest(best_streak, st),
-                        last_day = case when streak_up then d else last_day end
+                        last_day = case when streak_up then d else last_day end,
+                        inv = case when used > 0 then jsonb_set(inv, '{freeze}', to_jsonb(frz - used)) else inv end
      where user_id = p_user;
     old_lv := level_of(pr.xp); new_lv := level_of(pr.xp + total);
     if p_emit and pr.share_activity <> 'off' then
@@ -412,7 +424,7 @@ create trigger attempts_award after insert on public.attempts for each row execu
 -- ---------------------------------------------------------------------------------------------------------------
 create or replace function public.social_me(p_tz int default 0) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare me uuid := auth.uid(); pr profiles%rowtype; tz int := least(greatest(coalesce(p_tz, 0), -840), 840);
+declare me uuid := auth.uid(); pr profiles%rowtype; tz int := least(greatest(coalesce(p_tz, 0), -840), 840); dn int;
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into pr from profiles where user_id = me;
@@ -420,6 +432,7 @@ begin
   if pr.tz_min <> tz then update profiles set tz_min = tz where user_id = me; pr.tz_min := tz; end if;
   perform settle_leagues(me, tz, true);
   perform grant_titles(me);
+  dn := (select count(*) from chest_log where user_id = me and day = local_today(tz) and chest_log.tier like 'daily%');
   return jsonb_build_object('username', pr.username, 'cls', pr.cls, 'title_key', pr.title_key, 'pattern', pr.card_pattern, 'cos', to_jsonb(pr.cos), 'cos_have', to_jsonb(cos_have(me)), 'showcase', to_jsonb(pr.showcase), 'unlocked', (select to_jsonb(hidden_unlocked) from profiles where user_id = me),
     'titles', (select coalesce(jsonb_agg(jsonb_build_object('k', key, 'at', at) order by at), '[]'::jsonb) from user_titles where user_id = me), 'display_name', pr.display_name, 'avatar', pr.avatar, 'discoverable', pr.discoverable,
     'share_activity', pr.share_activity, 'xp', pr.xp, 'level', level_of(pr.xp), 'streak', pr.streak, 'best_streak', pr.best_streak, 'last_day', pr.last_day,
@@ -427,10 +440,11 @@ begin
     'week_xp',  (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('week', tz)),
     'month_xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('month', tz)),
     'owned', (select to_jsonb(owned) from profiles where user_id = me), 'chat_theme', (select chat_theme from profiles where user_id = me), 'chat_bg', (select chat_bg from profiles where user_id = me),
-    'chest', jsonb_build_object('goal', 150, 'xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and day = local_today(tz) and kind <> 'chest'),
-      'opened', exists (select 1 from chest_log where user_id = me and day = local_today(tz) and tier = 'daily'),
-      'reward', (select jsonb_build_object('kind', kind, 'key', key, 'rarity', rarity, 'xp', xp) from chest_log where user_id = me and day = local_today(tz) and tier = 'daily'),
+    'chest', jsonb_build_object('goal', 150 * least(dn + 1, 3), 'n', least(dn + 1, 3), 'done', dn, 'max', 3, 'xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and day = local_today(tz) and kind <> 'chest'),
+      'opened', dn >= 3,
+      'reward', (select jsonb_build_object('kind', kind, 'key', key, 'rarity', rarity, 'xp', xp) from chest_log where user_id = me and day = local_today(tz) and chest_log.tier like 'daily%' order by at desc limit 1),
       'total', (select count(*) from chest_log where user_id = me)),
+    'inv', pr.inv, 'boost', case when pr.boost_until > now() then jsonb_build_object('mult', pr.boost_mult, 'until', (extract(epoch from pr.boost_until) * 1000)::bigint) end,
     'silver', jsonb_build_object('goal', 450, 'xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and day = local_today(tz) and kind <> 'chest'),
       'opened', exists (select 1 from chest_log where user_id = me and day = local_today(tz) and tier = 'silver'),
       'reward', (select jsonb_build_object('kind', kind, 'key', key, 'rarity', rarity, 'xp', xp) from chest_log where user_id = me and day = local_today(tz) and tier = 'silver')),
@@ -929,6 +943,10 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('striker_flamefists','striker','weapon','epic','title:duel_phoenix')) v (id, cls, slot, rarity, req) $$;
 -- COSMETICS-END
 
+-- consumables (only the daily chest gives them)
+create or replace function public.item_catalog() returns table (key text, rarity text) language sql immutable as $$
+  select * from (values ('freeze','common'), ('xp2_30','common'), ('freeze2','rare'), ('xp2_90','rare'), ('lucky','rare'), ('xp3_60','epic'), ('xp3_180','legendary')) v (key, rarity) $$;
+
 create or replace function public.chest_items() returns table (item text, rarity text) language sql immutable as $$
   select * from (values
     ('theme:ocean','common'), ('theme:forest','common'), ('theme:berry','common'), ('theme:sunset','rare'), ('theme:midnight','rare'), ('theme:mono','rare'), ('theme:aurora','epic'), ('theme:gold','legendary'),
@@ -944,13 +962,20 @@ create or replace function public.chest_items() returns table (item text, rarity
 drop function if exists public.social_open_chest();
 create or replace function public.social_open_chest(p_tier text default 'daily') returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare me uuid := auth.uid(); goal int := case when p_tier = 'silver' then 450 else 150 end; pr profiles%rowtype; today date; xpd int; r double precision; b double precision; rar text; want int; pick text; prk text; res jsonb;
+declare me uuid := auth.uid(); pr profiles%rowtype; today date; xpd int; r double precision; b double precision; rar text; want int; pick text; prk text;
+        goal int; n int := 0; ctier text; ik text; amt int; res jsonb;
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
   today := local_today(pr.tz_min);
-  if p_tier not in ('daily', 'silver') then raise exception 'bad_chest'; end if;
-  if exists (select 1 from chest_log where user_id = me and day = today and tier = p_tier) then raise exception 'chest_opened'; end if;
+  if p_tier = 'silver' then
+    goal := 450; ctier := 'silver';
+    if exists (select 1 from chest_log where user_id = me and day = today and chest_log.tier = 'silver') then raise exception 'chest_opened'; end if;
+  elsif p_tier = 'daily' then      -- up to 3 a day: 150, 300 and 450 XP earned today
+    select count(*) into n from chest_log where user_id = me and day = today and chest_log.tier like 'daily%';
+    if n >= 3 then raise exception 'chest_opened'; end if;
+    goal := 150 * (n + 1); ctier := case n when 0 then 'daily' else 'daily' || (n + 1) end;
+  else raise exception 'bad_chest'; end if;
   select coalesce(sum(xp), 0) into xpd from xp_events where user_id = me and day = today and kind <> 'chest';
   if xpd < goal then raise exception 'chest_not_ready'; end if;
   b := least(pr.streak, 14) * 0.005; r := random();
@@ -958,27 +983,76 @@ begin
     rar := case when r < 0.12 + b / 3 then 'legendary' when r < 0.42 + b / 2 then 'epic' else 'rare' end;
   else
     rar := case when r < 0.02 + b / 4 then 'legendary' when r < 0.10 + b / 2 then 'epic' when r < 0.38 + b then 'rare' else 'common' end;
+    if coalesce((pr.inv ->> 'lucky')::int, 0) > 0 then      -- lucky charm: one rarity step up, then it is used up
+      rar := case rar when 'common' then 'rare' when 'rare' then 'epic' else 'legendary' end;
+      update profiles set inv = jsonb_set(inv, '{lucky}', to_jsonb((inv ->> 'lucky')::int - 1)) where user_id = me;
+    end if;
   end if;
   want := case rar when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end;
-  select ci.item, ci.rarity into pick, prk from chest_items() ci
-   where (ci.item not like 'cos:%' or split_part(substr(ci.item, 5), '_', 1) = coalesce(pr.cls, ''))
-     and not (case when ci.item like 'title:%' then exists (select 1 from user_titles where user_id = me and key = substr(ci.item, 7)) else ci.item = any (pr.owned) end)
-   order by abs((case ci.rarity when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end) - want), (case ci.rarity when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end), random() limit 1;
+  if p_tier = 'daily' and random() < 0.3 then      -- about one daily chest in three holds a consumable
+    select 'item:' || ic.key, ic.rarity into pick, prk from item_catalog() ic
+     order by abs((case ic.rarity when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end) - want), random() limit 1;
+  end if;
+  if pick is null then
+    select ci.item, ci.rarity into pick, prk from chest_items() ci
+     where (ci.item not like 'cos:%' or split_part(substr(ci.item, 5), '_', 1) = coalesce(pr.cls, ''))
+       and not (case when ci.item like 'title:%' then exists (select 1 from user_titles where user_id = me and key = substr(ci.item, 7)) else ci.item = any (pr.owned) end)
+     order by abs((case ci.rarity when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end) - want), (case ci.rarity when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end), random() limit 1;
+  end if;
+  if pick is null and p_tier = 'daily' then      -- everything cosmetic found: a consumable instead
+    select 'item:' || ic.key, ic.rarity into pick, prk from item_catalog() ic
+     order by abs((case ic.rarity when 'common' then 0 when 'rare' then 1 when 'epic' then 2 else 3 end) - want), random() limit 1;
+  end if;
   if pick is null then       -- everything found already: XP instead
-    insert into xp_events (user_id, attempt_id, ts, day, kind, xp) values (me, 'chest:' || p_tier || ':' || today, now(), today, 'chest', (goal * 2 / 5));
+    insert into xp_events (user_id, attempt_id, ts, day, kind, xp) values (me, 'chest:' || ctier || ':' || today, now(), today, 'chest', (goal * 2 / 5));
     update profiles set xp = xp + (goal * 2 / 5) where user_id = me;
-    insert into chest_log (user_id, day, rarity, kind, xp, tier) values (me, today, 'common', 'xp', (goal * 2 / 5), p_tier);
+    insert into chest_log (user_id, day, rarity, kind, xp, tier) values (me, today, 'common', 'xp', (goal * 2 / 5), ctier);
     return jsonb_build_object('kind', 'xp', 'xp', (goal * 2 / 5), 'rarity', 'common');
   end if;
   if pick like 'title:%' then
     insert into user_titles (user_id, key) values (me, substr(pick, 7)) on conflict do nothing;
     if pr.share_activity <> 'off' then insert into activity (user_id, kind, data) values (me, 'title', jsonb_build_object('k', substr(pick, 7))); end if;
+  elsif pick like 'item:%' then
+    ik := case substr(pick, 6) when 'freeze2' then 'freeze' else substr(pick, 6) end; amt := case substr(pick, 6) when 'freeze2' then 2 else 1 end;
+    update profiles set inv = jsonb_set(inv, array[ik], to_jsonb(least(coalesce((inv ->> ik)::int, 0) + amt, 99)), true) where user_id = me;
   else
     update profiles set owned = array_append(owned, pick) where user_id = me;
   end if;
-  insert into chest_log (user_id, day, rarity, kind, key, tier) values (me, today, prk, split_part(pick, ':', 1), substr(pick, position(':' in pick) + 1), p_tier);
+  insert into chest_log (user_id, day, rarity, kind, key, tier) values (me, today, prk, split_part(pick, ':', 1), substr(pick, position(':' in pick) + 1), ctier);
   if prk in ('epic', 'legendary') and pr.share_activity <> 'off' then insert into activity (user_id, kind, data) values (me, 'chest', jsonb_build_object('rarity', prk)); end if;
   return jsonb_build_object('kind', split_part(pick, ':', 1), 'key', substr(pick, position(':' in pick) + 1), 'rarity', prk, 'xp', 0);
+end $$;
+
+-- activate an XP booster from your items (one booster at a time; the same kind adds time)
+create or replace function public.social_use_item(p_item text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); pr profiles%rowtype; mult int; mins int; active boolean;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into pr from profiles where user_id = me for update; if not found then raise exception 'no_profile'; end if;
+  select m, t into mult, mins from (values ('xp2_30', 2, 30), ('xp2_90', 2, 90), ('xp3_60', 3, 60), ('xp3_180', 3, 180)) v (k, m, t) where k = p_item;
+  if mult is null then raise exception 'bad_item'; end if;
+  if coalesce((pr.inv ->> p_item)::int, 0) < 1 then raise exception 'no_item'; end if;
+  active := pr.boost_until is not null and pr.boost_until > now();
+  if active and pr.boost_mult <> mult then raise exception 'boost_active'; end if;
+  update profiles set inv = jsonb_set(inv, array[p_item], to_jsonb((inv ->> p_item)::int - 1)), boost_mult = mult,
+         boost_from = case when active then boost_from else now() end,
+         boost_until = case when active then boost_until else now() end + make_interval(mins => mins)
+   where user_id = me;
+  return jsonb_build_object('mult', mult, 'mins', mins);
+end $$;
+
+-- XP history: newest first, with the breakdown stored with each event
+create or replace function public.social_xp_log(p_before bigint default null, p_limit int default 40) returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); lim int := least(greatest(coalesce(p_limit, 40), 1), 100); rows_ jsonb; more boolean;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select coalesce(jsonb_agg(x order by (x ->> 'id')::bigint desc), '[]'::jsonb) into rows_ from (
+    select jsonb_build_object('id', e.id, 'ts', (extract(epoch from e.ts) * 1000)::bigint, 'day', e.day, 'kind', e.kind, 'xp', e.xp, 'fresh', e.fresh, 'repeats', e.repeats, 'meta', e.meta) x
+      from xp_events e where e.user_id = me and (p_before is null or e.id < p_before) order by e.id desc limit lim) z;
+  more := exists (select 1 from xp_events e where e.user_id = me and e.id < coalesce((select min((v ->> 'id')::bigint) from jsonb_array_elements(rows_) v), 0));
+  return jsonb_build_object('rows', rows_, 'more', more);
 end $$;
 
 -- chat look: the colour of your own bubbles and the chat background (only things you have found)
@@ -1385,7 +1459,7 @@ declare f text;
 begin
   foreach f in array array['social_me(int)', 'social_create_profile(text,text,text,int,text)', 'social_update_profile(text,text,text,boolean,text)', 'social_backfill()',
     'social_friends()', 'social_find(text)', 'social_request(text)', 'social_respond(text,boolean)', 'social_remove(text)', 'social_leaderboard(text,int)',
-    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_set_cos(text[])', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_edit_msg(bigint, text)', 'social_react(bigint, text)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'duel_create(jsonb, jsonb)', 'duel_join(text)', 'duel_set(uuid, jsonb)', 'duel_start(uuid)', 'duel_answer(uuid, int, int)', 'duel_leave(uuid)', 'duel_state(uuid, bigint)', 'duel_current()', 'social_open_chest(text)', 'social_set_chat(text, text)', 'social_moments(text)', 'social_cheer(text, bigint, text)', 'social_last_award(text)', 'social_delete_me()'] loop
+    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_set_cos(text[])', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_edit_msg(bigint, text)', 'social_react(bigint, text)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'duel_create(jsonb, jsonb)', 'duel_join(text)', 'duel_set(uuid, jsonb)', 'duel_start(uuid)', 'duel_answer(uuid, int, int)', 'duel_leave(uuid)', 'duel_state(uuid, bigint)', 'duel_current()', 'social_open_chest(text)', 'social_use_item(text)', 'social_xp_log(bigint, int)', 'social_set_chat(text, text)', 'social_moments(text)', 'social_cheer(text, bigint, text)', 'social_last_award(text)', 'social_delete_me()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
