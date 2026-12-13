@@ -170,3 +170,14 @@ Setup: re-run `supabase/social.sql` (new tables `duels`, `duel_questions`, `duel
 - Streak freezes are used automatically when you miss days (one per missed day). Boosters are started from **Friends → Profile → Items**; the multiplier applies to all XP from attempts made while it runs. A different booster can't start while one runs; the same kind adds time.
 - **XP log** (Friends → XP log): every XP award newest first, grouped by day, with a breakdown (answers, accuracy bonus, first-quiz bonus, booster, freeze). Rows from before this update show only answer counts. SQL: `social_use_item`, `social_xp_log`; `award_xp` stores a `meta` breakdown.
 - Re-run `supabase/social.sql` after updating.
+
+## Uncapped chests, quests, global boards, breakthrough, weekend XP
+
+- **Daily chests have no limit.** The first needs 150 XP earned today, each next one costs 50 XP more (so 150, 350, 600, 900 … cumulative). **Silver chests**: up to 3 a day, 450 XP then +50 each (450, 950, 1500).
+- **Daily quests**: four a day (picked per user and day from a pool of twelve: answers, mixed / subject / weak-topic quizzes, 80% score, duels, messaging, share invite, open a weak topic's notes). Claim each for XP, plus a +60 XP bonus for all four. Quizzes, duels and messages are counted by the server; "share invite" and "open weak topic notes" are reported by the page (`social_quest_event`), so they are honour-system.
+- **Global ranking**: Leagues tab, either everyone in your league tier or everyone. Shown only for people with "find me by username" on and "Show me on global boards" on (Settings). The top ten get their rank pinned on the league badge (league page, profile and the share card).
+- **League thresholds** were raised (day 80/200/400/700/1100, week 400/1000/2200/4200/7000, month 1500/4000/9000/17000/29000 to promote).
+- **League breakthrough**: with 2× the promotion XP for the period you can cash it in and move up immediately. That XP is spent (you start the new tier at 0 for the period, off the boards until you earn more) and the period is safe from demotion.
+- **Weekend double XP**: Saturday and Sunday (user's local day) pay ×2 on quiz XP; it does not stack with boosters (the larger multiplier wins). Switch via `is_bonus_day()` in `social.sql`.
+- Cosmetic cards now always show the unlock condition, with a tick once unlocked.
+- Re-run `supabase/social.sql` after updating.

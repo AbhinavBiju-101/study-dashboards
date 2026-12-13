@@ -1,7 +1,7 @@
 /* Mixed cross-subject quiz: setup -> run -> results, all in the page.  Results go to HubStore. */
 (function () {
   'use strict';
-  var H = Hub, esc = H.esc, app = document.getElementById('app'), DUEL = window.HUB_DUEL || null;   /* duel mode: same picker, but it hands the chosen questions to the duel page */
+  var weakRun = false, H = Hub, esc = H.esc, app = document.getElementById('app'), DUEL = window.HUB_DUEL || null;   /* duel mode: same picker, but it hands the chosen questions to the duel page */
   var LV = ['Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate', 'Create'], LETTERS = 'ABCDEFGH';
 
   var BANK, SECS = {}, CELL = {}, SUBJ_TOTAL = {}, LEVELS = [];
@@ -40,7 +40,7 @@
     if (preset === 'weak') {
       var weak = HubStore.weakSections(HubStore.summarize()).slice(0, 6);
       weak.forEach(function (w) { Object.keys(SECS).forEach(function (id) { if (SECS[id].slug === w.subject && SECS[id].label === w.section) sel[id] = 1; }); });
-      if (Object.keys(sel).length) { opts.count = 15; return start(); }
+      if (Object.keys(sel).length) { opts.count = 15; weakRun = true; return start(); }
       notice = 'No weak areas yet. Weak spots appear after you answer at least 3 questions in a topic and score under 70%.';
     }
     setup();
@@ -227,7 +227,7 @@
     var rows = R.Q.map(function (q) { return [q.s, SECS[q.c].label, q.l, q.ans === null ? -1 : (q.ans === q.a ? 1 : 0), qid(q)]; });
     var sc = window.HubMarking ? HubMarking.score(rows.map(function (r) { return r[3]; })) : null;
     R.marks = sc;
-    var saved = HubStore.record({ subject: 'mixed', mode: 'mixed', secs: secs, rows: rows, marks: sc && sc.marks, max: sc && sc.max, scheme: sc && [sc.scheme.c, sc.scheme.w, sc.scheme.u] });
+    var saved = HubStore.record({ subject: 'mixed', mode: 'mixed', preset: weakRun ? 'weak' : '', secs: secs, rows: rows, marks: sc && sc.marks, max: sc && sc.max, scheme: sc && [sc.scheme.c, sc.scheme.w, sc.scheme.u] });
     R.saved = !!saved; R.secs = secs; R.filter = 'all';
     drawResults();
     window.scrollTo(0, 0);

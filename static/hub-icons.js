@@ -192,7 +192,7 @@
   function patternSwatch(id, cls, w) { var C = CLASSES[key(cls)]; return '<svg class="pt-sw" width="' + w + '" height="' + Math.round(w * .6) + '" viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + C.c + '"/><stop offset="1" stop-color="' + C.d + '"/></linearGradient></defs><rect width="1200" height="720" fill="url(#sg' + id + ')"/>' + pattern(id, 1200, 720, 's' + id) + '</svg>'; }
 
   /* leagues 0..5 */
-  function league(i, size) {
+  function league(i, size, rank) {
     var L = LEAGUES[Math.max(0, Math.min(5, i))], c = L.c, d = L.d, body;
     if (i <= 2) {
       var chev = '', n = i + 1, y0 = 27 - (n - 1) * 3.5 - 2;
@@ -205,7 +205,11 @@
     } else {
       body = '<path d="M32 2 49 18 46 46 32 62 18 46 15 18Z" fill="' + c + '" stroke="#9b7fe0" stroke-width="3" stroke-linejoin="round"/><path d="M32 2V62M15 18 46 46M49 18 18 46M15 18H49" stroke="#9b7fe0" stroke-opacity=".6" stroke-width="1.5"/><path d="M32 14 40 24 32 50 24 24Z" fill="#9b7fe0" fill-opacity=".45"/><path d="M22 14 26 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".7"/>';
     }
-    return svg(size || 48, body, L.n + ' league');
+    if (rank >= 1 && rank <= 10) {   /* top ten in this league: the rank is pinned to the badge */
+      var rc = rank === 1 ? '#e0a21b' : rank === 2 ? '#aeb8c4' : rank === 3 ? '#c98544' : '#3b4a42', tx = rank === 2 ? '#26303a' : '#fff', w = rank >= 10 ? 27 : 23;
+      body += '<g><rect x="' + (63 - w) + '" y="41" width="' + w + '" height="20" rx="10" fill="' + rc + '" stroke="#fff" stroke-width="2"/><text x="' + (63 - w / 2) + '" y="55.5" font-size="' + (rank >= 10 ? 12 : 13) + '" font-weight="800" fill="' + tx + '" text-anchor="middle" font-family="system-ui,sans-serif">#' + rank + '</text></g>';
+    }
+    return svg(size || 48, body, L.n + ' league' + (rank >= 1 && rank <= 10 ? ', rank ' + rank : ''));
   }
 
   w.HubIcons = { CLASSES: CLASSES, CLASS_LIST: CLASS_LIST, TIER_C: TIER_C, TIER_SPAN: TIER_SPAN, TIERS: TIERS, LEAGUES: LEAGUES, PATTERNS: PATTERNS, pattern: pattern, patternSwatch: patternSwatch, tierIndex: tierIndex, tierInfo: tierInfo, tier: tier, title: title, cls: cls, league: league, key: key };

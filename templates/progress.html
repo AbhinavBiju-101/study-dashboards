@@ -109,8 +109,9 @@
       return '<div class="weak-row"><span class="tag" style="--accent:' + H.accent(w.subject) + '">' + H.esc((H.subjects[w.subject] || {}).code || w.subject) + '</span>' +
         '<div class="info"><div>' + H.esc(w.section) + '</div><div class="bar-track" style="margin-top:5px"><div class="bar-fill ' + H.cls(p) + '" style="width:' + p + '%"></div></div></div>' +
         '<span class="small muted" style="white-space:nowrap">' + p + '% · ' + w.correct + '/' + w.answered + '</span>' +
-        '<a class="btn sm" href="/quiz?sec=' + encodeURIComponent(w.subject + '::' + w.section) + '">Practise</a></div>';
+        '<a class="btn sm" href="/' + encodeURIComponent(w.subject) + '/" target="_blank" rel="noopener" data-weaknote title="Open this subject\'s notes in a new tab">Notes</a> <a class="btn sm" href="/quiz?sec=' + encodeURIComponent(w.subject + '::' + w.section) + '">Practise</a></div>';
     }).join('') : '<p class="muted" style="margin-top:12px">Nothing under 70% yet. Keep going and weak spots will show up here.</p>';
+    [].forEach.call($('weak').querySelectorAll('[data-weaknote]'), function (a) { a.addEventListener('click', function () { if (window.HubSocial && HubSocial.questEvent) HubSocial.questEvent('read_weak'); }); });
 
     // sparkline of last 20 quiz accuracies
     var pts = A.slice(-20).map(function (a) { return H.pct(a.correct, a.answered); });

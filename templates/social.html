@@ -83,7 +83,8 @@
   function leagues() {
     var P = pk(state.period);
     $('pane').innerHTML = '<div class="so-seg lg-seg" role="group" aria-label="League">' + PERIODS.map(function (x) { return '<button data-p="' + x[0] + '" aria-pressed="' + (state.period === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-      '<div id="lgcard" class="card lg-card">Loading…</div><div class="card section"><h2>Ranking with friends</h2><p class="muted small" id="lg-note" style="margin:4px 0 8px"></p><div id="lg">Loading…</div></div>' +
+      '<div id="qcard" class="card">Loading…</div><div id="lgcard" class="card lg-card">Loading…</div><div class="card section"><h2>Ranking with friends</h2><p class="muted small" id="lg-note" style="margin:4px 0 8px"></p><div id="lg">Loading…</div></div>' +
+      '<div class="card section" id="gbox">Loading…</div>' +
       '<div class="card section"><h2>The ' + P[1].toLowerCase() + ' ladder</h2><p class="muted small" style="margin:4px 0 12px">Cut-offs are fixed XP amounts, so you are never competing against anyone. Finish a ' + (state.period === 'day' ? 'day' : state.period === 'week' ? 'week' : 'month') + ' above the promotion line to move up, below the demotion line to move down.</p><div id="ladder"></div></div>' +
       '<details class="card section"><summary style="cursor:pointer;font-weight:700">How XP, levels and leagues work</summary>' + rules() + '</details>';
     [].forEach.call($('pane').querySelectorAll('[data-p]'), function (b) { b.onclick = function () { state.period = b.dataset.p; leagues(); }; });
@@ -94,17 +95,24 @@
         : d.demote != null && d.xp < d.demote ? ['down', 'Danger zone', 'Earn ' + (d.demote - d.xp) + ' more XP before it ends to stay in ' + I.LEAGUES[d.tier].n + ' (otherwise you drop to ' + I.LEAGUES[d.tier - 1].n + ').']
         : ['safe', 'Safe', d.promote != null ? (d.promote - d.xp) + ' more XP to reach ' + I.LEAGUES[d.tier + 1].n + '.' : 'You are at the top. Stay above ' + d.demote + ' XP to keep your place.'];
       var last = d.last_result ? '<div class="muted small">Last ' + P[0] + ': ' + (d.last_result === 'promoted' ? '⬆ promoted' : d.last_result === 'demoted' ? '⬇ demoted' : 'stayed put') + ' (' + (d.last_xp || 0) + ' XP)</div>' : '';
-      $('lgcard').innerHTML = '<div class="lg-top"><span class="lg-icon">' + I.league(d.tier, 84) + '</span><div style="flex:1;min-width:200px"><div class="muted small">' + P[1] + ' league</div><div class="lg-name" style="color:' + I.LEAGUES[d.tier].d + '">' + I.LEAGUES[d.tier].n + '</div>' +
+      $('lgcard').innerHTML = '<div class="lg-top"><span class="lg-icon">' + I.league(d.tier, 84, state.me.ranks && state.me.ranks[state.period]) + '</span><div style="flex:1;min-width:200px"><div class="muted small">' + P[1] + ' league</div><div class="lg-name" style="color:' + I.LEAGUES[d.tier].d + '">' + I.LEAGUES[d.tier].n + '</div>' +
         '<div><b>' + d.xp.toLocaleString() + ' XP</b> <span class="muted">' + P[2] + ' · ' + left(d.ends_at) + '</span></div>' + last + '</div></div>' +
         '<div class="zb" role="img" aria-label="' + d.xp + ' XP, ' + zone[1] + '"><div class="zb-bar">' + (d.demote != null ? '<i class="z-down" style="width:' + pct(d.demote) + '%"></i>' : '') +
         (d.promote != null ? '<i class="z-up" style="left:' + pct(d.promote) + '%;right:0"></i>' : '') + '<b class="zb-you" style="left:' + pct(d.xp) + '%"></b></div>' +
         '<div class="zb-labels">' + (d.demote != null ? '<span style="left:' + pct(d.demote) + '%">▼ ' + d.demote + '</span>' : '') + (d.promote != null ? '<span style="left:' + pct(d.promote) + '%"' + (pct(d.promote) > 90 ? ' class="end"' : '') + '>▲ ' + d.promote + '</span>' : '') + '</div></div>' +
-        '<p class="zb-status ' + zone[0] + '"><b>' + zone[1] + '.</b> ' + E(zone[2]) + '</p>';
+        '<p class="zb-status ' + zone[0] + '"><b>' + zone[1] + '.</b> ' + E(zone[2]) + '</p>' +
+        (d.break_at ? '<div class="bt' + (d.xp >= d.break_at ? ' ready' : '') + '"><div><b>⚡ League breakthrough</b><span class="muted small">' + (d.xp >= d.break_at ? 'You have double the promotion XP. Cash in ' + d.xp.toLocaleString() + ' XP to move up to ' + I.LEAGUES[d.tier + 1].n + ' right now (you start there at 0 XP and stay safe from demotion until the ' + P[0] + ' ends).' : 'Reach ' + d.break_at.toLocaleString() + ' XP (' + (d.break_at - d.xp).toLocaleString() + ' to go), double the promotion mark, to move up early.') + '</span></div>' +
+          (d.xp >= d.break_at ? '<button class="btn primary" id="btn-bt">Break through</button>' : '') + '</div>' : '') + (d.cashed ? '<p class="muted small" style="margin-top:6px">You already broke through this ' + P[0] + ' (' + d.cashed.toLocaleString() + ' XP cashed in).</p>' : '');
+      var bt = $('btn-bt'); if (bt) bt.onclick = function () {
+        if (!confirm('Break through to ' + I.LEAGUES[d.tier + 1].n + '? Your ' + d.xp.toLocaleString() + ' XP for this ' + P[0] + ' is spent and your spot in ' + I.LEAGUES[d.tier].n + ' is given up.')) return;
+        bt.disabled = true; S.breakthrough(state.period).then(function (r) { return S.me(true); }).then(function (n) { state.me = n; state.lgData = null; leagues(); }).catch(function (e) { bt.disabled = false; bt.textContent = S.friendly(e); });
+      };
       $('ladder').innerHTML = '<div class="ladder">' + I.LEAGUES.map(function (L, i) {
         var c = cut[i]; return '<div class="lad' + (i === d.tier ? ' here' : '') + (i > d.tier ? ' above' : '') + '">' + (i === d.tier ? '<span class="lad-you">You</span>' : '') + I.league(i, 54) + '<b>' + L.n + '</b>' +
           '<span class="small">' + (c[0] != null ? '▲ ' + c[0].toLocaleString() : '—') + '</span><span class="small muted">' + (c[1] != null ? '▼ <' + c[1].toLocaleString() : '—') + '</span></div>';
       }).join('') + '</div>';
     }).catch(function (e) { $('lgcard').innerHTML = '<p class="so-msg err">' + E(S.friendly(e)) + '</p>'; });
+    quests(); globalBoard();
     S.leaderboard(state.period).then(function (rows) {
       $('lg-note').textContent = state.period === 'day' ? 'Resets at midnight in your time zone.' : state.period === 'week' ? 'Weeks run Monday to Sunday in your time zone.' : 'Months follow the calendar in your time zone.';
       $('lg').innerHTML = rows.map(function (r, i) {
@@ -115,12 +123,48 @@
       var go = $('lg').querySelector('[data-go]'); if (go) go.onclick = function (e) { e.preventDefault(); state.tab = 'friends'; history.replaceState(null, '', '#friends'); render(); };
     }).catch(function (e) { $('lg').innerHTML = '<p class="so-msg err">' + E(S.friendly(e)) + '</p>'; });
   }
+  /* ---------- daily quests ---------- */
+  var QIC = { answer20: '✏️', answer50: '📚', mixed: '🔀', subject: '📘', subjects2: '🧭', weak: '🎯', acc80: '🏅', read_weak: '📖', share: '🔗', duel: '⚔️', duelwin: '🏆', chat: '💬' };
+  function quests() {
+    var box = $('qcard'); if (!box) return;
+    S.quests().then(function (q) {
+      if (!q) { box.innerHTML = ''; return; }
+      var todo = q.quests.filter(function (x) { return !x.claimed; }).length;
+      box.innerHTML = '<div class="section-head" style="margin-bottom:6px"><h2>Daily quests</h2><span class="muted small">' + todo + ' to go · ' + left(q.ends_at) + '</span></div>' +
+        q.quests.map(function (x) {
+          var pct = Math.round(100 * x.progress / x.target);
+          return '<div class="qrow' + (x.claimed ? ' claimed' : '') + '"><span class="q-ic">' + (QIC[x.id] || '⭐') + '</span><div class="q-tx"><b>' + E(x.title) + '</b><div class="xp-bar q-bar"><i style="width:' + pct + '%"></i></div><span class="muted small">' + x.progress + ' / ' + x.target + '</span></div>' +
+            (x.claimed ? '<span class="q-done">✓ +' + x.xp + ' XP</span>' : x.done ? '<button class="btn sm primary" data-claim="' + x.id + '">Claim +' + x.xp + ' XP</button>' : '<span class="q-xp">+' + x.xp + ' XP</span>') + '</div>';
+        }).join('') +
+        '<div class="qrow qall' + (q.all.claimed ? ' claimed' : '') + '"><span class="q-ic">🎁</span><div class="q-tx"><b>Finish all four</b><span class="muted small">Bonus for clearing the whole board</span></div>' +
+          (q.all.claimed ? '<span class="q-done">✓ +' + q.all.xp + ' XP</span>' : q.all.done ? '<button class="btn sm primary" data-claim="all">Claim +' + q.all.xp + ' XP</button>' : '<span class="q-xp">+' + q.all.xp + ' XP</span>') + '</div><div class="so-msg" id="qm" role="status"></div>';
+      [].forEach.call(box.querySelectorAll('[data-claim]'), function (b) { b.onclick = function () {
+        b.disabled = true; S.questClaim(b.dataset.claim).then(function () { return S.me(true); }).then(function (n) { state.me = n; state.lgData = null; render(); }).catch(function (e) { b.disabled = false; msg('qm', S.friendly(e), 'err'); }); }; });
+    }).catch(function (e) { box.innerHTML = '<h2>Daily quests</h2><p class="so-msg err">' + E(S.friendly(e)) + '</p>'; });
+  }
+  /* ---------- global league board ---------- */
+  var gscope = 'league';
+  function globalBoard() {
+    var box = $('gbox'); if (!box) return;
+    S.global(state.period, gscope).then(function (g) {
+      var P = pk(state.period), tn = I.LEAGUES[g.tier].n;
+      var rows = g.rows.map(function (r) {
+        var L = S.level(r.xp || 0, r.cls);
+        return '<div class="so-row' + (r.is_me ? ' me' : '') + '"><span class="so-rank r' + (r.rank <= 3 ? r.rank : '') + '">' + r.rank + '</span>' + S.avatar(r, 38) + '<div class="so-name"><b>' + E(r.display_name || r.username) + (r.is_me ? ' (you)' : '') + '<span class="so-lgi" title="' + I.LEAGUES[r.tier].n + ' league">' + I.league(r.tier, 18) + '</span></b><span class="muted small">@' + E(r.username) + ' · Lv ' + r.level + '</span></div><div class="so-xp"><b>' + r.period_xp.toLocaleString() + '</b><span class="muted small">XP</span></div></div>';
+      }).join('');
+      box.innerHTML = '<div class="section-head" style="margin-bottom:6px"><h2>Global ranking</h2><div class="so-seg" role="group" aria-label="Scope"><button data-gs="league" aria-pressed="' + (gscope === 'league') + '">' + E(tn) + ' league</button><button data-gs="all" aria-pressed="' + (gscope === 'all') + '">Everyone</button></div></div>' +
+        '<p class="muted small" style="margin:0 0 8px">' + (gscope === 'league' ? 'Everyone in ' + E(tn) + ' for the ' + P[0] + ' ladder' : 'All players, any league') + ' · ' + g.total.toLocaleString() + ' ranked' + (g.me ? ' · you are <b>#' + g.me.rank + '</b>' : '') + '. The top ten get their rank pinned to the league badge.</p>' +
+        (g.listed ? '' : '<p class="so-msg err" style="margin:6px 0">You are hidden from global boards (see Settings, or turn on “Let people find me by username”).</p>') +
+        (rows || '<p class="muted">Nobody has earned XP ' + P[2] + ' here yet. Be the first!</p>');
+      [].forEach.call(box.querySelectorAll('[data-gs]'), function (b) { b.onclick = function () { gscope = b.dataset.gs; box.innerHTML = 'Loading…'; globalBoard(); }; });
+    }).catch(function (e) { box.innerHTML = '<h2>Global ranking</h2><p class="so-msg err">' + E(S.friendly(e)) + '</p>'; });
+  }
   function rules() {
     return '<table class="so-rules" style="margin-top:12px"><tr><th>Answer a question</th><td>2 XP, plus 3 more if it is right</td></tr><tr><th>Once per day</th><td>Each question pays XP once per day. Repeating it the same day earns 0, and it pays again tomorrow, so spaced repetition is rewarded.</td></tr>' +
       '<tr><th>Quiz of 10+ new answers</th><td>+20 XP for 80% or better, +30 for a perfect score (a quiz earns at most 300 from these)</td></tr>' +
       '<tr><th>First quiz of the day</th><td>+25 XP, plus 5 per streak day (up to 7)</td></tr><tr><th>Too fast</th><td>Finishing quicker than a second per answer earns nothing</td></tr>' +
       '<tr><th>Levels</th><td>Level <i>n</i> starts at 50·n·(n−1) XP: 100 for level 2, 300 for 3, 1,000 for 5</td></tr><tr><th>Tiers &amp; classes</th><td>Every 5 levels you reach a new tier. From level 2 pick Warrior, Archer or Wizard: each has its own tier names and colour theme.</td></tr>' +
-      '<tr><th>Leagues</th><td>Daily, weekly and monthly ladders (Bronze to Obsidian). Finish a period above the promotion cut-off to move up, below the demotion cut-off to move down.</td></tr><tr><th>Skipped</th><td>Unanswered questions earn 0, never a penalty. Your marking scheme only affects your marks.</td></tr></table>' +
+      '<tr><th>Weekends</th><td>Saturday and Sunday pay double XP (it does not stack with a booster; a ×3 booster still wins)</td></tr><tr><th>Daily quests</th><td>Four quests a day, each pays XP when you claim it, plus a bonus for clearing all four</td></tr><tr><th>Daily chests</th><td>No limit: the first needs 150 XP earned today, and each one after costs 50 XP more (150, 200, 250 …). Silver chests: up to 3 a day, 450 XP for the first and 50 more each time.</td></tr><tr><th>Leagues</th><td>Daily, weekly and monthly ladders (Bronze to Obsidian). Finish a period above the promotion cut-off to move up, below the demotion cut-off to move down.</td></tr><tr><th>Breakthrough</th><td>With double the promotion XP you can cash it in to move up a tier immediately. You start the new league at 0 XP for that period and cannot be demoted until it ends.</td></tr><tr><th>Skipped</th><td>Unanswered questions earn 0, never a penalty. Your marking scheme only affects your marks.</td></tr></table>' +
       '<p class="muted small" style="margin-top:8px">XP is awarded by the server when a quiz is saved to your account, so quizzes taken while signed out do not count until you sign in on that device.</p>';
   }
 
@@ -153,7 +197,7 @@
     var L = S.level(m.xp, m.cls), pat = m.pattern || 'plain', sc = (m.showcase || []).slice(), got = (m.titles || []).map(function (t) { return t.k; }).filter(function (k) { return S.ACH[k]; });
     var pats = I.PATTERNS.map(function (p) {
       var chestOnly = p[2] === 99, lock = chestOnly ? (m.owned || []).indexOf('pat:' + p[0]) < 0 : p[2] > L.tier, nm = chestOnly ? '' : I.tierInfo(m.cls, p[2]).n;
-      return '<button type="button" class="pt' + (pat === p[0] ? ' on' : '') + (lock ? ' lock' : '') + '" data-pat="' + p[0] + '"' + (lock ? ' disabled' : '') + '>' + I.patternSwatch(p[0], m.cls, 130) + '<b>' + p[1] + '</b><small class="muted">' + (lock ? (chestOnly ? '🔒 Found in the daily chest' : '🔒 Reach ' + E(nm) + ' (Lv ' + (p[2] * 5 + 1) + ')') : pat === p[0] ? 'Selected' : chestOnly ? '🎁 Chest find' : 'Unlocked') + '</small></button>';
+      return '<button type="button" class="pt' + (pat === p[0] ? ' on' : '') + (lock ? ' lock' : '') + '" data-pat="' + p[0] + '"' + (lock ? ' disabled' : '') + '>' + I.patternSwatch(p[0], m.cls, 130) + '<b>' + p[1] + '</b><small class="muted">' + (lock ? '🔒 ' : '✓ ') + (chestOnly ? 'Found in chests' : p[2] ? 'Reach ' + E(nm) + ' (Lv ' + (p[2] * 5 + 1) + ')' : 'Always unlocked') + (pat === p[0] ? ' · selected' : '') + '</small></button>';
     }).join('');
     var tl = got.length ? got.map(function (k) { var on = sc.indexOf(k) >= 0; return '<button type="button" class="sct' + (on ? ' on' : '') + '" data-sc="' + k + '">' + I.title(k, 30) + '<span>' + E(S.ACH[k][0]) + '</span></button>'; }).join('') : '<p class="muted small">Earn a title first.</p>';
     return '<h3 style="margin:10px 0 6px">Pattern</h3><p class="muted small" style="margin:0 0 8px">New patterns unlock as you reach each tier.</p><div class="pt-grid">' + pats + '</div>' +
@@ -163,15 +207,15 @@
     var own = m.owned || [], th = m.chat_theme || 'default', bg = m.chat_bg || 'none';
     var T = '<button type="button" class="cth' + (th === 'default' ? ' on' : '') + '" data-th="default"><span class="rw-bub" style="background:var(--brand)">Hi!</span><small>Class colour</small></button>' + Object.keys(S.THEMES).map(function (k) {
       var lock = own.indexOf('theme:' + k) < 0, t = S.THEMES[k];
-      return '<button type="button" class="cth' + (th === k ? ' on' : '') + (lock ? ' lock' : '') + '" data-th="' + k + '"' + (lock ? ' disabled' : '') + '><span class="rw-bub" style="background:' + t[1] + '">Hi!</span><small>' + (lock ? '🔒 ' : '') + E(t[0]) + ' <i style="color:' + S.RARITY[t[2]][1] + '">●</i></small></button>'; }).join('');
+      return '<button type="button" class="cth' + (th === k ? ' on' : '') + (lock ? ' lock' : '') + '" data-th="' + k + '"' + (lock ? ' disabled' : '') + '><span class="rw-bub" style="background:' + t[1] + '">Hi!</span><small>' + E(t[0]) + ' <i style="color:' + S.RARITY[t[2]][1] + '">●</i></small><small class="cth-c">' + (lock ? '🔒 ' : '✓ ') + 'Found in chests</small></button>'; }).join('');
     var B = '<button type="button" class="cth' + (bg === 'none' ? ' on' : '') + '" data-bgk="none"><span class="bgp" style="background:#fff"></span><small>Plain</small></button>' + Object.keys(S.BGS).map(function (k) {
       var lock = own.indexOf('bg:' + k) < 0, b = S.BGS[k];
-      return '<button type="button" class="cth' + (bg === k ? ' on' : '') + (lock ? ' lock' : '') + '" data-bgk="' + k + '"' + (lock ? ' disabled' : '') + '><span class="bgp" data-hcbg="' + k + '"></span><small>' + (lock ? '🔒 ' : '') + E(b[0]) + ' <i style="color:' + S.RARITY[b[1]][1] + '">●</i></small></button>'; }).join('');
+      return '<button type="button" class="cth' + (bg === k ? ' on' : '') + (lock ? ' lock' : '') + '" data-bgk="' + k + '"' + (lock ? ' disabled' : '') + '><span class="bgp" data-hcbg="' + k + '"></span><small>' + E(b[0]) + ' <i style="color:' + S.RARITY[b[1]][1] + '">●</i></small><small class="cth-c">' + (lock ? '🔒 ' : '✓ ') + 'Found in chests</small></button>'; }).join('');
     return '<p class="muted small" style="margin:0 0 8px">Found in the daily chest. Locked ones are still out there.</p><h3 style="margin:8px 0 6px">Your message colour</h3><div class="cth-grid">' + T + '</div><h3 style="margin:16px 0 6px">Chat background</h3><div class="cth-grid">' + B + '</div><span class="so-msg" id="chm"></span>';
   }
   var wardSlot = 'all', tryOn = null;
   function cosHint(c, C) {
-    if (c.req === 'chest') return 'Found in the daily chest';
+    if (c.req === 'chest') return 'Found in chests';
     var k = c.req.split(':')[1];
     if (c.req.indexOf('tier:') === 0) return 'Reach ' + C.tiers[+k] + ' (level ' + (+k * 5 + 1) + ')';
     return 'Earn the title “' + ((S.ACH[k] || [k])[0]) + '”';
@@ -191,7 +235,7 @@
       var own = have.indexOf(c.id) >= 0, on = worn.indexOf(c.id) >= 0, R = S.RARITY[c.rarity];
       return '<div class="cosc' + (on ? ' worn' : '') + (own ? '' : ' lockd') + (tryOn === c.id ? ' try' : '') + '" style="--rc:' + R[1] + '"><div class="cosp">' + HubChars.svg(cls, L.tier, 'idle', { size: 78, id: 'w' + c.id, cos: [c.id] }) + '</div>' +
         '<div class="cosi"><b>' + E(c.name) + '</b><span class="cosr">' + R[0] + ' · ' + HubCos.SLOTS[c.slot] + '</span><span class="cosd">' + E(c.desc) + '</span>' +
-        '<span class="cosh">' + (own ? '✓ Unlocked' : '🔒 ' + E(cosHint(c, C))) + '</span>' +
+        '<span class="cosh' + (own ? ' got' : '') + '">' + (own ? '✓ ' : '🔒 ') + E(cosHint(c, C)) + '</span>' +
         (own ? '<button type="button" class="btn sm' + (on ? '' : ' primary') + '" data-cos="' + c.id + '">' + (on ? 'Take off' : 'Equip') + '</button>' : '<button type="button" class="btn sm" data-try="' + c.id + '">' + (tryOn === c.id ? 'Stop preview' : 'Preview') + '</button>') + '</div></div>';
     }).join('');
     var owned = all.filter(function (c) { return have.indexOf(c.id) >= 0; }).length;
@@ -244,7 +288,7 @@
       '<div class="card section"><h2>Titles <span class="muted small" style="font-family:system-ui">' + (m.titles || []).length + ' of ' + S.ACH_ORDER.length + ' earned</span></h2><p class="muted small" style="margin:4px 0 12px">Wear one on your card and in leaderboards.</p><div class="ach-grid">' +
       S.ACH_ORDER.map(function (k) {
         var a = S.ACH[k], ok = !!have[k], worn = m.title_key === k; if (a[3] && !ok) a = ['???', 'A hidden quest. Keep exploring.'];
-        return '<button class="ach' + (ok ? ' got' : '') + (worn ? ' worn' : '') + '" data-t="' + k + '"' + (ok ? '' : ' disabled') + '><span class="ach-e">' + (S.ACH[k][3] && !ok ? '<span style="font-size:30px">❔</span>' : I.title(k, 44)) + '</span><b>' + E(a[0]) + '</b><small>' + E(a[1]) + '</small>' + (worn ? '<span class="so-badge" style="--lc:var(--brand)">Wearing</span>' : ok ? '<small class="muted">Earned ' + new Date(have[k]).toLocaleDateString() + '</small>' : '<small class="muted">Locked</small>') + '</button>';
+        return '<button class="ach' + (ok ? ' got' : '') + (worn ? ' worn' : '') + '" data-t="' + k + '"' + (ok ? '' : ' disabled') + '><span class="ach-e">' + (S.ACH[k][3] && !ok ? '<span style="font-size:30px">❔</span>' : I.title(k, 44)) + '</span><b>' + E(a[0]) + '</b><small>' + E(a[1]) + '</small>' + (worn ? '<span class="so-badge" style="--lc:var(--brand)">Wearing</span>' : ok ? '<small class="muted">✓ Earned ' + new Date(have[k]).toLocaleDateString() + '</small>' : '<small class="muted">Locked</small>') + '</button>';
       }).join('') + '</div></div>';
     var pngP = null;
     function blob() { if (!pngP) pngP = S.cardPNG(svg).catch(function (e) { pngP = null; throw e; }); return pngP; }
@@ -262,11 +306,12 @@
         catch (e) { if (canFile) return navigator.share({ files: [f], title: 'Study with me' }); throw e; }
       }).catch(function (e) { if (e && e.name !== 'AbortError') msg('cm', 'Could not copy the image here. Use Download image instead.', 'err'); });
     };
+    $('sh').addEventListener('click', function () { S.questEvent('share'); }); $('cl').addEventListener('click', function () { S.questEvent('share'); });
     $('cl').onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(invite) : Promise.reject()).then(function () { msg('cm', 'Copied', 'ok'); }, function () { prompt('Copy your invite link:', invite); }); };
     Promise.all(PERIODS.map(function (x) { return S.leaderboard(x[0]); })).then(function (all) {
       $('ranks').innerHTML = PERIODS.map(function (x, i) {
         var rows = all[i], pos = rows.findIndex(function (r) { return r.is_me; }) + 1, tr = (m.tiers && m.tiers[x[0]]) || 0, me_ = rows[pos - 1] || { period_xp: 0 };
-        return '<div class="rk"><span>' + I.league(tr, 54) + '</span><div><div class="muted small">' + x[1] + '</div><b>' + I.LEAGUES[tr].n + '</b><div class="small">' + (rows.length > 1 ? '#' + pos + ' of ' + rows.length + ' with friends' : 'No friends yet') + ' · ' + me_.period_xp.toLocaleString() + ' XP ' + x[2] + '</div></div></div>';
+        return '<div class="rk"><span>' + I.league(tr, 54, m.ranks && m.ranks[x[0]]) + '</span><div><div class="muted small">' + x[1] + '</div><b>' + I.LEAGUES[tr].n + '</b><div class="small">' + (rows.length > 1 ? '#' + pos + ' of ' + rows.length + ' with friends' : 'No friends yet') + ' · ' + me_.period_xp.toLocaleString() + ' XP ' + x[2] + '</div></div></div>';
       }).join('');
     }).catch(function () { $('ranks').textContent = 'Could not load standings.'; });
     bindClass($('clsbox'), render);
@@ -298,9 +343,9 @@
   /* ---------- consumables ---------- */
   function boostLeft(m) { return m.boost && m.boost.until > Date.now() ? Math.ceil((m.boost.until - Date.now()) / 60000) : 0; }
   function boostLine(m) {
-    var n = boostLeft(m), f = (m.inv && m.inv.freeze) || 0;
-    if (!n && !f) return '';
-    return '<div class="small boost-line">' + (n ? '<span class="chip-b">⚡ XP ×' + m.boost.mult + ' · ' + (n >= 60 ? Math.floor(n / 60) + ' h ' + (n % 60) + ' min' : n + ' min') + ' left</span> ' : '') + (f ? '<span class="chip-b">🧊 ' + f + ' streak freeze' + (f > 1 ? 's' : '') + '</span>' : '') + '</div>';
+    var n = boostLeft(m), f = (m.inv && m.inv.freeze) || 0, wk = m.weekend && !(n && m.boost.mult >= 2);
+    if (!n && !f && !m.weekend) return '';
+    return '<div class="small boost-line">' + (m.weekend ? '<span class="chip-b">🎉 Weekend: double XP</span> ' : '') + (n ? '<span class="chip-b">⚡ XP ×' + m.boost.mult + ' · ' + (n >= 60 ? Math.floor(n / 60) + ' h ' + (n % 60) + ' min' : n + ' min') + ' left</span> ' : '') + (f ? '<span class="chip-b">🧊 ' + f + ' streak freeze' + (f > 1 ? 's' : '') + '</span>' : '') + '</div>';
   }
   function itemsCard(m) {
     var inv = m.inv || {}, keys = S.ITEM_ORDER.filter(function (k) { return inv[k] > 0; }), n = boostLeft(m);
@@ -417,6 +462,7 @@
     var m = state.me;
     $('pane').innerHTML = '<div class="card"><h2>Profile &amp; privacy</h2><form class="so-form" id="sf" style="margin-top:12px">' +
       '<label>Username<input type="text" id="su" value="' + E(m.username) + '" maxlength="20"></label><label>Display name<input type="text" id="sd" value="' + E(m.display_name) + '" maxlength="40"></label>' +
+      '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="sglob"' + (m.global_rank !== false ? ' checked' : '') + '><span>Show me on the global league boards<small>Others can see your display name, avatar, level and XP for the period. Needs “find me by username” on. Friends are unaffected.</small></span></label>' +
       '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="sdisc"' + (m.discoverable ? ' checked' : '') + '><span>Let people find me by username<small>Turn off to be invisible to strangers. Friends keep seeing you.</small></span></label>' +
       '<div><b style="font-size:.92rem">Activity feed sharing</b>' + opt('ss', 'basic', 'Basic', 'Level-ups, streaks and “finished a quiz”.', m.share_activity === 'basic') + opt('ss', 'full', 'Full', 'Also the subject and your score.', m.share_activity === 'full') + opt('ss', 'off', 'Nothing', 'Hidden from friends\' feeds.', m.share_activity === 'off') + '</div>' +
       '<div><b style="font-size:.92rem">Class</b><div id="clsbox2" style="margin-top:8px">' + classPicker(m) + '</div></div>' +
@@ -429,7 +475,7 @@
     $('sf').onsubmit = function (e) {
       e.preventDefault(); msg('sm', 'Saving…');
       S.updateProfile({ username: $('su').value, display: $('sd').value, avatar: m.avatar, discoverable: $('sdisc').checked, share: root.querySelector('input[name=ss]:checked').value })
-        .then(function (n) { state.me = n; msg('sm', 'Saved.', 'ok'); }).catch(function (err) { msg('sm', S.friendly(err), 'err'); });
+        .then(function () { return S.setGlobal($('sglob').checked); }).then(function (n) { state.me = n; msg('sm', 'Saved.', 'ok'); }).catch(function (err) { msg('sm', S.friendly(err), 'err'); });
     };
     $('leave').onclick = function () { if (confirm('Delete your profile, XP, activity and friendships? This cannot be undone.')) S.leave().then(function () { state.me = null; state.friends = []; render(); }); };
   }

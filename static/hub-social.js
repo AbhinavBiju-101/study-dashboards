@@ -34,7 +34,7 @@
   [['rare_gauntlet', 'Iron Gauntlet', '🧤'], ['rare_ghost', 'Arena Ghost', '👻'], ['rare_warbanner', 'War Banner', '🚩']].forEach(function (a) { ACH[a[0]] = [a[1], 'Found in the daily chest', a[2], 0, 1]; });
   var ACH_ORDER = Object.keys(ACH);
   var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', chest_not_ready: 'Earn 150 XP today to unlock the chest.', chest_opened: 'You already opened today\'s chest. A new one arrives tomorrow.', item_locked: 'You have not found that yet.', bad_item: 'Unknown item.', already_sent: 'You already sent that.', bad_kind: 'Unknown reaction.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.', duel_not_found: 'That duel does not exist any more, or you are not in it.', duel_full: 'This duel already has two players.', duel_started: 'The duel has already started.', duel_not_ready: 'Wait for your opponent to join first.', bad_settings: 'Those duel settings are not allowed.', bad_cosmetics: 'That combination does not work. You can wear one cosmetic per slot (5 max) from your class.', bad_questions: 'The question set was not accepted. Pick between 3 and 60 questions.' };
-  MSG2.no_item = 'You do not have that item.'; MSG2.boost_active = 'A different booster is already running. Let it finish first.'; MSG2.bad_item = 'Unknown item.';
+  MSG2.no_item = 'You do not have that item.'; MSG2.boost_active = 'A different booster is already running. Let it finish first.'; MSG2.bad_item = 'Unknown item.'; MSG2.quest_not_done = 'That quest is not finished yet.'; MSG2.quest_claimed = 'You already claimed that reward.'; MSG2.bad_quest = 'Unknown quest.'; MSG2.breakthrough_not_ready = 'You need twice the promotion XP for a breakthrough.'; MSG2.league_top = 'You are already in the top league.'; MSG2.bad_league = 'Unknown league.';
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
   /* consumables: only the daily chest drops them */
   var ITEMS = { freeze: ['Streak freeze', '🧊', 'common', 'Saves your streak if you miss a day. Used automatically.'], freeze2: ['Double freeze', '🧊', 'rare', 'Two streak freezes in one.'],
@@ -118,7 +118,7 @@
     /* left column */
     var lg = [['day', 'DAILY'], ['week', 'WEEKLY'], ['month', 'MONTHLY']].map(function (k, i) {
       var t = T[k[0]] || 0, x = 70 + i * 92;
-      return put(I.league(t, 64), x - 2, 436) + '<text x="' + (x + 30) + '" y="520" font-size="13" font-weight="700" fill="#fff" fill-opacity=".8" text-anchor="middle" ' + F + '>' + k[1] + '</text><text x="' + (x + 30) + '" y="538" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" ' + F + '>' + I.LEAGUES[t].n + '</text>';
+      return put(I.league(t, 64, m.ranks && m.ranks[k[0]]), x - 2, 436) + '<text x="' + (x + 30) + '" y="520" font-size="13" font-weight="700" fill="#fff" fill-opacity=".8" text-anchor="middle" ' + F + '>' + k[1] + '</text><text x="' + (x + 30) + '" y="538" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" ' + F + '>' + I.LEAGUES[t].n + '</text>';
     }).join('');
     return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="Georgia,\'Times New Roman\',serif">' +
       '<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + C.c + '"/><stop offset="1" stop-color="' + C.d + '"/></linearGradient></defs>' +
@@ -216,6 +216,12 @@
     feed: function (n) { return rpc('social_feed', { p_limit: n || 30 }); },
     openChest: function (tier) { return rpc('social_open_chest', { p_tier: tier || 'daily' }).then(function (r) { return me(true).then(function () { return r; }); }); },
     useItem: function (k) { return rpc('social_use_item', { p_item: k }).then(function () { return me(true); }); },
+    breakthrough: function (k) { return rpc('social_breakthrough', { p_kind: k, p_tz: tz() }).then(function (r) { return me(true).then(function () { return r; }); }); },
+    quests: function () { return rpc('social_quests', { p_tz: tz() }); },
+    questEvent: function (k) { return rpc('social_quest_event', { p_kind: k }).catch(function () {}); },
+    questClaim: function (id) { return rpc('social_quest_claim', { p_id: id }); },
+    global: function (period, scope) { return rpc('social_global', { p_period: period, p_tz: tz(), p_scope: scope || 'league' }); },
+    setGlobal: function (on) { return rpc('social_set_global', { p_on: !!on }).then(function () { return me(true); }); },
     xpLog: function (before, n) { return rpc('social_xp_log', { p_before: before || null, p_limit: n || 40 }); },
     setCos: function (ids) { return rpc('social_set_cos', { p_ids: ids || [] }).then(function () { return me(true); }); },
     setChat: function (t, b) { return rpc('social_set_chat', { p_theme: t || 'default', p_bg: b || 'none' }).then(function () { return me(true); }); },
@@ -251,11 +257,12 @@
   }
   function chestOne(c, tier, compact) {
     var silver = tier === 'silver', nm = silver ? 'Silver chest' : 'Daily chest', st = c.opened ? 'open' : c.xp >= c.goal ? 'ready' : 'idle', pct = Math.min(100, Math.round(100 * c.xp / c.goal));
-    var all = !silver && c.max && c.opened, nth = !silver && c.max ? ' ' + Math.min(c.n || 1, c.max) + ' of ' + c.max : '';
-    var msg = all ? 'All ' + c.max + ' daily chests opened' + (c.reward ? ' (latest: <b>' + esc(rewardInfo(c.reward).name) + '</b>)' : '') + '. New ones tomorrow.' : c.opened ? (c.reward ? 'Opened today: <b>' + esc(rewardInfo(c.reward).name) + '</b>. A new chest arrives tomorrow.' : 'Opened today. A new chest arrives tomorrow.') : st === 'ready' ? '<b>Your ' + nm.toLowerCase() + ' is ready!</b> Tap it to open.' : 'Earn <b>' + (c.goal - c.xp) + ' more XP</b> today to unlock it.' + (silver ? ' Better odds: rare or better.' : ' Some hold boosters and streak freezes.');
-    if (!silver && c.done && !all && c.reward && st !== 'ready') msg = 'Chest ' + c.done + ' gave <b>' + esc(rewardInfo(c.reward).name) + '</b>. ' + msg;
+    var all = silver && c.opened, nth = silver ? ' ' + Math.min(c.n || 1, 3) + ' of 3' : ' #' + (c.n || 1);
+    var msg = all ? 'All 3 silver chests opened' + (c.reward ? ' (latest: <b>' + esc(rewardInfo(c.reward).name) + '</b>)' : '') + '. New ones tomorrow.' : st === 'ready' ? '<b>Your ' + nm.toLowerCase() + ' is ready!</b> Tap it to open.' : 'Earn <b>' + (c.goal - c.xp) + ' more XP</b> today to unlock it.' + (silver ? ' Better odds: rare or better.' : ' Some hold boosters and streak freezes.');
+    if (!all && c.done && c.reward && st !== 'ready') msg = (silver ? 'Silver chest ' : 'Chest ') + c.done + ' gave <b>' + esc(rewardInfo(c.reward).name) + '</b>. ' + msg;
+    if (!all && c.done) msg += ' Each chest costs 50 XP more than the last.';
     return '<div class="chest-card' + (compact ? ' compact' : '') + (silver ? ' silver' : '') + '"><button type="button" class="hub-chest" data-chest="' + st + '" data-tier="' + tier + '" aria-label="' + (st === 'ready' ? 'Open your ' + nm.toLowerCase() : nm) + '"' + (st === 'ready' ? '' : ' tabindex="-1"') + '>' + chestSVG(compact ? 52 : 84, st, tier) + '</button>' +
-      '<div class="chest-main"><div class="chest-top"><b>' + nm + (silver ? '' : nth) + '</b><span class="muted small">' + Math.min(c.xp, c.goal) + ' / ' + c.goal + ' XP' + (!silver && c.total ? ' · ' + c.total + ' opened' : '') + '</span></div>' +
+      '<div class="chest-main"><div class="chest-top"><b>' + nm + nth + '</b><span class="muted small">' + Math.min(c.xp, c.goal) + ' / ' + c.goal + ' XP' + (!silver && c.total ? ' · ' + c.total + ' opened' : '') + '</span></div>' +
       '<div class="xp-bar chest-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div><div class="small chest-msg">' + msg + '</div></div></div>';
   }
   function chestCard(m, compact) {
