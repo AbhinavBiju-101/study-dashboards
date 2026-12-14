@@ -7,7 +7,7 @@
   if (!S || !A || w.HubChat) return;
   if (/^\/quiz(\/|$)|^\/[a-z0-9_-]+\/quiz(\/|$)/i.test(location.pathname)) return;   // no chat while taking a quiz (mixed quiz or a subject's quiz)
   var MAXB = 10 * 1024 * 1024, BAD = /\.(exe|msi|bat|cmd|scr|com|vbs|js|jar|ps1|apk|dmg|sh)$/i, IMG = /^image\/(png|jpe?g|gif|webp)$/;
-  var st = { moments: [], look: { t: 'default', b: 'none' }, editing: null, shown: null, open: false, cur: null, inbox: [], msgs: [], lastId: 0, unread: 0, pending: null, timer: 0, urls: {} };
+  var st = { moments: [], look: { t: 'default', b: 'none' }, editing: null, shown: null, open: false, cur: null, inbox: [], groups: [], panel: null, msgs: [], lastId: 0, unread: 0, pending: null, timer: 0, urls: {} };
   var root, $;
   function E(x) { return S.esc(x == null ? '' : String(x)); }
 
@@ -41,6 +41,11 @@
     return out.join('').replace(/\u0002(\d+)\u0002/g, function (m, k) { return '<pre><code>' + blocks[+k] + '</code></pre>'; });
   }
 
+  /* ---------- groups: a conversation key 'g:<id>' selects a group, anything else is a friend's username ---------- */
+  function gid() { return st.cur && st.cur.slice(0, 2) === 'g:' ? +st.cur.slice(2) : 0; }
+  function grp(id) { return st.groups.filter(function (g) { return g.id === id; })[0]; }
+  function fetchThread(u) { return u.slice(0, 2) === 'g:' ? S.rpc('group_thread', { p_id: +u.slice(2), p_limit: 60 }) : S.rpc('social_thread', { p_with: u, p_after: 0, p_limit: 60 }); }
+
   /* ---------- helpers ---------- */
   function client() { return A.getClient().then(function (c) { if (!c) throw new Error('not_signed_in'); return c; }); }
   function size(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
@@ -67,7 +72,7 @@
     $('.hc-fab').onclick = function () { toggle(!st.open); };
     bindMsgs($('.hc-body'));
     $('.hc-x').onclick = function () { toggle(false); };
-    $('.hc-back').onclick = function () { st.cur = null; renderAll(); refreshInbox(); };
+    $('.hc-back').onclick = function () { closeSheet(); st.cur = null; renderAll(); refreshInbox(); };
     var f = $('.hc-form'), ta = f.querySelector('textarea'), fi = f.querySelector('input[type=file]');
     f.onsubmit = function (e) { e.preventDefault(); send(); };
     ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
@@ -82,14 +87,23 @@
     if (!cur) {
       $('.hc-title').textContent = 'Chat';
       body.className = 'hc-body hc-list';
-      body.innerHTML = st.inbox.length ? st.inbox.map(function (f) {
-        var prev = f.last_at ? (f.last_mine ? 'You: ' : '') + (f.last_att && !f.last_body ? '📎 Attachment' : f.last_body) : 'Say hello';
+      var rows = st.groups.map(function (g) { return { g: g, at: g.last_at || '' }; }).concat(st.inbox.map(function (f) { return { f: f, at: f.last_at || '' }; }));
+      rows.sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : 0; });
+      body.innerHTML = '<button type="button" class="hc-item hc-newg"><span class="hc-gav">＋</span><span class="hc-meta"><b>New group</b><small>Chat with several friends</small></span></button>' +
+      (rows.length ? rows.map(function (r) {
+        if (r.g) { var g = r.g, gp = g.last_at && g.last_body != null ? (g.last_kind === 'sys' ? '' : (g.last_mine ? 'You: ' : (g.last_by ? g.last_by.split(' ')[0] + ': ' : ''))) + (g.last_att && !g.last_body ? '📎 Attachment' : g.last_body) : 'No messages yet';
+          return '<button type="button" class="hc-item" data-g="' + g.id + '"><span class="hc-gav">👥</span><span class="hc-meta"><b>' + E(g.name) + '</b><small>' + E(gp) + '</small></span>' + (g.unread ? '<span class="hc-n">' + g.unread + '</span>' : '') + '</button>'; }
+        var f = r.f, prev = f.last_at ? (f.last_mine ? 'You: ' : '') + (f.last_att && !f.last_body ? '📎 Attachment' : f.last_body) : 'Say hello';
         return '<button type="button" class="hc-item" data-u="' + E(f.username) + '">' + S.avatar(f, 38) + '<span class="hc-meta"><b>' + E(f.display_name || f.username) + '</b><small>' + E(prev) + '</small></span>' + (f.unread ? '<span class="hc-n">' + f.unread + '</span>' : '') + '</button>';
-      }).join('') : '<p class="hc-empty">Add friends on the <a href="/social#friends">Friends tab</a> to start chatting.</p>';
-      [].forEach.call(body.querySelectorAll('.hc-item'), function (b) { b.onclick = function () { openThread(b.dataset.u); }; });
+      }).join('') : '<p class="hc-empty">Add friends on the <a href="/social#friends">Friends tab</a> to start chatting.</p>');
+      [].forEach.call(body.querySelectorAll('.hc-item[data-u]'), function (b) { b.onclick = function () { openThread(b.dataset.u); }; });
+      [].forEach.call(body.querySelectorAll('.hc-item[data-g]'), function (b) { b.onclick = function () { openThread('g:' + b.dataset.g); }; });
+      body.querySelector('.hc-newg').onclick = newGroup;
     } else {
+      if (gid()) { var gg = grp(gid()) || { name: 'Group' }; $('.hc-title').innerHTML = '<span class="hc-gav hc-gs">👥</span> <span>' + E(gg.name) + '</span> <button type="button" class="hc-gi" aria-label="Group info and members" title="Members">ⓘ</button>'; $('.hc-gi').onclick = function () { groupInfo(); }; }
+      else {
       var f = st.inbox.filter(function (x) { return x.username === cur; })[0] || { username: cur };
-      $('.hc-title').innerHTML = S.avatar(f, 24) + ' <span>' + E(f.display_name || f.username) + '</span>';
+      $('.hc-title').innerHTML = S.avatar(f, 24) + ' <span>' + E(f.display_name || f.username) + '</span>'; }
       body.className = 'hc-body hc-thread';
       body.innerHTML = '<div class="hc-msgs"></div>'; renderMsgs(true);
     }
@@ -122,6 +136,7 @@
   }
   function msgHTML(m) {
     if (m.kind === 'cheer') return cheerHTML(m);
+    if (m.kind === 'sys') return '<div class="hc-sys" data-id="' + m.id + '">' + E(m.body) + '<small>' + when(m.at) + '</small></div>';
     var h = '';
     if (m.deleted) h = '<i class="hc-gone">Message removed</i>';
     else {
@@ -133,8 +148,8 @@
       if (m.body) h += '<div class="hc-md">' + md(m.body) + '</div>';
     }
     var rx = (m.reactions || []).map(function (r) { return '<button type="button" class="hc-rxp' + (r.mine ? ' me' : '') + '" data-e="' + E(r.e) + '" title="' + (r.mine ? 'Remove your reaction' : 'React with ' + E(r.e)) + '">' + E(r.e) + (r.n > 1 ? '<small>' + r.n + '</small>' : '') + '</button>'; }).join('');
-    return '<div class="hc-r ' + (m.mine ? 'mine' : 'theirs') + (st.shown === m.id ? ' show' : '') + '" data-id="' + m.id + '"><div class="hc-m ' + (m.mine ? 'mine' : 'theirs') + '">' + h + '</div>' + (rx ? '<div class="hc-rx">' + rx + '</div>' : '') +
-      '<div class="hc-t">' + (m.deleted ? '' : '') + when(m.at) + (m.edited && !m.deleted ? ' · edited' : '') + (m.mine && !m.deleted && m.read ? ' · seen' : '') + '</div></div>';
+    return '<div class="hc-r ' + (m.mine ? 'mine' : 'theirs') + (st.shown === m.id ? ' show' : '') + '" data-id="' + m.id + '">' + (m.from && !m.mine ? '<div class="hc-from">' + E(m.from.display_name || m.from.username) + '</div>' : '') + '<div class="hc-m ' + (m.mine ? 'mine' : 'theirs') + '">' + h + '</div>' + (rx ? '<div class="hc-rx">' + rx + '</div>' : '') +
+      '<div class="hc-t">' + (m.deleted ? '' : '') + when(m.at) + (m.edited && !m.deleted ? ' · edited' : '') + (m.mine && !m.deleted && m.read && !gid() ? ' · seen' : '') + '</div></div>';
   }
   function renderMsgs(scroll) {
     var box = $('.hc-msgs'); if (!box) return;
@@ -152,11 +167,11 @@
     if (near) box.scrollTop = box.scrollHeight;
   }
   function renderBadge() {
-    var n = st.inbox.reduce(function (a, f) { return a + (f.unread || 0); }, 0), b = $('.hc-badge');
+    var n = st.inbox.concat(st.groups).reduce(function (a, f) { return a + (f.unread || 0); }, 0), b = $('.hc-badge');
     st.unread = n; b.hidden = !n; b.textContent = n > 99 ? '99+' : n;
     var t0 = d.title.replace(/^\(\d+\+?\) /, ''); d.title = n ? '(' + n + ') ' + t0 : t0;                 // tab title shows the count
     [].forEach.call(d.querySelectorAll('a[href="/social"], a[href^="/social#"]'), function (a) { if (a.closest('.topbar')) { if (n) a.setAttribute('data-unread', n > 9 ? '9+' : n); else a.removeAttribute('data-unread'); } });
-    var other = st.cur ? n - ((st.inbox.filter(function (f) { return f.username === st.cur; })[0] || {}).unread || 0) : 0, bk = $('.hc-back');
+    var other = st.cur ? n - (gid() ? (grp(gid()) || {}).unread || 0 : (st.inbox.filter(function (f) { return f.username === st.cur; })[0] || {}).unread || 0) : 0, bk = $('.hc-back');
     bk.innerHTML = '‹' + (other > 0 ? '<span class="hc-n hc-nb">' + other + '</span>' : '');
     $('.hc-fab').setAttribute('aria-label', n ? 'Open chat, ' + n + ' unread' : 'Open chat');
   }
@@ -173,7 +188,7 @@
   var menu = null;
   function closeMenu() { if (menu) { menu.remove(); menu = null; } }
   function findMsg(id) { return st.msgs.filter(function (m) { return m.id === id; })[0]; }
-  function react(id, e) { closeMenu(); S.rpc('social_react', { p_id: id, p_emoji: e }).then(function () { return S.rpc('social_thread', { p_with: st.cur, p_after: 0, p_limit: 60 }); }).then(function (r) { if (r) { st.msgs = r; renderMsgs(false); } }, function (x) { err(S.friendly(x)); }); }
+  function react(id, e) { closeMenu(); S.rpc(gid() ? 'group_react' : 'social_react', { p_id: id, p_emoji: e }).then(function () { return fetchThread(st.cur); }).then(function (r) { if (r) { st.msgs = r; renderMsgs(false); } }, function (x) { err(S.friendly(x)); }); }
   function place(el, x, y) {
     var pr = root.getBoundingClientRect(); el.style.visibility = 'hidden'; root.appendChild(el);
     var w = el.offsetWidth, h = el.offsetHeight, vw = d.documentElement.clientWidth, vh = d.documentElement.clientHeight;
@@ -194,7 +209,7 @@
       if (b.dataset.a === 'copy') { try { navigator.clipboard.writeText(m.body); } catch (e) {} }
       else if (b.dataset.a === 'edit') startEdit(id);
       else if (b.dataset.a === 'delete') { if (!confirm('Delete this message for everyone?')) return;
-        S.rpc('social_delete_msg', { p_id: id }).then(function () { m.deleted = true; m.body = ''; m.att = null; m.reactions = []; renderMsgs(false); }, function (x) { err(S.friendly(x)); }); }
+        S.rpc(gid() ? 'group_delete_msg' : 'social_delete_msg', { p_id: id }).then(function () { m.deleted = true; m.body = ''; m.att = null; m.reactions = []; renderMsgs(false); }, function (x) { err(S.friendly(x)); }); }
     };
   }
   function openPicker(id, x, y) {
@@ -210,7 +225,7 @@
     function done() { st.editing = null; renderMsgs(false); }
     function save() {
       var v = ta.value.trim(); if (v === (m.body || '')) return done();
-      S.rpc('social_edit_msg', { p_id: id, p_body: v }).then(function () { m.body = v; m.edited = true; done(); }, function (x) { err(S.friendly(x)); });
+      S.rpc(gid() ? 'group_edit_msg' : 'social_edit_msg', { p_id: id, p_body: v }).then(function () { m.body = v; m.edited = true; done(); }, function (x) { err(S.friendly(x)); });
     }
     row.onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; ev.stopPropagation(); if (b.dataset.x === 'save') save(); else done(); };
     ta.onkeydown = function (ev) { if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); save(); } else if (ev.key === 'Escape') { ev.stopPropagation(); done(); } };
@@ -238,14 +253,14 @@
 
   /* ---------- data ---------- */
   function refreshInbox() {
-    return S.rpc('social_inbox').then(function (r) { st.inbox = r || []; if (!st.cur) renderAll(); else renderBadge(); }, function () {});
+    return Promise.all([S.rpc('social_inbox'), S.rpc('group_inbox').catch(function () { return st.groups; })]).then(function (x) { st.inbox = x[0] || []; st.groups = x[1] || []; if (!st.cur) renderAll(); else renderBadge(); }, function () {});
   }
   function openThread(u) {
     st.cur = u; st.msgs = []; st.lastId = 0; st.pending = null; st.editing = null; st.shown = null; st.moments = []; closeMenu(); renderAll(); err('');
     var att = $('.hc-att'); att.hidden = true; att.innerHTML = '';
-    S.rpc('social_thread', { p_with: u, p_after: 0, p_limit: 60 }).then(function (r) {
+    fetchThread(u).then(function (r) {
       if (st.cur !== u) return;
-      st.msgs = r || []; st.lastId = st.msgs.length ? st.msgs[st.msgs.length - 1].id : 0; renderMsgs(true); markRead(); loadMoments(u);
+      st.msgs = r || []; st.lastId = st.msgs.length ? st.msgs[st.msgs.length - 1].id : 0; renderMsgs(true); markRead(); if (!gid()) loadMoments(u);
       $('.hc-form textarea').focus();
     }, function (e) { err(S.friendly(e)); });
   }
@@ -253,6 +268,7 @@
   function loadMoments(u) { S.moments(u).then(function (r) { if (st.cur !== u || st.editing) return; if (msig(r) !== msig(st.moments)) { st.moments = r || []; renderMsgs(false); } }, function () {}); }
   function markRead() {
     var u = st.cur; if (!u) return;
+    if (gid()) { var g0 = gid(); S.rpc('group_mark_read', { p_id: g0 }).then(function () { st.groups.forEach(function (g) { if (g.id === g0) g.unread = 0; }); renderBadge(); }); return; }
     S.rpc('social_mark_read', { p_with: u }).then(function () { st.inbox.forEach(function (f) { if (f.username === u) f.unread = 0; }); renderBadge(); });
   }
   function sig(a) { return JSON.stringify(a.map(function (m) { return [m.id, m.body, m.read, m.deleted, m.edited, (m.reactions || []).map(function (r) { return r.e + r.n + r.mine; }).join()]; })); }
@@ -261,11 +277,11 @@
     st.tick = (st.tick || 0) + 1;
     if (st.open && st.cur) {
       var u = st.cur;
-      S.rpc('social_thread', { p_with: u, p_after: 0, p_limit: 60 }).then(function (r) {
+      fetchThread(u).then(function (r) {
         if (st.cur !== u || !r || st.editing) return;
         var fresh = r.filter(function (m) { return !st.msgs.some(function (x) { return x.id === m.id; }); });
-        if (st.tick % 3 === 0) loadMoments(u);
-        if (sig(r) !== sig(st.msgs)) { st.msgs = r; st.lastId = r.length ? r[r.length - 1].id : 0; renderMsgs(false); if (fresh.some(function (m) { return !m.mine; })) markRead(); }
+        if (st.tick % 3 === 0 && !gid()) loadMoments(u);
+        if (sig(r) !== sig(st.msgs)) { st.msgs = r; st.lastId = r.length ? r[r.length - 1].id : 0; renderMsgs(false); if (fresh.some(function (m) { return !m.mine && m.kind !== 'sys'; })) markRead(); }
       }, function () {});
     } else if (st.open || st.tick % 8 === 0) refreshInbox();
   }
@@ -287,12 +303,53 @@
     if (p && p.uploading) { err('Wait for the upload to finish.'); return; }
     if (!text.trim() && !p) return;
     var btn = $('.hc-send'); btn.disabled = true; err('');
-    S.rpc('social_send', { p_to: st.cur, p_body: text, p_att: p ? { path: p.path, name: p.name, type: p.type, size: p.size } : null }).then(function (r) {
+    S.rpc(gid() ? 'group_send' : 'social_send', Object.assign(gid() ? { p_id: gid() } : { p_to: st.cur }, { p_body: text, p_att: p ? { path: p.path, name: p.name, type: p.type, size: p.size } : null })).then(function (r) {
       btn.disabled = false;
       ta.value = ''; ta.style.height = 'auto'; st.pending = null; var a = $('.hc-att'); a.hidden = true; a.innerHTML = '';
       if (!st.msgs.some(function (m) { return m.id === r.id; })) st.msgs.push(r); st.lastId = Math.max(st.lastId, r.id); renderMsgs(true);
       refreshInbox();
     }, function (e) { btn.disabled = false; err(S.friendly(e)); });
+  }
+
+  /* ---------- group dialogs (new group, members / add / rename / leave) ---------- */
+  function sheet(html) { st.panel = d.createElement('div'); st.panel.className = 'hc-sheet'; st.panel.innerHTML = html; $('.hc-panel').appendChild(st.panel); return st.panel; }
+  function closeSheet() { if (st.panel) { st.panel.remove(); st.panel = null; } }
+  function friendsPick(exclude) {
+    var fr = st.inbox.filter(function (f) { return exclude.indexOf(f.username) < 0; });
+    return fr.length ? fr.map(function (f) { return '<label class="hc-pick"><input type="checkbox" value="' + E(f.username) + '">' + S.avatar(f, 24) + '<span>' + E(f.display_name || f.username) + '</span></label>'; }).join('') : '<p class="hc-empty">No friends to add.</p>';
+  }
+  function newGroup() {
+    var p = sheet('<h4>New group</h4><input class="hc-gname" maxlength="40" placeholder="Group name" aria-label="Group name"><div class="hc-picks">' + friendsPick([]) + '</div><div class="hc-err2" role="alert"></div><div class="hc-sa"><button type="button" data-x="cancel">Cancel</button><button type="button" class="hc-go" data-x="go">Create</button></div>');
+    p.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.x === 'cancel') return closeSheet();
+      var names = [].map.call(p.querySelectorAll('.hc-picks input:checked'), function (i) { return i.value; }), nm = p.querySelector('.hc-gname').value.trim();
+      if (!nm) { p.querySelector('.hc-err2').textContent = 'Give the group a name.'; return; }
+      if (!names.length) { p.querySelector('.hc-err2').textContent = 'Pick at least one friend.'; return; }
+      b.disabled = true;
+      S.rpc('group_create', { p_name: nm, p_members: names }).then(function (r) { closeSheet(); return refreshInbox().then(function () { openThread('g:' + r.id); }); }, function (x) { b.disabled = false; p.querySelector('.hc-err2').textContent = S.friendly(x); });
+    };
+    p.querySelector('.hc-gname').focus();
+  }
+  function groupInfo() {
+    var id = gid(); if (!id) return;
+    S.rpc('group_info', { p_id: id }).then(function (g) {
+      var p = sheet('<h4>' + E(g.name) + '</h4><div class="hc-mem">' + g.members.map(function (m) { return '<div class="hc-mrowi">' + S.avatar(m, 26) + '<span>' + E(m.display_name || m.username) + (m.me ? ' (you)' : '') + (m.owner ? ' <small>· owner</small>' : '') + '</span>' + (g.owner && !m.me ? '<button type="button" data-rm="' + E(m.username) + '" aria-label="Remove ' + E(m.username) + '">Remove</button>' : '') + '</div>'; }).join('') + '</div>' +
+        '<details class="hc-add"><summary>Add friends</summary><div class="hc-picks">' + friendsPick(g.members.map(function (m) { return m.username; })) + '</div><button type="button" data-x="add">Add selected</button></details>' +
+        '<div class="hc-ren"><input class="hc-gname" maxlength="40" value="' + E(g.name) + '" aria-label="Group name"><button type="button" data-x="ren">Rename</button></div><div class="hc-err2" role="alert"></div>' +
+        '<div class="hc-sa"><button type="button" class="danger" data-x="leave">Leave group</button><button type="button" data-x="cancel">Close</button></div>');
+      function done() { closeSheet(); refreshInbox().then(function () { if (grp(id)) { renderAll(); openThread('g:' + id); } else { st.cur = null; renderAll(); } }); }
+      function bad(x) { p.querySelector('.hc-err2').textContent = S.friendly(x); }
+      p.onclick = function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.rm) return S.rpc('group_remove', { p_id: id, p_username: b.dataset.rm }).then(done, bad);
+        var x = b.dataset.x;
+        if (x === 'cancel') closeSheet();
+        else if (x === 'ren') S.rpc('group_rename', { p_id: id, p_name: p.querySelector('.hc-gname').value }).then(done, bad);
+        else if (x === 'add') { var n = [].map.call(p.querySelectorAll('.hc-picks input:checked'), function (i) { return i.value; }); if (n.length) S.rpc('group_add', { p_id: id, p_usernames: n }).then(done, bad); }
+        else if (x === 'leave') { if (confirm('Leave this group?')) S.rpc('group_leave', { p_id: id }).then(function () { st.cur = null; closeSheet(); refreshInbox(); }, bad); }
+      };
+    }, function (e) { err(S.friendly(e)); });
   }
 
   /* ---------- open / close ---------- */

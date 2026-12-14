@@ -191,3 +191,7 @@ Setup: re-run `supabase/social.sql` (new tables `duels`, `duel_questions`, `duel
 - **Chest log** on Friends → XP log → Chests; the one-liners under the chests are gone. XP log also lists reading, check-in bonuses and quest rewards; the Activity tab no longer shows XP.
 - **Mixed quiz and BAJAP101**: `banks.py` had no loader for BAJAP101 (its bank is `questions.json` with modules/topics, not `quiz_bank.json`), so it was skipped. Added `_jap()`; sections are labelled `M1 · topic` like the dashboard's own result screen. A missing or unreadable bank file now skips that subject instead of failing the whole hub.
 - Re-run `supabase/social.sql` after updating.
+
+## Group chat (branch `feat/group-chat`)
+
+The chat widget lists groups together with friends ("＋ New group" at the top). Up to 20 members; only your own friends can be added (members need not be friends with each other). Group threads show the sender's name above each bubble, system lines ("X created the group", joined, left, renamed), reactions, edit, delete, attachments (every member can open a file shared in the group, via `chat_can_read`) and Markdown, like direct chats. Unread counts are per member (`last_read`) and included in the badge. ⓘ in the header opens members / add friends / rename / leave; the owner can remove members and ownership passes to the longest-standing member when the owner leaves. An empty group is deleted. SQL: `supabase/groups.sql` (tables are not readable by clients, only `group_*` RPCs).
