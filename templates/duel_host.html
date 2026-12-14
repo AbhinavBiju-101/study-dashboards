@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='duel.css') }}">
 <div class="wrap">
   <div class="duel-top card" id="duel-top" hidden></div>
+  <div class="duel-top card" id="qm" hidden></div>
   <div id="app" aria-live="polite"><div class="page-head"><p class="eyebrow">Duel</p><h1>Loading questions…</h1></div></div>
 </div>
 {% endblock %}
@@ -22,7 +23,42 @@ window.HUB_DUEL = { onPicked: function (list, fail) {
       (cur ? '<div class="duel-resume">⚔️ You are in a duel (' + (cur.status === 'active' ? 'running' : 'waiting in the lobby') + '). <a class="btn" href="/duel/' + esc(cur.code) + '">Go back to it</a></div>' : '');
     document.getElementById('jf').onsubmit = function (e) { e.preventDefault(); var v = document.getElementById('jc').value.trim(); var m = v.match(/([0-9A-Fa-f]{8})\/?$/); if (m) location.href = '/duel/' + m[1].toUpperCase(); };
   }
-  function boot() { if (!S) return; S.rpc('duel_current').then(show, function () { show(null); }); }
+  /* ---------- quick match: duel a stranger ---------- */
+  var qm = document.getElementById('qm'), qmSubj = null, qmTimer = null, qmBank = null, qmPick = {};
+  function shuf(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function qmDraw() {
+    var on = Object.keys(qmPick).filter(function (k) { return qmPick[k]; }), cl = {};
+    qmBank.subjects.forEach(function (s) { s.sections.forEach(function (x) { cl[x.id] = x.label; }); });
+    var pool = shuf(qmBank.questions.filter(function (q) { return on.indexOf(q.s) >= 0 && (q.o || []).length >= 2; })).slice(0, 20);
+    return pool.map(function (q) { var ord = shuf(q.o.map(function (_, i) { return i; })); return { q: q.q, o: ord.map(function (i) { return q.o[i]; }), a: ord.indexOf(q.a), s: q.s, c: cl[q.c] || '', l: q.l }; });
+  }
+  function qmDraw0() {
+    qm.hidden = false;
+    var chips = qmBank.subjects.map(function (s) { return '<button type="button" class="chip' + (qmPick[s.slug] ? ' on' : '') + '" data-qs="' + esc(s.slug) + '" aria-pressed="' + (!!qmPick[s.slug]) + '">' + esc(s.code || s.slug) + '</button>'; }).join(' ');
+    qm.innerHTML = '<div class="duel-join" style="flex-direction:column;align-items:stretch"><div><b>⚡ Quick match</b><div class="muted small">Duel a stranger who is also looking for a match. 12 questions from the subjects you tick, similar level first. Only your name, level and class are shown.</div></div><div class="qm-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">' + chips + '</div><div><button class="btn primary" id="qmgo">Find a match</button> <span id="qmmsg" class="muted small" role="status"></span></div></div>';
+    [].forEach.call(qm.querySelectorAll('[data-qs]'), function (b) { b.onclick = function () { qmPick[b.dataset.qs] = !qmPick[b.dataset.qs]; b.classList.toggle('on', !!qmPick[b.dataset.qs]); b.setAttribute('aria-pressed', !!qmPick[b.dataset.qs]); }; });
+    document.getElementById('qmgo').onclick = qmGo;
+  }
+  function qmMsg(t) { var e = document.getElementById('qmmsg'); if (e) e.textContent = t || ''; }
+  function qmGo() {
+    var list = qmDraw(); if (list.length < 6) return qmMsg('Tick at least one subject with enough questions.');
+    document.getElementById('qmgo').disabled = true; qmMsg('Joining the queue…');
+    S.rpc('duel_mm_join', { p_questions: list }).then(qmState, function (e) { document.getElementById('qmgo').disabled = false; qmMsg(S.friendly(e)); });
+  }
+  function qmState(r) {
+    if (r && r.state === 'matched') { clearTimeout(qmTimer); qm.innerHTML = '<div class="duel-join"><b>Opponent found! ⚔️</b></div>'; location.href = '/duel/' + r.code; return; }
+    if (!r || r.state === 'idle') return qmDraw0();
+    qm.innerHTML = '<div class="duel-join"><div><b>🔍 Looking for an opponent…</b><div class="muted small" id="qmw">Waiting ' + (r.waited || 0) + ' s · ' + (r.searching || 1) + ' searching now. Keep this tab open; the search widens over time.</div></div><button class="btn" id="qmx">Cancel</button></div>';
+    document.getElementById('qmx').onclick = function () { clearTimeout(qmTimer); S.rpc('duel_mm_leave').then(qmDraw0, qmDraw0); };
+    clearTimeout(qmTimer); qmTimer = setTimeout(function () { S.rpc('duel_mm_status').then(qmState, function () { qmTimer = setTimeout(function () { S.rpc('duel_mm_status').then(qmState, function () {}); }, 3000); }); }, 2000);
+  }
+  function qmBoot() {
+    fetch('/api/bank').then(function (r) { return r.json(); }).then(function (b) {
+      qmBank = b; b.subjects.forEach(function (s) { qmPick[s.slug] = true; });
+      S.rpc('duel_mm_status').then(function (r) { if (r && r.state === 'idle') qmDraw0(); else qmState(r); }, qmDraw0);
+    }).catch(function () {});
+  }
+  function boot() { qmBoot(); if (!S) return; S.rpc('duel_current').then(show, function () { show(null); }); }
   if (window.HubAuth) HubAuth.on(function (s) { if (s.user && !top.dataset.on) { top.dataset.on = 1; boot(); } });
 })();
 </script>

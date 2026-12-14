@@ -191,3 +191,7 @@ Setup: re-run `supabase/social.sql` (new tables `duels`, `duel_questions`, `duel
 - **Chest log** on Friends → XP log → Chests; the one-liners under the chests are gone. XP log also lists reading, check-in bonuses and quest rewards; the Activity tab no longer shows XP.
 - **Mixed quiz and BAJAP101**: `banks.py` had no loader for BAJAP101 (its bank is `questions.json` with modules/topics, not `quiz_bank.json`), so it was skipped. Added `_jap()`; sections are labelled `M1 · topic` like the dashboard's own result screen. A missing or unreadable bank file now skips that subject instead of failing the whole hub.
 - Re-run `supabase/social.sql` after updating.
+
+## Quick match (branch `feat/matchmaking`)
+
+`/duel` has a **Quick match** card: tick subjects, press *Find a match*. Your browser draws 20 questions and joins `duel_queue` (`supabase/matchmaking.sql`, RPCs `duel_mm_join / duel_mm_status / duel_mm_leave`). The page polls every 2 s; two searchers are paired when their levels differ by at most 4 + one per 4 s of waiting, so waiting always ends eventually. The player who waited longer is host and their pool gives 12 questions; the duel starts at once (4 s countdown, default arena) and uses the normal arena, XP and forfeit rules. Entries whose tab stopped polling (15 s) are never paired. The queue table is not readable by clients.
