@@ -1656,7 +1656,6 @@ create table if not exists public.read_log (
 );
 alter table public.read_log enable row level security;
 
-create or replace function public.read_xp_cap() returns int language sql immutable as $$ select 45 $$;      -- 1 XP per active minute, up to 45 a day
 
 create or replace function public.social_read_ping(p_secs int, p_slug text default null) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
@@ -1669,7 +1668,7 @@ begin
   select * into rl from read_log where user_id = me and day = d for update;
   elapsed := case when rl.last_at is null then 70 else extract(epoch from now() - rl.last_at) + 8 end;
   credit := greatest(0, least(coalesce(p_secs, 0), 120, elapsed::int));
-  newxp := least(read_xp_cap(), (rl.secs + credit) / 60);
+  newxp := (rl.secs + credit) / 60;      -- 1 XP per full active minute, no daily limit
   delta := newxp - rl.xp;
   update read_log set secs = secs + credit, xp = newxp, last_at = now() where user_id = me and day = d;
   if delta > 0 then
@@ -1679,7 +1678,7 @@ begin
   elsif credit > 0 then
     update xp_events set meta = jsonb_build_object('secs', rl.secs + credit) where user_id = me and attempt_id = 'read:' || d;
   end if;
-  return jsonb_build_object('secs', rl.secs + credit, 'xp', newxp, 'cap', read_xp_cap());
+  return jsonb_build_object('secs', rl.secs + credit, 'xp', newxp);
 end $$;
 
 -- check-in bonus: 50 XP you claim once every 5 hours

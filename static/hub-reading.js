@@ -59,7 +59,7 @@
     var d = read(); d.last = pos; d.bySlug[D.slug] = pos; write(d); cloudPut(d);
   }
   /* ---- active reading time: counts only while the tab is visible and focused, you interacted in the last 90 s,
-   *      and the page has been scrolled (or navigated by keyboard) in the last 3 minutes. Signed-in users earn 1 XP per active minute (45 a day). ---- */
+   *      and the page has been scrolled (or navigated by keyboard) in the last 3 minutes. Signed-in users earn 1 XP per active minute. ---- */
   var act = { last: 0, moved: 0, secs: 0, sent: 0, busy: false, pill: null, fade: 0 };
   function mark(e) {
     var t = Date.now(); act.last = t;
@@ -74,7 +74,7 @@
       document.body.appendChild(act.pill);
     }
     var m = Math.floor(r.secs / 60);
-    act.pill.textContent = '📖 ' + m + ' min read today · +' + r.xp + ' XP' + (r.xp >= r.cap ? ' (daily max)' : '');
+    act.pill.textContent = '📖 ' + m + ' min read today · +' + r.xp + ' XP';
     act.pill.style.opacity = '1'; clearTimeout(act.fade); act.fade = setTimeout(function () { act.pill.style.opacity = '0'; }, 5000);
   }
   function flush(final) {
