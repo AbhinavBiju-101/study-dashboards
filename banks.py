@@ -5,6 +5,8 @@ Section labels are built exactly like each dashboard's own quiz-result screen bu
 mixed quiz lands on the same row of the Progress page.
 """
 import json
+import re
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -56,6 +58,41 @@ def _flat(slug):
     return list(secs.values()), questions
 
 
+def _norm(t):
+    t = unicodedata.normalize("NFKC", "" if t is None else str(t)).lower()
+    return re.sub(r" +", " ", "".join(ch if unicodedata.category(ch)[0] in "LN" else " " for ch in t)).strip()
+
+
+def _cyrb53(s):
+    """Same hash as static/hub-qid.js (cyrb53 over UTF-16 code units)."""
+    M = 0xFFFFFFFF
+    h1, h2 = 0xDEADBEEF, 0x41C6CE57
+    b = s.encode("utf-16-le")
+    for i in range(0, len(b), 2):
+        ch = b[i] | (b[i + 1] << 8)
+        h1 = ((h1 ^ ch) * 2654435761) & M
+        h2 = ((h2 ^ ch) * 1597334677) & M
+    h1 = ((h1 ^ (h1 >> 16)) * 2246822507) & M
+    h1 ^= ((h2 ^ (h2 >> 13)) * 3266489909) & M
+    h2 = ((h2 ^ (h2 >> 16)) * 2246822507) & M
+    h2 ^= ((h1 ^ (h1 >> 13)) * 3266489909) & M
+    return 4294967296 * (2097151 & h2) + (h1 & M)
+
+
+def _b36(n):
+    d = "0123456789abcdefghijklmnopqrstuvwxyz"
+    out = ""
+    while n:
+        n, r = divmod(n, 36)
+        out = d[r] + out
+    return out or "0"
+
+
+def qid(slug, stem, options):
+    """Stable question id, identical to HubQid.id() in the browser: options order and punctuation do not change it."""
+    return f"{slug}:{_b36(_cyrb53(_norm(stem) + '|' + '|'.join(sorted(_norm(o) for o in options))))}"
+
+
 def _jap():
     """BAJAP101 layout: questions.json = {structure:[{n,title,topics:[{id,title}]}], questions:[{m,t,s,lv,q,o,a}]}.
     Sections are per topic and labelled "M1 · topic", exactly as the dashboard's own quiz-result screen labels them."""
@@ -104,5 +141,5 @@ def build_bank(subjects):
             continue
         out_subjects.append({"slug": s["slug"], "code": s["code"], "title": s["title"], "accent": s["accent"], "sections": secs})
         for sec_id, level, q, options, answer in qs:
-            out_questions.append({"s": s["slug"], "c": sec_id, "l": level, "q": q, "o": options, "a": answer})
+            out_questions.append({"id": qid(s["slug"], q, options), "s": s["slug"], "c": sec_id, "l": level, "q": q, "o": options, "a": answer})
     return {"subjects": out_subjects, "questions": out_questions}

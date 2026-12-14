@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Insights · Study Dashboards{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Insights</p>
+    <h1>What you really know.</h1>
+    <p class="lede">Every answer you have ever given feeds a memory model per question: it goes up when you get it right, drops when you miss it, and fades with time if you stop practising. Syllabus mastery counts questions you have not met yet as zero.</p>
+  </div>
+  <div id="loading" class="muted">Loading your history…</div>
+  <div id="empty" class="empty" hidden>Nothing to analyse yet. Finish a quiz (with a Hub account your whole history is used) and this page fills in.</div>
+  <div id="ins" hidden>
+    <div class="ins-tiles" id="tiles"></div>
+    <section class="card ins-sec"><h2>By subject</h2><p class="muted small">Bars show your questions by mastery: <span class="lg l-m"></span> mastered <span class="lg l-g"></span> good <span class="lg l-l"></span> learning <span class="lg l-w"></span> weak <span class="lg l-u"></span> not seen yet. Open a subject for its topics.</p><div id="subjects"></div></section>
+    <div class="ins-two">
+      <section class="card ins-sec"><div class="ins-h"><h2>Fading from memory</h2><button class="btn sm primary" id="prac-fade" type="button" hidden>Practise these</button></div><p class="muted small">Questions you knew that you have not seen for a while.</p><div id="fading"></div></section>
+      <section class="card ins-sec"><div class="ins-h"><h2>Hardest for you</h2><button class="btn sm" id="prac-hard" type="button" hidden>Practise these</button></div><p class="muted small">Missed more often than you got them right.</p><div id="hardest"></div></section>
+    </div>
+    <section class="card ins-sec"><h2>Last 12 weeks</h2><div id="weeks"></div></section>
+    <div class="ins-two">
+      <section class="card ins-sec"><h2>When you do best</h2><div id="parts"></div></section>
+      <section class="card ins-sec"><h2>By question level</h2><div id="levels"></div></section>
+    </div>
+  </div>
+</div>
+<style>
+  .ins-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+  .ins-tile{background:#fff;border:1px solid #e7e1cf;border-radius:14px;padding:14px 16px}.ins-tile b{display:block;font-size:1.8rem;font-family:var(--serif,Georgia,serif);line-height:1.1}.ins-tile span{font-size:.78rem;color:#5b655f;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .ins-sec{margin-bottom:16px}.ins-sec h2{margin:0 0 4px}.ins-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.ins-two{grid-template-columns:1fr}}
+  .ins-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .lg{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 3px 0 10px;vertical-align:-1px}.l-m{background:#2f6b4f}.l-g{background:#7fb394}.l-l{background:#e6c35a}.l-w{background:#d9735f}.l-u{background:#e9e4d4}
+  .ins-sub{border-top:1px solid #eee7d6;padding:10px 0}.ins-sub summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center}.ins-sub summary::-webkit-details-marker{display:none}
+  .ins-stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#e9e4d4}.ins-stack i{display:block;height:100%}
+  .ins-pct{font-weight:700;text-align:right}.ins-nm b{display:block}.ins-nm span{font-size:.75rem;color:#5b655f}
+  .ins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0 4px}.ins-cell{border-radius:10px;padding:8px 10px;font-size:.78rem;border:1px solid rgba(0,0,0,.06)}.ins-cell b{display:block;font-size:1rem}
+  .ins-q{padding:9px 0;border-top:1px solid #eee7d6;font-size:.9rem}.ins-q:first-of-type{border-top:0}.ins-q small{display:block;color:#5b655f;margin-top:2px}
+  .ins-bars{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:10px}.ins-bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;min-width:0}.ins-bar i{display:block;width:100%;border-radius:6px 6px 0 0;background:#7fb394;min-height:2px}.ins-bar small{font-size:.68rem;color:#5b655f;white-space:nowrap}.ins-bar em{font-style:normal;font-size:.72rem;font-weight:700}
+  .ins-row{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;padding:6px 0;font-size:.9rem}.ins-track{height:12px;border-radius:6px;background:#e9e4d4;overflow:hidden}.ins-track i{display:block;height:100%;background:#2f6b4f}
+</style>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='hub-mastery.js') }}"></script>
+<script>
+(function () {
+  'use strict';
+  var S = (window.HUB && window.HUB.subjects) || {};
+  function $(id) { return document.getElementById(id); }
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var COL = { mastered: '#2f6b4f', good: '#7fb394', learning: '#e6c35a', weak: '#d9735f' };
+  function tint(m) { return m == null ? '#f3efe2' : m >= 85 ? '#cfe6d8' : m >= 65 ? '#e1efe5' : m >= 35 ? '#f8ecc4' : '#f6d5cc'; }
+  function ago(ms) { var d = Math.floor((Date.now() - ms) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; }
+  function stack(o) {
+    var t = o.total || 1, b = o.band;
+    return '<div class="ins-stack" role="img" aria-label="' + b.mastered + ' mastered, ' + b.good + ' good, ' + b.learning + ' learning, ' + b.weak + ' weak, ' + (o.total - o.seen) + ' not seen">' +
+      ['mastered', 'good', 'learning', 'weak'].map(function (k) { return '<i style="width:' + (100 * b[k] / t) + '%;background:' + COL[k] + '"></i>'; }).join('') + '</div>';
+  }
+  function qlist(box, items, fmt) {
+    box.innerHTML = items.length ? items.map(function (x) {
+      return '<div class="ins-q">' + esc(x.q.q.length > 150 ? x.q.q.slice(0, 150) + '…' : x.q.q) + '<small>' + esc((S[x.q.s] && (S[x.q.s].code || S[x.q.s].title)) || x.q.s) + ' · ' + esc(x.sec) + ' · ' + fmt(x) + '</small></div>';
+    }).join('') : '<p class="muted small" style="margin-top:8px">Nothing here. That is a good sign.</p>';
+  }
+  function practise(btn, items) {
+    btn.hidden = !items.length; btn.onclick = function () {
+      try { sessionStorage.setItem('hub.practiseIds', JSON.stringify(items.map(function (x) { return x.id; }))); } catch (e) {}
+      location.href = '/quiz?preset=ids';
+    };
+  }
+  function render(M, attempts) {
+    var a = M.all, answered = 0; attempts.forEach(function (t) { (t.rows || []).forEach(function (r) { if (r[3] === 0 || r[3] === 1) answered++; }); });
+    $('tiles').innerHTML = [[a.syllabus + '%', 'Syllabus mastery'], [a.seen.toLocaleString() + ' / ' + a.total.toLocaleString(), 'Questions met'], [a.band.mastered.toLocaleString(), 'Mastered'], [a.fading.toLocaleString(), 'Fading'], [a.band.weak.toLocaleString(), 'Weak'], [answered.toLocaleString(), 'Answers given']]
+      .map(function (t) { return '<div class="ins-tile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('');
+    $('subjects').innerHTML = Object.keys(M.subjects).map(function (k) { return M.subjects[k]; }).filter(function (s) { return s.total; }).map(function (s) {
+      return '<details class="ins-sub"><summary><div class="ins-nm"><b>' + esc(s.title) + '</b><span>' + s.seen + ' of ' + s.total + ' met' + (s.fading ? ' · ' + s.fading + ' fading' : '') + '</span></div>' + stack(s) + '<div class="ins-pct" title="Syllabus mastery">' + s.syllabus + '%</div></summary>' +
+        '<div class="ins-grid">' + s.sections.map(function (x) {
+          return '<div class="ins-cell" style="background:' + tint(x.mastery) + '" title="' + esc(x.label) + '"><b>' + (x.mastery == null ? '·' : x.mastery + '%') + '</b>' + esc(x.label) + '<br><span class="muted">' + x.seen + '/' + x.total + ' met</span></div>';
+        }).join('') + '</div></details>';
+    }).join('');
+    var secOf = function (x) { var c = M.sections[x.q.c]; return c ? c.label : ''; };
+    var f = HubMastery.fading(M, 10).map(function (x) { x.sec = secOf(x); return x; }), h = HubMastery.hardest(M, 10).map(function (x) { x.sec = secOf(x); return x; });
+    qlist($('fading'), f, function (x) { return 'last seen ' + ago(x.last) + ' · recall about ' + Math.round(100 * x.recall) + '%'; }); practise($('prac-fade'), f);
+    qlist($('hardest'), h, function (x) { return x.c + ' right of ' + x.n; }); practise($('prac-hard'), h);
+    var T = HubMastery.trends(attempts, 12), mx = Math.max.apply(null, T.weeks.map(function (w) { return w.n; }).concat([1]));
+    $('weeks').innerHTML = '<div class="ins-bars" role="img" aria-label="Answers per week">' + T.weeks.map(function (w) {
+      var acc = w.n ? Math.round(100 * w.c / w.n) : null, d = new Date(w.t);
+      return '<div class="ins-bar" title="' + w.n + ' answers' + (acc != null ? ', ' + acc + '% correct' : '') + '"><em>' + (acc != null ? acc + '%' : '') + '</em><i style="height:' + Math.max(2, 100 * w.n / mx * 0.8) + '%"></i><small>' + d.getDate() + '/' + (d.getMonth() + 1) + '</small></div>';
+    }).join('') + '</div><p class="muted small" style="margin:6px 0 0">Bar height = answers that week, label = accuracy. Weeks start on Monday.</p>';
+    var row = function (n, c, name) { var p = n ? Math.round(100 * c / n) : 0; return '<div class="ins-row"><span>' + esc(name) + '</span><div class="ins-track"><i style="width:' + p + '%"></i></div><span class="muted small">' + (n ? p + '% · ' + n : 'no data') + '</span></div>'; };
+    var best = T.parts.filter(function (p) { return p.n >= 20; }).sort(function (x, y) { return y.c / y.n - x.c / x.n; })[0];
+    $('parts').innerHTML = T.parts.map(function (p) { return row(p.n, p.c, p.name); }).join('') + (best ? '<p class="muted small" style="margin-top:8px">You score best in the <b>' + best.name.toLowerCase() + '</b>.</p>' : '');
+    $('levels').innerHTML = T.levels.length ? T.levels.map(function (l) { return row(l.n, l.c, l.name); }).join('') : '<p class="muted small">Needs at least 10 answers per level.</p>';
+  }
+  Promise.all([fetch('/api/bank').then(function (r) { return r.json(); }), window.HubAuth ? HubAuth.init().then(function () { return HubAuth.allAttempts(); }) : Promise.resolve(HubStore.read().attempts)])
+    .then(function (r) {
+      $('loading').hidden = true;
+      var attempts = r[1].filter(function (a) { return a.rows && a.rows.length; });
+      if (!attempts.length) { $('empty').hidden = false; return; }
+      $('ins').hidden = false; render(HubMastery.build(attempts, r[0]), attempts);
+    }).catch(function () { $('loading').textContent = 'Could not load your history. Try again in a moment.'; });
+})();
+</script>
+{% endblock %}

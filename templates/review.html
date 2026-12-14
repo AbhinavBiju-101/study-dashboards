@@ -43,9 +43,10 @@
   var H = window.Hub, S = (window.HUB && window.HUB.subjects) || {}, PAGE = 40, shown = PAGE, items = [];
   function $(id) { return document.getElementById(id); }
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var ALL = null;
   function collect() {
     var out = [];
-    (HubStore.read().attempts || []).forEach(function (a) {
+    (ALL || HubStore.read().attempts || []).forEach(function (a) {
       (a.review || []).forEach(function (r, i) {
         out.push({ ts: a.ts, subject: r.s || a.subject, mode: a.mode, q: r.q, o: r.o, a: r.a, c: r.c, sec: r.sec, lv: r.lv, r: r.r, key: a.id + ':' + i });
       });
@@ -101,6 +102,7 @@
   document.addEventListener('hubstore-changed', function () { var n = collect(); if (n.length !== items.length) { items = n; if (!$('rv').hidden || n.length) { $('empty').hidden = true; init_(); } } });
   function init_() { if ($('rv').hidden) { init(); } else { items = collect(); draw(); } }
   init();
+  if (window.HubAuth) HubAuth.init().then(function () { return HubAuth.allAttempts(); }).then(function (all) { ALL = all; var n = collect(); if (n.length !== items.length) { $('empty').hidden = true; init_(); } });
 })();
 </script>
 {% endblock %}

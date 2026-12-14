@@ -93,7 +93,7 @@ def load_subapp(slug):
             tail += '<script src="/static/hub-marking.js" data-mode="setup"></script>'
         if request.path == "/quiz/start" or "hubRecord(" in page:  # quiz result screens call hubRecord() to save progress here
             tail += ('<script src="/static/hub-store.js"></script><script src="/static/hub-marking.js"></script><script src="/static/hub-auth.js"></script>'
-                     f'<script src="/static/hub-record.js" data-slug="{slug}"></script><script src="/static/hub-icons.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-cos.js"></script><script src="/static/hub-social.js"></script>')
+                     f'<script src="/static/hub-qid.js"></script><script src="/static/hub-record.js" data-slug="{slug}"></script><script src="/static/hub-icons.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-cos.js"></script><script src="/static/hub-social.js"></script>')
         if not request.path.startswith("/quiz") and "hubRecord(" not in page:        # friend chat on dashboard pages, but never while taking a quiz
             if "hub-auth.js" not in tail:
                 tail += '<script src="/static/hub-auth.js"></script>'
@@ -157,7 +157,7 @@ def shared():
     public = {s["slug"]: {"code": s["code"], "title": s["title"], "accent": s["accent"]} for s in SUBJECTS}
     return {"subjects_json": json.dumps(public), "nav": [
         ("home", "/", "Home"), ("subjects", "/subjects", "Subjects"), ("quiz", "/quiz", "Mixed quiz"),
-        ("progress", "/progress", "Progress"), ("review", "/review", "Review"), ("social", "/social", "Friends"), ("duel", "/duel", "Duel"), ("notes", "/notes", "My notes"), ("account", "/account", "Account")]}
+        ("progress", "/progress", "Progress"), ("review", "/review", "Review"), ("insights", "/insights", "Insights"), ("social", "/social", "Friends"), ("duel", "/duel", "Duel"), ("notes", "/notes", "My notes"), ("account", "/account", "Account")]}
 
 
 def page(template, active, **ctx):
@@ -215,6 +215,11 @@ def quiz():
 @hub.route("/progress")
 def progress():
     return page("progress.html", "progress")
+
+
+@hub.route("/insights")
+def insights():
+    return page("insights.html", "insights")
 
 
 @hub.route("/review")

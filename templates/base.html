@@ -36,6 +36,7 @@
   <span>Each subject is its own dashboard under <code>/&lt;subject&gt;</code>.</span>
 </footer>
 <script>window.HUB={subjects:{{ subjects_json|safe }}};</script>
+<script src="{{ url_for('static', filename='hub-qid.js') }}"></script>
 <script src="{{ url_for('static', filename='hub-store.js') }}"></script>
 <script src="{{ url_for('static', filename='hub-marking.js') }}"></script>
 <script src="{{ url_for('static', filename='hub-auth.js') }}"></script>

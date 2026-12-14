@@ -7,6 +7,10 @@
   var saved = false;
   /* Question identity: each question earns XP once per day, so every row carries a stable id (slug + hash of the stem text).
    * A dashboard may pass it explicitly as a 4th row element; otherwise it is read from the page's question array. */
+  function qid(slug2, q) {      // stable id (HubQid, see hub-qid.js); falls back to the old stem-only hash if that script is missing
+    var o = q.options || q.o;
+    return w.HubQid ? w.HubQid.id(slug2, stem(q), Array.isArray(o) ? o : []) : slug2 + ':' + hash(stem(q));
+  }
   function hash(t) { var h = 5381, i; t = String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
   function stem(q) { if (!q) return ''; var k = ['q', 'question', 'stem', 'text', 'prompt']; for (var i = 0; i < k.length; i++) if (typeof q[k[i]] === 'string' && q[k[i]]) return q[k[i]]; return ''; }
   function findQuestions(n) {
@@ -22,7 +26,7 @@
     saved = true;
     var src = a.rows || [], qs = findQuestions(src.length);
     var rows = src.map(function (r, i) {
-      var id = r[3] || (qs && stem(qs[i]) ? slug + ':' + hash(stem(qs[i])) : null);
+      var id = r[3] || (qs && stem(qs[i]) ? qid(slug, qs[i]) : null);
       var row = [slug, String(r[0]), String(r[1]), r[2]]; if (id) row.push(id); return row;
     }), extra = {};
     if (!a.noMarks && w.HubMarking) {
@@ -37,7 +41,7 @@
         if (r[2] !== 0 && r[2] !== -1) return;
         var q = qs[i], o = q.options || q.o, a2 = q.answer != null ? q.answer : q.a, c = ans && ans[i] != null ? ans[i] : (q.ans != null ? q.ans : null);
         if (!stem(q)) return;
-        review.push({ q: String(stem(q)).slice(0, 600), o: Array.isArray(o) ? o.map(function (x) { return String(x).slice(0, 240); }) : null, a: typeof a2 === 'number' ? a2 : null, c: typeof c === 'number' ? c : null, sec: String(r[0]), lv: String(r[1]), r: r[2] });
+        review.push({ id: qid(slug, q), q: String(stem(q)).slice(0, 600), o: Array.isArray(o) ? o.map(function (x) { return String(x).slice(0, 240); }) : null, a: typeof a2 === 'number' ? a2 : null, c: typeof c === 'number' ? c : null, sec: String(r[0]), lv: String(r[1]), r: r[2] });
       });
     } catch (e) {}
     w.HubStore.record({ subject: slug, mode: 'subject', secs: a.secs, rows: rows, review: review, marks: extra.marks, max: extra.max, scheme: extra.scheme });
