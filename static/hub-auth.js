@@ -101,6 +101,22 @@
       }).then(function () { lastSync = Date.now(); status = 'signed-in'; emit(); if (added) document.dispatchEvent(new CustomEvent('hubstore-changed')); return added; });
     }).catch(function (e) { status = 'signed-in'; lastError = (e && e.message) || 'Sync failed'; emit(); });
   }
+  /* every attempt ever saved: this browser's recent ones plus the whole cloud history (the local store keeps only the latest 400) */
+  function allAttempts() {
+    var local = w.HubStore ? w.HubStore.read().attempts : [], byId = {};
+    local.forEach(function (a) { byId[a.id] = a; });
+    function done() { return Object.keys(byId).map(function (k) { return byId[k]; }).sort(function (x, y) { return x.ts - y.ts; }); }
+    if (!sb || !user) return Promise.resolve(done());
+    var from = 0, PAGE = 500;
+    function page() {
+      return sb.from('attempts').select('id,ts,data').order('ts', { ascending: true }).range(from, from + PAGE - 1).then(function (r) {
+        if (r.error) throw r.error;
+        (r.data || []).forEach(function (x) { if (x.data && !byId[x.data.id || x.id]) byId[x.data.id || x.id] = x.data; });
+        if ((r.data || []).length === PAGE) { from += PAGE; return page(); }
+      });
+    }
+    return page().then(done, done);
+  }
   function deleteCloud() {
     if (!sb || !user) return Promise.resolve();
     var uid = user.id;
@@ -121,5 +137,5 @@
   }
   hookStore();
 
-  w.HubAuth = { init: init, on: on, state: state, signIn: signIn, signOut: signOut, sync: sync, pushAttempt: pushAttempt, pushSettings: pushSettings, deleteCloud: deleteCloud, getClient: getClient };
+  w.HubAuth = { init: init, on: on, state: state, signIn: signIn, signOut: signOut, sync: sync, allAttempts: allAttempts, pushAttempt: pushAttempt, pushSettings: pushSettings, deleteCloud: deleteCloud, getClient: getClient };
 })(window);

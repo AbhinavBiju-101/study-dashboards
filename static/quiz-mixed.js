@@ -36,6 +36,12 @@
       var i = key.indexOf('::'), slug = key.slice(0, i), label = key.slice(i + 2);
       Object.keys(SECS).forEach(function (id) { if (SECS[id].slug === slug && SECS[id].label === label) sel[id] = 1; });
     });
+    if (preset === 'ids') {       // "Practise these" from Insights: exactly the questions that were picked
+      var want = {}; try { (JSON.parse(sessionStorage.getItem('hub.practiseIds') || '[]')).forEach(function (i) { want[i] = 1; }); } catch (e) {}
+      var picked = BANK.questions.filter(function (q) { return want[q.id]; });
+      if (picked.length) return start(picked);
+      notice = 'Those questions are not in the bank any more.';
+    }
     if (preset === 'quick') { selectAll(true); opts.count = 10; return start(); }
     if (preset === 'weak') {
       var weak = HubStore.weakSections(HubStore.summarize()).slice(0, 6);
@@ -219,7 +225,7 @@
   function status(q) { return q.ans === null ? 'skipped' : q.ans === q.a ? 'correct' : 'wrong'; }
 
   function qhash(t) { var h = 5381, i; t = String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
-  function qid(q) { return q.s + ':' + qhash(q.q || ''); }   // same id the single-subject quiz derives (hub-record.js)
+  function qid(q) { return q.id || (q.s + ':' + qhash(q.q || '')); }   // stable id from the bank (see hub-qid.js)
 
   function finish() {
     var R = run; R.Q[R.i].t += (Date.now() - R.ts) / 1000; R.done = true; clearInterval(tick); window.onbeforeunload = null;
@@ -228,7 +234,7 @@
     var sc = window.HubMarking ? HubMarking.score(rows.map(function (r) { return r[3]; })) : null;
     R.marks = sc;
     var review = [];
-    R.Q.forEach(function (q, i) { if (q.ans === q.a) return; review.push({ q: String(q.q).slice(0, 600), o: (q.o || []).map(function (x) { return String(x).slice(0, 240); }), a: q.a, c: q.ans === null ? null : q.ans, sec: SECS[q.c].label, lv: q.l, r: q.ans === null ? -1 : 0, s: q.s }); });
+    R.Q.forEach(function (q, i) { if (q.ans === q.a) return; review.push({ id: qid(q), q: String(q.q).slice(0, 600), o: (q.o || []).map(function (x) { return String(x).slice(0, 240); }), a: q.a, c: q.ans === null ? null : q.ans, sec: SECS[q.c].label, lv: q.l, r: q.ans === null ? -1 : 0, s: q.s }); });
     var saved = HubStore.record({ subject: 'mixed', mode: 'mixed', preset: weakRun ? 'weak' : '', secs: secs, rows: rows, review: review, marks: sc && sc.marks, max: sc && sc.max, scheme: sc && [sc.scheme.c, sc.scheme.w, sc.scheme.u] });
     R.saved = !!saved; R.secs = secs; R.filter = 'all';
     drawResults();
