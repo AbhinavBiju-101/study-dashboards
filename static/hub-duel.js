@@ -3,7 +3,7 @@
   var S = w.HubSocial, I = w.HubIcons, C = w.HubChars, root = document.getElementById('arena'), code = root.dataset.code;
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var LAND = [['meadow', 'Meadow'], ['desert', 'Desert'], ['night', 'Night forest'], ['snow', 'Snowfield'], ['volcano', 'Volcano']];
-  var st = null, id = null, lastEv = 0, timer = null, chan = null, busy = false, view = null, viewRes = null, picked = null, notice = '', saveT = null, lastStatus = '', fxBusy = {}, deadQ = 0, deadT = 0, deadS = 0, stageBuilt = false, pose = { host: 'idle', guest: 'idle' };
+  var st = null, id = null, lastEv = 0, timer = null, chan = null, busy = false, view = null, viewRes = null, picked = null, notice = '', saveT = null, lastStatus = '', fxBusy = {}, deadQ = 0, deadT = 0, deadS = 0, stageBuilt = false, pose = { host: 'idle', guest: 'idle' }, big = false, curMode = null, mqL = w.matchMedia ? w.matchMedia('(orientation: landscape) and (max-height: 520px)') : { matches: false }, cardCache = {};
 
   /* ---------- landscapes ---------- */
   function scene(k) {
@@ -71,15 +71,52 @@
   }
 
   /* ---------- battle ---------- */
-  function build() {
-    stageBuilt = true;
-    var s = st.settings, h = st.host, g = st.guest;
-    root.innerHTML = '<div class="dl-top">' + pcard(h, 'host', st.hp_host, st.hp_max) + '<div class="dl-mid"><div class="dl-clock" id="dclock">--:--</div><div class="dl-qn" id="dqn"></div></div>' + pcard(g, 'guest', st.hp_guest, st.hp_max) + '</div>' +
-      '<div class="dl-stage" id="dstage">' + scene(s.landscape) + '<div class="dl-fx" id="dfx"></div><div class="dl-f dl-fl" id="fhost"></div><div class="dl-f dl-fr2" id="fguest"></div><div class="dl-cd" id="dcd" hidden></div></div>' +
-      '<div class="card dl-q" id="dq"></div><div id="dlmsg" class="so-msg err"></div><div class="dl-actions"><button class="btn" id="dff">Forfeit</button></div>';
+  /* Two layouts share the same element ids. 'classic' = page layout (compact cards on top, stage, question below; full profile cards
+     at the sides on wide screens). 'arena' = full-viewport battle for phones in landscape and the Fullscreen button: fighters at the
+     sides, the question in the middle between them. */
+  function mode() { return big || mqL.matches ? 'arena' : 'classic'; }
+  function hpbar(side) { var pct = st.hp_max ? Math.max(0, Math.round((side === 'host' ? st.hp_host : st.hp_guest) / st.hp_max * 100)) : 100, hp = side === 'host' ? st.hp_host : st.hp_guest; return '<div class="dl-hp' + (pct < 30 ? ' low' : '') + '" data-hp="' + side + '"><i style="width:' + pct + '%"></i><em>' + hp + ' / ' + st.hp_max + '</em></div>'; }
+    function build() {
+    stageBuilt = true; curMode = mode();
+    var s = st.settings, h = st.host, g = st.guest, m = curMode;
+    document.documentElement.classList.toggle('dl-lock', m === 'arena');
+    if (m === 'arena') {
+      root.innerHTML = '<div class="dl-arena" id="dstage">' + scene(s.landscape) + '<div class="dl-fx" id="dfx"></div>' +
+        '<div class="dl-ar-bar"><span class="dl-clock" id="dclock">--:--</span><span class="dl-qn" id="dqn"></span><span class="dl-ar-btns"><button class="btn" id="dfs" title="' + (big ? 'Exit full screen' : 'Full screen') + '">' + (big ? '✕ Exit' : '⛶') + '</button><button class="btn" id="dff">Forfeit</button></span></div>' +
+        '<div class="dl-ar-grid"><div class="dl-ar-s">' + pcard(h, 'host', st.hp_host, st.hp_max) + '<div class="dl-f dl-fl" id="fhost"></div></div>' +
+        '<div class="dl-ar-m"><div class="card dl-q" id="dq"></div><div id="dlmsg" class="so-msg err"></div></div>' +
+        '<div class="dl-ar-s">' + pcard(g, 'guest', st.hp_guest, st.hp_max) + '<div class="dl-f dl-fr2" id="fguest"></div></div></div><div class="dl-cd" id="dcd" hidden></div></div>';
+    } else {
+      root.innerHTML = '<div class="dl-classic"><aside class="dl-fc" data-side="host"><div class="dl-cardbox" id="cardhost"></div>' + hpbar('host') + '</aside><div class="dl-main">' +
+        '<div class="dl-top">' + pcard(h, 'host', st.hp_host, st.hp_max) + '<div class="dl-mid"><div class="dl-clock" id="dclock">--:--</div><div class="dl-qn" id="dqn"></div></div>' + pcard(g, 'guest', st.hp_guest, st.hp_max) + '</div>' +
+        '<div class="dl-stage" id="dstage">' + scene(s.landscape) + '<div class="dl-fx" id="dfx"></div><div class="dl-f dl-fl" id="fhost"></div><div class="dl-f dl-fr2" id="fguest"></div><div class="dl-cd" id="dcd" hidden></div></div>' +
+        '<div class="card dl-q" id="dq"></div><div id="dlmsg" class="so-msg err"></div><div class="dl-actions"><button class="btn" id="dfs">⛶ Full screen</button><button class="btn" id="dff">Forfeit</button></div></div>' +
+        '<aside class="dl-fc" data-side="guest"><div class="dl-cardbox" id="cardguest"></div>' + hpbar('guest') + '</aside></div>';
+      ['host', 'guest'].forEach(function (sd) { fullCard(sd); });
+    }
     setPose('host', 'idle'); setPose('guest', 'idle');
     document.getElementById('dff').onclick = function () { if (confirm('Forfeit this duel? You lose, and no XP is given.')) S.rpc('duel_leave', { p_id: id }).then(poll, fail); };
+    document.getElementById('dfs').onclick = function () { setBig(!big); };
+    if (view) paintQ();
   }
+  function fullCard(side) {
+    var p = st[side], box = document.getElementById('card' + side); if (!p || !box) return;
+    var show = function (d) { var b = document.getElementById('card' + side); if (b && d) { b.innerHTML = S.cardSVG(d, '').replace('<svg ', '<svg class="dl-cardsvg" '); b.closest('.dl-classic').classList.add('has-full'); } };
+    if (cardCache[p.username]) return show(cardCache[p.username]);
+    S.rpc('social_card', { p_username: p.username }).then(function (d) { if (d) { cardCache[p.username] = d; show(d); } }, function () {});
+  }
+  function setBig(on) {
+    big = !!on; var de = document.documentElement;
+    try { if (big && de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen().catch(function () {}); else if (!big && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+    relayout();
+  }
+  function relayout() {
+    if (!st || !stageBuilt || st.status === 'lobby' || mode() === curMode) { if (st && st.status === 'lobby') document.documentElement.classList.remove('dl-lock'); if (curMode === 'arena' && document.getElementById('dfs')) { var b = document.getElementById('dfs'); b.textContent = big ? '✕ Exit' : '⛶'; } return; }
+    build(); applyQ(); if (st.status === 'done') result();
+  }
+  if (mqL.addEventListener) mqL.addEventListener('change', relayout); else if (mqL.addListener) mqL.addListener(relayout);
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && big) { big = false; relayout(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && big && !document.fullscreenElement) setBig(false); });
   function fighter(side) { var p = st[side]; return C.svg(p.cls, p.tier || 0, pose[side], { size: 220, flip: side === 'guest', id: 'f' + side, cos: p.cos }); }
   function setPose(side, p) { pose[side] = p; var el = document.getElementById('f' + side); if (el && st[side]) el.innerHTML = fighter(side); }
   function float(side, text, cls) {
@@ -107,7 +144,7 @@
     var fx = document.getElementById('dfx'); if (!fx) return; var n = document.createElement('div'); n.className = 'dl-shot ' + A + ' ' + cls; n.textContent = cls === 'archer' ? '➳' : '✦'; fx.appendChild(n); setTimeout(function () { n.remove(); }, 700);
   }
   function hpBars(a, b) {
-    [['host', a], ['guest', b]].forEach(function (x) { var el = root.querySelector('[data-hp="' + x[0] + '"]'); if (!el) return; el.firstChild.style.width = Math.max(0, Math.round(x[1] / st.hp_max * 100)) + '%'; el.lastChild.textContent = x[1] + ' / ' + st.hp_max; el.classList.toggle('low', x[1] / st.hp_max < .3); });
+    [['host', a], ['guest', b]].forEach(function (x) { [].forEach.call(root.querySelectorAll('[data-hp="' + x[0] + '"]'), function (el) { el.firstChild.style.width = Math.max(0, Math.round(x[1] / st.hp_max * 100)) + '%'; el.lastChild.textContent = x[1] + ' / ' + st.hp_max; el.classList.toggle('low', x[1] / st.hp_max < .3); }); });
   }
   function paintQ() {
     var el = document.getElementById('dq'); if (!el) return;
@@ -156,7 +193,7 @@
       d.innerHTML = '<h2>' + (draw ? 'Draw' : win ? 'Victory!' : 'Defeat') + '</h2><p>' + E(why) + '</p><p class="small">' + (st.result === 'forfeit' ? 'No XP for forfeited duels.' : draw ? '+25 XP' : win ? '+40 XP' : '+15 XP') + ' (up to 5 duels a day)</p><div><a class="btn primary" href="/duel">New duel</a> <a class="btn" href="/social">Back to friends</a></div>';
       st2.appendChild(d);
     }
-    msg(''); var dq = document.getElementById('dq'); if (dq) dq.hidden = true; var ff = document.getElementById('dff'); if (ff) ff.hidden = true;
+    msg(''); var dq = document.getElementById('dq'); if (dq) dq.hidden = true; var ff = document.getElementById('dff'); if (ff) ff.hidden = true; var fb = document.getElementById('dfs'); if (fb && curMode === 'classic') fb.hidden = true;
   }
 
   /* ---------- loop ---------- */
@@ -166,7 +203,7 @@
     return S.rpc('duel_state', { p_id: id, p_after: lastEv }).then(function (s) {
       var prev = st; st = s; var evs = s.events || []; if (evs.length) lastEv = evs[evs.length - 1].id;
       if (s.status === 'lobby') { var sig = JSON.stringify([s.settings, s.guest && s.guest.username, s.total]); if (lastStatus !== 'lobby' || sig !== (poll.sig || '')) { poll.sig = sig; lobby(); } lastStatus = 'lobby'; return; }
-      if (s.status === 'cancelled') { root.innerHTML = '<div class="card"><h2>Duel cancelled</h2><p class="muted">The host closed this lobby.</p><a class="btn primary" href="/duel">Start a new duel</a></div>'; stop(); return; }
+      if (s.status === 'cancelled') { document.documentElement.classList.remove('dl-lock'); root.innerHTML = '<div class="card"><h2>Duel cancelled</h2><p class="muted">The host closed this lobby.</p><a class="btn primary" href="/duel">Start a new duel</a></div>'; stop(); return; }
       if (lastStatus !== 'active' && lastStatus !== 'done') { stageBuilt = false; }
       if (!stageBuilt) { build(); lastEv = 0; evs = s.events; }
       lastStatus = s.status; applyQ();

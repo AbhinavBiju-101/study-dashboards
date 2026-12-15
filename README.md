@@ -204,3 +204,9 @@ Setup: re-run `supabase/social.sql` (new tables `duels`, `duel_questions`, `duel
 ## Group chat (branch `feat/group-chat`)
 
 The chat widget lists groups together with friends ("＋ New group" at the top). Up to 20 members; only your own friends can be added (members need not be friends with each other). Group threads show the sender's name above each bubble, system lines ("X created the group", joined, left, renamed), reactions, edit, delete, attachments (every member can open a file shared in the group, via `chat_can_read`) and Markdown, like direct chats. Unread counts are per member (`last_read`) and included in the badge. ⓘ in the header opens members / add friends / rename / leave; the owner can remove members and ownership passes to the longest-standing member when the owner leaves. An empty group is deleted. SQL: end of `supabase/social.sql` (tables are not readable by clients, only `group_*` RPCs).
+
+## Duel arena: landscape phones, full screen, full cards (branch `feat/duel-landscape`)
+
+- **Phones in landscape** automatically switch to the *arena* layout: a full-viewport battle where the two fighters stand at the sides with compact player cards above them, and the question and answers sit in the middle between them. Everything is sized in `vh`/`clamp()`, so it scales down with the screen height (a 360 px high phone fits question, four answers and both HP bars).
+- **Desktop** gets the same arena with the **Full screen** button (uses the browser Fullscreen API where available; Esc or "Exit" returns). Outside full screen, on screens at least 1180 px wide, both duellers' **full profile cards** (the same card as the hover card: class, tier, level and XP bar, stats, leagues, titles) are shown at the sides with a live HP bar under each; narrower screens keep the compact cards.
+- Switching layout mid-duel keeps the battle state (HP, question, timers). Portrait phones keep the stacked layout.
