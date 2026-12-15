@@ -1,0 +1,175 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m1-num') %}
+
+{% call mac.sub('m1-num-0-10') %}
+<p>Eleven words (0–10) are enough to build every number up to 99. Four of them have a second reading, which is the main thing to learn.</p>
+{% call mac.box('def') %}
+<p><b>Sūji (数字):</b> numerals. Everyday writing uses Arabic digits (1, 2, 3); the kanji forms (一, 二, 三) appear in vertical text, formal documents and compound words.</p>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>No.</th><th>Kanji</th><th>Reading</th><th>Romaji</th><th>Other reading</th></tr>
+{% for d in nums.digits %}
+<tr><td>{{ d.n }}</td><td class="k"><span class="say" data-say="{{ d.kana }}">{{ d.kanji }}</span></td><td class="k"><span class="say" data-say="{{ d.kana }}">{{ d.kana }}</span></td><td>{{ d.romaji }}</td><td>{% if d.alt %}<span class="jp">{{ d.alt }}</span> <span class="ro">{{ d.alt_romaji }}</span>{% endif %}</td></tr>
+{% endfor %}
+</table></div>
+<p><b>Which reading?</b> Use <b>よん, なな, きゅう</b> when you are counting or saying a number on its own (and always in phone numbers). The older し, しち, く appear in set expressions, such as the months (しがつ April, しちがつ July, くがつ September) and the hour (よじ is 4 o’clock, しちじ 7 o’clock, くじ 9 o’clock). <span class="tag extra">preview of Module 4</span></p>
+{% call mac.box('ex') %}
+<p><b>Count to ten aloud, then backwards.</b></p>
+<ol>
+<li>Forward: <span class="jp say" data-say="いち に さん よん ご ろく なな はち きゅう じゅう">いち、に、さん、よん、ご、ろく、なな、はち、きゅう、じゅう。</span></li>
+<li>Backward from 10: じゅう、きゅう、はち、なな、ろく、ご、よん、さん、に、いち、ゼロ。</li>
+</ol>
+<p>Check: you said 4 as <i>yon</i> and 7 as <i>nana</i>, and 0 as <i>zero</i> (or <i>rei</i>).</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“4 is only shi and 9 is only ku.”</b> Those readings sound like “death” (死 <i>shi</i>) and “suffering” (苦 <i>ku</i>), so よん and きゅう are preferred in most counting. Also remember じゅう <i>jū</i> ends in a long vowel (2 beats), and きゅう <i>kyū</i> is also long.</p>
+{% endcall %}
+<p class="next">Next: build 11–99 from these building blocks (7.2).</p>
+{% endcall %}
+
+{% call mac.sub('m1-num-11-99') %}
+<p>This is the easiest part of Japanese counting: there are no new words and no irregular teens. Numbers are exactly “how many tens” + “ten” + “how many ones”.</p>
+{% call mac.box('def') %}
+<p><b>Rule:</b> 11–19 = じゅう + ones. 20–99 = (tens digit) + じゅう + (ones digit). 20 = にじゅう (“two-ten”), 47 = よんじゅうなな (“four-ten-seven”).</p>
+{% endcall %}
+{% call mac.fig('47 is four tens plus seven: three blocks read left to right.') %}
+<svg viewBox="0 0 720 200" role="img" aria-label="Building 47">
+  <g class="jpt" text-anchor="middle">
+    <rect x="70" y="30" width="170" height="86" rx="10" fill="#e8eefb" stroke="#4a6fc4"/><text x="155" y="76" font-size="34">よん</text><text x="155" y="104" font-size="13" fill="#6b645a">4 (tens digit)</text>
+    <text x="262" y="82" font-size="26" fill="#2a2622">+</text>
+    <rect x="285" y="30" width="150" height="86" rx="10" fill="#fff3d9" stroke="#c28a10"/><text x="360" y="76" font-size="34">じゅう</text><text x="360" y="104" font-size="13" fill="#6b645a">10 (always the middle)</text>
+    <text x="457" y="82" font-size="26" fill="#2a2622">+</text>
+    <rect x="480" y="30" width="170" height="86" rx="10" fill="#e7f4ea" stroke="#3f8f55"/><text x="565" y="76" font-size="34">なな</text><text x="565" y="104" font-size="13" fill="#6b645a">7 (ones digit)</text>
+  </g>
+  <text x="360" y="150" text-anchor="middle" font-size="20" class="jpt" fill="#2a2622">47 = よんじゅうなな · 四十七 · yonjūnana</text>
+  <text x="360" y="178" text-anchor="middle" font-size="13" fill="#6b645a">The same frame gives 11 = じゅう + いち (not いちじゅう) and 20 = に + じゅう.</text>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Number</th><th>Kanji</th><th>Reading</th><th>Romaji</th></tr>
+{% for t in nums.tens %}<tr><td>{{ t.n }}</td><td class="k">{{ t.kanji }}</td><td class="k"><span class="say" data-say="{{ t.kana }}">{{ t.kana }}</span></td><td>{{ t.romaji }}</td></tr>{% endfor %}
+</table></div>
+<h4>Examples</h4>
+<div class="tw"><table>
+<tr><th>Number</th><th>Kanji</th><th>Reading</th><th>Romaji</th></tr>
+{% for t in nums.examples_11_99 %}<tr><td>{{ t.n }}</td><td class="k">{{ t.kanji }}</td><td class="k"><span class="say" data-say="{{ t.kana }}">{{ t.kana }}</span></td><td>{{ t.romaji }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Read 74 and write “eighty-six”.</b></p>
+<ol>
+<li>74 → 7 tens + 4: <b>なな</b>・<b>じゅう</b>・<b>よん</b> → <span class="jp">ななじゅうよん</span> (<i>nanajūyon</i>).</li>
+<li>86 → 8 tens + 6: <b>はち</b>・<b>じゅう</b>・<b>ろく</b> → <span class="jp">はちじゅうろく</span> (<i>hachijūroku</i>).</li>
+</ol>
+<p>Check: both have exactly three parts; none has いち before じゅう.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“10 is いちじゅう.”</b> It is just <b>じゅう</b>. The ones and tens use いち only when they follow another digit (21 = にじゅういち). In English “ten-one” and “eleven” are different patterns; in Japanese there is only one.</p>
+{% endcall %}
+<p class="next">Next: hundreds, thousands and the sound changes that make 300, 600 and 800 irregular (7.3).</p>
+{% endcall %}
+
+{% call mac.sub('m1-num-big') %}
+<p>Beyond 99 you add one new word at each step (百, 千, 万). The pattern is the same as before, but a few combinations change their sound so that they are easier to say.</p>
+{% call mac.box('def') %}
+<ul>
+<li><b>100 = ひゃく</b>, <b>1,000 = せん</b> (no いち in front, unlike English “one hundred”).</li>
+<li><b>10,000 = いちまん</b> (万): here いち <i>is</i> required.</li>
+<li>Japanese groups large numbers by <b>four</b> digits (万 = 10<sup>4</sup>, then 億 = 10<sup>8</sup>), not by three.</li>
+</ul>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Hundreds</th><th>Reading</th><th>Romaji</th><th>Thousands</th><th>Reading</th><th>Romaji</th></tr>
+{% for h in nums.hundreds %}{% set t = nums.thousands[loop.index0] %}
+<tr><td class="k">{{ h.n }} ({{ h.kanji }})</td><td class="k {% if h.n in (300,600,800) %}hl{% endif %}"><span class="say" data-say="{{ h.kana }}">{{ h.kana }}</span></td><td>{{ h.romaji }}</td>
+<td class="k">{{ t.n }} ({{ t.kanji }})</td><td class="k"><span class="say" data-say="{{ t.kana }}">{{ t.kana }}</span></td><td>{{ t.romaji }}</td></tr>
+{% endfor %}
+</table></div>
+{% call mac.box('def', 'Sound changes to memorise') %}
+<ul>
+<li><b>300</b> さん<b>びゃ</b>く · <b>600</b> ろ<b>っぴゃ</b>く · <b>800</b> は<b>っぴゃ</b>く (the h of ひゃく becomes b or p).</li>
+<li><b>3000</b> さん<b>ぜ</b>ん · <b>8000</b> は<b>っ</b>せん (the s of せん becomes z, or is doubled).</li>
+<li>All others are regular: 200 にひゃく, 400 よんひゃく, 500 ごひゃく, 700 ななひゃく, 900 きゅうひゃく; 2000 にせん, 4000 よんせん, 5000 ごせん, 6000 ろくせん, 7000 ななせん, 9000 きゅうせん.</li>
+</ul>
+{% endcall %}
+{% call mac.fig('Four-digit grouping: each step of 万 is 10,000, so 12,345,678 is split as 1234 | 5678.') %}
+<svg viewBox="0 0 720 230" role="img" aria-label="Grouping numbers by four digits">
+  <g font-size="14" text-anchor="middle">
+    <rect x="20" y="20" width="680" height="34" rx="6" fill="#fff3d9" stroke="#c28a10"/><text x="360" y="42">English groups by three:  12 , 345 , 678</text>
+    <rect x="20" y="64" width="680" height="34" rx="6" fill="#e7f4ea" stroke="#3f8f55"/><text x="360" y="86">Japanese groups by four:  1234 万 5678</text>
+  </g>
+  <g class="jpt" text-anchor="middle" font-size="24">
+    <rect x="20" y="120" width="330" height="62" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="185" y="150">千二百三十四</text><text x="185" y="174" font-size="11" fill="#6b645a">1234 → sen-nihyaku-sanjūyon</text>
+    <rect x="360" y="120" width="60" height="62" rx="8" fill="#fbe8e5" stroke="#c0392b"/><text x="390" y="162">万</text>
+    <rect x="430" y="120" width="270" height="62" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="565" y="150">五千六百七十八</text><text x="565" y="174" font-size="11" fill="#6b645a">5678 → gosen-roppyaku-nanajūhachi</text>
+  </g>
+  <text x="360" y="212" text-anchor="middle" font-size="13" fill="#2a2622">Read the left block, say 万, then read the right block.</text>
+</svg>
+{% endcall %}
+<h4>More examples</h4>
+<div class="tw"><table>
+<tr><th>Number</th><th>Reading</th><th>Romaji</th></tr>
+{% for t in nums.mixed %}<tr><td>{{ t.n }}</td><td class="k"><span class="say" data-say="{{ t.kana }}">{{ t.kana }}</span></td><td>{{ t.romaji }}</td></tr>{% endfor %}
+{% for t in nums.myriad %}<tr><td>{{ '{:,}'.format(t.n) }}</td><td class="k"><span class="say" data-say="{{ t.kana }}">{{ t.kana }}</span></td><td>{{ t.romaji }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Read 2,468.</b></p>
+<ol>
+<li>Thousands: 2 → にせん (regular).</li>
+<li>Hundreds: 4 → よんひゃく (regular).</li>
+<li>Tens and ones: 68 → ろくじゅう + はち.</li>
+<li>Join: <span class="jp">にせんよんひゃくろくじゅうはち</span> (<i>nisen-yonhyaku-rokujū-hachi</i>).</li>
+</ol>
+<p>Check: none of the irregular cases (300, 600, 800, 3000, 8000) appears, so every part is the plain form.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“600 is ろくひゃく.”</b> It is <b>ろっぴゃく</b>. Say the sound-change numbers out loud five times; they are the usual mistakes in reading tests.</p>
+<p><b>“1,000 is いちせん.”</b> Normally just せん. (In a few contexts a 1 is added, such as after 万, which this module does not need.)</p>
+{% endcall %}
+<p class="next">Next: apply numbers to phone numbers, prices and age (7.4).</p>
+{% endcall %}
+
+{% call mac.sub('m1-num-uses') %}
+<p>Numbers are only useful when you attach them to things. Three uses come up in the first week: your phone number, money in yen, and your age.</p>
+{% call mac.box('def') %}
+<ul>
+<li><b>Phone numbers:</b> read digit by digit, with the hyphen read as <b>の</b> (<i>no</i>). 0 is ゼロ (or れい); use よん, なな, きゅう.</li>
+<li><b>Yen:</b> number + <b>円</b> (えん <i>en</i>): ひゃくえん, せんえん.</li>
+<li><b>Age:</b> number + <b>歳</b> (さい <i>sai</i>), with sound changes at 1, 8, 10 and a special word for 20.</li>
+</ul>
+{% endcall %}
+<h4>Phone number</h4>
+<div class="tw"><table>
+<tr><td class="k" style="font-size:1.4rem">{{ nums.phone.digits }}</td>
+<td class="k"><span class="say" data-say="{{ nums.phone.kana }}">{{ nums.phone.kana }}</span><br><span class="ro">{{ nums.phone.romaji }}</span></td></tr>
+</table></div>
+<p class="ro">An invented sample number. In fast speech, 2 and 5 are often lengthened (にー, ごー) to avoid confusion.</p>
+<h4>Prices</h4>
+<div class="tw"><table>
+<tr><th>Price</th><th>Reading</th><th>Romaji</th></tr>
+{% for t in nums.prices %}<tr><td>{{ t.yen }}</td><td class="k"><span class="say" data-say="{{ t.kana }}">{{ t.kana }}</span></td><td>{{ t.romaji }}</td></tr>{% endfor %}
+</table></div>
+<h4>Age</h4>
+<div class="tw"><table>
+<tr><th>Age</th><th>Reading</th><th>Romaji</th></tr>
+{% for t in nums.ages %}<tr><td>{{ t.n }}</td><td class="k"><span class="say" data-say="{{ t.kana }}">{{ t.kana }}</span></td><td>{{ t.romaji }}</td></tr>{% endfor %}
+</table></div>
+<p>Also useful for self-introductions: ask a person’s age politely with <span class="jp">おいくつですか。</span> (<i>Oikutsu desu ka?</i>). Answer <span class="jp">じゅうきゅうさいです。</span></p>
+<h4>Counting things (extra)</h4>
+<p><span class="tag extra">extra</span> For small quantities, Japanese also has a native counting series, used for objects: </p>
+<div class="wgrid">{% for t in nums.native %}<button type="button" class="wp" data-say="{{ t.kana }}"><span class="kk">{{ t.n }}</span><span class="w">{{ t.kana }}</span><span class="ro">{{ t.romaji }}</span></button>{% endfor %}</div>
+{% call mac.box('ex') %}
+<p><b>Say “That’s 500 yen; I’m 19; my number is 090-1234-5678.”</b></p>
+<ol>
+<li>500円 → ご + ひゃく + えん: <span class="jp">ごひゃくえんです。</span></li>
+<li>19歳 → じゅうきゅう + さい: <span class="jp">じゅうきゅうさいです。</span></li>
+<li>Phone → read each digit, hyphen as の: ゼロ きゅう ゼロ の いち に さん よん の ご ろく なな はち.</li>
+</ol>
+<p>Check: 500 is regular (ごひゃく), so no sound change; the age has no 1 or 8 in the ones place so the plain さい is used (but 18 or 21 would be はっさい / いっさい).</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Age is always number + さい.”</b> Ones digits of 1 and 8 and the whole of 10 sound-change (いっさい, はっさい, じゅっさい), and 20 is a word of its own, <b>はたち</b>. For 20 years old, the everyday word is はたち; the number forms (にじゅっさい) are mostly written.</p>
+{% endcall %}
+<p class="next">Next: put it together into your first conversation (topic 8).</p>
+{% endcall %}
+
+{% endcall %}

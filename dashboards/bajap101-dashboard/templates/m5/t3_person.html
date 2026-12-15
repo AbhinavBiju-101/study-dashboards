@@ -1,0 +1,128 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m5-person') %}
+
+{% call mac.sub('m5-person-intro') %}
+<p>This section joins the two halves of the module. You know how to point (こ-そ-あ-ど) and how to ask (だれ, どなた). Now use them for the most useful target of all: <b>a person</b>.</p>
+{% call mac.box('def') %}
+<p><b>こちらは 〔name〕さんです</b> introduces someone politely, using the polite こちら for a person. <b>あの ひとは だれですか</b> asks about a stranger; the politer wording is <b>あの かたは どなたですか</b>. Names take <b>さん</b> (never for yourself). Hold the opening phrases from Module 1: <i>はじめまして, どうぞ よろしく</i>.</p>
+{% endcall %}
+{% call mac.fig('Introducing a friend. The speaker makes the link; both people use the first-meeting phrases.') %}
+<svg viewBox="0 0 720 240" role="img" aria-label="Three people: speaker introduces friend to a colleague">
+  <g class="jpt" text-anchor="middle">
+    <circle cx="120" cy="80" r="26" fill="#3f8f55"/><rect x="85" y="108" width="70" height="60" rx="14" fill="#3f8f55"/><text x="120" y="190" font-size="14" fill="#6b645a" font-family="sans-serif">you</text>
+    <circle cx="360" cy="80" r="26" fill="#c28a10"/><rect x="325" y="108" width="70" height="60" rx="14" fill="#c28a10"/><text x="360" y="190" font-size="14" fill="#6b645a" font-family="sans-serif">your friend (Tanaka)</text>
+    <circle cx="600" cy="80" r="26" fill="#4a6fc4"/><rect x="565" y="108" width="70" height="60" rx="14" fill="#4a6fc4"/><text x="600" y="190" font-size="14" fill="#6b645a" font-family="sans-serif">new person (Miller)</text>
+    <rect x="160" y="14" width="400" height="32" rx="16" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="360" y="36" font-size="16">こちらは たなかさんです。</text>
+    <path d="M150 60 H320" stroke="#2b3a67" stroke-width="2" fill="none"/><path d="M570 60 H400" stroke="#2b3a67" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+    <text x="360" y="222" font-size="14" fill="#2b3a67" font-family="sans-serif">Then both say: はじめまして。どうぞ よろしく。</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.sentences(c5.intro_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Introduce a classmate and ask about a stranger.</b></p>
+<ol>
+<li>Introduce: こちらは ミラーさんです。クラスメートです。</li>
+<li>Ask about a person by the window: あの ひとは だれですか。</li>
+<li>More politely, if you have to ask staff: あの かたは どなたですか。</li>
+</ol>
+<p>Check: <span class="jp say" data-say="こちらは ミラーさんです。あの ひとは だれですか。">こちらは ミラーさんです。あの ひとは だれですか。</span> Use こちら for introductions; あの ひと for asking about someone at a distance.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Use これ for a person: これは たなかさんです.”</b> これ is for things. For people say <b>こちら</b> (polite) or <b>この ひと</b>.</p>
+<p><b>“I can add さん to my own name.”</b> さん is for other people. For yourself say わたしは たなかです.</p>
+<p><b>“あの ひとは だれですか is rude in a formal situation.”</b> It is fine among peers. With teachers or customers use あの かたは どなたですか.</p>
+{% endcall %}
+<p class="next">Next: describing the person (3.2).</p>
+{% endcall %}
+
+{% call mac.sub('m5-person-describe') %}
+<p>Once you know who someone is, you will want to say more: what they do, where they are from, how old they are, how you know them and what they look like. All of it is built from patterns you already have.</p>
+{% call mac.box('def') %}
+<p><b>〔person〕は 〔job / nationality〕です</b> (Module 1). <b>〔person〕は 〔body part〕が 〔adjective〕です</b> for appearance (Module 3 adjectives, Module 2 body words): <i>せが たかいです</i> “is tall” literally “as for height, high”. <b>〔item〕の ひと</b> picks someone out by what they wear: <i>あおい シャツの ひと</i> “the person in the blue shirt”.</p>
+{% endcall %}
+{% call mac.fig('A profile card, built from patterns you know: job, nationality, age, relationship, looks.') %}
+<svg viewBox="0 0 720 270" role="img" aria-label="Profile card for Tanaka with job nationality age relation and look">
+  <rect x="20" y="15" width="680" height="240" rx="14" fill="#fffdf7" stroke="#6b645a" stroke-width="2"/>
+  <circle cx="110" cy="85" r="34" fill="#c28a10"/><rect x="62" y="125" width="96" height="70" rx="18" fill="#c28a10"/>
+  <g class="jpt">
+    {% set p = c5.people[0] %}
+    <text x="110" y="222" text-anchor="middle" font-size="22">{{ p.name }}さん</text>
+    <g font-size="12" fill="#6b645a" font-family="sans-serif"><text x="230" y="48">nationality</text><text x="230" y="98">job</text><text x="230" y="148">age</text><text x="230" y="198">relationship</text><text x="480" y="48">appearance</text></g>
+    <text x="230" y="72" font-size="20">{{ p.nation }}</text><text x="230" y="122" font-size="20">{{ p.job }}</text><text x="230" y="172" font-size="20">{{ p.age }}さい</text><text x="230" y="222" font-size="18">{{ p.rel }}</text>
+    <text x="480" y="72" font-size="20">{{ p.look }}</text>
+  </g>
+</svg>
+{% endcall %}
+<h4>Jobs, nationalities, relationships</h4>
+{{ mac.words(c5.jobs) }}
+{{ mac.words(c5.nations) }}
+{{ mac.words(c5.relations) }}
+<h4>Appearance and clothes</h4>
+{{ mac.words(c5.look) }}
+{{ mac.words(c5.clothes) }}
+{{ mac.sentences(c5.describe_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Describe Ms Miller in three sentences.</b> She is American, a student, 21 and has long hair.</p>
+<ol>
+<li>Nationality: ミラーさんは アメリカじんです。</li>
+<li>Job and age: がくせいです。にじゅういっさいです。</li>
+<li>Look: かみが ながいです。</li>
+</ol>
+<p>Check: three short sentences are better than one long one; each reuses a pattern from earlier modules (Module 1 age counter さい; 21 is にじゅういっさい).</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Tall is たかいです for people too, so たなかさんは たかいです.”</b> That would sound like “Mr Tanaka is expensive”. Say せが たかいです (his height is high).</p>
+<p><b>“I use が with the profile: たなかさんが せんせいです.”</b> が would stress who the teacher is (“Tanaka is the one who’s a teacher”). For a plain description use は.</p>
+<p><b>“I can use じん for any nationality.”</b> じん (人) follows the country (アメリカ → アメリカじん). Exceptions are nationalities named differently (e.g. “Japanese person” is にほんじん, from にほん).</p>
+{% endcall %}
+<p class="next">Next: two model dialogues and a role-play (3.3).</p>
+{% endcall %}
+
+{% call mac.sub('m5-person-dialogue') %}
+<p>These two dialogues combine all three topics in this module: pointing, asking with question words, and describing a person.</p>
+{% call mac.box('def') %}
+<p>Narrow the choice with <b>どの</b> (which?), then name the person with a clothing or position clue: <i>あおい シャツの ひと</i>. When you are not sure, say <b>わかりません</b> (“I don’t know”). A confirmation is <b>そうですか</b> (“I see”).</p>
+{% endcall %}
+{% call mac.fig('A group photo. Each person has a clue (colour of clothes, a hat); use it to pick one out.') %}
+<svg viewBox="0 0 720 220" role="img" aria-label="Group photo of five people with clothing clues">
+  <rect x="10" y="10" width="700" height="200" rx="10" fill="#f6f3e8" stroke="#bdb6a6" stroke-width="2"/>
+  <g class="jpt" text-anchor="middle">
+    {% for n,col,clue,hat in [('1','#4a6fc4','あおい シャツ',false),('2','#d65545','あかい セーター',false),('3','#f3d34a','きいろい ジャケット',false),('4','#3f8f55','みどりの スカート',false),('5','#ffffff','しろい ぼうし',true)] %}
+    {% set x = 85 + loop.index0 * 138 %}
+    <circle cx="{{ x }}" cy="68" r="24" fill="#fbe9d3" stroke="#6b645a" stroke-width="2"/>
+    {% if hat %}<rect x="{{ x - 26 }}" y="40" width="52" height="14" rx="4" fill="#ffffff" stroke="#6b645a" stroke-width="2"/>{% endif %}
+    <rect x="{{ x - 32 }}" y="96" width="64" height="62" rx="12" fill="{{ col }}" stroke="#6b645a" stroke-width="2"/>
+    <text x="{{ x }}" y="140" font-size="14" fill="#2a2622" font-family="sans-serif">{{ n }}</text>
+    <text x="{{ x }}" y="184" font-size="{{ 12 if clue|length > 7 else 14 }}">{{ clue }}</text>
+    {% endfor %}
+    <rect x="48" y="86" width="74" height="76" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="6 4"/>
+  </g>
+</svg>
+{% endcall %}
+<h4>Who is that person?</h4>
+{{ mac.dialogue(c5.dialogue_photo) }}
+<h4>Whose umbrella?</h4>
+{{ mac.dialogue(c5.dialogue_lost) }}
+{% call mac.box('ex') %}
+<p><b>Play “Who is it?”.</b> Look at the photo above and pick person 3 with a question and an answer.</p>
+<ol>
+<li>Ask: あの ひとは だれですか。</li>
+<li>Partner: どの ひとですか。</li>
+<li>You: きいろい ジャケットの ひとです。</li>
+<li>Partner names them or says わかりません。</li>
+</ol>
+<p>Check: you used あの (far), どの (which?), a colour + noun + の + ひと (clue) and です.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I describe with 「あかい」 alone: あかいは だれですか.”</b> You need a noun after an い-adjective: あかい セーターの ひと.</p>
+<p><b>“I answer 「どの ひとですか」 with はい.”</b> It is a question-word question: answer with the clue (<i>あおい シャツの ひとです</i>).</p>
+<p><b>“わかりません means ‘no’.”</b> It means “I don’t know / I don’t understand”. Say ちがいます for “no, that’s wrong”.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Bring a photo or draw five people. Take turns: one points with あの, one asks どの, one answers with a clue. Then give each person a name, a job and an age out loud.</p>
+{% endcall %}
+<p class="next">That is the end of Module 5, and of the course notes. Use the self-test checklist below.</p>
+{% endcall %}
+
+{% endcall %}

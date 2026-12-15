@@ -1,0 +1,315 @@
+<h2 id="m4-poly">5. Dynamic polymorphism</h2>
+<p class="lead"><b>Polymorphism</b> means "many forms": one call, different behaviour. You have met the <i>compile-time</i> kind (overloading). Now the <i>run-time</i> kind: a single <c>Shape *</c> can point at a circle or a rectangle, and <c>p-&gt;area()</c> does the right thing for whichever it really is.</p>
+
+<h3 id="m4-poly-override">5.1 Function overriding and static binding</h3>
+<div class="box def">
+<p><b>Function overriding</b>: a derived class defines a function with the <b>same name and same parameters</b> as one in its base, to replace the base behaviour for derived objects. Which version runs depends on <b>binding</b>:</p>
+<ul>
+<li><b>Static (early) binding:</b> the compiler picks the function from the <i>declared type</i> of the pointer or reference. This is the default for ordinary member functions.</li>
+<li><b>Dynamic (late) binding:</b> the function is picked at run time from the <i>real type</i> of the object. This needs <c>virtual</c> (5.2).</li>
+</ul>
+<p>A derived function with the same <i>name</i> but a different signature does not overload the base ones; it <b>hides</b> all base functions of that name (bring them back with <c>using Base::f;</c>).</p>
+</div>
+<figure class="fig"><!--svg:static_vs_dynamic--><figcaption><b>What to notice:</b> the objects and the pointer are identical in both panels. Only the keyword <c>virtual</c> changes how the call is bound.</figcaption></figure>
+<div class="box ex">
+<p>Overriding <i>without</i> <c>virtual</c>:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Animal { public: void speak() const { cout << "...\n"; } };            // not virtual
+class Dog : public Animal { public: void speak() const { cout << "Woof\n"; } };
+
+int main() {
+    Dog d;
+    Animal *p = &d;
+    d.speak();                 // static type Dog        -> Woof
+    p->speak();                // static type Animal *   -> Animal::speak (no virtual)
+    Animal &r = d;
+    r.speak();                 // static type Animal &   -> Animal::speak
+}
+</pre>
+<pre class="out">
+Woof
+...
+...
+</pre>
+<p><b>Check:</b> the object is a <c>Dog</c> in all three calls, but through the <c>Animal</c> pointer and reference the compiler only knew about <c>Animal</c>, so it bound the call to <c>Animal::speak</c> immediately. This is usually not what you want; 5.2 fixes it.</p>
+</div>
+<div class="box ex">
+<p>Hiding versus overloading across a base and derived class:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class B {
+public:
+    void f(int)    { cout << "B::f(int)\n"; }
+    void f(double) { cout << "B::f(double)\n"; }
+};
+class D : public B {
+public:
+    using B::f;                                    // without this line, D::f(string) HIDES both B versions
+    void f(const string &) { cout << "D::f(string)\n"; }
+};
+
+int main() {
+    D d;
+    d.f(1);
+    d.f(2.5);
+    d.f(string("x"));
+}
+</pre>
+<pre class="out">
+B::f(int)
+B::f(double)
+D::f(string)
+</pre>
+<p><b>Check:</b> the <c>using</c> declaration brings <c>B</c>'s two overloads into <c>D</c>'s scope so all three are candidates. Remove it and <c>d.f(1)</c> no longer compiles, because the name <c>f</c> is found in <c>D</c> first and the search stops there.</p>
+</div>
+<div class="box mis">
+<p><b>"If the derived class has the same function, the derived one always runs."</b> Only when the call is made on a derived <i>object</i>, or through a <c>virtual</c> function. Through a base pointer with a non-virtual function, the base version runs.</p>
+<p><b>"A derived function with another parameter list overrides."</b> It does not; it <i>hides</i> the base function. Overriding requires an identical signature.</p>
+<p><b>Calling the base version.</b> Inside the derived function use <c>Base::speak();</c> to include the parent's behaviour.</p>
+</div>
+<p class="fwd">Next: the one keyword that switches on run-time binding.</p>
+
+<h3 id="m4-poly-virtual">5.2 Virtual functions</h3>
+<div class="box def">
+<p>A <b>virtual function</b> is declared with <c>virtual</c> in the base class. When it is called through a <b>base-class pointer or reference</b>, the version that runs is chosen at <b>run time</b> from the object's actual class. A derived class overrides it by declaring the same signature; marking it <b><c>override</c></b> (C++11) makes the compiler check that it really overrides something (it flags a typo or a missing <c>const</c>). <c>final</c> forbids further overriding.</p>
+<p><b>How it works:</b> every object of a class with virtual functions carries a hidden pointer, the <b>vptr</b>, to a per-class table of function addresses, the <b>vtable</b>. A virtual call follows the vptr, indexes the table and jumps.</p>
+</div>
+<figure class="fig"><!--svg:vtable_diagram--><figcaption><b>What to notice:</b> the pointer <c>p</c> has type <c>Shape *</c>, but the object it points to has a vptr leading to <i>Circle's</i> table. That is how the right function is found without knowing the type at compile time.</figcaption></figure>
+<div class="box ex">
+<p>A polymorphic list of event participants (the pattern from lab exercise 14):</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Participant {
+protected:
+    string name;
+public:
+    Participant(string n) : name(n) {}
+    virtual void showAccess() const { cout << name << ": registered\n"; }
+    virtual ~Participant() {}
+};
+class Attendee : public Participant {
+public:
+    Attendee(string n) : Participant(n) {}
+    void showAccess() const override { cout << name << ": can attend sessions\n"; }
+};
+class Presenter : public Participant {
+public:
+    Presenter(string n) : Participant(n) {}
+    void showAccess() const override { cout << name << ": can present papers\n"; }
+};
+class Organizer : public Participant {
+public:
+    Organizer(string n) : Participant(n) {}
+    void showAccess() const override { cout << name << ": can access all areas\n"; }
+};
+
+int main() {
+    Participant *list[3] = { new Attendee("Asha"), new Presenter("Ravi"), new Organizer("Meena") };
+    for (Participant *p : list) p->showAccess();   // one call, three different behaviours
+    for (Participant *p : list) delete p;          // safe because ~Participant is virtual
+}
+</pre>
+<pre class="out">
+Asha: can attend sessions
+Ravi: can present papers
+Meena: can access all areas
+</pre>
+<p><b>Check:</b> the loop body is identical for every element, yet each object reports its own access. Adding a new participant type later needs <b>no change</b> to this loop; that is the real benefit of polymorphism.</p>
+</div>
+<h4>Object slicing</h4>
+<figure class="fig"><!--svg:object_slicing--><figcaption><b>What to notice:</b> polymorphism works only through pointers and references. Copying a derived object into a base <i>variable</i> slices off the derived part (and its behaviour).</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Shape  { public: virtual string name() const { return "Shape"; } virtual ~Shape() = default; };
+class Circle : public Shape { public: string name() const override { return "Circle"; } };
+
+void byValue(Shape s)        { cout << s.name() << "\n"; }    // copy: SLICED
+void byRef(const Shape &s)   { cout << s.name() << "\n"; }    // real object kept
+
+int main() {
+    Circle c;
+    byRef(c);
+    byValue(c);
+    Shape s = c;                                   // slicing again
+    cout << s.name() << "\n";
+}
+</pre>
+<pre class="out">
+Circle
+Shape
+Shape
+</pre>
+</div>
+<div class="box ex">
+<p>A subtle one: virtual calls inside a constructor.</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Base {
+public:
+    Base() { who(); }                              // the Derived part does not exist yet
+    virtual void who() const { cout << "Base\n"; }
+};
+class Derived : public Base {
+public:
+    void who() const override { cout << "Derived\n"; }
+};
+
+int main() {
+    Derived d;                                     // prints from inside Base's constructor
+    d.who();
+}
+</pre>
+<pre class="out">
+Base
+Derived
+</pre>
+<p><b>Check:</b> while <c>Base()</c> runs, the object is only a <c>Base</c> (the derived part is not built yet), so the virtual call resolves to <c>Base::who</c>. Do not rely on virtual dispatch inside constructors or destructors.</p>
+</div>
+<pre class="code cxx">
+class Dog : public Animal {
+public:
+    void speak() override { ... }     // ERROR if Animal::speak is "speak() const": signature differs
+};                                    // without 'override' this would silently create a NEW function
+</pre>
+<div class="box mis">
+<p><b>"Virtual works on objects too."</b> Only through a pointer or reference. <c>Shape s = c;</c> slices.</p>
+<p><b>"Redeclaring <c>virtual</c> in the derived class is required."</b> A function that overrides a virtual function is itself virtual. Writing <c>override</c> is not required either, but strongly recommended.</p>
+<p><b>"Virtual functions are free."</b> They add one pointer per object and one indirection per call; usually negligible, but not zero.</p>
+</div>
+<p class="fwd">Next: the destructor deserves the same treatment.</p>
+
+<h3 id="m4-poly-vdtor">5.3 Virtual destructors</h3>
+<div class="box def">
+<p>If you <c>delete</c> a derived object through a <b>base pointer</b> and the base destructor is <b>not virtual</b>, only the base destructor runs (and the behaviour is formally undefined). The derived part is never cleaned up. Declaring the base destructor <c>virtual</c> makes <c>delete</c> dispatch to the <b>derived destructor first</b>, which then calls the base destructor automatically. <b>Rule:</b> any class designed as a base class, especially one with virtual functions, should have a virtual destructor.</p>
+</div>
+<figure class="fig"><!--svg:virtual_dtor--><figcaption><b>What to notice:</b> the leak comes from the <i>derived</i> part's resource, here a heap buffer, never being released.</figcaption></figure>
+<pre class="code cxx">
+class Base    { public: ~Base() { std::cout << "~Base\n"; } };            // NOT virtual
+class Derived : public Base { int *buf = new int[10]; public: ~Derived() { delete[] buf; } };
+Base *p = new Derived;
+delete p;       // only ~Base runs: buf leaks (and this is undefined behaviour)
+</pre>
+<div class="box ex">
+<p>The fix is one word:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Base {
+public:
+    virtual ~Base() { cout << "~Base\n"; }         // virtual: delete dispatches on the real type
+};
+class Derived : public Base {
+    int *buf;
+public:
+    Derived() : buf(new int[10]) {}
+    ~Derived() override { delete[] buf; cout << "~Derived\n"; }
+};
+
+int main() {
+    Base *p = new Derived;
+    delete p;                                      // ~Derived first, then ~Base
+}
+</pre>
+<pre class="out">
+~Derived
+~Base
+</pre>
+<p><b>Check:</b> both destructors ran, in the usual reverse-construction order, so the buffer was released.</p>
+</div>
+<div class="box mis">
+<p><b>"The compiler-generated destructor is virtual if the base has virtual functions."</b> It is not; you must declare it yourself (<c>virtual ~Base() = default;</c> is enough).</p>
+<p><b>"Only the derived class needs a destructor."</b> The base needs the <i>virtual</i> one, even if it is empty, so that deletion through a base pointer is correct.</p>
+<p><b>"Virtual destructors are only for classes that allocate memory."</b> The rule depends on how the class is <i>used</i> (as a polymorphic base), not on what it holds today. A later derived class may allocate.</p>
+</div>
+<p class="fwd">Next: base classes that exist only to be inherited from.</p>
+
+<h3 id="m4-poly-abstract">5.4 Pure virtual functions and abstract classes</h3>
+<div class="box def">
+<p>A <b>pure virtual function</b> is a virtual function with no implementation in the base class, declared with <c>= 0</c>: <c>virtual double area() const = 0;</c>. A class with at least one pure virtual function is an <b>abstract class</b>:</p>
+<ul>
+<li>you <b>cannot create objects</b> of it, but you can have pointers and references to it;</li>
+<li>a derived class must <b>override every pure virtual function</b> to become <b>concrete</b> (instantiable); if it does not, it stays abstract;</li>
+<li>it may still have data, constructors and ordinary functions. A class with <i>only</i> pure virtual functions acts as an <b>interface</b>.</li>
+</ul>
+<p>Use an abstract class when the base idea ("a shape") is too general to have a real instance but defines what every concrete kind must be able to do.</p>
+</div>
+<figure class="fig"><!--svg:abstract_classes--><figcaption><b>What to notice:</b> <c>Shape s;</c> is an error, but <c>Shape *</c> pointers to concrete subclasses are the normal way to use the hierarchy.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Shape {
+public:
+    virtual double area() const = 0;               // pure virtual: no body here
+    virtual string name() const = 0;
+    void describe() const {                        // ordinary function using the virtual ones
+        cout << name() << " area " << area() << "\n";
+    }
+    virtual ~Shape() {}
+};
+class Circle : public Shape {
+    double r;
+public:
+    Circle(double r) : r(r) {}
+    double area() const override { return 3.14 * r * r; }
+    string name() const override { return "Circle"; }
+};
+class Rectangle : public Shape {
+    double w, h;
+public:
+    Rectangle(double w, double h) : w(w), h(h) {}
+    double area() const override { return w * h; }
+    string name() const override { return "Rectangle"; }
+};
+
+int main() {
+    // Shape s;                                    // error: cannot declare variable 's' to be of abstract type
+    Shape *list[2] = { new Circle(2), new Rectangle(3, 4) };
+    for (Shape *p : list) p->describe();
+    for (Shape *p : list) delete p;
+}
+</pre>
+<pre class="out">
+Circle area 12.56
+Rectangle area 12
+</pre>
+<p><b>Check:</b> <c>describe()</c> is written once in the abstract base, but calls <c>name()</c> and <c>area()</c> virtually, so it works for every concrete shape. 3.14 &times; 2 &times; 2 = 12.56 and 3 &times; 4 = 12.</p>
+</div>
+<pre class="code cxx">
+class Triangle : public Shape {
+public:
+    double area() const override { return 0; }    // forgot name(): Triangle is STILL abstract
+};
+Triangle t;       // ERROR: cannot declare variable 't' to be of abstract type 'Triangle'
+</pre>
+<div class="tw"><table>
+<tr><th></th><th>Ordinary class</th><th>Abstract class</th></tr>
+<tr><td>Objects</td><td>can be created</td><td>cannot be created</td></tr>
+<tr><td>Pointers / references</td><td>yes</td><td>yes (the main use)</td></tr>
+<tr><td>Contains</td><td>anything</td><td>at least one <c>= 0</c> function, plus anything else</td></tr>
+<tr><td>Derived class must</td><td>nothing</td><td>override all pure virtual functions to be instantiable</td></tr>
+</table></div>
+<div class="box mis">
+<p><b>"An abstract class cannot have a constructor or data."</b> It can, and derived constructors call it as usual. It just cannot be instantiated on its own.</p>
+<p><b>"A pure virtual function can never have a body."</b> It may (defined outside the class) and derived classes can call it, but the class stays abstract.</p>
+<p><b>"Abstract means incomplete code."</b> It means a <i>deliberate contract</i>: every concrete subclass promises to provide these operations, and callers can rely on that.</p>
+</div>
+<p class="fwd">That completes Module 4. The checklist below ties it together; Module 5 adds exceptions, templates and the STL.</p>

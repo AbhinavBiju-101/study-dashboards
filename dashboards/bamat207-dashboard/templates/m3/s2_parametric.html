@@ -1,0 +1,79 @@
+<h2 id="m3-par">2. Parametric Tests: Z, t and F</h2>
+<p>"Parametric" means the test assumes a distributional family (here, normal populations, or large samples that the CLT makes nearly normal) and tests a <b>parameter</b>. All three tests below follow the five steps of Section 1.3; only the statistic and its reference curve change.</p>
+<figure id="fig-chooser">{% include 'm3/fig/chooser.svg' %}
+<figcaption><b>Figure 2.1.</b> Choosing the test. Ask three questions: what parameter (mean, proportion, variance), is \(\sigma\) known or is the sample large, and are the samples paired or independent.</figcaption></figure>
+
+<h3 id="m3-par-z">2.1 Z-test (means and proportions)</h3>
+<div class="box def"><b class="t">Statistics</b>
+<p><b>One mean, \(\sigma\) known</b> (or \(n\) large, using \(s\) in place of \(\sigma\)): \(Z=\dfrac{\bar X-\mu_0}{\sigma/\sqrt n}\).</p>
+<p><b>Two independent means:</b> \(Z=\dfrac{(\bar X_1-\bar X_2)-\delta_0}{\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}\), where \(\delta_0\) is the hypothesised difference (usually 0).</p>
+<p><b>One proportion:</b> \(Z=\dfrac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\), valid when \(np_0\ge10\) and \(n(1-p_0)\ge10\).</p>
+<p>In every case \(Z\) is (approximately) \(N(0,1)\) under \(H_0\); reject for \(|Z|>z_{\alpha/2}\) (two-sided) or \(Z>z_\alpha\) / \(Z\lt-z_\alpha\) (one-sided). Critical values: 1.645 (one-sided 5%), 1.960 (two-sided 5%), 2.576 (two-sided 1%).</p></div>
+<div class="box why"><b class="t">Why these denominators</b>
+<p>Each statistic is "estimate minus claimed value, divided by the standard deviation of that estimate <i>when \(H_0\) holds</i>". For one mean that is \(\sigma/\sqrt n\) (Module 2, Section 3). For two independent means, variances add: \(\operatorname{Var}(\bar X_1-\bar X_2)=\sigma_1^2/n_1+\sigma_2^2/n_2\). For a proportion, \(n\hat p\) is binomial with variance \(np(1-p)\), so \(\operatorname{Var}(\hat p)=p(1-p)/n\), and under \(H_0\) the unknown \(p\) is replaced by \(p_0\). (Confidence intervals, Section 4, use \(\hat p\) instead, since there is no null value.) The normal curve arises through the CLT (2.3 in Module 2).</p></div>
+<div class="box ex"><b class="t">Worked example 1: two-sample Z</b>
+<p>Two machines make rods. Machine A: \(n_1=40\), \(\bar x_1=52.3\), \(\sigma_1=6\). Machine B: \(n_2=50\), \(\bar x_2=49.8\), \(\sigma_2=7\). \(H_0:\mu_1=\mu_2\) vs \(H_1:\mu_1\ne\mu_2\), \(\alpha=0.05\).</p>
+<p>\(\text{SE}=\sqrt{36/40+49/50}=\sqrt{0.9+0.98}=1.3711\). \(z=\dfrac{52.3-49.8}{1.3711}=1.823\). Two-sided \(p=2P(Z>1.823)=0.0683\).</p>
+<p><b>Decision:</b> \(1.823\lt1.96\) and \(0.0683>0.05\): fail to reject. The 2.5-unit gap is not significant at 5% (it would be at 10%).</p>
+<p><b>Honest caution:</b> the one-sided p is 0.0341, which <i>would</i> be significant. But the direction of \(H_1\) must come from the question asked, not from the sign of the data. Switching after seeing the sign is the p-hacking mistake in Section 1.</p></div>
+<div class="box ex"><b class="t">Worked example 2: test for a proportion</b>
+<p>A supplier claims at most 5% of items are defective. In a sample of \(n=200\), 18 are defective (\(\hat p=0.09\)). \(H_0:p=0.05\) vs \(H_1:p>0.05\), \(\alpha=0.05\).</p>
+<p>Condition: \(np_0=10\ge10\) (just). \(\text{SE}_0=\sqrt{0.05\times0.95/200}=0.01541\). \(z=\dfrac{0.09-0.05}{0.01541}=2.596\); \(p=P(Z>2.596)=0.0047\). Reject \(H_0\): significant evidence the defect rate exceeds 5%.</p>
+<p><b>Independent check by an exact method:</b> the exact binomial tail \(P(X\ge18\mid n=200,p=0.05)=0.0121\). Both reject at 5%, but the exact p is about 2.5 times the normal-approximation p. At \(np_0=10\) the approximation is only rough in the tail; it would not decide the matter at \(\alpha=0.01\) (z says reject, exact says do not). Prefer the exact test when \(np_0\) is near the lower limit.</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p>Using \(\hat p\) in the standard error of the <i>test</i>. A test assumes \(H_0\) is true, so the null value \(p_0\) belongs in the denominator. And "z-test needs normal data": no, with large \(n\) the CLT does the work, whatever the population; with small \(n\) and unknown \(\sigma\) you need the t-test below.</p></div>
+
+<h3 id="m3-par-t">2.2 t-test (one-sample, two-sample, paired)</h3>
+<div class="box def"><b class="t">Statistics (normal populations)</b>
+<p><b>One sample:</b> \(T=\dfrac{\bar X-\mu_0}{S/\sqrt n}\sim t_{n-1}\) under \(H_0\).</p>
+<p><b>Two independent samples, equal variances (pooled):</b> \(T=\dfrac{\bar X_1-\bar X_2}{S_p\sqrt{1/n_1+1/n_2}}\sim t_{n_1+n_2-2}\), with \(S_p^2=\dfrac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}\).</p>
+<p><b>Paired:</b> compute \(d_i=x_i-y_i\) for each pair and run a one-sample t-test on the \(d_i\): \(T=\dfrac{\bar d}{S_d/\sqrt n}\sim t_{n-1}\).</p></div>
+<div class="box why"><b class="t">Why t and not z; why pooled; why paired</b>
+<p>When \(\sigma\) is estimated by \(S\), the ratio is exactly \(t_{n-1}\) (derived in Module 2, 4.2), with heavier tails than the normal; ignoring that makes you reject too often. Pooling is allowed when the two populations share one variance: \(S_p^2\) is the best combined estimate, a weighted average with weights \(n_i-1\), and uses \(n_1+n_2-2\) degrees of freedom because two means were estimated. A <b>paired</b> design (same subject before and after, matched twins) is <i>one</i> sample of differences: subject-to-subject variation cancels, so the test is far more sensitive than treating the groups as independent.</p></div>
+<figure id="fig-tcrit">{% include 'm3/fig/t_crit.svg' %}
+<figcaption><b>Figure 2.2.</b> The two-sided 5% critical value falls from 2.78 (\(\nu=4\)) to 2.04 (\(\nu=30\)) and approaches 1.96. Small samples are penalised.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example 1: one-sample t</b>
+<p>A bulb maker claims a mean life of 50 (hundred hours). A test of \(n=10\) bulbs gives \(\bar x=48.2\), \(s=3.1\). \(H_0:\mu=50\) vs \(H_1:\mu\ne50\), \(\alpha=0.05\).</p>
+<p>\(\text{SE}=3.1/\sqrt{10}=0.9803\). \(t=\dfrac{48.2-50}{0.9803}=-1.836\), \(\nu=9\). Critical values \(\pm t_{0.025,9}=\pm2.262\). Since \(|t|\lt2.262\), fail to reject; \(p=0.0995\).</p>
+<p><b>Independent check:</b> the 95% interval \(48.2\pm2.262\times0.9803=(45.98,50.42)\) contains 50. The two agree.</p>
+<p><b>Direction matters:</b> had the question been one-sided from the start (\(H_1:\mu\lt50\), "are bulbs shorter-lived than claimed?"), the cut-off would be \(-t_{0.05,9}=-1.833\) and \(p=0.0498\), a (barely) significant result. That is a different question, asked in advance; it is not a loophole for a failed two-sided test.</p></div>
+<div class="box ex"><b class="t">Worked example 2: pooled two-sample t</b>
+<p>Two training methods. Method 1: \(n_1=8\), \(\bar x_1=24.1\), \(s_1=2.0\). Method 2: \(n_2=10\), \(\bar x_2=21.9\), \(s_2=2.4\). \(H_0:\mu_1=\mu_2\) vs \(H_1:\mu_1\ne\mu_2\), \(\alpha=0.05\), equal variances assumed.</p>
+<p>\(S_p^2=\dfrac{7(4)+9(5.76)}{16}=\dfrac{79.84}{16}=4.99\), \(S_p=2.234\). \(\text{SE}=2.234\sqrt{1/8+1/10}=1.0596\). \(t=\dfrac{24.1-21.9}{1.0596}=2.076\), \(\nu=16\). Cut-off \(\pm2.120\); \(p=0.0543\). Since \(2.076\lt2.120\): fail to reject, but only just.</p>
+<p><b>Independent check:</b> scipy's pooled two-sample t-test from summary statistics returns the same \(t=2.0763\), \(p=0.0543\). (The unpooled Welch version, which does not assume equal variances, gives \(t=2.121\), \(\nu\approx15.95\), \(p=0.0500\): a reminder that a result this close to the line depends on the assumptions. Report the p-value, not just the verdict. Section 2.3 checks the equal-variance assumption for these same data.)</p></div>
+<figure id="fig-paired">{% include 'm3/fig/paired.svg' %}
+<figcaption><b>Figure 2.3.</b> Paired data. Left: scores for six people before and after. The people differ a lot from each other, but every line slopes down. Right: the six differences, all positive.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example 3: paired t</b>
+<p>Scores before and after a revision course for six students: before 84, 91, 78, 88, 95, 82; after 80, 85, 77, 82, 90, 79. \(H_0:\mu_d=0\) vs \(H_1:\mu_d\ne0\), \(\alpha=0.05\).</p>
+<p>Differences \(d=4,6,1,6,5,3\): \(\bar d=4.167\), \(s_d=1.941\). \(t=\dfrac{4.167}{1.941/\sqrt6}=5.259\), \(\nu=5\); cut-off \(\pm2.571\); \(p=0.0033\). Reject: significant drop. The 95% interval for the mean drop is \(4.17\pm2.571\times0.7924=(2.13,6.20)\).</p>
+<p><b>The wrong way, for contrast:</b> treating the same 12 numbers as two independent groups gives \(t=1.31\), \(p=0.22\), no significance. The between-student spread (78 to 95) buries the effect; pairing removes it.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; Using the independent-samples test on paired data (loses power, as above) or the paired test on independent groups (meaningless: there is no natural pairing).<br>
+&bull; Assuming t needs a big sample: the t-test is <i>designed</i> for small ones, but needs the population (or the differences) to be roughly normal; with \(n\) very small, heavy skew or outliers break it.<br>
+&bull; Degrees of freedom are \(n-1\) (one sample, paired) or \(n_1+n_2-2\) (pooled), not \(n\).</p></div>
+
+<h3 id="m3-par-f">2.3 F-test for equality of variances</h3>
+<div class="box def"><b class="t">Statistic</b>
+<p>For independent normal samples, \(H_0:\sigma_1^2=\sigma_2^2\). Test statistic \(F=\dfrac{S_1^2}{S_2^2}\sim F_{n_1-1,\;n_2-1}\) under \(H_0\). Two-sided test: reject if \(F>F_{\alpha/2}(n_1-1,n_2-1)\) or \(F\lt F_{1-\alpha/2}(n_1-1,n_2-1)\). One-sided \(H_1:\sigma_1^2>\sigma_2^2\): reject for large \(F\) only.</p></div>
+<div class="box why"><b class="t">Why this works, and a convenient habit</b>
+<p>From Module 2 (4.3): \(\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F_{n_1-1,n_2-1}\). Under \(H_0\) the \(\sigma\)'s cancel, leaving \(S_1^2/S_2^2\). A ratio near 1 supports equal variances. Because the lower-tail table value is awkward, the usual habit is to put the <b>larger</b> sample variance on top so \(F\ge1\); then only the upper cut-off matters (use \(\alpha/2\) for a two-sided test).</p></div>
+<figure id="fig-freg">{% include 'm3/fig/f_regions.svg' %}
+<figcaption><b>Figure 2.4.</b> \(F_{9,7}\) with the two 2.5% rejection tails (below 0.238, above 4.823). The observed ratio 2.34 is comfortably between them.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example</b>
+<p>Two instruments measure the same quantity. Instrument 1: \(n_1=10\), \(s_1^2=18.5\). Instrument 2: \(n_2=8\), \(s_2^2=7.9\). \(H_0:\sigma_1^2=\sigma_2^2\) vs \(H_1:\sigma_1^2\ne\sigma_2^2\), \(\alpha=0.05\).</p>
+<p>\(F=18.5/7.9=2.342\), df \((9,7)\). Cut-offs: upper \(F_{0.025}(9,7)=4.823\); lower \(=0.2383\). \(0.238\lt2.342\lt4.823\): fail to reject. Two-sided \(p=0.275\).</p>
+<p><b>Independent check (reciprocal rule):</b> \(P(F_{9,7}>2.342)=0.1374\). Inverting the ratio and the df, \(P(F_{7,9}\lt1/2.342)=0.1374\) too. They are the same event, so doubling gives the same two-sided \(p\).</p>
+<p><b>Linking back:</b> for the pooled-t data of 2.2, \(F=2.4^2/2.0^2=1.44\) with df \((9,7)\) and two-sided \(p=0.645\): no sign the variances differ, so pooling was reasonable. (A non-significant F-test does not prove the variances are equal, and with small samples it has little power to notice a difference.)</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p>The F-test is <b>far more sensitive to non-normality</b> than the t-test. A heavy-tailed population can give a "significant" F even when variances are equal. Also, the df order matters: numerator df first, and swapping gives a different table entry.</p></div>
+<p class="fwd">All three tests assume numerical measurements. For counts in categories we need a different statistic: Section 3.</p>
+
+<h4>Section 2 summary</h4>
+<div class="scroll"><table class="t"><tr><th>Test</th><th>Statistic</th><th>Reference</th><th>Use when</th></tr>
+<tr><td>one-sample Z</td><td>\(\dfrac{\bar X-\mu_0}{\sigma/\sqrt n}\)</td><td>\(N(0,1)\)</td><td>\(\sigma\) known or \(n\) large</td></tr>
+<tr><td>two-sample Z</td><td>\(\dfrac{\bar X_1-\bar X_2}{\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}\)</td><td>\(N(0,1)\)</td><td>independent, \(\sigma\)'s known or large \(n\)</td></tr>
+<tr><td>proportion Z</td><td>\(\dfrac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\)</td><td>\(N(0,1)\)</td><td>\(np_0,n(1-p_0)\ge10\)</td></tr>
+<tr><td>one-sample t</td><td>\(\dfrac{\bar X-\mu_0}{S/\sqrt n}\)</td><td>\(t_{n-1}\)</td><td>\(\sigma\) unknown, normal</td></tr>
+<tr><td>pooled t</td><td>\(\dfrac{\bar X_1-\bar X_2}{S_p\sqrt{1/n_1+1/n_2}}\)</td><td>\(t_{n_1+n_2-2}\)</td><td>independent, equal variances</td></tr>
+<tr><td>paired t</td><td>\(\dfrac{\bar d}{S_d/\sqrt n}\)</td><td>\(t_{n-1}\)</td><td>matched pairs</td></tr>
+<tr><td>F</td><td>\(S_1^2/S_2^2\)</td><td>\(F_{n_1-1,n_2-1}\)</td><td>compare two variances, normal</td></tr></table></div>

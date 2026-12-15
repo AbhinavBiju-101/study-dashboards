@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% from "_m.html" import flow %}
+{% block body %}<header><div><h1>Module 4: Ecology and Indigenous Groups</h1>8 hours</div></header><main>{% set p=m.topics %}
+<details class="box" open><summary><b>Contents</b></summary>{% for t in p %}<div><a href="#{{t.id}}">{{t.title}}</a>{% for u in t.subtopics %}<br>&nbsp;&nbsp;<a href="#{{u.id}}">{{u.title}}</a>{% endfor %}</div>{% endfor %}</details>
+
+<h2 id="m4-1">1. Nature and people</h2>
+<h3 id="m4-1-1">1.1 Habitat, control and conflict</h3>
+<div class="box"><b>Definitions.</b> <i>Habitat</i>: the living space that supplies food, water and shelter. <i>Control</i>: the power to decide who may use it and how. <i>Conflict</i>: a clash over those claims.</div>
+<p>One forest can be a home and sacred place to villagers, timber revenue to a department, ore to a company and a tiger habitat to conservationists. Colonial forest laws (notably 1865, 1878 and 1927) widened State control and restricted customary use. Gadgil and Guha describe unequal access: <i>ecosystem people</i> depend on nearby nature, <i>omnivores</i> draw resources from far away, and <i>ecological refugees</i> are pushed out.</p>
+{{ flow(["Habitat supports a community","Outside control restricts access","Livelihoods weaken; grievance grows","Protest, litigation or violence","Settlement: rights and shared rules"],"From habitat to conflict and settlement") }}
+<div class="scroll"><table><tr><th>Case</th><th>Issue and lesson</th></tr><tr><td>Silent Valley (Kerala)</td><td>A dam threatened rainforest; public opposition led to protection</td></tr><tr><td>Narmada valley</td><td>Large dams raised displacement and rehabilitation disputes</td></tr><tr><td>Niyamgiri (Odisha, 2013)</td><td>Supreme Court gave village assemblies a say on religious and cultural rights; they rejected bauxite mining</td></tr></table></div>
+<p><b>Human–wildlife conflict</b> arises where crops and animals share space: corridors, early warnings and prompt compensation reduce losses.</p>
+<div class="box ex"><b>Worked example: analyse any conflict.</b> Niyamgiri. Stakeholders: Dongria Kondh, company, State. Claims: sacred hills, ore, revenue. Decider: village assemblies under the forest rights framework. Lesson: who decides shapes the outcome.</div>
+
+<h2 id="m4-2">2. Indigenous groups</h2>
+<h3 id="m4-2-1">2.1 Demography</h3>
+<p>There is no single global definition. The UN stresses <b>self-identification</b>, historical continuity, distinct culture and close ties to land. It estimates about 476 million Indigenous people in some 90 countries, roughly 6% of humanity.</p>
+<p>India uses the constitutional category <b>Scheduled Tribe</b> (Article 342); <i>Adivasi</i> is a widely used self-description. The Lokur Committee (1965) criteria (primitive traits, distinct culture, isolation, shyness of contact, backwardness) are criticised as dated.</p>
+<svg viewBox="0 0 360 90" role="img" aria-label="Scheduled Tribes were 8.6 percent of India in 2011"><rect x="10" y="20" width="340" height="34" fill="#e8dfc8"/><rect x="10" y="20" width="29" height="34" fill="#2f7d4f"/><text x="10" y="75">Scheduled Tribes 8.6%</text><text x="350" y="75" text-anchor="end">others 91.4%</text></svg>
+<div class="scroll"><table><tr><th>Census 2011</th><th>Figure</th></tr><tr><td>ST population</td><td>About 10.4 crore; about 90% rural</td></tr><tr><td>Literacy</td><td>About 59% (all India 73%)</td></tr><tr><td>Sex ratio</td><td>990 females per 1,000 males</td></tr><tr><td>Distribution</td><td>Central belt and North-East; Madhya Pradesh has the largest number</td></tr></table></div>
+<p>75 communities are classed as <b>Particularly Vulnerable Tribal Groups (PVTGs)</b>. Fifth and Sixth Schedules give special arrangements for Scheduled Areas and parts of the North-East. These are 2011 figures; check for newer census releases.</p>
+<p><b>Policy debate:</b> <i>isolation</i> (Verrier Elwin’s early view), <i>assimilation</i> into the mainstream, and <i>integration</i> on their own terms (Nehru’s tribal principles, later influenced by Elwin).</p>
+<div class="box ex"><b>Worked example.</b> Share = 10.4 ÷ 121 ≈ 8.6%. Literacy gap = 73 − 59 = 14 percentage points. An average hides large differences between communities.</div>
+<div class="box mis"><b>Misconception.</b> “Tribes are one uniform, unchanging group.” India has hundreds of communities with different languages, economies and aspirations.</div>
+<h3 id="m4-2-2">2.2 Indigenous knowledge and practices</h3>
+<div class="box"><b>Definition.</b> <i>Traditional ecological knowledge</i>: a cumulative body of knowledge, practice and belief about living things and their environment, passed across generations and adapted over time.</div>
+<div class="scroll"><table><tr><th>Practice</th><th>Ecological logic</th></tr><tr><td>Apatani rice–fish farming (Arunachal)</td><td>One water system yields two foods</td></tr><tr><td>Khasi and Jaintia living root bridges (Meghalaya)</td><td>Growing infrastructure that strengthens with age</td></tr><tr><td>Sacred groves</td><td>Protected patches act as refuges and water sources</td></tr><tr><td>Zabo (Nagaland)</td><td>Links forest, water harvesting, livestock and fields</td></tr><tr><td>Jhum (shifting cultivation)</td><td>Fallow lets vegetation and soil recover</td></tr></table></div>
+{{ flow(["Clear a small plot","Controlled burn","Grow mixed crops","Leave fallow to regrow","Return after years"],"Jhum cycle") }}
+<div class="box why"><b>Why fallow length decides it.</b> With N equal plots and one farmed each year, each rests N − 1 years. Ten plots give 9 years of rest; squeeze to four and rest falls to 3, so soil and forest may not recover.</div>
+<div class="box mis"><b>Misconception.</b> “Indigenous knowledge is always sustainable” or “always unscientific.” Test each practice in its present conditions, with its knowledge holders.</div>
+<p><b>Rights over knowledge:</b> the Nagoya Protocol (2010) and India’s Biological Diversity Act deal with access and benefit sharing. <i>Biopiracy</i> is taking knowledge or genetic resources without consent or fair return; India’s successful challenge to the US turmeric patent is a known example.</p>
+
+<h2 id="m4-3">3. Managing natural resources</h2>
+<h3 id="m4-3-1">3.1 Natural resource management</h3>
+<div class="box"><b>Definition.</b> Planning the use of land, water, forests and biodiversity so that present needs are met and regeneration continues.</div>
+<div class="scroll"><table><tr><th>Approach</th><th>Strength</th><th>Risk</th></tr><tr><td>State</td><td>Scale, legal power</td><td>Ignores local knowledge</td></tr><tr><td>Market</td><td>Investment, price signals</td><td>Undervalues shared goods</td></tr><tr><td>Community</td><td>Local monitoring</td><td>Elite capture, exclusion</td></tr><tr><td>Co-management</td><td>Shares duties and benefits</td><td>Unequal power remains</td></tr></table></div>
+<p>Examples: <b>Joint Forest Management</b> (from 1990), Ralegan Siddhi’s watershed work and Rajasthan’s <i>johads</i> (earthen check structures). Recall Ostrom’s commons rules from Module 1.</p>
+{{ flow(["Assess the resource together","Agree rules and shares","Act","Monitor","Revise the rules"],"Adaptive management") }}
+<div class="box ex"><b>Worked example.</b> A grove yields about 500 kg of regrowth a year. A village keeps a 20% safety margin, so the cap is 400 kg. For 80 households that is 5 kg each. Lower the cap if monitoring shows decline.</div>
+<h3 id="m4-3-2">3.2 Forest rights and environmental justice <small class="tag">extra</small></h3>
+<p>The <b>Forest Rights Act, 2006</b> recognises individual and community rights of forest-dwelling Scheduled Tribes and other traditional forest dwellers, including rights to manage community forest resources. <b>PESA, 1996</b> strengthens village assemblies in Fifth Schedule areas.</p>
+<p><b>Environmental justice</b> asks who bears harm, who benefits and who had a voice. <i>Free, prior and informed consent</i> is set out in the UN Declaration on the Rights of Indigenous Peoples (2007).</p>
+<div class="box ex"><b>Worked example (Ministry data, 30 September 2026).</b> About 54.0 lakh claims filed and 25.4 lakh titles given: 25.4 ÷ 54.0 ≈ 47%. Disposal was about 81%, but disposal includes rejections, so it is not the same as approval.</div>
+<h3 id="m4-3-3">3.3 Challenges and opportunities for sustainability</h3>
+<div class="scroll"><table><tr><th>Challenge</th><th>Opportunity</th></tr><tr><td>Displacement by mines, dams, roads</td><td>Early consultation, avoidance, fair rehabilitation</td></tr><tr><td>Exclusionary conservation</td><td>Community forest rights and co-management</td></tr><tr><td>Climate stress on crops and water</td><td>Diverse local seeds with scientific support</td></tr><tr><td>Weak incomes from forest produce</td><td>Processing and fair markets, e.g. Van Dhan centres</td></tr><tr><td>Loss of languages and knowledge</td><td>Community-controlled documentation</td></tr></table></div>
+<p>The <b>Kunming-Montreal framework (2022)</b> aims to conserve 30% of land and seas by 2030 and recognises Indigenous rights. Success depends on how protection is done, not only on the area.</p>
+
+<h2>Exam practice</h2>
+{% for q,a in [("Are conservation and tribal rights in conflict?","Exclusionary versus community models; FRA; give both sides and conditions."),("Evaluate indigenous knowledge for sustainability.","Examples, ecological logic, limits, consent and benefit sharing."),("Explain habitat, control and conflict with a case.","Define, stakeholders, who decided, outcome.")] %}<details class="box"><summary>{{q}}</summary>Answer outline: {{a}}</details>{% endfor %}
+<h2>Self-test</h2>
+{% for q in ["Explain ecosystem people, omnivores and ecological refugees","Give the 2011 ST share and define PVTG","Describe three indigenous practices","Show why a shorter jhum cycle matters","Compare four management approaches","State what the Forest Rights Act recognises"] %}<label style="display:block"><input type="checkbox"> {{q}}</label>{% endfor %}
+<p><a href="{{url_for('module',n=3)}}">← Module 3</a> · <a href="{{url_for('index')}}">Dashboard</a></p></main>{% endblock %}

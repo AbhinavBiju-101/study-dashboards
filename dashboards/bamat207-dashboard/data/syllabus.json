@@ -1,0 +1,674 @@
+{
+  "course": {
+    "code": "BAMAT207",
+    "title": "Probability and Statistics",
+    "ltpc": "3-0-2-4",
+    "prereq": "BAMAT101",
+    "syllabus_version": "1.0"
+  },
+  "modules": [
+    {
+      "n": 1,
+      "key": "m1",
+      "title": "Probability and Random Variables",
+      "short": "Probability & RVs",
+      "hours": 9,
+      "color": "#1f6f8b",
+      "built": true,
+      "scope": "Full module (all syllabus topics)",
+      "syllabus": "Basic Probability - Axioms, probability spaces, conditional probability, Bayes' theorem. Random Variables and Distributions - Discrete and Continuous random variables, probability mass functions, probability density functions. Joint Distributions - Joint, marginal, and conditional distributions. Expectation and Variance - Moments, variance, covariance, correlation and independence. Functions of one-dimensional random variables.",
+      "topics": [
+        {
+          "id": "m1-prob",
+          "title": "Basic Probability",
+          "summary": "Probability as a measure on a sample space, and how information changes it.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m1-prob-axioms",
+              "title": "Axioms and probability spaces",
+              "summary": "Sample space, events, the three axioms, and the rules that follow (complement, union, inclusion-exclusion).",
+              "excluded": false
+            },
+            {
+              "id": "m1-prob-cond",
+              "title": "Conditional probability, independence and total probability",
+              "summary": "Shrinking the sample space, the multiplication rule, independent events, and splitting a problem over a partition.",
+              "excluded": false
+            },
+            {
+              "id": "m1-prob-bayes",
+              "title": "Bayes' theorem",
+              "summary": "Reversing a conditional: from P(evidence | cause) to P(cause | evidence), with a diagnostic-test example.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m1-rv",
+          "title": "Random Variables and Distributions",
+          "summary": "Turning outcomes into numbers and describing how likely each number is.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m1-rv-def",
+              "title": "What a random variable is",
+              "summary": "A function from outcomes to real numbers; discrete vs continuous.",
+              "excluded": false
+            },
+            {
+              "id": "m1-rv-pmf",
+              "title": "Discrete random variables and the PMF",
+              "summary": "Probability mass function, its two conditions, finding an unknown constant.",
+              "excluded": false
+            },
+            {
+              "id": "m1-rv-pdf",
+              "title": "Continuous random variables and the PDF",
+              "summary": "Probability as area under a density; why P(X = x) = 0.",
+              "excluded": false
+            },
+            {
+              "id": "m1-rv-cdf",
+              "title": "Cumulative distribution function (extra: needed for Section 5)",
+              "summary": "F(x) = P(X <= x) for both types, its properties and how to get probabilities from it.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m1-joint",
+          "title": "Joint Distributions",
+          "summary": "Two random variables at once: the joint, then what you can read out of it.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m1-joint-joint",
+              "title": "Joint PMF and joint PDF",
+              "summary": "A table (discrete) or a surface (continuous) giving probabilities of pairs.",
+              "excluded": false
+            },
+            {
+              "id": "m1-joint-marg",
+              "title": "Marginal distributions",
+              "summary": "Summing or integrating out the other variable.",
+              "excluded": false
+            },
+            {
+              "id": "m1-joint-cond",
+              "title": "Conditional distributions and independence of random variables",
+              "summary": "Slicing the joint and renormalising; the factorisation test for independence.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m1-ev",
+          "title": "Expectation and Variance",
+          "summary": "Single-number summaries of a distribution and of the link between two variables.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m1-ev-exp",
+              "title": "Expectation",
+              "summary": "The probability-weighted average; linearity; the balance-point picture.",
+              "excluded": false
+            },
+            {
+              "id": "m1-ev-mom",
+              "title": "Moments",
+              "summary": "Raw and central moments, E[X^k]; how they describe centre, spread and shape.",
+              "excluded": false
+            },
+            {
+              "id": "m1-ev-var",
+              "title": "Variance and standard deviation",
+              "summary": "Mean squared deviation, the shortcut formula, effect of scaling and shifting.",
+              "excluded": false
+            },
+            {
+              "id": "m1-ev-cov",
+              "title": "Covariance",
+              "summary": "How two variables move together; Var(X+Y); computing from a joint table.",
+              "excluded": false
+            },
+            {
+              "id": "m1-ev-corr",
+              "title": "Correlation and independence",
+              "summary": "The unit-free coefficient between -1 and 1, and why zero correlation does not mean independence.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m1-fn",
+          "title": "Functions of One-Dimensional Random Variables",
+          "summary": "Finding the distribution of Y = g(X) when you know that of X.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m1-fn-disc",
+              "title": "Discrete case",
+              "summary": "Add up the masses of every x that lands on the same y.",
+              "excluded": false
+            },
+            {
+              "id": "m1-fn-cdfm",
+              "title": "CDF (distribution function) method",
+              "summary": "Work with P(Y <= y), then differentiate; handles non-monotone g.",
+              "excluded": false
+            },
+            {
+              "id": "m1-fn-chg",
+              "title": "Change-of-variables formula for monotone g",
+              "summary": "f_Y(y) = f_X(g^-1(y)) |dx/dy| and what the Jacobian factor means.",
+              "excluded": false
+            },
+            {
+              "id": "m1-fn-lotus",
+              "title": "Expectation of g(X)",
+              "summary": "E[g(X)] without finding the distribution of Y; linear transformations.",
+              "excluded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "key": "m2",
+      "title": "Probability Distributions",
+      "short": "Distributions",
+      "hours": 8,
+      "color": "#7a3e9d",
+      "built": true,
+      "scope": "Full module (sampling distributions: concept only, as the syllabus says)",
+      "syllabus": "Bernoulli, Binomial, Poisson, Geometric, Negative Binomial Distribution, Uniform, Normal, Exponential, Gamma, Weibull distributions. Central limit theorem, Sampling Distributions - t, F, Chi-square (Concept Only).",
+      "topics": [
+        {
+          "id": "m2-disc",
+          "title": "Discrete Distributions",
+          "summary": "Named models for counts: one trial, many trials, waiting for success, and rare events.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m2-disc-bern",
+              "title": "Bernoulli distribution",
+              "summary": "A single yes/no trial with success probability p; the building block of the next three.",
+              "excluded": false
+            },
+            {
+              "id": "m2-disc-binom",
+              "title": "Binomial distribution",
+              "summary": "Number of successes in n independent trials; PMF, mean np, variance np(1-p).",
+              "excluded": false
+            },
+            {
+              "id": "m2-disc-geom",
+              "title": "Geometric distribution",
+              "summary": "Number of trials until the first success; the memoryless property.",
+              "excluded": false
+            },
+            {
+              "id": "m2-disc-nbin",
+              "title": "Negative binomial distribution",
+              "summary": "Number of trials until the r-th success; a sum of r geometrics.",
+              "excluded": false
+            },
+            {
+              "id": "m2-disc-pois",
+              "title": "Poisson distribution",
+              "summary": "Counts of rare events in a fixed interval; mean = variance = lambda; approximating the binomial.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m2-cont",
+          "title": "Continuous Distributions",
+          "summary": "Named models for measurements and waiting times.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m2-cont-unif",
+              "title": "Uniform distribution",
+              "summary": "Every value in [a, b] equally likely; constant density.",
+              "excluded": false
+            },
+            {
+              "id": "m2-cont-norm",
+              "title": "Normal distribution",
+              "summary": "The bell curve; standardising to Z; the 68-95-99.7 rule; reading tables.",
+              "excluded": false
+            },
+            {
+              "id": "m2-cont-exp",
+              "title": "Exponential distribution",
+              "summary": "Waiting time between Poisson events; the memoryless property in continuous time.",
+              "excluded": false
+            },
+            {
+              "id": "m2-cont-gamma",
+              "title": "Gamma distribution",
+              "summary": "Waiting time for the alpha-th event; the gamma function; Erlang and chi-square as special cases.",
+              "excluded": false
+            },
+            {
+              "id": "m2-cont-weib",
+              "title": "Weibull distribution",
+              "summary": "Lifetime model with a hazard rate that can fall, stay flat or rise; reliability.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m2-clt",
+          "title": "Central Limit Theorem",
+          "summary": "Why sums and averages of almost anything look normal.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m2-clt-mean",
+              "title": "Sampling distribution of the sample mean (extra: needed to state the CLT)",
+              "summary": "Mean mu and standard deviation sigma/sqrt(n) of the average of n observations.",
+              "excluded": false
+            },
+            {
+              "id": "m2-clt-clt",
+              "title": "The theorem and its use",
+              "summary": "Statement, when n is large enough, probabilities for sums and means.",
+              "excluded": false
+            },
+            {
+              "id": "m2-clt-approx",
+              "title": "Normal approximation to the binomial and Poisson (with continuity correction)",
+              "summary": "Using the CLT to replace a long binomial sum by a normal area.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m2-samp",
+          "title": "Sampling Distributions (concept only)",
+          "summary": "The three distributions every test in Module 3 is built from.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m2-samp-chi",
+              "title": "Chi-square distribution",
+              "summary": "Sum of squared standard normals; sample variance (n-1)S^2/sigma^2.",
+              "excluded": false
+            },
+            {
+              "id": "m2-samp-t",
+              "title": "Student's t distribution",
+              "summary": "Standardised mean when sigma is estimated; heavier tails than normal.",
+              "excluded": false
+            },
+            {
+              "id": "m2-samp-f",
+              "title": "F distribution",
+              "summary": "Ratio of two scaled chi-squares; comparing variances.",
+              "excluded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "key": "m3",
+      "title": "Testing of Hypothesis",
+      "short": "Hypothesis testing",
+      "hours": 9,
+      "color": "#b5651d",
+      "built": true,
+      "scope": "Full module (all syllabus topics)",
+      "syllabus": "Formulating and testing hypotheses, Simple and composite hypotheses, Type I and Type II errors. Parametric Tests - Z, t and F-test of hypothesis. Chi-square test for Goodness of fit and independence of attributes. Confidence Intervals - Constructing and interpreting confidence intervals.",
+      "topics": [
+        {
+          "id": "m3-hyp",
+          "title": "Formulating and Testing Hypotheses",
+          "summary": "The logic of a test: a claim, a statistic, a decision rule, and the two ways to be wrong.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m3-hyp-null",
+              "title": "Hypotheses: null and alternative, simple and composite",
+              "summary": "Turning a claim into H0 and H1; one-sided and two-sided; simple versus composite.",
+              "excluded": false
+            },
+            {
+              "id": "m3-hyp-err",
+              "title": "Type I and Type II errors, significance level and power",
+              "summary": "The four outcomes of a decision; alpha, beta and power; how sample size and effect size change them.",
+              "excluded": false
+            },
+            {
+              "id": "m3-hyp-proc",
+              "title": "Test procedure: test statistic, critical region and p-value (extra: needed to run any test)",
+              "summary": "The five-step recipe; rejecting by critical value or by p-value; what a p-value is and is not.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m3-par",
+          "title": "Parametric Tests: Z, t and F",
+          "summary": "Tests about means, proportions and variances when the population shape is (roughly) normal.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m3-par-z",
+              "title": "Z-test (means and proportions)",
+              "summary": "One- and two-sample tests when sigma is known or n is large; the test for a proportion.",
+              "excluded": false
+            },
+            {
+              "id": "m3-par-t",
+              "title": "t-test (one-sample, two-sample, paired)",
+              "summary": "Tests for means when sigma is estimated; pooled and paired versions; assumptions.",
+              "excluded": false
+            },
+            {
+              "id": "m3-par-f",
+              "title": "F-test for equality of variances",
+              "summary": "Ratio of two sample variances against the F distribution; checking the pooled-t assumption.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m3-chi",
+          "title": "Chi-square Tests",
+          "summary": "Tests on counts: does the data fit a model, and are two attributes related?",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m3-chi-gof",
+              "title": "Chi-square test for goodness of fit",
+              "summary": "Observed versus expected counts; degrees of freedom; fitting a distribution with estimated parameters.",
+              "excluded": false
+            },
+            {
+              "id": "m3-chi-ind",
+              "title": "Chi-square test for independence of attributes",
+              "summary": "Contingency tables, expected counts from the margins, df = (r-1)(c-1).",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m3-ci",
+          "title": "Confidence Intervals",
+          "summary": "Reporting an estimate together with how far off it could plausibly be.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m3-ci-build",
+              "title": "Constructing confidence intervals",
+              "summary": "Estimate plus or minus critical value times standard error, for a mean (z or t) and a proportion.",
+              "excluded": false
+            },
+            {
+              "id": "m3-ci-interp",
+              "title": "Interpreting confidence intervals",
+              "summary": "What '95% confident' really means; the long-run coverage picture; common wrong readings.",
+              "excluded": false
+            },
+            {
+              "id": "m3-ci-link",
+              "title": "Intervals and tests, width and sample size (extra: ties the topic together)",
+              "summary": "A two-sided test is a check of whether H0 lies inside the interval; choosing n for a target margin.",
+              "excluded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "key": "m4",
+      "title": "Correlation and Regression",
+      "short": "Regression",
+      "hours": 9,
+      "color": "#2e7d4f",
+      "built": true,
+      "scope": "Full module (all syllabus topics)",
+      "syllabus": "Pearson's correlation and Spearman's rank correlation coefficient. Multiple and partial correlation. Simple and Multiple linear regression: model, assumptions, estimation and interpretation of regression coefficients. Model diagnostics and validation.",
+      "topics": [
+        {
+          "id": "m4-corr",
+          "title": "Correlation",
+          "summary": "Measuring how strongly two (or more) variables move together, and what that does not tell you.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m4-corr-pear",
+              "title": "Pearson's correlation coefficient",
+              "summary": "The unit-free measure of linear association, its properties, a test of zero correlation, and its blind spots.",
+              "excluded": false
+            },
+            {
+              "id": "m4-corr-spear",
+              "title": "Spearman's rank correlation coefficient",
+              "summary": "Pearson's r computed on ranks: monotone (not just linear) association, robust to outliers; handling ties.",
+              "excluded": false
+            },
+            {
+              "id": "m4-corr-mp",
+              "title": "Multiple and partial correlation",
+              "summary": "Correlation of y with a set of predictors (R), and the link between two variables after removing a third.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m4-slr",
+          "title": "Simple Linear Regression",
+          "summary": "Fitting a straight line to predict y from one x, and judging how far to trust it.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m4-slr-model",
+              "title": "The model and its assumptions",
+              "summary": "y = b0 + b1 x + error; the four assumptions (linearity, independence, constant variance, normality) and where each is used.",
+              "excluded": false
+            },
+            {
+              "id": "m4-slr-ols",
+              "title": "Least-squares estimation and interpreting the coefficients",
+              "summary": "Minimising squared residuals; closed-form slope and intercept; what each number means and what it does not.",
+              "excluded": false
+            },
+            {
+              "id": "m4-slr-inf",
+              "title": "Inference and goodness of fit (extra: needed to interpret coefficients)",
+              "summary": "Standard error of the slope, t-test and interval, the ANOVA identity SST = SSR + SSE, and R-squared.",
+              "excluded": false
+            },
+            {
+              "id": "m4-slr-pred",
+              "title": "Prediction: mean response versus a new observation (extra)",
+              "summary": "Confidence interval for the average y at x0 versus the wider prediction interval for one new y; the danger of extrapolation.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m4-mlr",
+          "title": "Multiple Linear Regression",
+          "summary": "Several predictors at once: matrix form, 'holding the others fixed', and overall and individual tests.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m4-mlr-mmodel",
+              "title": "Model and estimation",
+              "summary": "y = Xb + e; the normal equations and b = (X'X)^-1 X'y; the same least-squares idea in matrix language.",
+              "excluded": false
+            },
+            {
+              "id": "m4-mlr-mint",
+              "title": "Interpreting the coefficients",
+              "summary": "Each slope is a partial effect; why it differs from the simple-regression slope.",
+              "excluded": false
+            },
+            {
+              "id": "m4-mlr-minf",
+              "title": "Overall F-test, t-tests and adjusted R-squared",
+              "summary": "Does the model explain anything at all, which predictors earn their place, and the penalty for adding useless ones.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m4-diag",
+          "title": "Model Diagnostics and Validation",
+          "summary": "Checking the assumptions with residuals, spotting influential points, and testing the model on data it has not seen.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m4-diag-resid",
+              "title": "Residual analysis",
+              "summary": "Residual plots for linearity and constant variance, normal Q-Q plot, and the Durbin-Watson check for independence.",
+              "excluded": false
+            },
+            {
+              "id": "m4-diag-infl",
+              "title": "Outliers, leverage and influence",
+              "summary": "Why one point can tilt the whole line; leverage, standardised residuals and Cook's distance.",
+              "excluded": false
+            },
+            {
+              "id": "m4-diag-collin",
+              "title": "Multicollinearity",
+              "summary": "Predictors that carry the same information: unstable coefficients, and the variance inflation factor.",
+              "excluded": false
+            },
+            {
+              "id": "m4-diag-valid",
+              "title": "Model validation",
+              "summary": "Training versus test error, hold-out and cross-validation, and picking a model that generalises.",
+              "excluded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "key": "m5",
+      "title": "ANOVA and Design of Experiments",
+      "short": "ANOVA & DoE",
+      "hours": 8,
+      "color": "#a23b5a",
+      "built": true,
+      "scope": "Full module (CRD, RBD and Latin square designs; one-way and two-way ANOVA). In this syllabus 'LSD' means Latin Square Design, not Fisher's least significant difference.",
+      "syllabus": "One-way and Two-way Analysis of Variance - CRD, RBD and LSD of experiments.",
+      "topics": [
+        {
+          "id": "m5-one",
+          "title": "One-way ANOVA and the Completely Randomised Design",
+          "summary": "Comparing several group means at once by splitting total variation into between-group and within-group parts.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m5-one-princ",
+              "title": "Principles of experimental design (extra: the reason designs exist)",
+              "summary": "Randomisation, replication and local control (blocking): what each protects against.",
+              "excluded": false
+            },
+            {
+              "id": "m5-one-crd",
+              "title": "Completely randomised design and the one-way model",
+              "summary": "Random assignment of treatments to units; y = mu + tau_i + error; why not many t-tests.",
+              "excluded": false
+            },
+            {
+              "id": "m5-one-ss",
+              "title": "Sum-of-squares partition, ANOVA table and the F-test",
+              "summary": "SST = SSB + SSW, mean squares, F = MSB/MSW on (k-1, N-k) df, and effect size.",
+              "excluded": false
+            },
+            {
+              "id": "m5-one-assump",
+              "title": "Assumptions and how to check them (extra)",
+              "summary": "Independence, normality, equal variances; residual checks, Levene and Bartlett; what to do when they fail.",
+              "excluded": false
+            },
+            {
+              "id": "m5-one-post",
+              "title": "After a significant F: comparing individual means (extra)",
+              "summary": "Fisher's least significant difference, Bonferroni and Tukey's HSD; the multiple-comparisons problem.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m5-two",
+          "title": "Two-way ANOVA and the Randomised Block Design",
+          "summary": "Removing a known source of nuisance variation, or studying two factors and their interaction.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m5-two-rbd",
+              "title": "Randomised block design: layout and model",
+              "summary": "Group similar units into blocks; randomise treatments within each block; y = mu + tau_i + beta_j + error.",
+              "excluded": false
+            },
+            {
+              "id": "m5-two-rbdan",
+              "title": "ANOVA for the randomised block design",
+              "summary": "SST = SSTr + SSBl + SSE, df (t-1, b-1, (t-1)(b-1)), testing treatments (and blocks).",
+              "excluded": false
+            },
+            {
+              "id": "m5-two-eff",
+              "title": "Efficiency of blocking: RBD versus CRD (extra)",
+              "summary": "What the same data would have said without blocking; relative efficiency.",
+              "excluded": false
+            },
+            {
+              "id": "m5-two-fact",
+              "title": "Two-way ANOVA with replication and interaction",
+              "summary": "Two factors crossed, replicated cells, main effects, interaction and its plot.",
+              "excluded": false
+            }
+          ]
+        },
+        {
+          "id": "m5-lsd",
+          "title": "Latin Square Design",
+          "summary": "Blocking in two directions at once with the fewest runs.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m5-lsd-layout",
+              "title": "Layout and model of the Latin square",
+              "summary": "t x t square, each treatment once in every row and column; y = mu + row + column + treatment + error.",
+              "excluded": false
+            },
+            {
+              "id": "m5-lsd-lan",
+              "title": "ANOVA for the Latin square and choosing among designs",
+              "summary": "df (t-1, t-1, t-1, (t-1)(t-2)); gain over RBD; limits; summary of CRD, RBD and LSD.",
+              "excluded": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "key": "m6",
+      "title": "Contemporary Issues",
+      "short": "Contemporary",
+      "hours": 2,
+      "color": "#5b6770",
+      "built": false,
+      "scope": "Not built yet",
+      "syllabus": "Contemporary issues (no topics listed in the syllabus).",
+      "topics": []
+    }
+  ]
+}

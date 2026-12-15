@@ -1,0 +1,1140 @@
+{
+ "questions": [
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-princ",
+   "bloom": "Remember",
+   "question": "Which of the three principles of experimental design is the one that removes bias, by assigning treatments to units through a chance mechanism?",
+   "options": [
+    "Replication",
+    "Blocking (local control)",
+    "Randomisation",
+    "Factorial crossing"
+   ],
+   "answer": 2,
+   "explanation": "Randomisation uses chance to spread hidden advantages of units equally over treatments; replication measures error and blocking shrinks it.",
+   "source": "1.1 Principles: randomisation removes bias, replication measures error, blocking shrinks error"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-princ",
+   "bloom": "Understand",
+   "question": "Why can an experiment with only one plot per fertiliser not separate a real fertiliser difference from noise?",
+   "options": [
+    "With one plot per treatment there is no within-group spread, so plot-to-plot noise cannot be measured",
+    "Randomisation is impossible when each treatment is used only once",
+    "The grand mean cannot be computed from four plots",
+    "Blocking is compulsory whenever there is one plot per treatment"
+   ],
+   "answer": 0,
+   "explanation": "Replication gives a within-group spread, which is the measure of noise; without it the F denominator has no information.",
+   "source": "1.1 Replication: one plot per fertiliser cannot distinguish real difference from plot-to-plot noise"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-princ",
+   "bloom": "Analyze",
+   "question": "An experimenter, unconsciously, puts the best-looking fertiliser on the sunniest plots and the poorest on the shadiest. What is the central problem with the resulting data?",
+   "options": [
+    "The within-group variance becomes zero, so F is undefined",
+    "Too few replicates, which random assignment would have fixed by adding plots",
+    "Fertiliser effect and sun effect are tangled together, and no analysis can separate them",
+    "The data now violate the normality assumption only"
+   ],
+   "answer": 2,
+   "explanation": "Without random assignment the treatment is confounded with a hidden advantage; a random shuffle makes such advantages land on any treatment equally.",
+   "source": "1.1 Randomisation: best fertiliser on the sunniest plots tangles fertiliser and sun effects"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-princ",
+   "bloom": "Evaluate",
+   "question": "A researcher measures the yield of the same single plot five times and says the fertiliser has been 'replicated five times'. Which judgement is correct?",
+   "options": [
+    "This is repeated measurement, which only captures instrument noise; true replicates are separate experimental units",
+    "It is valid replication, because five measurements give five degrees of freedom for error",
+    "It is valid, since replication means any repeated recording of the response",
+    "It is invalid only because the plot was not randomised to a block"
+   ],
+   "answer": 0,
+   "explanation": "Replicates must be separate units to which the treatment is applied independently; measuring one plot repeatedly does not estimate plot-to-plot variation.",
+   "source": "1.1 Misconception: replication means measuring the same plot five times"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-princ",
+   "bloom": "Evaluate",
+   "question": "A team says: 'Our fertiliser trial put the best fertiliser on the sunniest plots, but we used 2000 plots, so the bias no longer matters.' Evaluate this claim.",
+   "options": [
+    "It is right: with a large enough sample, bias averages out",
+    "It is right, because replication removes bias",
+    "It is wrong: more plots with the same bias just give a more precise wrong answer",
+    "It is wrong only because 2000 plots exceed what a completely randomised design allows"
+   ],
+   "answer": 2,
+   "explanation": "Sample size reduces random error but not systematic bias; only randomisation protects against it.",
+   "source": "1.1 Misconception: a large sample cures a badly designed experiment"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-princ",
+   "bloom": "Apply",
+   "question": "Part of the noise in a trial comes from known soil strips running across the field. Which design principle should be applied, and how?",
+   "options": [
+    "Blocking: group plots by strip and compare treatments inside each strip",
+    "Randomisation: shuffle the labels over all plots and ignore the strips",
+    "Replication: measure each plot several times",
+    "Randomisation of strips: give each strip only one fertiliser"
+   ],
+   "answer": 0,
+   "explanation": "Blocking (local control) removes a known source of variation by comparing treatments within blocks.",
+   "source": "1.1 Blocking: if part of the noise comes from soil strips, compare treatments inside each strip"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-crd",
+   "bloom": "Remember",
+   "question": "In the one-way model y_ij = μ + τ_i + ε_ij, what does the treatment effect τ_i represent?",
+   "options": [
+    "The sample mean of treatment i",
+    "The error variance within treatment i",
+    "The difference μ_i − μ between the true mean of treatment i and the overall mean",
+    "The difference between treatment i's mean and the grand mean of the sample, ȳ_i − ȳ"
+   ],
+   "answer": 2,
+   "explanation": "τ_i = μ_i − μ is a population quantity (so Σ n_i τ_i = 0); ȳ_i − ȳ̄ is only its sample estimate.",
+   "source": "1.2 Definition of the one-way model: τ_i = μ_i − μ, Σ n_i τ_i = 0"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-crd",
+   "bloom": "Apply",
+   "question": "Six treatments are compared by running every pairwise t-test at level 0.05 (m = 15 pairs). Using the independence approximation, what is the chance of at least one false alarm when all means are truly equal?",
+   "options": [
+    "About 0.05",
+    "About 0.46",
+    "About 0.75",
+    "About 0.54"
+   ],
+   "answer": 3,
+   "explanation": "1 − 0.95^15 ≈ 0.537. The value 0.46 is 0.95^15 (the chance of no false alarm), and 0.75 is the slip 15 × 0.05.",
+   "source": "1.2 Familywise error: k = 6 (m = 15) gives 0.537"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-crd",
+   "bloom": "Understand",
+   "question": "In one-way ANOVA with k treatments, what does the alternative hypothesis H1 state?",
+   "options": [
+    "Every treatment mean differs from every other",
+    "Exactly one treatment mean differs from the rest",
+    "At least one treatment mean differs from the others",
+    "The treatment variances are not all equal"
+   ],
+   "answer": 2,
+   "explanation": "H1 only says the means are not all equal; one odd group is enough, and it does not say which one.",
+   "source": "1.2 Misconception: H1 does not say all means differ, only that at least one does"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-crd",
+   "bloom": "Analyze",
+   "question": "A simulation with 4 groups, all means equal, and six t-tests each at 0.05 gave at least one false alarm in 20.1% of runs, whereas 1 − 0.95^6 = 26.5%. Why is the simulated figure lower?",
+   "options": [
+    "The t-tests were run at a level below 0.05",
+    "The simulation used equal means, so no false alarms can be counted",
+    "The formula should have used 0.95^4 because there are 4 groups",
+    "The six tests are not independent because they share groups, so the independence formula is only an approximation"
+   ],
+   "answer": 3,
+   "explanation": "Pairwise tests share observations, so the formula overstates the inflation; the error is still clearly inflated compared with the single F-test's 4.99%.",
+   "source": "1.2 Simulation: 20.1% for six t-tests vs independence value 26%, F-test 4.99%"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-crd",
+   "bloom": "Evaluate",
+   "question": "A colleague compares 4 fertilisers with six pairwise t-tests, each at 0.05, and says the overall false-alarm risk is still 5%. Evaluate.",
+   "options": [
+    "Correct: each test is at 0.05, so the overall level is 0.05",
+    "Correct, provided the t-tests use the pooled variance",
+    "Incorrect: the risk of at least one false alarm is inflated (about 20% in the notes' simulation), unlike a single F-test at 5%",
+    "Incorrect: the overall risk drops below 5% because there are six tests"
+   ],
+   "answer": 2,
+   "explanation": "Running several tests raises the familywise error; one F-test answers 'any difference at all?' with the stated 5% error.",
+   "source": "1.2 Why not pairwise t-tests: simulated 20.1% vs F-test 4.99%"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-crd",
+   "bloom": "Create",
+   "question": "You must compare 4 fertilisers on 20 plots that are alike apart from chance, with equal numbers per fertiliser. Which plan fits best?",
+   "options": [
+    "Put each fertiliser on one contiguous strip of 5 plots and compare the strips",
+    "Make five blocks of four plots and give each block all four fertilisers in random order",
+    "Shuffle the labels and deal 5 plots to each fertiliser at random (completely randomised design), then run one one-way ANOVA",
+    "Run six pairwise t-tests and report the smallest p-value"
+   ],
+   "answer": 2,
+   "explanation": "Uniform units call for the simplest fair design, a CRD; blocks are only worthwhile when a known source of variation exists.",
+   "source": "1.2 CRD: shuffle the labels and deal them out for plots that are alike; one-way F-test"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-ss",
+   "bloom": "Remember",
+   "question": "In one-way ANOVA with k groups and N observations in total, how many degrees of freedom does the within-groups (error) sum of squares SSW have?",
+   "options": [
+    "k − 1",
+    "N − 1",
+    "N − k",
+    "N − k + 1"
+   ],
+   "answer": 2,
+   "explanation": "SSB has k − 1, SSW has N − k, and SST has N − 1 degrees of freedom.",
+   "source": "1.3 Degrees of freedom: k−1, N−k, N−1"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-ss",
+   "bloom": "Apply",
+   "question": "In a one-way ANOVA, SSB = 89.2 and SSW = 72.0 with k = 4 groups and N = 20 observations. What is F?",
+   "options": [
+    "6.61",
+    "1.24",
+    "0.23",
+    "6.19"
+   ],
+   "answer": 0,
+   "explanation": "MSB = 89.2/3 = 29.73 and MSW = 72.0/16 = 4.5, so F = 6.61. The value 1.24 forgets the df, 0.23 swaps them and 6.19 uses the wrong df.",
+   "source": "1.3 Worked example: SSB 89.2, SSW 72.0, F = 6.607"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-ss",
+   "bloom": "Apply",
+   "question": "Four group means are 21.4, 24.8, 23.4 and 27.2 (5 plots each) with grand mean 24.2. What is the between-groups sum of squares SSB?",
+   "options": [
+    "17.84",
+    "71.36",
+    "446.0",
+    "89.2"
+   ],
+   "answer": 3,
+   "explanation": "SSB = 5[(−2.8)² + 0.6² + (−0.8)² + 3.0²] = 5 × 17.84 = 89.2. Omitting the factor n gives 17.84.",
+   "source": "1.3 Worked example: SSB = 5(17.84) = 89.2"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-ss",
+   "bloom": "Understand",
+   "question": "Why is F expected to be about 1 when all treatment effects are zero?",
+   "options": [
+    "Because MSB always equals MSW by the partition SST = SSB + SSW",
+    "Because F is defined as a ratio of two sums of squares that are each fixed",
+    "Because MSW estimates σ² only when H0 is false",
+    "Because then both MSB and MSW estimate σ²; the extra term Σ n_i τ_i²/(k−1) in E[MSB] vanishes"
+   ],
+   "answer": 3,
+   "explanation": "MSW estimates σ² always; MSB estimates σ² plus a positive amount when real differences exist, pushing F up.",
+   "source": "1.3 E[MSB] = σ² + Σ n_i τ_i²/(k−1); F ≈ 1 under H0"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-ss",
+   "bloom": "Evaluate",
+   "question": "A researcher obtains F very close to 0 in a one-way ANOVA and argues that this is strong evidence that the groups differ. Evaluate.",
+   "options": [
+    "Right: a small F means the within-group variation is small, so groups differ",
+    "Right, because F near 0 lies in the rejection region of a two-tailed test",
+    "Wrong, because F can never be below 1",
+    "Wrong: the F-test is one-tailed, and a very small F only means the groups look unusually alike"
+   ],
+   "answer": 3,
+   "explanation": "Reject H0 only for large F; a near-zero F is not evidence of a treatment effect.",
+   "source": "1.3 Misconception: the F-test is one-tailed, a very small F is not evidence of anything"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-ss",
+   "bloom": "Analyze",
+   "question": "The 20 yields have SST = 161.2. When the same 20 numbers were dealt to groups at random (one shuffle), SSB came out as 52.0 and F as 2.54. What was SSW for that shuffle?",
+   "options": [
+    "52.0",
+    "109.2",
+    "89.2",
+    "72.0"
+   ],
+   "answer": 1,
+   "explanation": "SST is fixed, so SSW = 161.2 − 52.0 = 109.2; check: (52/3)/(109.2/16) = 2.54. The 72.0 belongs to the real grouping.",
+   "source": "1.3 Figure 1.5: total 161.2 fixed; real data SSB 89.2, shuffled data SSB 52.0, F = 2.54"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-assump",
+   "bloom": "Remember",
+   "question": "Which set lists the three assumptions behind the one-way ANOVA F-test?",
+   "options": [
+    "Equal group sizes, equal group means, normal response overall",
+    "Independent errors, equal group means, and a significant Levene test",
+    "Independent errors, normally distributed errors within groups, equal variances across groups",
+    "Normal pooled response, equal sample sizes, equal variances"
+   ],
+   "answer": 2,
+   "explanation": "Independence, normality of errors within groups, and homogeneity of variance; all are checked on the residuals e_ij = y_ij − ȳ_i.",
+   "source": "1.4 Assumptions: independence, normality of errors, equal variances"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-assump",
+   "bloom": "Understand",
+   "question": "Why should normality be checked on the residuals rather than on the pooled response y?",
+   "options": [
+    "The pooled y mixes different group means and can look non-normal even when the model holds",
+    "Residuals always have a smaller variance than y",
+    "The pooled y has only N − k degrees of freedom",
+    "Normality is not required of y but is required of the group means"
+   ],
+   "answer": 0,
+   "explanation": "Residuals remove each group's own mean, so a mixture of group means does not distort the check.",
+   "source": "1.4 Misconception: test normality of y overall; check the residuals instead"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-assump",
+   "bloom": "Apply",
+   "question": "A residual-versus-fitted plot for a one-way ANOVA shows a clear fan: the spread grows with the fitted value. Which response is appropriate?",
+   "options": [
+    "Carry on with the ordinary F-test, since a fan only affects normality",
+    "Transform y (for example log or square root), or use Welch's ANOVA or the Kruskal-Wallis test",
+    "Drop the group with the largest spread and rerun",
+    "Replace the F-test by Bartlett's test, which is robust to this problem"
+   ],
+   "answer": 1,
+   "explanation": "A funnel shape signals unequal variances; the stated remedies are a transformation, Welch's ANOVA or the rank test.",
+   "source": "1.4 Table: equal variances fail -> transform y, Welch's ANOVA or Kruskal-Wallis"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-assump",
+   "bloom": "Evaluate",
+   "question": "With only 5 plots per group, Levene's test gives p = 0.962 for the fertiliser data. A student says this proves the variances are equal. Evaluate.",
+   "options": [
+    "Proven: a p-value above 0.05 confirms the null hypothesis of equal variances",
+    "Not proven: with small groups Levene's test has low power, so inspect the plots and the ratio of largest to smallest variance too",
+    "Proven, because Levene's test is more powerful than Bartlett's",
+    "Not proven, because Levene's test can only be used with unequal group sizes"
+   ],
+   "answer": 1,
+   "explanation": "A non-significant result only means no difference was detected; the group variances 4.3, 3.7, 4.3, 5.7 are, in fact, similar.",
+   "source": "1.4 Worked example: Levene p = 0.962, variances 4.3, 3.7, 4.3, 5.7; misconception on proving equal variances"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-assump",
+   "bloom": "Analyze",
+   "question": "For the fertiliser data the F-test gives p = 0.0041 while Kruskal-Wallis gives H = 10.33 with p = 0.016. What is the best reading?",
+   "options": [
+    "Both reject, but the rank test gives up some power when normality actually holds, so its p is larger",
+    "The two tests contradict each other, so neither can be trusted",
+    "Kruskal-Wallis is always the more powerful test",
+    "The larger p shows the equal-variance assumption failed"
+   ],
+   "answer": 0,
+   "explanation": "Replacing values by ranks loses a little information; the conclusion is unchanged.",
+   "source": "1.4 Rank-based alternative: Kruskal-Wallis H = 10.33, p = 0.016, versus F-test p = 0.0041"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-assump",
+   "bloom": "Understand",
+   "question": "Which statement correctly contrasts Bartlett's and Levene's tests for equal variances?",
+   "options": [
+    "Levene's is more powerful but sensitive to non-normality, whereas Bartlett's is robust",
+    "Both are equally robust; they differ only in using the mean or the median",
+    "Bartlett's is more powerful but sensitive to non-normality, whereas Levene's (absolute deviations from the centre) is robust",
+    "Bartlett's tests normality and Levene's tests independence"
+   ],
+   "answer": 2,
+   "explanation": "The notes state Levene's as robust and Bartlett's as more powerful but sensitive to non-normality.",
+   "source": "1.4 Table: Levene robust; Bartlett more powerful but sensitive to non-normality"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-post",
+   "bloom": "Remember",
+   "question": "Which post-hoc yardstick is the most liberal, finding the most differences, with familywise error above 5% when k ≥ 3?",
+   "options": [
+    "Tukey's honestly significant difference",
+    "Bonferroni",
+    "A planned contrast",
+    "Fisher's least significant difference"
+   ],
+   "answer": 3,
+   "explanation": "Fisher's LSD uses the ordinary two-sample t critical value for every pair with no protection for multiplicity.",
+   "source": "1.5 Why these differ: Fisher's LSD most liberal"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-post",
+   "bloom": "Apply",
+   "question": "For the fertiliser data MSW = 4.5 (16 df), n = 5 per group, and t(0.025,16) = 2.120. What is Fisher's least significant difference?",
+   "options": [
+    "About 1.34",
+    "About 3.84",
+    "About 4.04",
+    "About 2.84"
+   ],
+   "answer": 3,
+   "explanation": "√(2 × 4.5/5) = 1.3416 and 2.120 × 1.3416 = 2.84. The value 1.34 is the standard error alone; 3.84 and 4.04 are the Tukey and Bonferroni yardsticks.",
+   "source": "1.5 Worked example: √(2×4.5/5)=1.3416, LSD = 2.844"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-post",
+   "bloom": "Apply",
+   "question": "Differences between means: B−A 3.4, C−A 2.0, D−A 5.8, C−B 1.4, D−B 2.4, D−C 3.8. Using Tukey's minimum significant difference of 3.838, which pairs are significant?",
+   "options": [
+    "D−A and D−C",
+    "Only D−A",
+    "B−A, D−A and D−C",
+    "None of the pairs"
+   ],
+   "answer": 1,
+   "explanation": "Only 5.8 exceeds 3.838; D−C = 3.8 falls just short (Tukey p = 0.053). Fisher's yardstick 2.844 would flag B−A, D−A and D−C.",
+   "source": "1.5 Worked example: Tukey HSD 3.838; only A-D significant"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-post",
+   "bloom": "Analyze",
+   "question": "D−C = 3.8 is flagged by Fisher's LSD (2.844) but not by Tukey (p = 0.053) or Bonferroni (4.036). What is the sensible conclusion?",
+   "options": [
+    "The means of D and C are proven equal",
+    "Tukey must be wrong because Fisher found a difference",
+    "The F-test must have been non-significant",
+    "It is a near miss under the cautious methods; the 0.05 line is a convention, not a cliff, and Fisher's method ignores multiplicity"
+   ],
+   "answer": 3,
+   "explanation": "Non-significant pairs are merely not shown to differ; Fisher's LSD treats the pair as if it were the only comparison.",
+   "source": "1.5 Reading the table: D-C near miss, Tukey p = 0.053"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-post",
+   "bloom": "Evaluate",
+   "question": "After seeing that D and A have the farthest-apart means, a researcher runs one t-test on that pair and presents it as a 'planned contrast' needing no multiplicity correction. Evaluate.",
+   "options": [
+    "Valid: a single t-test on one pair never needs correction",
+    "Invalid: choosing the comparison after seeing the data makes it a post-hoc test; a planned contrast must be chosen beforehand",
+    "Valid, as long as the overall F was significant",
+    "Invalid only because planned contrasts must involve all four means"
+   ],
+   "answer": 1,
+   "explanation": "The multiplicity penalty is avoided only when the comparison was fixed before looking at the data.",
+   "source": "1.5 Misconception: picking the comparison after seeing which means are far apart"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-post",
+   "bloom": "Understand",
+   "question": "What does the Bonferroni procedure do with m pairwise comparisons at overall level α?",
+   "options": [
+    "Tests each pair at level α and then multiplies the means by m",
+    "Tests each pair at level α/m, so the familywise error is at most α",
+    "Uses the studentised range distribution",
+    "Uses the ordinary t critical value but pools only the two groups compared"
+   ],
+   "answer": 1,
+   "explanation": "Bonferroni uses t(α/(2m)) as critical value; the studentised range belongs to Tukey.",
+   "source": "1.5 Three yardsticks: Bonferroni uses level α/m for each of the m pairs"
+  },
+  {
+   "module": 5,
+   "topic": "m5-one",
+   "subtopic": "m5-one-post",
+   "bloom": "Create",
+   "question": "Before the experiment you want to ask whether fertiliser D beats the average of A, B and C, using no multiplicity penalty. Which construction is correct?",
+   "options": [
+    "A single contrast with weights −1/3, −1/3, −1/3 and +1 on A, B, C, D",
+    "Six pairwise Fisher tests, keeping the smallest p-value",
+    "A Tukey test of D against A only",
+    "Weights +1, +1, +1 and −3 applied after seeing which means are largest"
+   ],
+   "answer": 0,
+   "explanation": "The planned contrast gives estimate 27.2 − 23.2 = 4.0 with SE 1.095, t = 3.65 on 16 df, p = 0.0022.",
+   "source": "1.5 Planned contrast: weights −1/3 ×3 and +1, estimate 4.0, SE 1.095, t = 3.65"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbd",
+   "bloom": "Remember",
+   "question": "Which model describes a randomised block design with t treatments and b blocks, one observation per cell?",
+   "options": [
+    "y_ij = μ + τ_i + ε_ij",
+    "y_ij = μ + τ_i + β_j + (τβ)_ij + ε_ij",
+    "y_ij = μ + τ_i + β_j + ε_ij",
+    "y_ij = μ + ρ_i + γ_j + τ_k + ε_ijk"
+   ],
+   "answer": 2,
+   "explanation": "The RBD model is additive with a treatment effect and a block effect; the last option is the Latin square model.",
+   "source": "2.1 Definition of the RBD model"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbd",
+   "bloom": "Understand",
+   "question": "Why is the interaction between treatment and block not included in the RBD model?",
+   "options": [
+    "The model is additive, and with one observation per cell an interaction could not be separated from the error anyway",
+    "Interaction is impossible because blocks are random",
+    "Interaction is already contained in the treatment effect",
+    "Blocks are only a nuisance factor, so any interaction is automatically zero"
+   ],
+   "answer": 0,
+   "explanation": "The effect of a treatment is assumed the same in every block.",
+   "source": "2.1 The model is additive; interaction cannot be separated from error with one observation per cell"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbd",
+   "bloom": "Apply",
+   "question": "A feeding trial has five litters of four animals each and four diets A–D. Which allocation follows the RBD?",
+   "options": [
+    "Randomly assign each of the 20 animals to a diet, ignoring litters",
+    "Give each litter a single diet, five litters in total",
+    "Within each litter, give the four diets to the four animals in random order, so each litter receives every diet once",
+    "Give the first litter diet A twice and the others one diet each"
+   ],
+   "answer": 2,
+   "explanation": "Randomisation is done separately inside each block; every block receives every treatment exactly once.",
+   "source": "2.1 Intuition: five litters of four animals, all four diets per litter in random order"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbd",
+   "bloom": "Analyze",
+   "question": "A student says: 'In an RBD we should also randomise which blocks get which treatment.' What is wrong with this?",
+   "options": [
+    "Every block receives every treatment, so only the order within a block is randomised",
+    "Blocks must be randomised to treatments but never to units",
+    "Randomisation is unnecessary in an RBD",
+    "Block effects must be randomised because they are treatment effects"
+   ],
+   "answer": 0,
+   "explanation": "Blocks are a nuisance factor, not a treatment; randomisation is done within blocks only.",
+   "source": "2.1 Misconceptions: blocks are not treatments; randomise within blocks only"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbd",
+   "bloom": "Evaluate",
+   "question": "Which blocking choice is sound for the diet trial?",
+   "options": [
+    "Blocking on final body weight, since it is strongly related to the response",
+    "Blocking on litter, since animals in a litter are alike before any diet is given",
+    "Blocking on the diet received, since diet is the factor of interest",
+    "Blocking on the order in which results were recorded after the trial"
+   ],
+   "answer": 1,
+   "explanation": "Units within a block must be alike before treatment; blocking on something affected by treatment is a design error.",
+   "source": "2.1 Why block: blocking on something affected by treatment is a design error"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbd",
+   "bloom": "Understand",
+   "question": "When is a randomised block design the appropriate choice?",
+   "options": [
+    "When there are very many units available",
+    "When the units are not alike in a known way, such as soil strips, days or batches",
+    "When there are exactly two treatments",
+    "When the units are all alike"
+   ],
+   "answer": 1,
+   "explanation": "RBD is for known heterogeneity of units, not for large experiments.",
+   "source": "2.1 Misconception: RBD is not for when we have lots of units, but when units are not alike in a known way"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbdan",
+   "bloom": "Remember",
+   "question": "In an RBD with t treatments and b blocks, what are the error degrees of freedom?",
+   "options": [
+    "tb − 1",
+    "(t − 1) + (b − 1)",
+    "t(b − 1)",
+    "(t − 1)(b − 1)"
+   ],
+   "answer": 3,
+   "explanation": "Total tb − 1 minus treatments t − 1 and blocks b − 1 leaves (t − 1)(b − 1).",
+   "source": "2.2 Degrees of freedom: t−1, b−1, (t−1)(b−1), tb−1"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbdan",
+   "bloom": "Apply",
+   "question": "In the weight-gain RBD (4 diets, 5 litters), SST = 478.2, SSTr = 144.6 and SSBl = 307.7. What is SSE?",
+   "options": [
+    "25.9",
+    "170.5",
+    "333.6",
+    "452.3"
+   ],
+   "answer": 0,
+   "explanation": "SSE = SST − SSTr − SSBl = 25.9. Leaving out SSBl gives 333.6 and leaving out SSTr gives 170.5.",
+   "source": "2.2 Worked example: SSE = 478.2 − 144.6 − 307.7 = 25.9"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbdan",
+   "bloom": "Apply",
+   "question": "In the same RBD, SSTr = 144.6 (3 df) and SSE = 25.9 (12 df). What is the treatment F?",
+   "options": [
+    "5.58",
+    "22.33",
+    "35.64",
+    "7.45"
+   ],
+   "answer": 1,
+   "explanation": "MSTr = 48.2 and MSE = 2.158, so F = 22.33. The value 35.64 is the block F; 5.58 forgets to divide by df.",
+   "source": "2.2 ANOVA table: MSTr 48.200, MSE 2.158, F = 22.33"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbdan",
+   "bloom": "Analyze",
+   "question": "In the weight-gain RBD (t = 4, b = 5), which degrees of freedom apply to the F-test for blocks?",
+   "options": [
+    "(3, 12)",
+    "(4, 19)",
+    "(5, 12)",
+    "(4, 12)"
+   ],
+   "answer": 3,
+   "explanation": "F_block ~ F with b − 1 = 4 and (t − 1)(b − 1) = 12 df; (3, 12) is for treatments.",
+   "source": "2.2 Tests: F_block ~ F(b−1,(t−1)(b−1)); critical F(0.05;4,12) = 3.259"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbdan",
+   "bloom": "Evaluate",
+   "question": "A colleague says: 'The layout already took care of litters, so I will analyse the weight gains as a one-way ANOVA on diet.' Evaluate, using F = 2.31 (p = 0.115) for that analysis versus F = 22.3 when blocks are removed.",
+   "options": [
+    "Wrong: the analysis must remove the block sum of squares, or the error stays inflated and the diet effect is missed",
+    "Right: randomisation within blocks makes the block term unnecessary",
+    "Right: both analyses give the same F because the treatment SS is identical",
+    "Wrong: blocks should be analysed as a second treatment with its own randomisation"
+   ],
+   "answer": 0,
+   "explanation": "Ignoring blocks leaves litter variation in the error; the treatment SS is the same but MSE is much larger.",
+   "source": "2.2 Misconception: ignore the blocks in the analysis; F = 2.31 without blocks"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbdan",
+   "bloom": "Understand",
+   "question": "For t = 2 treatments, what is the relation between the RBD F-test for treatments and a familiar test?",
+   "options": [
+    "F equals the independent two-sample t-statistic, not squared",
+    "The F equals the square of the paired t-statistic, so RBD is the many-treatment version of the paired t-test",
+    "F equals the paired t-statistic, not squared",
+    "There is no relation, since an RBD needs at least three treatments"
+   ],
+   "answer": 1,
+   "explanation": "The notes verified 9.529 both ways for two treatments.",
+   "source": "2.2 Independent check: for t = 2 the RBD F equals the square of the paired t (9.529)"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-rbdan",
+   "bloom": "Apply",
+   "question": "In the weight-gain RBD, MSE = 2.158 with 12 df and b = 5 blocks, so the standard error of a difference of two treatment means is 0.929. With t(0.025,12) = 2.179, how many of the six pairwise differences (A−B 3.6, A−C 3.6, A−D 7.6, B−C 0, B−D 4.0, C−D 4.0) exceed Fisher's least significant difference?",
+   "options": [
+    "Five",
+    "Six",
+    "Four",
+    "Three"
+   ],
+   "answer": 0,
+   "explanation": "LSD = 2.179 × 0.929 ≈ 2.02; only B−C = 0 fails to exceed it.",
+   "source": "2.2 Pairwise comparisons: LSD = 2.179 × 0.929 = 2.02"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-eff",
+   "bloom": "Remember",
+   "question": "The relative efficiency RE of an RBD over a CRD is estimated as σ̂²_CRD/MSE. What does an RE above 1 mean?",
+   "options": [
+    "A CRD would have needed about RE times as many units for the same precision",
+    "The RBD needs RE times as many units as the CRD",
+    "The block F-test is significant at 5%",
+    "The treatments differ significantly"
+   ],
+   "answer": 0,
+   "explanation": "RE compares the error variance the CRD would have had with the RBD's MSE.",
+   "source": "2.3 Relative efficiency: RE above 1 means the CRD would have needed about RE times as many units"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-eff",
+   "bloom": "Apply",
+   "question": "Using σ̂²_CRD = [(b−1)MSBl + b(t−1)MSE]/(bt−1), with b = 5, t = 4, MSBl = 76.925 and MSE = 2.158, what is RE = σ̂²_CRD/MSE?",
+   "options": [
+    "About 17.9",
+    "About 9.7",
+    "About 8.3",
+    "About 0.12"
+   ],
+   "answer": 2,
+   "explanation": "σ̂²_CRD = (4 × 76.925 + 15 × 2.158)/19 = 17.90, so RE = 17.90/2.158 = 8.29; 17.9 is σ̂²_CRD itself.",
+   "source": "2.3 Worked example: σ̂²_CRD = 17.90, RE = 8.29"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-eff",
+   "bloom": "Analyze",
+   "question": "The same 20 weight gains analysed as a CRD (blocks ignored) give MSW = 20.85, F = 2.31, p = 0.115, but the RBD gives F = 22.3. What explains the change?",
+   "options": [
+    "The blocking analysis increases the treatment sum of squares",
+    "The total and treatment sums of squares are the same, but the block variation moves out of the error",
+    "The CRD analysis uses fewer observations",
+    "The RBD changes the data by subtracting block means from the response"
+   ],
+   "answer": 1,
+   "explanation": "SSE falls from 333.6 (16 df, MSW 20.85) to 25.9 (12 df, MSE 2.158).",
+   "source": "2.3 Figure 2.3 and check: CRD MSW 20.85, F = 2.31, p = 0.115"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-eff",
+   "bloom": "Evaluate",
+   "question": "A student states: 'Blocking is always better than a CRD, whatever the blocks explain.' Evaluate.",
+   "options": [
+    "True: removing a block term can only reduce the error mean square",
+    "True: blocking always increases power because MSE falls",
+    "False: blocking never changes the error degrees of freedom",
+    "False: if blocks explain little, RE is near 1 and b − 1 error degrees of freedom are lost for nothing"
+   ],
+   "answer": 3,
+   "explanation": "Blocking costs b − 1 error df; it pays only when the blocking variable truly explains response.",
+   "source": "2.3 Misconception: blocking is always better"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-eff",
+   "bloom": "Understand",
+   "question": "A simulation (block sd 6, error sd 1.2, 5 blocks) rejected H0 in 100% of runs analysed as an RBD but only 24.0% analysed as a CRD. What does this illustrate?",
+   "options": [
+    "The CRD has a larger Type I error",
+    "The RBD analysis uses more observations",
+    "Blocking changes the true treatment effects",
+    "The same data can have very different power depending on whether the block variation is removed from the error"
+   ],
+   "answer": 3,
+   "explanation": "The block variance inflates the CRD error and hides real treatment effects (0, 3, 5, 8).",
+   "source": "2.3 Power check: 100% as RBD vs 24.0% as CRD"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-eff",
+   "bloom": "Evaluate",
+   "question": "A researcher quotes RE = 8.29 from the weight-gain trial as 'the efficiency of blocking by litter in any feeding experiment'. Evaluate.",
+   "options": [
+    "Justified: RE is a fixed property of the design type",
+    "Not justified: RE is estimated from this experiment's data and varies from experiment to experiment",
+    "Justified, since RE depends only on t and b",
+    "Not justified, because RE can never exceed 1"
+   ],
+   "answer": 1,
+   "explanation": "RE is data-dependent, not a general property of an experiment.",
+   "source": "2.3 Misconception: RE is not a property of the experiment in general"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-fact",
+   "bloom": "Apply",
+   "question": "A two-way experiment has 2 fertilisers, 3 water levels and 3 replicate plots in each of the 6 combinations. What are the error degrees of freedom?",
+   "options": [
+    "17",
+    "12",
+    "6",
+    "2"
+   ],
+   "answer": 1,
+   "explanation": "ab(r−1) = 2 × 3 × 2 = 12. The total is abr − 1 = 17.",
+   "source": "2.4 Partition: error df ab(r−1); worked example 2 × 3 × 3 with error df 12"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-fact",
+   "bloom": "Understand",
+   "question": "On an interaction plot of cell means (one line per level of A across levels of B), what do parallel lines indicate?",
+   "options": [
+    "A significant main effect of B only",
+    "No interaction: the gap between the levels of A is the same at every level of B",
+    "That the factors are correlated",
+    "That the replicates are identical"
+   ],
+   "answer": 1,
+   "explanation": "Non-parallel lines signal an interaction, in which case main effects alone are misleading.",
+   "source": "2.4 How to read the interaction plot"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-fact",
+   "bloom": "Analyze",
+   "question": "In the fertiliser × water data, the gain of F2 over F1 is 2.0 at low water, 4.67 at medium and 13.0 at high water, while the average gain is about 6.6. What is the right interpretation?",
+   "options": [
+    "F2 beats F1 by a constant 6.6 at every water level",
+    "There is no interaction because F2 is always better",
+    "The fertiliser effect depends on water, so quoting 'F2 beats F1 by 6.6' hides the real picture",
+    "The main effect of fertiliser is zero because gains differ"
+   ],
+   "answer": 2,
+   "explanation": "A significant interaction (F = 17.78) means effects must be described cell by cell.",
+   "source": "2.4 Worked example: simple effects 2.0, 4.67, 13.0; average 6.6 would hide this"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-fact",
+   "bloom": "Evaluate",
+   "question": "In the 2 × 3 replicated experiment, the A × B interaction (F = 17.78, p = 0.00026) and both main effects are significant. How should the results be reported?",
+   "options": [
+    "Report the main effects first and mention the interaction only as a footnote",
+    "Drop the interaction since the main effects are significant",
+    "Interpret the interaction first; the main-effect tests describe averages that hide the real picture",
+    "Report only the factor with the larger F"
+   ],
+   "answer": 2,
+   "explanation": "When an interaction is significant it is interpreted first.",
+   "source": "2.4 Misconception: report main effects first; significant interaction is interpreted first"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-fact",
+   "bloom": "Understand",
+   "question": "Why is it impossible to test for interaction with one observation per cell?",
+   "options": [
+    "Interaction and error cannot be separated without replication",
+    "Main effects would then be zero",
+    "The interaction would have more degrees of freedom than the total",
+    "Replication changes the model from additive to non-additive"
+   ],
+   "answer": 0,
+   "explanation": "That is why the RBD assumes no interaction; the test needs r replicates per cell.",
+   "source": "2.4 Misconception: one observation per cell cannot test interaction"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-fact",
+   "bloom": "Apply",
+   "question": "In the fertiliser × water data SSE = 33.33 (12 df) and SSAB = 98.78 (2 df). If the interaction were ignored and pooled into the error, what would MSE be?",
+   "options": [
+    "About 9.44",
+    "About 2.78",
+    "About 7.52",
+    "About 49.4"
+   ],
+   "answer": 0,
+   "explanation": "(33.33 + 98.78)/(12 + 2) = 9.44, which is far above 2.78 and understates the main effects.",
+   "source": "2.4 Independent check (3): pooling interaction into error gives MSE 9.44"
+  },
+  {
+   "module": 5,
+   "topic": "m5-two",
+   "subtopic": "m5-two-fact",
+   "bloom": "Analyze",
+   "question": "In the fertiliser × water experiment, which is the correct reading of F = 17.78 for A × B (p = 0.00026)?",
+   "options": [
+    "Fertiliser and water are correlated in the design",
+    "The interaction is zero because its sum of squares is smaller than that of water",
+    "The interaction cannot be tested because r = 3",
+    "The effect of fertiliser differs across water levels; the interaction is clearly above the noise"
+   ],
+   "answer": 3,
+   "explanation": "Interaction means the effects combine non-additively, not that the factors are correlated.",
+   "source": "2.4 Table: A × B SS 98.78, df 2, F = 17.78; misconception on correlation"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-layout",
+   "bloom": "Remember",
+   "question": "What defines a Latin square design with t treatments?",
+   "options": [
+    "A t × t grid in which each letter appears once in each row only",
+    "A t × t grid with each letter randomly placed t times",
+    "A t × t grid in which each treatment letter appears exactly once in each row and once in each column",
+    "A t × (t−1) grid with each treatment once per column"
+   ],
+   "answer": 2,
+   "explanation": "Both rows and columns must contain each letter once.",
+   "source": "3.1 Definition of a Latin square"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-layout",
+   "bloom": "Apply",
+   "question": "A full factorial of three factors with 4 levels each needs 64 runs. How many runs does a 4 × 4 Latin square use, and what fraction of the full factorial is that?",
+   "options": [
+    "16 runs, one in sixteen",
+    "16 runs, one in four",
+    "12 runs, three in sixteen",
+    "8 runs, one in eight"
+   ],
+   "answer": 1,
+   "explanation": "t² = 16 units, and 16/64 = 1/4.",
+   "source": "3.1 Why this is a good trade: 4³ = 64 runs vs 16 runs, a fraction of one in four"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-layout",
+   "bloom": "Understand",
+   "question": "Why must every treatment appear once in every row and every column?",
+   "options": [
+    "So that rows and columns can be tested for interaction",
+    "So that neither the row effect nor the column effect favours any treatment",
+    "So that the number of units equals t³",
+    "So that the error has t − 1 degrees of freedom"
+   ],
+   "answer": 1,
+   "explanation": "Balance of each pair of factors lets the three main effects be estimated separately.",
+   "source": "3.1 Intuition: slope along rows, shade along columns"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-layout",
+   "bloom": "Evaluate",
+   "question": "Someone proposes a 3 × 3 layout with rows ABC, BCA, ABC for treatments A, B, C. Evaluate it.",
+   "options": [
+    "It is a Latin square because every row contains A, B and C once",
+    "It is a Latin square because it has 3 rows and 3 columns",
+    "It is not a Latin square because rows may not contain all the letters",
+    "It is not a Latin square: letters repeat within the first and third columns (A and B appear twice)"
+   ],
+   "answer": 3,
+   "explanation": "Both rows and columns must contain each letter once; the first column is A, B, A.",
+   "source": "3.1 Misconception: any grid with no repeated letter in rows is a Latin square"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-layout",
+   "bloom": "Analyze",
+   "question": "A study has 4 treatments but only 3 levels of one blocking factor. Why can a Latin square not be used?",
+   "options": [
+    "Rows, columns and treatments must all have the same number t of levels",
+    "Latin squares need at least 5 treatments",
+    "Latin squares require t³ units",
+    "The interaction would not be estimable"
+   ],
+   "answer": 0,
+   "explanation": "A Latin square needs a t × t layout.",
+   "source": "3.1 Misconception: 4 treatments and 3 rows is not possible"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-layout",
+   "bloom": "Create",
+   "question": "A field slopes north–south and is shaded east–west, and 5 fertilisers are to be compared. Which construction fits?",
+   "options": [
+    "A 5 × 5 grid with letters arranged in alphabetical order in every row",
+    "Five blocks of five, randomising the blocks to treatments",
+    "A 5 × 5 Latin square on 25 plots (rows by slope, columns by shade), then randomly permute rows, columns and letters",
+    "A 5 × 4 grid with each fertiliser once per column"
+   ],
+   "answer": 2,
+   "explanation": "Start with a Latin square and randomly permute rows, columns and the assignment of letters.",
+   "source": "3.1 Randomisation: permute rows, columns, letter assignment; two sources need a Latin square"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-layout",
+   "bloom": "Remember",
+   "question": "How many different 4 × 4 Latin squares exist, as stated for the randomisation step?",
+   "options": [
+    "24",
+    "256",
+    "64",
+    "576"
+   ],
+   "answer": 3,
+   "explanation": "The count was checked by brute-force enumeration.",
+   "source": "3.1 Randomisation: for t = 4 there are 576 different Latin squares"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-lan",
+   "bloom": "Remember",
+   "question": "In a Latin square with t treatments, what are the error degrees of freedom?",
+   "options": [
+    "(t − 1)(t − 2)",
+    "(t − 1)²",
+    "t² − 1",
+    "(t − 1)(t + 1)"
+   ],
+   "answer": 0,
+   "explanation": "t² − 1 total minus 3(t − 1) for rows, columns and treatments gives (t − 1)(t − 2).",
+   "source": "3.2 Where the degrees of freedom go"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-lan",
+   "bloom": "Apply",
+   "question": "A Latin square is used with t = 5 treatments. How many error degrees of freedom does it have?",
+   "options": [
+    "16",
+    "20",
+    "8",
+    "12"
+   ],
+   "answer": 3,
+   "explanation": "(5 − 1)(5 − 2) = 12. The total is 24 df.",
+   "source": "3.2 df (t−1)(t−2); t = 3 gives 2 and t = 4 gives 6"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-lan",
+   "bloom": "Apply",
+   "question": "In the 4 × 4 Latin square, SSTr = 182.25 and SSE = 7.50 (6 error df). What is the treatment F?",
+   "options": [
+    "48.6",
+    "24.3",
+    "8.1",
+    "16.2"
+   ],
+   "answer": 0,
+   "explanation": "MSTr = 182.25/3 = 60.75; MSE = 7.50/6 = 1.25; F = 48.6.",
+   "source": "3.2 Worked example: F = 48.60 on (3, 6) df"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-lan",
+   "bloom": "Analyze",
+   "question": "The same 16 numbers analysed four ways give: CRD F = 1.79 (p = 0.203), RBD with columns as blocks F = 1.59, RBD with rows as blocks F = 7.78 (p = 0.0072), Latin square F = 48.60. Which conclusion do these results support?",
+   "options": [
+    "Columns were the more important blocking factor",
+    "Rows were the more important blocking factor, and the CRD would have missed the treatment effect",
+    "Blocking makes no difference to the treatment test",
+    "The CRD is the most powerful analysis because it has the most error df"
+   ],
+   "answer": 1,
+   "explanation": "Blocking on rows alone already rescues significance; adding columns shrinks the error further.",
+   "source": "3.2 Worked example: what if we had ignored one or both blocking factors?"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-lan",
+   "bloom": "Evaluate",
+   "question": "A student says: 'Adding more blocking factors is always better.' Evaluate, using the Latin square example.",
+   "options": [
+    "True: every extra blocking factor reduces the error mean square",
+    "True, because error df do not change when factors are added",
+    "False: each blocking factor costs error df and is worth it only if it explains variation, and here the columns explain much less than the rows",
+    "False: blocking factors can never help once treatments are randomised"
+   ],
+   "answer": 2,
+   "explanation": "In the example MSCol = 20.9 against MSRow = 112.4.",
+   "source": "3.2 Misconception: more blocking is always better; compare 20.9 with 112.4"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-lan",
+   "bloom": "Apply",
+   "question": "In the 4 × 4 Latin square MSE = 1.25, and an RBD that blocked on rows alone has MSE = 7.81. What is the efficiency of the Latin square relative to that RBD?",
+   "options": [
+    "About 0.16",
+    "About 1.9",
+    "About 33",
+    "About 6.2"
+   ],
+   "answer": 3,
+   "explanation": "MSE_RBD/MSE_LS = 7.81/1.25 = 6.24.",
+   "source": "3.2 Efficiency of the Latin square relative to an RBD with rows as blocks: 6.24"
+  },
+  {
+   "module": 5,
+   "topic": "m5-lsd",
+   "subtopic": "m5-lsd-lan",
+   "bloom": "Apply",
+   "question": "Which design is recommended when the units are alike?",
+   "options": [
+    "Randomised block design",
+    "Completely randomised design",
+    "Latin square design",
+    "Two-way ANOVA with interaction only"
+   ],
+   "answer": 1,
+   "explanation": "CRD suits alike units; RBD one known source of variation; Latin square two.",
+   "source": "3.2 Choosing among CRD, RBD and Latin square: use-when row"
+  }
+ ]
+}

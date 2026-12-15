@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Module 1 - Probability and Random Variables - {{ course.code }}{% endblock %}
+{% block body %}
+{% macro mnav() %}
+<div class="modnav">
+  <span>{% if prev_n %}<a class="btn ghost" href="{{ url_for('module', n=prev_n) }}">&larr; Module {{ prev_n }}</a>{% else %}<a class="btn ghost" href="{{ url_for('index') }}">&larr; Dashboard</a>{% endif %}</span>
+  <span><a class="btn ghost" href="{{ url_for('index') }}">Dashboard</a>{% if has_quiz %} <a class="btn ghost" href="{{ url_for('quiz_setup', module=m.n) }}">Quiz</a>{% endif %}</span>
+  <span>{% if next_n %}<a class="btn ghost" href="{{ url_for('module', n=next_n) }}">Module {{ next_n }} &rarr;</a>{% else %}<span class="stat">Later modules: not built yet</span>{% endif %}</span>
+</div>
+{% endmacro %}
+<header class="hero" style="background:linear-gradient(120deg,#17324f,{{ m.color }} 60%,#4a9a8a)"><div class="in">
+  <h1>Module {{ m.n }} &middot; {{ m.title }}</h1>
+  <p>{{ m.hours }} lecture hours &middot; {{ course.code }} {{ course.title }}. Notes written from the syllabus topics (no lecture notes were supplied), with an original diagram or worked example for every subtopic.</p>
+  <div class="chips"><span class="chip">Intuition &rarr; definition &rarr; why &rarr; worked example &rarr; misconception</span><span class="chip">All numbers checked by code</span></div>
+</div></header>
+<div class="wrap notes">
+  {{ mnav() }}
+  <div class="howto"><b>Legend.</b> Grey boxes are <b>definitions</b>; blue boxes explain <b>why</b> a result is true; green boxes are <b>worked examples</b> (each ends with an independent check); orange boxes name a <b>misconception</b>; purple boxes are <b>try-it</b> exercises with answers. A tag "extra" marks material that is not named in the syllabus but is needed to follow what is.</div>
+  <nav class="toc" aria-label="Contents">
+    {% for t in m.topics %}<a class="l2" href="#{{ t.id }}">{{ loop.index }}. {{ t.title }}</a>
+      {% for s in t.subtopics %}<a class="l3" href="#{{ s.id }}">{{ loop.index0 + 1 }}. {{ s.title.split(' (extra')[0] }}</a>{% endfor %}{% endfor %}
+    <a class="l2" href="#m1-selftest">Self-test checklist</a>
+  </nav>
+  {% include 'm1/s1_probability.html' %}
+  {% include 'm1/s2_rv.html' %}
+  {% include 'm1/s3_joint.html' %}
+  {% include 'm1/s4_ev.html' %}
+  {% include 'm1/s5_fn.html' %}
+  {% include 'm1/s6_selftest.html' %}
+  {{ mnav() }}
+</div>
+{% endblock %}

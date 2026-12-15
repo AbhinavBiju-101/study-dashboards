@@ -1,0 +1,1911 @@
+{
+ "veg": {
+  "native": [
+   {
+    "kana": "やさい",
+    "romaji": "yasai",
+    "en": "vegetable (general word)"
+   },
+   {
+    "kana": "にんじん",
+    "romaji": "ninjin",
+    "en": "carrot"
+   },
+   {
+    "kana": "じゃがいも",
+    "romaji": "jagaimo",
+    "en": "potato"
+   },
+   {
+    "kana": "たまねぎ",
+    "romaji": "tamanegi",
+    "en": "onion"
+   },
+   {
+    "kana": "きゅうり",
+    "romaji": "kyūri",
+    "en": "cucumber"
+   },
+   {
+    "kana": "なす",
+    "romaji": "nasu",
+    "en": "eggplant (aubergine)"
+   },
+   {
+    "kana": "ほうれんそう",
+    "romaji": "hōrensō",
+    "en": "spinach"
+   },
+   {
+    "kana": "だいこん",
+    "romaji": "daikon",
+    "en": "daikon (white radish)"
+   },
+   {
+    "kana": "ねぎ",
+    "romaji": "negi",
+    "en": "green onion; leek"
+   },
+   {
+    "kana": "かぼちゃ",
+    "romaji": "kabocha",
+    "en": "pumpkin; squash"
+   },
+   {
+    "kana": "きのこ",
+    "romaji": "kinoko",
+    "en": "mushroom"
+   },
+   {
+    "kana": "とうもろこし",
+    "romaji": "tōmorokoshi",
+    "en": "corn"
+   },
+   {
+    "kana": "にんにく",
+    "romaji": "ninniku",
+    "en": "garlic"
+   },
+   {
+    "kana": "しょうが",
+    "romaji": "shōga",
+    "en": "ginger"
+   },
+   {
+    "kana": "さつまいも",
+    "romaji": "satsumaimo",
+    "en": "sweet potato"
+   },
+   {
+    "kana": "とうがらし",
+    "romaji": "tōgarashi",
+    "en": "chili pepper"
+   }
+  ],
+  "loan": [
+   {
+    "kana": "トマト",
+    "romaji": "tomato",
+    "en": "tomato"
+   },
+   {
+    "kana": "キャベツ",
+    "romaji": "kyabetsu",
+    "en": "cabbage"
+   },
+   {
+    "kana": "レタス",
+    "romaji": "retasu",
+    "en": "lettuce"
+   },
+   {
+    "kana": "ピーマン",
+    "romaji": "pīman",
+    "en": "green pepper"
+   },
+   {
+    "kana": "ブロッコリー",
+    "romaji": "burokkorī",
+    "en": "broccoli"
+   },
+   {
+    "kana": "オクラ",
+    "romaji": "okura",
+    "en": "okra"
+   },
+   {
+    "kana": "カリフラワー",
+    "romaji": "karifurawā",
+    "en": "cauliflower"
+   }
+  ]
+ },
+ "fruit": {
+  "native": [
+   {
+    "kana": "くだもの",
+    "romaji": "kudamono",
+    "en": "fruit (general word)"
+   },
+   {
+    "kana": "りんご",
+    "romaji": "ringo",
+    "en": "apple"
+   },
+   {
+    "kana": "みかん",
+    "romaji": "mikan",
+    "en": "mandarin orange"
+   },
+   {
+    "kana": "ぶどう",
+    "romaji": "budō",
+    "en": "grapes"
+   },
+   {
+    "kana": "いちご",
+    "romaji": "ichigo",
+    "en": "strawberry"
+   },
+   {
+    "kana": "もも",
+    "romaji": "momo",
+    "en": "peach"
+   },
+   {
+    "kana": "なし",
+    "romaji": "nashi",
+    "en": "Japanese pear"
+   },
+   {
+    "kana": "すいか",
+    "romaji": "suika",
+    "en": "watermelon"
+   },
+   {
+    "kana": "さくらんぼ",
+    "romaji": "sakuranbo",
+    "en": "cherry"
+   },
+   {
+    "kana": "かき",
+    "romaji": "kaki",
+    "en": "persimmon"
+   },
+   {
+    "kana": "ざくろ",
+    "romaji": "zakuro",
+    "en": "pomegranate"
+   }
+  ],
+  "loan": [
+   {
+    "kana": "オレンジ",
+    "romaji": "orenji",
+    "en": "orange"
+   },
+   {
+    "kana": "バナナ",
+    "romaji": "banana",
+    "en": "banana"
+   },
+   {
+    "kana": "メロン",
+    "romaji": "meron",
+    "en": "melon"
+   },
+   {
+    "kana": "レモン",
+    "romaji": "remon",
+    "en": "lemon"
+   },
+   {
+    "kana": "パイナップル",
+    "romaji": "painappuru",
+    "en": "pineapple"
+   },
+   {
+    "kana": "マンゴー",
+    "romaji": "mangō",
+    "en": "mango"
+   },
+   {
+    "kana": "キウイ",
+    "romaji": "kiui",
+    "en": "kiwi fruit"
+   },
+   {
+    "kana": "パパイヤ",
+    "romaji": "papaiya",
+    "en": "papaya"
+   }
+  ]
+ },
+ "food_sentences": [
+  {
+   "label": "Like",
+   "kana": "わたしは りんごが すきです。",
+   "romaji": "Watashi wa ringo ga suki desu.",
+   "en": "I like apples."
+  },
+  {
+   "label": "Love",
+   "kana": "わたしは いちごが だいすきです。",
+   "romaji": "Watashi wa ichigo ga daisuki desu.",
+   "en": "I love strawberries."
+  },
+  {
+   "label": "Dislike",
+   "kana": "わたしは ピーマンが すきじゃ ありません。",
+   "romaji": "Watashi wa pīman ga suki ja arimasen.",
+   "en": "I don’t like green peppers."
+  },
+  {
+   "label": "Question",
+   "kana": "バナナが すきですか。",
+   "romaji": "Banana ga suki desu ka.",
+   "en": "Do you like bananas?"
+  },
+  {
+   "label": "Yes",
+   "kana": "はい、すきです。",
+   "romaji": "Hai, suki desu.",
+   "en": "Yes, I like them."
+  },
+  {
+   "label": "No",
+   "kana": "いいえ、すきじゃ ありません。",
+   "romaji": "Iie, suki ja arimasen.",
+   "en": "No, I don’t like them."
+  },
+  {
+   "label": "And (と)",
+   "kana": "トマトと きゅうりが すきです。",
+   "romaji": "Tomato to kyūri ga suki desu.",
+   "en": "I like tomatoes and cucumbers."
+  },
+  {
+   "label": "Also (も)",
+   "kana": "わたしも トマトが すきです。",
+   "romaji": "Watashi mo tomato ga suki desu.",
+   "en": "I like tomatoes too."
+  }
+ ],
+ "head": [
+  {
+   "kana": "あたま",
+   "romaji": "atama",
+   "en": "head"
+  },
+  {
+   "kana": "かみ",
+   "romaji": "kami",
+   "en": "hair"
+  },
+  {
+   "kana": "かお",
+   "romaji": "kao",
+   "en": "face"
+  },
+  {
+   "kana": "ひたい",
+   "romaji": "hitai",
+   "en": "forehead"
+  },
+  {
+   "kana": "まゆげ",
+   "romaji": "mayuge",
+   "en": "eyebrow"
+  },
+  {
+   "kana": "め",
+   "romaji": "me",
+   "en": "eye"
+  },
+  {
+   "kana": "みみ",
+   "romaji": "mimi",
+   "en": "ear"
+  },
+  {
+   "kana": "はな",
+   "romaji": "hana",
+   "en": "nose"
+  },
+  {
+   "kana": "ほお",
+   "romaji": "hō",
+   "en": "cheek"
+  },
+  {
+   "kana": "くち",
+   "romaji": "kuchi",
+   "en": "mouth"
+  },
+  {
+   "kana": "くちびる",
+   "romaji": "kuchibiru",
+   "en": "lips"
+  },
+  {
+   "kana": "は",
+   "romaji": "ha",
+   "en": "tooth"
+  },
+  {
+   "kana": "した",
+   "romaji": "shita",
+   "en": "tongue"
+  },
+  {
+   "kana": "あご",
+   "romaji": "ago",
+   "en": "chin; jaw"
+  },
+  {
+   "kana": "のど",
+   "romaji": "nodo",
+   "en": "throat"
+  },
+  {
+   "kana": "くび",
+   "romaji": "kubi",
+   "en": "neck"
+  }
+ ],
+ "trunk": [
+  {
+   "kana": "からだ",
+   "romaji": "karada",
+   "en": "body"
+  },
+  {
+   "kana": "かた",
+   "romaji": "kata",
+   "en": "shoulder"
+  },
+  {
+   "kana": "むね",
+   "romaji": "mune",
+   "en": "chest"
+  },
+  {
+   "kana": "おなか",
+   "romaji": "onaka",
+   "en": "stomach; belly"
+  },
+  {
+   "kana": "せなか",
+   "romaji": "senaka",
+   "en": "back"
+  },
+  {
+   "kana": "こし",
+   "romaji": "koshi",
+   "en": "waist; lower back"
+  },
+  {
+   "kana": "うで",
+   "romaji": "ude",
+   "en": "arm"
+  },
+  {
+   "kana": "ひじ",
+   "romaji": "hiji",
+   "en": "elbow"
+  },
+  {
+   "kana": "て",
+   "romaji": "te",
+   "en": "hand"
+  },
+  {
+   "kana": "ゆび",
+   "romaji": "yubi",
+   "en": "finger"
+  },
+  {
+   "kana": "つめ",
+   "romaji": "tsume",
+   "en": "nail"
+  },
+  {
+   "kana": "あし",
+   "romaji": "ashi",
+   "en": "leg; foot"
+  },
+  {
+   "kana": "ひざ",
+   "romaji": "hiza",
+   "en": "knee"
+  }
+ ],
+ "health_words": [
+  {
+   "kana": "いたい",
+   "romaji": "itai",
+   "en": "painful; it hurts"
+  },
+  {
+   "kana": "ねつ",
+   "romaji": "netsu",
+   "en": "fever"
+  },
+  {
+   "kana": "かぜ",
+   "romaji": "kaze",
+   "en": "a cold"
+  },
+  {
+   "kana": "くすり",
+   "romaji": "kusuri",
+   "en": "medicine"
+  },
+  {
+   "kana": "びょういん",
+   "romaji": "byōin",
+   "en": "hospital"
+  },
+  {
+   "kana": "いしゃ",
+   "romaji": "isha",
+   "en": "doctor"
+  },
+  {
+   "kana": "だいじょうぶ",
+   "romaji": "daijōbu",
+   "en": "all right; OK"
+  }
+ ],
+ "health_sentences": [
+  {
+   "kana": "あたまが いたいです。",
+   "romaji": "atama ga itai desu.",
+   "en": "I have a headache."
+  },
+  {
+   "kana": "おなかが いたいです。",
+   "romaji": "onaka ga itai desu.",
+   "en": "I have a stomachache."
+  },
+  {
+   "kana": "はが いたいです。",
+   "romaji": "ha ga itai desu.",
+   "en": "I have a toothache."
+  },
+  {
+   "kana": "のどが いたいです。",
+   "romaji": "nodo ga itai desu.",
+   "en": "I have a sore throat."
+  },
+  {
+   "kana": "めが いたいです。",
+   "romaji": "me ga itai desu.",
+   "en": "My eyes hurt."
+  },
+  {
+   "kana": "せなかが いたいです。",
+   "romaji": "senaka ga itai desu.",
+   "en": "My back hurts."
+  },
+  {
+   "kana": "あしが いたいです。",
+   "romaji": "ashi ga itai desu.",
+   "en": "My leg (foot) hurts."
+  },
+  {
+   "kana": "ねつが あります。",
+   "romaji": "netsu ga arimasu.",
+   "en": "I have a fever."
+  },
+  {
+   "kana": "かぜを ひきました。",
+   "romaji": "kaze o hikimashita.",
+   "en": "I caught a cold."
+  },
+  {
+   "kana": "だいじょうぶですか。",
+   "romaji": "daijōbu desu ka.",
+   "en": "Are you all right?"
+  },
+  {
+   "kana": "おだいじに。",
+   "romaji": "odaijini.",
+   "en": "Take care (get well soon)."
+  }
+ ],
+ "family": [
+  {
+   "en": "family",
+   "own": "かぞく",
+   "own_r": "kazoku",
+   "other": "ごかぞく",
+   "other_r": "gokazoku"
+  },
+  {
+   "en": "parents",
+   "own": "りょうしん",
+   "own_r": "ryōshin",
+   "other": "ごりょうしん",
+   "other_r": "goryōshin"
+  },
+  {
+   "en": "father",
+   "own": "ちち",
+   "own_r": "chichi",
+   "other": "おとうさん",
+   "other_r": "otōsan"
+  },
+  {
+   "en": "mother",
+   "own": "はは",
+   "own_r": "haha",
+   "other": "おかあさん",
+   "other_r": "okāsan"
+  },
+  {
+   "en": "older brother",
+   "own": "あに",
+   "own_r": "ani",
+   "other": "おにいさん",
+   "other_r": "oniisan"
+  },
+  {
+   "en": "older sister",
+   "own": "あね",
+   "own_r": "ane",
+   "other": "おねえさん",
+   "other_r": "oneesan"
+  },
+  {
+   "en": "younger brother",
+   "own": "おとうと",
+   "own_r": "otōto",
+   "other": "おとうとさん",
+   "other_r": "otōtosan"
+  },
+  {
+   "en": "younger sister",
+   "own": "いもうと",
+   "own_r": "imōto",
+   "other": "いもうとさん",
+   "other_r": "imōtosan"
+  },
+  {
+   "en": "siblings",
+   "own": "きょうだい",
+   "own_r": "kyōdai",
+   "other": "ごきょうだい",
+   "other_r": "gokyōdai"
+  },
+  {
+   "en": "grandfather",
+   "own": "そふ",
+   "own_r": "sofu",
+   "other": "おじいさん",
+   "other_r": "ojiisan"
+  },
+  {
+   "en": "grandmother",
+   "own": "そぼ",
+   "own_r": "sobo",
+   "other": "おばあさん",
+   "other_r": "obāsan"
+  },
+  {
+   "en": "uncle",
+   "own": "おじ",
+   "own_r": "oji",
+   "other": "おじさん",
+   "other_r": "ojisan"
+  },
+  {
+   "en": "aunt",
+   "own": "おば",
+   "own_r": "oba",
+   "other": "おばさん",
+   "other_r": "obasan"
+  },
+  {
+   "en": "child",
+   "own": "こども",
+   "own_r": "kodomo",
+   "other": "おこさん",
+   "other_r": "okosan"
+  },
+  {
+   "en": "son",
+   "own": "むすこ",
+   "own_r": "musuko",
+   "other": "むすこさん",
+   "other_r": "musukosan"
+  },
+  {
+   "en": "daughter",
+   "own": "むすめ",
+   "own_r": "musume",
+   "other": "むすめさん",
+   "other_r": "musumesan"
+  },
+  {
+   "en": "cousin",
+   "own": "いとこ",
+   "own_r": "itoko",
+   "other": "いとこ",
+   "other_r": "itoko"
+  }
+ ],
+ "address_home": [
+  {
+   "en": "father",
+   "kana": "おとうさん",
+   "romaji": "otōsan"
+  },
+  {
+   "en": "mother",
+   "kana": "おかあさん",
+   "romaji": "okāsan"
+  },
+  {
+   "en": "older brother",
+   "kana": "おにいさん",
+   "romaji": "oniisan"
+  },
+  {
+   "en": "older sister",
+   "kana": "おねえさん",
+   "romaji": "oneesan"
+  },
+  {
+   "en": "grandfather",
+   "kana": "おじいさん",
+   "romaji": "ojiisan"
+  },
+  {
+   "en": "grandmother",
+   "kana": "おばあさん",
+   "romaji": "obāsan"
+  }
+ ],
+ "family_sentences": [
+  {
+   "label": "Size",
+   "kana": "かぞくは よにんです。",
+   "romaji": "Kazoku wa yonin desu.",
+   "en": "There are four people in my family."
+  },
+  {
+   "label": "List",
+   "kana": "ちちと ははと いもうとと わたしです。",
+   "romaji": "Chichi to haha to imōto to watashi desu.",
+   "en": "My father, mother, younger sister and I."
+  },
+  {
+   "label": "Job",
+   "kana": "ちちは せんせいです。",
+   "romaji": "Chichi wa sensei desu.",
+   "en": "My father is a teacher."
+  },
+  {
+   "label": "Job",
+   "kana": "ははは かいしゃいんです。",
+   "romaji": "Haha wa kaishain desu.",
+   "en": "My mother is a company employee."
+  },
+  {
+   "label": "Study",
+   "kana": "あには だいがくせいです。",
+   "romaji": "Ani wa daigakusei desu.",
+   "en": "My older brother is a university student."
+  },
+  {
+   "label": "Age",
+   "kana": "いもうとは じゅうごさいです。",
+   "romaji": "Imōto wa jūgo-sai desu.",
+   "en": "My younger sister is fifteen."
+  },
+  {
+   "label": "Other’s family",
+   "kana": "おとうさんは おげんきですか。",
+   "romaji": "Otōsan wa ogenki desu ka.",
+   "en": "Is your father well?"
+  },
+  {
+   "label": "Preview of います",
+   "kana": "いもうとが ひとり います。",
+   "romaji": "Imōto ga hitori imasu.",
+   "en": "I have one younger sister."
+  }
+ ],
+ "family_dialogue": [
+  {
+   "who": "A",
+   "kana": "ごかぞくは なんにんですか。",
+   "romaji": "Gokazoku wa nannin desu ka.",
+   "en": "How many people are in your family?"
+  },
+  {
+   "who": "B",
+   "kana": "よにんです。ちちと ははと いもうとと わたしです。",
+   "romaji": "Yonin desu. Chichi to haha to imōto to watashi desu.",
+   "en": "Four. My father, mother, younger sister and I."
+  },
+  {
+   "who": "A",
+   "kana": "いもうとさんは おいくつですか。",
+   "romaji": "Imōtosan wa oikutsu desu ka.",
+   "en": "How old is your younger sister?"
+  },
+  {
+   "who": "B",
+   "kana": "じゅうごさいです。",
+   "romaji": "Jūgo-sai desu.",
+   "en": "She is fifteen."
+  },
+  {
+   "who": "A",
+   "kana": "おとうさんは せんせいですか。",
+   "romaji": "Otōsan wa sensei desu ka.",
+   "en": "Is your father a teacher?"
+  },
+  {
+   "who": "B",
+   "kana": "いいえ、ちちは かいしゃいんです。",
+   "romaji": "Iie, chichi wa kaishain desu.",
+   "en": "No, my father is a company employee."
+  }
+ ],
+ "people": [
+  {
+   "n": 1,
+   "kanji": "一人",
+   "kana": "ひとり",
+   "romaji": "hitori",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 2,
+   "kanji": "二人",
+   "kana": "ふたり",
+   "romaji": "futari",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 3,
+   "kanji": "三人",
+   "kana": "さんにん",
+   "romaji": "sannin",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 4,
+   "kanji": "四人",
+   "kana": "よにん",
+   "romaji": "yonin",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 5,
+   "kanji": "五人",
+   "kana": "ごにん",
+   "romaji": "gonin",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 6,
+   "kanji": "六人",
+   "kana": "ろくにん",
+   "romaji": "rokunin",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 7,
+   "kanji": "七人",
+   "kana": "ななにん",
+   "romaji": "nananin",
+   "alt": "しちにん",
+   "alt_romaji": "shichinin"
+  },
+  {
+   "n": 8,
+   "kanji": "八人",
+   "kana": "はちにん",
+   "romaji": "hachinin",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 9,
+   "kanji": "九人",
+   "kana": "きゅうにん",
+   "romaji": "kyūnin",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 10,
+   "kanji": "十人",
+   "kana": "じゅうにん",
+   "romaji": "jūnin",
+   "alt": "",
+   "alt_romaji": ""
+  }
+ ],
+ "kanji2": [
+  {
+   "k": "父",
+   "strokes": 4,
+   "on": "フ",
+   "kun": "ちち",
+   "en": "father",
+   "words": [
+    {
+     "w": "父",
+     "kana": "ちち",
+     "romaji": "chichi",
+     "en": "my father"
+    },
+    {
+     "w": "お父さん",
+     "kana": "おとうさん",
+     "romaji": "otōsan",
+     "en": "father (yours / address)"
+    }
+   ]
+  },
+  {
+   "k": "母",
+   "strokes": 5,
+   "on": "ボ",
+   "kun": "はは",
+   "en": "mother",
+   "words": [
+    {
+     "w": "母",
+     "kana": "はは",
+     "romaji": "haha",
+     "en": "my mother"
+    },
+    {
+     "w": "お母さん",
+     "kana": "おかあさん",
+     "romaji": "okāsan",
+     "en": "mother (yours / address)"
+    }
+   ]
+  },
+  {
+   "k": "兄",
+   "strokes": 5,
+   "on": "ケイ・キョウ",
+   "kun": "あに",
+   "en": "older brother",
+   "words": [
+    {
+     "w": "兄",
+     "kana": "あに",
+     "romaji": "ani",
+     "en": "my older brother"
+    },
+    {
+     "w": "兄弟",
+     "kana": "きょうだい",
+     "romaji": "kyōdai",
+     "en": "siblings"
+    }
+   ]
+  },
+  {
+   "k": "姉",
+   "strokes": 8,
+   "on": "シ",
+   "kun": "あね",
+   "en": "older sister",
+   "words": [
+    {
+     "w": "姉",
+     "kana": "あね",
+     "romaji": "ane",
+     "en": "my older sister"
+    },
+    {
+     "w": "お姉さん",
+     "kana": "おねえさん",
+     "romaji": "oneesan",
+     "en": "older sister (yours / address)"
+    }
+   ]
+  },
+  {
+   "k": "弟",
+   "strokes": 7,
+   "on": "ダイ・テイ・デ",
+   "kun": "おとうと",
+   "en": "younger brother",
+   "words": [
+    {
+     "w": "弟",
+     "kana": "おとうと",
+     "romaji": "otōto",
+     "en": "my younger brother"
+    }
+   ]
+  },
+  {
+   "k": "妹",
+   "strokes": 8,
+   "on": "マイ",
+   "kun": "いもうと",
+   "en": "younger sister",
+   "words": [
+    {
+     "w": "妹",
+     "kana": "いもうと",
+     "romaji": "imōto",
+     "en": "my younger sister"
+    },
+    {
+     "w": "姉妹",
+     "kana": "しまい",
+     "romaji": "shimai",
+     "en": "sisters"
+    }
+   ]
+  },
+  {
+   "k": "子",
+   "strokes": 3,
+   "on": "シ・ス",
+   "kun": "こ",
+   "en": "child",
+   "words": [
+    {
+     "w": "子ども",
+     "kana": "こども",
+     "romaji": "kodomo",
+     "en": "child"
+    }
+   ]
+  },
+  {
+   "k": "家",
+   "strokes": 10,
+   "on": "カ・ケ",
+   "kun": "いえ・うち",
+   "en": "house; home",
+   "words": [
+    {
+     "w": "家",
+     "kana": "いえ",
+     "romaji": "ie",
+     "en": "house"
+    },
+    {
+     "w": "家族",
+     "kana": "かぞく",
+     "romaji": "kazoku",
+     "en": "family"
+    }
+   ]
+  },
+  {
+   "k": "目",
+   "strokes": 5,
+   "on": "モク・ボク",
+   "kun": "め",
+   "en": "eye",
+   "words": [
+    {
+     "w": "目",
+     "kana": "め",
+     "romaji": "me",
+     "en": "eye"
+    }
+   ]
+  },
+  {
+   "k": "耳",
+   "strokes": 6,
+   "on": "ジ",
+   "kun": "みみ",
+   "en": "ear",
+   "words": [
+    {
+     "w": "耳",
+     "kana": "みみ",
+     "romaji": "mimi",
+     "en": "ear"
+    }
+   ]
+  },
+  {
+   "k": "手",
+   "strokes": 4,
+   "on": "シュ",
+   "kun": "て",
+   "en": "hand",
+   "words": [
+    {
+     "w": "手",
+     "kana": "て",
+     "romaji": "te",
+     "en": "hand"
+    },
+    {
+     "w": "手紙",
+     "kana": "てがみ",
+     "romaji": "tegami",
+     "en": "letter"
+    }
+   ]
+  },
+  {
+   "k": "足",
+   "strokes": 7,
+   "on": "ソク",
+   "kun": "あし",
+   "en": "foot; leg",
+   "words": [
+    {
+     "w": "足",
+     "kana": "あし",
+     "romaji": "ashi",
+     "en": "foot; leg"
+    }
+   ]
+  }
+ ],
+ "homes": [
+  {
+   "kana": "いえ",
+   "romaji": "ie",
+   "en": "house (the building)"
+  },
+  {
+   "kana": "うち",
+   "romaji": "uchi",
+   "en": "home; my house"
+  },
+  {
+   "kana": "アパート",
+   "romaji": "apāto",
+   "en": "apartment (low-rise, rented)"
+  },
+  {
+   "kana": "マンション",
+   "romaji": "manshon",
+   "en": "apartment; condominium"
+  },
+  {
+   "kana": "りょう",
+   "romaji": "ryō",
+   "en": "dormitory"
+  },
+  {
+   "kana": "ホームステイ",
+   "romaji": "hōmusutei",
+   "en": "homestay"
+  },
+  {
+   "kana": "ワンルーム",
+   "romaji": "wanrūmu",
+   "en": "studio apartment (one room)"
+  }
+ ],
+ "rooms": [
+  {
+   "kana": "へや",
+   "romaji": "heya",
+   "en": "room"
+  },
+  {
+   "kana": "げんかん",
+   "romaji": "genkan",
+   "en": "entrance hall"
+  },
+  {
+   "kana": "リビング",
+   "romaji": "ribingu",
+   "en": "living room"
+  },
+  {
+   "kana": "キッチン",
+   "romaji": "kitchin",
+   "en": "kitchen"
+  },
+  {
+   "kana": "だいどころ",
+   "romaji": "daidokoro",
+   "en": "kitchen (older word)"
+  },
+  {
+   "kana": "しんしつ",
+   "romaji": "shinshitsu",
+   "en": "bedroom"
+  },
+  {
+   "kana": "わしつ",
+   "romaji": "washitsu",
+   "en": "Japanese-style room (tatami)"
+  },
+  {
+   "kana": "ようしつ",
+   "romaji": "yōshitsu",
+   "en": "Western-style room"
+  },
+  {
+   "kana": "トイレ",
+   "romaji": "toire",
+   "en": "toilet"
+  },
+  {
+   "kana": "おふろ",
+   "romaji": "ofuro",
+   "en": "bath; bathroom"
+  },
+  {
+   "kana": "にわ",
+   "romaji": "niwa",
+   "en": "garden; yard"
+  },
+  {
+   "kana": "ベランダ",
+   "romaji": "beranda",
+   "en": "balcony"
+  },
+  {
+   "kana": "かいだん",
+   "romaji": "kaidan",
+   "en": "stairs"
+  },
+  {
+   "kana": "まど",
+   "romaji": "mado",
+   "en": "window"
+  },
+  {
+   "kana": "ドア",
+   "romaji": "doa",
+   "en": "door"
+  },
+  {
+   "kana": "おしいれ",
+   "romaji": "oshiire",
+   "en": "closet (for futons)"
+  }
+ ],
+ "things": [
+  {
+   "kana": "つくえ",
+   "romaji": "tsukue",
+   "en": "desk"
+  },
+  {
+   "kana": "いす",
+   "romaji": "isu",
+   "en": "chair"
+  },
+  {
+   "kana": "テーブル",
+   "romaji": "tēburu",
+   "en": "table"
+  },
+  {
+   "kana": "ソファ",
+   "romaji": "sofa",
+   "en": "sofa"
+  },
+  {
+   "kana": "ベッド",
+   "romaji": "beddo",
+   "en": "bed"
+  },
+  {
+   "kana": "ふとん",
+   "romaji": "futon",
+   "en": "futon (bedding)"
+  },
+  {
+   "kana": "たな",
+   "romaji": "tana",
+   "en": "shelf"
+  },
+  {
+   "kana": "ほんだな",
+   "romaji": "hondana",
+   "en": "bookshelf"
+  },
+  {
+   "kana": "れいぞうこ",
+   "romaji": "reizōko",
+   "en": "refrigerator"
+  },
+  {
+   "kana": "テレビ",
+   "romaji": "terebi",
+   "en": "television"
+  },
+  {
+   "kana": "エアコン",
+   "romaji": "eakon",
+   "en": "air conditioner"
+  },
+  {
+   "kana": "せんたくき",
+   "romaji": "sentakuki",
+   "en": "washing machine"
+  },
+  {
+   "kana": "すいはんき",
+   "romaji": "suihanki",
+   "en": "rice cooker"
+  },
+  {
+   "kana": "でんしレンジ",
+   "romaji": "denshirenji",
+   "en": "microwave oven"
+  },
+  {
+   "kana": "でんき",
+   "romaji": "denki",
+   "en": "light; electricity"
+  },
+  {
+   "kana": "とけい",
+   "romaji": "tokei",
+   "en": "clock; watch"
+  },
+  {
+   "kana": "かがみ",
+   "romaji": "kagami",
+   "en": "mirror"
+  },
+  {
+   "kana": "カーテン",
+   "romaji": "kāten",
+   "en": "curtain"
+  },
+  {
+   "kana": "パソコン",
+   "romaji": "pasokon",
+   "en": "computer"
+  },
+  {
+   "kana": "かばん",
+   "romaji": "kaban",
+   "en": "bag"
+  },
+  {
+   "kana": "ほん",
+   "romaji": "hon",
+   "en": "book"
+  },
+  {
+   "kana": "かさ",
+   "romaji": "kasa",
+   "en": "umbrella"
+  }
+ ],
+ "positions": [
+  {
+   "kana": "うえ",
+   "romaji": "ue",
+   "en": "above; on top of"
+  },
+  {
+   "kana": "した",
+   "romaji": "shita",
+   "en": "under; below"
+  },
+  {
+   "kana": "なか",
+   "romaji": "naka",
+   "en": "inside"
+  },
+  {
+   "kana": "そと",
+   "romaji": "soto",
+   "en": "outside"
+  },
+  {
+   "kana": "まえ",
+   "romaji": "mae",
+   "en": "in front of"
+  },
+  {
+   "kana": "うしろ",
+   "romaji": "ushiro",
+   "en": "behind"
+  },
+  {
+   "kana": "よこ",
+   "romaji": "yoko",
+   "en": "beside"
+  },
+  {
+   "kana": "となり",
+   "romaji": "tonari",
+   "en": "next to (adjacent)"
+  },
+  {
+   "kana": "ちかく",
+   "romaji": "chikaku",
+   "en": "near"
+  },
+  {
+   "kana": "あいだ",
+   "romaji": "aida",
+   "en": "between"
+  },
+  {
+   "kana": "みぎ",
+   "romaji": "migi",
+   "en": "right"
+  },
+  {
+   "kana": "ひだり",
+   "romaji": "hidari",
+   "en": "left"
+  }
+ ],
+ "position_sentences": [
+  {
+   "kana": "つくえの うえに ほんが あります。",
+   "romaji": "tsukue no ue ni hon ga arimasu.",
+   "en": "There is a book on the desk."
+  },
+  {
+   "kana": "つくえの したに かばんが あります。",
+   "romaji": "tsukue no shita ni kaban ga arimasu.",
+   "en": "There is a bag under the desk."
+  },
+  {
+   "kana": "はこの なかに ねこが います。",
+   "romaji": "hako no naka ni neko ga imasu.",
+   "en": "There is a cat in the box."
+  },
+  {
+   "kana": "いすの まえに つくえが あります。",
+   "romaji": "isu no mae ni tsukue ga arimasu.",
+   "en": "There is a desk in front of the chair."
+  },
+  {
+   "kana": "ドアの よこに かさが あります。",
+   "romaji": "doa no yoko ni kasa ga arimasu.",
+   "en": "There is an umbrella beside the door."
+  }
+ ],
+ "thing_count": [
+  {
+   "n": 1,
+   "kana": "ひとつ",
+   "romaji": "hitotsu",
+   "en": "1"
+  },
+  {
+   "n": 2,
+   "kana": "ふたつ",
+   "romaji": "futatsu",
+   "en": "2"
+  },
+  {
+   "n": 3,
+   "kana": "みっつ",
+   "romaji": "mittsu",
+   "en": "3"
+  },
+  {
+   "n": 4,
+   "kana": "よっつ",
+   "romaji": "yottsu",
+   "en": "4"
+  },
+  {
+   "n": 5,
+   "kana": "いつつ",
+   "romaji": "itsutsu",
+   "en": "5"
+  },
+  {
+   "n": 6,
+   "kana": "むっつ",
+   "romaji": "muttsu",
+   "en": "6"
+  },
+  {
+   "n": 7,
+   "kana": "ななつ",
+   "romaji": "nanatsu",
+   "en": "7"
+  },
+  {
+   "n": 8,
+   "kana": "やっつ",
+   "romaji": "yattsu",
+   "en": "8"
+  },
+  {
+   "n": 9,
+   "kana": "ここのつ",
+   "romaji": "kokonotsu",
+   "en": "9"
+  },
+  {
+   "n": 10,
+   "kana": "とお",
+   "romaji": "tō",
+   "en": "10"
+  }
+ ],
+ "animals": [
+  {
+   "kana": "ねこ",
+   "romaji": "neko",
+   "en": "cat"
+  },
+  {
+   "kana": "いぬ",
+   "romaji": "inu",
+   "en": "dog"
+  },
+  {
+   "kana": "とり",
+   "romaji": "tori",
+   "en": "bird"
+  },
+  {
+   "kana": "さかな",
+   "romaji": "sakana",
+   "en": "fish"
+  },
+  {
+   "kana": "ひと",
+   "romaji": "hito",
+   "en": "person"
+  },
+  {
+   "kana": "かぞく",
+   "romaji": "kazoku",
+   "en": "family"
+  }
+ ],
+ "exist_sentences": [
+  {
+   "label": "Thing",
+   "kana": "つくえの うえに ほんが あります。",
+   "romaji": "Tsukue no ue ni hon ga arimasu.",
+   "en": "There is a book on the desk."
+  },
+  {
+   "label": "Thing",
+   "kana": "れいぞうこの なかに トマトが あります。",
+   "romaji": "Reizōko no naka ni tomato ga arimasu.",
+   "en": "There are tomatoes in the refrigerator."
+  },
+  {
+   "label": "Plant",
+   "kana": "ベランダに はなが あります。",
+   "romaji": "Beranda ni hana ga arimasu.",
+   "en": "There are flowers on the balcony."
+  },
+  {
+   "label": "Person",
+   "kana": "リビングに ははが います。",
+   "romaji": "Ribingu ni haha ga imasu.",
+   "en": "My mother is in the living room."
+  },
+  {
+   "label": "Animal",
+   "kana": "ソファの うえに ねこが います。",
+   "romaji": "Sofa no ue ni neko ga imasu.",
+   "en": "There is a cat on the sofa."
+  },
+  {
+   "label": "Negative (thing)",
+   "kana": "へやに テレビが ありません。",
+   "romaji": "Heya ni terebi ga arimasen.",
+   "en": "There is no TV in the room."
+  },
+  {
+   "label": "Negative (living)",
+   "kana": "にわに いぬが いません。",
+   "romaji": "Niwa ni inu ga imasen.",
+   "en": "There is no dog in the garden."
+  },
+  {
+   "label": "Question",
+   "kana": "キッチンに れいぞうこが ありますか。",
+   "romaji": "Kitchin ni reizōko ga arimasu ka.",
+   "en": "Is there a refrigerator in the kitchen?"
+  },
+  {
+   "label": "Yes",
+   "kana": "はい、あります。",
+   "romaji": "Hai, arimasu.",
+   "en": "Yes, there is."
+  },
+  {
+   "label": "No",
+   "kana": "いいえ、ありません。",
+   "romaji": "Iie, arimasen.",
+   "en": "No, there isn’t."
+  },
+  {
+   "label": "Topic form",
+   "kana": "ねこは ソファの うえに います。",
+   "romaji": "Neko wa sofa no ue ni imasu.",
+   "en": "The cat is on the sofa."
+  },
+  {
+   "label": "Topic form",
+   "kana": "ほんは つくえの うえに あります。",
+   "romaji": "Hon wa tsukue no ue ni arimasu.",
+   "en": "The book is on the desk."
+  }
+ ],
+ "compliments": [
+  {
+   "kana": "すてきですね。",
+   "romaji": "suteki desune.",
+   "en": "How lovely!",
+   "note": "Homes, clothes, plans. With a noun: すてきな うちですね。"
+  },
+  {
+   "kana": "きれいですね。",
+   "romaji": "kirei desune.",
+   "en": "It’s beautiful / so clean!",
+   "note": "Rooms, flowers, views."
+  },
+  {
+   "kana": "いい へやですね。",
+   "romaji": "ii heya desune.",
+   "en": "What a nice room!",
+   "note": "いい = good; the safest all-round compliment."
+  },
+  {
+   "kana": "ひろいですね。",
+   "romaji": "hiroi desune.",
+   "en": "It’s spacious!",
+   "note": "Rooms and gardens (not people)."
+  },
+  {
+   "kana": "おいしいですね。",
+   "romaji": "oishii desune.",
+   "en": "It’s delicious!",
+   "note": "Food and drink; say it while eating."
+  },
+  {
+   "kana": "じょうずですね。",
+   "romaji": "jōzu desune.",
+   "en": "You’re good at it!",
+   "note": "Skills: にほんご|が じょうず|ですね。"
+  },
+  {
+   "kana": "かわいいですね。",
+   "romaji": "kawaii desune.",
+   "en": "How cute!",
+   "note": "Pets, babies, small things."
+  },
+  {
+   "kana": "すごいですね。",
+   "romaji": "sugoi desune.",
+   "en": "Wow, amazing!",
+   "note": "Results and effort."
+  },
+  {
+   "kana": "かっこいいですね。",
+   "romaji": "kakkoii desune.",
+   "en": "You look cool!",
+   "note": "Style; informal."
+  },
+  {
+   "kana": "にあいますね。",
+   "romaji": "niaimasu ne.",
+   "en": "It suits you.",
+   "note": "Clothes, hairstyle, glasses."
+  }
+ ],
+ "responses": [
+  {
+   "kana": "いいえ、そんな こと ありません。",
+   "romaji": "iie, sonna koto arimasen.",
+   "en": "No, not at all.",
+   "note": "Modest reply, often with a hand wave (M1 9.2)."
+  },
+  {
+   "kana": "いいえ、いいえ。",
+   "romaji": "iie, iie.",
+   "en": "No, no.",
+   "note": "Casual version of the same reply."
+  },
+  {
+   "kana": "まだ まだです。",
+   "romaji": "mada mada desu.",
+   "en": "I still have a long way to go.",
+   "note": "Humble reply to praise of a skill."
+  },
+  {
+   "kana": "ありがとうございます。",
+   "romaji": "arigatōgozaimasu.",
+   "en": "Thank you.",
+   "note": "Accepting the compliment; common and perfectly polite today."
+  },
+  {
+   "kana": "そうですか。うれしいです。",
+   "romaji": "sō desuka. ureshii desu.",
+   "en": "Really? I’m glad.",
+   "note": "Warm, natural reply among friends."
+  }
+ ],
+ "adj_i": [
+  {
+   "a": "ひろい",
+   "a_r": "hiroi",
+   "en": "spacious; wide",
+   "b": "せまい",
+   "b_r": "semai",
+   "ben": "narrow; cramped"
+  },
+  {
+   "a": "あたらしい",
+   "a_r": "atarashii",
+   "en": "new",
+   "b": "ふるい",
+   "b_r": "furui",
+   "ben": "old (things)"
+  },
+  {
+   "a": "おおきい",
+   "a_r": "ōkii",
+   "en": "big",
+   "b": "ちいさい",
+   "b_r": "chiisai",
+   "ben": "small"
+  },
+  {
+   "a": "あかるい",
+   "a_r": "akarui",
+   "en": "bright",
+   "b": "くらい",
+   "b_r": "kurai",
+   "ben": "dark"
+  },
+  {
+   "a": "たかい",
+   "a_r": "takai",
+   "en": "high; expensive",
+   "b": "やすい",
+   "b_r": "yasui",
+   "ben": "cheap"
+  },
+  {
+   "a": "ちかい",
+   "a_r": "chikai",
+   "en": "near",
+   "b": "とおい",
+   "b_r": "tōi",
+   "ben": "far"
+  },
+  {
+   "a": "いい",
+   "a_r": "ii",
+   "en": "good",
+   "b": "わるい",
+   "b_r": "warui",
+   "ben": "bad"
+  }
+ ],
+ "adj_na": [
+  {
+   "kana": "きれい",
+   "romaji": "kirei",
+   "en": "pretty; clean; tidy"
+  },
+  {
+   "kana": "しずか",
+   "romaji": "shizuka",
+   "en": "quiet"
+  },
+  {
+   "kana": "にぎやか",
+   "romaji": "nigiyaka",
+   "en": "lively; busy"
+  },
+  {
+   "kana": "べんり",
+   "romaji": "benri",
+   "en": "convenient"
+  },
+  {
+   "kana": "すてき",
+   "romaji": "suteki",
+   "en": "lovely"
+  },
+  {
+   "kana": "げんき",
+   "romaji": "genki",
+   "en": "healthy; well"
+  },
+  {
+   "kana": "すき",
+   "romaji": "suki",
+   "en": "liked; favourite"
+  }
+ ],
+ "adj_sentences": [
+  {
+   "label": "い-adj",
+   "kana": "わたしの うちは ひろいです。",
+   "romaji": "Watashi no uchi wa hiroi desu.",
+   "en": "My home is spacious."
+  },
+  {
+   "label": "い-adj, noun",
+   "kana": "ひろい いえです。",
+   "romaji": "Hiroi ie desu.",
+   "en": "It’s a spacious house."
+  },
+  {
+   "label": "い-adj, negative",
+   "kana": "キッチンは ひろくないです。",
+   "romaji": "Kitchin wa hiroku nai desu.",
+   "en": "The kitchen is not spacious."
+  },
+  {
+   "label": "い-adj, いい",
+   "kana": "いい へやです。",
+   "romaji": "Ii heya desu.",
+   "en": "It’s a nice room."
+  },
+  {
+   "label": "い-adj, いい negative",
+   "kana": "あまり よくないです。",
+   "romaji": "Amari yoku nai desu.",
+   "en": "It’s not very good."
+  },
+  {
+   "label": "な-adj",
+   "kana": "にわは きれいです。",
+   "romaji": "Niwa wa kirei desu.",
+   "en": "The garden is pretty."
+  },
+  {
+   "label": "な-adj, noun",
+   "kana": "きれいな にわです。",
+   "romaji": "Kirei na niwa desu.",
+   "en": "It’s a pretty garden."
+  },
+  {
+   "label": "な-adj, noun",
+   "kana": "しずかな マンションです。",
+   "romaji": "Shizuka na manshon desu.",
+   "en": "It’s a quiet apartment."
+  },
+  {
+   "label": "な-adj, negative",
+   "kana": "へやは きれいじゃ ありません。",
+   "romaji": "Heya wa kirei ja arimasen.",
+   "en": "The room is not tidy."
+  }
+ ],
+ "model_home": [
+  {
+   "kana": "わたしの うちは マンションです。",
+   "romaji": "watashi no uchi wa manshon desu.",
+   "en": "My home is an apartment."
+  },
+  {
+   "kana": "あたらしいです。",
+   "romaji": "atarashii desu.",
+   "en": "It is new."
+  },
+  {
+   "kana": "しずかです。",
+   "romaji": "shizuka desu.",
+   "en": "It is quiet."
+  },
+  {
+   "kana": "へやが みっつ あります。",
+   "romaji": "heya ga mittsu arimasu.",
+   "en": "There are three rooms."
+  },
+  {
+   "kana": "リビングに テレビと ソファが あります。",
+   "romaji": "ribingu ni terebi to sofa ga arimasu.",
+   "en": "In the living room there are a TV and a sofa."
+  },
+  {
+   "kana": "わたしの へやに つくえと ベッドが あります。",
+   "romaji": "watashi no heya ni tsukue to beddo ga arimasu.",
+   "en": "In my room there are a desk and a bed."
+  },
+  {
+   "kana": "ベランダに はなが あります。",
+   "romaji": "beranda ni hana ga arimasu.",
+   "en": "On the balcony there are flowers."
+  },
+  {
+   "kana": "うちに ねこが います。",
+   "romaji": "uchi ni neko ga imasu.",
+   "en": "There is a cat at home."
+  },
+  {
+   "kana": "かぞくは よにんです。",
+   "romaji": "kazoku wa yonin desu.",
+   "en": "My family is four people."
+  },
+  {
+   "kana": "わたしは うちが すきです。",
+   "romaji": "watashi wa uchi ga suki desu.",
+   "en": "I like my home."
+  }
+ ],
+ "visit_dialogue": [
+  {
+   "who": "A",
+   "kana": "ようこそ。どうぞ。",
+   "romaji": "Yōkoso. Dōzo.",
+   "en": "Welcome. Please come in."
+  },
+  {
+   "who": "B",
+   "kana": "おじゃまします。",
+   "romaji": "Ojamashimasu.",
+   "en": "Excuse me for coming in."
+  },
+  {
+   "who": "B",
+   "kana": "すてきな うちですね。",
+   "romaji": "Sutekina uchi desune.",
+   "en": "What a lovely home!"
+  },
+  {
+   "who": "A",
+   "kana": "いいえ、そんな こと ありません。ふるいです。",
+   "romaji": "Iie, sonna koto arimasen. Furui desu.",
+   "en": "No, not at all. It’s old."
+  },
+  {
+   "who": "B",
+   "kana": "リビングも きれいですね。",
+   "romaji": "Ribingu mo kirei desune.",
+   "en": "The living room is tidy too!"
+  },
+  {
+   "who": "A",
+   "kana": "ありがとうございます。どうぞ。",
+   "romaji": "Arigatōgozaimasu. Dōzo.",
+   "en": "Thank you. Please (sit)."
+  },
+  {
+   "who": "B",
+   "kana": "ソファの うえに ねこが いますね。",
+   "romaji": "Sofa no ue ni neko ga imasu ne.",
+   "en": "There’s a cat on the sofa!"
+  },
+  {
+   "who": "A",
+   "kana": "はい、わたしの ねこです。",
+   "romaji": "Hai, watashi no neko desu.",
+   "en": "Yes, it’s my cat."
+  },
+  {
+   "who": "B",
+   "kana": "かわいいですね。",
+   "romaji": "Kawaii desune.",
+   "en": "How cute!"
+  },
+  {
+   "who": "A",
+   "kana": "ありがとうございます。",
+   "romaji": "Arigatōgozaimasu.",
+   "en": "Thank you."
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="hero"><div class="in">
+  <h1>{{ course.code }} &middot; {{ course.title }}</h1>
+  <p>Illustrated study notes built from the official syllabus (v{{ course.syllabus_version }}, 78th Academic Council). {% set nb = all_modules|selectattr('built')|list %}Ready: {% for mm in nb %}Module&nbsp;{{ mm.n }}{{ ", " if not loop.last }}{% endfor %}. The other modules appear here as they are added.</p>
+  <div class="chips"><span class="chip">L-T-P-C {{ course.ltpc }}</span><span class="chip">Pre-requisite {{ course.prereq }}</span>
+  <span class="chip">Built: {{ all_modules|selectattr('built')|list|length }} of {{ all_modules|length }} modules</span><span class="chip" id="overall">Quiz accuracy: no attempts yet</span></div>
+</div></header>
+<div class="wrap">
+  <div class="howto"><b>How to use this page.</b> Each module card expands into topics, and each topic expands into subtopics with a short
+  "what to expect". The <b>title</b> of a topic or subtopic opens the notes at exactly that section; the <b>chevron</b> only expands it.
+  Use <i>Expand all</i> to see the full syllabus and topics covered at a glance.
+  {% if not has_quiz %}<br><b>Quiz:</b> no question bank has been supplied yet, so the quiz is hidden (nothing is made up). Drop a bank into <code>data/source/</code> and rebuild it, see the README.{% endif %}</div>
+  <div class="tools"><button class="btn ghost" id="expAll" type="button">Expand all</button><button class="btn ghost" id="colAll" type="button">Collapse all</button></div>
+
+  {% for m in all_modules %}
+  <section class="card{% if not m.built %} pending{% endif %}" style="border-top-color:{{ m.color }}" id="card-{{ m.key }}">
+    <details class="mod" {% if m.built %}open{% endif %}>
+      <summary>
+        <h2 style="color:{{ m.color }}">Module {{ m.n }} &middot; {{ m.title }}</h2>
+        <div class="meta">{{ m.hours }} lecture hours &middot; {{ m.scope }}{% if not m.built %} &middot; <b>coming later</b>{% endif %}</div>
+      </summary>
+      <div class="syl"><b>Official syllabus text:</b> {{ m.syllabus }}</div>
+      {% if m.built %}
+      <div class="actions">
+        <a class="btn" style="background:{{ m.color }}" href="{{ url_for('module', n=m.n) }}">Open Module {{ m.n }} notes</a>
+        {% if has_quiz %}<a class="btn ghost" href="{{ url_for('quiz_setup', module=m.n) }}">Quiz this module</a>{% endif %}
+      </div>
+      {% for t in m.topics %}
+      <details class="topic">
+        <summary class="tbar">
+          <span class="tg" title="Show / hide subtopics"><span class="chev">&#9656;</span>Show subtopics ({{ t.subtopics|length }})</span>
+          <a href="{{ url_for('module', n=m.n) }}#{{ t.id }}"><b>{{ loop.index }}. {{ t.title }}</b></a>
+          {% if has_quiz and tcounts.get(t.id) %}<a class="qlink" href="{{ url_for('quiz_setup', module=m.n, topic=t.id) }}">Quiz ({{ tcounts[t.id] }})</a>{% endif %}
+          <span class="stat" data-topic="{{ t.id }}" hidden></span>
+        </summary>
+        <div class="meta" style="margin:2px 0 4px 6px">{{ t.summary }}</div>
+        <ul class="subs">
+          {% for s in t.subtopics %}
+          <li>
+            <a href="{{ url_for('module', n=m.n) }}#{{ s.id }}"><b>{{ loop.index }}. {{ s.title }}</b></a>
+            {% if s.excluded %}<span class="stat">not examined</span>{% endif %}
+            {% if has_quiz and counts.get(s.id) %}<a class="qlink" href="{{ url_for('quiz_setup', module=m.n, topic=t.id, subtopic=s.id) }}">Quiz ({{ counts[s.id] }})</a>{% endif %}
+            <span class="stat" data-sub="{{ s.id }}" hidden></span>
+            <span class="sum">{{ s.summary }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endfor %}
+      {% else %}
+      <p class="meta">Not built yet. Send the lesson notes or ask for this module and it will be added in the same format.</p>
+      {% endif %}
+    </details>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var qs=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+  // the chevron toggles only its own topic; the title link keeps its normal navigation
+  qs('details.topic > summary .tg').forEach(function(tg){
+    tg.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var d=tg.closest('details');d.open=!d.open;});
+  });
+  qs('details.topic > summary a').forEach(function(a){a.addEventListener('click',function(e){e.stopPropagation();});});
+  document.getElementById('expAll').onclick=function(){qs('details.mod').forEach(function(d){if(d.querySelector('details.topic'))d.open=true;});qs('details.topic').forEach(function(d){d.open=true;});};
+  document.getElementById('colAll').onclick=function(){qs('details.topic').forEach(function(d){d.open=false;});};
+  // progress chips from localStorage (set by the quiz results page)
+  var P={};try{P=JSON.parse(localStorage.getItem('bamat207.progress')||'{}');}catch(e){}
+  var okAll=0,totAll=0,top={};
+  Object.keys(P).forEach(function(k){var v=P[k];okAll+=v.ok;totAll+=v.total;
+    var el=document.querySelector('[data-sub="'+k+'"]');
+    if(el){el.hidden=false;var pc=Math.round(100*v.ok/v.total);el.textContent=pc+'% ('+v.ok+'/'+v.total+')';el.className='stat '+(pc>=70?'good':'bad');}
+    var t=k.split('-').slice(0,2).join('-');top[t]=top[t]||{ok:0,total:0};top[t].ok+=v.ok;top[t].total+=v.total;});
+  Object.keys(top).forEach(function(t){var el=document.querySelector('[data-topic="'+t+'"]');if(el){var pc=Math.round(100*top[t].ok/top[t].total);el.hidden=false;el.textContent=pc+'%';el.className='stat '+(pc>=70?'good':'bad');}});
+  if(totAll)document.getElementById('overall').textContent='Quiz accuracy: '+Math.round(100*okAll/totAll)+'% ('+okAll+'/'+totAll+')';
+})();
+</script>
+{% endblock %}

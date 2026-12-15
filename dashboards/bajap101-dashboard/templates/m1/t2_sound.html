@@ -1,0 +1,177 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m1-sound') %}
+
+{% call mac.sub('m1-sound-vowels') %}
+<p>English vowels slide and change (say “go” slowly: it ends in a “w”). Japanese vowels are <b>pure</b>: you start in one mouth position and stay there. Only five exist, so once you have them, every kana is just a consonant (or nothing) plus one of them.</p>
+{% call mac.box('def') %}
+<p><b>The five vowels:</b> あ <i>a</i>, い <i>i</i>, う <i>u</i>, え <i>e</i>, お <i>o</i> (always in this order, “a-i-u-e-o”). Each is short, steady and has the same sound wherever it appears.</p>
+{% endcall %}
+{% call mac.fig('Five vowels placed by tongue position (front/back) and mouth opening (closed/open).') %}
+<svg viewBox="0 0 640 290" role="img" aria-label="Vowel chart for a i u e o">
+  <polygon points="90,40 550,40 550,230 250,230" fill="#fffdf8" stroke="#bdb6a6" stroke-width="2"/>
+  <text x="90" y="24" font-size="13" fill="#6b645a">front (tongue forward)</text>
+  <text x="550" y="24" font-size="13" fill="#6b645a" text-anchor="end">back</text>
+  <text x="20" y="48" font-size="12" fill="#6b645a">closed</text><text x="20" y="232" font-size="12" fill="#6b645a">open</text>
+  <g class="jpt" font-size="30" text-anchor="middle" fill="#fff">
+    <circle cx="110" cy="62" r="28" fill="#4a6fc4"/><text x="110" y="73">い</text>
+    <circle cx="530" cy="62" r="28" fill="#4a6fc4"/><text x="530" y="73">う</text>
+    <circle cx="190" cy="150" r="28" fill="#c8452d"/><text x="190" y="161">え</text>
+    <circle cx="470" cy="150" r="28" fill="#c8452d"/><text x="470" y="161">お</text>
+    <circle cx="320" cy="212" r="28" fill="#3f8f55"/><text x="320" y="223">あ</text>
+  </g>
+  <g font-size="12" fill="#2a2622" text-anchor="middle">
+    <text x="110" y="104">i = “ee” in see, short</text>
+    <text x="530" y="104">u = “oo” but lips relaxed, not rounded</text>
+    <text x="190" y="192">e = “e” in bed</text>
+    <text x="470" y="192">o = “o” in more, no “w” glide</text>
+    <text x="320" y="264">a = “a” in father, short</text>
+  </g>
+</svg>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Say きいろ (yellow) correctly.</b></p>
+<ol>
+<li>Split into beats: <i>ki – i – ro</i>.</li>
+<li>The vowel い occurs twice: say it clean both times (“ee”, short).</li>
+<li>お is <i>ro</i> with a pure “o”: no “oh-w”.</li>
+<li>Result: <span class="jp say" data-say="きいろ">きいろ</span> <i>kiiro</i>.</li>
+</ol>
+<p>Check: you should hear three equal beats, not “key-ro”.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“う is the English ‘oo’.”</b> English “oo” rounds and pushes the lips forward; Japanese う keeps the lips relaxed and flat. Listen to a native recording and copy it; this is why a learner’s <i>u</i> can sound slightly foreign.</p>
+{% endcall %}
+<p class="next">Next: how vowels and consonants combine into equal-length beats (2.2).</p>
+{% endcall %}
+
+{% call mac.sub('m1-sound-mora') %}
+<p>English is counted in syllables and stressed unevenly (“PO-ta-to”). Japanese is counted in <b>mora</b> (拍 <i>haku</i>): each beat gets the same time, like tapping a steady drum.</p>
+{% call mac.box('def') %}
+<p><b>Mora:</b> the timing unit of Japanese. Every normal kana is <b>one</b> mora: あ, か, し. A <b>small</b> kana (ゃゅょ) joins the previous kana and adds no beat. The <b>small っ</b>, the <b>ん</b> and the second half of a <b>long vowel</b> each add <b>one</b> beat of their own.</p>
+{% endcall %}
+{% call mac.fig('Counting beats: the same number of boxes means the same length in time.') %}
+<svg viewBox="0 0 720 230" role="img" aria-label="Mora counting examples">
+  <g class="jpt" font-size="26" text-anchor="middle">
+    <text x="20" y="40" font-size="14" text-anchor="start" fill="#6b645a" class="">とうきょう (Tōkyō) = 4 beats, only 2 syllables in English</text>
+    <rect x="30" y="52" width="90" height="46" rx="6" fill="#e8eefb" stroke="#4a6fc4"/><text x="75" y="85">と</text>
+    <rect x="130" y="52" width="90" height="46" rx="6" fill="#fbe8e5" stroke="#c0392b"/><text x="175" y="85">う</text>
+    <rect x="230" y="52" width="90" height="46" rx="6" fill="#e8eefb" stroke="#4a6fc4"/><text x="275" y="85">きょ</text>
+    <rect x="330" y="52" width="90" height="46" rx="6" fill="#fbe8e5" stroke="#c0392b"/><text x="375" y="85">う</text>
+    <text x="20" y="130" font-size="14" text-anchor="start" fill="#6b645a">にっぽん (Nippon) = 4 beats: に · っ · ぽ · ん</text>
+    <rect x="30" y="142" width="90" height="46" rx="6" fill="#e8eefb" stroke="#4a6fc4"/><text x="75" y="175">に</text>
+    <rect x="130" y="142" width="90" height="46" rx="6" fill="#fff3d9" stroke="#c28a10"/><text x="175" y="175">っ</text>
+    <rect x="230" y="142" width="90" height="46" rx="6" fill="#e8eefb" stroke="#4a6fc4"/><text x="275" y="175">ぽ</text>
+    <rect x="330" y="142" width="90" height="46" rx="6" fill="#efe8f8" stroke="#7a4fb0"/><text x="375" y="175">ん</text>
+  </g>
+  <g font-size="12" fill="#2a2622">
+    <text x="450" y="72">blue = ordinary kana (1 beat)</text>
+    <text x="450" y="90">red = long-vowel part (1 beat)</text>
+    <text x="450" y="108">きょ = き + small ょ → still 1 beat</text>
+    <text x="450" y="162">amber = small っ (silent beat)</text>
+    <text x="450" y="180">purple = ん (a nasal beat)</text>
+  </g>
+</svg>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Count the beats in がっこう (school).</b></p>
+<ol>
+<li>Split every kana, treating っ as its own: が · っ · こ · う.</li>
+<li>Count: 4 beats, though an English speaker hears “gak-ko”.</li>
+<li>Tap a steady 4: <i>ga – (pause) – ko – o</i>.</li>
+</ol>
+<p>Check: <i>gakkō</i> (school) has the pause beat; <i>gako</i> would have 2 beats and be a different word.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Japanese has no stress.”</b> It has <i>pitch</i> patterns (high and low), not strong stress, and its beats are even. Do not hit one beat harder; keep the drum steady and rely on a native model for pitch.</p>
+{% endcall %}
+<p class="next">Next: a few individual sounds that are not what English spelling suggests (2.3).</p>
+{% endcall %}
+
+{% call mac.sub('m1-sound-tricky') %}
+<p>Most kana sound like their romaji. A handful do not match English, and one consonant is different from anything in English.</p>
+<div class="tw"><table>
+<tr><th>Kana</th><th>Romaji</th><th>How to say it</th><th>Trap</th></tr>
+<tr><td class="k">し</td><td>shi</td><td>“she” with a short vowel</td><td>Not “si”.</td></tr>
+<tr><td class="k">ち</td><td>chi</td><td>“chee”</td><td>Not “ti”.</td></tr>
+<tr><td class="k">つ</td><td>tsu</td><td>the “ts” in “cats” + short u</td><td>Not “tu” or “su”.</td></tr>
+<tr><td class="k">ふ</td><td>fu</td><td>blow lightly between both lips (not teeth)</td><td>Not a hard English “f”.</td></tr>
+<tr><td class="k">ら り る れ ろ</td><td>ra ri ru re ro</td><td>one quick tap of the tongue tip behind the upper teeth, like the “tt” in “butter”</td><td>Not an English “r” or “l”.</td></tr>
+<tr><td class="k">じ</td><td>ji</td><td>“jee”</td><td>Not “zi”.</td></tr>
+<tr><td class="k">を</td><td>o</td><td>sounds exactly like お</td><td>Only used as the object particle.</td></tr>
+</table></div>
+{% call mac.box('def') %}
+<p><b>Devoiced vowels:</b> between voiceless consonants, or at the end of a word after a voiceless consonant, <i>i</i> and <i>u</i> often almost vanish. です sounds like “dess”, ます like “mass”, すき like “ski”. The beat is still there; you just do not voice the vowel.</p>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Pronounce です and します.</b></p>
+<ol>
+<li>です: <i>de</i> + <i>su</i>; drop the voice on <i>u</i> → “des”.</li>
+<li>します: <i>shi</i> + <i>ma</i> + <i>su</i>; “shi” is “she”, final <i>u</i> whispered → “shi-mas”.</li>
+</ol>
+<p>Check: keep the whisper short but do not delete the beat; “desu” said with a full, loud “u” sounds stiff but is still understood.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Japanese r is a rolled r” or “an l”.</b> It is neither. Practise with the English “better” and keep only the middle tap. Many learners say りんご as “lingo”; the tongue touches once and moves away.</p>
+{% endcall %}
+<p class="next">Next: three length rules that change meaning (2.4).</p>
+{% endcall %}
+
+{% call mac.sub('m1-sound-length') %}
+<p>In English, holding a vowel longer is only style. In Japanese, length changes the word, so length is part of the spelling.</p>
+{% call mac.box('def') %}
+<ul>
+<li><b>Long vowel (長音 chōon):</b> a vowel held for two beats. In hiragana it is written by adding the matching vowel: <b>あ-column + あ, い-column + い, う-column + う</b>, <b>え-column + い</b> (or え), <b>お-column + う</b> (or お). In katakana it is written with <b>ー</b>.</li>
+<li><b>Small っ (促音 sokuon):</b> a silent beat that doubles the following consonant: かた → かった.</li>
+<li><b>ん (撥音 hatsuon):</b> a full beat of nasal sound by itself: ほん <i>hon</i> (2 beats).</li>
+</ul>
+{% endcall %}
+{% call mac.fig('Meaning pairs. Count the boxes: more boxes = held longer.') %}
+<svg viewBox="0 0 720 270" role="img" aria-label="Length contrasts">
+  <g class="jpt" font-size="22" text-anchor="middle">
+    <text x="20" y="28" font-size="13" fill="#6b645a" text-anchor="start">Long vowel</text>
+    <rect x="30" y="38" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="65" y="65">お</text>
+    <rect x="104" y="38" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="139" y="65">ば</text>
+    <rect x="178" y="38" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="213" y="65">さ</text>
+    <rect x="252" y="38" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="287" y="65">ん</text>
+    <text x="345" y="64" text-anchor="start" font-size="13" fill="#2a2622">obasan (aunt) – 4 beats</text>
+    <rect x="30" y="84" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="65" y="111">お</text>
+    <rect x="104" y="84" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="139" y="111">ば</text>
+    <rect x="178" y="84" width="70" height="38" rx="5" fill="#fbe8e5" stroke="#c0392b"/><text x="213" y="111">あ</text>
+    <rect x="252" y="84" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="287" y="111">さ</text>
+    <rect x="326" y="84" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="361" y="111">ん</text>
+    <text x="410" y="110" text-anchor="start" font-size="13" fill="#2a2622">obaasan (grandmother) – 5 beats</text>
+    <text x="20" y="160" font-size="13" fill="#6b645a" text-anchor="start">Double consonant</text>
+    <rect x="30" y="170" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="65" y="197">か</text>
+    <rect x="104" y="170" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="139" y="197">た</text>
+    <text x="200" y="196" text-anchor="start" font-size="13" fill="#2a2622">kata (shoulder; form) – 2 beats</text>
+    <rect x="30" y="216" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="65" y="243">か</text>
+    <rect x="104" y="216" width="70" height="38" rx="5" fill="#fff3d9" stroke="#c28a10"/><text x="139" y="243">っ</text>
+    <rect x="178" y="216" width="70" height="38" rx="5" fill="#e8eefb" stroke="#4a6fc4"/><text x="213" y="243">た</text>
+    <text x="270" y="242" text-anchor="start" font-size="13" fill="#2a2622">katta (won) – 3 beats</text>
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Short</th><th>Long / double</th><th>What changes</th></tr>
+<tr><td class="k">おばさん <span class="ro">obasan</span> aunt</td><td class="k">おばあさん <span class="ro">obaasan</span> grandmother</td><td>long あ</td></tr>
+<tr><td class="k">ゆき <span class="ro">yuki</span> snow</td><td class="k">ゆうき <span class="ro">yūki</span> courage</td><td>long う</td></tr>
+<tr><td class="k">ここ <span class="ro">koko</span> here</td><td class="k">こうこう <span class="ro">kōkō</span> high school</td><td>long お (written with う)</td></tr>
+<tr><td class="k">かた <span class="ro">kata</span> shoulder</td><td class="k">かった <span class="ro">katta</span> won / bought</td><td>small っ</td></tr>
+<tr><td class="k">きて <span class="ro">kite</span> come!</td><td class="k">きって <span class="ro">kitte</span> postage stamp</td><td>small っ</td></tr>
+<tr><td class="k">せんせい <span class="ro">sensei</span> teacher</td><td colspan="2">ん before a vowel or y is written with an apostrophe in romaji: ほんや <i>hon’ya</i> (bookshop)</td></tr>
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Write “one aunt, one grandmother” by ear.</b> You hear <i>oba—asan</i> with a held middle vowel.</p>
+<ol>
+<li>Held あ after ば (a-column) → add あ: おば<b>あ</b>さん.</li>
+<li>Hold the extra あ for one full beat when speaking.</li>
+</ol>
+<p>Check: count the beats on your fingers: 5 for grandmother, 4 for aunt.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Written おう is read ‘o-u’.”</b> In ordinary words, おう (and こう, そう …) is read as one long <i>ō</i>: とうきょう is <i>Tōkyō</i>, not “to-u-kyo-u”. The same sound is sometimes written おお (おおきい <i>ōkii</i>). Exceptions exist in verb forms; learn them as you meet them.</p>
+{% endcall %}
+<p class="next">Next: the characters themselves. Topic 3 begins with hiragana; the length rules above are written there as spelling.</p>
+{% endcall %}
+
+{% endcall %}

@@ -1,0 +1,10 @@
+<svg viewBox="0 0 640 320" role="img" aria-label="Fraction of atoms at the surface versus particle diameter for gold">
+<line x1="70" y1="20" x2="70" y2="260" stroke="#333" stroke-width="2"/><line x1="70" y1="260" x2="600" y2="260" stroke="#333" stroke-width="2"/>
+<polyline points="70.0,56.8 78.0,65.4 86.0,75.1 94.0,85.7 102.0,96.7 110.0,108.0 118.0,119.2 126.0,130.1 134.0,140.7 142.0,150.8 150.0,160.4 158.0,169.3 166.0,177.7 174.0,185.4 182.0,192.5 190.0,199.1 198.0,205.1 206.0,210.6 214.0,215.5 222.0,220.0 230.0,224.1 238.0,227.8 246.0,231.2 254.0,234.2 262.0,236.9 270.0,239.3 278.0,241.5 286.0,243.5 294.0,245.2 302.0,246.8 310.0,248.2 318.0,249.5 326.0,250.6 334.0,251.6 342.0,252.5 350.0,253.3 358.0,254.0 366.0,254.7 374.0,255.2 382.0,255.8 390.0,256.2 398.0,256.6 406.0,257.0 414.0,257.3 422.0,257.6 430.0,257.9 438.0,258.1 446.0,258.3 454.0,258.5 462.0,258.7 470.0,258.8 478.0,258.9 486.0,259.0 494.0,259.2 502.0,259.2 510.0,259.3 518.0,259.4 526.0,259.5 534.0,259.5 542.0,259.6 550.0,259.6" fill="none" stroke="#b8860b" stroke-width="3.5"/>
+<g font-size="12"><text x="70.0" y="276" text-anchor="middle">1 nm</text><text x="230.0" y="276" text-anchor="middle">10 nm</text><text x="390.0" y="276" text-anchor="middle">100 nm</text><text x="550.0" y="276" text-anchor="middle">1 µm</text>
+<text x="64" y="260.0" text-anchor="end">0</text><text x="64" y="150.0" text-anchor="end">50 %</text><text x="64" y="40.0" text-anchor="end">100 %</text></g>
+<circle cx="146.3" cy="156.1" r="5" fill="#b3261e"/><text x="154.3" y="152.1" font-size="12">3 nm: ~47 % at surface</text>
+<circle cx="230.0" cy="224.1" r="5" fill="#b3261e"/><text x="238.0" y="218.1" font-size="12">10 nm: ~16 %</text>
+<circle cx="390.0" cy="256.2" r="5" fill="#b3261e"/><text x="398.0" y="248.2" font-size="12">100 nm: ~1.7 %</text>
+<text x="335" y="306" text-anchor="middle" font-size="13">particle diameter (log scale) →</text><text x="22" y="140" transform="rotate(-90 22,140)" text-anchor="middle" font-size="13">atoms at the surface</text>
+</svg>

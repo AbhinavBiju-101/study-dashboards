@@ -1,0 +1,122 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m4-plans') %}
+
+{% call mac.sub('m4-plans-invite') %}
+<p>The polite ます-form already covers the near future, so no new verb forms are needed to talk about plans. What is new is how to ask someone out without sounding pushy.</p>
+{% call mac.box('def') %}
+<p><b>なにを しますか</b> asks about plans. <b>〜ませんか</b> is a polite invitation: the question “won’t you …?”. <b>〜ましょう</b> means “let’s …” and proposes an action. <b>いっしょに</b> = together. <b>ひま</b> (な-adjective) = free, with nothing to do.</p>
+{% endcall %}
+{% call mac.fig('Two ways to propose: ask (softer) or suggest (firmer). Both start from the same stem.') %}
+<svg viewBox="0 0 720 220" role="img" aria-label="Invitation with masen ka versus mashou">
+  <g class="jpt" text-anchor="middle">
+    <rect x="270" y="10" width="180" height="52" rx="10" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="360" y="42" font-size="22">たべ</text><text x="360" y="56" font-size="10" fill="#6b645a" font-family="sans-serif">stem</text>
+    <path d="M310 62 L170 100 M410 62 L550 100" stroke="#2b3a67" stroke-width="2" fill="none"/>
+    <rect x="30" y="100" width="280" height="105" rx="12" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="170" y="132" font-size="24">たべませんか。</text><text x="170" y="152" font-size="11" fill="#6b645a" font-family="sans-serif">tabemasen ka · Would you like to eat?</text><text x="170" y="182" font-size="12" fill="#6b645a" font-family="sans-serif">a question: leaves room to say no</text>
+    <rect x="410" y="100" width="280" height="105" rx="12" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="550" y="132" font-size="24">たべましょう。</text><text x="550" y="152" font-size="11" fill="#6b645a" font-family="sans-serif">tabemashō · Let’s eat.</text><text x="550" y="182" font-size="12" fill="#6b645a" font-family="sans-serif">a suggestion: used when you agree to go</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.sentences(c4.invite) }}
+{% call mac.box('ex') %}
+<p><b>Invite a classmate to lunch on Friday.</b></p>
+<ol>
+<li>Check first: きんようびは ひまですか。</li>
+<li>Invite: いっしょに ひるごはんを たべませんか。</li>
+<li>If she says はい: たべましょう。</li>
+</ol>
+<p>Check: the invitation is built from the negative ending with か (たべません + か). It is a polite question and does <b>not</b> mean “won’t you ever eat?”.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“たべませんか is a negative question, so it means ‘Don’t you eat?’”</b> Used with いっしょに or a plan it is an invitation: “Would you like to eat (with me)?”</p>
+<p><b>“I can answer 〜ませんか with いいえ to say yes.”</b> Answer with a clear <b>はい、たべましょう</b> to accept, or a polite excuse to decline (4.3). A bare いいえ sounds abrupt.</p>
+<p><b>“ひまです means ‘I’m bored’.”</b> ひま means having free time: ひまですか = “are you free?”.</p>
+{% endcall %}
+<p class="next">Next: reading and saying a weekly schedule (4.2).</p>
+{% endcall %}
+
+{% call mac.sub('m4-plans-schedule') %}
+<p>A weekly schedule is a table: seven days, one thing each. Reading it aloud uses the days of the week, the topic marker は, and です or あります.</p>
+{% call mac.box('def') %}
+<p><b>〔day〕は 〔event〕です</b> names a plan, or <b>〔day〕は 〔event〕が あります</b> when there is a lesson, a meeting or a job. <b>やすみ</b> is a day off. <b>なにが ありますか</b> asks what is on. Use <b>で / に</b> with times within a day: ごご さんじに.</p>
+{% endcall %}
+{% call mac.fig('A week as a table: day names in the left column, events on the right.') %}
+<svg viewBox="0 0 720 {{ 56 + c4.schedule|length * 38 }}" role="img" aria-label="Weekly schedule table">
+  <g class="jpt">
+    <rect x="20" y="10" width="680" height="30" fill="#f1ebdb"/><text x="40" y="31" font-size="12" fill="#6b645a" font-family="sans-serif">day</text><text x="260" y="31" font-size="12" fill="#6b645a" font-family="sans-serif">plan</text>
+    {% for s in c4.schedule %}
+    {% set y = 40 + loop.index0 * 38 %}
+    <rect x="20" y="{{ y }}" width="680" height="38" fill="{{ '#fffdf7' if loop.index0 % 2 == 0 else '#faf6e9' }}" stroke="#d8d1be"/>
+    <text x="40" y="{{ y + 25 }}" font-size="18">{{ s.day }}</text><text x="190" y="{{ y + 25 }}" font-size="14" fill="#6b645a" font-family="sans-serif">{{ s.kanji }}</text>
+    <text x="260" y="{{ y + 25 }}" font-size="18">{{ s.kana }}</text>
+    {% endfor %}
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Day</th><th>Romaji</th><th>Plan</th><th>Romaji</th></tr>
+{% for s in c4.schedule %}<tr><td class="k"><span class="say" data-say="{{ s.day }}">{{ s.day }}</span></td><td>{{ s.day_r }}</td><td class="k"><span class="say" data-say="{{ s.kana }}">{{ s.kana }}</span></td><td>{{ s.romaji }}</td></tr>{% endfor %}
+</table></div>
+{{ mac.sentences(c4.schedule_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Read Tuesday and Friday aloud.</b></p>
+<ol>
+<li>Tuesday: かようび (fire) + は + アルバイト + が あります。</li>
+<li>Friday: きんようび (gold) + は + ともだちと ばんごはん + を たべます。</li>
+<li>Ask about Thursday: もくようびは なにが ありますか。</li>
+</ol>
+<p>Check: <span class="jp say" data-say="かようびは アルバイトが あります。きんようびは ともだちと ばんごはんを たべます。">かようびは アルバイトが あります。きんようびは ともだちと ばんごはんを たべます。</span> The day marker は carries the topic; the plan follows.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I mark the day with に here: かようびに アルバイトが あります.”</b> That is also correct, but when you read a schedule, the day is the <i>topic</i>, so は is the natural choice. Use に when the day answers “when?” to a verb (かようびに いきます).</p>
+<p><b>“やすみ and ひま are the same.”</b> やすみ is a holiday or rest; ひま is empty time. A person can be ひま on a working day.</p>
+<p><b>“I can use います for ‘there is a class’.”</b> Classes, meetings and jobs are events, so あります (Module 2, 4.4).</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Write your own week in the table above. Use やすみ for a free day and read it aloud with は and が あります.</p>
+{% endcall %}
+<p class="next">Next: two full dialogues and a fill-in diary (4.3).</p>
+{% endcall %}
+
+{% call mac.sub('m4-plans-dialogue') %}
+<p>The most useful skill in this section is saying no politely. Japanese rarely says a flat “no” to an invitation; the speaker stops before the verb, and the listener understands.</p>
+{% call mac.box('def') %}
+<p><b>ちょっと…</b> (“it’s a bit…”) is the standard polite decline. <b>すみません</b> before it softens it; an optional reason follows (<i>アルバイトが あります</i>). Offering an alternative (<b>〜は どうですか</b> “how about …?”) shows you still want to meet.</p>
+{% endcall %}
+{% call mac.fig('Reply flow for an invitation. A polite no always has three parts: apology, reason, alternative.') %}
+<svg viewBox="0 0 720 240" role="img" aria-label="Flow for accepting or declining an invitation">
+  <g class="jpt" text-anchor="middle">
+    <rect x="240" y="10" width="240" height="50" rx="25" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="360" y="40" font-size="15">いっしょに 〜ませんか</text>
+    <path d="M300 60 L150 105 M420 60 L570 105" stroke="#2b3a67" stroke-width="2.5" fill="none"/>
+    <text x="195" y="90" font-size="12" fill="#3f8f55" font-family="sans-serif">free</text><text x="525" y="90" font-size="12" fill="#c0392b" font-family="sans-serif">busy</text>
+    <rect x="20" y="105" width="270" height="120" rx="12" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/>
+    <text x="155" y="136" font-size="19">いい です ね。</text><text x="155" y="160" font-size="19">〜ましょう。</text><text x="155" y="190" font-size="11" fill="#6b645a" font-family="sans-serif">accept, then fix the time and place</text>
+    <rect x="310" y="105" width="390" height="120" rx="12" fill="#fbe8e5" stroke="#c0392b" stroke-width="2"/>
+    <text x="505" y="132" font-size="16">① すみません、ちょっと…</text><text x="505" y="156" font-size="16">② 〜が あります</text><text x="505" y="180" font-size="16">③ 〜は どう ですか</text><text x="505" y="208" font-size="11" fill="#6b645a" font-family="sans-serif">apology · reason · alternative</text>
+  </g>
+</svg>
+{% endcall %}
+<h4>An invitation accepted</h4>
+{{ mac.dialogue(c4.dialogue_yes) }}
+<h4>An invitation declined</h4>
+{{ mac.dialogue(c4.dialogue_no) }}
+{% call mac.box('ex') %}
+<p><b>Fill in a diary invitation.</b> Template: ____は ひまですか。いっしょに ____ませんか。 / すみません、____は ちょっと…。____は どうですか。</p>
+<ol>
+<li>Ask: どようびは ひまですか。</li>
+<li>Invite: いっしょに ひるごはんを たべませんか。</li>
+<li>Decline and offer: すみません、どようびは ちょっと…。にちようびは どうですか。</li>
+</ol>
+<p>Check: the three-part decline is complete (apology, hint at a problem, alternative day). A flat “いいえ” is never needed.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“ちょっと means ‘a little’, so the person is only a bit busy.”</b> After a day name it means “it’s difficult”, and the listener hears “no”. Do not push; offer another day instead.</p>
+<p><b>“I should explain every reason in detail.”</b> One short reason is enough; the details are not expected.</p>
+<p><b>“Meet at the station with あいます means ‘to date’.”</b> あいます only means “meet”; えきで あいましょう is “let’s meet at the station”.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Role-play both dialogues with a partner. In the second, change the reason and the alternative day and check each date aloud (e.g. にちようび, らいしゅう).</p>
+{% endcall %}
+<p class="next">That is the end of Module 4. Use the self-test checklist below.</p>
+{% endcall %}
+
+{% endcall %}

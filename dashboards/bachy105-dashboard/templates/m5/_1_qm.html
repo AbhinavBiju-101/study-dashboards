@@ -1,0 +1,85 @@
+<h2 id="m5-qm">1. Quantum mechanical calculations</h2>
+<p class="lead">Experiments measure the properties of a substance; <strong>calculations predict them from first principles</strong>. If you can solve the quantum mechanics of the electrons, you get structures, energies, spectra and reaction barriers, for compounds that may not yet exist and intermediates that live for femtoseconds. The difficulty is that exact solutions are impossible beyond one electron, so everything here is about <em>controlled approximation</em>.</p>
+
+<h3 id="m5-qm-why">1.1 Introduction: what computational chemistry is and when to use it</h3>
+<div class="box def"><p><strong>Computational chemistry</strong> uses mathematical models and computer calculations to describe the structure, energy and reactivity of molecules and materials. It sits beside experiment, not instead of it: theory predicts and explains; experiment checks.</p></div>
+<p><strong>What you can ask a computer:</strong> What shape does this molecule take? How strong is this bond? What colour (UV–Vis gap) will it have? Where is the charge? Which of these 10 000 candidates is the best semiconductor? How high is the barrier of this reaction (Module 1), and is the product more stable than the reactant (ΔG)?</p>
+<h4>The method hierarchy</h4>
+<p>Methods trade accuracy against cost. Cost is the time needed as the system grows (N = number of basis functions, roughly proportional to the number of electrons).</p>
+<div class="tbl"><table><tr><th>Level</th><th>What it treats</th><th>Cost scaling</th><th>Typical size</th><th>Good for / limits</th></tr>
+<tr><td><strong>Molecular mechanics</strong> (force fields: UFF, MMFF94, AMBER)</td><td>atoms as balls on springs; no electrons</td><td>~N²</td><td>10⁵–10⁶ atoms</td><td>shapes of big molecules, proteins; cannot make or break bonds, no orbitals</td></tr>
+<tr><td><strong>Semi-empirical</strong> (PM7, GFN-xTB)</td><td>quantum mechanics with fitted shortcuts</td><td>~N²–N³</td><td>10²–10⁴ atoms</td><td>fast pre-optimisation, large systems; less reliable</td></tr>
+<tr><td><strong>Hartree–Fock (HF)</strong></td><td>electrons as independent particles in an average field</td><td>~N⁴</td><td>≈ 100 atoms</td><td>decent shapes; misses electron correlation (poor energies and barriers)</td></tr>
+<tr><td><strong>Density-functional theory (DFT)</strong> (B3LYP, PBE)</td><td>energy from the electron density, with an approximate functional</td><td>~N³–N⁴</td><td>10²–10³ atoms</td><td>the workhorse; good balance; errors of 10–20 kJ/mol typical</td></tr>
+<tr><td><strong>MP2</strong></td><td>correlation by perturbation theory</td><td>~N⁵</td><td>≈ 50 atoms</td><td>better than HF; dispersion forces</td></tr>
+<tr><td><strong>Coupled cluster CCSD(T)</strong></td><td>systematic inclusion of correlation</td><td>~N⁷</td><td>≲ 20 heavy atoms</td><td>the “gold standard”: ≈ 1 kcal/mol (4 kJ/mol) accuracy; very expensive</td></tr></table></div>
+<div class="box ex"><p><strong>What scaling means.</strong> Double the size of the molecule: HF cost rises by 2⁴ = <strong>16×</strong>; CCSD(T) by 2⁷ = <strong>128×</strong>. A job that takes an hour at HF level could take five days at CCSD(T) after doubling. This is why chemists use cheap methods on large systems and reserve expensive ones for small, crucial calculations (for a final energy at a DFT-optimised geometry, say).</p>
+<p><strong>Chemical accuracy</strong> is defined as an error under 1 kcal/mol = 4.184 kJ/mol. Why? A 5.7 kJ/mol error changes an equilibrium constant by a factor of 10 at room temperature, and 10 kJ/mol changes a rate by 57× (Module 1, 3.3 and 5.2). Many reactions are decided by differences of this size.</p></div>
+<div class="box mis"><p><strong>“A bigger, more expensive method is always better.”</strong> A high-level method applied to a wrong structure or wrong chemistry (the wrong spin state, say) gives a precise wrong answer. Validate against an experimental benchmark. <strong>“Computers replace experiments.”</strong> They produce numbers only as good as the model; experiment remains the check.</p></div>
+
+<h3 id="m5-qm-qm">1.2 The Schrödinger equation and the Born–Oppenheimer approximation</h3>
+<p>In quantum mechanics a molecule is described by a <strong>wavefunction</strong> Ψ, which contains everything knowable about it: |Ψ|² gives the probability density of finding the electrons. The allowed energies and wavefunctions come from the time-independent <strong>Schrödinger equation</strong>:</p>
+<div class="eq">Ĥ Ψ = E Ψ</div>
+<p>Ĥ (the Hamiltonian) is the energy operator: kinetic energy of the electrons and nuclei, plus all the electrostatic attractions and repulsions:</p>
+<div class="eq">Ĥ = T̂<sub>e</sub> + T̂<sub>N</sub> + V̂<sub>eN</sub> + V̂<sub>ee</sub> + V̂<sub>NN</sub></div>
+<p>(electron kinetic, nuclear kinetic, electron–nucleus attraction, electron–electron repulsion, nucleus–nucleus repulsion.) The particle-in-a-box energies of Module 3 (4.5) are the simplest example: confinement gives discrete levels E<sub>n</sub> = n²h²/8mL². The hydrogen atom is the other exactly solvable case, giving E<sub>n</sub> = −13.6 eV/n²; for anything with two or more electrons the V̂<sub>ee</sub> term couples all the electrons, and no exact solution exists.</p>
+<h4>The Born–Oppenheimer approximation</h4>
+<p>A proton is about 1836 times heavier than an electron, so electrons rearrange almost instantly when nuclei move. We therefore solve the electron problem with the nuclei <em>frozen</em> at a given geometry R, getting an electronic energy E<sub>el</sub>(R) (adding the nuclear repulsion V<sub>NN</sub>). Repeating for many R traces out the <strong>potential energy surface (PES)</strong>, the energy as a function of nuclear positions. Everything in section 3 (bond lengths, vibrations, reaction barriers) is read off this surface.</p>
+<div class="box ex"><p><strong>Hydrogen-like energies and spectra.</strong> E<sub>n</sub> = −13.6/n² eV. The 2 → 1 transition (Lyman-α): ΔE = 13.6(1 − 1/4) = <strong>10.2 eV</strong>, λ = 1240/10.2 = <strong>121.6 nm</strong> (ultraviolet). The 3 → 2 (Balmer-α): ΔE = 13.6(1/4 − 1/9) = 1.889 eV, λ = <strong>656 nm</strong> (red). These lines are the first spectra ever explained by quantum mechanics, and tie directly to Module 4 (E = 1240/λ).</p></div>
+<div class="box mis"><p><strong>“Born–Oppenheimer says nuclei don’t move.”</strong> It says electrons respond so fast that we can <em>treat</em> nuclear positions as parameters. Nuclei still move on the resulting surface (vibrations, reactions). <strong>“The wavefunction is a real wave you could see.”</strong> Ψ itself is not observable; |Ψ|² (electron density) is.</p></div>
+
+<h3 id="m5-qm-methods">1.3 Hartree–Fock, DFT and beyond: accuracy versus cost <span class="pill">extra</span></h3>
+<h4>Hartree–Fock and the SCF cycle</h4>
+<p>Electrons are fermions: the wavefunction must change sign if two electrons are swapped (the Pauli principle). Hartree–Fock writes Ψ as a single antisymmetrised product of one-electron orbitals (a <strong>Slater determinant</strong>) and lets each electron move in the <em>average</em> field of the others. The orbitals determine the field and the field determines the orbitals, so we iterate until they agree: the <strong>self-consistent field (SCF)</strong> procedure.</p>
+<figure>
+<svg viewBox="0 0 700 150" role="img" aria-label="Self-consistent field cycle">
+<defs><marker id="s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<g font-size="12" text-anchor="middle" font-weight="700"><rect x="10" y="40" width="120" height="50" rx="8" fill="#e6eef2" stroke="#333"/><text x="70" y="62">guess orbitals</text><text x="70" y="78" font-weight="400">(from atoms)</text>
+<rect x="170" y="40" width="130" height="50" rx="8" fill="#e6eef2" stroke="#333"/><text x="235" y="62">build average</text><text x="235" y="78" font-weight="400">field (Fock operator)</text>
+<rect x="340" y="40" width="130" height="50" rx="8" fill="#e6eef2" stroke="#333"/><text x="405" y="62">solve for new</text><text x="405" y="78" font-weight="400">orbitals and energy</text>
+<rect x="510" y="40" width="90" height="50" rx="25" fill="#fff4cf" stroke="#333"/><text x="555" y="62">changed?</text><text x="555" y="78" font-weight="400">ΔE &lt; 10⁻⁸ Ha</text>
+<rect x="630" y="40" width="60" height="50" rx="8" fill="#d6ece8" stroke="#333"/><text x="660" y="70">done</text></g>
+<g stroke="#333" stroke-width="2" fill="none"><path d="M130,65 H170" marker-end="url(#s1)"/><path d="M300,65 H340" marker-end="url(#s1)"/><path d="M470,65 H510" marker-end="url(#s1)"/><path d="M600,65 H630" marker-end="url(#s1)"/><path d="M555,90 V125 H235 V92" marker-end="url(#s1)"/></g>
+<text x="400" y="142" text-anchor="middle" font-size="11" fill="#555">no: use new orbitals and repeat</text><text x="612" y="38" font-size="11" fill="#555">yes</text>
+</svg>
+<figcaption>The SCF loop converges in 10–50 iterations for ordinary molecules; non-convergence is a warning sign.</figcaption></figure>
+<p>Hartree–Fock captures about 99 % of the total electronic energy, but the missing <strong>electron correlation</strong> (electrons avoiding each other more than the average field allows) is just as large as a chemical bond’s energy, so HF alone gives poor bond energies and barriers. Correlation is added by <strong>post-Hartree–Fock</strong> methods (MP2, CCSD(T)).</p>
+<h4>Density-functional theory</h4>
+<p>DFT (Hohenberg–Kohn, Kohn–Sham; Nobel Prize in Chemistry 1998 for Kohn) starts from a remarkable theorem: the ground-state energy is determined by the electron <strong>density</strong> ρ(r), a function of just three coordinates, however many electrons there are. The catch is that the exact functional is unknown, so we use approximations:</p>
+<div class="tbl"><table><tr><th>Rung</th><th>Examples</th><th>Idea</th></tr>
+<tr><td>LDA</td><td>SVWN</td><td>density only (uniform gas)</td></tr>
+<tr><td>GGA</td><td>PBE, BLYP</td><td>adds the density gradient; standard for solids</td></tr>
+<tr><td>Hybrid</td><td>B3LYP, PBE0, HSE06</td><td>mixes in a fraction of exact HF exchange; better energies and band gaps</td></tr>
+<tr><td>Dispersion corrections</td><td>-D3</td><td>add the van der Waals attraction that standard functionals miss</td></tr></table></div>
+<p>DFT costs about as much as HF but includes correlation approximately, hence its dominance. Its weaknesses: delocalisation error, poor treatment of dispersion without corrections, and (important in Section 5) <strong>systematic underestimation of band gaps</strong> by GGA functionals.</p>
+<div class="box mis"><p><strong>“DFT is exact if you use enough basis functions.”</strong> The basis-set limit removes basis error, but the functional itself is still approximate. <strong>“HF is useless.”</strong> It is the starting point for everything else, and gives good geometries and orbital pictures cheaply.</p></div>
+
+<h3 id="m5-qm-basis">1.4 Basis sets and the variational principle <span class="pill">extra</span></h3>
+<p>Orbitals are built from a set of simple mathematical functions centred on the atoms, the <strong>basis set</strong> (almost always Gaussians because their integrals are fast). More functions mean a more flexible description and a lower, more accurate energy, up to a limit.</p>
+<div class="box def"><p><strong>Variational principle:</strong> the energy computed from <em>any</em> trial wavefunction is greater than or equal to the true ground-state energy. So “lower energy = better wavefunction”, and a larger basis set can only improve the energy.</p></div>
+<div class="box ex"><p><strong>Test it on hydrogen.</strong> Take the trial function ψ ∝ e<sup>−ζr</sup>. Its energy (in hartree) is E(ζ) = ζ²/2 − ζ. At ζ = 0.8: E = 0.32 − 0.80 = −0.480; at ζ = 1.2: 0.72 − 1.20 = −0.480; at ζ = 1.0: <strong>−0.500</strong>, the exact answer (−13.6 eV). Every other ζ gives a <em>higher</em> energy, the signature of the variational principle; minimising over ζ finds the best orbital.</p></div>
+<div class="tbl"><table><tr><th>Basis set</th><th>Meaning</th><th>Functions for H₂O</th><th>Use</th></tr>
+<tr><td>STO-3G</td><td>minimal: one function per occupied atomic orbital</td><td>7</td><td>teaching, quick checks</td></tr>
+<tr><td>6-31G(d,p)</td><td>split-valence (two functions per valence orbital) + polarisation (d on heavy atoms, p on H)</td><td>≈ 25</td><td>routine geometries</td></tr>
+<tr><td>6-311+G(d,p)</td><td>triple split-valence + diffuse functions (for anions, lone pairs)</td><td>≈ 40</td><td>better energies</td></tr>
+<tr><td>cc-pVTZ</td><td>correlation-consistent, triple-ζ</td><td>58</td><td>accurate energies; systematically improvable</td></tr></table></div>
+<ul><li><strong>Polarisation functions</strong> let the electron cloud distort (a p orbital on H lets a bond bend toward its partner).</li>
+<li><strong>Diffuse functions</strong> (+) describe loosely held electrons, essential for anions and weak interactions.</li></ul>
+<div class="box mis"><p><strong>“STO-3G is enough for a publication-quality number.”</strong> It is too small for energies. Test sensitivity by repeating with the next larger basis; if the answer changes much, it was not converged.</p></div>
+
+<h3 id="m5-qm-workflow">1.5 A calculation in practice: input, job, output, units <span class="pill">extra</span></h3>
+<p>Every program (Gaussian, ORCA, Psi4, PySCF, xtb; Avogadro for building and viewing) needs the same ingredients:</p>
+<ul><li><strong>Geometry</strong> (atomic symbols and x, y, z in Å, or a Z-matrix of bond lengths and angles);</li>
+<li><strong>Charge and spin multiplicity</strong> (singlet = 2S+1 = 1 with paired electrons; O₂ ground state is a triplet);</li>
+<li><strong>Method and basis</strong> (e.g. B3LYP/6-31G(d));</li>
+<li><strong>Job type:</strong> single point (energy at one geometry), optimisation, frequency, relaxed scan, orbital/density output.</li></ul>
+<div class="box ex"><p><strong>A minimal script</strong> (Python with the PySCF package): a Hartree–Fock energy of water.</p>
+<pre style="overflow-x:auto;background:#f6f3ea;padding:8px;border-radius:6px;font-size:.86rem">from pyscf import gto, scf
+mol = gto.M(atom="O 0 0 0; H 0 0.757 0.587; H 0 -0.757 0.587", basis="6-31g*")
+mf = scf.RHF(mol)
+energy = mf.kernel()          # total energy in hartree, about -76.0
+print(energy * 2625.5, "kJ/mol")</pre>
+<p>Programs report energies in <strong>hartree</strong> (atomic units): 1 Ha = 27.211 eV = 2625.5 kJ/mol = 627.5 kcal/mol; 1 bohr = 0.529 Å. <strong>Example:</strong> E(H₂) = −1.1745 Ha and E(H) = −0.5000 Ha, so the bond energy = 2(−0.5) − (−1.1745) = 0.1745 Ha × 2625.5 = <strong>458 kJ/mol</strong>, matching the experimental D<sub>e</sub> (section 3.1).</p></div>
+<h4>Before trusting a result</h4>
+<ol><li>Did the SCF converge?</li><li>Did the optimisation converge, and does the frequency calculation show <em>no imaginary frequencies</em> for a minimum (exactly one for a transition state)?</li><li>Is the spin state and charge correct?</li><li>Is the basis large enough (does the result change with a larger one)?</li><li>Does the method suit the chemistry (add dispersion for weakly bound systems, diffuse functions for anions)?</li><li>Does the answer agree with a known experimental value for a similar system?</li></ol>
+<div class="box mis"><p><strong>“Energies from different methods can be subtracted.”</strong> Total energies are only meaningful for comparison when computed with the <em>same method, basis and geometry protocol</em>. <strong>“A converged job is a correct job.”</strong> Convergence only means the algorithm finished.</p></div>

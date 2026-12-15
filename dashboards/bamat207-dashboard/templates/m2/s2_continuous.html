@@ -1,0 +1,128 @@
+<h2 id="m2-cont">2. Continuous Distributions</h2>
+<p>Section 1 counted things; this section <b>measures</b> them: strengths, voltages, lifetimes, waiting times. Everything from Module 1 (2.3) carries over: probability is <b>area under a density</b>, \(P(X=x)=0\), endpoints do not matter, and the CDF is \(F(x)=P(X\le x)\) with \(f=F'\). We meet five standard densities, in order of difficulty.</p>
+
+<h3 id="m2-cont-unif">2.1 Uniform distribution</h3>
+<h4>Intuition</h4>
+<p>"Equally likely anywhere in an interval": the arrival time of a bus that comes at a random moment in a 10-minute window, a rounding error, the output of a random number generator. The density is a flat rectangle, so probability is simply proportional to length.</p>
+<div class="box def"><b class="t">Definition: Uniform(a, b)</b>
+<p>\[f(x)=\frac1{b-a}\ (a\le x\le b),\quad F(x)=\frac{x-a}{b-a}\ (a\le x\le b),\quad E[X]=\frac{a+b}2,\quad\operatorname{Var}(X)=\frac{(b-a)^2}{12}.\]</p></div>
+<div class="box why"><b class="t">Why</b>
+<p>The rectangle has width \(b-a\) and must have area 1, so its height is \(1/(b-a)\). The mean is the balance point of a symmetric block, the midpoint. For the variance, \(E[X^2]=\int_a^b\frac{x^2}{b-a}dx=\frac{b^3-a^3}{3(b-a)}=\frac{a^2+ab+b^2}3\), so
+\[\operatorname{Var}=\frac{a^2+ab+b^2}3-\Big(\frac{a+b}2\Big)^2=\frac{4a^2+4ab+4b^2-3a^2-6ab-3b^2}{12}=\frac{(b-a)^2}{12}.\]</p></div>
+<figure id="fig-unif">{% include 'm2/fig/unif.svg' %}
+<figcaption><b>Figure 2.1.</b> Uniform on [2, 8]. The height is 1/6; the shaded area between 3 and 5 is \(2\times\frac16=\frac13\). The CDF is a straight ramp, so mean and median coincide at 5.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example</b>
+<p>\(X\sim\)Uniform(2, 8). \(P(3 \lt X \lt 5)=\dfrac{5-3}{8-2}=\dfrac13\). \(P(X>6.5)=\dfrac{8-6.5}{6}=0.25\). \(E[X]=5\), \(\operatorname{Var}(X)=36/12=3\). <b>Check:</b> integrating \(x^2/6\) from 2 to 8 gives \(28=(4+16+64)/3\), and \(28-25=3\).</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"Uniform means every value has the same probability."</i> Each single value has probability 0. It is equal <b>density</b>, so equal-length intervals have equal probability. Also note a back-link: in Module 1, Section 5.2, the variable \(Y=X^2\) with \(F_X(x)=x^2\) turned out to be Uniform(0,1). That is no accident: for any continuous \(X\), \(F_X(X)\) is uniform on [0,1], which is how computers turn uniform random numbers into samples from any distribution.</p></div>
+<p class="fwd">Next: the most important density in statistics.</p>
+
+<h3 id="m2-cont-norm">2.2 Normal distribution</h3>
+<h4>Intuition</h4>
+<p>Heights, measurement errors, strengths of manufactured parts: whenever many small independent effects add up, the result is bell-shaped. Section 3 (the Central Limit Theorem) explains why. For now we learn how to work with it.</p>
+<div class="box def"><b class="t">Definition: Normal(\(\mu,\sigma^2\))</b>
+<p>\[f(x)=\frac1{\sigma\sqrt{2\pi}}\exp\!\Big(-\frac{(x-\mu)^2}{2\sigma^2}\Big),\quad -\infty \lt x \lt \infty,\qquad E[X]=\mu,\ \operatorname{Var}(X)=\sigma^2.\]
+The curve is symmetric about \(\mu\); \(\sigma\) is the distance from the centre to the inflection points. The <b>standard normal</b> is \(Z\sim N(0,1)\), with CDF written \(\Phi(z)\).</p></div>
+<figure id="fig-nrule">{% include 'm2/fig/norm_rule.svg' %}
+<figcaption><b>Figure 2.2.</b> <b>Left:</b> the 68–95–99.7 rule (exactly 68.27%, 95.45%, 99.73% of the area lies within 1, 2, 3 standard deviations of the mean). <b>Right:</b> changing \(\mu\) slides the bell; changing \(\sigma\) stretches it. The area is always 1.</figcaption></figure>
+<h4>Standardising: one table for all normals</h4>
+<p>The integral of the normal density has no closed-form antiderivative, so probabilities are read from a table (or software) of \(\Phi\), tabulated once for \(N(0,1)\). Any normal is converted to it by
+\[Z=\frac{X-\mu}{\sigma}\ \sim N(0,1).\]</p>
+<div class="box why"><b class="t">Why this works</b>
+<p>\(P(X\le x)=P\big(\tfrac{X-\mu}\sigma\le\tfrac{x-\mu}\sigma\big)=\Phi\big(\tfrac{x-\mu}\sigma\big)\): subtracting \(\mu\) shifts the bell to centre 0, dividing by \(\sigma\) rescales its width to 1, and neither operation changes the <i>shape</i> (a linear change of variable, Module 1 Section 5.3). Areas are preserved, so every normal probability becomes a standard-normal one.</p>
+<p><b>Symmetry:</b> \(\Phi(-z)=1-\Phi(z)\), so only positive \(z\) need to be tabulated. <b>Closure:</b> if \(X\sim N(\mu,\sigma^2)\) then \(aX+b\sim N(a\mu+b,\,a^2\sigma^2)\); and if \(X_1,X_2\) are independent normals then \(X_1+X_2\sim N(\mu_1+\mu_2,\ \sigma_1^2+\sigma_2^2)\) (means add, <b>variances</b> add).</p>
+<p><b>Scope note:</b> showing that the density integrates to 1 needs the polar-coordinates trick for \(\int e^{-x^2/2}dx=\sqrt{2\pi}\); it is beyond what this module requires, and we simply use the result.</p></div>
+<figure id="fig-nz">{% include 'm2/fig/norm_z.svg' %}
+<figcaption><b>Figure 2.3.</b> Standardising a strength \(X\sim N(500,20^2)\). The right tail beyond 530 MPa has exactly the same area as the tail of \(Z\) beyond \(z=1.5\), because 530 is 1.5 standard deviations above the mean.</figcaption></figure>
+<table class="t"><tr><th>\(z\)</th><td>1.00</td><td>1.50</td><td>1.645</td><td>1.96</td><td>2.326</td><td>2.576</td></tr>
+<tr><th>\(\Phi(z)\)</th><td>0.8413</td><td>0.9332</td><td>0.9500</td><td>0.9750</td><td>0.9900</td><td>0.9950</td></tr></table>
+<p class="meta">The last four are the quantiles you will use constantly in Module 3: 1.645 leaves 5% in the upper tail, 1.96 leaves 2.5% in each tail of a 95% interval, 2.576 leaves 0.5% in each tail of a 99% interval.</p>
+<div class="box ex"><b class="t">Worked example: tensile strength</b>
+<p>\(X\sim N(500,\,20^2)\) MPa.</p>
+<p><b>Upper tail:</b> \(P(X>530)=P(Z>1.5)=1-\Phi(1.5)=1-0.9332=0.0668.\)</p>
+<p><b>A band:</b> \(P(470 \lt X \lt 520)=\Phi\big(\tfrac{520-500}{20}\big)-\Phi\big(\tfrac{470-500}{20}\big)=\Phi(1)-\Phi(-1.5)=0.8413-0.0668=0.7745.\)</p>
+<p><b>Inverse problem (a quantile):</b> the strength exceeded by only 10% of parts is the 90th percentile: \(x=\mu+z_{0.90}\sigma=500+1.2816(20)=525.63\) MPa.</p>
+<p><b>Sum of two independent parts:</b> \(X_1+X_2\sim N(1000,\ 20^2+20^2=800)\), standard deviation \(\sqrt{800}=28.28\) (not 40). \(P(X_1+X_2>1060)=P\big(Z>\tfrac{60}{28.28}\big)=P(Z>2.12)=0.0169\).</p>
+<p><b>Check:</b> \(1-\Phi(1.5)=\Phi(-1.5)\) by symmetry, and a numerical integration of the density over 470 to 520 also gives 0.7745.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p><i>"Standard deviations add."</i> Variances add: two independent \(N(500,20^2)\) parts have a sum with \(\sigma=\sqrt{2}\cdot20\approx28.3\). And \(X_1+X_2\) is not \(2X_1\): the second is \(N(1000,40^2)\), far more spread, because it counts one part's deviation twice. Also, the density value \(f(x)\) is not a probability, and "within 2 standard deviations" is 95.45%, not 100%.</p></div>
+<p class="fwd">Next: the density for waiting times, where the interesting fact is what it <i>forgets</i>.</p>
+
+<h3 id="m2-cont-exp">2.3 Exponential distribution</h3>
+<h4>Intuition</h4>
+<p>Events arrive at an average rate \(\lambda\) per hour (a Poisson process, Section 1.5). How long until the <b>next</b> one? That wait is exponential.</p>
+<div class="box def"><b class="t">Definition: Exponential(\(\lambda\))</b>
+<p>\[f(x)=\lambda e^{-\lambda x},\ x\ge0;\quad F(x)=1-e^{-\lambda x};\quad P(X>x)=e^{-\lambda x};\quad E[X]=\frac1\lambda,\ \operatorname{Var}(X)=\frac1{\lambda^2}.\]
+\(\lambda\) is a <b>rate</b> (events per unit time); \(1/\lambda\) is the mean wait.</p></div>
+<div class="box why"><b class="t">Why: the link to Poisson</b>
+<p>Let \(T\) be the wait for the first event. \(T>t\) means <b>no events in \((0,t]\)</b>. The count in that window is Poisson(\(\lambda t\)), so \(P(T>t)=P(\text{count}=0)=e^{-\lambda t}\), hence \(F(t)=1-e^{-\lambda t}\) and \(f=F'=\lambda e^{-\lambda t}\).</p>
+<p><b>Mean.</b> Integrate by parts: \(E[X]=\int_0^\infty x\lambda e^{-\lambda x}dx=\big[-xe^{-\lambda x}\big]_0^\infty+\int_0^\infty e^{-\lambda x}dx=0+\frac1\lambda\). The same step gives \(E[X^2]=2/\lambda^2\), so \(\operatorname{Var}=2/\lambda^2-1/\lambda^2=1/\lambda^2\).</p></div>
+<figure id="fig-exppdf">{% include 'm2/fig/exp_pdf.svg' %}
+<figcaption><b>Figure 2.4.</b> Densities start at height \(\lambda\) and decay; a larger rate means shorter waits. The CDF for \(\lambda=0.5\) per hour reaches 0.5 at the median \(2\ln2=1.39\) h, well below the mean of 2 h (the long right tail pulls the mean up).</figcaption></figure>
+<div class="box def"><b class="t">The memoryless property</b>
+<p>For \(s,t\ge0\): \(P(X>s+t\mid X>s)=P(X>t)\).</p>
+<p><i>Proof:</i> \(\dfrac{P(X>s+t)}{P(X>s)}=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(X>t)\). This is the continuous twin of the geometric property of 1.3, and the exponential is the <b>only</b> continuous distribution on \([0,\infty)\) with it.</p></div>
+<figure id="fig-expmem">{% include 'm2/fig/exp_memoryless.svg' %}
+<figcaption><b>Figure 2.5.</b> A part with an exponential life has already survived 2 hours. The remaining tail (blue, left), slid back to start at 0, is exactly the same curve as a new part's survival curve (right). A used part is "as good as new".</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: time between failures</b>
+<p>A machine fails at rate \(\lambda=0.5\) per hour, so \(X\) (hours to next failure) has mean 2 h and \(\operatorname{Var}(X)=4\).</p>
+<p>\(P(X>3)=e^{-1.5}=0.2231.\)</p>
+<p>\(P(1 \lt X \lt 4)=F(4)-F(1)=e^{-0.5}-e^{-2}=0.6065-0.1353=0.4712.\)</p>
+<p><b>Memoryless:</b> given that 2 hours have passed with no failure, \(P(X>5\mid X>2)=P(X>3)=0.2231\).</p>
+<p><b>Check with the Poisson link:</b> the probability of no failures in 3 hours is Poisson(1.5)'s \(P(0)=e^{-1.5}=0.2231\), the same number.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p><i>"It has been quiet so long, a failure must be coming."</i> Not for an exponential: that is the gambler's fallacy again (see 1.3). If real wear makes the failure chance <b>grow</b> with age, the exponential is the wrong model; use the Weibull (2.5). Also keep \(\lambda\) (a rate) distinct from \(1/\lambda\) (a mean); some books parametrise by the mean \(\theta=1/\lambda\), so read the definition before using a formula.</p></div>
+<p class="fwd">Next: wait not for the first event but for the \(\alpha\)-th.</p>
+
+<h3 id="m2-cont-gamma">2.4 Gamma distribution</h3>
+<h4>Intuition</h4>
+<p>If one wait is exponential, the wait for the 3rd failure is a sum of three exponential gaps (Figure 2.6, right). That sum, and its smooth generalisation to non-integer shapes, is the gamma distribution.</p>
+<div class="box def"><b class="t">Definition: the gamma function and Gamma(\(\alpha,\lambda\))</b>
+<p>The <b>gamma function</b> is \(\Gamma(\alpha)=\int_0^\infty x^{\alpha-1}e^{-x}dx\) for \(\alpha>0\). It satisfies \(\Gamma(\alpha+1)=\alpha\Gamma(\alpha)\), \(\Gamma(n)=(n-1)!\) for integers, and \(\Gamma(\tfrac12)=\sqrt\pi\).</p>
+<p>\(X\sim\)Gamma(\(\alpha,\lambda\)) (shape \(\alpha\), rate \(\lambda\)) has
+\[f(x)=\frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x},\ x>0;\qquad E[X]=\frac\alpha\lambda,\quad\operatorname{Var}(X)=\frac\alpha{\lambda^2}.\]</p></div>
+<div class="box why"><b class="t">Why these facts hold</b>
+<p><b>Recurrence.</b> Integration by parts: \(\Gamma(\alpha+1)=\int_0^\infty x^\alpha e^{-x}dx=[-x^\alpha e^{-x}]_0^\infty+\alpha\int_0^\infty x^{\alpha-1}e^{-x}dx=\alpha\Gamma(\alpha)\). With \(\Gamma(1)=1\) this builds \(\Gamma(n)=(n-1)!\). (\(\Gamma(\tfrac12)=\sqrt\pi\) is the Gaussian integral again; used, not derived.)</p>
+<p><b>Why the density integrates to 1:</b> substitute \(u=\lambda x\): \(\int_0^\infty x^{\alpha-1}e^{-\lambda x}dx=\Gamma(\alpha)/\lambda^\alpha\); the constant in front is exactly the reciprocal.</p>
+<p><b>Special cases.</b> \(\alpha=1\): \(f=\lambda e^{-\lambda x}\), the exponential. <b>Integer \(\alpha\)</b> (the <i>Erlang</i> distribution): \(X=T_1+\cdots+T_\alpha\) with independent exponential gaps, so \(E[X]=\alpha/\lambda\) and \(\operatorname{Var}(X)=\alpha/\lambda^2\) follow from linearity and independence. And \(\chi^2_\nu=\)Gamma(\(\nu/2\), rate \(\tfrac12\)), used in Section 4.1.</p></div>
+<figure id="fig-gammapdf">{% include 'm2/fig/gamma_pdf.svg' %}
+<figcaption><b>Figure 2.6.</b> <b>Left:</b> gamma densities with rate 1. Shape 1 is the exponential; larger shapes move the hump right (near \((\alpha-1)/\lambda\)) and make it more symmetric. <b>Right:</b> why: the third event's arrival time is the sum of three exponential gaps.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: waiting for the third event</b>
+<p>Events occur at rate \(\lambda=2\) per hour. \(X\) = time of the 3rd event \(\sim\)Gamma(3, 2): \(E[X]=3/2=1.5\) h, \(\operatorname{Var}(X)=3/4=0.75\).</p>
+<p>\(P(X\le1)\): the 3rd event is by time 1 exactly when at least 3 events occur in \([0,1]\), a Poisson(2) count. So
+\(P(X\le1)=1-e^{-2}\big(1+2+\tfrac{2^2}{2!}\big)=1-5e^{-2}=1-0.6767=0.3233.\)</p>
+<p><b>Check:</b> integrating the Gamma(3, 2) density over \((0,1)\) numerically gives 0.3233, and a simulation of three exponential gaps gave mean 1.502 and variance 0.754.</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"Gamma(\(\alpha,\beta\)) always has mean \(\alpha\beta\)."</i> That is true only for the <b>scale</b> parametrisation \(\beta=1/\lambda\); with the <b>rate</b> \(\lambda\) used here the mean is \(\alpha/\lambda\). Textbooks and software differ, so always check which is meant. And do not confuse the gamma <i>function</i> \(\Gamma\) (a number) with the gamma <i>distribution</i> (a density).</p></div>
+<p class="fwd">Last in this section: a lifetime model whose failure rate can change with age.</p>
+
+<h3 id="m2-cont-weib">2.5 Weibull distribution</h3>
+<h4>Intuition</h4>
+<p>Real components do not always age like an exponential. New electronics fail early from defects ("infant mortality"); bearings wear out. The <b>hazard rate</b> \(h(x)\), the instantaneous failure rate of a part that has survived to time \(x\), captures this, and the Weibull lets it fall, stay flat or rise.</p>
+<div class="box def"><b class="t">Definition: Weibull(\(k,s\)) and the hazard rate</b>
+<p>With shape \(k>0\) and scale \(s>0\):
+\[F(x)=1-e^{-(x/s)^k},\quad f(x)=\frac ks\Big(\frac xs\Big)^{k-1}e^{-(x/s)^k},\ x\ge0.\]
+The <b>hazard rate</b> of any lifetime is \(h(x)=\dfrac{f(x)}{P(X>x)}\). For the Weibull,
+\[h(x)=\frac ks\Big(\frac xs\Big)^{k-1},\qquad E[X]=s\,\Gamma\!\Big(1+\frac1k\Big),\qquad\operatorname{Var}(X)=s^2\Big[\Gamma\!\Big(1+\frac2k\Big)-\Gamma\!\Big(1+\frac1k\Big)^2\Big],\qquad\text{median}=s(\ln2)^{1/k}.\]</p></div>
+<div class="box why"><b class="t">Why the hazard behaves as it does</b>
+<p>\(h(x)\,dx\approx P(\text{fails in }(x,x+dx)\mid\text{survived to }x)\). Since \(P(X>x)=e^{-(x/s)^k}\), dividing \(f\) by it cancels the exponential and leaves \(h(x)=\frac ks(x/s)^{k-1}\), a <b>power of \(x\)</b>:</p>
+<p>\(k \lt 1\): exponent negative, hazard <b>falls</b> (early failures weeded out). \(k=1\): hazard \(=1/s\) constant, so the Weibull is the exponential (memoryless). \(k>1\): hazard <b>rises</b> (wear-out), linearly for \(k=2\).</p></div>
+<figure id="fig-weib">{% include 'm2/fig/weibull.svg' %}
+<figcaption><b>Figure 2.7.</b> Weibull densities (left) and hazard rates (right) for scale \(s=1\). The hazard plot is the quickest way to read the shape parameter: falling, flat, rising.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: a bearing</b>
+<p>A bearing life (hours) is Weibull with \(k=2\), \(s=100\).</p>
+<p>\(P(X>80)=e^{-(0.8)^2}=e^{-0.64}=0.5273.\)</p>
+<p>Median \(=100\sqrt{\ln2}=83.26\) h. Mean \(=100\,\Gamma(1.5)=100\times0.8862=88.62\) h. Variance \(=100^2[\Gamma(2)-\Gamma(1.5)^2]=10{,}000(1-0.7854)=2146\), so \(\sigma=46.3\) h.</p>
+<p>Hazard: \(h(50)=\frac{2}{100}\cdot0.5=0.010\) per hour; \(h(100)=0.020\) per hour. Failure risk doubles between 50 and 100 hours: wear-out.</p>
+<p><b>No memorylessness:</b> a bearing that has already survived 50 h has \(P(X>80\mid X>50)=\dfrac{e^{-0.64}}{e^{-0.25}}=0.6771\). For an exponential with the same mean this would equal the fresh-part value \(P(X>30)\) (about 0.74 when the mean is 100); here it is 0.6771 against a fresh bearing's \(P(X>30)=e^{-0.09}=0.9139\), so the older bearing is clearly <i>worse</i> for the next 30 h. Age matters.</p>
+<p><b>Check:</b> setting \(k=1\) gives \(P(X>70)=e^{-0.7}\), identical to the exponential with mean 100.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p><i>"The scale \(s\) is the mean."</i> The mean is \(s\Gamma(1+1/k)\): 88.6, not 100, here (they agree only when \(k=1\)). <i>"A constant hazard is always a bad sign."</i> It only means no ageing, which is the right assumption for, say, random shocks. Use the hazard shape to choose the model: falling \(\to k \lt 1\), flat \(\to\) exponential, rising \(\to k>1\).</p></div>
+
+<h4>Section 2 summary</h4>
+<div class="scroll"><table class="t"><tr><th>Distribution</th><th>Models</th><th>Density</th><th>Mean</th><th>Variance</th></tr>
+<tr><td>Uniform(\(a,b\))</td><td>no preferred value in an interval</td><td>\(1/(b-a)\)</td><td>\((a+b)/2\)</td><td>\((b-a)^2/12\)</td></tr>
+<tr><td>Normal(\(\mu,\sigma^2\))</td><td>sums of many small effects</td><td>\(\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}\)</td><td>\(\mu\)</td><td>\(\sigma^2\)</td></tr>
+<tr><td>Exponential(\(\lambda\))</td><td>wait for 1st event; no ageing</td><td>\(\lambda e^{-\lambda x}\)</td><td>\(1/\lambda\)</td><td>\(1/\lambda^2\)</td></tr>
+<tr><td>Gamma(\(\alpha,\lambda\))</td><td>wait for \(\alpha\)-th event</td><td>\(\frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}\)</td><td>\(\alpha/\lambda\)</td><td>\(\alpha/\lambda^2\)</td></tr>
+<tr><td>Weibull(\(k,s\))</td><td>lifetimes with changing hazard</td><td>\(\frac ks(\frac xs)^{k-1}e^{-(x/s)^k}\)</td><td>\(s\Gamma(1+\frac1k)\)</td><td>see 2.5</td></tr></table></div>

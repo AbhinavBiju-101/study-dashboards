@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}BAJAP101 Japanese Level I{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body{% block bodyattr %}{% endblock %}>
+<nav class="topnav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="{{ url_for('index') }}">BAJAP101 <small>Japanese Level I</small></a>
+    <a class="nl{% if request.endpoint == 'index' %} on{% endif %}" href="{{ url_for('index') }}">Dashboard</a>
+    {% for b in built %}<a class="nl{% if request.view_args and request.view_args.get('n') == b.n %} on{% endif %}" href="{{ url_for('module', n=b.n) }}">Module {{ b.n }}</a>{% endfor %}
+    <a class="nl{% if request.endpoint == 'quiz_setup' %} on{% endif %}" href="{{ url_for('quiz_setup') }}">Quiz builder</a>
+    <a class="nl{% if request.endpoint == 'recap' %} on{% endif %}" href="{{ url_for('recap') }}">Exam info</a>
+    <span class="sp"></span>
+    {% block navextra %}{% endblock %}
+  </div>
+</nav>
+{% block content %}{% endblock %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

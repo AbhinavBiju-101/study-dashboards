@@ -1,0 +1,174 @@
+<h2 id="m2-batteries">2. Classification of batteries and Li-ion chemistry</h2>
+<p class="lead">A single galvanic cell gives 1–4 V, rarely what a device needs and never for long. A <strong>battery</strong> is one or more cells packaged together (in series for voltage, in parallel for capacity). The questions that sort every battery are: <em>can it be recharged?</em> and <em>is the chemistry stored ready, or kept apart until needed?</em></p>
+
+<h3 id="m2-batteries-classes">2.1 Classification of batteries</h3>
+<figure>
+<svg viewBox="0 0 720 290" role="img" aria-label="Classification tree of batteries">
+<rect x="280" y="10" width="160" height="38" rx="8" fill="#1d2a2f"/><text x="360" y="35" text-anchor="middle" fill="#fff" font-size="16" font-family="Georgia">Batteries</text>
+<path d="M360,48 V72 M120,72 H600 M120,72 V92 M360,72 V92 M600,72 V92" stroke="#555" stroke-width="2" fill="none"/>
+<g font-size="13" text-anchor="middle">
+<rect x="20" y="92" width="200" height="50" rx="8" fill="#fdf1e4" stroke="#d79a52"/><text x="120" y="113" font-weight="700">Primary</text><text x="120" y="130">use once, then discard</text>
+<rect x="260" y="92" width="200" height="50" rx="8" fill="#eef7f0" stroke="#6aaa80"/><text x="360" y="113" font-weight="700">Secondary</text><text x="360" y="130">rechargeable</text>
+<rect x="500" y="92" width="200" height="50" rx="8" fill="#edf3fb" stroke="#6d92c6"/><text x="600" y="113" font-weight="700">Reserve</text><text x="600" y="130">inactive until activated</text>
+<text x="120" y="170">Zn–C (Leclanché)</text><text x="120" y="190">alkaline Zn–MnO₂</text><text x="120" y="210">Li–MnO₂ coin cell</text>
+<text x="360" y="170">lead–acid (car)</text><text x="360" y="190">Ni–Cd, Ni–MH</text><text x="360" y="210">Li-ion</text>
+<text x="600" y="170">Zn–Ag₂O (water-activated)</text><text x="600" y="190">Mg–AgCl (sea water)</text><text x="600" y="210">thermal batteries</text>
+<text x="120" y="250" fill="#777">remote, clock, torch</text><text x="360" y="250" fill="#777">phones, EVs, grid storage</text><text x="600" y="250" fill="#777">missiles, sonobuoys, emergency</text>
+</g></svg>
+<figcaption>The sort is by <em>what you can do with the reaction</em>, not by chemistry: the same element (lithium) appears in both primary and secondary batteries.</figcaption></figure>
+
+<div class="box def"><p><strong>Primary battery:</strong> the cell reaction is essentially irreversible; once the reactants are used up the battery is discarded. <strong>Secondary battery:</strong> the reaction can be reversed by passing current in the opposite direction (the cell becomes electrolytic while charging, 1.3). <strong>Reserve battery:</strong> a key component, normally the electrolyte, is kept apart and added only when needed, so the battery has a very long shelf life.</p></div>
+<div class="tbl"><table>
+<tr><th></th><th>Primary</th><th>Secondary</th><th>Reserve</th></tr>
+<tr><td>Rechargeable</td><td>No</td><td>Yes (hundreds–thousands of cycles)</td><td>No</td></tr>
+<tr><td>Typical example</td><td>Zn–C dry cell: Zn anode, MnO₂ cathode, NH₄Cl/ZnCl₂ paste</td><td>Lead–acid: Pb anode, PbO₂ cathode, H₂SO₄; ~2.0 V per cell</td><td>Mg/AgCl, activated by sea water</td></tr>
+<tr><td>Why chosen</td><td>cheap, long shelf life, no maintenance</td><td>cheaper per use over many cycles</td><td>can wait for years, then deliver power at once</td></tr></table></div>
+<div class="box mis"><p><strong>“Secondary” does not mean “second-best”.</strong> It means <em>can be recharged</em> (the reaction is reversible). Another trap: a 12 V car battery is six 2.0 V lead–acid cells in series (6 × 2.0 = 12 V), not a single 12 V cell.</p></div>
+<p class="fwd">To compare any of these on a datasheet you need the three numbers in 2.2.</p>
+
+<h3 id="m2-batteries-metrics">2.2 Battery parameters: voltage, capacity, energy</h3>
+<div class="box def"><p><strong>Voltage (V):</strong> E of the cell, set by the chemistry (1.2 and 1.1 above). <strong>Capacity (Ah or mAh):</strong> total charge deliverable = current × time. <strong>Energy (Wh):</strong> capacity × voltage. <strong>C-rate:</strong> discharge current as a multiple of capacity; 1C empties the battery in 1 hour.</p></div>
+<div class="eq">Energy (Wh) = Capacity (Ah) × Voltage (V) &nbsp;&nbsp;|&nbsp;&nbsp; time (h) ≈ capacity / current &nbsp;&nbsp;|&nbsp;&nbsp; C-rate = current / capacity</div>
+<p><strong>Capacity from the chemistry (Faraday).</strong> Moving one mole of electrons is 96 485 C. Since 1 Ah = 3600 C, one mole of e⁻ = 96 485/3600 = 26.8 Ah. So the <em>theoretical specific capacity</em> of a material with molar mass M that releases <em>z</em> electrons per formula unit is</p>
+<div class="eq">Q<sub>sp</sub> = z × 26 801 / M &nbsp;&nbsp; (mAh g⁻¹)</div>
+<div class="box ex"><p><strong>Phone battery.</strong> 3000 mAh at nominal 3.7 V. Energy = 3.0 Ah × 3.7 V = <strong>11.1 Wh</strong>. Run at 1.5 A: time ≈ 3.0/1.5 = 2.0 h, which is a C-rate of 1.5/3.0 = <strong>0.5 C</strong>.</p>
+<p><strong>Zinc needed for 1 Ah.</strong> Zn → Zn²⁺ + 2e⁻ (z = 2, M = 65.38): Q<sub>sp</sub> = 2 × 26 801/65.38 = 820 mAh g⁻¹, so 1 Ah needs 1000/820 = <strong>1.22 g</strong> of zinc. Check with 26.8 Ah per mole e⁻: 65.38/(2 × 26.8) = 1.22 g ✓.</p></div>
+<div class="box mis"><p><strong>“Higher mAh means a more powerful battery.”</strong> mAh is <em>charge</em>, not energy. A 3000 mAh, 1.5 V cell stores 4.5 Wh; a 3000 mAh, 3.7 V cell stores 11.1 Wh. Compare using Wh, or use the same voltage. And “power” (W) is how <em>fast</em> energy is delivered, which is what the C-rate controls.</p></div>
+
+<h3 id="m2-batteries-liion">2.3 Chemistry of the Li-ion secondary battery</h3>
+<p class="lead">Lithium has the most negative E° of any element (−3.04 V, table in 1.2) and is the lightest metal, so it gives high voltage per gram. Pure Li metal is dangerous to recharge (it grows needle-like dendrites that short the cell). The Li-ion idea avoids it: <em>never use Li metal at all; keep lithium as ions that shuttle between two host materials</em>. Hence “rocking-chair” battery.</p>
+<div class="box def"><p>A <strong>Li-ion cell</strong>: <em>cathode</em> = lithium metal oxide such as LiCoO₂; <em>anode</em> = graphite; <em>electrolyte</em> = a Li salt (LiPF₆) in organic carbonates; a porous <em>separator</em> prevents contact. Li⁺ moves in and out of the layered hosts by <strong>intercalation</strong> (inserting into the gaps between layers without breaking the structure).</p></div>
+
+<figure>
+<svg viewBox="0 0 720 330" role="img" aria-label="Rocking chair Li-ion cell: lithium ions move between graphite and LiCoO2">
+<defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f6b"/></marker>
+<marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<rect x="60" y="95" width="160" height="170" fill="#4a4a4a"/>
+<g stroke="#999" stroke-width="2"><line x1="60" y1="125" x2="220" y2="125"/><line x1="60" y1="155" x2="220" y2="155"/><line x1="60" y1="185" x2="220" y2="185"/><line x1="60" y1="215" x2="220" y2="215"/><line x1="60" y1="245" x2="220" y2="245"/></g>
+<rect x="500" y="95" width="160" height="170" fill="#d9b44a"/>
+<g stroke="#8a6d17" stroke-width="2"><line x1="500" y1="125" x2="660" y2="125"/><line x1="500" y1="155" x2="660" y2="155"/><line x1="500" y1="185" x2="660" y2="185"/><line x1="500" y1="215" x2="660" y2="215"/><line x1="500" y1="245" x2="660" y2="245"/></g>
+<line x1="360" y1="85" x2="360" y2="275" stroke="#777" stroke-width="3" stroke-dasharray="6 5"/><text x="360" y="292" text-anchor="middle" font-size="12" fill="#555">porous separator</text>
+<text x="140" y="285" text-anchor="middle" font-size="13" font-weight="700">Graphite (LiₓC₆)</text><text x="140" y="302" text-anchor="middle" font-size="12">ANODE on discharge (−)</text>
+<text x="580" y="285" text-anchor="middle" font-size="13" font-weight="700">LiCoO₂ ⇄ Li₁₋ₓCoO₂</text><text x="580" y="302" text-anchor="middle" font-size="12">CATHODE on discharge (+)</text>
+<g fill="#1f6f6b"><circle cx="100" cy="140" r="5"/><circle cx="150" cy="170" r="5"/><circle cx="110" cy="200" r="5"/><circle cx="180" cy="230" r="5"/><circle cx="560" cy="170" r="5"/></g>
+<path d="M232,140 H488" stroke="#1f6f6b" stroke-width="3" marker-end="url(#a4)" fill="none"/><text x="360" y="132" text-anchor="middle" font-size="13" fill="#1f6f6b" font-weight="700">Li⁺ on discharge</text>
+<path d="M488,210 H232" stroke="#1f6f6b" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#a4)" fill="none"/><text x="360" y="232" text-anchor="middle" font-size="13" fill="#1f6f6b">Li⁺ on charge</text>
+<text x="360" y="182" text-anchor="middle" font-size="12" fill="#555">electrolyte: LiPF₆ in EC/DMC</text>
+<path d="M140,95 V45 H320 M400,45 H580 V95" fill="none" stroke="#333" stroke-width="2.5"/>
+<rect x="320" y="29" width="80" height="32" fill="#fff" stroke="#333" stroke-width="2"/><text x="360" y="50" text-anchor="middle" font-size="13">load</text>
+<path d="M170,32 H300" stroke="#b3261e" stroke-width="2.5" marker-end="url(#a5)" fill="none"/><text x="235" y="22" text-anchor="middle" font-size="12" fill="#b3261e">e⁻ on discharge (reverse on charge)</text>
+</svg>
+<figcaption>The lithium atoms do not “travel”; Li⁺ ions swim through the electrolyte while the matching electrons run through the outside circuit. Each Li⁺ that enters the cathode needs one e⁻ to arrive at the same time, which is why it is ions in, electrons round.</figcaption></figure>
+
+<h4>Reactions (discharge →, charge ←)</h4>
+<div class="eq">Anode: &nbsp; Li<sub>x</sub>C₆ ⇄ 6C + x Li⁺ + x e⁻<br>Cathode: &nbsp; Li₁₋ₓCoO₂ + x Li⁺ + x e⁻ ⇄ LiCoO₂<br>Overall: &nbsp; Li<sub>x</sub>C₆ + Li₁₋ₓCoO₂ ⇄ 6C + LiCoO₂</div>
+<p>Cobalt changes oxidation state (Co⁴⁺ → Co³⁺ on discharge) to balance the incoming charge, which is the oxide-semiconductor point from 1.4. Nominal cell voltage is about 3.6–3.7 V, three times a zinc cell, because both electrodes hold Li at very different energies (graphite near Li metal’s potential, LiCoO₂ about 4 V above it).</p>
+
+<div class="box ex"><p><strong>Why not use all the lithium?</strong> Theoretical specific capacity of LiCoO₂ (M = 6.94 + 58.93 + 32.00 = 97.87 g mol⁻¹, z = 1): 26 801/97.87 = <strong>274 mAh g⁻¹</strong>. In practice only about x ≈ 0.5 of the Li can be removed before the layered structure becomes unstable, so the usable capacity is about 0.5 × 274 ≈ <strong>137 mAh g⁻¹</strong>.</p>
+<p>Graphite holds one Li per six carbons (LiC₆, M = 72.07): 26 801/72.07 = <strong>372 mAh g⁻¹</strong>. The anode is much more “capacious” per gram than the cathode, so the cathode limits energy density, which is why most research is on better cathodes.</p>
+<p><em>(Practical figures vary with cell design; the arithmetic above is the textbook ceiling.)</em></p></div>
+
+<h4>Three things that decide life and safety</h4>
+<ul>
+<li><strong>SEI (solid–electrolyte interphase).</strong> On the first charge the electrolyte decomposes slightly on graphite and forms a thin Li⁺-conducting, electron-insulating film. It protects the anode afterwards; this is why the first cycle loses some capacity permanently.</li>
+<li><strong>Organic electrolyte, not water.</strong> Water would react with the graphite–Li anode, and its stability window (about 1.23 V) is far below 3.7 V. Hence flammable carbonate solvents.</li>
+<li><strong>Safety.</strong> Overcharging or short-circuiting can drive heat, which decomposes the electrolyte, which gives more heat: <em>thermal runaway</em>. Phones therefore include protection circuits and voltage limits.</li>
+</ul>
+<div class="box mis"><p><strong>“Li-ion batteries contain Li metal.”</strong> No: lithium is present only as Li⁺ inside the host lattices (that is the entire point). <strong>“Charging is just ‘filling’ the battery with electrons.”</strong> No: the electrons come out of the cathode and go into the anode, and Li⁺ moves with them; the battery is electrically neutral before and after.</p></div>
+<p class="fwd">Li-ion cells are “closed”: the fuel is stored inside and runs out. The next section is about cells where the fuel is <em>fed in from outside</em>.</p>
+
+<hr>
+<p class="fwd"><span class="pill">extra</span> The syllabus names Li-ion specifically; the four subsections below are the material a battery chapter would add around it. 2.4 gives the older chemistries that still dominate cars and torches; 2.5–2.7 go deeper on what makes a Li-ion cell good, how long it lasts, and what might replace it.</p>
+
+<h3 id="m2-batteries-specific">2.4 Specific systems: Leclanché, alkaline, lead–acid, Ni–Cd and Ni–MH <span class="pill">extra</span></h3>
+<h4>Zinc–carbon (Leclanché) dry cell: primary</h4>
+<p>Zn can (anode), MnO₂ mixed with carbon (cathode, the graphite rod is only a current collector), NH₄Cl/ZnCl₂ paste electrolyte. Anode: Zn → Zn²⁺ + 2e⁻. Cathode: 2MnO₂ + 2NH₄⁺ + 2e⁻ → Mn₂O₃ + 2NH₃ + H₂O. Voltage ≈ 1.5 V. Cheap, but the Zn can thins and leaks, and voltage falls steadily as it is used.</p>
+<h4>Alkaline Zn–MnO₂: primary (or limited-recharge)</h4>
+<p>Same electrode pair, but powdered Zn inside, a KOH electrolyte, and the steel can is the cathode current collector. Anode: Zn + 2OH⁻ → Zn(OH)₂ + 2e⁻. Cathode: 2MnO₂ + H₂O + 2e⁻ → Mn₂O₃ + 2OH⁻. ≈ 1.5 V with higher capacity and better high-current performance, because powdered Zn gives a large surface and KOH is a much better conductor.</p>
+<h4>Lead–acid battery: secondary (car battery)</h4>
+<div class="eq">Discharge: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O &nbsp;&nbsp; (charge: reverse)</div>
+<p>Anode (discharge): Pb + SO₄²⁻ → PbSO₄ + 2e⁻ (E° ≈ −0.36 V as a reduction). Cathode: PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O (E° ≈ +1.69 V). Cell E° ≈ 1.69 − (−0.36) = <strong>2.05 V</strong>, six cells give ≈ 12 V.</p>
+<div class="box ex"><p><strong>Charge indicator.</strong> Sulfuric acid is consumed on discharge (2 mol per 2 mol e⁻) and water is produced, so the electrolyte density falls from about 1.28 g mL⁻¹ (full) toward 1.10 (flat). A hydrometer therefore reads the state of charge directly: lead–acid is the one battery where the electrolyte is a reactant.</p>
+<p><strong>Lead needed.</strong> Pb → Pb²⁺ + 2e⁻: z = 2, M = 207.2, so theoretical Pb per Ah = 207.2/(2 × 26.8) = 3.87 g. For a 60 Ah battery: 60 × 3.87 = <strong>232 g</strong> of Pb must react (in practice about 2–3 times more is built in, since not all active material is used).</p></div>
+<ul><li><strong>Pros:</strong> cheap, robust, huge surge current (starter motors), recyclable (&gt;95 % of lead recycled).</li>
+<li><strong>Cons:</strong> heavy (low specific energy, ~30–40 Wh kg⁻¹), toxic lead, slow charging, <em>sulfation</em> (large PbSO₄ crystals form on prolonged partial charge and won’t convert back).</li></ul>
+<h4>Nickel–cadmium and nickel–metal hydride: secondary</h4>
+<div class="tbl"><table><tr><th></th><th>Ni–Cd</th><th>Ni–MH</th></tr>
+<tr><td>Cathode</td><td colspan="2">NiOOH + H₂O + e⁻ ⇌ Ni(OH)₂ + OH⁻ (both)</td></tr>
+<tr><td>Anode</td><td>Cd + 2OH⁻ ⇌ Cd(OH)₂ + 2e⁻</td><td>MH + OH⁻ ⇌ M + H₂O + e⁻ (hydrogen stored in an alloy, M)</td></tr>
+<tr><td>Voltage</td><td>1.2 V</td><td>1.2 V</td></tr>
+<tr><td>Notes</td><td>long life, tolerates abuse; Cd is toxic (restricted); “memory effect”</td><td>~40 % more capacity than Ni–Cd, no Cd; higher self-discharge; used in hybrid cars</td></tr></table></div>
+<div class="box mis"><p><strong>“All AA-sized batteries are equal.”</strong> Same size, very different voltage and capacity: an alkaline AA is 1.5 V, ~2.5 Ah; an Ni–MH AA is 1.2 V, ~2 Ah. For a device that needs 3 cells, 4.5 V from alkaline vs 3.6 V from Ni–MH can matter. <strong>“Lead–acid is obsolete.”</strong> It is still the biggest rechargeable battery by market volume, because it is the cheapest per kWh of starting-power.</p></div>
+
+<h3 id="m2-batteries-materials">2.5 Li-ion materials: cathode and anode families <span class="pill">extra</span></h3>
+<p>2.3 used the original LiCoO₂/graphite pairing. Modern cells are named by their cathode, because that is what most controls cost, safety and energy.</p>
+<div class="tbl"><table><tr><th>Cathode</th><th>Formula</th><th>Avg. voltage vs Li</th><th>Practical capacity (mAh g⁻¹)</th><th>Strengths / weaknesses</th></tr>
+<tr><td>LCO</td><td>LiCoO₂ (layered)</td><td>≈ 3.9 V</td><td>≈ 140</td><td>high energy density, phones; Co expensive, less safe</td></tr>
+<tr><td>NMC</td><td>LiNiₓMnᵧCo₂O₂ (layered)</td><td>≈ 3.7 V</td><td>≈ 150–200</td><td>cars; cobalt reduced by Ni, tunable</td></tr>
+<tr><td>LMO</td><td>LiMn₂O₄ (spinel)</td><td>≈ 4.0 V</td><td>≈ 100–120</td><td>cheap, safe; Mn dissolves, shorter life</td></tr>
+<tr><td>LFP</td><td>LiFePO₄ (olivine)</td><td>≈ 3.4 V</td><td>≈ 150–165</td><td>very safe and long-life, no Co/Ni; lower voltage, lower energy; poor conductivity so needs carbon coating</td></tr></table></div>
+<div class="box ex"><p><strong>Theoretical capacity of LiFePO₄.</strong> M = 6.94 + 55.85 + 30.97 + 4 × 16.00 = 157.76 g mol⁻¹, z = 1: Q<sub>sp</sub> = 26 801/157.76 = <strong>170 mAh g⁻¹</strong>. Unlike LiCoO₂ (where only ~0.5 Li can be removed, 2.3) nearly all the Li in LFP can be cycled, so the practical figure is close to the theoretical: 150–165.</p>
+<p><strong>Material-level energy.</strong> LFP: 170 mAh g⁻¹ × 3.4 V ≈ <strong>578 Wh kg⁻¹</strong> of cathode. LCO at x = 0.5: 137 × 3.9 ≈ <strong>534 Wh kg⁻¹</strong>. Close on paper; but pack-level numbers are far lower (~150–250 Wh kg⁻¹) because the cell also contains anode, electrolyte, separator, casing, cooling.</p></div>
+<h4>Anodes</h4>
+<div class="tbl"><table><tr><th>Anode</th><th>Reaction / host</th><th>Voltage vs Li</th><th>Capacity (mAh g⁻¹)</th><th>Notes</th></tr>
+<tr><td>Graphite</td><td>C₆ + Li⁺ + e⁻ ⇌ LiC₆</td><td>≈ 0.1 V</td><td>372</td><td>standard; low voltage = high cell voltage</td></tr>
+<tr><td>LTO</td><td>Li₄Ti₅O₁₂ (3 Li per f.u.)</td><td>≈ 1.55 V</td><td>≈ 175</td><td>very fast, very long life, no SEI problems; lowers cell voltage</td></tr>
+<tr><td>Silicon</td><td>Si + 3.75Li ⇌ Li₁₅Si₄</td><td>≈ 0.3 V</td><td>≈ 3 580 per g Si</td><td>about 10 × graphite capacity but swells ~300 %, cracks; used as small additive to graphite</td></tr></table></div>
+<div class="box ex"><p><strong>Why Si is exciting and difficult.</strong> Li₁₅Si₄: 15 e⁻ per 4 Si, M = 4 × 28.09 = 112.3 g: Q<sub>sp</sub> = 15 × 26 801/112.3 = <strong>3 580 mAh g⁻¹</strong> (9.6 × graphite’s 372). But the volume change on lithiation breaks the SEI (2.3) repeatedly, consuming Li and electrolyte, so batteries use a few percent of Si mixed into graphite.</p></div>
+<h4>Electrolyte and separator</h4>
+<ul><li><strong>Electrolyte:</strong> 1 M LiPF₆ in a mixture of cyclic and linear carbonates (ethylene carbonate EC + dimethyl carbonate DMC). EC helps form the SEI; DMC lowers viscosity. Must be anhydrous because LiPF₆ + H₂O → HF.</li>
+<li><strong>Separator:</strong> a thin (~15–25 µm) porous polyolefin film that lets Li⁺ pass but blocks electrons and contact. Some melt (“shutdown”) when hot, stopping ion flow: a built-in safety feature.</li>
+<li><strong>Current collectors:</strong> Al foil under the cathode, Cu foil under the anode (Al would alloy with Li at the anode’s low potential, which is why Cu is used there).</li></ul>
+<div class="box mis"><p><strong>“Higher voltage cathode = better battery.”</strong> Not automatically: above about 4.3–4.5 V the electrolyte oxidises. And LFP at 3.4 V is chosen for buses and grid storage <em>precisely</em> because it is safer and lasts thousands of cycles. “Better” depends on what you optimise: energy, life, cost, safety.</p></div>
+
+<h3 id="m2-batteries-performance">2.6 Performance, ageing, safety and battery packs <span class="pill">extra</span></h3>
+<h4>Discharge behaviour</h4>
+<figure>
+<svg viewBox="0 0 660 290" role="img" aria-label="Discharge curves of lead-acid-like sloping and LFP-like flat batteries">
+<line x1="70" y1="20" x2="70" y2="240" stroke="#333" stroke-width="2"/><line x1="70" y1="240" x2="620" y2="240" stroke="#333" stroke-width="2"/>
+<path d="M70,60 Q90,70 120,80 L520,100 Q560,110 585,225 L590,240" fill="none" stroke="#1f6f6b" stroke-width="3.5"/>
+<path d="M70,50 Q90,80 130,95 L330,130 Q480,170 560,215 L580,240" fill="none" stroke="#a0402f" stroke-width="3.5" stroke-dasharray="7 4"/>
+<text x="400" y="88" fill="#1f6f6b" font-size="13" font-weight="700">flat plateau (LFP-like): usable voltage almost to the end</text>
+<text x="380" y="190" fill="#a0402f" font-size="13" font-weight="700">sloping (zinc–carbon / LCO-like)</text>
+<text x="25" y="140" transform="rotate(-90 25,140)" text-anchor="middle" font-size="13">cell voltage</text><text x="345" y="275" text-anchor="middle" font-size="13">fraction of capacity discharged →</text>
+<text x="76" y="256" font-size="12">0</text><text x="590" y="256" font-size="12">1</text>
+<text x="590" y="228" font-size="12" fill="#555">cut-off</text>
+</svg>
+<figcaption>A flat plateau is convenient for electronics (constant voltage), but makes “state of charge” hard to read from voltage alone, which is why packs integrate current (coulomb counting).</figcaption></figure>
+<h4>Key performance terms</h4>
+<div class="tbl"><table><tr><th>Term</th><th>Meaning</th><th>Typical magnitude</th></tr>
+<tr><td>Specific energy (Wh kg⁻¹)</td><td>energy per mass</td><td>lead–acid 30–40; Ni–MH 60–100; Li-ion 150–250</td></tr>
+<tr><td>Energy density (Wh L⁻¹)</td><td>energy per volume</td><td>Li-ion 400–700</td></tr>
+<tr><td>Specific power (W kg⁻¹)</td><td>how fast energy can be drawn</td><td>supercapacitors ≫ batteries</td></tr>
+<tr><td>Cycle life</td><td>charge–discharge cycles until capacity falls to ~80 %</td><td>LCO ~500–1000; LFP 2000–5000; lead–acid ~300–500</td></tr>
+<tr><td>Self-discharge</td><td>capacity lost on standing</td><td>Li-ion 1–3 %/month; Ni–MH 20 %/month (standard)</td></tr>
+<tr><td>Coulombic efficiency</td><td>charge out / charge in</td><td>Li-ion ≳ 99 %</td></tr>
+<tr><td>Energy efficiency</td><td>energy out / energy in (includes voltage gap)</td><td>Li-ion ≈ 90–95 %</td></tr></table></div>
+<div class="box ex"><p><strong>Efficiency.</strong> A cell takes in 3.00 Ah when charging and returns 2.85 Ah: Coulombic efficiency = 2.85/3.00 = <strong>95 %</strong>. If it charged at an average 4.0 V but discharges at 3.6 V, voltage efficiency = 3.6/4.0 = 90 %. Energy efficiency = 0.95 × 0.90 = <strong>85.5 %</strong>. (Energy efficiency is always the product of Coulombic and voltage efficiencies.)</p></div>
+<h4>Packs: series for volts, parallel for amps</h4>
+<div class="box ex"><p><strong>An e-bike pack, “13S4P”.</strong> 13 cells in series × 4 in parallel; each cell is 3.7 V, 3.0 Ah.</p>
+<p>Voltage = 13 × 3.7 = <strong>48.1 V</strong>. Capacity = 4 × 3.0 = <strong>12 Ah</strong>. Energy = 48.1 × 12 = <strong>577 Wh</strong> (check: 52 cells × 11.1 Wh = 577 Wh ✓).</p>
+<p><strong>Range.</strong> If the bike uses 20 Wh per km, range = 577/20 ≈ <strong>29 km</strong>. (And an EV with a 60 kWh pack at 150 Wh km⁻¹ gives 60/0.15 = 400 km.)</p></div>
+<p>A <strong>battery management system (BMS)</strong> watches every series group: it stops overcharge and over-discharge, balances cells (one weak cell limits the whole string), monitors temperature, and estimates state of charge.</p>
+<h4>Why cells age</h4>
+<ul><li><strong>SEI growth</strong>: slow, continuous thickening consumes Li⁺ (and so capacity).</li>
+<li><strong>Lithium plating</strong>: fast charging at low temperature deposits Li metal on graphite instead of intercalating it (permanent loss, plus dendrite risk).</li>
+<li><strong>Cathode degradation</strong>: cracking, dissolution of Mn, structural change at high voltage.</li>
+<li><strong>Heat</strong> accelerates all of the above; cooling is therefore part of pack design.</li></ul>
+<h4>Safety: thermal runaway</h4>
+<p>Abuse (puncture, overcharge, short circuit, heat) → internal heating → SEI breaks down (~90–120 °C) → electrolyte reacts with electrodes → more heat → cathode releases oxygen (higher temperatures, especially in LCO and NMC) → fire. LFP holds its oxygen bound more tightly, which is a large part of why it is the safest layered/olivine option.</p>
+<div class="box mis"><p><strong>“Never let a Li-ion battery go to 0 %, always charge to 100 %.”</strong> Both are over-simplified: staying at 100 % and at high temperature speeds ageing, so limiting charge to 80–90 % extends life, while deep discharge below the cut-off can dissolve the copper collector. The BMS exists so that you don’t have to manage this by hand.</p></div>
+
+<h3 id="m2-batteries-beyond">2.7 Beyond Li-ion: Na-ion, solid-state, Li–S, flow batteries and supercapacitors <span class="pill">extra</span></h3>
+<div class="tbl"><table><tr><th>Technology</th><th>Idea</th><th>Why people want it</th><th>Main obstacle</th></tr>
+<tr><td>Na-ion</td><td>same rocking-chair, Na⁺ instead of Li⁺; hard-carbon anode</td><td>Na is abundant and cheap; no Co/Ni/Cu foil needed</td><td>lower energy density (Na⁺ is bigger and heavier; E°(Na⁺/Na) = −2.71 V)</td></tr>
+<tr><td>Solid-state</td><td>replace liquid electrolyte with a ceramic/polymer Li⁺ conductor</td><td>non-flammable; could allow Li-metal anodes (~3860 mAh g⁻¹)</td><td>poor solid–solid contact, cracking, cost</td></tr>
+<tr><td>Li–S</td><td>S₈ + 16Li → 8Li₂S</td><td>sulfur is cheap and very high capacity (~1670 mAh g⁻¹ of S)</td><td>polysulfides dissolve and “shuttle”; short life</td></tr>
+<tr><td>Redox flow (vanadium)</td><td>liquid electrolytes in external tanks, pumped through a cell stack</td><td>power (stack size) and energy (tank size) scale independently; very long life</td><td>low energy density, heavy, for stationary grid storage only</td></tr>
+<tr><td>Supercapacitor</td><td>stores charge in a double layer at a high-area carbon surface (no bulk redox)</td><td>very fast charge, ~10⁶ cycles, high power</td><td>low energy density (~5–10 Wh kg⁻¹)</td></tr></table></div>
+<div class="box ex"><p><strong>Vanadium flow battery.</strong> Positive: VO₂⁺ + 2H⁺ + e⁻ ⇌ VO²⁺ + H₂O (E° ≈ +1.00 V); negative: V³⁺ + e⁻ ⇌ V²⁺ (E° ≈ −0.26 V). Cell E° = 1.00 − (−0.26) = <strong>1.26 V</strong>. Using the <em>same element</em> in both tanks (V²⁺/V³⁺/VO²⁺/VO₂⁺) means that crossover leakage only costs efficiency, not contamination.</p>
+<p><strong>Supercapacitor energy.</strong> E = ½CV². A 3000 F cell at 2.7 V stores ½ × 3000 × 2.7² = 10 935 J = <strong>3.04 Wh</strong>, and the voltage falls linearly as it discharges: unlike batteries, no flat plateau (the opposite of the 2.6 figure). A battery of equal mass would hold perhaps 20–30× more.</p></div>
+<div class="tbl"><table><tr><th>Where each one sits (Ragone idea)</th><th>High power, low energy →</th><th>← High energy, low power</th></tr>
+<tr><td></td><td>supercapacitor</td><td>Li-ion → Ni–MH → lead–acid; fuel cells highest energy (refuelable)</td></tr></table></div>
+<div class="box mis"><p><strong>“A supercapacitor is just a bigger capacitor, so it’s a battery replacement.”</strong> It trades energy for power and life; the best use is often <em>with</em> a battery, handling short bursts (regenerative braking) so the battery lasts longer.</p></div>
+<p class="fwd">All of these store the fuel inside. Section 3 removes that restriction.</p>

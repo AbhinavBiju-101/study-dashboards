@@ -1,0 +1,730 @@
+[
+ {
+  "sub": "m1-num-0-10",
+  "level": "Analyze",
+  "q": "Which of these expressions uses an older reading (し, しち or く) instead of the counting reading?",
+  "options": [
+   "しがつ (April)",
+   "よんじゅう (40)",
+   "ななじゅう (70)",
+   "きゅうじゅう (90)"
+  ],
+  "answer": "A",
+  "evidence": "The older し, しち, く appear in set expressions, such as the months"
+ },
+ {
+  "sub": "m1-num-0-10",
+  "level": "Understand",
+  "q": "Which number has the alternative reading れい (rei)?",
+  "options": [
+   "4",
+   "7",
+   "0",
+   "9"
+  ],
+  "answer": "C",
+  "evidence": "0 | 〇 | ゼロ | zero | れい rei"
+ },
+ {
+  "sub": "m1-num-0-10",
+  "level": "Analyze",
+  "q": "Which pair of number words both end in a long vowel (2 beats)?",
+  "options": [
+   "ろく and はち",
+   "じゅう and きゅう",
+   "いち and に",
+   "さん and ご"
+  ],
+  "answer": "B",
+  "evidence": "じゅう jū ends in a long vowel (2 beats), and きゅう kyū is also long."
+ },
+ {
+  "sub": "m1-num-0-10",
+  "level": "Evaluate",
+  "q": "A learner says: \"Everyday writing uses kanji numerals; Arabic digits appear only in vertical text.\" What is the best judgement?",
+  "options": [
+   "Correct: kanji numerals are the everyday form",
+   "Wrong: Arabic digits are used only in phone numbers",
+   "Correct: Arabic digits are used only in formal documents",
+   "Wrong: everyday writing uses Arabic digits, and kanji forms appear in vertical text, formal documents and compounds"
+  ],
+  "answer": "D",
+  "evidence": "Everyday writing uses Arabic digits (1, 2, 3); the kanji forms (一, 二, 三) appear in vertical text, formal documents and compound words."
+ },
+ {
+  "sub": "m1-num-0-10",
+  "level": "Apply",
+  "q": "While counting aloud, you reach the kanji 八、九、十. Which reading is correct?",
+  "options": [
+   "はち、く、じゅう",
+   "はち、きゅう、じゅう",
+   "はち、きゅう、し",
+   "はっ、きゅう、じゅっ"
+  ],
+  "answer": "B",
+  "evidence": "Forward: いち、に、さん、よん、ご、ろく、なな、はち、きゅう、じゅう。"
+ },
+ {
+  "sub": "m1-num-11-99",
+  "level": "Apply",
+  "q": "How do you read 35?",
+  "options": [
+   "ごじゅうさん",
+   "さんじゅうご",
+   "じゅうさんご",
+   "さんごじゅう"
+  ],
+  "answer": "B",
+  "evidence": "35 | 三十五 | さんじゅうご"
+ },
+ {
+  "sub": "m1-num-11-99",
+  "level": "Apply",
+  "q": "How do you read 99?",
+  "options": [
+   "きゅうきゅうじゅう",
+   "くじゅうく",
+   "じゅうきゅうきゅう",
+   "きゅうじゅうきゅう"
+  ],
+  "answer": "D",
+  "evidence": "99 | 九十九 | きゅうじゅうきゅう"
+ },
+ {
+  "sub": "m1-num-11-99",
+  "level": "Analyze",
+  "q": "Which reading is made of only two blocks, unlike the other three?",
+  "options": [
+   "じゅうなな (17)",
+   "ろくじゅうさん (63)",
+   "ななじゅうよん (74)",
+   "はちじゅうろく (86)"
+  ],
+  "answer": "A",
+  "evidence": "Check: both have exactly three parts; none has いち before じゅう."
+ },
+ {
+  "sub": "m1-num-11-99",
+  "level": "Evaluate",
+  "q": "A learner reads 21 as じゅうにいち. What is the best judgement?",
+  "options": [
+   "Right: 21 follows the same frame as 11 to 19",
+   "Wrong: it should be いちじゅうに",
+   "Wrong: the tens digit comes before じゅう, so it is にじゅういち",
+   "Right: the ones digit always comes first"
+  ],
+  "answer": "C",
+  "evidence": "20–99 = (tens digit) + じゅう + (ones digit)."
+ },
+ {
+  "sub": "m1-num-11-99",
+  "level": "Understand",
+  "q": "How do the notes contrast English with Japanese for numbers like 11?",
+  "options": [
+   "English has two patterns (\"ten-one\" and \"eleven\"); Japanese has only one",
+   "Japanese has two patterns while English has only one",
+   "Both languages use an irregular word for the teens",
+   "Japanese needs a new word for each of 11 to 19"
+  ],
+  "answer": "A",
+  "evidence": "In English “ten-one” and “eleven” are different patterns; in Japanese there is only one."
+ },
+ {
+  "sub": "m1-num-big",
+  "level": "Apply",
+  "q": "How do you read 4,700?",
+  "options": [
+   "よんぜんななひゃく",
+   "よんせんしちひゃく",
+   "よんせんななひゃく",
+   "よんせんなながひゃく"
+  ],
+  "answer": "C",
+  "evidence": "4700 | よんせんななひゃく"
+ },
+ {
+  "sub": "m1-num-big",
+  "level": "Apply",
+  "q": "How do you read 100,000?",
+  "options": [
+   "じゅうまん",
+   "ひゃくまん",
+   "いちじゅうまん",
+   "じゅうせん"
+  ],
+  "answer": "A",
+  "evidence": "100,000 | じゅうまん | jūman"
+ },
+ {
+  "sub": "m1-num-big",
+  "level": "Analyze",
+  "q": "Which pair of numbers both show a sound change in the せん part?",
+  "options": [
+   "2000 and 4000",
+   "5000 and 6000",
+   "7000 and 9000",
+   "3000 and 8000"
+  ],
+  "answer": "D",
+  "evidence": "3000 さんぜん · 8000 はっせん (the s of せん becomes z, or is doubled)."
+ },
+ {
+  "sub": "m1-num-big",
+  "level": "Evaluate",
+  "q": "A student says 600 is ろくひゃく. What is the best judgement?",
+  "options": [
+   "Right: 600 is regular like 500",
+   "Wrong: it is ろっぴゃく, one of the usual mistakes in reading tests",
+   "Wrong: it is ろくびゃく",
+   "Right: only 300 and 800 change"
+  ],
+  "answer": "B",
+  "evidence": "“600 is ろくひゃく.” It is ろっぴゃく."
+ },
+ {
+  "sub": "m1-num-big",
+  "level": "Create",
+  "q": "You are writing a practice item whose reading has no sound changes at all. Which number should you use?",
+  "options": [
+   "4,300",
+   "2,800",
+   "5,742",
+   "6,600"
+  ],
+  "answer": "C",
+  "evidence": "Check: none of the irregular cases (300, 600, 800, 3000, 8000) appears, so every part is the plain form."
+ },
+ {
+  "sub": "m1-num-uses",
+  "level": "Apply",
+  "q": "How do you say 3,000 yen?",
+  "options": [
+   "さんせんえん",
+   "さんぜんえん",
+   "さんびゃくえん",
+   "さんぜんさい"
+  ],
+  "answer": "B",
+  "evidence": "3,000円 | さんぜんえん"
+ },
+ {
+  "sub": "m1-num-uses",
+  "level": "Analyze",
+  "q": "Compare 18 (じゅうはっさい) with 19 (じゅうきゅうさい). What explains the difference?",
+  "options": [
+   "19 is a special word like はたち",
+   "Only the digit 10 changes before さい",
+   "18 uses the native counting series",
+   "An 8 in the ones place sound-changes before さい, while a 9 does not"
+  ],
+  "answer": "D",
+  "evidence": "18 | じゅうはっさい | jūhassai"
+ },
+ {
+  "sub": "m1-num-uses",
+  "level": "Understand",
+  "q": "Why are 2 and 5 often lengthened (にー, ごー) when reading a phone number in fast speech?",
+  "options": [
+   "To avoid confusion",
+   "Because they are read as longer numbers in prices",
+   "Because they replace the hyphen",
+   "Because they are the older readings"
+  ],
+  "answer": "A",
+  "evidence": "In fast speech, 2 and 5 are often lengthened (にー, ごー) to avoid confusion."
+ },
+ {
+  "sub": "m1-num-uses",
+  "level": "Evaluate",
+  "q": "Someone says にじゅっさい in casual speech for a 20-year-old. What is the best judgement?",
+  "options": [
+   "Perfect: it is the only correct everyday form",
+   "Wrong: 20 can never be followed by さい",
+   "Understandable, but the everyday word is はたち; the number forms are mostly written",
+   "Wrong: the everyday word is いっさい"
+  ],
+  "answer": "C",
+  "evidence": "For 20 years old, the everyday word is はたち; the number forms (にじゅっさい) are mostly written."
+ },
+ {
+  "sub": "m1-num-uses",
+  "level": "Apply",
+  "q": "Using the native counting series for objects, how do you say four things?",
+  "options": [
+   "よんつ",
+   "よっつ",
+   "やっつ",
+   "むっつ"
+  ],
+  "answer": "B",
+  "evidence": "4よっつyottsu"
+ },
+ {
+  "sub": "m1-self-pattern",
+  "level": "Apply",
+  "q": "How do you say \"Mr/Ms Tanaka is not a student\" using the frame?",
+  "options": [
+   "たなかさんは がくせいですか。",
+   "たなかさんも がくせいです。",
+   "たなかさんは がくせい じゃ ありません。",
+   "たなかさんの がくせい じゃ ありません。"
+  ],
+  "answer": "C",
+  "evidence": "Negative: replace です with じゃ ありません"
+ },
+ {
+  "sub": "m1-self-pattern",
+  "level": "Apply",
+  "q": "How do you say \"My name is Meera\"?",
+  "options": [
+   "わたしの なまえは ミーラです。",
+   "わたしは なまえの ミーラです。",
+   "わたしも なまえは ミーラです。",
+   "わたしの なまえか ミーラです。"
+  ],
+  "answer": "A",
+  "evidence": "わたしの なまえは ミーラです。"
+ },
+ {
+  "sub": "m1-self-pattern",
+  "level": "Understand",
+  "q": "What is the job of の in わたしの なまえ?",
+  "options": [
+   "It marks a question",
+   "It makes the sentence negative",
+   "It means \"also\"",
+   "It links two nouns"
+  ],
+  "answer": "D",
+  "evidence": "の links two nouns (わたしの なまえ, “my name”)."
+ },
+ {
+  "sub": "m1-self-pattern",
+  "level": "Analyze",
+  "q": "Compare the statement, question and negative forms of ミーラさんは インドじんです。 Which description is correct?",
+  "options": [
+   "The word order changes in each form",
+   "The word order is identical; only the ending differs",
+   "ミーラさん moves to the end in the question",
+   "じゃ ありません is placed before は in the negative"
+  ],
+  "answer": "B",
+  "evidence": "Check: the order never changes; only the ending does."
+ },
+ {
+  "sub": "m1-self-pattern",
+  "level": "Evaluate",
+  "q": "A learner writes わたしわ がくせいです. What is the best correction?",
+  "options": [
+   "Write は; it is read wa as the topic marker but written は",
+   "No change: topic marker は is written わ",
+   "Write が, which is the topic marker",
+   "Drop わたし and keep わ"
+  ],
+  "answer": "A",
+  "evidence": "And watch the written form: わたしわ is wrong."
+ },
+ {
+  "sub": "m1-self-pattern",
+  "level": "Create",
+  "q": "Which sentence correctly says \"Ravi is not Japanese\"?",
+  "options": [
+   "ラビさんは にほんじんですか。",
+   "ラビさんも にほんじんです。",
+   "ラビさんは にほんじん じゃ ありません。",
+   "ラビさんは じゃ ありません にほんじん。"
+  ],
+  "answer": "C",
+  "evidence": "The ending です never moves; it stays the last thing you say."
+ },
+ {
+  "sub": "m1-self-parts",
+  "level": "Apply",
+  "q": "What is the nationality word for Nepal?",
+  "options": [
+   "ネパールさん",
+   "ネパールじん",
+   "じんネパール",
+   "ネパールから"
+  ],
+  "answer": "B",
+  "evidence": "ネパール | Nepāru | ネパールじん"
+ },
+ {
+  "sub": "m1-self-parts",
+  "level": "Understand",
+  "q": "Which rule explains the ー in ミーラ?",
+  "options": [
+   "Add a vowel after every stand-alone consonant",
+   "Nationality = country + じん",
+   "Add さん after your own name",
+   "Use ー for long vowels"
+  ],
+  "answer": "D",
+  "evidence": "Use ー for long vowels (ミーラ)."
+ },
+ {
+  "sub": "m1-self-parts",
+  "level": "Apply",
+  "q": "How do you say \"I am a company employee\"?",
+  "options": [
+   "わたしは かいしゃいんです。",
+   "わたしは がくせいです。",
+   "わたしは せんせいです。",
+   "わたしは だいがくせいです。"
+  ],
+  "answer": "A",
+  "evidence": "かいしゃいん | kaishain | company employee"
+ },
+ {
+  "sub": "m1-self-parts",
+  "level": "Analyze",
+  "q": "In the six-move introduction, at which moves do you bow lightly?",
+  "options": [
+   "At the name (2) and the age (5)",
+   "Only at the closing (6)",
+   "At the greeting (1) and at the closing (6)",
+   "At the country (3) and the status (4)"
+  ],
+  "answer": "C",
+  "evidence": "Bow lightly at 1 and again at 6 (see 9.1)."
+ },
+ {
+  "sub": "m1-self-parts",
+  "level": "Evaluate",
+  "q": "A learner worries: \"I must say the family name first, like in Japan.\" What is the best judgement?",
+  "options": [
+   "You must always say the family name first",
+   "You may introduce yourself in the order of your own name; just say it clearly",
+   "You must always say the given name first",
+   "Skip the name and give only your country"
+  ],
+  "answer": "B",
+  "evidence": "but you may introduce yourself in the order of your own name; just say it clearly."
+ },
+ {
+  "sub": "m1-self-dialogue",
+  "level": "Analyze",
+  "q": "Which two things does A confirm about Tanaka by asking questions in the dialogue?",
+  "options": [
+   "Name and age",
+   "Nationality and whether Tanaka is a university student",
+   "Country and age",
+   "Teacher status and hobbies"
+  ],
+  "answer": "B",
+  "evidence": "たなかさんは にほんじんですか。"
+ },
+ {
+  "sub": "m1-self-dialogue",
+  "level": "Apply",
+  "q": "You want to end your introduction as in the model. Which line comes last?",
+  "options": [
+   "どうぞ よろしく おねがいします。",
+   "はじめまして。",
+   "インドじんです。",
+   "じゅうきゅうさいです。"
+  ],
+  "answer": "A",
+  "evidence": "どうぞ よろしく おねがいします。"
+ },
+ {
+  "sub": "m1-self-dialogue",
+  "level": "Understand",
+  "q": "What check do the notes give after four exchanges in the role-play?",
+  "options": [
+   "Both of you can recite the other's age and hobbies",
+   "You have made your introduction longer than the model",
+   "You have swapped all the particles",
+   "Both of you can name the other's country and status"
+  ],
+  "answer": "D",
+  "evidence": "Check: after four exchanges both of you can name the other’s country and status."
+ },
+ {
+  "sub": "m1-self-dialogue",
+  "level": "Create",
+  "q": "You want to ask your partner Sato whether Sato is a student, using the role-play pattern. Which line do you say?",
+  "options": [
+   "さとうさんは がくせいです。",
+   "さとうさんは がくせい じゃ ありません。",
+   "さとうさんは がくせいですか。",
+   "さとうさんが がくせいわ ですか。"
+  ],
+  "answer": "C",
+  "evidence": "Ask: 〜さんは ＿＿＿ですか。"
+ },
+ {
+  "sub": "m1-self-dialogue",
+  "level": "Evaluate",
+  "q": "A classmate adapts the model by replacing only ミーラ with their own name and keeping インド and だいがくせい. What is the best judgement?",
+  "options": [
+   "Incomplete: the country and status must also be replaced with their own",
+   "Correct: only the name ever needs replacing",
+   "Incomplete: はじめまして must also be replaced",
+   "Correct: the partner replaces them instead"
+  ],
+  "answer": "A",
+  "evidence": "Replace ミーラ, インド and だいがくせい with your own name, country and status."
+ },
+ {
+  "sub": "m1-manners-address",
+  "level": "Apply",
+  "q": "How do you address a doctor named Sato?",
+  "options": [
+   "さとうさん",
+   "さとうくん",
+   "さとうせんせい",
+   "さとうせんせいさん"
+  ],
+  "answer": "C",
+  "evidence": "〜せんせい (先生): used for teachers, doctors and other experts"
+ },
+ {
+  "sub": "m1-manners-address",
+  "level": "Analyze",
+  "q": "Which sentence misuses a polite prefix?",
+  "options": [
+   "おなまえは ミーラです。 (said about yourself)",
+   "おなまえは なんですか。 (asked to a stranger)",
+   "なまえは ミーラです。 (said about yourself)",
+   "たなかさんの おなまえは なんですか。"
+  ],
+  "answer": "A",
+  "evidence": "They are not used with your own things."
+ },
+ {
+  "sub": "m1-manners-address",
+  "level": "Apply",
+  "q": "At dinner, which behaviour fits the notes?",
+  "options": [
+   "Pointing with your chopsticks while you talk",
+   "Spearing food with chopsticks",
+   "Starting to eat before the host says to",
+   "Lifting the rice bowl toward your mouth and slurping noodles"
+  ],
+  "answer": "D",
+  "evidence": "Lift the rice bowl and soup bowl toward your mouth; slurping noodles is normal."
+ },
+ {
+  "sub": "m1-manners-address",
+  "level": "Evaluate",
+  "q": "A guest starts eating as soon as the food arrives and says nothing afterwards. What is the best advice?",
+  "options": [
+   "Say ごちそうさまでした before and いただきます after",
+   "Wait for the host, say いただきます before and ごちそうさまでした after",
+   "Start at once but thank the host with おじゃまします",
+   "No change is needed; speaking is optional at meals"
+  ],
+  "answer": "B",
+  "evidence": "Starting to eat before others, or before the host says to."
+ },
+ {
+  "sub": "m1-manners-address",
+  "level": "Create",
+  "q": "You greet your teacher Suzuki and your classmate Sato. Which pair is correct?",
+  "options": [
+   "すずきせんせい / さとうさん",
+   "すずきさん / さとうせんせい",
+   "すずきせんせいさん / さとうさん",
+   "すずきくん / さとうせんせい"
+  ],
+  "answer": "A",
+  "evidence": "Do not add さん to it."
+ },
+ {
+  "sub": "m1-manners-bow",
+  "level": "Apply",
+  "q": "You pass a classmate in the corridor and say こんにちは. Which bow fits?",
+  "options": [
+   "Keirei at about 30°",
+   "Saikeirei at about 45°",
+   "No movement at all, only words",
+   "Eshaku, a small nod from the waist"
+  ],
+  "answer": "D",
+  "evidence": "Passing a classmate in the corridor with こんにちは: eshaku, a small nod from the waist."
+ },
+ {
+  "sub": "m1-manners-bow",
+  "level": "Understand",
+  "q": "What is the correct rhythm of a bow?",
+  "options": [
+   "Bend, pause for a beat, then rise a little more slowly than you went down",
+   "Bob up and down repeatedly",
+   "Bend and rise as fast as possible",
+   "Nod the head only and keep the back straight"
+  ],
+  "answer": "A",
+  "evidence": "Bend, pause for a beat, then rise a little more slowly than you went down."
+ },
+ {
+  "sub": "m1-manners-bow",
+  "level": "Analyze",
+  "q": "What does the check rule \"more formal and more sincere\" predict about the bow?",
+  "options": [
+   "It is shallower and quicker",
+   "It is deeper and quicker",
+   "It is deeper and slower",
+   "It is always the same 15°"
+  ],
+  "answer": "C",
+  "evidence": "Check: more formal and more sincere means deeper and slower"
+ },
+ {
+  "sub": "m1-manners-bow",
+  "level": "Evaluate",
+  "q": "A learner bows to a teacher with a phone in hand and only nods the head. What is the best feedback?",
+  "options": [
+   "Fine: a head nod is enough for a teacher",
+   "Free your hands, stand still and bend from the hips",
+   "Hold the phone higher while bowing",
+   "Bob repeatedly to show respect"
+  ],
+  "answer": "B",
+  "evidence": "Bowing with hands in pockets or while holding a phone."
+ },
+ {
+  "sub": "m1-manners-bow",
+  "level": "Create",
+  "q": "You write a one-line instruction for a beginner's bow. Which is best according to the notes?",
+  "options": [
+   "Bend from the neck and nod quickly, the same depth every time",
+   "Bend from the knees, deeper the more casual the greeting",
+   "Bend from the hips with a straight back, deeper when the situation is more formal",
+   "Bend from the hips and always go to 45°"
+  ],
+  "answer": "C",
+  "evidence": "Bend from the hips with a straight back"
+ },
+ {
+  "sub": "m1-manners-gestures",
+  "level": "Apply",
+  "q": "A teacher asks who said something and a student touches a finger to the nose. What does it mean?",
+  "options": [
+   "\"Come here\"",
+   "\"No, no\"",
+   "\"Me\"",
+   "\"Money\""
+  ],
+  "answer": "C",
+  "evidence": "Finger to nose | “Me?” / “I”"
+ },
+ {
+  "sub": "m1-manners-gestures",
+  "level": "Apply",
+  "q": "A staff member crosses both arms in an X as you step toward a door. What is the likely meaning?",
+  "options": [
+   "Come here",
+   "No / not allowed",
+   "Correct",
+   "Money"
+  ],
+  "answer": "B",
+  "evidence": "Arms crossed in an X | “No / not allowed / wrong” (✕)"
+ },
+ {
+  "sub": "m1-manners-gestures",
+  "level": "Understand",
+  "q": "Why avoid palm-up beckoning toward a person?",
+  "options": [
+   "It means \"money\"",
+   "It means \"me\"",
+   "It means \"correct\"",
+   "It is used for animals and can look rude to people"
+  ],
+  "answer": "D",
+  "evidence": "Palm-up beckoning is used for animals and can look rude to people."
+ },
+ {
+  "sub": "m1-manners-gestures",
+  "level": "Evaluate",
+  "q": "A visitor stares steadily at the host without a break to show interest. What is the best judgement?",
+  "options": [
+   "Steady, long staring can feel intense; look at the person but soften the gaze often",
+   "Good: long staring shows respect",
+   "Bad: you should never look at the person",
+   "Good: it replaces nodding"
+  ],
+  "answer": "A",
+  "evidence": "Eye contact | Moderate; steady, long staring can feel intense"
+ },
+ {
+  "sub": "m1-manners-gestures",
+  "level": "Analyze",
+  "q": "Circles appear twice among the gestures. Which pairing is correct?",
+  "options": [
+   "Arms in a circle = money; thumb-and-finger circle = correct/OK",
+   "Both circles = correct/OK",
+   "Arms in a circle = correct/OK; thumb-and-finger circle = money",
+   "Both circles = money"
+  ],
+  "answer": "C",
+  "evidence": "It is not an “OK” sign in Japan."
+ },
+ {
+  "sub": "m1-manners-home",
+  "level": "Apply",
+  "q": "The toilet in your host's home has its own slippers. What should you do?",
+  "options": [
+   "Keep the house slippers on",
+   "Change into them and change back afterwards",
+   "Go barefoot",
+   "Wear your outdoor shoes"
+  ],
+  "answer": "B",
+  "evidence": "If the toilet has its own slippers, change into them and change back after."
+ },
+ {
+  "sub": "m1-manners-home",
+  "level": "Apply",
+  "q": "You are wearing the host's slippers and reach a tatami room. What should you do?",
+  "options": [
+   "Keep them on to protect the mats",
+   "Put your outdoor shoes back on",
+   "Step on with slippers but no socks",
+   "Take the slippers off before stepping on the tatami"
+  ],
+  "answer": "D",
+  "evidence": "Remove slippers before stepping on tatami (woven straw mats)."
+ },
+ {
+  "sub": "m1-manners-home",
+  "level": "Analyze",
+  "q": "At which point of a genkan do you go from shoes to socks?",
+  "options": [
+   "At the step up (上がり框) from the lower floor to the raised floor",
+   "At the front door outside",
+   "Only in the living room",
+   "At the tatami edge"
+  ],
+  "answer": "A",
+  "evidence": "step (上がり框 agarikamachi)"
+ },
+ {
+  "sub": "m1-manners-home",
+  "level": "Evaluate",
+  "q": "A visitor plans to wear socks with holes since shoes come off anyway. What is the best advice?",
+  "options": [
+   "Holes do not matter inside a home",
+   "Wear shoes into the raised floor instead",
+   "Wear clean socks without holes, since you may be asked to remove shoes",
+   "Bring only slippers and skip socks"
+  ],
+  "answer": "C",
+  "evidence": "Wear clean socks without holes"
+ },
+ {
+  "sub": "m1-manners-home",
+  "level": "Create",
+  "q": "Which words best close a home visit?",
+  "options": [
+   "Say おじゃまします and walk out",
+   "Bow lightly and say おじゃましました。ありがとうございました。",
+   "Say いらっしゃい and bow deeply",
+   "Say いただきます and take your shoes"
+  ],
+  "answer": "B",
+  "evidence": "At the end, bow lightly and say おじゃましました。 ありがとうございました。"
+ }
+]

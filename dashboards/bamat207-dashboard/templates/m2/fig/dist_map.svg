@@ -1,0 +1,53 @@
+<svg class="fig" viewBox="0 0 780 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of how the named distributions are related" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="dist_map-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="dist_map-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="780" height="340" fill="#fbf8f1"/>
+<rect x="10.00" y="30.00" width="125.00" height="52.00" rx="8" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="72.50" y="52.00" font-size="13" text-anchor="middle" fill="#1f6f8b" font-weight="bold">Bernoulli(p)</text>
+<text x="72.50" y="70.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">one trial</text>
+<rect x="225.00" y="30.00" width="125.00" height="52.00" rx="8" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="287.50" y="52.00" font-size="13" text-anchor="middle" fill="#1f6f8b" font-weight="bold">Binomial(n,p)</text>
+<text x="287.50" y="70.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">successes in n trials</text>
+<rect x="440.00" y="30.00" width="125.00" height="52.00" rx="8" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="502.50" y="52.00" font-size="13" text-anchor="middle" fill="#1f6f8b" font-weight="bold">Poisson(λ)</text>
+<text x="502.50" y="70.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">events in an interval</text>
+<rect x="650.00" y="30.00" width="125.00" height="52.00" rx="8" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="712.50" y="52.00" font-size="13" text-anchor="middle" fill="#2e7d4f" font-weight="bold">Normal(μ,σ²)</text>
+<text x="712.50" y="70.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">the bell curve</text>
+<rect x="225.00" y="135.00" width="125.00" height="52.00" rx="8" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="287.50" y="157.00" font-size="13" text-anchor="middle" fill="#1f6f8b" font-weight="bold">Geometric(p)</text>
+<text x="287.50" y="175.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">trials to 1st success</text>
+<rect x="440.00" y="135.00" width="125.00" height="52.00" rx="8" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="502.50" y="157.00" font-size="13" text-anchor="middle" fill="#1f6f8b" font-weight="bold">Neg. binomial</text>
+<text x="502.50" y="175.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">trials to r-th success</text>
+<rect x="650.00" y="135.00" width="125.00" height="52.00" rx="8" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.6" />
+<text x="712.50" y="157.00" font-size="13" text-anchor="middle" fill="#7a3e9d" font-weight="bold">Uniform(a,b)</text>
+<text x="712.50" y="175.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">all values equal</text>
+<rect x="10.00" y="240.00" width="125.00" height="52.00" rx="8" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="72.50" y="262.00" font-size="13" text-anchor="middle" fill="#c2410c" font-weight="bold">Weibull(k,s)</text>
+<text x="72.50" y="280.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">lifetime, any hazard</text>
+<rect x="225.00" y="240.00" width="125.00" height="52.00" rx="8" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="287.50" y="262.00" font-size="13" text-anchor="middle" fill="#c2410c" font-weight="bold">Exponential(λ)</text>
+<text x="287.50" y="280.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">wait for 1st event</text>
+<rect x="440.00" y="240.00" width="125.00" height="52.00" rx="8" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="502.50" y="262.00" font-size="13" text-anchor="middle" fill="#c2410c" font-weight="bold">Gamma(α,λ)</text>
+<text x="502.50" y="280.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">wait for α-th event</text>
+<line x1="137.00" y1="56.00" x2="223.00" y2="56.00" stroke="#1d2433" stroke-width="1.6" stroke-opacity="1" marker-end="url(#dist_map-ar)"/>
+<text x="180.00" y="49.00" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal" font-style="italic">sum of n</text>
+<line x1="352.00" y1="56.00" x2="438.00" y2="56.00" stroke="#1d2433" stroke-width="1.6" stroke-opacity="1" marker-end="url(#dist_map-ar)"/>
+<text x="395.00" y="49.00" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal" font-style="italic">n big, p small</text>
+<line x1="567.00" y1="56.00" x2="648.00" y2="56.00" stroke="#1d2433" stroke-width="1.6" stroke-opacity="1" marker-end="url(#dist_map-ar)"/>
+<text x="607.50" y="49.00" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal" font-style="italic">λ large</text>
+<line x1="352.00" y1="161.00" x2="438.00" y2="161.00" stroke="#1d2433" stroke-width="1.6" stroke-opacity="1" marker-end="url(#dist_map-ar)"/>
+<text x="395.00" y="154.00" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal" font-style="italic">sum of r</text>
+<line x1="223.00" y1="266.00" x2="137.00" y2="266.00" stroke="#1d2433" stroke-width="1.6" stroke-opacity="1" marker-end="url(#dist_map-ar)"/>
+<text x="180.00" y="259.00" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal" font-style="italic">k = 1</text>
+<line x1="352.00" y1="266.00" x2="438.00" y2="266.00" stroke="#1d2433" stroke-width="1.6" stroke-opacity="1" marker-end="url(#dist_map-ar)"/>
+<text x="395.00" y="259.00" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal" font-style="italic">sum of α</text>
+<line x1="287.50" y1="84.00" x2="287.50" y2="133.00" stroke="#1d2433" stroke-width="1.6" stroke-opacity="1" marker-end="url(#dist_map-ar)"/>
+<text x="295.50" y="118.00" font-size="10.5" text-anchor="start" fill="#6b7280" font-weight="normal" font-style="italic">same trials, new question</text>
+<rect x="650.00" y="238.00" width="125.00" height="56.00" rx="8" fill="none" fill-opacity="1" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="4 3" />
+<text x="712.00" y="254.00" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal" font-style="italic">events in time:</text>
+<text x="712.00" y="269.00" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal" font-style="italic">counts are Poisson,</text>
+<text x="712.00" y="284.00" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="normal" font-style="italic">gaps are exponential</text>
+<text x="390.00" y="322.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">Blue: counts (discrete).  Orange: waiting times and lifetimes.  Green: the limit shape of sums.</text>
+</svg>

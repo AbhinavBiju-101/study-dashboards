@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block accent %}{{ m.color }}{% endblock %}
+{% block body %}
+<header class="hero"><div style="max-width:900px;margin:0 auto"><h1>Module {{ m.n }} · {{ m.title }}</h1><p>{{ m.hours }} hours</p></div></header>
+<main class="wrap">
+  <div class="card"><p><strong>Notes for this module haven’t been built yet.</strong> Syllabus line:</p><p>{{ m.syllabus }}</p></div>
+  <div class="modnav">{% if prev_m %}<a class="btn" href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% else %}<span></span>{% endif %}
+  <a class="btn" href="{{ url_for('index') }}">Dashboard</a>
+  {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% else %}<span></span>{% endif %}</div>
+</main>
+{% endblock %}

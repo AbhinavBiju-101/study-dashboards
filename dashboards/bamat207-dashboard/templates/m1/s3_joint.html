@@ -1,0 +1,79 @@
+<h2 id="m1-joint">3. Joint Distributions</h2>
+<p>So far one random variable at a time. Engineering data is almost always <b>several</b> measurements from the same experiment: the number of defects <i>and</i> the number of rework steps on a part, the load <i>and</i> the deflection of a beam. A <b>joint distribution</b> describes them together; from it you can read out each one alone (<i>marginal</i>), or one given the other (<i>conditional</i>). We carry one running example through all of Section 3 and reuse it in Section 4.</p>
+
+<h3 id="m1-joint-joint">3.1 Joint PMF and joint PDF</h3>
+<h4>Intuition</h4>
+<p>One variable: a bar chart or a curve over a line. Two variables: a table or a surface over a plane. The probability that the pair lands in some region is the total of the table cells in it (discrete) or the <b>volume</b> under the surface above it (continuous).</p>
+<div class="box def"><b class="t">Definition: joint PMF and joint PDF</b>
+<p><b>Discrete:</b> \(p(x,y)=P(X=x,\,Y=y)\) with \(p\ge0\) and \(\sum_x\sum_y p(x,y)=1\). For a set \(A\) of pairs, \(P((X,Y)\in A)=\sum_{(x,y)\in A}p(x,y)\).</p>
+<p><b>Continuous:</b> \(f(x,y)\ge0\) with \(\iint f\,dx\,dy=1\), and \(P((X,Y)\in A)=\iint_A f(x,y)\,dx\,dy\).</p></div>
+<h4>Discrete example</h4>
+<p>A machined part is inspected. \(X\) = number of surface defects found (0, 1 or 2) and \(Y\) = number of rework steps needed (0, 1 or 2). The table gives the joint PMF (invented for teaching).</p>
+<figure id="fig-jt">{% include 'm1/fig/joint_table.svg' %}
+<figcaption><b>Figure 3.1.</b> The joint PMF \(p(x,y)\) with darker cells = more probability. The orange margins are the row sums \(p_X(x)\) and column sums \(p_Y(y)\); they are the marginal distributions of Section 3.2. The corner is the grand total 1.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: probabilities from the table</b>
+<p>First <b>check validity:</b> all cells are non-negative and \((0.12+0.08+0)+(0.10+0.30+0.10)+(0.03+0.12+0.15)=0.20+0.50+0.30=1.00\).</p>
+<p>\(P(X=Y)=p(0,0)+p(1,1)+p(2,2)=0.12+0.30+0.15=0.57\) (the diagonal).</p>
+<p>\(P(X\ge1,\ Y\ge1)=0.30+0.10+0.12+0.15=0.67\) (the lower-right \(2\times2\) block).</p></div>
+<h4>Continuous example</h4>
+<div class="box ex"><b class="t">Worked example: a joint density on the unit square</b>
+<p>Let \(f(x,y)=x+y\) for \(0\le x,y\le1\) (zero elsewhere). It is non-negative; and \(\int_0^1\!\!\int_0^1 (x+y)\,dy\,dx=\int_0^1\big(x+\tfrac12\big)dx=\tfrac12+\tfrac12=1\), so it is a valid density.</p>
+<p>Find \(P(X+Y \lt 1)\), the triangle below the anti-diagonal in Figure 3.2:
+\[\int_0^1\!\!\int_0^{1-x}(x+y)\,dy\,dx=\int_0^1\Big[x(1-x)+\tfrac{(1-x)^2}{2}\Big]dx=\int_0^1\Big(\tfrac12-\tfrac{x^2}{2}\Big)dx=\tfrac12-\tfrac16=\tfrac13.\]
+Inner integral first (treat \(x\) as a constant), then the outer one. <b>Plausibility check:</b> the triangle is half the square, but the density is bigger where \(x+y\) is bigger (the dark corner is outside the triangle), so a value below \(\tfrac12\) is expected, and \(\tfrac13\) fits.</p></div>
+<figure id="fig-jc">{% include 'm1/fig/joint_cont.svg' %}
+<figcaption><b>Figure 3.2.</b> The surface \(f(x,y)=x+y\) seen from above: darker = taller. Orange triangle: the region \(x+y \lt 1\), whose volume is \(1/3\). The orange curves on the top and right are the marginals of Section 3.2.</figcaption></figure>
+<p class="fwd">Next: what if you only care about \(X\) and want to ignore \(Y\)? Add up the table rows.</p>
+
+<h3 id="m1-joint-marg">3.2 Marginal distributions</h3>
+<div class="box def"><b class="t">Definition: marginal distributions</b>
+<p>\[p_X(x)=\sum_y p(x,y),\quad p_Y(y)=\sum_x p(x,y)\qquad\text{(discrete)}\]
+\[f_X(x)=\int_{-\infty}^{\infty}f(x,y)\,dy,\quad f_Y(y)=\int_{-\infty}^{\infty}f(x,y)\,dx\qquad\text{(continuous)}\]
+"Sum (or integrate) out" the variable you do not want.</p></div>
+<div class="box why"><b class="t">Why it works</b>
+<p>The events \(\{Y=y\}\) over all \(y\) form a partition of \(\Omega\). By total probability (1.2), \(P(X=x)=\sum_yP(X=x,\,Y=y)\). The integral is the same statement with the sum replaced by an integral. In the table, "marginal" literally means the number written in the margin.</p></div>
+<div class="box ex"><b class="t">Worked example</b>
+<p><b>Discrete (Figure 3.1):</b> \(p_X=(0.20,\,0.50,\,0.30)\) for \(x=0,1,2\); \(p_Y=(0.25,\,0.50,\,0.25)\) for \(y=0,1,2\). Both add to 1, as any PMF must.</p>
+<p><b>Continuous:</b> \(f_X(x)=\int_0^1(x+y)\,dy=x+\tfrac12\) for \(0\le x\le1\), and by symmetry \(f_Y(y)=y+\tfrac12\). Check: \(\int_0^1(x+\tfrac12)dx=1\).</p></div>
+<div class="box mis"><b class="t">Misconception: "the marginals tell me the joint"</b>
+<p>They do not. Compare the real table (cell \((0,2)\) is 0) with this one, whose cells are the product \(p_X(x)\,p_Y(y)\):</p>
+<table class="t"><tr><th></th><th>y=0</th><th>y=1</th><th>y=2</th><th>row sum</th></tr>
+<tr><td>x=0</td><td>0.050</td><td>0.100</td><td>0.050</td><td>0.20</td></tr>
+<tr><td>x=1</td><td>0.125</td><td>0.250</td><td>0.125</td><td>0.50</td></tr>
+<tr><td>x=2</td><td>0.075</td><td>0.150</td><td>0.075</td><td>0.30</td></tr>
+<tr><td>col sum</td><td>0.25</td><td>0.50</td><td>0.25</td><td>1.00</td></tr></table>
+<p>Same margins, different joint. The margins forget how \(X\) and \(Y\) are <i>related</i>; only the joint table remembers. Information about the relationship is what covariance measures in Section 4.4.</p></div>
+
+<h3 id="m1-joint-cond">3.3 Conditional distributions and independence of random variables</h3>
+<h4>Intuition</h4>
+<p>Fix \(X=2\): only one row of the table is still possible. Those three cells no longer add to 1 (they add to \(p_X(2)=0.30\)), so rescale them. That is exactly the "shrink the sample space and renormalise" idea from 1.2.</p>
+<div class="box def"><b class="t">Definition: conditional distributions</b>
+<p>\[p_{Y\mid X}(y\mid x)=\frac{p(x,y)}{p_X(x)},\qquad f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}\qquad(\text{when the denominator}>0).\]
+For each fixed \(x\) these are an ordinary PMF/PDF in \(y\): non-negative, and they sum/integrate to 1.</p></div>
+<figure id="fig-cs">{% include 'm1/fig/cond_slice.svg' %}
+<figcaption><b>Figure 3.3.</b> Conditioning on \(X=2\). <b>Left:</b> the row of the joint table. <b>Right:</b> after dividing by \(p_X(2)=0.30\). The shape is identical, only the vertical scale changed, so that the bars now total 1.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example</b>
+<p><b>Discrete:</b> \(p_{Y\mid X}(y\mid2)=\dfrac{(0.03,\ 0.12,\ 0.15)}{0.30}=(0.1,\ 0.4,\ 0.5)\), which adds to 1. Likewise \(p_{X\mid Y}(x\mid1)=\dfrac{(0.08,\ 0.30,\ 0.12)}{0.50}=(0.16,\ 0.60,\ 0.24)\). Given 2 defects, rework is mostly 1 or 2 steps; so \(Y\) clearly depends on \(X\).</p>
+<p><b>Continuous:</b> \(f_{Y\mid X}(y\mid x)=\dfrac{x+y}{x+\tfrac12}\). At \(x=\tfrac12\) the denominator is 1, so \(f(y\mid\tfrac12)=y+\tfrac12\) and
+\[P\big(Y>\tfrac12\mid X=\tfrac12\big)=\int_{1/2}^1\big(y+\tfrac12\big)dy=\Big[\tfrac{y^2}{2}+\tfrac y2\Big]_{1/2}^{1}=1-\tfrac38=\tfrac58=0.625.\]
+(Conditioning on an exact value of a continuous variable is made sense of by this ratio of densities.)</p></div>
+
+<h4>Independence of random variables</h4>
+<div class="box def"><b class="t">Definition: independent random variables</b>
+<p>\(X\) and \(Y\) are <b>independent</b> if the joint is the product of the marginals <i>for every pair</i>:
+\[p(x,y)=p_X(x)\,p_Y(y)\ \ \forall x,y\qquad\text{or}\qquad f(x,y)=f_X(x)\,f_Y(y)\ \ \forall x,y.\]
+Equivalently, the conditional distribution of \(Y\) does not depend on \(x\): \(p_{Y\mid X}(y\mid x)=p_Y(y)\). This is the event definition from 1.2 applied to every event \(\{X=x\}\), \(\{Y=y\}\).</p></div>
+<div class="box ex"><b class="t">Worked example: two tests</b>
+<p><b>Table:</b> \(p(0,2)=0\) but \(p_X(0)\,p_Y(2)=0.20\times0.25=0.05\). One failing cell is enough, so \(X\) and \(Y\) are <b>dependent</b>. (The conditional rows also differ: given \(X=2\), \(Y\) is \((0.1,0.4,0.5)\), but unconditionally it is \((0.25,0.50,0.25)\).)</p>
+<p><b>Density:</b> \(f_X(x)f_Y(y)=(x+\tfrac12)(y+\tfrac12)\), which equals \(\tfrac14\) at \((0,0)\), whereas \(f(0,0)=0\). Not equal, so dependent.</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"If the table looks 'roughly' like a product, they are independent."</i> Independence needs the product rule at <b>every</b> cell; proving independence means checking all of them (or finding a factorisation \(f=g(x)h(y)\) over a rectangular region), while one failing cell proves dependence.</p></div>
+<p class="fwd">We now know <i>whether</i> \(X\) and \(Y\) are related. Section 4 quantifies <i>how strongly</i>, with a single number (covariance, then correlation).</p>
+
+<h4>Section 3 summary</h4>
+<table class="t"><tr><th>Object</th><th>Discrete</th><th>Continuous</th></tr>
+<tr><td>Joint</td><td>\(p(x,y)\), table</td><td>\(f(x,y)\), surface</td></tr>
+<tr><td>Marginal of \(X\)</td><td>\(\sum_y p(x,y)\)</td><td>\(\int f(x,y)\,dy\)</td></tr>
+<tr><td>Conditional \(Y\mid X=x\)</td><td>\(p(x,y)/p_X(x)\)</td><td>\(f(x,y)/f_X(x)\)</td></tr>
+<tr><td>Independent iff</td><td>\(p=p_Xp_Y\) in every cell</td><td>\(f=f_Xf_Y\) everywhere</td></tr>
+<tr><td>Region probability</td><td>sum of cells</td><td>double integral</td></tr></table>

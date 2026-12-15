@@ -1,0 +1,105 @@
+<h2 id="m5-two">2. Two-way ANOVA and the Randomised Block Design</h2>
+<p>In Section 1 all the unexplained variation was lumped into "error". But often we know where much of it comes from. Two plots that sit side by side in the same soil strip are more alike than two plots in different strips. A <b>block</b> is a group of units that are alike, and the idea of this section is: <b>compare treatments inside blocks, then combine</b>. Mathematically that is a <b>two-way ANOVA</b>, with the treatment as one factor and the block as the other.</p>
+
+<h3 id="m5-two-rbd">2.1 Randomised block design: layout and model</h3>
+<p><b>Intuition.</b> Suppose a feeding trial compares four diets (A, B, C, D) on weight gain in animals. Litters differ a lot (some litters are simply bigger eaters). If we randomly assign diets over all the animals (a CRD), litter-to-litter differences land in the error and drown the diet effect. Instead, take <b>five litters of four animals</b> (blocks), and give each litter all four diets, one per animal, in random order. Litter effects now hit every diet equally and can be subtracted out.</p>
+<figure id="fig-rbdlayout">{% include 'm5/fig/rbd_layout.svg' %}
+<figcaption><b>Figure 2.1.</b> A randomised block layout (seeded shuffle). The random assignment is done <i>separately inside each block</i>; every treatment occurs exactly once per block.</figcaption></figure>
+<div class="box def"><b class="t">Definition: the RBD model</b>
+<p>With \(t\) treatments and \(b\) blocks (one observation per treatment-block cell, \(N=tb\)):
+\[y_{ij}=\mu+\tau_i+\beta_j+\varepsilon_{ij},\qquad i=1,\dots,t,\;j=1,\dots,b,\]
+where \(\tau_i\) is the treatment effect, \(\beta_j\) the block effect (\(\sum\tau_i=\sum\beta_j=0\)), and \(\varepsilon_{ij}\sim N(0,\sigma^2)\) independent. The main hypothesis: \(H_0:\tau_1=\dots=\tau_t=0\). We may also check whether blocks mattered: \(H_0:\) all \(\beta_j=0\).</p>
+<p>The model is <b>additive</b>: the effect of a treatment is the same in every block. The treatment-by-block interaction is assumed absent (with one observation per cell, it could not be separated from the error anyway).</p></div>
+<div class="box why"><b class="t">Why block, and what must be true</b>
+<p>Blocking pays only when the blocking variable truly explains response (e.g. litter). The error then excludes that variation. The price: blocking uses up \(b-1\) degrees of freedom from the error (Section 2.3). Randomisation is still done, but now within blocks. The units inside a block must be alike <i>before</i> treatment; blocking on something affected by treatment is a design error.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "Blocks are just another treatment." You are not interested in the block effect for its own sake; it is a nuisance factor you remove. The randomisation of blocks to treatments is not done: every block receives every treatment.<br>
+&bull; "RBD is for when we have lots of units." No: it is for when the units are <i>not</i> alike in a known way.<br>
+&bull; "Randomise across the whole experiment as usual." Randomise within blocks only.</p></div>
+
+<h3 id="m5-two-rbdan">2.2 ANOVA for the randomised block design</h3>
+<p>Our data (made-up weight gains, rows are blocks):</p>
+<div class="scroll"><table class="t"><tr><th>Block</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Block mean</th></tr>
+<tr><td>1</td><td>10</td><td>13</td><td>13</td><td>18</td><td>13.5</td></tr><tr><td>2</td><td>16</td><td>19</td><td>21</td><td>24</td><td>20.0</td></tr>
+<tr><td>3</td><td>20</td><td>27</td><td>26</td><td>27</td><td>25.0</td></tr><tr><td>4</td><td>13</td><td>18</td><td>17</td><td>23</td><td>17.75</td></tr>
+<tr><td>5</td><td>21</td><td>21</td><td>21</td><td>26</td><td>22.25</td></tr>
+<tr><td><b>Treatment mean</b></td><td>16.0</td><td>19.6</td><td>19.6</td><td>23.6</td><td>grand 19.7</td></tr></table></div>
+<figure id="fig-rbdprofile">{% include 'm5/fig/rbd_profile.svg' %}
+<figcaption><b>Figure 2.2.</b> One line per block. The lines are roughly parallel (additivity is plausible) and sit at very different heights (blocks matter). The bold line is the treatment means.</figcaption></figure>
+<div class="box def"><b class="t">The partition and the table</b>
+<p>\[\text{SST}=\text{SSTr}+\text{SSBl}+\text{SSE},\]
+\[\text{SSTr}=b\sum_i(\bar y_{i\cdot}-\bar{\bar y})^2,\quad \text{SSBl}=t\sum_j(\bar y_{\cdot j}-\bar{\bar y})^2,\quad \text{SSE}=\sum_{i,j}(y_{ij}-\bar y_{i\cdot}-\bar y_{\cdot j}+\bar{\bar y})^2.\]
+Degrees of freedom: treatments \(t-1\), blocks \(b-1\), error \((t-1)(b-1)\), total \(tb-1\). The tests:
+\[F_{\text{treat}}=\frac{\text{MSTr}}{\text{MSE}}\sim F_{t-1,(t-1)(b-1)},\qquad F_{\text{block}}=\frac{\text{MSBl}}{\text{MSE}}\sim F_{b-1,(t-1)(b-1)}.\]
+The residual \(y_{ij}-\bar y_{i\cdot}-\bar y_{\cdot j}+\bar{\bar y}\) is "what is left after removing the row and the column": the same idea as SSB/SSW in Section 1, with one more thing removed.</p></div>
+<div class="box why"><b class="t">Why the partition holds</b>
+<p>Write \(y_{ij}-\bar{\bar y}=(\bar y_{i\cdot}-\bar{\bar y})+(\bar y_{\cdot j}-\bar{\bar y})+(y_{ij}-\bar y_{i\cdot}-\bar y_{\cdot j}+\bar{\bar y})\). In a complete layout with one observation per cell, the three pieces are orthogonal: every cross-product sums to zero because the residual sums to zero along every row and every column. That orthogonality is why each effect can be estimated separately and the sums of squares simply add.</p></div>
+<div class="box ex"><b class="t">Worked example: the weight-gain RBD</b>
+<p>Here \(t=4\), \(b=5\), \(N=20\).
+\[\text{SSTr}=5\big[(-3.7)^2+(-0.1)^2+(-0.1)^2+3.9^2\big]=5(28.92)=144.6,\]
+\[\text{SSBl}=4\big[(-6.2)^2+0.3^2+5.3^2+(-1.95)^2+2.55^2\big]=307.7,\qquad \text{SST}=478.2,\]
+so \(\text{SSE}=478.2-144.6-307.7=25.9\).</p>
+<div class="scroll"><table class="t"><tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th><th>p</th></tr>
+<tr><td>Treatments (diet)</td><td>144.6</td><td>3</td><td>48.200</td><td>22.33</td><td>0.00003</td></tr>
+<tr><td>Blocks (litter)</td><td>307.7</td><td>4</td><td>76.925</td><td>35.64</td><td>0.000001</td></tr>
+<tr><td>Error</td><td>25.9</td><td>12</td><td>2.158</td><td></td><td></td></tr>
+<tr><td>Total</td><td>478.2</td><td>19</td><td></td><td></td><td></td></tr></table></div>
+<p>Critical values: \(F_{0.05;3,12}=3.490\) and \(F_{0.05;4,12}=3.259\); both \(F\)'s are far beyond. <b>Conclusion:</b> the diets differ, and litters differ too.</p>
+<p><b>Pairwise comparisons</b> use the same recipe as Section 1.5 but with the RBD error: \(\text{SE}(\bar y_i-\bar y_k)=\sqrt{2\,\text{MSE}/b}=0.929\) and 12 df. Fisher's least significant difference is \(t_{0.025,12}\times0.929=2.179\times0.929=2.02\). Differences: A-B 3.6, A-C 3.6, A-D 7.6, B-D 4.0, C-D 4.0 all exceed it; B-C is 0. (Tukey and Bonferroni apply exactly as before, with the 12-df error.)</p>
+<p><b>Independent checks:</b> (1) a regression on dummy variables for treatment and block gives residual sum of squares 25.9; (2) for \(t=2\) treatments the RBD \(F\) equals the square of the paired \(t\)-statistic (verified: 9.529 both ways), so RBD is the many-treatment version of the paired \(t\)-test; (3) a simulation of 20,000 data sets under \(H_0\) rejected at the 5% level in 4.86% of runs, so the test has the claimed size.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "Test the blocks' F to decide whether blocking was worthwhile." The block F is informative, but blocks are a design choice: do not drop them from the analysis after the fact because their F is small.<br>
+&bull; "Ignore the blocks in the analysis; the layout took care of them." No: the analysis must remove the block sum of squares, or the error stays inflated (see 2.3: same data, no blocks, \(F=2.31\)).<br>
+&bull; "Missing values are harmless." The orthogonality above breaks if a cell is missing, and the simple formulas no longer apply (a regression fit handles it).</p></div>
+
+<h3 id="m5-two-eff">2.3 Efficiency of blocking: RBD versus CRD <span class="tag">extra</span></h3>
+<p><b>Intuition.</b> Did blocking help? It helped if removing the block variation shrank the error enough to offset the lost degrees of freedom.</p>
+<figure id="fig-rbdvscrd">{% include 'm5/fig/rbd_vs_crd.svg' %}
+<figcaption><b>Figure 2.3.</b> The same 20 weight gains analysed ignoring blocks (top) and respecting them (bottom). Total and treatment sums of squares are identical; the block part moves out of error.</figcaption></figure>
+<div class="box def"><b class="t">Relative efficiency</b>
+<p>The error variance a CRD <i>would have had</i> is estimated from the RBD table by
+\[\hat\sigma^2_{\text{CRD}}=\frac{(b-1)\,\text{MSBl}+b(t-1)\,\text{MSE}}{bt-1},\qquad \text{RE}=\frac{\hat\sigma^2_{\text{CRD}}}{\text{MSE}}.\]
+RE above 1 means the CRD would have needed about RE times as many units for the same precision. (The standard small-sample correction for the unequal degrees of freedom exists but is not needed for a first judgement.)</p></div>
+<div class="box ex"><b class="t">Worked example</b>
+<p>\(\hat\sigma^2_{\text{CRD}}=\dfrac{4(76.925)+5(3)(2.158)}{19}=\dfrac{340.07}{19}=17.90\), so RE \(=17.90/2.158=8.29\).</p>
+<p><b>Independent check by actually analysing the data as a CRD:</b> ignore the blocks and run one-way ANOVA on the four columns: \(\text{MSW}=20.85\), \(F=2.31\), p = 0.115. The treatment effect is <b>not significant</b> in that analysis, though it is overwhelming (\(F=22.3\)) when blocks are removed. The ratio of the actual CRD error mean square to the RBD one is \(20.85/2.158=9.66\); the formula's 8.29 is its approximation for a CRD that had been run, and both tell the same story: blocking was worth several times the units.</p>
+<p><b>Power check.</b> A simulation (block sd 6, error sd 1.2, true treatment effects 0, 3, 5, 8, 5 blocks) rejected \(H_0\) in 100% of runs when analysed as an RBD but in only 24.0% of runs analysed as a CRD: the same data, very different power.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "Blocking is always better." If blocks explain little, RE is near 1 and you have thrown away \(b-1\) error degrees of freedom for nothing (the test is slightly less powerful).<br>
+&bull; "RE is a property of the experiment in general." It is estimated from this experiment's data and varies from experiment to experiment.</p></div>
+
+<h3 id="m5-two-fact">2.4 Two-way ANOVA with replication and interaction</h3>
+<p><b>Intuition.</b> Now both factors are treatments we care about. A farmer varies <b>fertiliser</b> (two kinds, F1 and F2) and <b>water level</b> (low, medium, high) and wants to know: does each matter, and <b>do they work together</b>? Maybe fertiliser F2 only pays off when water is plentiful. That is an <b>interaction</b>. To detect it we need several (\(r\)) replicate plots in every combination.</p>
+<div class="box def"><b class="t">Definition: the model with interaction</b>
+<p>Factor A has \(a\) levels, factor B has \(b\) levels, and each of the \(ab\) cells has \(r\) replicates:
+\[y_{ijk}=\mu+\alpha_i+\beta_j+(\alpha\beta)_{ij}+\varepsilon_{ijk},\qquad k=1,\dots,r.\]
+\(\alpha_i\), \(\beta_j\) are the <b>main effects</b>; \((\alpha\beta)_{ij}\) is the <b>interaction</b>: how much the cell mean departs from "A effect plus B effect". Interaction means the effect of A <i>depends on the level of B</i>. The partition is
+\[\text{SST}=\text{SSA}+\text{SSB}+\text{SSAB}+\text{SSE},\]
+with df \(a-1,\;b-1,\;(a-1)(b-1),\;ab(r-1)\), and total \(abr-1\). Each mean square is divided by \(\text{MSE}=\text{SSE}/[ab(r-1)]\) to get an \(F\) test of A, of B, and of A\(\times\)B.</p></div>
+<div class="box why"><b class="t">How to read the interaction plot</b>
+<p>Plot the cell means with one line per level of A across the levels of B. <b>Parallel lines</b> mean no interaction: the gap between F1 and F2 is the same at every water level, so "the effect of F2" is a single number. <b>Non-parallel lines</b> mean the gap changes: main effects alone are then misleading, because the effect of fertiliser depends on water. A significant interaction is interpreted first; main-effect \(F\)-tests then describe averages that hide the real picture.</p></div>
+<figure id="fig-interaction">{% include 'm5/fig/interaction.svg' %}
+<figcaption><b>Figure 2.4.</b> Left: an illustrative table of cell means with no interaction (made up for contrast). Right: the real cell means of our example.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: 2 fertilisers \(\times\) 3 water levels \(\times\) 3 replicates</b>
+<p>Yields (made-up) for each cell:</p>
+<div class="scroll"><table class="t"><tr><th></th><th>Low water</th><th>Medium</th><th>High</th><th>Mean of F</th></tr>
+<tr><td>F1</td><td>22, 19, 18 (mean 19.67)</td><td>24, 26, 26 (25.33)</td><td>29, 29, 27 (28.33)</td><td>24.44</td></tr>
+<tr><td>F2</td><td>22, 21, 22 (21.67)</td><td>29, 28, 33 (30.00)</td><td>40, 41, 43 (41.33)</td><td>31.00</td></tr>
+<tr><td>Mean of water</td><td>20.67</td><td>27.67</td><td>34.83</td><td>grand 27.72</td></tr></table></div>
+<div class="scroll"><table class="t"><tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th><th>p</th></tr>
+<tr><td>Fertiliser A</td><td>193.39</td><td>1</td><td>193.39</td><td>69.62</td><td>0.000002</td></tr>
+<tr><td>Water B</td><td>602.11</td><td>2</td><td>301.06</td><td>108.38</td><td>\(2\times10^{-8}\)</td></tr>
+<tr><td>A \(\times\) B</td><td>98.78</td><td>2</td><td>49.39</td><td>17.78</td><td>0.00026</td></tr>
+<tr><td>Error</td><td>33.33</td><td>12</td><td>2.778</td><td></td><td></td></tr>
+<tr><td>Total</td><td>927.61</td><td>17</td><td></td><td></td><td></td></tr></table></div>
+<figure id="fig-twowayss">{% include 'm5/fig/twoway_ss.svg' %}
+<figcaption><b>Figure 2.5.</b> The sum-of-squares budget. Water carries most of the variation; the interaction is small but clearly above the noise.</figcaption></figure>
+<p>Critical values at 5%: \(F_{1,12}=4.747\), \(F_{2,12}=3.885\). All three tests reject. <b>Reading it:</b> the interaction is significant, so look at the <b>simple effects</b>: the F2-minus-F1 gain is 2.0 at low water, 4.67 at medium water, and 13.0 at high water. Fertiliser F2 helps, but only a little when water is scarce: its advantage grows with water. Saying "F2 beats F1 by 6.6 on average" would hide this.</p>
+<p>To compare individual cell means, Fisher's least significant difference (using the 12-df error) is \(2.179\sqrt{2\times2.778/3}=2.96\); a 95% interval for a single cell mean is its mean \(\pm2.10\).</p>
+<p><b>Independent checks:</b> (1) the full model fitted by dummy regression (6 parameters) has residual sum of squares 33.33, equal to SSE; (2) refitting an additive model without interaction raises the residual sum of squares by 98.78, exactly SSAB; (3) if you ignored the interaction and pooled it into the error, MSE would jump to 9.44, which is too large and would understate the main effects (\(F\) of 20.5 and 31.9 instead of 69.6 and 108.4).</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "Interaction means the two factors are correlated." No: in a designed experiment the factors are crossed independently; interaction means the <i>effects</i> combine non-additively.<br>
+&bull; "Report main effects first." When an interaction is significant, interpret it first.<br>
+&bull; "With one observation per cell I can still test interaction." Without replication, interaction and error cannot be separated: the RBD of Section 2.2 simply assumes no interaction.<br>
+&bull; "Interaction non-significant means it is zero." It means it was not detected; with small \(r\), small interactions will be missed.</p></div>
+<p class="fwd">Next: block on <b>two</b> sources of variation at once, using one clever arrangement of the treatment letters.</p>

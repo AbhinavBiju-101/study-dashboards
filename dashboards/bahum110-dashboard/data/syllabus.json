@@ -1,0 +1,460 @@
+{
+ "modules": [
+  {
+   "n": 1,
+   "key": "m1",
+   "title": "Understanding Sustainability",
+   "short": "Understanding Sustainability",
+   "hours": 8,
+   "color": "#2f7d4f",
+   "scope": "ready",
+   "syllabus": "",
+   "topics": [
+    {
+     "id": "m1-1",
+     "title": "Concept and context",
+     "summary": "Definition, Brief history, Growth and development",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-1-1",
+       "title": "Definition",
+       "summary": "Meeting today's needs while protecting tomorrow's."
+      },
+      {
+       "id": "m1-1-2",
+       "title": "Brief history",
+       "summary": "From Silent Spring to the 2030 Agenda."
+      },
+      {
+       "id": "m1-1-3",
+       "title": "Growth and development",
+       "summary": "More output versus better lives."
+      },
+      {
+       "id": "m1-1-4",
+       "title": "Roots of the idea",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m1-1-5",
+       "title": "Population, affluence, technology",
+       "summary": "Extra: beyond the syllabus wording."
+      }
+     ]
+    },
+    {
+     "id": "m1-2",
+     "title": "Sustainable development",
+     "summary": "Economic, environment and social aspects",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-2-1",
+       "title": "Economic, environment and social aspects",
+       "summary": "Three pillars and their trade-offs."
+      },
+      {
+       "id": "m1-2-2",
+       "title": "Weak and strong sustainability",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m1-2-3",
+       "title": "Carrying capacity and sustainable yield",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m1-2-4",
+       "title": "Tragedy of the commons",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m1-2-5",
+       "title": "Footprint and planetary boundaries",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m1-2-6",
+       "title": "Environmental Kuznets curve",
+       "summary": "Extra: beyond the syllabus wording."
+      }
+     ]
+    },
+    {
+     "id": "m1-3",
+     "title": "Sustainable Development Goals",
+     "summary": "The 17 SDGs, India: prospects, achievements, challenges, Local Sustainable Development Goals",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-3-1",
+       "title": "The 17 SDGs",
+       "summary": "The goals, grouped into five Ps."
+      },
+      {
+       "id": "m1-3-2",
+       "title": "India: prospects, achievements, challenges",
+       "summary": "Two indices and how to read them."
+      },
+      {
+       "id": "m1-3-3",
+       "title": "Local Sustainable Development Goals",
+       "summary": "Nine themes for panchayats."
+      },
+      {
+       "id": "m1-3-4",
+       "title": "Measuring development: HDI",
+       "summary": "Extra: beyond the syllabus wording."
+      }
+     ]
+    },
+    {
+     "id": "m1-4",
+     "title": "Climate conventions",
+     "summary": "International conventions on climate change",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-4-1",
+       "title": "International conventions on climate change",
+       "summary": "UNFCCC, Kyoto, Paris and recent COPs."
+      },
+      {
+       "id": "m1-4-2",
+       "title": "Greenhouse effect and responses",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m1-4-3",
+       "title": "From Kyoto to Paris",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m1-4-4",
+       "title": "Other environmental agreements",
+       "summary": "Extra: beyond the syllabus wording."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "key": "m2",
+   "title": "Education and Economy",
+   "short": "Education and Economy",
+   "hours": 9,
+   "color": "#2b6c99",
+   "scope": "ready",
+   "syllabus": "",
+   "topics": [
+    {
+     "id": "m2-1",
+     "title": "Economy and education",
+     "summary": "Nexus and contradictions",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-1-1",
+       "title": "Nexus and contradictions",
+       "summary": "How each shapes, and strains, the other."
+      }
+     ]
+    },
+    {
+     "id": "m2-2",
+     "title": "Education for sustainability",
+     "summary": "Role of education in sustainable development, Education and media for sustainable societies, Education for climate action",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-2-1",
+       "title": "Role of education in sustainable development",
+       "summary": "SDG 4.7 and four pillars of learning."
+      },
+      {
+       "id": "m2-2-2",
+       "title": "Education and media for sustainable societies",
+       "summary": "Agenda-setting, false balance, greenwashing."
+      },
+      {
+       "id": "m2-2-3",
+       "title": "Education for climate action",
+       "summary": "From knowledge to behaviour."
+      }
+     ]
+    },
+    {
+     "id": "m2-3",
+     "title": "Green technology and green economy",
+     "summary": "Green technology, Green tribunals, Green economy: employment and social protection, Circular economy",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-3-1",
+       "title": "Green technology",
+       "summary": "Life-cycle thinking."
+      },
+      {
+       "id": "m2-3-2",
+       "title": "Green tribunals",
+       "summary": "The National Green Tribunal."
+      },
+      {
+       "id": "m2-3-3",
+       "title": "Green economy: employment and social protection",
+       "summary": "Green jobs and just transition."
+      },
+      {
+       "id": "m2-3-4",
+       "title": "Circular economy",
+       "summary": "Extra: beyond the syllabus wording."
+      }
+     ]
+    },
+    {
+     "id": "m2-4",
+     "title": "Carbon",
+     "summary": "Carbon neutrality, Carbon footprinting, Carbon pricing and markets",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-4-1",
+       "title": "Carbon neutrality",
+       "summary": "Neutrality, net zero and offsets."
+      },
+      {
+       "id": "m2-4-2",
+       "title": "Carbon footprinting",
+       "summary": "Scopes and calculation."
+      },
+      {
+       "id": "m2-4-3",
+       "title": "Carbon pricing and markets",
+       "summary": "Extra: beyond the syllabus wording."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "key": "m3",
+   "title": "Discrimination and Sustainability",
+   "short": "Discrimination and Sustainability",
+   "hours": 9,
+   "color": "#8a4b8f",
+   "scope": "ready",
+   "syllabus": "",
+   "topics": [
+    {
+     "id": "m3-1",
+     "title": "Human rights",
+     "summary": "Foundations of human rights, Migrants and refugees, Human trafficking",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-1-1",
+       "title": "Foundations of human rights",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m3-1-2",
+       "title": "Migrants and refugees",
+       "summary": "Who moves, why, and what protection applies."
+      },
+      {
+       "id": "m3-1-3",
+       "title": "Human trafficking",
+       "summary": "Act, means, purpose; prevention."
+      }
+     ]
+    },
+    {
+     "id": "m3-2",
+     "title": "Children's rights",
+     "summary": "Rights, prevention and protection",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-2-1",
+       "title": "Rights, prevention and protection",
+       "summary": "UNCRC and Indian safeguards."
+      }
+     ]
+    },
+    {
+     "id": "m3-3",
+     "title": "Gender and discrimination",
+     "summary": "Gender equality and inequality, Forms of discrimination and suppression, LGBTQ+ and sustainable development",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-3-1",
+       "title": "Gender equality and inequality",
+       "summary": "Sex, gender, equality and equity."
+      },
+      {
+       "id": "m3-3-2",
+       "title": "Forms of discrimination and suppression",
+       "summary": "Direct, indirect, systemic; caste, disability and more."
+      },
+      {
+       "id": "m3-3-3",
+       "title": "LGBTQ+ and sustainable development",
+       "summary": "Terms, law and inclusion."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "key": "m4",
+   "title": "Ecology and Indigenous Groups",
+   "short": "Ecology and Indigenous Groups",
+   "hours": 8,
+   "color": "#a5652a",
+   "scope": "ready",
+   "syllabus": "",
+   "topics": [
+    {
+     "id": "m4-1",
+     "title": "Nature and people",
+     "summary": "Habitat, control and conflict",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-1-1",
+       "title": "Habitat, control and conflict",
+       "summary": "Who lives there, who decides, why they clash."
+      }
+     ]
+    },
+    {
+     "id": "m4-2",
+     "title": "Indigenous groups",
+     "summary": "Demography of indigenous groups, Indigenous knowledge and practices",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-2-1",
+       "title": "Demography of indigenous groups",
+       "summary": "World and India, tribes and PVTGs."
+      },
+      {
+       "id": "m4-2-2",
+       "title": "Indigenous knowledge and practices",
+       "summary": "Living knowledge with examples."
+      }
+     ]
+    },
+    {
+     "id": "m4-3",
+     "title": "Managing natural resources",
+     "summary": "Natural resource management, Forest rights and environmental justice, Challenges and opportunities for sustainability",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-3-1",
+       "title": "Natural resource management",
+       "summary": "State, market and community."
+      },
+      {
+       "id": "m4-3-2",
+       "title": "Forest rights and environmental justice",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m4-3-3",
+       "title": "Challenges and opportunities for sustainability",
+       "summary": "Pressures and ways forward."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "key": "m5",
+   "title": "Sustainability Debates: Global and Indian",
+   "short": "Sustainability Debates: Global and Indian",
+   "hours": 9,
+   "color": "#a83f45",
+   "scope": "ready",
+   "syllabus": "",
+   "topics": [
+    {
+     "id": "m5-1",
+     "title": "Resource challenges",
+     "summary": "Food security, Agricultural distress, Water scarcity, Energy",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-1-1",
+       "title": "Food security",
+       "summary": "Four dimensions, world and India."
+      },
+      {
+       "id": "m5-1-2",
+       "title": "Agricultural distress",
+       "summary": "Causes and responses."
+      },
+      {
+       "id": "m5-1-3",
+       "title": "Water scarcity",
+       "summary": "Physical, economic and seasonal."
+      },
+      {
+       "id": "m5-1-4",
+       "title": "Energy",
+       "summary": "Access, mix and transition."
+      }
+     ]
+    },
+    {
+     "id": "m5-2",
+     "title": "Development pressures",
+     "summary": "Impact of globalization, Rapid urbanization and slums",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-2-1",
+       "title": "Impact of globalization",
+       "summary": "Gains and costs."
+      },
+      {
+       "id": "m5-2-2",
+       "title": "Rapid urbanization and slums",
+       "summary": "Why slums form and how to improve them."
+      }
+     ]
+    },
+    {
+     "id": "m5-3",
+     "title": "Ways forward",
+     "summary": "Innovation and technologies, Case studies, Ethics and culture for a sustainable future",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-3-1",
+       "title": "Innovation and technologies",
+       "summary": "What technology can and cannot do."
+      },
+      {
+       "id": "m5-3-2",
+       "title": "Case studies",
+       "summary": "Lessons from Indian and global cases."
+      },
+      {
+       "id": "m5-3-3",
+       "title": "Ethics and culture for a sustainable future",
+       "summary": "Justice, care and restraint."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

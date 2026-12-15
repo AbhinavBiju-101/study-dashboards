@@ -1,0 +1,194 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m5-demo') %}
+
+{% call mac.sub('m5-demo-kosoado') %}
+<p>Japanese has no single word for “this” or “that” as English does. It has a <b>family of four</b>, and the same four sounds <b>こ, そ, あ, ど</b> build every demonstrative: things, places, directions and kinds. Learn the idea once and you get dozens of words.</p>
+{% call mac.box('def') %}
+<p><b>こ</b> = close to the <b>speaker</b> (this). <b>そ</b> = close to the <b>listener</b> (that, near you). <b>あ</b> = far from <b>both</b> (that over there). <b>ど</b> = the question word (which?). The set is often called <b>こ-そ-あ-ど (ko-so-a-do)</b>.</p>
+{% endcall %}
+{% call mac.fig('Top view: you and your listener, with three objects. Distance from the speaker and listener decides こ / そ / あ.') %}
+<svg viewBox="0 0 720 270" role="img" aria-label="Speaker and listener with objects labelled ko, so, a">
+  <ellipse cx="190" cy="125" rx="150" ry="95" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2" opacity=".75"/>
+  <ellipse cx="450" cy="125" rx="150" ry="95" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2" opacity=".75"/>
+  <g class="jpt" text-anchor="middle">
+    <circle cx="80" cy="125" r="16" fill="#3f8f55"/><text x="80" y="165" font-size="13" fill="#6b645a" font-family="sans-serif">you (speaker)</text>
+    <circle cx="560" cy="125" r="16" fill="#4a6fc4"/><text x="560" y="165" font-size="13" fill="#6b645a" font-family="sans-serif">listener</text>
+    <rect x="150" y="105" width="28" height="28" fill="#f3d34a" stroke="#2a2622"/><text x="164" y="95" font-size="22">これ</text><text x="164" y="150" font-size="11" fill="#6b645a" font-family="sans-serif">kore</text>
+    <rect x="456" y="105" width="28" height="28" fill="#f3d34a" stroke="#2a2622"/><text x="470" y="95" font-size="22">それ</text><text x="470" y="150" font-size="11" fill="#6b645a" font-family="sans-serif">sore</text>
+    <rect x="650" y="30" width="28" height="28" fill="#f3d34a" stroke="#2a2622"/><text x="664" y="85" font-size="22">あれ</text><text x="664" y="22" font-size="11" fill="#6b645a" font-family="sans-serif">are (far from both)</text>
+    <text x="190" y="235" font-size="13" fill="#3f8f55" font-family="sans-serif">こ zone: near the speaker</text><text x="450" y="235" font-size="13" fill="#4a6fc4" font-family="sans-serif">そ zone: near the listener</text>
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Kind</th><th>こ (here)</th><th>そ (near you)</th><th>あ (far)</th><th>ど (which?)</th></tr>
+{% for r in c5.kosoado %}<tr><td>{{ r.label }}<br><small>{{ r.en }}</small></td>{% for f in r.forms %}<td class="k"><span class="say" data-say="{{ f.kana }}">{{ f.kana }}</span><br><small>{{ f.romaji }}</small></td>{% endfor %}</tr>{% endfor %}
+</table></div>
+{% call mac.box('why') %}
+<p>The system looks at <b>where the listener is</b> as well as the speaker. English “that” can mean any non-near thing; Japanese separates “that, near you” (そ) from “that, over there” (あ). On the phone and in writing, そ is also used for something the other person just mentioned.</p>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Which word?</b> You hold a pen, your friend sits across the table holding a book, and a clock is on the far wall.</p>
+<ol>
+<li>The pen is in your hand: こ → <b>これ</b>.</li>
+<li>The book is in your friend’s hand: そ → <b>それ</b>.</li>
+<li>The clock on the far wall: あ → <b>あれ</b>.</li>
+<li>If you do not know which: ど → <b>どれ</b>?</li>
+</ol>
+<p>Check: <span class="jp say" data-say="これ、それ、あれ、どれ">これ、それ、あれ、どれ</span>. The prefixes こ-そ-あ-ど stay; only the end changes.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“そ is ‘near the speaker, but far from the listener’.”</b> The opposite: そ is near the <i>listener</i>. If you and a friend sit side by side, objects near both of you are こ.</p>
+<p><b>“The four stems come with the same ending everywhere.”</b> Almost, but ここ / そこ / あそこ / どこ is irregular: the あ place is あそこ, not ああこ.</p>
+<p><b>“あ is for anything far away.”</b> It is far from both speaker and listener; for something near the listener it is そ even when it is far from you.</p>
+{% endcall %}
+<p class="next">Next: the pronouns これ, それ, あれ, どれ for things (1.2).</p>
+{% endcall %}
+
+{% call mac.sub('m5-demo-pronouns') %}
+<p>The first set is the <b>pronoun set</b>: it replaces a noun when you point at a thing. It is also the first time you ask “What is this?”.</p>
+{% call mac.box('def') %}
+<p><b>これ / それ / あれ / どれ</b> are pronouns: they stand in <b>for</b> a noun and need nothing after them except a particle or です. Pattern: <b>これは 〔noun〕です</b> “this is X”. Question: <b>これは なんですか</b> “what is this?”. For “which one?” use <b>どれ</b>.</p>
+{% endcall %}
+{% call mac.fig('The pointing frame: pronoun + は + noun + です. Replace the noun with なん to ask.') %}
+<svg viewBox="0 0 720 200" role="img" aria-label="Statement and question frames with kore">
+  <g class="jpt" text-anchor="middle">
+    <rect x="30" y="20" width="150" height="62" rx="10" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="105" y="58" font-size="24">これは</text>
+    <rect x="200" y="20" width="200" height="62" rx="10" fill="#e7f4ea" stroke="#3f8f55" stroke-width="3"/><text x="300" y="58" font-size="24">ほん</text>
+    <rect x="420" y="20" width="130" height="62" rx="10" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="485" y="58" font-size="24">です。</text>
+    <text x="360" y="105" font-size="13" fill="#6b645a" font-family="sans-serif">statement: “This is a book.”</text>
+    <rect x="30" y="125" width="150" height="62" rx="10" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="105" y="163" font-size="24">これは</text>
+    <rect x="200" y="125" width="200" height="62" rx="10" fill="#f1e4e1" stroke="#8a3c2e" stroke-width="3"/><text x="300" y="163" font-size="24">なん</text>
+    <rect x="420" y="125" width="200" height="62" rx="10" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="520" y="163" font-size="24">ですか。</text>
+    <text x="640" y="163" font-size="13" fill="#6b645a" font-family="sans-serif" text-anchor="start">question</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.words(c5.objects) }}
+{{ mac.sentences(c5.pronoun_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Identify three things.</b> Your friend asks about a notebook near you, a clock on the far wall, and a pen near herself.</p>
+<ol>
+<li>Notebook near you (you point to it): こ → これは ノートです。</li>
+<li>Clock far from both: あ → あれは とけいです。</li>
+<li>Pen near her: そ → それは ペンです。</li>
+</ol>
+<p>Check: <span class="jp say" data-say="これは ノートです。あれは とけいです。それは ペンです。">これは ノートです。あれは とけいです。それは ペンです。</span> The word you pick depends on position, not on the object.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Answer 「それは なんですか」 with それは…”.</b> When your listener asks <i>about something near you</i> (これ from their side is そ), you answer with <b>これ</b>. The question is “それは なんですか?” (what is that, near you); the answer is これは ほんです。</p>
+<p><b>“これ means ‘this one’ and can sit directly before a noun.”</b> これ stands <b>alone</b>; to say “this book” you need この ほん (1.3).</p>
+<p><b>“どれ is used for any ‘which’.”</b> どれ is for choosing among <b>three or more</b>; for two, use どちら (Module 5, 2.1).</p>
+{% endcall %}
+<p class="next">Next: この, その, あの, どの with a noun (1.3).</p>
+{% endcall %}
+
+{% call mac.sub('m5-demo-noun') %}
+<p>If the first set replaces a noun, the second set <b>sits next to one</b>. Mixing them up is the single most common mistake with the こ-そ-あ-ど words.</p>
+{% call mac.box('def') %}
+<p><b>この / その / あの / どの</b> are <b>modifiers</b>: they must be followed by a noun (<i>この ほん</i>, “this book”). <b>これ / それ / あれ / どれ</b> are <b>pronouns</b>: they stand alone. Both families use the same こ-そ-あ-ど logic. Check what follows: noun → この, particle or です → これ.</p>
+{% endcall %}
+{% call mac.fig('The test: is there a noun right after it? Yes → この. No → これ.') %}
+<svg viewBox="0 0 720 220" role="img" aria-label="Kore versus kono with correct and incorrect examples">
+  <g class="jpt" text-anchor="middle">
+    <rect x="20" y="15" width="330" height="190" rx="12" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="185" y="42" font-size="16">これ stands alone</text>
+    <text x="185" y="86" font-size="22">これは ほんです。</text><text x="185" y="106" font-size="11" fill="#6b645a" font-family="sans-serif">kore wa hon desu</text>
+    <text x="185" y="146" font-size="22" fill="#c0392b">× これ ほんです。</text><text x="185" y="166" font-size="11" fill="#6b645a" font-family="sans-serif">no noun directly after これ</text>
+    <rect x="370" y="15" width="330" height="190" rx="12" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="535" y="42" font-size="16">この needs a noun</text>
+    <text x="535" y="86" font-size="22">この ほんです。</text><text x="535" y="106" font-size="11" fill="#6b645a" font-family="sans-serif">kono hon desu · This book / This is a book (about this book)</text>
+    <text x="535" y="146" font-size="22" fill="#c0392b">× この は ほんです。</text><text x="535" y="166" font-size="11" fill="#6b645a" font-family="sans-serif">この must stay with its noun</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.sentences(c5.noun_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Fix two sentences.</b> (a) 「それ かばんは わたしのです」 (b) 「この は ペンです」.</p>
+<ol>
+<li>(a) A noun (かばん) follows, so use <b>その</b>: その かばんは わたしのです。</li>
+<li>(b) Nothing follows この but a particle, so use <b>これ</b>: これは ペンです。</li>
+</ol>
+<p>Check: <span class="jp say" data-say="その かばんは わたしのです。これは ペンです。">その かばんは わたしのです。これは ペンです。</span> “Noun next? Use この-そ-あ-ど. No noun? Use これ-それ-あれ-どれ.”</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“これ ほん is a shorter way to say ‘this book’.”</b> Not in Japanese. Always この ほん.</p>
+<p><b>“I can put は between この and the noun.”</b> No: この ほんは… keeps the pair together; the particle goes after the noun.</p>
+<p><b>“あの ひと is rude.”</b> あの ひと is neutral. The polite form is あの かた, which you will use in 3.1.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Pick five objects in your room and say whether each is これ, それ or あれ, then rephrase with この, その or あの plus the noun.</p>
+{% endcall %}
+<p class="next">Next: places and directions with ここ, そこ, あそこ, どこ (1.4).</p>
+{% endcall %}
+
+{% call mac.sub('m5-demo-place') %}
+<p>Place words follow the same system but use their own forms. They answer “where?” and also give you the first way to ask for directions in Japanese.</p>
+{% call mac.box('def') %}
+<p><b>ここ</b> here · <b>そこ</b> there (near you) · <b>あそこ</b> over there · <b>どこ</b> where. The politer set is <b>こちら / そちら / あちら / どちら</b>: it means “this way” and is also used for <b>people</b> (こちらは たなかさんです “this is Mr Tanaka”). Pattern: <b>〔place〕は どこですか</b>.</p>
+{% endcall %}
+{% call mac.fig('A street map: where things are from where you stand.') %}
+<svg viewBox="0 0 720 260" role="img" aria-label="Map with here, there, over there">
+  <rect x="20" y="20" width="680" height="220" rx="12" fill="#f6f3e8" stroke="#bdb6a6" stroke-width="2"/>
+  <g class="jpt" text-anchor="middle">
+    <circle cx="100" cy="130" r="14" fill="#3f8f55"/><text x="100" y="165" font-size="12" fill="#6b645a" font-family="sans-serif">you</text><text x="100" y="105" font-size="20">ここ</text>
+    <rect x="260" y="80" width="130" height="70" rx="8" fill="#e8eefb" stroke="#4a6fc4" stroke-width="2"/><text x="325" y="112" font-size="20">えき</text><text x="325" y="138" font-size="20" fill="#2b3a67">そこ</text>
+    <rect x="500" y="50" width="160" height="70" rx="8" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="580" y="82" font-size="20">ぎんこう</text><text x="580" y="108" font-size="20" fill="#2b3a67">あそこ</text>
+    <rect x="500" y="150" width="160" height="70" rx="8" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="580" y="182" font-size="18">トイレ</text><text x="580" y="208" font-size="18" fill="#2b3a67">あちら</text>
+    <path d="M118 130 H258 M392 115 H498" stroke="#2b3a67" stroke-width="2" fill="none"/>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.words(c5.places) }}
+{{ mac.sentences(c5.place_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Ask for and give directions.</b> You are in front of the station and need the toilet; the staff point to the end of the hall.</p>
+<ol>
+<li>Ask politely: トイレは どちらですか。</li>
+<li>Staff answer: あちらです。 (that way)</li>
+<li>For a quick exchange with a friend: トイレは どこ? — あそこ。</li>
+</ol>
+<p>Check: どちら is the polite どこ, and あちら is the polite あそこ. Use them with strangers.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“ここ is ‘this’ for things too.”</b> ここ is a <b>place</b> only. For things use これ or この + noun.</p>
+<p><b>“こちら only means ‘this way’.”</b> It is also polite for “this person” and “this place”: こちらは せんせいです。</p>
+<p><b>“どこ is not used before です without は.”</b> You must have a topic: えきは どこですか. A bare どこですか means “where is it?” and is fine when the topic is obvious.</p>
+{% endcall %}
+<p class="next">Next: whose is it? (1.5).</p>
+{% endcall %}
+
+{% call mac.sub('m5-demo-possess') %}
+<p>You have named a thing and pointed to it. The last piece is saying <i>whose</i> it is. Japanese does it with one small particle.</p>
+{% call mac.box('def') %}
+<p><b>〔owner〕の 〔thing〕</b> = “the owner’s thing”: <b>わたしの ほん</b> “my book”, <b>せんせいの かさ</b> “the teacher’s umbrella”. <b>だれの</b> asks “whose?”. When the thing is clear, drop it: <b>わたしの です</b> “it’s mine”.</p>
+{% endcall %}
+{% call mac.fig('の links two nouns: owner → thing. Read right to left: “the thing of the owner”.') %}
+<svg viewBox="0 0 720 180" role="img" aria-label="Owner no thing structure">
+  <g class="jpt" text-anchor="middle">
+    <rect x="40" y="30" width="200" height="70" rx="10" fill="#fff3d9" stroke="#c28a10" stroke-width="2"/><text x="140" y="66" font-size="22">わたし</text><text x="140" y="88" font-size="11" fill="#6b645a" font-family="sans-serif">owner</text>
+    <rect x="250" y="40" width="70" height="50" rx="25" fill="#c0392b"/><text x="285" y="73" font-size="26" fill="#fff">の</text>
+    <rect x="330" y="30" width="200" height="70" rx="10" fill="#e7f4ea" stroke="#3f8f55" stroke-width="2"/><text x="430" y="66" font-size="22">かさ</text><text x="430" y="88" font-size="11" fill="#6b645a" font-family="sans-serif">thing</text>
+    <text x="620" y="70" font-size="14" fill="#2b3a67" font-family="sans-serif" text-anchor="middle">my umbrella</text>
+    <text x="360" y="140" font-size="14" fill="#6b645a" font-family="sans-serif">Ask: だれの かさですか → Answer: わたしの (かさ)です</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.words(c5.possess_words) }}
+{{ mac.sentences(c5.possess_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Find the owner of an umbrella.</b> Ask whose it is; the answer is the teacher.</p>
+<ol>
+<li>Ask: これは だれの かさですか。</li>
+<li>Answer: せんせいの かさです。</li>
+<li>Shorter reply: せんせいのです。 (the noun is understood)</li>
+</ol>
+<p>Check: <span class="jp say" data-say="これは だれの かさですか。せんせいのです。">これは だれの かさですか。せんせいのです。</span> Say “の + です” without the thing once both of you know what you mean.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Say わたし かさ for ‘my umbrella’.”</b> The の is required: わたしの かさ.</p>
+<p><b>“の after だれ is optional.”</b> だれの means “whose”; だれ alone asks who. Do not drop the の.</p>
+<p><b>“の always means ‘of’.”</b> It also joins other relationships: にほんごの ほん (a Japanese-language book), ともだちの おとうさん (a friend’s father), つくえの うえ (on the desk).</p>
+{% endcall %}
+<p class="next">Next: question words (topic 2).</p>
+{% endcall %}
+
+{% endcall %}

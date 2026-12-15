@@ -1,0 +1,47 @@
+<h2 id="m1-selftest">Module 1 at a glance &amp; self-test checklist</h2>
+<div class="tw"><table>
+<tr><th>Topic</th><th>The one-line rule</th></tr>
+<tr><td>Structure</td><td>Execution starts at <c>main</c>; preprocessor lines are handled first and take no <c>;</c>.</td></tr>
+<tr><td>Compile vs interpret</td><td>Compilers translate everything first (preprocess &rarr; compile &rarr; assemble &rarr; link); interpreters go line by line.</td></tr>
+<tr><td>Variables &amp; types</td><td>The type fixes size and meaning; locals start as garbage; floats are inexact.</td></tr>
+<tr><td>Operators</td><td>Precedence groups, associativity breaks ties, <c>&amp;&amp;</c>/<c>||</c> short-circuit; <c>=</c> is not <c>==</c>.</td></tr>
+<tr><td>Conversions</td><td>Lower rank is promoted up; the division uses the <i>operands'</i> types, not the destination's.</td></tr>
+<tr><td>I/O</td><td><c>scanf</c> needs <c>&amp;</c>; the specifier must match the type; <c>%c</c> does not skip whitespace.</td></tr>
+<tr><td>Control</td><td>0 is false, non-zero true; else binds to the nearest if; switch falls through without <c>break</c>.</td></tr>
+<tr><td>Loops</td><td>while tests first, do-while runs at least once; <c>for</c> = init; test; update; <c>break</c> exits one loop.</td></tr>
+<tr><td>Arrays</td><td>Indexes 0 to n&minus;1, no bounds checking, contiguous, row-major for 2-D.</td></tr>
+<tr><td>Strings</td><td>Char array ending in <c>'\0'</c>; use <c>strcmp</c>/<c>strcpy</c>, never <c>==</c>/<c>=</c>.</td></tr>
+<tr><td>Functions</td><td>Arguments are copied (by value); pass <c>&amp;x</c> to let a function change <c>x</c>; recursion needs a base case.</td></tr>
+<tr><td>Storage</td><td>auto = stack, garbage; static/global = zeroed, whole-run; extern = declaration only.</td></tr>
+</table></div>
+
+<h4>Can you do these without looking anything up?</h4>
+<ul class="checklist">
+<li><label><input type="checkbox"> Name the five usual sections of a C file and say where execution begins.</label></li>
+<li><label><input type="checkbox"> List the four stages of the C build pipeline and say what the linker adds.</label></li>
+<li><label><input type="checkbox"> Explain why a missing semicolon and a division by zero are caught at different times.</label></li>
+<li><label><input type="checkbox"> Decide whether a given name is a valid identifier and give the reason.</label></li>
+<li><label><input type="checkbox"> Derive the range of a signed and an unsigned 8-bit type from the number of bits.</label></li>
+<li><label><input type="checkbox"> Say why <c>0.1 + 0.2 == 0.3</c> is false in C.</label></li>
+<li><label><input type="checkbox"> Evaluate <c>10 - 4 / 2 * 3 + 1</c> and <c>a = b = c = 7</c> by drawing the grouping.</label></li>
+<li><label><input type="checkbox"> Predict the effect of short-circuit evaluation on <c>(p != 0) &amp;&amp; (++q &gt; 3)</c>.</label></li>
+<li><label><input type="checkbox"> Compute <c>12 &amp; 10</c>, <c>12 | 10</c>, <c>12 ^ 10</c> and <c>12 &lt;&lt; 1</c> from the bits.</label></li>
+<li><label><input type="checkbox"> Explain the difference between <c>(float)7 / 2</c> and <c>(float)(7 / 2)</c>.</label></li>
+<li><label><input type="checkbox"> Write a <c>printf</c> format that prints a double in 8 columns with 3 decimals, left-aligned.</label></li>
+<li><label><input type="checkbox"> Explain why <c>scanf("%c")</c> sometimes reads a newline and how a space in the format fixes it.</label></li>
+<li><label><input type="checkbox"> Write an else-if ladder for grade bands and the leap-year test from memory.</label></li>
+<li><label><input type="checkbox"> Predict the output of a switch with missing <c>break</c> statements.</label></li>
+<li><label><input type="checkbox"> Trace a <c>for</c> loop in a table and state how many times its body runs.</label></li>
+<li><label><input type="checkbox"> Write nested loops for a star triangle and a digit-sum loop with <c>%</c> and <c>/</c>.</label></li>
+<li><label><input type="checkbox"> State what <c>break</c> and <c>continue</c> do, including the <c>while</c>-loop <c>continue</c> trap.</label></li>
+<li><label><input type="checkbox"> Write code for sum, max, min, search and reverse of a 1-D array.</label></li>
+<li><label><input type="checkbox"> Compute where <c>a[i][j]</c> sits in memory for an <c>a[R][C]</c> array.</label></li>
+<li><label><input type="checkbox"> Write matrix transpose and multiplication using nested loops.</label></li>
+<li><label><input type="checkbox"> Explain the role of <c>'\0'</c> and why <c>char s[5] = "HELLO"</c> is a problem.</label></li>
+<li><label><input type="checkbox"> Write your own <c>strlen</c> and string reverse, and say what <c>strcmp</c> returns.</label></li>
+<li><label><input type="checkbox"> Write a function with a prototype, a definition and a call; name the formal and actual parameters.</label></li>
+<li><label><input type="checkbox"> Show why <c>swap(int a, int b)</c> fails and write the pointer version that works.</label></li>
+<li><label><input type="checkbox"> Write recursive factorial and GCD, identify the base case, and draw the call stack.</label></li>
+<li><label><input type="checkbox"> Explain scope vs visibility vs lifetime using a shadowed variable and a static local.</label></li>
+<li><label><input type="checkbox"> Fill the storage-class table (place, default value, scope, lifetime) for auto, register, static, extern.</label></li>
+</ul>

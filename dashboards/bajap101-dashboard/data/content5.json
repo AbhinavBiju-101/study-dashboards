@@ -1,0 +1,1387 @@
+{
+ "kosoado": [
+  {
+   "label": "thing (pronoun)",
+   "en": "this / that / that over there / which",
+   "forms": [
+    {
+     "kana": "これ",
+     "romaji": "kore"
+    },
+    {
+     "kana": "それ",
+     "romaji": "sore"
+    },
+    {
+     "kana": "あれ",
+     "romaji": "are"
+    },
+    {
+     "kana": "どれ",
+     "romaji": "dore"
+    }
+   ]
+  },
+  {
+   "label": "before a noun",
+   "en": "this N / that N / that N over there / which N",
+   "forms": [
+    {
+     "kana": "この",
+     "romaji": "kono"
+    },
+    {
+     "kana": "その",
+     "romaji": "sono"
+    },
+    {
+     "kana": "あの",
+     "romaji": "ano"
+    },
+    {
+     "kana": "どの",
+     "romaji": "dono"
+    }
+   ]
+  },
+  {
+   "label": "place",
+   "en": "here / there / over there / where",
+   "forms": [
+    {
+     "kana": "ここ",
+     "romaji": "koko"
+    },
+    {
+     "kana": "そこ",
+     "romaji": "soko"
+    },
+    {
+     "kana": "あそこ",
+     "romaji": "asoko"
+    },
+    {
+     "kana": "どこ",
+     "romaji": "doko"
+    }
+   ]
+  },
+  {
+   "label": "direction · polite",
+   "en": "this way / that way / over there / which way",
+   "forms": [
+    {
+     "kana": "こちら",
+     "romaji": "kochira"
+    },
+    {
+     "kana": "そちら",
+     "romaji": "sochira"
+    },
+    {
+     "kana": "あちら",
+     "romaji": "achira"
+    },
+    {
+     "kana": "どちら",
+     "romaji": "dochira"
+    }
+   ]
+  },
+  {
+   "label": "kind of",
+   "en": "this kind of / that kind of / that kind of / what kind of",
+   "forms": [
+    {
+     "kana": "こんな",
+     "romaji": "konna"
+    },
+    {
+     "kana": "そんな",
+     "romaji": "sonna"
+    },
+    {
+     "kana": "あんな",
+     "romaji": "anna"
+    },
+    {
+     "kana": "どんな",
+     "romaji": "donna"
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "kana": "ほん",
+   "romaji": "hon",
+   "en": "book"
+  },
+  {
+   "kana": "ペン",
+   "romaji": "pen",
+   "en": "pen"
+  },
+  {
+   "kana": "ノート",
+   "romaji": "nōto",
+   "en": "notebook"
+  },
+  {
+   "kana": "かばん",
+   "romaji": "kaban",
+   "en": "bag"
+  },
+  {
+   "kana": "かさ",
+   "romaji": "kasa",
+   "en": "umbrella"
+  },
+  {
+   "kana": "とけい",
+   "romaji": "tokei",
+   "en": "clock; watch"
+  },
+  {
+   "kana": "けいたい",
+   "romaji": "keitai",
+   "en": "mobile phone"
+  },
+  {
+   "kana": "じしょ",
+   "romaji": "jisho",
+   "en": "dictionary"
+  },
+  {
+   "kana": "くつ",
+   "romaji": "kutsu",
+   "en": "shoes"
+  },
+  {
+   "kana": "めがね",
+   "romaji": "megane",
+   "en": "glasses"
+  },
+  {
+   "kana": "かぎ",
+   "romaji": "kagi",
+   "en": "key"
+  },
+  {
+   "kana": "さいふ",
+   "romaji": "saifu",
+   "en": "wallet"
+  },
+  {
+   "kana": "しゃしん",
+   "romaji": "shashin",
+   "en": "photograph"
+  },
+  {
+   "kana": "パソコン",
+   "romaji": "pasokon",
+   "en": "computer"
+  },
+  {
+   "kana": "えんぴつ",
+   "romaji": "enpitsu",
+   "en": "pencil"
+  },
+  {
+   "kana": "つくえ",
+   "romaji": "tsukue",
+   "en": "desk"
+  }
+ ],
+ "pronoun_sentences": [
+  {
+   "label": "Near me",
+   "kana": "これは ほんです。",
+   "romaji": "Kore wa hon desu.",
+   "en": "This is a book."
+  },
+  {
+   "label": "Near you",
+   "kana": "それは かさです。",
+   "romaji": "Sore wa kasa desu.",
+   "en": "That (by you) is an umbrella."
+  },
+  {
+   "label": "Far from both",
+   "kana": "あれは とけいです。",
+   "romaji": "Are wa tokei desu.",
+   "en": "That (over there) is a clock."
+  },
+  {
+   "label": "Ask",
+   "kana": "これは なんですか。",
+   "romaji": "Kore wa nan desu ka.",
+   "en": "What is this?"
+  },
+  {
+   "label": "Answer",
+   "kana": "それは ノートです。",
+   "romaji": "Sore wa nōto desu.",
+   "en": "That is a notebook."
+  },
+  {
+   "label": "Choose",
+   "kana": "じしょは どれですか。",
+   "romaji": "Jisho wa dore desu ka.",
+   "en": "Which one is the dictionary?"
+  },
+  {
+   "label": "Answer",
+   "kana": "それです。",
+   "romaji": "Sore desu.",
+   "en": "It’s that one (by you)."
+  },
+  {
+   "label": "Negative",
+   "kana": "これは かさじゃ ありません。",
+   "romaji": "Kore wa kasa ja arimasen.",
+   "en": "This is not an umbrella."
+  },
+  {
+   "label": "Is it?",
+   "kana": "それは かぎですか。",
+   "romaji": "Sore wa kagi desu ka.",
+   "en": "Is that a key?"
+  }
+ ],
+ "noun_sentences": [
+  {
+   "label": "Near me",
+   "kana": "この ほんは わたしの です。",
+   "romaji": "Kono hon wa watashi no desu.",
+   "en": "This book is mine."
+  },
+  {
+   "label": "Near you",
+   "kana": "その かさは せんせいの です。",
+   "romaji": "Sono kasa wa sensei no desu.",
+   "en": "That umbrella is the teacher’s."
+  },
+  {
+   "label": "Far",
+   "kana": "あの とけいは たかいです。",
+   "romaji": "Ano tokei wa takai desu.",
+   "en": "That clock is expensive."
+  },
+  {
+   "label": "Ask",
+   "kana": "どの かばんですか。",
+   "romaji": "Dono kaban desu ka.",
+   "en": "Which bag is it?"
+  },
+  {
+   "label": "Pick",
+   "kana": "この ペンを ください。",
+   "romaji": "Kono pen o kudasai.",
+   "en": "Please give me this pen."
+  },
+  {
+   "label": "Like",
+   "kana": "あの ひとは だれですか。",
+   "romaji": "Ano hito wa dare desu ka.",
+   "en": "Who is that person?"
+  }
+ ],
+ "places": [
+  {
+   "kana": "えき",
+   "romaji": "eki",
+   "en": "station"
+  },
+  {
+   "kana": "がっこう",
+   "romaji": "gakkō",
+   "en": "school"
+  },
+  {
+   "kana": "トイレ",
+   "romaji": "toire",
+   "en": "toilet"
+  },
+  {
+   "kana": "ぎんこう",
+   "romaji": "ginkō",
+   "en": "bank"
+  },
+  {
+   "kana": "としょかん",
+   "romaji": "toshokan",
+   "en": "library"
+  },
+  {
+   "kana": "スーパー",
+   "romaji": "sūpā",
+   "en": "supermarket"
+  },
+  {
+   "kana": "びょういん",
+   "romaji": "byōin",
+   "en": "hospital"
+  },
+  {
+   "kana": "ゆうびんきょく",
+   "romaji": "yūbinkyoku",
+   "en": "post office"
+  },
+  {
+   "kana": "コンビニ",
+   "romaji": "konbini",
+   "en": "convenience store"
+  },
+  {
+   "kana": "レストラン",
+   "romaji": "resutoran",
+   "en": "restaurant"
+  },
+  {
+   "kana": "こうえん",
+   "romaji": "kōen",
+   "en": "park"
+  },
+  {
+   "kana": "きょうしつ",
+   "romaji": "kyōshitsu",
+   "en": "classroom"
+  }
+ ],
+ "place_sentences": [
+  {
+   "label": "Here",
+   "kana": "ここは がっこうです。",
+   "romaji": "Koko wa gakkō desu.",
+   "en": "This is a school."
+  },
+  {
+   "label": "Near you",
+   "kana": "そこは えきです。",
+   "romaji": "Soko wa eki desu.",
+   "en": "That place (by you) is a station."
+  },
+  {
+   "label": "Far",
+   "kana": "あそこは こうえんです。",
+   "romaji": "Asoko wa kōen desu.",
+   "en": "Over there is a park."
+  },
+  {
+   "label": "Ask",
+   "kana": "トイレは どこですか。",
+   "romaji": "Toire wa doko desu ka.",
+   "en": "Where is the toilet?"
+  },
+  {
+   "label": "Answer",
+   "kana": "あそこです。",
+   "romaji": "Asoko desu.",
+   "en": "It is over there."
+  },
+  {
+   "label": "Polite ask",
+   "kana": "トイレは どちらですか。",
+   "romaji": "Toire wa dochira desu ka.",
+   "en": "Where is the toilet? (polite)"
+  },
+  {
+   "label": "Polite answer",
+   "kana": "あちらです。",
+   "romaji": "Achira desu.",
+   "en": "It is over there (that way)."
+  },
+  {
+   "label": "Ask place",
+   "kana": "ここは どこですか。",
+   "romaji": "Koko wa doko desu ka.",
+   "en": "Where is this place?"
+  },
+  {
+   "label": "Existence",
+   "kana": "あそこに ぎんこうが あります。",
+   "romaji": "Asoko ni ginkō ga arimasu.",
+   "en": "There is a bank over there."
+  },
+  {
+   "label": "Polite “this person”",
+   "kana": "こちらは たなかさんです。",
+   "romaji": "Kochira wa Tanaka-san desu.",
+   "en": "This is Mr Tanaka."
+  }
+ ],
+ "possess_words": [
+  {
+   "kana": "わたし",
+   "romaji": "watashi",
+   "en": "I; my (with の)"
+  },
+  {
+   "kana": "あなた",
+   "romaji": "anata",
+   "en": "you"
+  },
+  {
+   "kana": "かれ",
+   "romaji": "kare",
+   "en": "he; boyfriend"
+  },
+  {
+   "kana": "かのじょ",
+   "romaji": "kanojo",
+   "en": "she; girlfriend"
+  },
+  {
+   "kana": "せんせい",
+   "romaji": "sensei",
+   "en": "teacher"
+  },
+  {
+   "kana": "ともだち",
+   "romaji": "tomodachi",
+   "en": "friend"
+  },
+  {
+   "kana": "だれ",
+   "romaji": "dare",
+   "en": "who"
+  },
+  {
+   "kana": "みなさん",
+   "romaji": "minasan",
+   "en": "everyone"
+  }
+ ],
+ "possess_sentences": [
+  {
+   "label": "Mine",
+   "kana": "わたしの ほんです。",
+   "romaji": "Watashi no hon desu.",
+   "en": "It is my book."
+  },
+  {
+   "label": "Teacher’s",
+   "kana": "せんせいの かさです。",
+   "romaji": "Sensei no kasa desu.",
+   "en": "It is the teacher’s umbrella."
+  },
+  {
+   "label": "Whose?",
+   "kana": "これは だれの かさですか。",
+   "romaji": "Kore wa dare no kasa desu ka.",
+   "en": "Whose umbrella is this?"
+  },
+  {
+   "label": "Answer",
+   "kana": "わたしの です。",
+   "romaji": "Watashi no desu.",
+   "en": "It is mine."
+  },
+  {
+   "label": "Answer (drop noun)",
+   "kana": "たなかさんの です。",
+   "romaji": "Tanaka-san no desu.",
+   "en": "It is Tanaka-san’s."
+  },
+  {
+   "label": "Whose?",
+   "kana": "あの かばんは だれの ですか。",
+   "romaji": "Ano kaban wa dare no desu ka.",
+   "en": "Whose bag is that?"
+  },
+  {
+   "label": "Home",
+   "kana": "わたしの うちは マンションです。",
+   "romaji": "Watashi no uchi wa manshon desu.",
+   "en": "My home is an apartment."
+  },
+  {
+   "label": "Type",
+   "kana": "にほんごの ほんです。",
+   "romaji": "Nihongo no hon desu.",
+   "en": "It is a Japanese-language book."
+  }
+ ],
+ "qwords": [
+  {
+   "kana": "だれ",
+   "romaji": "dare",
+   "cat": "person",
+   "en": "who",
+   "ex": "あの ひとは だれですか。",
+   "ex_r": "Ano hito wa dare desu ka.",
+   "ex_en": "Who is that person?"
+  },
+  {
+   "kana": "どなた",
+   "romaji": "donata",
+   "cat": "person",
+   "en": "who (polite)",
+   "ex": "どなたですか。",
+   "ex_r": "Donata desu ka.",
+   "ex_en": "Who is it? (polite)"
+  },
+  {
+   "kana": "なに",
+   "romaji": "nani",
+   "cat": "thing",
+   "en": "what",
+   "ex": "なにを たべますか。",
+   "ex_r": "Nani o tabemasu ka.",
+   "ex_en": "What will you eat?"
+  },
+  {
+   "kana": "なん",
+   "romaji": "nan",
+   "cat": "thing",
+   "en": "what",
+   "ex": "これは なんですか。",
+   "ex_r": "Kore wa nan desu ka.",
+   "ex_en": "What is this?"
+  },
+  {
+   "kana": "どれ",
+   "romaji": "dore",
+   "cat": "choice",
+   "en": "which one (of three or more)",
+   "ex": "あなたの かさは どれですか。",
+   "ex_r": "Anata no kasa wa dore desu ka.",
+   "ex_en": "Which is your umbrella?"
+  },
+  {
+   "kana": "どの",
+   "romaji": "dono",
+   "cat": "choice",
+   "en": "which (+ noun)",
+   "ex": "どの ひとですか。",
+   "ex_r": "Dono hito desu ka.",
+   "ex_en": "Which person is it?"
+  },
+  {
+   "kana": "どちら",
+   "romaji": "dochira",
+   "cat": "choice",
+   "en": "which (of two); which way",
+   "ex": "コーヒーと おちゃと どちらが すきですか。",
+   "ex_r": "Kōhī to ocha to dochira ga suki desu ka.",
+   "ex_en": "Which do you like, coffee or tea?"
+  },
+  {
+   "kana": "どこ",
+   "romaji": "doko",
+   "cat": "place",
+   "en": "where",
+   "ex": "えきは どこですか。",
+   "ex_r": "Eki wa doko desu ka.",
+   "ex_en": "Where is the station?"
+  },
+  {
+   "kana": "いつ",
+   "romaji": "itsu",
+   "cat": "time",
+   "en": "when",
+   "ex": "たんじょうびは いつですか。",
+   "ex_r": "Tanjōbi wa itsu desu ka.",
+   "ex_en": "When is your birthday?"
+  },
+  {
+   "kana": "なんじ",
+   "romaji": "nanji",
+   "cat": "time",
+   "en": "what time",
+   "ex": "なんじに おきますか。",
+   "ex_r": "Nanji ni okimasu ka.",
+   "ex_en": "What time do you get up?"
+  },
+  {
+   "kana": "なんようび",
+   "romaji": "nan'yōbi",
+   "cat": "time",
+   "en": "which day of the week",
+   "ex": "きょうは なんようびですか。",
+   "ex_r": "Kyō wa nan'yōbi desu ka.",
+   "ex_en": "What day is today?"
+  },
+  {
+   "kana": "なんがつ",
+   "romaji": "nangatsu",
+   "cat": "time",
+   "en": "which month",
+   "ex": "いまは なんがつですか。",
+   "ex_r": "Ima wa nangatsu desu ka.",
+   "ex_en": "What month is it?"
+  },
+  {
+   "kana": "いくつ",
+   "romaji": "ikutsu",
+   "cat": "number",
+   "en": "how many (things); how old",
+   "ex": "りんごは いくつありますか。",
+   "ex_r": "Ringo wa ikutsu arimasu ka.",
+   "ex_en": "How many apples are there?"
+  },
+  {
+   "kana": "いくら",
+   "romaji": "ikura",
+   "cat": "number",
+   "en": "how much (price)",
+   "ex": "これは いくらですか。",
+   "ex_r": "Kore wa ikura desu ka.",
+   "ex_en": "How much is this?"
+  },
+  {
+   "kana": "なんにん",
+   "romaji": "nannin",
+   "cat": "number",
+   "en": "how many people",
+   "ex": "ごかぞくは なんにんですか。",
+   "ex_r": "Gokazoku wa nannin desu ka.",
+   "ex_en": "How many are in your family?"
+  },
+  {
+   "kana": "なんさい / おいくつ",
+   "romaji": "nansai / oikutsu",
+   "cat": "number",
+   "en": "how old",
+   "ex": "おいくつですか。",
+   "ex_r": "Oikutsu desu ka.",
+   "ex_en": "How old are you?"
+  },
+  {
+   "kana": "どうして / なぜ",
+   "romaji": "dōshite / naze",
+   "cat": "reason",
+   "en": "why",
+   "ex": "どうして べんきょうしますか。",
+   "ex_r": "Dōshite benkyōshimasu ka.",
+   "ex_en": "Why do you study?"
+  },
+  {
+   "kana": "どう",
+   "romaji": "dō",
+   "cat": "manner",
+   "en": "how; how is it",
+   "ex": "おいしいですか。どうですか。",
+   "ex_r": "Oishii desu ka. Dō desu ka.",
+   "ex_en": "How is it?"
+  },
+  {
+   "kana": "どんな",
+   "romaji": "donna",
+   "cat": "manner",
+   "en": "what kind of",
+   "ex": "どんな ひとですか。",
+   "ex_r": "Donna hito desu ka.",
+   "ex_en": "What kind of person is he or she?"
+  },
+  {
+   "kana": "なにいろ",
+   "romaji": "naniiro",
+   "cat": "thing",
+   "en": "what colour",
+   "ex": "なにいろが すきですか。",
+   "ex_r": "Naniiro ga suki desu ka.",
+   "ex_en": "What colour do you like?"
+  }
+ ],
+ "categories": [
+  {
+   "cat": "person",
+   "words": "だれ · どなた",
+   "en": "who"
+  },
+  {
+   "cat": "thing",
+   "words": "なに · なん",
+   "en": "what"
+  },
+  {
+   "cat": "choice",
+   "words": "どれ · どの · どちら",
+   "en": "which"
+  },
+  {
+   "cat": "place",
+   "words": "どこ",
+   "en": "where"
+  },
+  {
+   "cat": "time",
+   "words": "いつ · なんじ · なんようび · なんがつ",
+   "en": "when"
+  },
+  {
+   "cat": "number",
+   "words": "いくつ · いくら · なんにん · なんさい",
+   "en": "how many / how much"
+  },
+  {
+   "cat": "reason",
+   "words": "どうして · なぜ",
+   "en": "why"
+  },
+  {
+   "cat": "manner",
+   "words": "どう · どんな",
+   "en": "how / what kind"
+  }
+ ],
+ "pairs": [
+  {
+   "s": "あの ひとは たなかさんです。",
+   "s_r": "Ano hito wa Tanaka-san desu.",
+   "q": "あの ひとは だれですか。",
+   "q_r": "Ano hito wa dare desu ka.",
+   "en": "Who is that person?",
+   "old": "たなかさん",
+   "new": "だれ"
+  },
+  {
+   "s": "これは ほんです。",
+   "s_r": "Kore wa hon desu.",
+   "q": "これは なんですか。",
+   "q_r": "Kore wa nan desu ka.",
+   "en": "What is this?",
+   "old": "ほん",
+   "new": "なん"
+  },
+  {
+   "s": "たんじょうびは さんがつ ふつかです。",
+   "s_r": "Tanjōbi wa sangatsu futsuka desu.",
+   "q": "たんじょうびは いつですか。",
+   "q_r": "Tanjōbi wa itsu desu ka.",
+   "en": "When is your birthday?",
+   "old": "さんがつふつか",
+   "new": "いつ"
+  },
+  {
+   "s": "トイレは あそこです。",
+   "s_r": "Toire wa asoko desu.",
+   "q": "トイレは どこですか。",
+   "q_r": "Toire wa doko desu ka.",
+   "en": "Where is the toilet?",
+   "old": "あそこ",
+   "new": "どこ"
+  },
+  {
+   "s": "ラーメンを たべます。",
+   "s_r": "Rāmen o tabemasu.",
+   "q": "なにを たべますか。",
+   "q_r": "Nani o tabemasu ka.",
+   "en": "What do you eat?",
+   "old": "ラーメン",
+   "new": "なに"
+  }
+ ],
+ "nan_sentences": [
+  {
+   "label": "なん",
+   "kana": "これは なんですか。",
+   "romaji": "Kore wa nan desu ka.",
+   "en": "What is this?"
+  },
+  {
+   "label": "なん",
+   "kana": "なんの ほんですか。",
+   "romaji": "Nan no hon desu ka.",
+   "en": "What kind of book is it?"
+  },
+  {
+   "label": "なん",
+   "kana": "なんじですか。",
+   "romaji": "Nanji desu ka.",
+   "en": "What time is it?"
+  },
+  {
+   "label": "なん",
+   "kana": "ごかぞくは なんにんですか。",
+   "romaji": "Gokazoku wa nannin desu ka.",
+   "en": "How many people are in your family?"
+  },
+  {
+   "label": "なに",
+   "kana": "なにを たべますか。",
+   "romaji": "Nani o tabemasu ka.",
+   "en": "What will you eat?"
+  },
+  {
+   "label": "なに",
+   "kana": "なにが すきですか。",
+   "romaji": "Nani ga suki desu ka.",
+   "en": "What do you like?"
+  },
+  {
+   "label": "なに",
+   "kana": "なにいろが すきですか。",
+   "romaji": "Naniiro ga suki desu ka.",
+   "en": "What colour do you like?"
+  },
+  {
+   "label": "なに",
+   "kana": "なにじんですか。",
+   "romaji": "Nanijin desu ka.",
+   "en": "What nationality are you?"
+  },
+  {
+   "label": "だれ",
+   "kana": "あの ひとは だれですか。",
+   "romaji": "Ano hito wa dare desu ka.",
+   "en": "Who is that person?"
+  },
+  {
+   "label": "どなた",
+   "kana": "あの かたは どなたですか。",
+   "romaji": "Ano kata wa donata desu ka.",
+   "en": "Who is that person? (polite)"
+  }
+ ],
+ "yesno": [
+  {
+   "label": "Is it a noun? Yes",
+   "q": "それは ほんですか。",
+   "q_r": "Sore wa hon desu ka.",
+   "a": "はい、そうです。",
+   "a_r": "Hai, sō desu.",
+   "en": "Is that a book? Yes, it is."
+  },
+  {
+   "label": "Is it a noun? No",
+   "q": "それは ほんですか。",
+   "q_r": "Sore wa hon desu ka.",
+   "a": "いいえ、ちがいます。ノートです。",
+   "a_r": "Iie, chigaimasu. Nōto desu.",
+   "en": "Is that a book? No, it’s a notebook."
+  },
+  {
+   "label": "Verb, yes",
+   "q": "コーヒーを のみますか。",
+   "q_r": "Kōhī o nomimasu ka.",
+   "a": "はい、のみます。",
+   "a_r": "Hai, nomimasu.",
+   "en": "Do you drink coffee? Yes, I do."
+  },
+  {
+   "label": "Verb, no",
+   "q": "コーヒーを のみますか。",
+   "q_r": "Kōhī o nomimasu ka.",
+   "a": "いいえ、のみません。",
+   "a_r": "Iie, nomimasen.",
+   "en": "Do you drink coffee? No, I don’t."
+  },
+  {
+   "label": "Adjective, no",
+   "q": "この ラーメンは からいですか。",
+   "q_r": "Kono rāmen wa karai desu ka.",
+   "a": "いいえ、からくないです。",
+   "a_r": "Iie, karaku nai desu.",
+   "en": "Is this ramen spicy? No, it’s not."
+  },
+  {
+   "label": "Existence, yes",
+   "q": "ここに ぎんこうが ありますか。",
+   "q_r": "Koko ni ginkō ga arimasu ka.",
+   "a": "はい、あります。",
+   "a_r": "Hai, arimasu.",
+   "en": "Is there a bank here? Yes, there is."
+  },
+  {
+   "label": "Existence, no",
+   "q": "ここに ぎんこうが ありますか。",
+   "q_r": "Koko ni ginkō ga arimasu ka.",
+   "a": "いいえ、ありません。",
+   "a_r": "Iie, arimasen.",
+   "en": "Is there a bank here? No, there isn’t."
+  }
+ ],
+ "wh_answers": [
+  {
+   "w": "だれ",
+   "q": "あの ひとは だれですか。",
+   "q_r": "Ano hito wa dare desu ka.",
+   "a": "たなかさんです。",
+   "a_r": "Tanaka-san desu.",
+   "en": "Who is that? It is Tanaka-san."
+  },
+  {
+   "w": "なに",
+   "q": "なにを たべますか。",
+   "q_r": "Nani o tabemasu ka.",
+   "a": "ラーメンを たべます。",
+   "a_r": "Rāmen o tabemasu.",
+   "en": "What will you eat? Ramen."
+  },
+  {
+   "w": "いつ",
+   "q": "たんじょうびは いつですか。",
+   "q_r": "Tanjōbi wa itsu desu ka.",
+   "a": "しがつ ついたちです。",
+   "a_r": "Shigatsu tsuitachi desu.",
+   "en": "When is your birthday? April 1."
+  },
+  {
+   "w": "どこ",
+   "q": "トイレは どこですか。",
+   "q_r": "Toire wa doko desu ka.",
+   "a": "あそこです。",
+   "a_r": "Asoko desu.",
+   "en": "Where is the toilet? Over there."
+  },
+  {
+   "w": "いくら",
+   "q": "これは いくらですか。",
+   "q_r": "Kore wa ikura desu ka.",
+   "a": "ろっぴゃくえんです。",
+   "a_r": "Roppyakuen desu.",
+   "en": "How much is this? 600 yen."
+  },
+  {
+   "w": "どれ",
+   "q": "わたしの かさは どれですか。",
+   "q_r": "Watashi no kasa wa dore desu ka.",
+   "a": "それです。",
+   "a_r": "Sore desu.",
+   "en": "Which is my umbrella? That one."
+  }
+ ],
+ "intro_sentences": [
+  {
+   "label": "Introduce",
+   "kana": "こちらは たなかさんです。",
+   "romaji": "Kochira wa Tanaka-san desu.",
+   "en": "This is Mr Tanaka."
+  },
+  {
+   "label": "Introduce",
+   "kana": "こちらは わたしの ともだちです。",
+   "romaji": "Kochira wa watashi no tomodachi desu.",
+   "en": "This is my friend."
+  },
+  {
+   "label": "Introduce (name)",
+   "kana": "こちらは ミラーさんです。アメリカじんです。",
+   "romaji": "Kochira wa mirā-san desu. Amerikajin desu.",
+   "en": "This is Ms Miller. She is American."
+  },
+  {
+   "label": "Ask",
+   "kana": "あの ひとは だれですか。",
+   "romaji": "Ano hito wa dare desu ka.",
+   "en": "Who is that person?"
+  },
+  {
+   "label": "Ask (polite)",
+   "kana": "あの かたは どなたですか。",
+   "romaji": "Ano kata wa donata desu ka.",
+   "en": "Who is that person? (polite)"
+  },
+  {
+   "label": "Answer",
+   "kana": "わたしの ともだちです。",
+   "romaji": "Watashi no tomodachi desu.",
+   "en": "It is my friend."
+  },
+  {
+   "label": "Name",
+   "kana": "おなまえは なんですか。",
+   "romaji": "Onamae wa nan desu ka.",
+   "en": "What is your name?"
+  },
+  {
+   "label": "Reply",
+   "kana": "たなかです。",
+   "romaji": "Tanaka desu.",
+   "en": "I’m Tanaka."
+  },
+  {
+   "label": "Meet",
+   "kana": "はじめまして。どうぞ よろしく。",
+   "romaji": "Hajimemashite. Dōzo yoroshiku.",
+   "en": "Pleased to meet you."
+  }
+ ],
+ "people": [
+  {
+   "name": "たなか",
+   "name_r": "tanaka",
+   "nation": "にほんじん",
+   "nation_r": "nihonjin",
+   "job": "せんせい",
+   "job_r": "sensei",
+   "age": 28,
+   "rel": "にほんごの せんせい",
+   "rel_r": "nihongo no sensei",
+   "look": "せが たかいです",
+   "look_r": "se ga takai desu"
+  },
+  {
+   "name": "ミラー",
+   "name_r": "mirā",
+   "nation": "アメリカじん",
+   "nation_r": "amerikajin",
+   "job": "がくせい",
+   "job_r": "gakusei",
+   "age": 21,
+   "rel": "クラスメート",
+   "rel_r": "kurasumēto",
+   "look": "かみが ながいです",
+   "look_r": "kami ga nagai desu"
+  },
+  {
+   "name": "キム",
+   "name_r": "kimu",
+   "nation": "かんこくじん",
+   "nation_r": "kankokujin",
+   "job": "エンジニア",
+   "job_r": "enjinia",
+   "age": 30,
+   "rel": "ともだち",
+   "rel_r": "tomodachi",
+   "look": "めがねの ひとです",
+   "look_r": "megane no hito desu"
+  }
+ ],
+ "jobs": [
+  {
+   "kana": "せんせい",
+   "romaji": "sensei",
+   "en": "teacher"
+  },
+  {
+   "kana": "がくせい",
+   "romaji": "gakusei",
+   "en": "student"
+  },
+  {
+   "kana": "かいしゃいん",
+   "romaji": "kaishain",
+   "en": "company employee"
+  },
+  {
+   "kana": "いしゃ",
+   "romaji": "isha",
+   "en": "doctor"
+  },
+  {
+   "kana": "かんごし",
+   "romaji": "kangoshi",
+   "en": "nurse"
+  },
+  {
+   "kana": "エンジニア",
+   "romaji": "enjinia",
+   "en": "engineer"
+  },
+  {
+   "kana": "ぎんこういん",
+   "romaji": "ginkōin",
+   "en": "bank employee"
+  },
+  {
+   "kana": "てんいん",
+   "romaji": "ten'in",
+   "en": "shop assistant"
+  }
+ ],
+ "nations": [
+  {
+   "kana": "にほんじん",
+   "romaji": "nihonjin",
+   "en": "Japanese person"
+  },
+  {
+   "kana": "アメリカじん",
+   "romaji": "amerikajin",
+   "en": "American"
+  },
+  {
+   "kana": "インドじん",
+   "romaji": "indojin",
+   "en": "Indian"
+  },
+  {
+   "kana": "ちゅうごくじん",
+   "romaji": "chūgokujin",
+   "en": "Chinese person"
+  },
+  {
+   "kana": "かんこくじん",
+   "romaji": "kankokujin",
+   "en": "Korean person"
+  },
+  {
+   "kana": "イギリスじん",
+   "romaji": "igirisujin",
+   "en": "British person"
+  },
+  {
+   "kana": "なにじん",
+   "romaji": "nanijin",
+   "en": "what nationality"
+  }
+ ],
+ "relations": [
+  {
+   "kana": "かぞく",
+   "romaji": "kazoku",
+   "en": "family"
+  },
+  {
+   "kana": "ともだち",
+   "romaji": "tomodachi",
+   "en": "friend"
+  },
+  {
+   "kana": "クラスメート",
+   "romaji": "kurasumēto",
+   "en": "classmate"
+  },
+  {
+   "kana": "せんぱい",
+   "romaji": "senpai",
+   "en": "senior (school, work)"
+  },
+  {
+   "kana": "どうりょう",
+   "romaji": "dōryō",
+   "en": "colleague"
+  },
+  {
+   "kana": "となり の ひと",
+   "romaji": "tonari no hito",
+   "en": "neighbour"
+  }
+ ],
+ "look": [
+  {
+   "kana": "せ が たかい",
+   "romaji": "se ga takai",
+   "en": "tall"
+  },
+  {
+   "kana": "せ が ひくい",
+   "romaji": "se ga hikui",
+   "en": "short (height)"
+  },
+  {
+   "kana": "かみ が ながい",
+   "romaji": "kami ga nagai",
+   "en": "long hair"
+  },
+  {
+   "kana": "かみ が みじかい",
+   "romaji": "kami ga mijikai",
+   "en": "short hair"
+  },
+  {
+   "kana": "めがね‹の› ひと",
+   "romaji": "megane‹no› hito",
+   "en": "the person with glasses"
+  },
+  {
+   "kana": "あおい シャツ の ひと",
+   "romaji": "aoi shatsu no hito",
+   "en": "the person in the blue shirt"
+  },
+  {
+   "kana": "しろい ぼうし の ひと",
+   "romaji": "shiroi bōshi no hito",
+   "en": "the person in the white hat"
+  },
+  {
+   "kana": "わかい",
+   "romaji": "wakai",
+   "en": "young"
+  },
+  {
+   "kana": "やさしい",
+   "romaji": "yasashii",
+   "en": "kind"
+  },
+  {
+   "kana": "おもしろい",
+   "romaji": "omoshiroi",
+   "en": "funny; interesting"
+  }
+ ],
+ "clothes": [
+  {
+   "kana": "シャツ",
+   "romaji": "shatsu",
+   "en": "shirt"
+  },
+  {
+   "kana": "セーター",
+   "romaji": "sētā",
+   "en": "sweater"
+  },
+  {
+   "kana": "ぼうし",
+   "romaji": "bōshi",
+   "en": "hat"
+  },
+  {
+   "kana": "めがね",
+   "romaji": "megane",
+   "en": "glasses"
+  },
+  {
+   "kana": "くつ",
+   "romaji": "kutsu",
+   "en": "shoes"
+  },
+  {
+   "kana": "ズボン",
+   "romaji": "zubon",
+   "en": "trousers"
+  },
+  {
+   "kana": "スカート",
+   "romaji": "sukāto",
+   "en": "skirt"
+  },
+  {
+   "kana": "ジャケット",
+   "romaji": "jaketto",
+   "en": "jacket"
+  }
+ ],
+ "describe_sentences": [
+  {
+   "label": "Job",
+   "kana": "たなかさんは せんせいです。",
+   "romaji": "Tanaka-san wa sensei desu.",
+   "en": "Mr Tanaka is a teacher."
+  },
+  {
+   "label": "Nationality",
+   "kana": "ミラーさんは アメリカじんです。",
+   "romaji": "Mirā-san wa amerikajin desu.",
+   "en": "Ms Miller is American."
+  },
+  {
+   "label": "Age",
+   "kana": "キムさんは さんじゅっさいです。",
+   "romaji": "Kimu-san wa sanjussai desu.",
+   "en": "Mr Kim is 30."
+  },
+  {
+   "label": "Relation",
+   "kana": "たなかさんは わたしの にほんごの せんせいです。",
+   "romaji": "Tanaka-san wa watashi no Nihongo no sensei desu.",
+   "en": "Mr Tanaka is my Japanese teacher."
+  },
+  {
+   "label": "Height",
+   "kana": "たなかさんは せが たかいです。",
+   "romaji": "Tanaka-san wa se ga takai desu.",
+   "en": "Mr Tanaka is tall."
+  },
+  {
+   "label": "Hair",
+   "kana": "ミラーさんは かみが ながいです。",
+   "romaji": "Mirā-san wa kami ga nagai desu.",
+   "en": "Ms Miller has long hair."
+  },
+  {
+   "label": "Nature",
+   "kana": "キムさんは やさしいです。",
+   "romaji": "Kimu-san wa yasashii desu.",
+   "en": "Mr Kim is kind."
+  },
+  {
+   "label": "By clothes",
+   "kana": "あおい シャツの ひとは ミラーさんです。",
+   "romaji": "Aoi shatsu no hito wa mirā-san desu.",
+   "en": "The person in the blue shirt is Ms Miller."
+  },
+  {
+   "label": "Negative",
+   "kana": "たなかさんは がくせいじゃ ありません。",
+   "romaji": "Tanaka-san wa gakusei ja arimasen.",
+   "en": "Mr Tanaka is not a student."
+  }
+ ],
+ "dialogue_photo": [
+  {
+   "who": "A",
+   "kana": "この しゃしんの あの ひとは だれですか。",
+   "romaji": "Kono shashin no ano hito wa dare desu ka.",
+   "en": "Who is that person in this photo?"
+  },
+  {
+   "who": "B",
+   "kana": "どの ひとですか。",
+   "romaji": "Dono hito desu ka.",
+   "en": "Which person?"
+  },
+  {
+   "who": "A",
+   "kana": "あおい シャツの ひとです。",
+   "romaji": "Aoi shatsu no hito desu.",
+   "en": "The one in the blue shirt."
+  },
+  {
+   "who": "B",
+   "kana": "ああ、あの ひとは たなかさんです。",
+   "romaji": "Ā, ano hito wa Tanaka-san desu.",
+   "en": "Ah, that is Mr Tanaka."
+  },
+  {
+   "who": "A",
+   "kana": "たなかさんは なにじんですか。",
+   "romaji": "Tanaka-san wa nanijin desu ka.",
+   "en": "What nationality is Mr Tanaka?"
+  },
+  {
+   "who": "B",
+   "kana": "にほんじんです。にほんごの せんせいです。",
+   "romaji": "Nihonjin desu. Nihongo no sensei desu.",
+   "en": "He is Japanese. He is a Japanese teacher."
+  },
+  {
+   "who": "A",
+   "kana": "そうですか。おいくつですか。",
+   "romaji": "Sō desu ka. Oikutsu desu ka.",
+   "en": "I see. How old is he?"
+  },
+  {
+   "who": "B",
+   "kana": "にじゅうはっさいです。",
+   "romaji": "Nijūhassai desu.",
+   "en": "He is 28."
+  }
+ ],
+ "dialogue_lost": [
+  {
+   "who": "A",
+   "kana": "すみません。これは あなたの かさですか。",
+   "romaji": "Sumimasen. Kore wa anata no kasa desu ka.",
+   "en": "Excuse me. Is this your umbrella?"
+  },
+  {
+   "who": "B",
+   "kana": "いいえ、ちがいます。わたしの かさは あおいです。",
+   "romaji": "Iie, chigaimasu. Watashi no kasa wa aoi desu.",
+   "en": "No, it isn’t. My umbrella is blue."
+  },
+  {
+   "who": "A",
+   "kana": "じゃあ、これは だれの ですか。",
+   "romaji": "Jā, kore wa dare no desu ka.",
+   "en": "Then whose is this?"
+  },
+  {
+   "who": "B",
+   "kana": "さあ、わかりません。あの ひとは たなかさんです。たなかさん、これは あなたの かさですか。",
+   "romaji": "Sā, wakarimasen. Ano hito wa Tanaka-san desu. Tanaka-san, kore wa anata no kasa desu ka.",
+   "en": "I don’t know. That person is Tanaka-san. Tanaka-san, is this your umbrella?"
+  },
+  {
+   "who": "C",
+   "kana": "はい、そうです。ありがとうございます。",
+   "romaji": "Hai, sō desu. Arigatōgozaimasu.",
+   "en": "Yes, it is. Thank you."
+  }
+ ]
+}

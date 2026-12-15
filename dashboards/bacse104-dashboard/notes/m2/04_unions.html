@@ -1,0 +1,115 @@
+<h2 id="m2-unions">4. Unions</h2>
+<p class="lead">A structure gives each member its own space. A <b>union</b> gives all members the <i>same</i> space, which is useful when only one of several alternatives is needed at a time.</p>
+
+<h3 id="m2-unions-basics">4.1 Unions</h3>
+<div class="box def">
+<p>A <b>union</b> is declared like a structure but with the keyword <c>union</c>. All members start at the same address; the size of the union is the size of its <b>largest</b> member (rounded up for alignment). Only <b>one member holds a valid value at a time</b>: the one most recently written. Members are accessed with <c>.</c> (or <c>-&gt;</c> through a pointer).</p>
+<pre class="code cx">
+union Data { int i; float f; char c[4]; };
+</pre>
+</div>
+<figure class="fig"><!--svg:union_memory--><figcaption><b>What to notice:</b> in the union all three rows sit on the same four bytes. Writing one member overwrites what another one was using.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+union Data { int i; float f; char c[4]; };
+int main(void) {
+    union Data u;
+    printf("sizeof = %zu\n", sizeof u);
+    u.i = 65;
+    printf("i=%d c[0]=%c\n", u.i, u.c[0]);          /* same byte seen as a char */
+    u.f = 1.0f;
+    printf("f=%.1f, same bits as int = 0x%08x\n", u.f, (unsigned)u.i);
+    return 0;
+}
+</pre>
+<pre class="out">
+sizeof = 4
+i=65 c[0]=A
+f=1.0, same bits as int = 0x3f800000
+</pre>
+<p><b>Check:</b> 65 is the character code of <c>'A'</c>; on a little-endian machine the lowest byte is stored first, so <c>c[0]</c> sees it. Writing <c>1.0f</c> stores its IEEE-754 bit pattern <c>0x3f800000</c>, and reading <c>u.i</c> shows those same bits as an integer.</p>
+</div>
+<h4>The tagged-union pattern</h4>
+<p>Because the union does not remember which member is valid, programs add a <b>tag</b> next to it. This is exactly what the syllabus lab exercise "Hospital Patient Record Tracker" asks for: in-patients and out-patients store different details in the same space.</p>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+#include <string.h>
+struct Patient {
+    char name[20];
+    char type;                                  /* the tag: 'I' or 'O' */
+    union {
+        struct { int days, room; } in;          /* valid when type == 'I' */
+        struct { float fee; char doctor[20]; } out;   /* valid when type == 'O' */
+    } info;
+};
+void show(const struct Patient *p) {
+    if (p->type == 'I')
+        printf("%s (in-patient): %d days, room %d\n", p->name, p->info.in.days, p->info.in.room);
+    else
+        printf("%s (out-patient): fee %.2f, Dr. %s\n", p->name, p->info.out.fee, p->info.out.doctor);
+}
+int main(void) {
+    struct Patient a = {"Asha", 'I'}, b = {"Ravi", 'O'};
+    a.info.in.days = 3; a.info.in.room = 204;
+    b.info.out.fee = 500.0f; strcpy(b.info.out.doctor, "Rao");
+    show(&a);
+    show(&b);
+    return 0;
+}
+</pre>
+<pre class="out">
+Asha (in-patient): 3 days, room 204
+Ravi (out-patient): fee 500.00, Dr. Rao
+</pre>
+<p><b>Check:</b> the tag <c>type</c> decides which member of <c>info</c> is read. The union takes only as much space as the larger of the two alternatives instead of both.</p>
+</div>
+<div class="box mis">
+<p><b>"I can store an int and a float in a union at the same time."</b> No: they overlap. After writing <c>u.f</c>, the earlier <c>u.i</c> value is gone.</p>
+<p><b>"Reading a different member than the one written is a feature."</b> It reinterprets raw bytes (as shown above). That is machine-dependent (byte order, representation). Use it deliberately or not at all; normal code reads only the member it last wrote.</p>
+</div>
+<p class="fwd">Next: structures and unions side by side.</p>
+
+<h3 id="m2-unions-compare">4.2 Unions compared with structures</h3>
+<div class="box def"><p>Both are user-defined types built from named members and both use the same access syntax. The difference is <b>layout</b>: a structure places its members one after another (all exist together); a union overlays them at one address (only one exists at a time).</p></div>
+<div class="tw"><table>
+<tr><th></th><th>Structure</th><th>Union</th></tr>
+<tr><td>Keyword</td><td><c>struct</c></td><td><c>union</c></td></tr>
+<tr><td>Memory for members</td><td>each member has its own space</td><td>all members share one space</td></tr>
+<tr><td>Size</td><td>sum of members plus padding</td><td>size of the largest member</td></tr>
+<tr><td>Values held at once</td><td>all members at the same time</td><td>only one (the last written)</td></tr>
+<tr><td>Initialisation</td><td>any or all members</td><td>only the <b>first</b> member in a brace list</td></tr>
+<tr><td>Changing one member</td><td>does not affect the others</td><td>overwrites the others</td></tr>
+<tr><td>Typical use</td><td>a record: all fields meaningful together</td><td>alternatives (one of several), saving memory, viewing the same bytes in different ways</td></tr>
+<tr><td>Access syntax</td><td colspan="2">identical: <c>x.member</c> and <c>p-&gt;member</c></td></tr>
+</table></div>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+struct S { int i; float f; char c; };
+union U { int i; float f; char c; };
+int main(void) {
+    printf("struct S: %zu bytes, union U: %zu bytes\n", sizeof(struct S), sizeof(union U));
+    union U u = {5};                    /* initialises the FIRST member, i */
+    printf("%d\n", u.i);
+    struct S s = {1, 2.5f, 'x'};
+    printf("%d %.1f %c\n", s.i, s.f, s.c);    /* all three are valid together */
+    u.c = 'x';                                /* overwrites part of i */
+    printf("u.c=%c\n", u.c);
+    return 0;
+}
+</pre>
+<pre class="out">
+struct S: 12 bytes, union U: 4 bytes
+5
+1 2.5 x
+u.c=x
+</pre>
+<p><b>Check:</b> the structure needs 4 + 4 + 1 = 9, padded up to 12 so its size is a multiple of 4. The union needs only 4. After <c>u.c = 'x'</c> the union's <c>i</c> is no longer 5 (we deliberately do not print it).</p>
+</div>
+<div class="box mis">
+<p><b>"A union is just a smaller structure."</b> They answer different questions: a structure says "I have <i>all of</i> these", a union says "I have <i>one of</i> these".</p>
+<p><b>"I can read any member after initialising a union."</b> Only the member you initialised or last wrote is meaningful.</p>
+</div>
+<p class="fwd">Next: everything so far disappears when the program ends. Files make data persist.</p>

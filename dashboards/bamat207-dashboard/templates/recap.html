@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Exam recap - {{ course.code }}{% endblock %}
+{% block body %}
+<header class="hero"><div class="in"><h1>Exam recap</h1><p>{{ course.code }} &middot; {{ course.title }}</p></div></header>
+<div class="wrap">
+  <div class="empty"><b>Placeholder: no exam recap or model paper has been supplied yet.</b>
+  <p>The exam format, marks per question type and the list of non-examined topics are not in the syllabus PDF, so none are invented here.
+  The syllabus says only that evaluation is by: Continuous Assessment Test, Digital Assignment, Quiz, Final Assessment Test, Lab Continuous Assessment and Lab Final Assessment.</p>
+  <p>Send a recap and/or a model paper and this page will be filled in (format table, mistakes that cost marks, toolkit boxes and worked model answers).</p></div>
+  <h2>What the syllabus does say</h2>
+  <table class="t"><tr><th>Item</th><th>From the syllabus</th></tr>
+  <tr><td>Course outcomes (CO1, CO2)</td><td>Apply probability concepts, including axioms, conditional probability and Bayes' theorem; implement probability distributions to model random variables and analyse their statistical properties. Module 1 serves both.</td></tr>
+  <tr><td>Text books</td><td>Ross, <i>Introduction to Probability and Statistics for Engineers and Scientists</i>, 6th ed.; Johnson, Miller, Freund, <i>Probability and Statistics for Engineers</i>, 9th ed.</td></tr>
+  <tr><td>Reference books</td><td>Rohatgi &amp; Saleh; Montgomery &amp; Runger, <i>Applied Statistics and Probability for Engineers</i>, 7th ed.</td></tr>
+  <tr><td>Lab (R)</td><td>10 indicative experiments, 30 hours (data handling, EDA, fitting distributions, tests, regression, ANOVA). Not covered by these notes.</td></tr></table>
+</div>
+{% endblock %}

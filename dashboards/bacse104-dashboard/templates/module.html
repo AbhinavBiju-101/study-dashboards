@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Module {{ m.n }} - {{ m.title }} | {{ course.code }}{% endblock %}
+{% block navextra %}
+  {% if prev_m %}<a href="{{ url_for('module', n=prev_m.n) }}">&larr; Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %}<a href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} &rarr;</a>{% endif %}
+{% endblock %}
+{% block content %}
+<header class="hero" style="background:linear-gradient(120deg,{{ m.color }},#3b2a22)"><div class="in">
+  <span class="tag">Module {{ m.n }}</span><span class="tag">{{ m.hours }} hours</span><span class="tag">{{ m.scope }}</span>
+  <h1>{{ m.title }}</h1>
+  <p>{{ m.syllabus }}</p>
+</div></header>
+<main class="wrap" style="--mc:{{ m.color }}">
+  <div class="layout">
+    <aside class="toc"><b>On this page</b>
+      <ol>{% for t in m.topics %}<li><a href="#{{ t.id }}">{{ t.title }}</a>
+        <ol>{% for s in t.subtopics %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ol></li>{% endfor %}
+        <li><a href="#m{{ m.n }}-selftest">Self-test checklist</a></li></ol>
+      <a class="btn" href="{{ url_for('index') }}#mod{{ m.n }}">&larr; Dashboard</a>
+    </aside>
+    <article class="notes">
+      <h1 style="margin-top:0">{{ m.title }}</h1>
+      {{ body }}
+      <div class="modnav">
+        <a class="btn" href="{{ url_for('index') }}">&larr; Dashboard</a>
+        <a class="btn" href="{{ url_for('quiz_setup', module=m.n) }}">Quiz</a>
+        {% if next_m %}<a class="btn primary" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }}{% if not next_m.available %} (not built yet){% endif %} &rarr;</a>{% endif %}
+      </div>
+    </article>
+  </div>
+</main>
+<script>
+// remember ticked self-test items (localStorage may be unavailable)
+(function(){try{var k='bacse104:check:m{{ m.n }}',s=JSON.parse(localStorage.getItem(k)||'{}');
+document.querySelectorAll('.checklist input').forEach(function(c,i){c.checked=!!s[i];c.onchange=function(){s[i]=c.checked;try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}})}catch(e){}})();
+</script>
+{% endblock %}

@@ -1,0 +1,340 @@
+<div class="note" style="margin-top:0"><b>About these notes.</b> No lesson notes were supplied, so Module 4 is written fresh from the syllabus. All programs are C++17, compiled with <c>g++</c> and run with address and undefined-behaviour sanitizers on, so every output shown was produced by a real run. Module 3's classes, constructors, <c>static</c> and <c>friend</c> are assumed.</div>
+
+<h2 id="m4-inherit">1. Inheritance and its types</h2>
+<p class="lead">A <c>Student</c> <i>is a</i> <c>Person</c>: it has a name and an id, plus things of its own. Rather than copy the name and id code into every such class, <b>inheritance</b> lets a new class start from an existing one and add or change only what is different.</p>
+<div class="box def">
+<p><b>Inheritance</b> is the mechanism by which a new class (the <b>derived</b> class, also called child or subclass) acquires the data members and member functions of an existing class (the <b>base</b> class, also called parent or superclass). Syntax: <c>class Derived : public Base { ... };</c>. It models an <b>is-a</b> relationship and gives <b>code reuse</b> and the foundation for polymorphism (section 5).</p>
+</div>
+<figure class="fig"><!--svg:inheritance_types--><figcaption><b>What to notice:</b> the five patterns are all built from the same single idea; they differ only in how many bases a class has and how the classes connect. Each of the next subsections takes one pattern.</figcaption></figure>
+
+<h3 id="m4-inherit-single">1.1 Single inheritance and access modes</h3>
+<div class="box def">
+<p>In <b>single inheritance</b> a derived class has exactly <b>one</b> base class. The derived object contains a complete base-class part followed by its own members. Everything is inherited <b>except</b> constructors, the destructor, the assignment operator and friends (these are never inherited).</p>
+<p>The <b>mode</b> written before the base name (<c>public</c>, <c>protected</c> or <c>private</c>) sets the maximum access that the base's public and protected members keep inside the derived class. <b>Base private members are never accessible</b> in the derived class (they exist inside the object but only the base's own functions can use them). <b><c>protected</c></b> members are the middle level: hidden from outsiders but visible to derived classes.</p>
+</div>
+<figure class="fig"><!--svg:derived_layout--><figcaption><b>What to notice:</b> inheritance does not copy code; the base part is a sub-object inside the derived object. The private <c>id</c> is physically there but out of the derived class's reach.</figcaption></figure>
+<figure class="fig"><!--svg:inherit_access--><figcaption><b>What to notice:</b> inheritance can only <i>narrow</i> access, never widen it. Public inheritance keeps public members public; private inheritance turns everything accessible into private.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+protected:
+    string name;                                   // visible to derived classes
+private:
+    int id;                                        // visible only inside Person
+public:
+    Person(string n, int i) : name(n), id(i) {}
+    void intro() const { cout << "I am " << name << " (id " << id << ")\n"; }
+    int getId() const { return id; }
+};
+
+class Student : public Person {
+    double cgpa;
+public:
+    Student(string n, int i, double c) : Person(n, i), cgpa(c) {}
+    void show() const {
+        cout << name << " has CGPA " << cgpa << "\n";   // protected member: allowed
+        // cout << id;                                  // error: 'int Person::id' is private
+    }
+};
+
+int main() {
+    Student s("Asha", 7, 8.5);
+    s.intro();                                     // inherited public function
+    s.show();
+    cout << s.getId() << "\n";                     // private data, reached through a public getter
+}
+</pre>
+<pre class="out">
+I am Asha (id 7)
+Asha has CGPA 8.5
+7
+</pre>
+<p><b>Check:</b> <c>Student</c> never declared <c>intro</c> or <c>getId</c> yet can use them. It reads <c>name</c> directly (protected) but must go through <c>getId</c> for <c>id</c> (private).</p>
+</div>
+<div class="box ex">
+<p>The three modes side by side:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Base {
+public:    int pub = 1;
+protected: int prot = 2;
+private:   int priv = 3;
+public:    int getPriv() const { return priv; }
+};
+class DPub  : public  Base { public: int sum() const { return pub + prot; } };
+class DPriv : private Base { public: int sum() const { return pub + prot; } };
+
+int main() {
+    DPub a;
+    DPriv b;
+    cout << a.pub << " " << a.sum() << " " << b.sum() << "\n";
+    // cout << b.pub;     // error: private inheritance made 'pub' private inside DPriv
+    // cout << a.prot;    // error: protected is not accessible from outside
+}
+</pre>
+<pre class="out">
+1 3 3
+</pre>
+<p><b>Check:</b> both derived classes can use <c>pub</c> and <c>prot</c> inside their own functions (1 + 2 = 3). The difference shows outside: <c>a.pub</c> works for public inheritance, while <c>b.pub</c> would not compile.</p>
+</div>
+<div class="box mis">
+<p><b>"A derived class can use its base's private members."</b> It cannot. Use <c>protected</c> (for subclasses) or public accessors.</p>
+<p><b><c>class D : Base</c> is public inheritance.</b> For a <c>class</c> the default mode is <b>private</b> (for a <c>struct</c> it is public). Always write the mode.</p>
+<p><b>"Inherit to reuse code, whatever the relationship."</b> Use public inheritance only when a <c>Derived</c> truly <i>is a</i> <c>Base</c> ("a Student is a Person"). For "has a" (a Car <i>has</i> an Engine) make the Engine a member (composition).</p>
+</div>
+<p class="fwd">Next: a class with more than one parent.</p>
+
+<h3 id="m4-inherit-multiple">1.2 Multiple inheritance</h3>
+<div class="box def">
+<p><b>Multiple inheritance</b>: a derived class has <b>two or more</b> direct base classes, listed after the colon: <c>class C : public A, public B { ... };</c>. A <c>C</c> object contains an <c>A</c> part and a <c>B</c> part, and can use the public/protected members of both. Each base's constructor must be told its arguments (section 2.2).</p>
+</div>
+<figure class="fig"><!--svg:multiple_layout--><figcaption><b>What to notice:</b> if both bases declare the same name, the name is ambiguous. Qualify it with the base's name (<c>c.A::val()</c>) to say which one you mean.</figcaption></figure>
+<div class="box ex">
+<p>A teaching assistant is both a student and an employee:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Student {
+    int roll;
+public:
+    Student(int r) : roll(r) {}
+    void study() const { cout << "Student " << roll << " studying\n"; }
+};
+class Employee {
+    int empId;
+public:
+    Employee(int e) : empId(e) {}
+    void work() const { cout << "Employee " << empId << " working\n"; }
+};
+class TeachingAssistant : public Student, public Employee {
+public:
+    TeachingAssistant(int r, int e) : Student(r), Employee(e) {}
+};
+
+int main() {
+    TeachingAssistant ta(21, 9001);
+    ta.study();                                    // from Student
+    ta.work();                                     // from Employee
+}
+</pre>
+<pre class="out">
+Student 21 studying
+Employee 9001 working
+</pre>
+</div>
+<div class="box ex">
+<p>Name clash and its resolution:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class A { public: int val() const { return 1; } };
+class B { public: int val() const { return 2; } };
+class C : public A, public B {
+public:
+    int total() const { return A::val() + B::val(); }
+};
+
+int main() {
+    C c;
+    // c.val();                                    // error: request for member 'val' is ambiguous
+    cout << c.A::val() << c.B::val() << " " << c.total() << "\n";
+}
+</pre>
+<pre class="out">
+12 3
+</pre>
+<p><b>Check:</b> the compiler cannot guess between <c>A::val</c> and <c>B::val</c>, so a plain <c>c.val()</c> is rejected. Qualifying removes the doubt. The error appears only when the ambiguous name is <i>used</i>.</p>
+</div>
+<div class="box mis">
+<p><b>"Multiple inheritance is just two single inheritances."</b> The new difficulty is that the bases may share names, or share a common ancestor (1.5). Many designs avoid it, using it mainly to combine independent abilities (like an interface plus an implementation).</p>
+<p><b>"Order in the list does not matter."</b> It decides the order in which the base parts are constructed (2.2).</p>
+</div>
+<p class="fwd">Next: inheritance in a chain.</p>
+
+<h3 id="m4-inherit-multilevel">1.3 Multilevel inheritance</h3>
+<div class="box def">
+<p>In <b>multilevel inheritance</b> a class is derived from a class that is itself derived from another: <c>Vehicle &larr; Car &larr; SportsCar</c>. Each level inherits everything accessible from all the levels above it. Each constructor initialises only its <b>direct</b> base.</p>
+</div>
+<figure class="fig"><!--svg:multilevel_chain--><figcaption><b>What to notice:</b> a <c>SportsCar</c> object contains a <c>Car</c> part, which contains a <c>Vehicle</c> part. Each level's <c>info()</c> adds its piece and calls the one above.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Vehicle {
+protected:
+    int wheels;
+public:
+    Vehicle(int w) : wheels(w) {}
+    void info() const { cout << wheels << " wheels\n"; }
+};
+class Car : public Vehicle {
+protected:
+    int doors;
+public:
+    Car(int d) : Vehicle(4), doors(d) {}                      // Car sets its parent's data
+    void info() const { Vehicle::info(); cout << doors << " doors\n"; }
+};
+class SportsCar : public Car {
+    int topSpeed;
+public:
+    SportsCar(int s) : Car(2), topSpeed(s) {}                 // names only its DIRECT base
+    void info() const { Car::info(); cout << "top speed " << topSpeed << "\n"; }
+};
+
+int main() {
+    SportsCar s(300);
+    s.info();
+}
+</pre>
+<pre class="out">
+4 wheels
+2 doors
+top speed 300
+</pre>
+<p><b>Check:</b> <c>SportsCar::info</c> calls <c>Car::info</c>, which calls <c>Vehicle::info</c>, so the output reads from the top of the chain downward. Notice that <c>SportsCar</c> never mentions <c>Vehicle</c> in its constructor.</p>
+</div>
+<div class="box mis">
+<p><b>"The grandchild must initialise the grandparent."</b> Only the direct base is named in the initialiser list; <c>Car</c> takes care of <c>Vehicle</c>. (The exception is a <i>virtual</i> base, 2.2.)</p>
+<p><b>"Deeper is better reuse."</b> Long chains are fragile: a change near the top ripples through every level, and understanding a class means reading all its ancestors.</p>
+</div>
+<p class="fwd">Next: one parent, many children.</p>
+
+<h3 id="m4-inherit-hierarchical">1.4 Hierarchical inheritance</h3>
+<div class="box def">
+<p>In <b>hierarchical inheritance</b> <b>several</b> classes are derived from the <b>same</b> base. The shared members live once in the base; each derived class adds its own specialisation.</p>
+</div>
+<figure class="fig"><!--svg:hier_tree--><figcaption><b>What to notice:</b> <c>Manager</c>, <c>Engineer</c> and <c>Intern</c> are siblings. Each is an <c>Employee</c>; none is related to the others.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Employee {
+protected:
+    string name;
+    double base;
+public:
+    Employee(string n, double b) : name(n), base(b) {}
+    string getName() const { return name; }
+};
+class Manager : public Employee {
+    double bonus;
+public:
+    Manager(string n, double b, double bo) : Employee(n, b), bonus(bo) {}
+    double pay() const { return base + bonus; }
+};
+class Engineer : public Employee {
+    int overtime;
+public:
+    Engineer(string n, double b, int o) : Employee(n, b), overtime(o) {}
+    double pay() const { return base + overtime * 100; }
+};
+
+int main() {
+    Manager m("Asha", 50000, 10000);
+    Engineer e("Ravi", 40000, 8);
+    cout << m.getName() << " " << m.pay() << "\n";
+    cout << e.getName() << " " << e.pay() << "\n";
+}
+</pre>
+<pre class="out">
+Asha 60000
+Ravi 40800
+</pre>
+<p><b>Check:</b> <c>name</c>, <c>base</c> and <c>getName</c> are written once in <c>Employee</c>. Each subclass defines its own <c>pay</c> rule: 50000 + 10000 and 40000 + 8&times;100. In section 5 you will see how a single <c>Employee *</c> can call the right <c>pay</c> for each.</p>
+</div>
+<div class="box mis">
+<p><b>"A Manager can use an Engineer's members."</b> Siblings are unrelated; they share only what the base provides.</p>
+<p><b>"Changing the base is safe because derived classes are separate."</b> The opposite: every derived class depends on the base, so base changes can break all of them (the <i>fragile base class</i> problem).</p>
+</div>
+<p class="fwd">Next: what happens when two paths lead back to the same ancestor.</p>
+
+<h3 id="m4-inherit-multipath">1.5 Multipath (hybrid) inheritance</h3>
+<div class="box def">
+<p><b>Multipath inheritance</b> is a combination of multiple and hierarchical inheritance in which a class reaches the same ancestor by <b>more than one path</b>. The classic case is the <b>diamond</b>: <c>Student</c> and <c>Employee</c> both derive from <c>Person</c>, and <c>TA</c> derives from both. ("Hybrid inheritance" is the general name for any mixture of the basic types.)</p>
+</div>
+<figure class="fig"><!--svg:diamond_problem--><figcaption><b>What to notice:</b> by default each path brings its <i>own copy</i> of the common ancestor. A <c>TA</c> is one person but contains two <c>Person</c> parts, with two <c>age</c> values that can disagree.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Person   { public: int age = 0; };
+class Student  : public Person {};
+class Employee : public Person {};
+class TA : public Student, public Employee {};
+
+int main() {
+    TA t;
+    t.Student::age = 20;                           // the copy inside Student
+    t.Employee::age = 30;                          // the other copy inside Employee
+    cout << t.Student::age << " " << t.Employee::age << "\n";
+    // t.age = 5;       // error: request for member 'age' is ambiguous
+}
+</pre>
+<pre class="out">
+20 30
+</pre>
+<p><b>Check:</b> the two assignments did not overwrite each other, proving there are two separate <c>age</c> members inside one <c>TA</c>. This duplication (wasted memory, possible inconsistency, ambiguity) is the <b>diamond problem</b>, solved in 1.6.</p>
+</div>
+<div class="box mis">
+<p><b>"A TA has just one age because it is one person."</b> Not by default. C++ models what you wrote: two inheritance paths, two sub-objects.</p>
+<p><b>"Only diamonds cause trouble."</b> Any class inheriting the same base through two routes does. A pure chain (multilevel) or a tree (hierarchical) never does.</p>
+</div>
+<p class="fwd">Next: the cures for the ambiguity.</p>
+
+<h3 id="m4-inherit-ambiguity">1.6 Ambiguity in multipath inheritance</h3>
+<div class="box def">
+<p>Two ways to deal with the ambiguity:</p>
+<ol>
+<li><b>Qualify the name</b> with the scope resolution operator: <c>t.Student::age</c> (as above). This keeps two copies and just says which you mean.</li>
+<li><b>Virtual inheritance</b>: declare the common base <c>virtual</c> in the middle classes, <c>class Student : virtual public Person</c>. Then every path shares <b>one</b> <c>Person</c> sub-object, so <c>t.age</c> is unambiguous.</li>
+</ol>
+<p>The <c>virtual</c> goes on the <i>intermediate</i> classes (<c>Student</c>, <c>Employee</c>), not on <c>TA</c>. The most-derived class constructs the shared base exactly once.</p>
+</div>
+<figure class="fig"><!--svg:diamond_virtual--><figcaption><b>What to notice:</b> both middle classes link to the same <c>Person</c> part, so there is one <c>age</c>. The link costs a little extra memory and indirection.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Person {
+public:
+    Person() { cout << "Person\n"; }
+    int age = 0;
+};
+class Student  : virtual public Person { public: Student()  { cout << "Student\n"; } };
+class Employee : virtual public Person { public: Employee() { cout << "Employee\n"; } };
+class TA : public Student, public Employee { public: TA() { cout << "TA\n"; } };
+
+int main() {
+    TA t;
+    t.age = 25;                                    // now unambiguous: only one age
+    cout << t.age << " " << t.Student::age << " " << t.Employee::age << "\n";
+}
+</pre>
+<pre class="out">
+Person
+Student
+Employee
+TA
+25 25 25
+</pre>
+<p><b>Check:</b> <c>Person</c> was constructed <b>once</b> (without <c>virtual</c> its message would appear twice), and all three ways of naming <c>age</c> reach the same variable.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>virtual</c> goes on the bottom class."</b> It goes on the classes that <i>directly inherit the shared base</i> (the middle of the diamond), and it has to be there before the diamond is formed.</p>
+<p><b>"Virtual inheritance removes every ambiguity."</b> Only for the <i>shared</i> base. If <c>Student</c> and <c>Employee</c> each declare their own <c>id()</c>, <c>t.id()</c> is still ambiguous and still needs <c>Student::id()</c>.</p>
+<p><b>"Virtual base" and "virtual function" are the same thing.</b> Same keyword, different feature: this one fixes data duplication; virtual functions (5.2) give run-time dispatch.</p>
+</div>
+<p class="fwd">Next: when classes are chained, who builds what, and in which order?</p>

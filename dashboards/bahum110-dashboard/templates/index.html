@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<header><div><h1>BAHUM110 Sustainability and Society</h1>Illustrated study notes</div></header><main>
+<p>Open a topic to see its subtopics, or click a title to jump into the notes. No question bank yet, so there is no quiz.</p>
+<button onclick="t(true)">Expand all</button> <button onclick="t(false)">Collapse all</button>
+{% for m in mods %}<section class="card" style="--c:{{m.color}}"><h3>Module {{m.n}}: {{m.title}} ({{m.hours}} h)</h3>
+{% if not m.topics %}<i>Notes not added yet.</i>{% endif %}
+{% for p in m.topics %}<details><summary>Show subtopics: <a href="{{url_for('module',n=m.n)}}#{{p.id}}">{{p.title}}</a></summary>
+<ul>{% for s in p.subtopics %}<li><a href="{{url_for('module',n=m.n)}}#{{s.id}}">{{s.title}}</a><br><small>{{s.summary}}</small></li>{% endfor %}</ul></details>{% endfor %}</section>{% endfor %}
+</main><script>function t(o){document.querySelectorAll('details').forEach(d=>d.open=o)}</script>{% endblock %}

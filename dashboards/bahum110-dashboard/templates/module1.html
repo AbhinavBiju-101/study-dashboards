@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_m.html" import flow %}
+{% block body %}<header><div><h1>Module 1: Understanding Sustainability</h1>8 hours</div></header><main>
+{% set p=m.topics %}
+<details class="box" open><summary><b>Contents</b></summary>{% for t in p %}<div><a href="#{{t.id}}">{{t.title}}</a>{% for u in t.subtopics %}<br>&nbsp;&nbsp;<a href="#{{u.id}}">{{u.title}}</a>{% endfor %}</div>{% endfor %}</details>
+<h2 id="m1-1">1. {{p[0].title}}</h2>
+<h3 id="m1-1-1">1.1 Definition</h3>
+<p>Think of a family borewell. Pump faster than rain refills it and life is fine today, but your children inherit a dry hole.</p>
+<div class="box"><b>Definition.</b> <i>Sustainability</i> is the capacity to keep a system going over the long term. <i>Sustainable development</i> (Brundtland Commission, 1987) meets present needs without taking away future generations’ ability to meet theirs.</div>
+<svg viewBox="0 0 360 120" role="img" aria-label="Stock with inflow and outflow"><text x="45" y="55" text-anchor="middle">Recharge</text><path d="M10 65H110m-8-5l8 5-8 5" stroke="#2b6c99" fill="none" stroke-width="3"/><rect x="115" y="20" width="130" height="90" fill="#fffdf7" stroke="#26231e"/><rect x="115" y="60" width="130" height="50" fill="#b9d8ea"/><text x="180" y="45" text-anchor="middle">Stock</text><path d="M250 65H350m-8-5l8 5-8 5" stroke="#a83f45" fill="none" stroke-width="3"/><text x="305" y="55" text-anchor="middle">Use</text></svg>
+<div class="box why"><b>Why it works.</b> Change in stock = inflow − outflow. If use stays above recharge, any finite stock eventually empties.</div>
+<div class="box ex"><b>Worked example.</b> Stock 200 units, recharge 40 a year, use 50. Net change = 40 − 50 = −10, so it lasts 200 ÷ 10 = 20 years. Cutting use to 40 holds the stock steady.</div>
+<div class="box mis"><b>Misconception.</b> “Sustainability means not using nature.” It means using it within its capacity to renew, fairly across generations.</div>
+<h3 id="m1-1-2">1.2 Brief history</h3>
+<p>The idea grew as damage became visible. Each step widened the question, from pollution to development to shared goals.</p>
+{{ flow(["1962: Silent Spring (pesticide harm)","1972: Stockholm Conference; Limits to Growth","1987: Brundtland report, Our Common Future","1992: Rio Earth Summit, Agenda 21","2000: Millennium Development Goals (8)","2012: Rio+20","2015: SDGs (17) and Paris Agreement"],"History timeline") }}
+<div class="box ex"><b>Exam use.</b> Link event to contribution: Stockholm put environment on the world agenda; Brundtland defined the idea; Rio turned it into action plans; 2015 set measurable goals.</div>
+<div class="box mis"><b>Misconception.</b> “SDGs are just renamed MDGs.” MDGs mainly targeted developing countries; SDGs apply to all countries and include environment, inequality and institutions much more fully.</div>
+<h3 id="m1-1-3">1.3 Growth and development</h3>
+<div class="box"><b>Definition.</b> <i>Growth</i> is a rise in output (GDP). <i>Development</i> is an improvement in people’s lives: health, learning, income, freedom and equity.</div>
+<div class="scroll"><table><tr><th></th><th>Growth</th><th>Development</th></tr><tr><td>Nature</td><td>Quantitative</td><td>Quantitative and qualitative</td></tr><tr><td>Measure</td><td>GDP, per capita income</td><td>HDI, poverty, SDG indicators</td></tr><tr><td>Can miss</td><td>Inequality, damage</td><td>Harder to compress into one number</td></tr></table></div>
+<div class="box ex"><b>Worked example.</b> GDP rises 7% and population 1%. Per capita growth = 1.07 ÷ 1.01 − 1 ≈ 5.9%. This is still an average: it does not show who gained.</div>
+<div class="box mis"><b>Misconception.</b> “Higher GDP means development.” Spending to clean up pollution can raise GDP although nobody is better off than before the damage.</div>
+
+{% include "x1.html" %}
+<h2 id="m1-2">2. Sustainable development</h2>
+<h3 id="m1-2-1">2.1 Economic, environment and social aspects</h3>
+<p>A plan can make money and still poison a river or displace a village. So it is tested on all three.</p>
+<svg viewBox="0 0 360 260" role="img" aria-label="Three overlapping pillars"><g fill-opacity=".3" stroke="#26231e"><circle cx="135" cy="100" r="90" fill="#2b6c99"/><circle cx="225" cy="100" r="90" fill="#a5652a"/><circle cx="180" cy="165" r="90" fill="#2f7d4f"/></g><g text-anchor="middle"><text x="95" y="80">Economic</text><text x="265" y="80">Social</text><text x="180" y="225">Environment</text><text x="180" y="65">equitable</text><text x="125" y="155">viable</text><text x="235" y="155">bearable</text><text x="180" y="125" font-weight="bold">Sustainable</text></g></svg>
+<p>Read the overlaps: two pillars alone give a partial success. Only the centre satisfies all three.</p>
+<div class="box ex"><b>Worked example.</b> A factory offers 500 jobs (economic: pass), drains village wells (environment: fail) and so burdens households that fetch water (social: fail). Redesign with water recycling and local consultation, then test all three again.</div>
+<div class="box mis"><b>Misconception.</b> “A high score on one pillar makes up for another.” Money cannot always replace a lost aquifer or species.</div>
+
+{% include "x2.html" %}
+<h2 id="m1-3">3. Sustainable Development Goals</h2>
+<h3 id="m1-3-1">3.1 The 17 SDGs</h3>
+<div class="box"><b>Definition.</b> 17 linked goals with 169 targets, adopted by UN members in 2015, to be met by 2030.</div>
+<svg viewBox="0 0 360 230" role="img" aria-label="17 SDGs in five Ps">{% for name,goals,c in [("People","1 2 3 4 5","#f3dcc4"),("Planet","6 12 13 14 15","#d5ead9"),("Prosperity","7 8 9 10 11","#d3e5f2"),("Peace","16","#ead8ee"),("Partnership","17","#f2e7b8")] %}{% set y=loop.index0*46 %}<text x="5" y="{{y+25}}">{{name}}</text>{% for g in goals.split() %}<rect x="{{95+loop.index0*52}}" y="{{y+4}}" width="44" height="34" rx="5" fill="{{c}}" stroke="#26231e"/><text x="{{117+loop.index0*52}}" y="{{y+26}}" text-anchor="middle">{{g}}</text>{% endfor %}{% endfor %}</svg>
+<p>1 No poverty · 2 Zero hunger · 3 Good health · 4 Quality education · 5 Gender equality · 6 Clean water and sanitation · 7 Clean energy · 8 Decent work and growth · 9 Industry, innovation, infrastructure · 10 Reduced inequalities · 11 Sustainable cities · 12 Responsible consumption · 13 Climate action · 14 Life below water · 15 Life on land · 16 Peace, justice, strong institutions · 17 Partnerships.</p>
+<div class="box ex"><b>Worked example.</b> Safe village piped water serves goal 6, reduces disease (3) and frees girls’ time for school (4, 5). One action, several goals.</div>
+<div class="box mis"><b>Misconception.</b> “Each goal is separate.” They interact: irrigation may help goal 2 while harming goal 6.</div>
+<h3 id="m1-3-2">3.2 India: prospects, achievements, challenges</h3>
+<div class="scroll"><table><tr><th>Index</th><th>Who and what</th><th>Latest figure used here</th></tr><tr><td>SDG India Index</td><td>NITI Aayog; ranks States and UTs</td><td>National score 71/100 (2023–24), up from 66</td></tr><tr><td>Sustainable Development Report</td><td>UN SDSN; ranks countries</td><td>India 94th of 167, score 68.3 (2026)</td></tr></table></div>
+<svg viewBox="0 0 360 150" role="img" aria-label="SDG India Index scores 57, 66 and 71">{% for yr,v in [("2018",57),("2020–21",66),("2023–24",71)] %}<rect x="{{40+loop.index0*105}}" y="{{125-v*1.4}}" width="60" height="{{v*1.4}}" fill="#2f7d4f"/><text x="{{70+loop.index0*105}}" y="{{118-v*1.4}}" text-anchor="middle">{{v}}</text><text x="{{70+loop.index0*105}}" y="143" text-anchor="middle">{{yr}}</text>{% endfor %}</svg>
+<p><b>Achievements:</b> wider electricity access and internet use; non-fossil sources passed half of installed power capacity in 2025. <b>Challenges:</b> hunger and nutrition, health, gender equality, and gaps between States. <b>Prospects:</b> renewable energy, digital public services and local planning.</p>
+<div class="box ex"><b>Worked example (simplified).</b> A State scores 80, 60 and 40 on three goals. Composite = (80 + 60 + 40) ÷ 3 = 60. The average hides the weak goal at 40, so report both.</div>
+<div class="box mis"><b>Misconception.</b> “71 and 68.3 show India fell.” They come from different indices with different methods, so they cannot be compared.</div>
+<h3 id="m1-3-3">3.3 Local Sustainable Development Goals</h3>
+<p>A village cannot act on 169 targets at once. <i>Localisation</i> turns the SDGs into nine themes for Panchayati Raj institutions.</p>
+{{ flow(["Global: 17 SDGs","National and State indicators","9 local themes","Gram Panchayat development plan"],"Localisation chain") }}
+<p><b>Themes:</b> poverty-free with better livelihoods; healthy; child-friendly; water-sufficient; clean and green; self-sufficient infrastructure; socially just and secure; good governance; women-friendly.</p>
+<div class="box ex"><b>Worked example.</b> Water-sufficient theme: 300 of 400 homes have taps, so coverage is 75%. Plan the other 100 and protect the source that supplies them.</div>
+<div class="box mis"><b>Misconception.</b> “Local goals are different goals.” They are the same SDGs regrouped for local action.</div>
+
+{% include "x3.html" %}
+<h2 id="m1-4">4. Climate conventions</h2>
+<h3 id="m1-4-1">4.1 International conventions on climate change</h3>
+<p>Emissions from anywhere warm the whole planet, so no country can solve this alone.</p>
+{{ flow(["1992: UNFCCC, the framework treaty","1997: Kyoto, binding cuts for developed states","2015: Paris, every country submits an NDC","2021: Glasgow, India announces net zero by 2070","2024: Baku, $300 bn a year finance goal","2026: Antalya (COP31), no cover decision"],"Climate agreements") }}
+<div class="box"><b>Key terms.</b> <i>COP</i>: the yearly meeting of parties. <i>NDC</i>: a country’s own climate pledge. <i>CBDR</i>: common but differentiated responsibilities. Paris aims to hold warming well below 2°C and pursue 1.5°C.</div>
+<p><b>India’s 2035 pledge (approved 2026):</b> cut emissions intensity of GDP 47% from 2005 levels and reach 60% non-fossil installed power capacity.</p>
+<div class="box ex"><b>Worked example (illustrative).</b> Set 2005 GDP = 100 and intensity = 1, so emissions = 100. If GDP becomes 400 and intensity falls 47% to 0.53, emissions = 400 × 0.53 = 212.</div>
+<div class="box mis"><b>Misconception.</b> “A 47% intensity cut means 47% less emissions.” Intensity is emissions per unit of GDP; as above, total emissions can still rise.</div>
+
+{% include "x4.html" %}
+<h2>Self-test</h2>
+{% for q in ["Define sustainable development and explain the borewell rule","Place Stockholm, Brundtland, Rio and 2015 in order","Give three differences between growth and development","Test a project on all three pillars","Group the 17 SDGs into five Ps","Tell apart the two SDG indices","Name the nine local themes","Compare Kyoto and Paris; explain emissions intensity"] %}<label style="display:block"><input type="checkbox"> {{q}}</label>{% endfor %}
+<p><a href="{{url_for('index')}}">← Back to dashboard</a></p></main>{% endblock %}

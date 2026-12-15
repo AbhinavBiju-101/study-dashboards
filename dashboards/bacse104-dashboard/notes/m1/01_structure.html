@@ -1,0 +1,111 @@
+<div class="note" style="margin-top:0"><b>About these notes.</b> No lesson notes were supplied, so everything below is written fresh from the BACSE104 syllabus (Module 1). Every program was compiled and run to check its output. Examples are original.</div>
+
+<h2 id="m1-structure">1. Structure of a C program &amp; translation</h2>
+<p class="lead">Before you can write C you need two pictures: what a C file looks like from top to bottom, and what happens to it between you pressing "build" and the computer running it.</p>
+
+<h3 id="m1-structure-layout">1.1 Structure of a C program</h3>
+<p class="lead">Think of a recipe card. It starts with a title, lists the ingredients it needs, and then gives the steps. C is the same: some notes, some "bring in these tools" lines, and then the steps, which always begin at one fixed place called <c>main</c>.</p>
+
+<div class="box def">
+<p>A <b>C program</b> is a collection of one or more <b>functions</b>. Execution always starts at the function named <c>main</c> and ends when <c>main</c> returns. Around the functions sit a few optional sections, in this usual order:</p>
+<ol>
+<li><b>Documentation</b>: comments (<c>/* ... */</c> or <c>// ...</c>) that the compiler ignores.</li>
+<li><b>Preprocessor directives</b>: lines starting with <c>#</c>, such as <c>#include &lt;stdio.h&gt;</c> and <c>#define PI 3.14159</c>. They are handled <i>before</i> compilation and do <b>not</b> end with a semicolon.</li>
+<li><b>Global declarations</b> and <b>function prototypes</b>: names visible to every function below them.</li>
+<li><b><c>main()</c></b>: local declarations first, then executable statements, ending with <c>return 0;</c>.</li>
+<li><b>User-defined functions</b>: your own helpers, often placed after <c>main</c>.</li>
+</ol>
+</div>
+
+<figure class="fig"><!--svg:prog_structure--><figcaption><b>What to notice:</b> colours group the sections. Everything the compiler needs to know about <c>area</c> (its prototype) appears <i>before</i> <c>main</c> uses it, even though the body comes later.</figcaption></figure>
+
+<h4>The building blocks (tokens)</h4>
+<p>The compiler first chops your text into the smallest meaningful pieces, called <b>tokens</b>. Every C program is a sequence of these six kinds.</p>
+<div class="tw"><table>
+<tr><th>Token kind</th><th>What it is</th><th>Examples</th></tr>
+<tr><td>Keyword</td><td>word reserved by C (see 2.2)</td><td><c>int</c> <c>return</c> <c>while</c></td></tr>
+<tr><td>Identifier</td><td>a name you (or the library) choose</td><td><c>area</c> <c>r</c> <c>printf</c></td></tr>
+<tr><td>Constant</td><td>a fixed value written in the code</td><td><c>2.0</c> <c>42</c> <c>'A'</c></td></tr>
+<tr><td>String literal</td><td>text in double quotes</td><td><c>"Area = %.2f\n"</c></td></tr>
+<tr><td>Operator</td><td>does something to operands</td><td><c>+</c> <c>*</c> <c>=</c> <c>&amp;&amp;</c></td></tr>
+<tr><td>Punctuator</td><td>separators and brackets</td><td><c>;</c> <c>,</c> <c>( )</c> <c>{ }</c> <c>[ ]</c></td></tr>
+</table></div>
+
+<div class="box ex">
+<p>Area of a circle of radius 2.0. Read it top to bottom, matching each part to the figure.</p>
+<pre class="code" data-run>
+#include <stdio.h>              /* 2: bring in printf */
+#define PI 3.14159              /* 2: symbolic constant */
+
+float area(float r);            /* 3: prototype */
+
+int main(void) {                /* 4: execution starts here */
+    float r = 2.0;              /*    declaration */
+    printf("Area = %.2f\n", area(r));   /* statement: calls area */
+    return 0;                   /*    0 = success */
+}
+
+float area(float r) {           /* 5: definition of area */
+    return PI * r * r;
+}
+</pre>
+<pre class="out">
+Area = 12.57
+</pre>
+<p><b>Check:</b> 3.14159 &times; 2 &times; 2 = 12.56636, and <c>%.2f</c> rounds to two decimals, giving 12.57. The preprocessor swaps every <c>PI</c> for <c>3.14159</c> before the compiler sees the code.</p>
+</div>
+
+<div class="box mis">
+<p><b>"<c>#include &lt;stdio.h&gt;</c> pastes the code of <c>printf</c> into my program."</b> It does not. The header contains only <i>declarations</i> (prototypes) so the compiler can check your calls to <c>printf</c>. The real machine code for <c>printf</c> is added later, by the <b>linker</b> (section 1.2).</p>
+<p><b>"A <c>;</c> ends every line."</b> Statements end with <c>;</c>. Preprocessor lines (<c>#include</c>, <c>#define</c>) and the closing <c>}</c> of a function do not. <c>#define PI 3.14159;</c> would make every <c>PI</c> expand to <c>3.14159;</c>, a classic source of baffling errors.</p>
+</div>
+
+<div class="box try"><p>Change <c>2.0</c> to <c>5.0</c> and predict the output before running it. (Answer: 3.14159 &times; 25 = 78.54.) Then delete the prototype line and read what the compiler complains about; you will meet that error again in 8.1.</p></div>
+<p class="fwd">Next: the file is just text. Section 1.2 shows how it becomes a running program, and why C is called a <i>compiled</i> language.</p>
+
+<h3 id="m1-structure-compinterp">1.2 Compiler vs interpreter</h3>
+<p class="lead">Your computer's processor understands only machine code. A <b>translator</b> turns the language you write into that machine code. There are two ways to organise the translation, and the difference explains why C programs run fast but report errors differently from, say, Python.</p>
+
+<div class="box def">
+<p>A <b>compiler</b> translates the <i>entire</i> source program into machine code <i>before</i> it runs, producing a separate executable file. An <b>interpreter</b> reads the source one statement at a time, translates it, and runs it immediately; no separate executable is produced.</p>
+</div>
+
+<figure class="fig"><!--svg:compiler_vs_interp--><figcaption><b>What to notice:</b> the compiler path has a middle artefact (the machine-code file) that can be run again and again without translating. The interpreter path has none: translation happens every run, line by line.</figcaption></figure>
+
+<div class="tw"><table>
+<tr><th></th><th>Compiler</th><th>Interpreter</th></tr>
+<tr><td>Translates</td><td>whole program at once</td><td>one statement at a time</td></tr>
+<tr><td>Output</td><td>executable (object) file</td><td>none; results appear directly</td></tr>
+<tr><td>Speed of the running program</td><td>fast (already machine code)</td><td>slower (translating while running)</td></tr>
+<tr><td>Syntax errors</td><td>all reported before anything runs</td><td>reported when execution reaches that line</td></tr>
+<tr><td>Typical languages</td><td>C, C++</td><td>Python, JavaScript (in its classic form)</td></tr>
+</table></div>
+
+<h4>The C build pipeline</h4>
+<p>"Compiling" a C program is really four stages. <c>gcc</c> runs them for you, but you can stop after each one.</p>
+<figure class="fig"><!--svg:pipeline--><figcaption><b>What to notice:</b> the <i>linker</i> is where library code such as <c>printf</c> is joined to your own object code. A "linker error" (undefined reference) means a function was declared but its code could not be found.</figcaption></figure>
+<pre class="code sh">
+gcc -E hello.c -o hello.i     # stop after preprocessing
+gcc -S hello.c -o hello.s     # stop after compiling to assembly
+gcc -c hello.c -o hello.o     # stop after assembling to an object file
+gcc hello.o -o hello          # link into the executable
+./hello                       # run it
+</pre>
+
+<div class="box ex">
+<p>Why do these two bugs show up at different times?</p>
+<pre class="code cx">
+int main(void) {
+    int a = 10, b = 0
+    printf("%d", a / b);
+    return 0;
+}
+</pre>
+<p><b>Bug 1</b> is the missing <c>;</c> after <c>b = 0</c>. It breaks the grammar, so the <b>compiler</b> stops with a message such as <i>expected ';' before 'printf'</i> (exact wording varies by compiler) and no executable is created. Nothing runs.</p>
+<p><b>Bug 2</b> is dividing by zero. The grammar is perfectly fine, so it compiles. The problem exists only when the values meet at <b>run time</b>, so the program crashes while running. A compiler checks <i>form</i>, not what values will flow through.</p>
+</div>
+
+<div class="box mis">
+<p><b>"If it compiled without errors, the program is correct."</b> Compiling proves only that the syntax and types are acceptable. Logic errors (using <c>&lt;</c> instead of <c>&lt;=</c>) and run-time errors (division by zero, bad array index) pass straight through the compiler. Also read <i>warnings</i>: they often point at real bugs.</p>
+</div>
+<p class="fwd">Next: with the skeleton and the toolchain clear, we fill the skeleton with data. Topic 2 starts with variables.</p>

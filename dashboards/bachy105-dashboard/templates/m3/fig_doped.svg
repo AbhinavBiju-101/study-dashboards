@@ -1,0 +1,19 @@
+<svg viewBox="0 0 700 300" role="img" aria-label="n-type and p-type semiconductor band diagrams with donor and acceptor levels">
+<defs><marker id="d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a5fd0"/></marker><marker id="d2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<text x="175" y="26" text-anchor="middle" font-size="14" font-weight="700">n-type (P-doped Si)</text>
+<rect x="40" y="40" width="270" height="8" fill="#2a5fd0"/><text x="316" y="48" font-size="12" fill="#2a5fd0">CB</text>
+<rect x="40" y="230" width="270" height="8" fill="#a0402f"/><text x="316" y="238" font-size="12" fill="#a0402f">VB</text>
+<line x1="60" y1="66" x2="290" y2="66" stroke="#555" stroke-dasharray="3 3" stroke-width="2"/><text x="64" y="84" font-size="12">donor level (≈ 0.045 eV below CB)</text>
+<line x1="60" y1="130" x2="290" y2="130" stroke="#999" stroke-dasharray="6 4"/><text x="64" y="124" font-size="11" fill="#777">E_i (intrinsic)</text>
+<line x1="60" y1="94" x2="290" y2="94" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="7 4"/><text x="64" y="112" font-size="12" fill="#b3261e">E_F (just below donors, near CB)</text>
+<g fill="#2a5fd0"><circle cx="110" cy="66" r="4"/><circle cx="170" cy="66" r="4"/><circle cx="230" cy="66" r="4"/></g>
+<path d="M170,60 V50" stroke="#2a5fd0" stroke-width="2.5" marker-end="url(#d1)"/><text x="176" y="200" font-size="12">donor e⁻ easily lifted to CB:</text><text x="176" y="216" font-size="12">electrons = majority carriers</text>
+<text x="525" y="26" text-anchor="middle" font-size="14" font-weight="700">p-type (B-doped Si)</text>
+<rect x="390" y="40" width="270" height="8" fill="#2a5fd0"/><text x="666" y="48" font-size="12" fill="#2a5fd0">CB</text>
+<rect x="390" y="230" width="270" height="8" fill="#a0402f"/><text x="666" y="238" font-size="12" fill="#a0402f">VB</text>
+<line x1="410" y1="204" x2="640" y2="204" stroke="#555" stroke-dasharray="3 3" stroke-width="2"/><text x="414" y="196" font-size="12">acceptor level (≈ 0.045 eV above VB)</text>
+<line x1="410" y1="130" x2="640" y2="130" stroke="#999" stroke-dasharray="6 4"/><text x="414" y="124" font-size="11" fill="#777">E_i (intrinsic)</text>
+<line x1="410" y1="176" x2="640" y2="176" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="7 4"/><text x="414" y="170" font-size="12" fill="#b3261e">E_F (just above acceptors, near VB)</text>
+<g fill="#fff" stroke="#a0402f" stroke-width="2"><circle cx="460" cy="233" r="4"/><circle cx="520" cy="233" r="4"/><circle cx="580" cy="233" r="4"/></g>
+<path d="M520,226 V210" stroke="#b3261e" stroke-width="2.5" marker-end="url(#d2)"/><text x="470" y="262" font-size="12">VB electrons fill acceptors, leaving holes:</text><text x="470" y="278" font-size="12">holes = majority carriers</text>
+</svg>

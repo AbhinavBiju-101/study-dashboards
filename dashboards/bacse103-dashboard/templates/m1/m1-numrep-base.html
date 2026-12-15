@@ -1,6 +1,7 @@
 <p>Intuition: a base-<i>r</i> number is a sum of digits times powers of <i>r</i>. Binary uses powers of 2; octal and hex are just compact ways to write binary (3 bits = 1 octal digit, 4 bits = 1 hex digit).</p>
 <div class="box def"><span class="label">Definition</span>Positional system: N = Σ dᵢ·rⁱ. Base 2 (digits 0–1), 8 (0–7), 10, 16 (0–9, A–F).</div>
 <table><tr><th>Dec</th><th>Bin</th><th>Oct</th><th>Hex</th></tr><tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr><tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr><tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr></table>
+<figure>{% include 'figs/div_ladder.svg' %}<figcaption><b>Notice:</b> divide by 2 repeatedly and collect the remainders; read them from the last (top) to the first. 156 = 10011100₂.</figcaption></figure>
 <div class="box ex"><span class="label">Worked example</span>Convert 156₁₀ to binary by repeated division by 2, reading remainders bottom-up:<br>
 156÷2=78 r0; 78÷2=39 r0; 39÷2=19 r1; 19÷2=9 r1; 9÷2=4 r1; 4÷2=2 r0; 2÷2=1 r0; 1÷2=0 r1 → <code>10011100</code>.<br>
 Group in 4s: 1001 1100 → <code>9C</code>₁₆. Group in 3s from the right: 010 011 100 → <code>234</code>₈.<br>

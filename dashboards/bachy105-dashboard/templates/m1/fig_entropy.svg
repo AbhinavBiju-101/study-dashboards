@@ -1,0 +1,12 @@
+<svg viewBox="0 0 640 300" role="img" aria-label="Entropy versus temperature with phase changes (schematic)">
+<line x1="70" y1="20" x2="70" y2="260" stroke="#333" stroke-width="2"/><line x1="70" y1="260" x2="620" y2="260" stroke="#333" stroke-width="2"/>
+<path d="M70,260 C100,258 120,240 160,200 L200,185" fill="none" stroke="#1f6f6b" stroke-width="3.5"/>
+<path d="M200,185 V150" stroke="#a0402f" stroke-width="3.5" stroke-dasharray="4 3"/>
+<path d="M200,150 C260,125 300,112 340,105" fill="none" stroke="#1f6f6b" stroke-width="3.5"/>
+<path d="M340,105 V50" stroke="#a0402f" stroke-width="3.5" stroke-dasharray="4 3"/>
+<path d="M340,50 C420,38 500,32 580,28" fill="none" stroke="#1f6f6b" stroke-width="3.5"/>
+<circle cx="70" cy="260" r="5" fill="#b3261e"/><text x="80" y="252" font-size="12" fill="#b3261e">S = 0 at T = 0 (perfect crystal)</text>
+<text x="105" y="170" font-size="12">solid</text><text x="240" y="128" font-size="12">liquid</text><text x="420" y="30" font-size="12">gas</text>
+<text x="208" y="170" font-size="12" fill="#a0402f">melting: ΔS = ΔH_fus / T_m</text><text x="348" y="80" font-size="12" fill="#a0402f">boiling: ΔS = ΔH_vap / T_b</text>
+<text x="345" y="290" text-anchor="middle" font-size="13">temperature T →</text><text x="26" y="140" transform="rotate(-90 26,140)" text-anchor="middle" font-size="13">absolute entropy S</text>
+</svg>

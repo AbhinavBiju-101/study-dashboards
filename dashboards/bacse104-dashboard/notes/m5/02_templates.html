@@ -1,0 +1,279 @@
+<h2 id="m5-tmpl">2. Templates</h2>
+<p class="lead">To find the larger of two numbers you could write <c>maxInt</c>, <c>maxDouble</c> and <c>maxString</c>, three copies of the same logic. <b>Templates</b> let you write the logic <i>once</i>, with the type left as a blank to be filled in later. This is <b>generic programming</b>, and it is how the whole STL (section 3) is built.</p>
+
+<h3 id="m5-tmpl-function">2.1 Function templates</h3>
+<div class="box def">
+<p>A <b>function template</b> is a pattern for a family of functions:</p>
+<pre class="code cxx">
+template <typename T>
+T maxOf(T a, T b) { return (a > b) ? a : b; }
+</pre>
+<p><c>T</c> is a <b>type parameter</b>. When you call <c>maxOf(3, 7)</c> the compiler <b>deduces</b> <c>T = int</c> from the arguments and <b>instantiates</b> (generates) a real function <c>int maxOf(int, int)</c>. You can also give the type explicitly: <c>maxOf&lt;double&gt;(3, 4.5)</c>. A template may have several type parameters: <c>template &lt;typename T, typename U&gt;</c>.</p>
+</div>
+<figure class="fig"><!--svg:template_instantiation--><figcaption><b>What to notice:</b> templates are expanded at <i>compile time</i>. The program contains separate, fully typed functions; nothing is decided at run time.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+template <typename T>
+T maxOf(T a, T b) { return (a > b) ? a : b; }
+
+template <typename T>
+void swapValues(T &a, T &b) { T t = a; a = b; b = t; }
+
+template <typename T, typename U>
+void showPair(const T &a, const U &b) { cout << "(" << a << ", " << b << ")\n"; }
+
+int main() {
+    cout << maxOf(3, 7) << " " << maxOf(2.5, 1.5) << " " << maxOf(string("apple"), string("pear")) << "\n";
+    cout << maxOf<double>(3, 4.5) << "\n";                  // explicit: 3 is converted to double
+    int x = 1, y = 2;      swapValues(x, y);
+    string s = "a", t = "b"; swapValues(s, t);
+    cout << x << y << s << t << "\n";
+    showPair(1, "one");
+    showPair(2.5, 'c');
+    // maxOf(3, 4.5);      // error: T deduced as both int and double
+}
+</pre>
+<pre class="out">
+7 2.5 pear
+4.5
+21ba
+(1, one)
+(2.5, c)
+</pre>
+<p><b>Check:</b> the same <c>maxOf</c> text served <c>int</c>, <c>double</c> and <c>string</c> (strings compare alphabetically with <c>&gt;</c>). <c>swapValues</c> uses reference parameters so it changes the caller's variables. <c>showPair</c> has two independent type parameters, so the two arguments may differ.</p>
+</div>
+<div class="tw"><table>
+<tr><th></th><th>Macro</th><th>Overloaded functions</th><th>Function template</th></tr>
+<tr><td>Written</td><td>once</td><td>once per type</td><td>once</td></tr>
+<tr><td>Type checking</td><td>none</td><td>yes</td><td>yes (at instantiation)</td></tr>
+<tr><td>Argument evaluated</td><td>possibly twice</td><td>once</td><td>once</td></tr>
+</table></div>
+<div class="box mis">
+<p><b>"Templates are generic at run time, like Python."</b> No. Each type gets its own compiled copy, so there is no run-time cost, but also more code in the executable.</p>
+<p><b>"<c>maxOf(3, 4.5)</c> picks double."</b> Deduction finds <c>int</c> from the first argument and <c>double</c> from the second and gives up. Write <c>maxOf&lt;double&gt;(3, 4.5)</c> or make the types match.</p>
+<p><b>"A template works for every type."</b> Only for types that support what the body does. <c>maxOf</c> needs <c>&gt;</c> and copying; it will not compile for a class without <c>operator&gt;</c>.</p>
+</div>
+<p class="fwd">Next: the same idea for whole classes.</p>
+
+<h3 id="m5-tmpl-class">2.2 Class templates</h3>
+<div class="box def">
+<p>A <b>class template</b> is a pattern for a family of classes. Write <c>template &lt;typename T&gt;</c> before the class and use <c>T</c> for member types. You must name the type when you create an object: <c>Stack&lt;int&gt; s;</c>. <c>Stack&lt;int&gt;</c> and <c>Stack&lt;string&gt;</c> are <b>different, unrelated classes</b>.</p>
+<p>When a member function is defined <b>outside</b> the class, it needs the template header again and the qualified name <c>Stack&lt;T&gt;::</c>:</p>
+<pre class="code cxx">
+template <typename T>
+void Stack<T>::push(const T &v) { ... }
+</pre>
+</div>
+<figure class="fig"><!--svg:class_template--><figcaption><b>What to notice:</b> one blueprint, two completely separate classes, each with the right element type.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+#include <stdexcept>
+using namespace std;
+
+template <typename T>
+class Stack {
+    T *data;
+    int cap, n;
+public:
+    Stack(int c = 2) : data(new T[c]), cap(c), n(0) {}
+    ~Stack() { delete[] data; }
+    Stack(const Stack &) = delete;                       // copying omitted to keep the example short
+    Stack &operator=(const Stack &) = delete;
+    void push(const T &v);                               // defined below, outside the class
+    T pop() {
+        if (n == 0) throw underflow_error("stack is empty");
+        return data[--n];
+    }
+    bool empty() const { return n == 0; }
+};
+
+template <typename T>
+void Stack<T>::push(const T &v) {                        // template header + Stack<T>::
+    if (n == cap) {                                      // full: double the storage
+        T *bigger = new T[cap * 2];
+        for (int i = 0; i < n; i++) bigger[i] = data[i];
+        delete[] data;
+        data = bigger;
+        cap *= 2;
+    }
+    data[n++] = v;
+}
+
+template <typename K, typename V>
+struct Pair {                                            // two type parameters
+    K key; V value;
+    void show() const { cout << key << " -> " << value << "\n"; }
+};
+
+int main() {
+    Stack<int> s;
+    for (int i = 1; i <= 5; i++) s.push(i);              // grows 2 -> 4 -> 8
+    while (!s.empty()) cout << s.pop() << " ";
+    cout << "\n";
+
+    Stack<string> t;
+    t.push("hello");
+    t.push("world");
+    string a = t.pop();
+    string b = t.pop();
+    cout << a << " " << b << "\n";
+    try { t.pop(); }
+    catch (const underflow_error &e) { cout << "caught: " << e.what() << "\n"; }
+
+    Pair<string, int> p{"age", 30};
+    p.show();
+    Pair<int, double> q{1, 2.5};
+    q.show();
+}
+</pre>
+<pre class="out">
+5 4 3 2 1 
+world hello
+caught: stack is empty
+age -> 30
+1 -> 2.5
+</pre>
+<p><b>Check:</b> a stack is last-in, first-out, so the pops come out reversed. The integer stack grew twice without the user noticing. Popping the empty string stack throws, and the handler catches it. <c>Pair</c> shows that classes may take several type parameters. (Since C++17 the type can sometimes be deduced from the constructor, but writing <c>&lt;...&gt;</c> is always allowed.)</p>
+</div>
+<div class="box mis">
+<p><b>"<c>Stack</c> is a class."</b> <c>Stack</c> is a <i>template</i>; <c>Stack&lt;int&gt;</c> is the class. Declaring <c>Stack s;</c> (without a type) is an error.</p>
+<p><b>"I can put member function bodies in a .cpp file like normal."</b> The compiler needs to see the full template definition wherever it is instantiated, so template code normally lives in the header.</p>
+<p><b>"<c>Stack&lt;int&gt;</c> can be assigned to <c>Stack&lt;double&gt;</c>."</b> They are unrelated types, even though <c>int</c> converts to <c>double</c>.</p>
+</div>
+<p class="fwd">Next: the kinds of parameter a template can take.</p>
+
+<h3 id="m5-tmpl-typeparams">2.3 Type parameters</h3>
+<div class="box def">
+<ul>
+<li><b>Type parameter:</b> <c>typename T</c> (or <c>class T</c>: identical here) stands for any type.</li>
+<li><b>Non-type parameter:</b> a <b>compile-time constant value</b> such as <c>int N</c>; it can be used as an array size.</li>
+<li><b>Default argument:</b> <c>template &lt;typename T = int&gt;</c> supplies a type when none is given.</li>
+</ul>
+<p>The code in the template can use only operations that every possible <c>T</c> supports (<c>+</c>, <c>&gt;</c>, copying, <c>T()</c> to make a default value). Violations are reported when the template is <i>instantiated</i>, not when it is written.</p>
+</div>
+<figure class="fig"><!--svg:type_params--><figcaption><b>What to notice:</b> every distinct combination of parameter values is its own class, so a <c>FixedArray&lt;int,5&gt;</c> is not a <c>FixedArray&lt;int,6&gt;</c>.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+#include <stdexcept>
+#include <type_traits>
+using namespace std;
+
+template <typename T, int N>                              // a type AND a constant
+class FixedArray {
+    T a[N];                                               // N is known at compile time
+public:
+    FixedArray() { for (int i = 0; i < N; i++) a[i] = T(); }     // T() = default value of T
+    T &operator[](int i) { if (i < 0 || i >= N) throw out_of_range("index"); return a[i]; }
+    int size() const { return N; }
+    T sum() const { T s = T(); for (int i = 0; i < N; i++) s = s + a[i]; return s; }
+};
+
+template <typename T = int>                               // default type argument
+T twice(T x) { return x + x; }
+
+int main() {
+    FixedArray<int, 5> a;
+    for (int i = 0; i < a.size(); i++) a[i] = i + 1;
+    cout << a.sum() << " " << a.size() << "\n";
+
+    FixedArray<double, 3> d;
+    d[0] = 1.5; d[1] = 2.5;
+    cout << d.sum() << "\n";
+
+    FixedArray<string, 2> s;
+    s[0] = "ab"; s[1] = "cd";
+    cout << s.sum() << "\n";                              // + joins strings
+
+    try { a[7] = 1; } catch (const out_of_range &) { cout << "index rejected\n"; }
+    cout << boolalpha << is_same<FixedArray<int, 5>, FixedArray<int, 6>>::value << "\n";
+    cout << twice(21) << " " << twice<double>(1.25) << "\n";
+}
+</pre>
+<pre class="out">
+15 5
+4
+abcd
+index rejected
+false
+42 2.5
+</pre>
+<p><b>Check:</b> the same <c>sum</c> code added ints (15), doubles (1.5 + 2.5 + 0 = 4) and joined strings ("ab" + "cd"). <c>T()</c> gives 0, 0.0 and the empty string respectively. <c>is_same</c> confirms that <c>FixedArray&lt;int,5&gt;</c> and <c>FixedArray&lt;int,6&gt;</c> are different types.</p>
+</div>
+<div class="box mis">
+<p><b>"N can be a variable."</b> It must be a constant known at compile time: <c>FixedArray&lt;int, 5&gt;</c> is fine; <c>FixedArray&lt;int, n&gt;</c> with a runtime <c>n</c> is an error. For run-time sizes use <c>vector</c> (3.1).</p>
+<p><b><c>typename</c> and <c>class</c> mean different things here.</b> In a template parameter list they are interchangeable.</p>
+<p><b>"The compiler checks the template for all types when I write it."</b> It checks the syntax, but type-specific errors (a missing <c>operator+</c>) appear only when you instantiate with that type, often as a long error message.</p>
+</div>
+<p class="fwd">Next: a general template sometimes does the wrong thing for one special type.</p>
+
+<h3 id="m5-tmpl-special">2.4 Basic template specialization</h3>
+<div class="box def">
+<p><b>Template specialization</b> provides a different implementation for particular type arguments. <b>Full (explicit) specialization</b> fixes <i>all</i> parameters and is written with <c>template &lt;&gt;</c>:</p>
+<pre class="code cxx">
+template <>
+const char *maxOf<const char *>(const char *a, const char *b) { ... }
+</pre>
+<p>For class templates you can also write a <b>partial specialization</b> (a pattern such as <c>Printer&lt;T *&gt;</c> for any pointer type; classes only). When several templates match, the <b>most specialised</b> wins.</p>
+</div>
+<figure class="fig"><!--svg:specialization--><figcaption><b>What to notice:</b> the string call would otherwise compare two <i>pointers</i> (memory addresses), not the characters. The specialization fixes that one type without changing the others.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <cstring>
+#include <string>
+using namespace std;
+
+template <typename T>
+T maxOf(T a, T b) { return (a > b) ? a : b; }                // general
+
+template <>                                                  // full specialization for C strings
+const char *maxOf<const char *>(const char *a, const char *b) { return strcmp(a, b) > 0 ? a : b; }
+
+template <typename T>
+class Printer {                                              // general
+public:
+    void print(const T &v) { cout << "value: " << v << "\n"; }
+};
+template <>
+class Printer<bool> {                                        // full specialization: T = bool
+public:
+    void print(const bool &v) { cout << (v ? "yes" : "no") << "\n"; }
+};
+template <typename T>
+class Printer<T *> {                                         // partial specialization: any pointer
+public:
+    void print(T *p) { cout << "pointer to " << *p << "\n"; }
+};
+
+int main() {
+    cout << maxOf(3, 9) << "\n";                             // general template, T = int
+    cout << maxOf("pear", "apple") << "\n";                  // specialization: compares the TEXT
+    Printer<int> a;   a.print(5);
+    Printer<bool> b;  b.print(true);
+    int n = 8;
+    Printer<int *> c; c.print(&n);
+}
+</pre>
+<pre class="out">
+9
+pear
+value: 5
+yes
+pointer to 8
+</pre>
+<p><b>Check:</b> each line picked a different template: general for <c>int</c>; the <c>const char *</c> specialization using <c>strcmp</c> ("pear" is alphabetically after "apple"); the general <c>Printer</c>; the <c>bool</c> specialization printing yes/no; and the pointer pattern that dereferences before printing.</p>
+</div>
+<div class="box mis">
+<p><b>"A specialization changes the template for everyone."</b> It affects only the exact types it names; all other types still use the general version.</p>
+<p><b>"Functions can be partially specialized."</b> They cannot (only classes can). For functions, an ordinary overload such as <c>const char *maxOf(const char *, const char *)</c> is usually simpler and preferred.</p>
+<p><b>Declaring the specialization too late.</b> It must appear before the first use that would instantiate the general template for that type.</p>
+</div>
+<p class="fwd">Next: the standard library's ready-made templates.</p>

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Quiz – BAJAP101{% endblock %}
+{% block content %}
+<header class="hero"><div class="wrap"><h1>Quiz</h1></div></header>
+<main class="wrap">
+  <section class="card pending">
+    <h2>No quiz yet <span class="tag todo">no question bank</span></h2>
+    <p>No question bank was supplied for BAJAP101, so no questions have been made up. To add one, drop a json/csv bank into <code>data/source/</code> (see the README) or ask for a drafted bank; the quiz screens will then be added.</p>
+    <p>Meanwhile, use the <b>self-test mode</b> on the Hiragana and Katakana charts: hide the romaji, say each character aloud, then tap it to check.</p>
+    <p><a class="btn" style="text-decoration:none" href="{{ url_for('index') }}">← Dashboard</a></p>
+  </section>
+</main>
+{% endblock %}

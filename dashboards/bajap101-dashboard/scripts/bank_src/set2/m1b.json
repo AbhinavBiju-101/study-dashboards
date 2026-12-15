@@ -1,0 +1,795 @@
+[
+ {
+  "sub": "m1-kata-chart",
+  "level": "Apply",
+  "q": "Which reading correctly splits ハンバーガー (hamburger) into characters?",
+  "options": [
+   "ハ + ン + パ + ー + カ + ー → hanpākā",
+   "ハ + ン + バ + ガ → hanbaga",
+   "ハ + ン + バ + ー + ガ + ー → hanbāgā",
+   "ハ + バ + ー + ガ → habāga"
+  ],
+  "answer": "C",
+  "evidence": "ハンバーガー: ハ + ン + バ + ー + ガ + ー → hanbāgā (hamburger)."
+ },
+ {
+  "sub": "m1-kata-chart",
+  "level": "Apply",
+  "q": "You add the circle mark ゜ to ホ. Which katakana results?",
+  "options": [
+   "ポ (po)",
+   "ボ (bo)",
+   "ゴ (go)",
+   "フ (fu)"
+  ],
+  "answer": "A",
+  "evidence": "パpaピpiプpuペpeポpo"
+ },
+ {
+  "sub": "m1-kata-chart",
+  "level": "Analyze",
+  "q": "A classmate skips katakana because it is 'optional extra for the exam'. Which fact from the notes best shows the problem?",
+  "options": [
+   "Katakana replaces hiragana in all adult writing",
+   "Names, countries and everyday words such as コーヒー and インド turn up in the first lesson of any beginner text",
+   "Katakana has fewer characters than the hiragana chart",
+   "The exam only tests the voiced and p-sounds"
+  ],
+  "answer": "B",
+  "evidence": "You will meet names, countries and everyday words (コーヒー, レストラン, インド) in the first lesson of any beginner text."
+ },
+ {
+  "sub": "m1-kata-chart",
+  "level": "Create",
+  "q": "Which construction builds バ (as in バス, bus) from the basic chart?",
+  "options": [
+   "ハ plus the mark ゜",
+   "パ plus the mark ゛",
+   "ホ plus a small ャ",
+   "ハ plus the mark ゛"
+  ],
+  "answer": "D",
+  "evidence": "バス: バ (ハ + ゛) + ス → basu (bus)."
+ },
+ {
+  "sub": "m1-kata-chart",
+  "level": "Evaluate",
+  "q": "A learner says 'ヲ is wo and sounds like it, so I will say wo in speech.' How does the chart judge this?",
+  "options": [
+   "Correct: ヲ is always pronounced wo",
+   "Wrong: ヲ is pronounced n",
+   "The chart lists ヲ as o (written wo), so it is pronounced o",
+   "Wrong: ヲ is pronounced wa"
+  ],
+  "answer": "C",
+  "evidence": "ヲo(wo)"
+ },
+ {
+  "sub": "m1-kata-confuse",
+  "level": "Apply",
+  "q": "Which katakana has two crossing strokes and is read me?",
+  "options": [
+   "ノ",
+   "メ",
+   "ク",
+   "ユ"
+  ],
+  "answer": "B",
+  "evidence": "ノ is one slanting stroke; メ has two crossing strokes."
+ },
+ {
+  "sub": "m1-kata-confuse",
+  "level": "Apply",
+  "q": "You need the katakana ta and see ク and タ side by side. Which is ta, and what shows it?",
+  "options": [
+   "ク, because it has an extra crossing stroke inside",
+   "タ, because it has a short tick on top",
+   "ク, because its bottom bar sticks out to the right",
+   "タ, because it has an extra crossing stroke inside"
+  ],
+  "answer": "D",
+  "evidence": "タ has an extra crossing stroke inside."
+ },
+ {
+  "sub": "m1-kata-confuse",
+  "level": "Understand",
+  "q": "How can you tell ユ (yu) from コ (ko)?",
+  "options": [
+   "ユ has a bottom bar that sticks out to the right",
+   "ユ has a short tick on top",
+   "ユ has two crossing strokes",
+   "ユ has upright short strokes pointing down"
+  ],
+  "answer": "A",
+  "evidence": "ユ has a bottom bar that sticks out to the right."
+ },
+ {
+  "sub": "m1-kata-confuse",
+  "level": "Analyze",
+  "q": "The notes give the direction of the short strokes as the rule for the worst pairs. For which pair does a different feature (crossing strokes) decide?",
+  "options": [
+   "シ / ツ",
+   "ソ / ン",
+   "ノ / メ",
+   "ウ / ワ"
+  ],
+  "answer": "C",
+  "evidence": "ノ is one slanting stroke; メ has two crossing strokes."
+ },
+ {
+  "sub": "m1-kata-confuse",
+  "level": "Evaluate",
+  "q": "A learner thinks katakana can be worked out from hiragana, so he practises silently by comparing shapes. What advice from the notes is best?",
+  "options": [
+   "Keep comparing shapes, since katakana is hiragana made square",
+   "Treat katakana as a new set and practise it aloud",
+   "Skip the look-alike pairs",
+   "Learn only the shapes that match hiragana"
+  ],
+  "answer": "B",
+  "evidence": "Treat them as a new set and practise them aloud."
+ },
+ {
+  "sub": "m1-kata-extended",
+  "level": "Apply",
+  "q": "Which spelling writes 'film' with the extra combination for fi?",
+  "options": [
+   "ファルム",
+   "フィルム",
+   "フェルム",
+   "フォルム"
+  ],
+  "answer": "B",
+  "evidence": "フィルム firumu · film"
+ },
+ {
+  "sub": "m1-kata-extended",
+  "level": "Apply",
+  "q": "Which spelling writes 'café' (kafe)?",
+  "options": [
+   "カファ",
+   "カフォ",
+   "カフィ",
+   "カフェ"
+  ],
+  "answer": "D",
+  "evidence": "カフェ kafe · café"
+ },
+ {
+  "sub": "m1-kata-extended",
+  "level": "Understand",
+  "q": "When English 'milk' is split into beats, the stray consonant at the end gets a vowel. Which vowel, and what is the result?",
+  "options": [
+   "u, giving ミルク",
+   "o, giving ミルコ",
+   "i, giving ミルキ",
+   "a, giving ミルカ"
+  ],
+  "answer": "A",
+  "evidence": "Stray consonants get a vowel (usually u, or o after t/d): l → ru, k → ku."
+ },
+ {
+  "sub": "m1-kata-extended",
+  "level": "Analyze",
+  "q": "Why does パーティー have 4 beats and not 5?",
+  "options": [
+   "The dash ー adds no beat, so there are 2",
+   "ティ counts as two beats, so pa-a-ti-i plus one more",
+   "ティ is one unit, so pa · ー · ティ · ー makes 4",
+   "ー is not counted, but ティ is split in two"
+  ],
+  "answer": "C",
+  "evidence": "パーティー = パ · ー · ティ · ー = 4 beats (pa-a-ti-i)"
+ },
+ {
+  "sub": "m1-kata-extended",
+  "level": "Create",
+  "q": "Which spelling writes 'water' (wōtā) using the extra combination for wo and the long vowel mark?",
+  "options": [
+   "ウオタ",
+   "ウォーター",
+   "ワォーター",
+   "ウォタア"
+  ],
+  "answer": "B",
+  "evidence": "ウォーター wōtā · water"
+ },
+ {
+  "sub": "m1-kata-extended",
+  "level": "Evaluate",
+  "q": "A manga page shows ー inside a hiragana word. What is the right attitude?",
+  "options": [
+   "It proves ー is standard in hiragana",
+   "It means the word is really katakana",
+   "You should copy it to show a long vowel",
+   "It is an informal or stylised use; do not copy it in your own writing"
+  ],
+  "answer": "D",
+  "evidence": "a few informal or stylised hiragana uses exist, such as in manga, but do not copy them"
+ },
+ {
+  "sub": "m1-kata-role",
+  "level": "Apply",
+  "q": "Which script fits みず (water) as the notes' example uses it, and which fits ミルク?",
+  "options": [
+   "みず in katakana, ミルク in hiragana",
+   "みず in hiragana, ミルク in katakana",
+   "Both in katakana",
+   "Both in hiragana"
+  ],
+  "answer": "B",
+  "evidence": "みず: a native word, no kanji used here → hiragana (it can also be written 水)."
+ },
+ {
+  "sub": "m1-kata-role",
+  "level": "Understand",
+  "q": "Katakana can mark a word you want to stand out. Which English habit does the notes compare this to?",
+  "options": [
+   "Using capital letters for names",
+   "Using quotation marks for questions",
+   "Using italics",
+   "Writing words backwards"
+  ],
+  "answer": "C",
+  "evidence": "or a word you want to stand out, the way English uses italics."
+ },
+ {
+  "sub": "m1-kata-role",
+  "level": "Analyze",
+  "q": "A learner sees マンション and reasons that it is a mansion. Why does the reasoning fail?",
+  "options": [
+   "Some loanwords change meaning: マンション is a block of flats",
+   "Loanwords are always shortened, so it means 'man'",
+   "Katakana words are never English in origin",
+   "マンション is a native word written in hiragana"
+  ],
+  "answer": "A",
+  "evidence": "マンション is a block of flats, not a mansion"
+ },
+ {
+  "sub": "m1-kata-role",
+  "level": "Understand",
+  "q": "What changes between hiragana and katakana, according to the opening of the lesson?",
+  "options": [
+   "The sounds change, from 46 to a larger set",
+   "The beats change, from short to long",
+   "The marks change, from ゛ to a new sign",
+   "Only the shapes change, from curved to angular"
+  ],
+  "answer": "D",
+  "evidence": "Only the shapes change, from curved to angular."
+ },
+ {
+  "sub": "m1-kata-role",
+  "level": "Evaluate",
+  "q": "Both か and カ come from 加. Which judgment fits the notes?",
+  "options": [
+   "カ is か made square",
+   "They are two separate simplifications: か is a cursive form of the whole kanji, カ is one part of it",
+   "か is one part of 加, and カ is its cursive whole form",
+   "か comes from 加 but カ comes from 阿"
+  ],
+  "answer": "B",
+  "evidence": "Hiragana ← cursive form of the whole kanji"
+ },
+ {
+  "sub": "m1-kanji-what",
+  "level": "Apply",
+  "q": "Combining 火 (fire) and 山 (mountain), which word do you get?",
+  "options": [
+   "人口 jinkō, population",
+   "日本 Nihon, Japan",
+   "火山 kazan, volcano",
+   "山火 kazan, mountain village"
+  ],
+  "answer": "C",
+  "evidence": "火 (fire) + 山 (mountain) = 火山 kazan, “volcano”"
+ },
+ {
+  "sub": "m1-kanji-what",
+  "level": "Evaluate",
+  "q": "A learner guesses the meaning of a new compound from its parts and treats the guess as certain. What does the notes' advice say?",
+  "options": [
+   "Guessing from parts works for many but not all compounds, so confirm in a dictionary",
+   "The parts always give the exact meaning",
+   "Guessing is useless and should be avoided",
+   "Confirm only compounds of three kanji"
+  ],
+  "answer": "A",
+  "evidence": "This works for many, but not all, compounds; always confirm in a dictionary."
+ },
+ {
+  "sub": "m1-kanji-what",
+  "level": "Understand",
+  "q": "What do the little sketches beside 日月山川木人口 represent?",
+  "options": [
+   "Exact historical forms of the characters",
+   "Simplified sketches of how basic kanji began as pictures, not historical forms",
+   "Proof that every kanji is a picture",
+   "Modern handwriting styles"
+  ],
+  "answer": "B",
+  "evidence": "Many basic kanji began as pictures. The sketches are simplified, not historical forms."
+ },
+ {
+  "sub": "m1-kanji-what",
+  "level": "Analyze",
+  "q": "Why is a block of kana with no spaces a problem that kanji help to solve?",
+  "options": [
+   "Kana have no sounds, so kanji must supply them",
+   "Kana cannot write long words",
+   "Kanji are shorter to say than kana",
+   "Japanese has many words that sound identical, and kana run together are hard to scan, so kanji give landmarks"
+  ],
+  "answer": "D",
+  "evidence": "Japanese has many words that sound identical"
+ },
+ {
+  "sub": "m1-kanji-what",
+  "level": "Remember",
+  "q": "With how many kanji does this module start?",
+  "options": [
+   "2,136",
+   "19",
+   "46",
+   "100"
+  ],
+  "answer": "B",
+  "evidence": "this module starts with 19."
+ },
+ {
+  "sub": "m1-kanji-readings",
+  "level": "Apply",
+  "q": "How is 大学生 read, and which kind of reading is used?",
+  "options": [
+   "ōgakusei, all kun-yomi",
+   "daigakusei, kun-yomi then on-yomi",
+   "ōkigakusei, kun-yomi",
+   "daigakusei, all on-yomi"
+  ],
+  "answer": "D",
+  "evidence": "大学生: three kanji, all on-yomi: dai-gaku-sei, “university student”."
+ },
+ {
+  "sub": "m1-kanji-readings",
+  "level": "Apply",
+  "q": "Why is 大 read ō in 大きい?",
+  "options": [
+   "Because it stands next to another kanji, so it takes the on-yomi",
+   "Because it has a hiragana ending, so it takes the kun-yomi",
+   "Because ō is the only reading of 大",
+   "Because き is on-yomi"
+  ],
+  "answer": "B",
+  "evidence": "大きい: 大 + hiragana ending き → kun-yomi ōkii, “big”."
+ },
+ {
+  "sub": "m1-kanji-readings",
+  "level": "Understand",
+  "q": "Why do many kanji have two or more readings?",
+  "options": [
+   "Each reading was invented for a different school year",
+   "Kanji change reading in every sentence",
+   "Japan already had spoken words for the same ideas when it borrowed kanji, and both pronunciations survived",
+   "The Chinese pronunciation replaced the native one"
+  ],
+  "answer": "C",
+  "evidence": "When Japan borrowed kanji, it already had spoken words for the same ideas."
+ },
+ {
+  "sub": "m1-kanji-readings",
+  "level": "Evaluate",
+  "q": "A learner sees 大 read ō in one word and dai in another and decides one of them must be a mistake. Which judgment is correct?",
+  "options": [
+   "Neither is a mistake; both readings are normal",
+   "The dai reading is a printing error",
+   "The ō reading is a printing error",
+   "Only a teacher may use ō"
+  ],
+  "answer": "A",
+  "evidence": "Check: the same 大 is ō alone and dai in a compound; both are normal."
+ },
+ {
+  "sub": "m1-kanji-readings",
+  "level": "Analyze",
+  "q": "Why does the notes' advice to learn readings inside whole words suit a character like 一人?",
+  "options": [
+   "Because on-yomi never appears in compounds",
+   "Special words such as hitori break the usual pattern, so isolated lists would mislead",
+   "Because every word has its own kanji",
+   "Because kun-yomi is always used in lists"
+  ],
+  "answer": "B",
+  "evidence": "Learn readings inside whole words, not as isolated lists."
+ },
+ {
+  "sub": "m1-kanji-starter",
+  "level": "Apply",
+  "q": "A calendar shows 金曜日. Which day is it and how is it read?",
+  "options": [
+   "Friday, kin'yōbi",
+   "Thursday, mokuyōbi",
+   "Saturday, doyōbi",
+   "Friday, kayōbi"
+  ],
+  "answer": "A",
+  "evidence": "金曜日 きんようび · kin'yōbi – Friday"
+ },
+ {
+  "sub": "m1-kanji-starter",
+  "level": "Apply",
+  "q": "A sign says 小学生. Whom does it name, and how is it read?",
+  "options": [
+   "A university student, daigakusei",
+   "A teacher, sensei",
+   "An elementary pupil, shōgakusei",
+   "An elementary pupil, chiisagakusei"
+  ],
+  "answer": "C",
+  "evidence": "小学生 しょうがくせい · shōgakusei – elementary pupil"
+ },
+ {
+  "sub": "m1-kanji-starter",
+  "level": "Analyze",
+  "q": "Using the stroke counts in the table, which pair of kanji has the same number of strokes?",
+  "options": [
+   "日 and 人",
+   "金 and 学",
+   "山 and 水",
+   "先 and 本"
+  ],
+  "answer": "B",
+  "evidence": "金 | 8 | キン・コン | かね"
+ },
+ {
+  "sub": "m1-kanji-starter",
+  "level": "Evaluate",
+  "q": "A friend plans to learn each starter kanji from a single reading card. Which advice fits the notes?",
+  "options": [
+   "Add as many readings per card as possible",
+   "Skip the words and learn readings only",
+   "Learn only the on-yomi",
+   "Learn each kanji with two words, not just a reading"
+  ],
+  "answer": "D",
+  "evidence": "Learn each with two words, not just a reading."
+ },
+ {
+  "sub": "m1-kanji-starter",
+  "level": "Create",
+  "q": "Following the pattern of the weekday names, which writes Wednesday?",
+  "options": [
+   "水曜日",
+   "水日曜",
+   "火曜日",
+   "木曜日"
+  ],
+  "answer": "A",
+  "evidence": "水曜日 すいようび · suiyōbi – Wednesday"
+ },
+ {
+  "sub": "m1-kanji-mixing",
+  "level": "Apply",
+  "q": "Which sentence says 'The teacher is Japanese'?",
+  "options": [
+   "私は日本人じゃありません。",
+   "先生は日本人です。",
+   "山は大きいです。",
+   "川は小さいです。"
+  ],
+  "answer": "B",
+  "evidence": "The teacher is Japanese."
+ },
+ {
+  "sub": "m1-kanji-mixing",
+  "level": "Apply",
+  "q": "Which sentence says 'I am not Japanese'?",
+  "options": [
+   "私は日本人です。",
+   "先生は日本人です。",
+   "私は日本人じゃありません。",
+   "山は大きいじゃありません。"
+  ],
+  "answer": "C",
+  "evidence": "Watashi wa Nihon-jin ja arimasen."
+ },
+ {
+  "sub": "m1-kanji-mixing",
+  "level": "Analyze",
+  "q": "In 山は大きいです, which parts do the grammatical work, according to the notes' division of labour?",
+  "options": [
+   "The kanji 山 and 大",
+   "Only the kanji 大",
+   "The furigana above 山",
+   "The hiragana は, きい and です"
+  ],
+  "answer": "D",
+  "evidence": "The kanji carry the word’s core meaning; hiragana tails and particles carry the grammar"
+ },
+ {
+  "sub": "m1-kanji-mixing",
+  "level": "Evaluate",
+  "q": "A learner wants to change an adjective's form and plans to swap the kanji. What is the better judgment?",
+  "options": [
+   "Change the hiragana tail; the kanji stays the same",
+   "Change the kanji and keep the tail",
+   "Change both the kanji and the tail",
+   "Add furigana instead"
+  ],
+  "answer": "A",
+  "evidence": "Check: the adjective changes by changing the hiragana tail, never the kanji."
+ },
+ {
+  "sub": "m1-kanji-mixing",
+  "level": "Create",
+  "q": "Which sentence correctly writes 'The mountain is big' with kanji and okurigana?",
+  "options": [
+   "山は大いです。",
+   "山は大です。",
+   "山は大きいです。",
+   "山は小さいです。"
+  ],
+  "answer": "C",
+  "evidence": "Yama wa ōkii desu."
+ },
+ {
+  "sub": "m1-greet-daily",
+  "level": "Apply",
+  "q": "You hang up late at night on a close friend and want the casual goodnight. Which do you say?",
+  "options": [
+   "おやすみなさい",
+   "おやすみ",
+   "こんばんは",
+   "さようなら"
+  ],
+  "answer": "B",
+  "evidence": "Casual: おやすみ."
+ },
+ {
+  "sub": "m1-greet-daily",
+  "level": "Apply",
+  "q": "You say goodbye to a classmate you will meet tomorrow. Which phrase fits?",
+  "options": [
+   "さようなら",
+   "おはよう",
+   "こんにちは",
+   "また あした"
+  ],
+  "answer": "D",
+  "evidence": "Used between classmates and colleagues who will meet the next day."
+ },
+ {
+  "sub": "m1-greet-daily",
+  "level": "Analyze",
+  "q": "Why would こんにちは sound odd to your mother when you see her at home at lunchtime?",
+  "options": [
+   "It is not normally said to family members at home",
+   "It is only used at night",
+   "It is only used for goodbyes",
+   "It is too polite for a stranger"
+  ],
+  "answer": "A",
+  "evidence": "Not normally said to family members at home."
+ },
+ {
+  "sub": "m1-greet-daily",
+  "level": "Evaluate",
+  "q": "A learner insists that こんにちは must stop exactly at noon and never be used at 11:55. How does the lesson judge this?",
+  "options": [
+   "Correct: noon is fixed",
+   "Wrong: こんにちは is used only at dusk",
+   "Too strict: the boundaries are approximate and flexible",
+   "Correct: it must be replaced by さようなら"
+  ],
+  "answer": "C",
+  "evidence": "the boundaries are approximate and flexible"
+ },
+ {
+  "sub": "m1-greet-daily",
+  "level": "Understand",
+  "q": "What do people say in everyday life instead of the final-sounding さようなら?",
+  "options": [
+   "おはよう ございます",
+   "じゃあ、また or また あした",
+   "いただきます",
+   "こんばんは"
+  ],
+  "answer": "B",
+  "evidence": "Everyday: じゃあ、また / また あした."
+ },
+ {
+  "sub": "m1-greet-home",
+  "level": "Apply",
+  "q": "Your housemate says いってきます as she leaves. What do you, staying at home, reply?",
+  "options": [
+   "ただいま",
+   "いってきます",
+   "いってらっしゃい",
+   "ごちそうさまでした"
+  ],
+  "answer": "C",
+  "evidence": "The reply from the person staying."
+ },
+ {
+  "sub": "m1-greet-home",
+  "level": "Apply",
+  "q": "You are leaving the office while your colleagues remain. Which exchange is right?",
+  "options": [
+   "You say いってきます and they reply いってらっしゃい",
+   "You say いってらっしゃい and they reply いってきます",
+   "You say ただいま and they reply おかえりなさい",
+   "You say おかえりなさい and they reply いってきます"
+  ],
+  "answer": "A",
+  "evidence": "Say both pairs to family, housemates and colleagues in the same office."
+ },
+ {
+  "sub": "m1-greet-home",
+  "level": "Understand",
+  "q": "What does いってきます communicate beyond 'I am leaving'?",
+  "options": [
+   "I have finished eating",
+   "I am home",
+   "Welcome back",
+   "I'm off, and I'll be back"
+  ],
+  "answer": "D",
+  "evidence": "I'm off (and I'll be back)"
+ },
+ {
+  "sub": "m1-greet-home",
+  "level": "Analyze",
+  "q": "A learner translates おかえりなさい word by word and cannot see why it is said. What does the lesson imply?",
+  "options": [
+   "The phrase has no meaning",
+   "These phrases are learned as units, not translated word by word",
+   "Each word should be explained separately",
+   "The phrase is only for guests"
+  ],
+  "answer": "B",
+  "evidence": "Their meanings are not translated word by word in English; learn them as units."
+ },
+ {
+  "sub": "m1-greet-home",
+  "level": "Create",
+  "q": "Which sequence fits a meal at home?",
+  "options": [
+   "ごちそうさまでした before the first bite, いただきます when finished",
+   "ただいま before the meal, おかえりなさい after",
+   "いただきます before the first bite, ごちそうさまでした when finished",
+   "いってきます before, いってらっしゃい after"
+  ],
+  "answer": "C",
+  "evidence": "Dinner is served: say いただきます。 before the first bite, and ごちそうさまでした。 when finished."
+ },
+ {
+  "sub": "m1-greet-meeting",
+  "level": "Apply",
+  "q": "A stranger picks up something you dropped. Which phrase can thank them for the trouble?",
+  "options": [
+   "はじめまして",
+   "すみません",
+   "どういたしまして",
+   "おげんきですか"
+  ],
+  "answer": "B",
+  "evidence": "You could also say すみません to thank them for the trouble."
+ },
+ {
+  "sub": "m1-greet-meeting",
+  "level": "Apply",
+  "q": "The staff hand you your coffee and say どうぞ. What can you answer?",
+  "options": [
+   "どうも, or a slight bow",
+   "はじめまして",
+   "ごめんなさい",
+   "どういたしまして"
+  ],
+  "answer": "A",
+  "evidence": "They reply: どうぞ。 (“Here you are.”) You answer どうも。 or bow slightly."
+ },
+ {
+  "sub": "m1-greet-meeting",
+  "level": "Understand",
+  "q": "What does どうぞ よろしく おねがいします convey?",
+  "options": [
+   "Excuse me, I need help",
+   "Thank you for the meal",
+   "See you tomorrow",
+   "Pleased to meet you; please look after me"
+  ],
+  "answer": "D",
+  "evidence": "Pleased to meet you; please look after me"
+ },
+ {
+  "sub": "m1-greet-meeting",
+  "level": "Analyze",
+  "q": "Which situation uses the third job of すみません?",
+  "options": [
+   "A colleague does you a favour and you thank them for the trouble",
+   "You call a waiter",
+   "You lightly bump a stranger",
+   "You meet someone for the first time"
+  ],
+  "answer": "A",
+  "evidence": "Getting attention, light apology, or gratitude for effort."
+ },
+ {
+  "sub": "m1-greet-meeting",
+  "level": "Evaluate",
+  "q": "You badly hurt a friend by mistake. Which phrase is more fitting, and why?",
+  "options": [
+   "ありがとうございます, because it is polite",
+   "どうぞ, because it offers something",
+   "ごめんなさい, because it is a heartfelt apology",
+   "はじめまして, because it starts a conversation"
+  ],
+  "answer": "C",
+  "evidence": "A heartfelt apology. Casual: ごめん."
+ },
+ {
+  "sub": "m1-greet-register",
+  "level": "Apply",
+  "q": "You greet an unknown person on the train at 8 a.m. Which phrase fits?",
+  "options": [
+   "おはよう",
+   "うん",
+   "ううん",
+   "おはようございます"
+  ],
+  "answer": "D",
+  "evidence": "Casual to family, close friends and younger people; polite to teachers, seniors, strangers."
+ },
+ {
+  "sub": "m1-greet-register",
+  "level": "Understand",
+  "q": "What does 'register' mean in this lesson?",
+  "options": [
+   "The time of day a greeting is used",
+   "The level of politeness of a phrase",
+   "The number of beats in a phrase",
+   "The script a phrase is written in"
+  ],
+  "answer": "B",
+  "evidence": "Register: the level of politeness of a phrase."
+ },
+ {
+  "sub": "m1-greet-register",
+  "level": "Analyze",
+  "q": "What pattern links おはよう → おはようございます and ありがとう → ありがとうございます?",
+  "options": [
+   "One added word is the whole difference between casual and polite",
+   "The kanji changes",
+   "The first word is replaced",
+   "The phrase is said twice"
+  ],
+  "answer": "A",
+  "evidence": "Check: the extra word is the whole difference, so the pattern repeats in おはよう → おはようございます."
+ },
+ {
+  "sub": "m1-greet-register",
+  "level": "Evaluate",
+  "q": "A learner decides to use full polite forms with everyone, even close friends, to be safe. How does the lesson judge this?",
+  "options": [
+   "Right: polite forms are always correct",
+   "Right: casual forms are rude",
+   "Not right: the rule is fit, not always-polite or always-casual",
+   "Wrong: only casual forms exist"
+  ],
+  "answer": "C",
+  "evidence": "The rule is fit, not always-polite or always-casual."
+ },
+ {
+  "sub": "m1-greet-register",
+  "level": "Create",
+  "q": "You write notes for greeting your teacher in the morning and your little sister at night. Which pair is right?",
+  "options": [
+   "おはよう and おやすみなさい",
+   "おはようございます and おやすみ",
+   "おはよう and おやすみ",
+   "おはようございます and おやすみなさい"
+  ],
+  "answer": "B",
+  "evidence": "Casual to family, close friends and younger people; polite to teachers, seniors, strangers."
+ }
+]

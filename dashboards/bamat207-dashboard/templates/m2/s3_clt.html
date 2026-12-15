@@ -1,0 +1,74 @@
+<h2 id="m2-clt">3. Central Limit Theorem</h2>
+<p>Why is the normal distribution everywhere? Because of one theorem: <b>the average (or sum) of many independent observations is approximately normal, almost regardless of the shape of the individual observations.</b> This is the bridge from probability (Modules 1–2) to statistics (Modules 3–5): every confidence interval and test in Module 3 rests on it. We build it in three steps.</p>
+
+<h3 id="m2-clt-mean">3.1 Sampling distribution of the sample mean <span class="tag">extra: needed to state the CLT</span></h3>
+<h4>Intuition</h4>
+<p>Measure the same quantity \(n\) times and average. The average is itself random (another sample would give a different one), but it should wobble <i>less</i> than a single measurement. How much less?</p>
+<div class="box def"><b class="t">Definition: random sample, sample mean, standard error</b>
+<p>A <b>random sample</b> \(X_1,\dots,X_n\) is a set of independent random variables with the same distribution (independent and identically distributed, "iid"), with mean \(\mu\) and variance \(\sigma^2\). The <b>sample mean</b> is \(\bar X=\dfrac1n\sum_{i=1}^nX_i\). Its <b>standard deviation</b>, called the <b>standard error</b>, is \(\sigma/\sqrt n\).</p></div>
+<div class="box why"><b class="t">Why \(E[\bar X]=\mu\) and \(\operatorname{Var}(\bar X)=\sigma^2/n\)</b>
+<p>By linearity (Module 1, 4.1): \(E[\bar X]=\frac1n\sum E[X_i]=\frac1n(n\mu)=\mu\). By independence, variances of the sum add, and the factor \(\frac1n\) comes out squared (Module 1, 4.3):
+\[\operatorname{Var}(\bar X)=\frac1{n^2}\sum_{i=1}^n\operatorname{Var}(X_i)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n.\]
+Averaging cancels some of the random ups and downs: the spread falls like \(1/\sqrt n\), so <b>to halve the error you need four times the data</b>.</p>
+<p>If the population itself is normal, \(\bar X\) is a sum of normals, so (closure property, 2.2) it is <b>exactly</b> \(N(\mu,\sigma^2/n)\). The CLT says this is nearly true even when the population is not normal.</p></div>
+<div class="box ex"><b class="t">Worked example</b>
+<p>Strengths are \(N(500,20^2)\). The mean of \(n=4\) parts has \(E[\bar X]=500\) and standard error \(20/\sqrt4=10\). Then
+\(P(\bar X>520)=P\big(Z>\tfrac{520-500}{10}\big)=P(Z>2)=0.0228,\)
+whereas a single part exceeds 520 with probability \(P(Z>1)=0.1587\). <b>Check:</b> the average is far less likely to land that far from \(\mu\) than one part is.</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"The standard deviation of the mean is \(\sigma/n\)"</i>: it is \(\sigma/\sqrt n\). Also, averaging reduces <b>random</b> spread; it does nothing about a systematic bias (a mis-calibrated gauge gives the same wrong average however many times you measure).</p></div>
+<p class="fwd">If the population is not normal, what shape does \(\bar X\) have? The CLT answers.</p>
+
+<h3 id="m2-clt-clt">3.2 The theorem and its use</h3>
+<div class="box def"><b class="t">Central Limit Theorem</b>
+<p>Let \(X_1,\dots,X_n\) be iid with mean \(\mu\) and <b>finite</b> variance \(\sigma^2\). Then for large \(n\),
+\[\bar X\ \approx\ N\Big(\mu,\ \frac{\sigma^2}n\Big)\qquad\text{equivalently}\qquad Z_n=\frac{\bar X-\mu}{\sigma/\sqrt n}\ \approx\ N(0,1),\]
+and for the sum, \(S_n=X_1+\cdots+X_n\approx N(n\mu,\ n\sigma^2)\). Precisely, \(P(Z_n\le z)\to\Phi(z)\) as \(n\to\infty\) for every \(z\), whatever the shape of the original distribution.</p></div>
+<div class="box why"><b class="t">Why we trust it, and what we do not prove</b>
+<p>The full proof uses moment generating or characteristic functions and is beyond this syllabus. What <b>is</b> visible is the mechanism: the mean and variance of \(\bar X\) are already fixed by 3.1; the CLT adds that the <i>shape</i> converges. For a skewed population the skewness of \(\bar X\) shrinks like \(1/\sqrt n\): for the exponential population it is exactly \(2/\sqrt n\) (2.00, 1.41, 0.89, 0.37 for \(n=1,2,5,30\)), which is why Figure 3.1 loses its lean as \(n\) grows.</p></div>
+<figure id="fig-cltexp">{% include 'm2/fig/clt_exp.svg' %}
+<figcaption><b>Figure 3.1.</b> The population is exponential with mean 1, heavily skewed. The coloured curves are the exact distributions of the sample mean for \(n=1,2,5,30\) (each is a Gamma, from 2.4); the thin black curve is the CLT's normal \(N(1,1/n)\). At \(n=30\) the two almost coincide, and the curve is far narrower than at \(n=1\).</figcaption></figure>
+<h4>How large must \(n\) be?</h4>
+<p>A common guide is \(n\ge30\). If the population is symmetric (uniform, a die) far fewer observations suffice; if it is very skewed, more. The condition is on the size of <b>each sample</b>, not on how many samples you take.</p>
+<div class="box ex"><b class="t">Worked example 1: bulb lifetimes</b>
+<p>Bulb life is exponential with mean 1000 h, so \(\sigma=1000\) h. For a sample of \(n=36\) bulbs, \(\bar X\approx N\big(1000,\ (1000/6)^2\big)\), standard error 166.7. Then
+\[P(\bar X>1100)\approx P\Big(Z>\frac{100}{166.7}\Big)=P(Z>0.6)=0.2743.\]
+<b>Check against the exact answer:</b> the exact distribution of \(\bar X\) is Gamma(36, rate \(36/1000\)), which gives 0.2623. The CLT is close but about 0.012 too high, because at \(n=36\) the skewness (\(2/6=0.33\)) is not yet fully gone. More data shrinks the gap.</p></div>
+<div class="box ex"><b class="t">Worked example 2: sum of dice</b>
+<p>Roll a fair die 40 times; \(S\) = total. One die has \(\mu=3.5\), \(\sigma^2=35/12\). So \(S\approx N(140,\ 40\cdot35/12=116.67)\), \(\sigma_S=10.80\). Find \(P(S>150)\): since \(S\) is an integer, \(S>150\) means \(S\ge151\), i.e. the continuous cut at 150.5 (see the continuity correction in 3.3):
+\[P(S>150)\approx P\Big(Z>\frac{150.5-140}{10.80}\Big)=P(Z>0.972)=0.1655.\]
+<b>Check:</b> convolving 40 exact dice distributions gives 0.1661, agreeing to three decimals.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p><i>"The CLT says large samples are normally distributed."</i> No: the <b>sample mean</b> (or sum) becomes approximately normal; the data themselves keep their original shape, however many you collect. <i>"The CLT always works."</i> It needs finite variance: for very heavy-tailed laws (such as the Cauchy) the average does not settle down at all. And it is an approximation whose quality depends on both \(n\) and the original shape.</p></div>
+<p class="fwd">A binomial count is a sum of Bernoulli trials, and a Poisson count with large \(\lambda\) is a sum of many small counts. Both therefore become normal.</p>
+
+<h3 id="m2-clt-approx">3.3 Normal approximation to the binomial and Poisson (with continuity correction)</h3>
+<div class="box def"><b class="t">Rule</b>
+<p>If \(X\sim\)Binomial(\(n,p\)) with \(np\ge5\) and \(n(1-p)\ge5\) (some texts require 10), then \(X\approx N(np,\ np(1-p))\). If \(X\sim\)Poisson(\(\lambda\)) with \(\lambda\) large (say \(\ge20\)), then \(X\approx N(\lambda,\lambda)\).</p>
+<p><b>Continuity correction.</b> A discrete integer value \(k\) occupies the interval \([k-\tfrac12,\ k+\tfrac12]\) on the real line. Therefore
+\[P(X\le k)\approx\Phi\Big(\tfrac{k+0.5-\mu}\sigma\Big),\quad P(X\ge k)\approx1-\Phi\Big(\tfrac{k-0.5-\mu}\sigma\Big),\quad P(X=k)\approx\Phi\Big(\tfrac{k+0.5-\mu}\sigma\Big)-\Phi\Big(\tfrac{k-0.5-\mu}\sigma\Big).\]</p></div>
+<div class="box why"><b class="t">Why the half-unit shift</b>
+<p>A histogram of a PMF draws the bar for \(k\) from \(k-\tfrac12\) to \(k+\tfrac12\) with height \(p(k)\), so its area is \(p(k)\). The normal curve approximates these <b>areas</b>. To include all of the bar for \(k=12\) in \(P(X\le12)\) you must integrate the curve up to 12.5; stopping at 12 cuts that bar in half (Figure 3.2).</p></div>
+<figure id="fig-cltcc">{% include 'm2/fig/clt_cc.svg' %}
+<figcaption><b>Figure 3.2.</b> Binomial(20, 0.5) with its normal curve \(N(10,5)\). The event \(X\le12\) is the area of the orange bars up to and including bar 12, which ends at 12.5, so the normal area is taken up to 12.5.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example 1: the correction matters</b>
+<p>\(X\sim\)Binomial(20, 0.5): \(\mu=10\), \(\sigma^2=5\), \(\sigma=2.236\). Find \(P(X\le12)\).</p>
+<p>With correction: \(z=\dfrac{12.5-10}{2.236}=1.118\), \(\Phi=0.8682\).<br>Without: \(z=\dfrac{12-10}{2.236}=0.894\), \(\Phi=0.8145\).<br>Exact (binomial sum): \(0.8684\).</p>
+<p>The corrected answer is correct to three decimals; the uncorrected one is off by 5 percentage points.</p></div>
+<div class="box ex"><b class="t">Worked example 2: a range, and a single value</b>
+<p>\(X\sim\)Binomial(100, 0.3): \(\mu=30\), \(\sigma^2=21\), \(\sigma=4.583\). 
+\(P(25\le X\le35)\approx\Phi\big(\tfrac{35.5-30}{4.583}\big)-\Phi\big(\tfrac{24.5-30}{4.583}\big)=\Phi(1.20)-\Phi(-1.20)=0.7699\) (exact 0.7704).
+\(P(X=30)\approx\Phi(0.109)-\Phi(-0.109)=0.0869\) (exact 0.0868).</p>
+<p><b>Poisson:</b> calls in an hour are Poisson(25); \(P(X\ge30)\approx1-\Phi\big(\tfrac{29.5-25}{5}\big)=1-\Phi(0.9)=0.1841\) (exact 0.1821).</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p><i>Forgetting the correction</i>, or applying it to a variable that is already continuous. <i>Using the approximation when \(np\) is small</i>: Binomial(100, 0.01) has \(np=1\) and is skewed; use the Poisson approximation of 1.5 instead. The rule of thumb is: small \(np\) with large \(n\) \(\to\) Poisson; both \(np\) and \(n(1-p)\) large \(\to\) normal.</p></div>
+
+<h4>Section 3 summary</h4>
+<div class="scroll"><table class="t"><tr><th>Statement</th><th>Formula</th><th>Needs</th></tr>
+<tr><td>Mean of sample mean</td><td>\(E[\bar X]=\mu\)</td><td>iid</td></tr>
+<tr><td>Standard error</td><td>\(\sigma/\sqrt n\)</td><td>independence</td></tr>
+<tr><td>Exact, normal population</td><td>\(\bar X\sim N(\mu,\sigma^2/n)\)</td><td>normal data</td></tr>
+<tr><td>CLT for the mean</td><td>\(\bar X\approx N(\mu,\sigma^2/n)\)</td><td>finite \(\sigma^2\), \(n\) large (about 30)</td></tr>
+<tr><td>CLT for the sum</td><td>\(S_n\approx N(n\mu,n\sigma^2)\)</td><td>same</td></tr>
+<tr><td>Binomial \(\to\) normal</td><td>\(N(np,np(1-p))\), cut at \(k\pm\tfrac12\)</td><td>\(np\), \(n(1-p)\ge5\)</td></tr>
+<tr><td>Poisson \(\to\) normal</td><td>\(N(\lambda,\lambda)\), cut at \(k\pm\tfrac12\)</td><td>\(\lambda\) large</td></tr></table></div>

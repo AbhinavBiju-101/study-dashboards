@@ -1,0 +1,158 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m2-family') %}
+
+{% call mac.sub('m2-family-uchi') %}
+<p>English says “my father” and “your father” with the same word. Japanese uses <b>different words</b>, depending on whose family you mean. This is the first place where the culture shows up in the grammar.</p>
+{% call mac.box('def') %}
+<p><b>うち (内) / そと (外)</b>, “inside / outside”. Your own family is <i>inside</i> your circle, so when you talk about it to outsiders you use the plain, humble words (ちち, はは). Someone else’s family is <i>outside</i>, so you use the respectful words (おとうさん, おかあさん) to honour them.</p>
+{% endcall %}
+{% call mac.fig('Two circles: your own family (humble words) and the other person’s family (respectful words).') %}
+<svg viewBox="0 0 720 280" role="img" aria-label="Own family uses humble words, other person's family uses respectful words">
+  <g class="jpt" text-anchor="middle">
+    <ellipse cx="175" cy="140" rx="150" ry="115" fill="#fff3d9" stroke="#c28a10" stroke-width="3"/>
+    <text x="175" y="52" font-size="15">My family (うち)</text>
+    <text x="175" y="72" font-size="11" fill="#6b645a" font-family="sans-serif">humble words, spoken to outsiders</text>
+    <text x="175" y="120" font-size="26">ちち</text><text x="175" y="138" font-size="11" fill="#6b645a" font-family="sans-serif">chichi · my father</text>
+    <text x="175" y="185" font-size="26">はは</text><text x="175" y="203" font-size="11" fill="#6b645a" font-family="sans-serif">haha · my mother</text>
+    <ellipse cx="545" cy="140" rx="150" ry="115" fill="#e8eefb" stroke="#4a6fc4" stroke-width="3"/>
+    <text x="545" y="52" font-size="15">Someone else’s family (そと)</text>
+    <text x="545" y="72" font-size="11" fill="#6b645a" font-family="sans-serif">respectful words (さん / お…さん)</text>
+    <text x="545" y="120" font-size="26">おとうさん</text><text x="545" y="138" font-size="11" fill="#6b645a" font-family="sans-serif">otōsan · your father</text>
+    <text x="545" y="185" font-size="26">おかあさん</text><text x="545" y="203" font-size="11" fill="#6b645a" font-family="sans-serif">okāsan · your mother</text>
+    
+  </g>
+  <g stroke="#2b3a67" stroke-width="2" fill="none"><path d="M335 140 h50"/><polygon points="385,134 397,140 385,146" fill="#2b3a67"/></g>
+</svg>
+{% endcall %}
+{% call mac.box('why') %}
+<p>Lowering your own side and raising the other side is the same politeness idea behind the bow and the modest reply to a compliment (Module 1, 9). The choice is about <b>whose family</b>, not about age.</p>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Same person, three situations.</b> The father is the same man in all three.</p>
+<ol>
+<li>Telling your teacher about him: <span class="jp say" data-say="ちちは せんせいです。">ちちは せんせいです。</span> (humble)</li>
+<li>Asking a friend about hers: <span class="jp say" data-say="おとうさんは おげんきですか。">おとうさんは おげんきですか。</span> (respectful)</li>
+<li>Calling to him at home: <span class="jp say" data-say="おとうさん！">おとうさん！</span> (address; the respectful word is used)</li>
+</ol>
+<p>Check: speaking <i>about</i> your own family uses the humble word; addressing family at home uses the respectful one.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“おとうさん is the proper word, so I should use it for my own father when I talk to others.”</b> To outsiders it sounds like you are praising your own father. Use ちち, and keep おとうさん for the other person’s father and for calling to your own at home.</p>
+{% endcall %}
+<p class="next">Next: the family vocabulary in both sets (3.2).</p>
+{% endcall %}
+
+{% call mac.sub('m2-family-words') %}
+<p>Here is the whole set side by side. Learn the left column for describing your own family and the right column for asking about someone else’s.</p>
+{% call mac.box('def') %}
+<p>The respectful set mostly follows two rules: add <b>お…さん</b> (おとうさん), or add <b>ご</b> in front (ごかぞく, ごりょうしん). Younger siblings and children take さん without お (おとうとさん, むすこさん).</p>
+{% endcall %}
+{% call mac.fig('A family tree from the speaker’s point of view; own-family words above, respectful words below each box.') %}
+<svg viewBox="0 0 720 330" role="img" aria-label="Family tree with own-family and respectful words">
+  <g class="jpt" text-anchor="middle" font-size="17">
+    <rect x="130" y="15" width="130" height="58" rx="8" fill="#fff3d9" stroke="#c28a10"/><text x="195" y="40">そふ</text><text x="195" y="62" font-size="12" fill="#2e4a8a">おじいさん</text>
+    <rect x="460" y="15" width="130" height="58" rx="8" fill="#fff3d9" stroke="#c28a10"/><text x="525" y="40">そぼ</text><text x="525" y="62" font-size="12" fill="#2e4a8a">おばあさん</text>
+    <path d="M260 44 H460" stroke="#6b645a" stroke-width="2"/><path d="M360 44 V105" stroke="#6b645a" stroke-width="2"/>
+    <rect x="150" y="105" width="130" height="58" rx="8" fill="#fff3d9" stroke="#c28a10"/><text x="215" y="130">ちち</text><text x="215" y="152" font-size="12" fill="#2e4a8a">おとうさん</text>
+    <rect x="440" y="105" width="130" height="58" rx="8" fill="#fff3d9" stroke="#c28a10"/><text x="505" y="130">はは</text><text x="505" y="152" font-size="12" fill="#2e4a8a">おかあさん</text>
+    <path d="M280 134 H440" stroke="#6b645a" stroke-width="2"/><path d="M360 134 V200" stroke="#6b645a" stroke-width="2"/>
+    <path d="M90 200 H650" stroke="#6b645a" stroke-width="2"/>
+    <rect x="25" y="205" width="130" height="58" rx="8" fill="#fff3d9" stroke="#c28a10"/><text x="90" y="230">あに</text><text x="90" y="252" font-size="12" fill="#2e4a8a">おにいさん</text>
+    <rect x="165" y="205" width="130" height="58" rx="8" fill="#fff3d9" stroke="#c28a10"/><text x="230" y="230">あね</text><text x="230" y="252" font-size="12" fill="#2e4a8a">おねえさん</text>
+    <rect x="295" y="205" width="130" height="58" rx="8" fill="#ffe9a8" stroke="#c28a10" stroke-width="3"/><text x="360" y="236">わたし</text>
+    <rect x="435" y="205" width="130" height="58" rx="8" fill="#fff3d9" stroke="#c28a10"/><text x="500" y="230">おとうと</text><text x="500" y="252" font-size="12" fill="#2e4a8a">おとうとさん</text>
+    <rect x="575" y="205" width="130" height="58" rx="8" fill="#fff3d9" stroke="#c28a10"/><text x="640" y="230">いもうと</text><text x="640" y="252" font-size="12" fill="#2e4a8a">いもうとさん</text>
+    <text x="360" y="300" font-size="12" fill="#6b645a" font-family="sans-serif">black = say about your own family · blue = say about someone else’s family</text>
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Meaning</th><th>Own family (humble)</th><th>Romaji</th><th>Other’s family (respectful)</th><th>Romaji</th></tr>
+{% for f in c2.family %}<tr><td>{{ f.en }}</td><td class="k"><span class="say" data-say="{{ f.own }}">{{ f.own }}</span></td><td>{{ f.own_r }}</td><td class="k"><span class="say" data-say="{{ f.other }}">{{ f.other }}</span></td><td>{{ f.other_r }}</td></tr>{% endfor %}
+</table></div>
+<h4>Addressing your own family at home</h4>
+<p>At home you call your family members by the respectful word. These are the words you speak <i>to</i> them:</p>
+{{ mac.words(c2.address_home) }}
+{% call mac.box('ex') %}
+<p><b>Choose the right word.</b> (a) Tell a new classmate that your older sister is a nurse. (b) Ask the classmate how their older sister is. (c) Call to your sister in the kitchen.</p>
+<ol><li>(a) your own sister, to an outsider: あね.</li><li>(b) their sister: おねえさん.</li><li>(c) addressing her directly: おねえさん.</li></ol>
+<p>Check: only (a) uses the humble word, because it is the only one that describes your own family to someone else.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“おとうと and いもうと are just ‘brother’ and ‘sister’.”</b> Japanese says the age relation too: あに/あね are older, おとうと/いもうと are younger. There is no everyday word that means “my brother” without it, except きょうだい (siblings).</p>
+<p><b>“いとこ and こども take the same sets of words.”</b> いとこ (cousin) has just one form. こども is “my child”; someone else’s child is おこさん.</p>
+{% endcall %}
+<p class="next">Next: counting people and talking about your family (3.3).</p>
+{% endcall %}
+
+{% call mac.sub('m2-family-count') %}
+<p>To say how many people are in your family you need the counter for people. It looks irregular at first, but only <b>two numbers and two reading choices</b> are truly odd.</p>
+{% call mac.box('def') %}
+<p><b>〜にん (人)</b> is the people counter, added to the number: さんにん “three people”. The words for <b>one</b> and <b>two</b> are special: <b>ひとり</b> and <b>ふたり</b>. Four is <b>よにん</b> (not しにん), and seven is <b>ななにん</b> (しちにん also exists). To ask “how many people?”, say <b>なんにん</b>.</p>
+{% endcall %}
+{% call mac.fig('The people counter from 1 to 10. Orange cards are the special readings.') %}
+<svg viewBox="0 0 720 200" role="img" aria-label="People counter one to ten">
+  <g class="jpt" text-anchor="middle">
+    {% for p in c2.people %}
+    {% set x = 20 + (loop.index0 % 5) * 138 %}{% set y = 15 + (loop.index0 // 5) * 92 %}
+    {% set sp = p.n in [1,2,4,7] %}
+    <rect x="{{ x }}" y="{{ y }}" width="128" height="80" rx="8" fill="{{ '#ffe3b8' if sp else '#e7f4ea' }}" stroke="{{ '#c28a10' if sp else '#3f8f55' }}" stroke-width="2"/>
+    <text x="{{ x + 64 }}" y="{{ y + 26 }}" font-size="14" fill="#6b645a" font-family="sans-serif">{{ p.n }} · {{ p.kanji }}</text>
+    <text x="{{ x + 64 }}" y="{{ y + 52 }}" font-size="20">{{ p.kana }}</text>
+    <text x="{{ x + 64 }}" y="{{ y + 70 }}" font-size="11" fill="#6b645a" font-family="sans-serif">{{ p.romaji }}{% if p.alt %} / {{ p.alt_romaji }}{% endif %}</text>
+    {% endfor %}
+  </g>
+</svg>
+{% endcall %}
+{{ mac.sentences(c2.family_sentences) }}
+<h4>Model conversation</h4>
+{{ mac.dialogue(c2.family_dialogue) }}
+{% call mac.box('ex') %}
+<p><b>Describe a family of five.</b> Your father, mother, older brother, younger sister and you.</p>
+<ol>
+<li>Size: five people is <i>ご</i> + <i>にん</i> = ごにん. かぞくは ごにんです。</li>
+<li>List with と: ちちと ははと あにと いもうとと わたしです。</li>
+<li>One fact each: ちちは せんせいです。あには だいがくせいです。</li>
+</ol>
+<p>Check: the numerals ご (5) from Module 1 plug straight into 〜にん; only 1, 2 and 4 are irregular.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Four people is しにん.”</b> しにん also means “a dead person”, so it is avoided; say <b>よにん</b>. Likewise ひとにん and ふたにん are not words; the readings are ひとり and ふたり.</p>
+<p><b>“ごかぞく is how I say my family.”</b> ご is the respectful prefix. About your own family say かぞく; about theirs say ごかぞく.</p>
+{% endcall %}
+<p class="next">Next: family and body kanji (3.4).</p>
+{% endcall %}
+
+{% call mac.sub('m2-family-kanji') %}
+<p><span class="tag extra">extra</span> These twelve kanji are among the first a Japanese child learns, and you now know every spoken word they stand for. Reading the written form makes the vocabulary stick.</p>
+{% call mac.box('def') %}
+<p>Each kanji has an <b>on-yomi</b> (Chinese-derived reading, used in compounds) and a <b>kun-yomi</b> (native reading, used alone). Here the kun-yomi is the one you already know as the family or body word. Stroke counts are given from the standard stroke tables; follow your teacher’s stroke order.</p>
+{% endcall %}
+{% call mac.fig('Stroke counts for the twelve kanji (bar length = number of strokes).') %}
+<svg viewBox="0 0 720 {{ 30 + c2.kanji2|length * 24 }}" role="img" aria-label="Kanji stroke counts">
+  <g class="jpt" font-size="16">
+  {% for k in c2.kanji2 %}
+    <text x="40" y="{{ 28 + loop.index0 * 24 }}" text-anchor="middle">{{ k.k }}</text>
+    <rect x="70" y="{{ 14 + loop.index0 * 24 }}" width="{{ k.strokes * 40 }}" height="14" rx="3" fill="#4a6fc4" opacity=".75"/>
+    <text x="{{ 78 + k.strokes * 40 }}" y="{{ 27 + loop.index0 * 24 }}" font-size="12" font-family="sans-serif" fill="#2a2622">{{ k.strokes }} · {{ k.kun }} · {{ k.en }}</text>
+  {% endfor %}
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Kanji</th><th>Strokes</th><th>On-yomi</th><th>Kun-yomi</th><th>Meaning</th><th>Words</th></tr>
+{% for k in c2.kanji2 %}<tr><td class="k" style="font-size:1.6rem"><span class="say" data-say="{{ k.kun.split('・')[0] }}">{{ k.k }}</span></td><td>{{ k.strokes }}</td><td>{{ k.on }}</td><td>{{ k.kun }}</td><td>{{ k.en }}</td><td>{% for w in k.words %}<span class="say jp" data-say="{{ w.kana }}">{{ w.w }}</span> ({{ w.kana }}, {{ w.en }}){% if not loop.last %}; {% endif %}{% endfor %}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Read 家族.</b></p>
+<ol><li>家 (house) plus 族 (clan). You do not need to know 族 yet; the word is introduced as one unit.</li><li>Here 家 takes its on-yomi <i>か</i>: かぞく. Alone, 家 is read いえ.</li><li>家族 = かぞく “family”. 父母 would be read ふぼ “parents”.</li></ol>
+<p>Check: compounds usually use the on-yomi, single kanji the kun-yomi.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“兄 and 姉 are the same word.”</b> Both look similar but 兄 (older brother) is built on 口 and 儿 while 姉 has the 女 “woman” radical on the left. The radical tells you the gender.</p>
+<p><b>“お父さん is written the same as 父.”</b> The お and さん are kana; 父 alone is the humble ちち. Add お…さん for the respectful word.</p>
+{% endcall %}
+<p class="next">Next: the home (topic 4).</p>
+{% endcall %}
+
+{% endcall %}

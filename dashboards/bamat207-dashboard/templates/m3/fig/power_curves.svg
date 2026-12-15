@@ -1,0 +1,48 @@
+<svg class="fig" viewBox="0 0 640 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Power as a function of the true mean for n=25 and n=64" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="power_curves-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="power_curves-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="640" height="290" fill="#fbf8f1"/>
+<line x1="60.00" y1="220.00" x2="580.00" y2="220.00" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="60.00" y1="173.43" x2="580.00" y2="173.43" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="60.00" y1="126.86" x2="580.00" y2="126.86" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="60.00" y1="80.29" x2="580.00" y2="80.29" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="60.00" y1="33.73" x2="580.00" y2="33.73" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="60.00" y1="220.00" x2="586.00" y2="220.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#power_curves-ar)"/>
+<line x1="60.00" y1="220.00" x2="60.00" y2="24.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#power_curves-ar)"/>
+<line x1="60.00" y1="220.00" x2="60.00" y2="224.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="60.00" y="237.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">100</text>
+<line x1="164.00" y1="220.00" x2="164.00" y2="224.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="164.00" y="237.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">102</text>
+<line x1="268.00" y1="220.00" x2="268.00" y2="224.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="268.00" y="237.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">104</text>
+<line x1="372.00" y1="220.00" x2="372.00" y2="224.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="372.00" y="237.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">106</text>
+<line x1="476.00" y1="220.00" x2="476.00" y2="224.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="476.00" y="237.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">108</text>
+<line x1="580.00" y1="220.00" x2="580.00" y2="224.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="580.00" y="237.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">110</text>
+<line x1="56.00" y1="220.00" x2="60.00" y2="220.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="224.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">0</text>
+<line x1="56.00" y1="173.43" x2="60.00" y2="173.43" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="177.43" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">0.25</text>
+<line x1="56.00" y1="126.86" x2="60.00" y2="126.86" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="130.86" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">0.5</text>
+<line x1="56.00" y1="80.29" x2="60.00" y2="80.29" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="84.29" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">0.75</text>
+<line x1="56.00" y1="33.73" x2="60.00" y2="33.73" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="37.73" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">1</text>
+<text x="320.00" y="254.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal" font-style="italic">true mean μ</text>
+<text x="22.00" y="125.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal" font-style="italic" transform="rotate(-90 22.00 125.00)">power</text>
+<polyline points="60.00,210.69 65.25,209.67 70.51,208.58 75.76,207.39 81.01,206.12 86.26,204.74 91.52,203.27 96.77,201.69 102.02,200.01 107.27,198.21 112.53,196.31 117.78,194.29 123.03,192.16 128.28,189.92 133.54,187.56 138.79,185.08 144.04,182.49 149.29,179.79 154.55,176.98 159.80,174.07 165.05,171.05 170.30,167.93 175.56,164.72 180.81,161.42 186.06,158.04 191.31,154.59 196.57,151.07 201.82,147.49 207.07,143.86 212.32,140.18 217.58,136.47 222.83,132.74 228.08,128.99 233.33,125.24 238.59,121.49 243.84,117.76 249.09,114.05 254.34,110.37 259.60,106.73 264.85,103.14 270.10,99.61 275.35,96.15 280.61,92.76 285.86,89.45 291.11,86.23 296.36,83.10 301.62,80.06 306.87,77.13 312.12,74.31 317.37,71.59 322.63,68.99 327.88,66.50 333.13,64.12 338.38,61.86 343.64,59.72 348.89,57.68 354.14,55.77 359.39,53.96 364.65,52.26 369.90,50.67 375.15,49.18 380.40,47.79 385.66,46.50 390.91,45.30 396.16,44.19 401.41,43.17 406.67,42.23 411.92,41.37 417.17,40.57 422.42,39.85 427.68,39.19 432.93,38.59 438.18,38.05 443.43,37.56 448.69,37.11 453.94,36.72 459.19,36.36 464.44,36.04 469.70,35.75 474.95,35.50 480.20,35.27 485.45,35.07 490.71,34.89 495.96,34.74 501.21,34.60 506.46,34.48 511.72,34.37 516.97,34.28 522.22,34.20 527.47,34.13 532.73,34.07 537.98,34.02 543.23,33.98 548.48,33.94 553.74,33.90 558.99,33.88 564.24,33.85 569.49,33.83 574.75,33.81 580.00,33.80" fill="none" fill-opacity="1" stroke="#7a3e9d" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="60.00,210.69 65.25,209.03 70.51,207.15 75.76,205.02 81.01,202.65 86.26,200.01 91.52,197.08 96.77,193.88 102.02,190.37 107.27,186.58 112.53,182.49 117.78,178.12 123.03,173.47 128.28,168.56 133.54,163.41 138.79,158.04 144.04,152.49 149.29,146.77 154.55,140.92 159.80,134.98 165.05,128.99 170.30,122.99 175.56,117.01 180.81,111.10 186.06,105.29 191.31,99.61 196.57,94.10 201.82,88.80 207.07,83.71 212.32,78.88 217.58,74.31 222.83,70.02 228.08,66.02 233.33,62.31 238.59,58.89 243.84,55.77 249.09,52.93 254.34,50.36 259.60,48.06 264.85,46.01 270.10,44.19 275.35,42.60 280.61,41.20 285.86,39.99 291.11,38.95 296.36,38.05 301.62,37.29 306.87,36.64 312.12,36.10 317.37,35.65 322.63,35.27 327.88,34.96 333.13,34.71 338.38,34.50 343.64,34.34 348.89,34.20 354.14,34.10 359.39,34.01 364.65,33.94 369.90,33.89 375.15,33.85 380.40,33.82 385.66,33.80 390.91,33.78 396.16,33.76 401.41,33.75 406.67,33.75 411.92,33.74 417.17,33.74 422.42,33.73 427.68,33.73 432.93,33.73 438.18,33.73 443.43,33.73 448.69,33.73 453.94,33.73 459.19,33.73 464.44,33.73 469.70,33.73 474.95,33.73 480.20,33.73 485.45,33.73 490.71,33.73 495.96,33.73 501.21,33.73 506.46,33.73 511.72,33.73 516.97,33.73 522.22,33.73 527.47,33.73 532.73,33.73 537.98,33.73 543.23,33.73 548.48,33.73 553.74,33.73 558.99,33.73 564.24,33.73 569.49,33.73 574.75,33.73 580.00,33.73" fill="none" fill-opacity="1" stroke="#2e7d4f" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="60.00" y1="210.69" x2="580.00" y2="210.69" stroke="#c2410c" stroke-width="1.3" stroke-opacity="1" stroke-dasharray="4 3"/>
+<text x="574.80" y="204.69" font-size="11.5" text-anchor="end" fill="#c2410c" font-weight="normal">α = 0.05</text>
+<circle cx="268.00" cy="101.01" r="4.5" fill="#7a3e9d" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.2"/>
+<text x="276.00" y="119.01" font-size="12" text-anchor="start" fill="#7a3e9d" font-weight="bold">0.639</text>
+<circle cx="268.00" cy="44.90" r="4.5" fill="#2e7d4f" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.2"/>
+<text x="260.00" y="36.90" font-size="12" text-anchor="end" fill="#2e7d4f" font-weight="bold">0.940</text>
+<line x1="390.00" y1="58.00" x2="412.00" y2="58.00" stroke="#7a3e9d" stroke-width="3" stroke-opacity="1"/>
+<text x="418.00" y="62.00" font-size="12.5" text-anchor="start" fill="#1d2433" font-weight="normal">n = 25</text>
+<line x1="390.00" y1="78.00" x2="412.00" y2="78.00" stroke="#2e7d4f" stroke-width="3" stroke-opacity="1"/>
+<text x="418.00" y="82.00" font-size="12.5" text-anchor="start" fill="#1d2433" font-weight="normal">n = 64</text>
+<text x="320.00" y="276.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">At μ = 100 (H0 true) the curve equals α. Power climbs with the size of the true effect and with n.</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg viewBox="0 0 720 330" role="img" aria-label="Band diagrams of a metal, a semiconductor and an insulator">
+<defs><marker id="b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<line x1="30" y1="50" x2="30" y2="270" stroke="#333" stroke-width="2"/><text x="20" y="165" transform="rotate(-90 20,165)" text-anchor="middle" font-size="13">electron energy</text>
+<text x="130" y="30" text-anchor="middle" font-size="14" font-weight="700">Metal</text>
+<rect x="50" y="60" width="170" height="210" fill="#fff" stroke="#555"/><rect x="50" y="112" width="170" height="158" fill="#cfd8e8" stroke="#555"/><text x="135" y="90" text-anchor="middle" font-size="12" fill="#777">empty states</text>
+<rect x="50" y="60" width="170" height="52" fill="#fff" opacity=".0"/>
+<line x1="50" y1="112" x2="220" y2="112" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="6 4"/><text x="226" y="116" font-size="12" fill="#b3261e">E_F</text>
+<text x="135" y="205" text-anchor="middle" font-size="12">bands overlap or</text><text x="135" y="220" text-anchor="middle" font-size="12">are half filled</text><text x="135" y="296" text-anchor="middle" font-size="12">no gap: free e⁻ at E_F</text>
+<g transform="translate(250,0)"><text x="130" y="30" text-anchor="middle" font-size="14" font-weight="700">Semiconductor</text>
+<rect x="50" y="60" width="170" height="40" fill="#fff" stroke="#555"/><text x="135" y="85" text-anchor="middle" font-size="12">conduction band</text>
+<rect x="50" y="205" width="170" height="65" fill="#cfd8e8" stroke="#555"/><text x="135" y="245" text-anchor="middle" font-size="12">valence band (full)</text>
+<line x1="235" y1="102" x2="235" y2="203" stroke="#555" stroke-width="1.5" marker-start="url(#b1)" marker-end="url(#b1)"/><text x="132" y="160" text-anchor="middle" font-size="13" font-weight="700">E_g ≈ 0.7–3 eV</text>
+<text x="135" y="296" text-anchor="middle" font-size="12">Si 1.12 eV: few e⁻ excited at 300 K</text></g>
+<g transform="translate(500,0)"><text x="130" y="30" text-anchor="middle" font-size="14" font-weight="700">Insulator</text>
+<rect x="50" y="60" width="170" height="40" fill="#fff" stroke="#555"/><text x="135" y="85" text-anchor="middle" font-size="12">conduction band</text>
+<rect x="50" y="235" width="170" height="35" fill="#cfd8e8" stroke="#555"/><text x="135" y="257" text-anchor="middle" font-size="12">valence band (full)</text>
+<line x1="235" y1="102" x2="235" y2="233" stroke="#555" stroke-width="1.5" marker-start="url(#b1)" marker-end="url(#b1)"/><text x="132" y="170" text-anchor="middle" font-size="13" font-weight="700">E_g ≳ 4 eV</text>
+<text x="135" y="296" text-anchor="middle" font-size="12">diamond 5.5 eV: no carriers</text></g>
+</svg>

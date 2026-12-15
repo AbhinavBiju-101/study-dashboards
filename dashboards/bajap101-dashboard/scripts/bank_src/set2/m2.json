@@ -1,0 +1,1367 @@
+[
+ {
+  "sub": "m2-body-head",
+  "level": "Understand",
+  "q": "How are most body-part words written in the beginner texts of these notes?",
+  "options": [
+   "In hiragana, because they are native Japanese words",
+   "In katakana, because they are loanwords",
+   "Always in kanji only",
+   "In romaji only"
+  ],
+  "answer": "A",
+  "evidence": "Most body-part words are native Japanese and are written in hiragana in beginner texts."
+ },
+ {
+  "sub": "m2-body-head",
+  "level": "Apply",
+  "q": "You want to list hair, eyes and mouth before describing them. Which particle joins the nouns and which one follows the last noun?",
+  "options": [
+   "も joins the nouns and を follows the last one",
+   "が joins the nouns and と follows the last one",
+   "と joins the nouns and が follows the last one",
+   "に joins the nouns and は follows the last one"
+  ],
+  "answer": "C",
+  "evidence": "Link nouns with と and say it with が"
+ },
+ {
+  "sub": "m2-body-head",
+  "level": "Apply",
+  "q": "A photo caption points at the forehead and then the chin. Which pair of words fits, in that order?",
+  "options": [
+   "あご, ひたい",
+   "ひたい, あご",
+   "まゆげ, ほお",
+   "みみ, はな"
+  ],
+  "answer": "B",
+  "evidence": "ひたい hitai forehead"
+ },
+ {
+  "sub": "m2-body-head",
+  "level": "Evaluate",
+  "q": "A learner reads the first は in は が いたいです as the topic particle (wa). What is the best assessment?",
+  "options": [
+   "Correct: every は at the start of a sentence is the particle",
+   "Wrong: the first は is the nose, read hana",
+   "Correct: the tooth is never written with は",
+   "Wrong: the first は is the tooth, read ha"
+  ],
+  "answer": "D",
+  "evidence": "In a sentence like は が いたいです, the first は is the tooth."
+ },
+ {
+  "sub": "m2-body-head",
+  "level": "Analyze",
+  "q": "In speech, how can a listener tell the nose はな from the flower はな?",
+  "options": [
+   "The nose はな is written in katakana in speech",
+   "The flower はな is always longer",
+   "Context decides, and the pitch accent differs",
+   "They cannot be told apart in any way"
+  ],
+  "answer": "C",
+  "evidence": "the pitch accent differs in speech."
+ },
+ {
+  "sub": "m2-body-head",
+  "level": "Evaluate",
+  "q": "A learner refuses to describe a face until they have learned all the adjectives. What is the best advice?",
+  "options": [
+   "Start with the nouns; adjectives like ながい come with Module 3",
+   "Wait, because nouns alone cannot be used",
+   "Learn adjectives first, because they are needed before nouns",
+   "Skip the nouns and use only adjectives"
+  ],
+  "answer": "A",
+  "evidence": "You only need the nouns for now."
+ },
+ {
+  "sub": "m2-body-health",
+  "level": "Understand",
+  "q": "What does おだいじに say to a sick person?",
+  "options": [
+   "Are you all right?",
+   "Take care (get well soon)",
+   "I have a fever",
+   "I caught a cold"
+  ],
+  "answer": "B",
+  "evidence": "odaijini. | Take care (get well soon)."
+ },
+ {
+  "sub": "m2-body-health",
+  "level": "Apply",
+  "q": "Which sentence tells someone that you have a toothache?",
+  "options": [
+   "はなが いたいです。",
+   "はが ひきました。",
+   "ねつが いたいです。",
+   "はが いたいです。"
+  ],
+  "answer": "D",
+  "evidence": "ha ga itai desu. | I have a toothache."
+ },
+ {
+  "sub": "m2-body-health",
+  "level": "Apply",
+  "q": "A friend looks pale. Which question checks on them?",
+  "options": [
+   "だいじょうぶですか。",
+   "おだいじに。",
+   "かぜを ひきました。",
+   "ねつが あります。"
+  ],
+  "answer": "A",
+  "evidence": "daijōbu desu ka. | Are you all right?"
+ },
+ {
+  "sub": "m2-body-health",
+  "level": "Analyze",
+  "q": "Which sentence has the same noun + が + describing word shape as あたまが いたいです?",
+  "options": [
+   "かぜを ひきました。",
+   "おだいじに。",
+   "わたしは りんごが すきです。",
+   "だいじょうぶですか。"
+  ],
+  "answer": "C",
+  "evidence": "This is the same noun + が + describing word shape as わたしは りんごが すきです."
+ },
+ {
+  "sub": "m2-body-health",
+  "level": "Evaluate",
+  "q": "A learner writes かぜを ひきました meaning \"the wind blew\". What is the best assessment?",
+  "options": [
+   "Correct: かぜ always means wind",
+   "Wrong: it needs あります instead of ひきました to mean wind",
+   "Correct: ひきました is the verb for wind",
+   "Wrong: here かぜ is a cold (風邪); wind (風) is a different word that sounds alike"
+  ],
+  "answer": "D",
+  "evidence": "かぜ (風邪) “a cold” and かぜ (風) “wind” sound alike."
+ },
+ {
+  "sub": "m2-body-health",
+  "level": "Create",
+  "q": "You want to say that your eyes hurt and that your back hurts. Which pair of sentences does this?",
+  "options": [
+   "めが あります。せなかが あります。",
+   "めが いたいです。せなかが いたいです。",
+   "めを いたいです。せなかを いたいです。",
+   "めが ひきました。せなかが ひきました。"
+  ],
+  "answer": "B",
+  "evidence": "senaka ga itai desu. | My back hurts."
+ },
+ {
+  "sub": "m2-body-trunk",
+  "level": "Remember",
+  "q": "What does からだ name?",
+  "options": [
+   "The belly",
+   "The back",
+   "The whole body",
+   "The waist"
+  ],
+  "answer": "C",
+  "evidence": "からだ (体) is the whole body."
+ },
+ {
+  "sub": "m2-body-trunk",
+  "level": "Understand",
+  "q": "How far does て reach in Japanese?",
+  "options": [
+   "From fingertip to wrist, sometimes the arm",
+   "Only the palm",
+   "Only the fingers",
+   "Only the wrist"
+  ],
+  "answer": "A",
+  "evidence": "て reaches from fingertip to wrist (sometimes the arm)"
+ },
+ {
+  "sub": "m2-body-trunk",
+  "level": "Apply",
+  "q": "Which word names the same area of the upper body that むね names, but seen from behind?",
+  "options": [
+   "かた",
+   "こし",
+   "おなか",
+   "せなか"
+  ],
+  "answer": "D",
+  "evidence": "むね is the front of the upper body; せなか is the same area from behind."
+ },
+ {
+  "sub": "m2-body-trunk",
+  "level": "Analyze",
+  "q": "Which statement correctly compares Japanese and English body words?",
+  "options": [
+   "あし means only the foot, like English",
+   "あし covers both foot and leg, while English separates them",
+   "て means only the palm, like English",
+   "うで covers both arm and leg"
+  ],
+  "answer": "B",
+  "evidence": "Japanese does not always separate “hand” and “arm” or “foot” and “leg” as English does"
+ },
+ {
+  "sub": "m2-body-trunk",
+  "level": "Apply",
+  "q": "A learner points to the lower back. Which word fits?",
+  "options": [
+   "こし",
+   "かた",
+   "ひざ",
+   "むね"
+  ],
+  "answer": "A",
+  "evidence": "こしkoshiwaist; lower back"
+ },
+ {
+  "sub": "m2-body-trunk",
+  "level": "Evaluate",
+  "q": "Why is it sensible to learn the trunk and limb words carefully before section 2.3?",
+  "options": [
+   "They are the only words that can take が",
+   "They never come up again",
+   "Several of them are reused for pain when saying where it hurts",
+   "They replace the head words"
+  ],
+  "answer": "C",
+  "evidence": "Several words are used both for the body and for pain, so they come up again in 2.3."
+ },
+ {
+  "sub": "m2-compl-adj",
+  "level": "Understand",
+  "q": "How do the two adjective types behave before a noun?",
+  "options": [
+   "い-adjectives need な; な-adjectives attach straight",
+   "Both attach straight to it",
+   "Both need な",
+   "い-adjectives attach straight to it; な-adjectives need な"
+  ],
+  "answer": "D",
+  "evidence": "い-adjectives end in い and attach straight to a noun (ひろい いえ). な-adjectives need な before the noun (しずかな いえ)."
+ },
+ {
+  "sub": "m2-compl-adj",
+  "level": "Apply",
+  "q": "Which sentence says \"It's a pretty garden\"?",
+  "options": [
+   "きれいの にわです。",
+   "きれいな にわです。",
+   "きれいい にわです。",
+   "きれくない にわです。"
+  ],
+  "answer": "B",
+  "evidence": "Kirei na niwa desu. | It’s a pretty garden."
+ },
+ {
+  "sub": "m2-compl-adj",
+  "level": "Apply",
+  "q": "Which sentence says \"The room is not tidy\"?",
+  "options": [
+   "へやは きれくない です。",
+   "へやは きれいな ありません。",
+   "へやは きれいじゃ ありません。",
+   "へやは きれいくない です。"
+  ],
+  "answer": "C",
+  "evidence": "Heya wa kirei ja arimasen. | The room is not tidy."
+ },
+ {
+  "sub": "m2-compl-adj",
+  "level": "Analyze",
+  "q": "Which list contains only な-adjectives from the notes?",
+  "options": [
+   "しずか, にぎやか, べんり",
+   "ひろい, しずか, べんり",
+   "あかるい, にぎやか, すてき",
+   "たかい, きれい, げんき"
+  ],
+  "answer": "A",
+  "evidence": "しずかshizukaquietにぎやかnigiyakalively; busyべんりbenriconvenient"
+ },
+ {
+  "sub": "m2-compl-adj",
+  "level": "Evaluate",
+  "q": "A learner reasons that ゆうめい ends in い, so it is an い-adjective. What is the best assessment?",
+  "options": [
+   "Safe: every word ending in い is an い-adjective",
+   "Unsafe: it is a look-alike like きれい and きらい, so the ending alone does not decide",
+   "Safe: ゆうめい is the opposite of ふるい",
+   "Unsafe: it is a katakana loanword"
+  ],
+  "answer": "B",
+  "evidence": "Other look-alikes you will meet are きらい (dislike) and ゆうめい (famous)."
+ },
+ {
+  "sub": "m2-compl-adj",
+  "level": "Apply",
+  "q": "Which sentence says \"It's not very good\"?",
+  "options": [
+   "あまり いくないです。",
+   "あまり いいじゃ ありません。",
+   "あまり いいくないです。",
+   "あまり よくないです。"
+  ],
+  "answer": "D",
+  "evidence": "Amari yoku nai desu. | It’s not very good."
+ },
+ {
+  "sub": "m2-compl-dialogue",
+  "level": "Apply",
+  "q": "In the six-step home description, which sentence belongs to the last step, the opinion?",
+  "options": [
+   "わたしは うちが すきです。",
+   "かぞくは よにんです。",
+   "へやが みっつ あります。",
+   "しずかです。"
+  ],
+  "answer": "A",
+  "evidence": "6 · opinion うちが すきです"
+ },
+ {
+  "sub": "m2-compl-dialogue",
+  "level": "Analyze",
+  "q": "In the visit dialogue the host answers すてきな うちですね with いいえ、そんな こと ありません。ふるいです。 What does this reply do?",
+  "options": [
+   "It accepts the praise with thanks",
+   "It asks the guest to leave",
+   "It modestly denies the praise and mentions a plain fact about the home",
+   "It corrects the guest's grammar"
+  ],
+  "answer": "C",
+  "evidence": "いいえ、そんな こと ありません。ふるいです。"
+ },
+ {
+  "sub": "m2-compl-dialogue",
+  "level": "Apply",
+  "q": "A guest is leaving a friend's home. Which phrase is given for leaving?",
+  "options": [
+   "おじゃまします",
+   "しつれいします",
+   "ようこそ",
+   "どうぞ"
+  ],
+  "answer": "B",
+  "evidence": "On leaving, say しつれいします or おじゃましました."
+ },
+ {
+  "sub": "m2-compl-dialogue",
+  "level": "Create",
+  "q": "Your home is an old apartment with two rooms and a family of three. Which description follows the model order?",
+  "options": [
+   "わたしの うちは アパートです。ふるいです。へやが ふたり あります。かぞくは さんにんです。",
+   "わたしの うちは アパートです。ふるいです。へやが ふたつ あります。かぞくは みっつです。",
+   "かぞくは さんにんです。わたしの うちは アパートです。ふるいです。へやが ふたつ あります。",
+   "わたしの うちは アパートです。ふるいです。へやが ふたつ あります。かぞくは さんにんです。"
+  ],
+  "answer": "D",
+  "evidence": "Family: かぞくは さんにんです。"
+ },
+ {
+  "sub": "m2-compl-dialogue",
+  "level": "Evaluate",
+  "q": "Two partners want to vary the role-play. Which variation do the notes suggest?",
+  "options": [
+   "Drop ね from the compliment",
+   "Say ようこそ when leaving",
+   "Change すてき to きれい or ひろい, and answer with ありがとうございます instead of いいえ",
+   "Count the rooms with にん"
+  ],
+  "answer": "C",
+  "evidence": "Change the compliment (すてき → きれい, ひろい) and the reply (いいえ → ありがとうございます)."
+ },
+ {
+  "sub": "m2-compl-dialogue",
+  "level": "Understand",
+  "q": "In the visit dialogue, why does the guest say います in ソファの うえに ねこが いますね?",
+  "options": [
+   "Because the cat is an animal",
+   "Because ね needs います",
+   "Because the sofa is a person",
+   "Because it is a polite word for the sofa"
+  ],
+  "answer": "A",
+  "evidence": "Sofa no ue ni neko ga imasu ne. | There’s a cat on the sofa!"
+ },
+ {
+  "sub": "m2-compl-phrases",
+  "level": "Apply",
+  "q": "A friend wears new glasses that look good on her. Which compliment fits?",
+  "options": [
+   "ひろいですね。",
+   "にあいますね。",
+   "おいしいですね。",
+   "じょうずですね。"
+  ],
+  "answer": "B",
+  "evidence": "niaimasu ne. | It suits you. | Clothes, hairstyle, glasses."
+ },
+ {
+  "sub": "m2-compl-phrases",
+  "level": "Apply",
+  "q": "A friend tells you about a great result she achieved through effort. Which compliment fits?",
+  "options": [
+   "かわいいですね。",
+   "おいしいですね。",
+   "ひろいですね。",
+   "すごいですね。"
+  ],
+  "answer": "D",
+  "evidence": "sugoi desune. | Wow, amazing! | Results and effort."
+ },
+ {
+  "sub": "m2-compl-phrases",
+  "level": "Analyze",
+  "q": "Which pairing of compliment and target is mismatched?",
+  "options": [
+   "ひろいですね said about a person",
+   "おいしいですね said about food",
+   "かわいいですね said about a pet",
+   "にあいますね said about a hairstyle"
+  ],
+  "answer": "A",
+  "evidence": "Rooms and gardens (not people)."
+ },
+ {
+  "sub": "m2-compl-phrases",
+  "level": "Evaluate",
+  "q": "You are unsure what kind of thing you are praising and want the least risky compliment. What do the notes support?",
+  "options": [
+   "かっこいいですね, because it is the most formal",
+   "じょうずですね, because it fits every object",
+   "いい へやですね, the safest all-round compliment",
+   "ひろいですね, because it fits people and rooms"
+  ],
+  "answer": "C",
+  "evidence": "いい = good; the safest all-round compliment."
+ },
+ {
+  "sub": "m2-compl-phrases",
+  "level": "Understand",
+  "q": "What can a rising ね signal?",
+  "options": [
+   "Stronger agreement",
+   "A request to leave",
+   "A modest denial",
+   "A real question rather than agreement-seeking"
+  ],
+  "answer": "D",
+  "evidence": "A short ね with falling tone is agreement-seeking; a rising ね can sound like a real question."
+ },
+ {
+  "sub": "m2-compl-phrases",
+  "level": "Create",
+  "q": "You visit a friend: praise her flat, the meal, her Japanese and her cat. Which set matches each thing correctly, in that order?",
+  "options": [
+   "かわいい うちですね。おいしいですね。にほんごが すごいですね。すてきですね。",
+   "すてきな うちですね。おいしいですね。にほんごが じょうずですね。かわいいですね。",
+   "すてきな うちですね。かわいいですね。にほんごが おいしいですね。じょうずですね。",
+   "おいしい うちですね。すてきですね。にほんごが かわいいですね。じょうずですね。"
+  ],
+  "answer": "B",
+  "evidence": "Cat: かわいいですね。"
+ },
+ {
+  "sub": "m2-compl-respond",
+  "level": "Apply",
+  "q": "Your teacher praises your Japanese. Which humble reply do the notes give?",
+  "options": [
+   "そうですか。うれしいです。",
+   "いいえ、いいえ。うちは ふるいです。",
+   "まだ まだです。",
+   "どうぞ。"
+  ],
+  "answer": "C",
+  "evidence": "mada mada desu. | I still have a long way to go."
+ },
+ {
+  "sub": "m2-compl-respond",
+  "level": "Apply",
+  "q": "A close friend praises you. Which warm, natural reply is given for friends?",
+  "options": [
+   "そうですか。うれしいです。",
+   "まだ まだです。",
+   "いいえ、そんな こと ありません。",
+   "おじゃまします。"
+  ],
+  "answer": "A",
+  "evidence": "Warm, natural reply among friends."
+ },
+ {
+  "sub": "m2-compl-respond",
+  "level": "Understand",
+  "q": "How does いいえ、いいえ。 relate to いいえ、そんな こと ありません。?",
+  "options": [
+   "It is a stronger, more formal denial",
+   "It means thank you",
+   "It is a way to ask a question",
+   "It is the casual version of the same reply"
+  ],
+  "answer": "D",
+  "evidence": "Casual version of the same reply."
+ },
+ {
+  "sub": "m2-compl-respond",
+  "level": "Evaluate",
+  "q": "A learner says thanking is rude because it means admitting you are good. What is the best assessment?",
+  "options": [
+   "Correct: it is only polite to deny",
+   "Not any more: ありがとうございます is accepted everywhere",
+   "Correct: it is rude with everyone",
+   "Only wrong with teachers"
+  ],
+  "answer": "B",
+  "evidence": "Not any more; ありがとうございます is accepted everywhere."
+ },
+ {
+  "sub": "m2-compl-respond",
+  "level": "Analyze",
+  "q": "A learner answers every compliment from close friends with いいえ、そんな こと ありません。 What is the likely effect?",
+  "options": [
+   "It can sound stiff with friends",
+   "It sounds warmer than thanking",
+   "It is the only polite reply",
+   "It means they refuse the friendship"
+  ],
+  "answer": "A",
+  "evidence": "Using the modest phrase every time can even sound stiff with friends."
+ },
+ {
+  "sub": "m2-family-count",
+  "level": "Understand",
+  "q": "How do you ask \"how many people?\"?",
+  "options": [
+   "なんさい",
+   "なんつ",
+   "ひとり",
+   "なんにん"
+  ],
+  "answer": "D",
+  "evidence": "To ask “how many people?”, say なんにん."
+ },
+ {
+  "sub": "m2-family-count",
+  "level": "Apply",
+  "q": "Which sentence says \"I have one younger sister\"?",
+  "options": [
+   "いもうとが ひとにん います。",
+   "いもうとが ひとり います。",
+   "いもうとが ひとつ あります。",
+   "いもうとを いちにん います。"
+  ],
+  "answer": "B",
+  "evidence": "Imōto ga hitori imasu. | I have one younger sister."
+ },
+ {
+  "sub": "m2-family-count",
+  "level": "Apply",
+  "q": "You ask a friend how old her younger sister is. Which question is correct?",
+  "options": [
+   "いもうとは おいくつですか。",
+   "いもうとさんは なんにんですか。",
+   "いもうとさんは おいくつですか。",
+   "おとうさんは おげんきですか。"
+  ],
+  "answer": "C",
+  "evidence": "いもうとさんは おいくつですか。 | Imōtosan wa oikutsu desu ka."
+ },
+ {
+  "sub": "m2-family-count",
+  "level": "Analyze",
+  "q": "In the model conversation, A asks about おとうさん and B answers with ちち. Why the different words?",
+  "options": [
+   "A speaks about B's family, B about their own",
+   "A is older than B",
+   "The two words mean different people",
+   "B is correcting A's pronunciation"
+  ],
+  "answer": "A",
+  "evidence": "Iie, chichi wa kaishain desu. | No, my father is a company employee."
+ },
+ {
+  "sub": "m2-family-count",
+  "level": "Create",
+  "q": "You want to say your family has four people and that your mother is a company employee. Which pair works?",
+  "options": [
+   "かぞくは しにんです。ははは かいしゃいんです。",
+   "かぞくは よにんです。ははは かいしゃいんです。",
+   "ごかぞくは よにんです。おかあさんは かいしゃいんです。",
+   "かぞくは よっつです。ははは せんせいです。"
+  ],
+  "answer": "B",
+  "evidence": "Haha wa kaishain desu."
+ },
+ {
+  "sub": "m2-family-count",
+  "level": "Evaluate",
+  "q": "A learner claims しちにん is wrong for seven people. What is the best assessment?",
+  "options": [
+   "Correct: only ななにん exists",
+   "Correct: seven people is ひとり",
+   "Wrong: しちにん means four people",
+   "Wrong: しちにん also exists beside ななにん"
+  ],
+  "answer": "D",
+  "evidence": "seven is ななにん (しちにん also exists)"
+ },
+ {
+  "sub": "m2-family-kanji",
+  "level": "Analyze",
+  "q": "Which kanji in the set has the fewest strokes?",
+  "options": [
+   "子",
+   "父",
+   "母",
+   "手"
+  ],
+  "answer": "A",
+  "evidence": "子 | 3 | シ・ス | こ | child"
+ },
+ {
+  "sub": "m2-family-kanji",
+  "level": "Apply",
+  "q": "You meet 父母 in a text. How is it read, and what does it mean?",
+  "options": [
+   "ちちはは, parents",
+   "ふぼ, siblings",
+   "ふぼ, parents",
+   "ちちはは, grandparents"
+  ],
+  "answer": "C",
+  "evidence": "父母 would be read ふぼ “parents”."
+ },
+ {
+  "sub": "m2-family-kanji",
+  "level": "Apply",
+  "q": "You see 姉妹 in a text. What is it?",
+  "options": [
+   "きょうだい, siblings",
+   "しまい, sisters",
+   "しまい, brothers",
+   "あねいもうと, parents"
+  ],
+  "answer": "B",
+  "evidence": "姉妹 (しまい, sisters)"
+ },
+ {
+  "sub": "m2-family-kanji",
+  "level": "Understand",
+  "q": "Which description fits a kun-yomi?",
+  "options": [
+   "A Chinese-derived reading, used in compounds",
+   "A reading used only for numbers",
+   "A reading found only in katakana",
+   "A native reading, used alone"
+  ],
+  "answer": "D",
+  "evidence": "a kun-yomi (native reading, used alone)"
+ },
+ {
+  "sub": "m2-family-kanji",
+  "level": "Evaluate",
+  "q": "A learner wants the notes to tell them the stroke order. What is the best advice?",
+  "options": [
+   "Use the bar length as the stroke order",
+   "Stroke counts are optional and always wrong",
+   "The notes give stroke counts; follow your teacher's stroke order",
+   "Any order is accepted in the notes"
+  ],
+  "answer": "C",
+  "evidence": "Stroke counts are given from the standard stroke tables; follow your teacher’s stroke order."
+ },
+ {
+  "sub": "m2-family-kanji",
+  "level": "Analyze",
+  "q": "Which group contains only kanji for body parts from this set?",
+  "options": [
+   "目, 耳, 手, 足",
+   "目, 耳, 父, 足",
+   "手, 足, 母, 耳",
+   "目, 子, 手, 足"
+  ],
+  "answer": "A",
+  "evidence": "目 | 5 | モク・ボク | め | eye"
+ },
+ {
+  "sub": "m2-family-uchi",
+  "level": "Apply",
+  "q": "You ask a friend how her father is. Which sentence do you use?",
+  "options": [
+   "ちちは おげんきですか。",
+   "おとうさんは おげんきですか。",
+   "ははは おげんきですか。",
+   "おとうさんは せんせいです。"
+  ],
+  "answer": "B",
+  "evidence": "Asking a friend about hers: おとうさんは おげんきですか。"
+ },
+ {
+  "sub": "m2-family-uchi",
+  "level": "Understand",
+  "q": "What decides whether you use the humble or the respectful family word?",
+  "options": [
+   "How old the relative is",
+   "How tall the relative is",
+   "Whether the relative lives at home",
+   "Whose family you are talking about"
+  ],
+  "answer": "D",
+  "evidence": "The choice is about whose family, not about age."
+ },
+ {
+  "sub": "m2-family-uchi",
+  "level": "Apply",
+  "q": "You walk into the kitchen and call to your father directly. Which word do you use?",
+  "options": [
+   "おとうさん！",
+   "ちち！",
+   "りょうしん！",
+   "そふ！"
+  ],
+  "answer": "A",
+  "evidence": "Calling to him at home: おとうさん！ (address; the respectful word is used)"
+ },
+ {
+  "sub": "m2-family-uchi",
+  "level": "Analyze",
+  "q": "The same father appears in three situations. Which analysis is right?",
+  "options": [
+   "Respectful to a teacher, humble when asking a friend, humble when calling at home",
+   "Humble in all three situations",
+   "Humble to a teacher about him, respectful when asking a friend, respectful when calling at home",
+   "Respectful in all three situations"
+  ],
+  "answer": "C",
+  "evidence": "Check: speaking about your own family uses the humble word; addressing family at home uses the respectful one."
+ },
+ {
+  "sub": "m2-family-uchi",
+  "level": "Evaluate",
+  "q": "A learner asks a friend ちちは おげんきですか meaning \"Is your father well?\" What is the best assessment?",
+  "options": [
+   "Correct: ちち is the polite word for anyone's father",
+   "Correct: おとうさん is only for calling at home",
+   "Wrong: it should be そふ",
+   "Wrong: someone else's family takes the respectful word おとうさん"
+  ],
+  "answer": "D",
+  "evidence": "Someone else’s family is outside, so you use the respectful words (おとうさん, おかあさん) to honour them."
+ },
+ {
+  "sub": "m2-family-words",
+  "level": "Apply",
+  "q": "You tell a new classmate about your own grandmother. Which word do you use?",
+  "options": [
+   "おばあさん",
+   "おば",
+   "そぼ",
+   "おばさん"
+  ],
+  "answer": "C",
+  "evidence": "grandmother | そぼ | sobo | おばあさん"
+ },
+ {
+  "sub": "m2-family-words",
+  "level": "Apply",
+  "q": "You ask a classmate about their parents. Which word do you use?",
+  "options": [
+   "ごりょうしん",
+   "りょうしん",
+   "おりょうしん",
+   "ごかぞく"
+  ],
+  "answer": "A",
+  "evidence": "parents | りょうしん | ryōshin | ごりょうしん | goryōshin"
+ },
+ {
+  "sub": "m2-family-words",
+  "level": "Analyze",
+  "q": "Which statement about how the respectful words are built agrees with the notes?",
+  "options": [
+   "おとうとさん is built with お…さん",
+   "むすこさん is built by adding ご in front",
+   "ごきょうだい takes さん only",
+   "ごりょうしん is built by adding ご in front"
+  ],
+  "answer": "D",
+  "evidence": "add お…さん (おとうさん), or add ご in front (ごかぞく, ごりょうしん)"
+ },
+ {
+  "sub": "m2-family-words",
+  "level": "Apply",
+  "q": "You call to your grandfather at home. Which word is the one you speak to him?",
+  "options": [
+   "そふ",
+   "おじいさん",
+   "おじ",
+   "おじさん"
+  ],
+  "answer": "B",
+  "evidence": "At home you call your family members by the respectful word."
+ },
+ {
+  "sub": "m2-family-words",
+  "level": "Evaluate",
+  "q": "A learner says that when calling to her sister in the kitchen she should use あね because it is her own sister. What is the best assessment?",
+  "options": [
+   "Wrong: addressing her directly uses おねえさん",
+   "Correct: own family always takes the humble word",
+   "Wrong: she should use おばさん",
+   "Correct: おねえさん is only for someone else's sister"
+  ],
+  "answer": "A",
+  "evidence": "(c) addressing her directly: おねえさん."
+ },
+ {
+  "sub": "m2-family-words",
+  "level": "Understand",
+  "q": "What is the difference between おじ and おじさん?",
+  "options": [
+   "おじ is older; おじさん is younger",
+   "おじ means cousin; おじさん means uncle",
+   "おじ is your own uncle; おじさん is someone else's",
+   "There is no difference"
+  ],
+  "answer": "C",
+  "evidence": "uncle | おじ | oji | おじさん | ojisan"
+ },
+ {
+  "sub": "m2-food-fruit",
+  "level": "Remember",
+  "q": "Which word means fruit in general?",
+  "options": [
+   "やさい",
+   "りんご",
+   "ぶどう",
+   "くだもの"
+  ],
+  "answer": "D",
+  "evidence": "くだもの (果物) means fruit in general."
+ },
+ {
+  "sub": "m2-food-fruit",
+  "level": "Analyze",
+  "q": "Which list contains only native words written in hiragana?",
+  "options": [
+   "もも, レモン, すいか",
+   "もも, すいか, ざくろ",
+   "メロン, なし, かき",
+   "バナナ, ぶどう, いちご"
+  ],
+  "answer": "B",
+  "evidence": "ももmomopeachなしnashiJapanese pearすいかsuikawatermelon"
+ },
+ {
+  "sub": "m2-food-fruit",
+  "level": "Apply",
+  "q": "A shopper wants peaches. Which word do they ask for?",
+  "options": [
+   "なし",
+   "かき",
+   "もも",
+   "くだもの"
+  ],
+  "answer": "C",
+  "evidence": "もも is the peach, not a general word for fruit."
+ },
+ {
+  "sub": "m2-food-fruit",
+  "level": "Apply",
+  "q": "Which pair is the correct way to write mango and kiwi fruit?",
+  "options": [
+   "マンゴー, キウイ",
+   "まんごー, きうい",
+   "マンゴー, きうい",
+   "まんごー, キウイ"
+  ],
+  "answer": "A",
+  "evidence": "マンゴーmangōmangoキウイkiuikiwi fruit"
+ },
+ {
+  "sub": "m2-food-fruit",
+  "level": "Understand",
+  "q": "Why does each fruit tend to be named individually?",
+  "options": [
+   "Fruit has no general word",
+   "Shops often sell fruit by the piece",
+   "Fruit is only sold in sets",
+   "Every fruit is a loanword"
+  ],
+  "answer": "B",
+  "evidence": "Japanese shops often sell fruit by the piece, so each item tends to be named individually"
+ },
+ {
+  "sub": "m2-food-fruit",
+  "level": "Evaluate",
+  "q": "A learner wants the word for the colour orange and chooses みかん because it is the everyday fruit. What is the best assessment?",
+  "options": [
+   "Correct: みかん is also the colour",
+   "Correct: オレンジ is only a vegetable",
+   "Wrong: the colour is なし",
+   "Not ideal: オレンジ also covers the colour"
+  ],
+  "answer": "D",
+  "evidence": "オレンジ (the orange of the shops, also the colour and the juice)"
+ },
+ {
+  "sub": "m2-food-sentences",
+  "level": "Apply",
+  "q": "Which sentence says \"I love strawberries\"?",
+  "options": [
+   "わたしは いちごが だいすきです。",
+   "わたしは いちごを だいすきです。",
+   "わたしも いちごが すきじゃ ありません。",
+   "わたしは いちごと だいすきです。"
+  ],
+  "answer": "A",
+  "evidence": "Watashi wa ichigo ga daisuki desu. | I love strawberries."
+ },
+ {
+  "sub": "m2-food-sentences",
+  "level": "Apply",
+  "q": "Which pair is a question about bananas and a negative answer?",
+  "options": [
+   "バナナを すきですか。／はい、すきじゃ ありません。",
+   "バナナが すきですか。／はい、すきじゃ ありません。",
+   "バナナが すきですか。／いいえ、すきじゃ ありません。",
+   "バナナも すきですか。／いいえ、すきです。"
+  ],
+  "answer": "C",
+  "evidence": "Iie, suki ja arimasen. | No, I don’t like them."
+ },
+ {
+  "sub": "m2-food-sentences",
+  "level": "Analyze",
+  "q": "Which sentence misuses も?",
+  "options": [
+   "わたしも トマトが すきです。",
+   "わたしは も トマトが すきです。",
+   "トマトも すきです。",
+   "わたしは トマトも すきです。"
+  ],
+  "answer": "B",
+  "evidence": "も (mo) means “also / too” and replaces は or が."
+ },
+ {
+  "sub": "m2-food-sentences",
+  "level": "Understand",
+  "q": "What does だいすき express compared with すき?",
+  "options": [
+   "A weaker feeling",
+   "A dislike",
+   "A question",
+   "A stronger feeling, \"love\""
+  ],
+  "answer": "D",
+  "evidence": "だいすき is “love” (a stronger すき)."
+ },
+ {
+  "sub": "m2-food-sentences",
+  "level": "Create",
+  "q": "Which pair says \"I like apples and bananas. I don't like green peppers.\"?",
+  "options": [
+   "りんごと バナナを すきです。ピーマンは すきじゃ ありません。",
+   "りんごと バナナが すきです。ピーマンは すきくないです。",
+   "りんごと バナナが すきです。ピーマンは すきじゃ ありません。",
+   "りんごと バナナが すきですか。ピーマンは すきじゃ ありません。"
+  ],
+  "answer": "C",
+  "evidence": "Watashi wa pīman ga suki ja arimasen."
+ },
+ {
+  "sub": "m2-food-veg",
+  "level": "Understand",
+  "q": "How do the notes explain the word たまねぎ?",
+  "options": [
+   "As \"potato + garlic\"",
+   "As \"ball + green onion\"",
+   "As \"white + radish\"",
+   "As \"sweet + potato\""
+  ],
+  "answer": "B",
+  "evidence": "たまねぎ: ta-ma-ne-gi “ball + green onion”: onion."
+ },
+ {
+  "sub": "m2-food-veg",
+  "level": "Analyze",
+  "q": "Which list contains only vegetables the notes write in katakana?",
+  "options": [
+   "だいこん, きのこ, かぼちゃ",
+   "にんじん, オクラ, ねぎ",
+   "なす, レタス, ねぎ",
+   "レタス, オクラ, キャベツ"
+  ],
+  "answer": "D",
+  "evidence": "トマトtomatotomatoキャベツkyabetsucabbageレタスretasulettuce"
+ },
+ {
+  "sub": "m2-food-veg",
+  "level": "Apply",
+  "q": "You read にんじん aloud one beat at a time. How many beats does it have?",
+  "options": [
+   "Four (ni-n-ji-n)",
+   "Three",
+   "Two",
+   "Five"
+  ],
+  "answer": "A",
+  "evidence": "ni-n-ji-n: carrot."
+ },
+ {
+  "sub": "m2-food-veg",
+  "level": "Evaluate",
+  "q": "A learner writes ブロコリー without the small っ. What is the best assessment?",
+  "options": [
+   "Correct: the small っ is optional",
+   "Wrong: it should be written in hiragana",
+   "Wrong: the small っ makes the doubled kk",
+   "Correct: the long ー replaces it"
+  ],
+  "answer": "C",
+  "evidence": "The small っ makes the doubled kk."
+ },
+ {
+  "sub": "m2-food-veg",
+  "level": "Create",
+  "q": "You write a shopping list for cabbage, carrot and mushroom using the script rule of the notes. Which list is right?",
+  "options": [
+   "きゃべつ, にんじん, きのこ",
+   "キャベツ, ニンジン, キノコ",
+   "きゃべつ, ニンジン, きのこ",
+   "キャベツ, にんじん, きのこ"
+  ],
+  "answer": "D",
+  "evidence": "キャベツkyabetsucabbage"
+ },
+ {
+  "sub": "m2-food-veg",
+  "level": "Remember",
+  "q": "From which language does the notes say ピーマン was borrowed?",
+  "options": [
+   "Portuguese",
+   "French",
+   "Chinese",
+   "Dutch"
+  ],
+  "answer": "B",
+  "evidence": "ピーマン from French piment"
+ },
+ {
+  "sub": "m2-home-exist",
+  "level": "Apply",
+  "q": "Which sentence says \"My mother is in the living room\"?",
+  "options": [
+   "リビングに ははが あります。",
+   "リビングを ははに います。",
+   "リビングに ははが います。",
+   "ははに リビングが います。"
+  ],
+  "answer": "C",
+  "evidence": "Ribingu ni haha ga imasu."
+ },
+ {
+  "sub": "m2-home-exist",
+  "level": "Apply",
+  "q": "Which sentence says \"There is no TV in the room\"?",
+  "options": [
+   "へやに テレビが ありません。",
+   "へやに テレビが いません。",
+   "テレビに へやが ありません。",
+   "へやに テレビが ありますか。"
+  ],
+  "answer": "A",
+  "evidence": "Heya ni terebi ga arimasen. | There is no TV in the room."
+ },
+ {
+  "sub": "m2-home-exist",
+  "level": "Apply",
+  "q": "Objects are counted with the native set. How do you say \"five things\"?",
+  "options": [
+   "ごつ",
+   "ごにん",
+   "むっつ",
+   "いつつ"
+  ],
+  "answer": "D",
+  "evidence": "いつつitsutsu5"
+ },
+ {
+  "sub": "m2-home-exist",
+  "level": "Analyze",
+  "q": "Which pair of things both take います?",
+  "options": [
+   "A plant and a fish",
+   "A fish in a tank and a dog in a house",
+   "A book and a cat",
+   "A flower and a desk"
+  ],
+  "answer": "B",
+  "evidence": "A fish in a tank, a dog in a house are います."
+ },
+ {
+  "sub": "m2-home-exist",
+  "level": "Evaluate",
+  "q": "A learner writes つくえの うえが ほんに あります. What is the best assessment?",
+  "options": [
+   "Wrong: the place takes に and the thing takes が",
+   "Correct: the place takes が",
+   "Wrong: it needs います",
+   "Correct: the thing takes に"
+  ],
+  "answer": "A",
+  "evidence": "The place takes に, the thing takes が."
+ },
+ {
+  "sub": "m2-home-exist",
+  "level": "Understand",
+  "q": "When can は replace が in the existence frame?",
+  "options": [
+   "When the thing is alive",
+   "When the sentence is negative",
+   "When the thing is the topic known to both",
+   "When the verb is います"
+  ],
+  "answer": "C",
+  "evidence": "If the thing is the topic (known to both), は replaces が."
+ },
+ {
+  "sub": "m2-home-place",
+  "level": "Apply",
+  "q": "Which sentence says \"There is a cat in the box\"?",
+  "options": [
+   "はこの なかに ねこが あります。",
+   "はこが なかの ねこに います。",
+   "なかの はこに ねこが います。",
+   "はこの なかに ねこが います。"
+  ],
+  "answer": "D",
+  "evidence": "hako no naka ni neko ga imasu. | There is a cat in the box."
+ },
+ {
+  "sub": "m2-home-place",
+  "level": "Apply",
+  "q": "Which sentence says \"There is an umbrella beside the door\"?",
+  "options": [
+   "ドアの よこに かさが います。",
+   "ドアの よこに かさが あります。",
+   "よこの ドアに かさが あります。",
+   "ドアが よこの かさに あります。"
+  ],
+  "answer": "B",
+  "evidence": "doa no yoko ni kasa ga arimasu. | There is an umbrella beside the door."
+ },
+ {
+  "sub": "m2-home-place",
+  "level": "Understand",
+  "q": "How is the \"front\" of an object decided?",
+  "options": [
+   "It is always the left side",
+   "It is always the side nearest you",
+   "By the direction the object faces",
+   "It is always the top"
+  ],
+  "answer": "C",
+  "evidence": "Which side is “front” depends on what the object faces."
+ },
+ {
+  "sub": "m2-home-place",
+  "level": "Analyze",
+  "q": "In いすの まえに つくえが あります, which is the reference object and which is the thing located?",
+  "options": [
+   "いす is the reference; つくえ is the thing",
+   "つくえ is the reference; いす is the thing",
+   "まえ is the reference; いす is the thing",
+   "Both are references"
+  ],
+  "answer": "A",
+  "evidence": "isu no mae ni tsukue ga arimasu. | There is a desk in front of the chair."
+ },
+ {
+  "sub": "m2-home-place",
+  "level": "Evaluate",
+  "q": "A learner writes つくえの うえが ほんに あります. What is the best assessment?",
+  "options": [
+   "Correct: the place takes が",
+   "Wrong: が and に are swapped; the place takes に",
+   "Correct: the thing takes に",
+   "Wrong: it needs います"
+  ],
+  "answer": "B",
+  "evidence": "object + の + position + に + thing + が + あります."
+ },
+ {
+  "sub": "m2-home-place",
+  "level": "Create",
+  "q": "Which sentence says \"There is a cat behind the chair\"?",
+  "options": [
+   "いすが うしろの ねこに います。",
+   "うしろの いすに ねこが います。",
+   "いすに うしろの ねこが います。",
+   "いすの うしろに ねこが います。"
+  ],
+  "answer": "D",
+  "evidence": "うしろushirobehind"
+ },
+ {
+  "sub": "m2-home-rooms",
+  "level": "Understand",
+  "q": "What is a ようしつ (洋室)?",
+  "options": [
+   "A Western-style room with a wooden floor",
+   "A Japanese-style room with tatami",
+   "A closet for futons",
+   "A balcony"
+  ],
+  "answer": "A",
+  "evidence": "a ようしつ (洋室) is a Western-style room with a wooden floor."
+ },
+ {
+  "sub": "m2-home-rooms",
+  "level": "Apply",
+  "q": "A friend lives in a one-room studio. Which word describes the home?",
+  "options": [
+   "りょう",
+   "ホームステイ",
+   "ワンルーム",
+   "アパート"
+  ],
+  "answer": "C",
+  "evidence": "ワンルームwanrūmustudio apartment (one room)"
+ },
+ {
+  "sub": "m2-home-rooms",
+  "level": "Apply",
+  "q": "You are a student who lives in a dormitory. Which word names your home?",
+  "options": [
+   "ワンルーム",
+   "りょう",
+   "マンション",
+   "にわ"
+  ],
+  "answer": "B",
+  "evidence": "りょうryōdormitory"
+ },
+ {
+  "sub": "m2-home-rooms",
+  "level": "Analyze",
+  "q": "Why is わたしの うちは マンションです correct without a word for \"an\"?",
+  "options": [
+   "Because マンション is a verb",
+   "Because \"a\" is shown by が",
+   "Because うち already means one",
+   "The sentence ends with です and needs no word for \"a\""
+  ],
+  "answer": "D",
+  "evidence": "so the sentence ends with です and needs no word for “a”."
+ },
+ {
+  "sub": "m2-home-rooms",
+  "level": "Evaluate",
+  "q": "A learner calls the kitchen だいどころ in a description of a modern flat. What is the best assessment?",
+  "options": [
+   "It is wrong: it means bedroom",
+   "It is wrong: it is the toilet",
+   "It is correct, but the notes mark it as the older word",
+   "It is wrong: it must be written in katakana"
+  ],
+  "answer": "C",
+  "evidence": "だいどころdaidokorokitchen (older word)"
+ },
+ {
+  "sub": "m2-home-rooms",
+  "level": "Create",
+  "q": "You live in a studio apartment with a balcony. Which description fits?",
+  "options": [
+   "わたしの うちは ワンルームです。ベランダも あります。",
+   "わたしの うちは ワンルームです。へやが ふたつ あります。",
+   "わたしの うちは りょうです。ベランダも あります。",
+   "わたしの うちは ホームステイです。にわが あります。"
+  ],
+  "answer": "A",
+  "evidence": "ベランダberandabalcony"
+ },
+ {
+  "sub": "m2-home-things",
+  "level": "Apply",
+  "q": "You want to cook rice. Which kitchen appliance do you use?",
+  "options": [
+   "せんたくき",
+   "すいはんき",
+   "でんしレンジ",
+   "れいぞうこ"
+  ],
+  "answer": "B",
+  "evidence": "すいはんきsuihankirice cooker"
+ },
+ {
+  "sub": "m2-home-things",
+  "level": "Apply",
+  "q": "You describe the bedding in a Japanese room. Which word fits?",
+  "options": [
+   "ベッド",
+   "ソファ",
+   "カーテン",
+   "ふとん"
+  ],
+  "answer": "D",
+  "evidence": "In a Japanese room the bedding is ふとん."
+ },
+ {
+  "sub": "m2-home-things",
+  "level": "Analyze",
+  "q": "Which set matches the kitchen group in the notes' room grouping?",
+  "options": [
+   "れいぞうこ, すいはんき, でんしレンジ",
+   "ベッド, ふとん, つくえ",
+   "テレビ, ソファ, カーテン",
+   "ほんだな, かがみ, いす"
+  ],
+  "answer": "A",
+  "evidence": "キッチン れいぞうこすいはんきでんしレンジ"
+ },
+ {
+  "sub": "m2-home-things",
+  "level": "Evaluate",
+  "q": "A learner wants a study plan for furniture words. Which plan do the notes support?",
+  "options": [
+   "Memorise the words in alphabetical order",
+   "Learn only the katakana words",
+   "Learn furniture by room, so each word comes with a place you can picture",
+   "Avoid linking words to places"
+  ],
+  "answer": "C",
+  "evidence": "A useful trick is to learn furniture by room, so each word comes with a place you can picture."
+ },
+ {
+  "sub": "m2-home-things",
+  "level": "Create",
+  "q": "Which sentence says \"There are a bookshelf, a mirror and a clock\"?",
+  "options": [
+   "ほんだなを かがみを とけいが あります。",
+   "ほんだなと かがみと とけいが います。",
+   "ほんだなと かがみと とけいは ありません。",
+   "ほんだなと かがみと とけいが あります。"
+  ],
+  "answer": "D",
+  "evidence": "かがみkagamimirror"
+ },
+ {
+  "sub": "m2-home-things",
+  "level": "Understand",
+  "q": "Why is ベッド written in katakana while つくえ is not?",
+  "options": [
+   "Because ベッド is a verb",
+   "A Western bed is a loanword, while the desk is native",
+   "Because katakana is for older furniture",
+   "Because つくえ is a loanword"
+  ],
+  "answer": "B",
+  "evidence": "as expected for a Western bed"
+ }
+]

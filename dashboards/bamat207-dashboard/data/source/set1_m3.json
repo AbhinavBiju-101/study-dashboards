@@ -1,0 +1,1172 @@
+{
+ "questions": [
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-null",
+   "bloom": "Remember",
+   "question": "In a hypothesis test, which of the two hypotheses always contains the equality (=, ≤ or ≥)?",
+   "options": [
+    "The alternative hypothesis H₁",
+    "Both H₀ and H₁",
+    "The null hypothesis H₀",
+    "Neither; the equality only appears in the test statistic"
+   ],
+   "answer": 2,
+   "explanation": "H₀ is the default claim and must pin down a value so that one exact reference curve exists; H₁ is the claim we seek evidence for.",
+   "source": "s1 1.1 definition: H₀ always contains the equality"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-null",
+   "bloom": "Understand",
+   "question": "For a normal population with known σ, which of these is a simple hypothesis?",
+   "options": [
+    "H: μ > 500",
+    "H: μ ≠ 500",
+    "H: μ < 500",
+    "H: μ = 500"
+   ],
+   "answer": 3,
+   "explanation": "A simple hypothesis fixes the distribution completely; one-sided and two-sided alternatives leave freedom and are composite.",
+   "source": "s1 1.1 definition of simple vs composite (H: μ=500 simple; μ>500, μ≠500 composite)"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-null",
+   "bloom": "Apply",
+   "question": "A packing line is set to fill 500 g. A customer group claims packs are underfilled. Which pair of hypotheses should be tested?",
+   "options": [
+    "H₀: μ = 500 vs H₁: μ < 500",
+    "H₀: μ = 500 vs H₁: μ ≠ 500",
+    "H₀: μ < 500 vs H₁: μ = 500",
+    "H₀: μ = 500 vs H₁: μ > 500"
+   ],
+   "answer": 0,
+   "explanation": "'Below the label' gives a left-tailed H₁, and H₀ holds the equality. The two-sided version answers 'has the line drifted?'.",
+   "source": "s1 1.1 worked example (b): underfilled claim gives H₁: μ<500"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-null",
+   "bloom": "Analyze",
+   "question": "A manager is told the line may have changed. Only after seeing that the sample mean (502.8 g) is above 500 does she choose H₁: μ > 500 instead of μ ≠ 500. What is wrong?",
+   "options": [
+    "The direction of H₁ must come from the question asked, not from which way the sample fell; choosing afterwards makes the test unfair",
+    "Nothing; a one-sided test is always preferable because it is more powerful",
+    "H₁ must always be two-sided",
+    "The sample mean should have been used to define H₀ instead"
+   ],
+   "answer": 0,
+   "explanation": "One-sided versus two-sided must be decided before seeing the data; switching after peeking is the p-hacking mistake.",
+   "source": "s1 1.1 misconception and s2 2.1 'honest caution': never choose direction after peeking"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-null",
+   "bloom": "Evaluate",
+   "question": "A test of H₀: μ = 500 does not reject at the 5% level using a very small sample. A colleague concludes 'H₀ has been proved'. Which assessment is best?",
+   "options": [
+    "Justified: not rejecting means H₀ is true with 95% probability",
+    "Unjustified: failing to reject only means the evidence was not strong enough, and a small sample can miss a false H₀",
+    "Justified, but only if the sample mean is close to 500",
+    "Unjustified because the test should have been repeated at α = 0.10 and then H₀ would be rejected"
+   ],
+   "answer": 1,
+   "explanation": "Say 'fail to reject H₀' or 'no significant evidence', not 'H₀ is true'.",
+   "source": "s1 1.1 misconception: failing to reject does not prove H₀"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-null",
+   "bloom": "Create",
+   "question": "A factory wants evidence that a new process has RAISED the mean fill above 500 g. Which set-up is appropriate before any data are collected?",
+   "options": [
+    "H₀: μ = 500 and H₁: μ > 500, with the one-sided direction fixed in advance",
+    "H₀: μ > 500 and H₁: μ = 500, so the wanted result is the default",
+    "H₀: μ = 500 and H₁: μ ≠ 500, because the direction can be set after the data",
+    "H₀: μ ≠ 500 and H₁: μ = 500"
+   ],
+   "answer": 0,
+   "explanation": "The claim to be proved becomes H₁ (right-tailed here), while H₀ keeps the equality.",
+   "source": "s1 1.1 'why the null gets the equality': 'raised the mean' gives H₁: μ>500"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-err",
+   "bloom": "Remember",
+   "question": "What is a Type I error?",
+   "options": [
+    "Failing to reject H₀ when H₀ is false",
+    "Rejecting H₀ when H₀ is true",
+    "Rejecting H₀ when H₀ is false",
+    "Failing to reject H₀ when H₀ is true"
+   ],
+   "answer": 1,
+   "explanation": "α = P(reject H₀ | H₀ true) is the Type I error probability; failing to reject a false H₀ is Type II.",
+   "source": "s1 1.2 definitions of Type I error and α"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-err",
+   "bloom": "Apply",
+   "question": "H₀: μ = 100 vs H₁: μ = 104, σ = 10, n = 25, α = 0.05, right-tailed. The cut-off is c = 103.29 and β = Φ((103.29 − 104)/2). What is the power?",
+   "options": [
+    "About 0.361",
+    "About 0.950",
+    "About 0.639",
+    "About 0.060"
+   ],
+   "answer": 2,
+   "explanation": "β = Φ(−0.355) ≈ 0.361, so power = 1 − β ≈ 0.639; 0.361 is β itself.",
+   "source": "s1 1.2 worked example n=25: c=103.29, β=0.361, power 0.639"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-err",
+   "bloom": "Apply",
+   "question": "H₀: μ = 100 vs H₁: μ = 104, σ = 10, α = 0.05, right-tailed, n = 64. Using z = 1.645, what is the cut-off c for rejecting H₀?",
+   "options": [
+    "c ≈ 103.29",
+    "c ≈ 102.45",
+    "c ≈ 102.06",
+    "c ≈ 101.25"
+   ],
+   "answer": 2,
+   "explanation": "σ/√n = 10/8 = 1.25, so c = 100 + 1.645 × 1.25 ≈ 102.06. 103.29 is the n = 25 cut-off and 102.45 wrongly uses the two-sided 1.96.",
+   "source": "s1 1.2 worked example n=64: σ/√n=1.25, c=102.06"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-err",
+   "bloom": "Understand",
+   "question": "With the sample size fixed, why does moving the cut-off c to the right reduce α but increase β?",
+   "options": [
+    "Moving c changes the true value of μ under H₁",
+    "A larger c increases the standard error σ/√n",
+    "α and β are always equal, so both change together in the same direction",
+    "Less of the H₀ curve lies beyond c, but more of the H₁ curve lies to the left of c"
+   ],
+   "answer": 3,
+   "explanation": "α is the H₀ area to the right of c; β is the H₁ area to the left of c, so shifting c trades one for the other.",
+   "source": "s1 1.2 'why α and β pull against each other'"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-err",
+   "bloom": "Analyze",
+   "question": "A study wants more power without changing n or σ. Which change achieves it, and what is its price?",
+   "options": [
+    "Lower α from 0.05 to 0.01; the cost is that the test becomes less sensitive to the effect size",
+    "Raise α from 0.05 to 0.10; there is no price because β falls",
+    "Lower σ; the price is that α must rise",
+    "Raise α from 0.05 to 0.10; the cut-off moves toward H₀ and false alarms become more frequent"
+   ],
+   "answer": 3,
+   "explanation": "Raising α lowers β (more power) at the cost of more Type I errors; lowering σ also helps but costs better instruments, not a higher α.",
+   "source": "s1 1.2 table 'to get more power you can...' (raise α: false alarms)"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-err",
+   "bloom": "Evaluate",
+   "question": "A researcher says 'with α = 0.05 there is a 5% chance that H₀ is true'. Which evaluation is correct?",
+   "options": [
+    "Correct: α is the posterior probability of H₀",
+    "Correct, provided β is also 0.05",
+    "Incorrect: α is the probability of rejecting H₀ given that it is true, a long-run property of the procedure",
+    "Incorrect: α is the probability that a rejection is wrong"
+   ],
+   "answer": 2,
+   "explanation": "The probability that H₀ is true would need a prior (Bayes); α conditions on H₀ being true, not on rejection.",
+   "source": "s1 1.2 misconception about α"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-err",
+   "bloom": "Analyze",
+   "question": "For H₀: μ = 100 with n = 25 and σ = 10 (α = 0.05), power is 0.26 at μ = 102, 0.64 at 104, 0.91 at 106 and 0.99 at 108. What pattern does this show, and what is 'power' at μ = 100?",
+   "options": [
+    "Power is constant at 0.64 because it depends only on α",
+    "Power falls as the true mean moves further from 100; at μ = 100 it equals 1",
+    "Power rises as the true mean moves further from 100; at μ = 100 it equals α = 0.05",
+    "Power rises with the true mean, and at μ = 100 it equals β"
+   ],
+   "answer": 2,
+   "explanation": "Large effects are easy to detect, small ones hard; when H₀ is actually true the rejection probability is just α.",
+   "source": "s1 1.2 Figure 1.5 caption: power values at μ=102,104,106,108 and α at μ=100"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-proc",
+   "bloom": "Remember",
+   "question": "Which definition of the p-value is correct?",
+   "options": [
+    "The probability that H₀ is true given the observed data",
+    "The probability of a Type II error",
+    "The probability, assuming H₀ is true, of a statistic at least as extreme as the one observed",
+    "The significance level chosen before sampling"
+   ],
+   "answer": 2,
+   "explanation": "p = P(data this extreme | H₀), not P(H₀ | data). Reject H₀ when p ≤ α.",
+   "source": "s1 1.3 definition of p-value"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-proc",
+   "bloom": "Apply",
+   "question": "H₀: μ = 500 vs H₁: μ ≠ 500, σ = 8, n = 36, x̄ = 502.8, giving z = 2.10. What is the two-sided p-value?",
+   "options": [
+    "About 0.0179",
+    "About 0.0357",
+    "About 0.9643",
+    "About 0.0143"
+   ],
+   "answer": 1,
+   "explanation": "Each tail beyond 2.10 holds 0.0179 and the two tails add to 0.0357. 0.0179 is the one-sided p-value.",
+   "source": "s1 1.3 worked example: z=2.10, p=2(0.0179)=0.0357"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-proc",
+   "bloom": "Apply",
+   "question": "For the packing-line test (z = 2.10, two-sided p = 0.0357), what is the decision at α = 0.01?",
+   "options": [
+    "Reject H₀, since 2.10 > 1.96",
+    "Fail to reject H₀, since 0.0357 > 0.01 and 2.10 < 2.576",
+    "Reject H₀, since 0.0357 < 0.05",
+    "Fail to reject H₀, since 2.10 > 1.645"
+   ],
+   "answer": 1,
+   "explanation": "At α = 0.01 the two-sided cut-off is 2.576, so the conclusion changes; that is why α must be fixed beforehand.",
+   "source": "s1 1.3 'what changes at other settings'"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-proc",
+   "bloom": "Understand",
+   "question": "Why do the critical-value rule and the p-value rule always give the same decision?",
+   "options": [
+    "Because the p-value is always equal to α",
+    "The statistic lies in the rejection region exactly when the tail area beyond it is at most α",
+    "Because the critical value is computed from the sample data",
+    "Because both rules use the Type II error probability"
+   ],
+   "answer": 1,
+   "explanation": "The p-value is the smallest α at which H₀ would be rejected.",
+   "source": "s1 1.3 'why the two rules always agree'"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-proc",
+   "bloom": "Evaluate",
+   "question": "A study with a huge sample reports p = 0.0001 for a trivial difference in means. Which conclusion is best?",
+   "options": [
+    "The difference is statistically significant but may be too small to matter; look at the size of the difference as well as p",
+    "The tiny p proves the effect is large",
+    "The tiny p proves H₁ is true with probability 99.99%",
+    "The result is invalid because p must be at least α"
+   ],
+   "answer": 0,
+   "explanation": "With a huge n even a trivial difference gives a tiny p; p does not measure effect size.",
+   "source": "s1 1.3 misconceptions about p: small p does not mean big effect"
+  },
+  {
+   "module": 3,
+   "topic": "m3-hyp",
+   "subtopic": "m3-hyp-proc",
+   "bloom": "Analyze",
+   "question": "An analyst runs a test, sees p = 0.0357, and then decides to use α = 0.05 because it makes the result significant. What is the problem?",
+   "options": [
+    "None; α is always chosen after computing p",
+    "Choosing α after seeing p makes the long-run error rate meaningless",
+    "The result should then be judged at α = 0.0357 only",
+    "p = 0.0357 is too large to ever be significant"
+   ],
+   "answer": 1,
+   "explanation": "α must be set in advance as the long-run Type I error rate.",
+   "source": "s1 1.3 misconception: pick α after seeing p"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-z",
+   "bloom": "Remember",
+   "question": "For the one-proportion Z-test, which condition makes the normal approximation valid?",
+   "options": [
+    "n ≥ 10 only",
+    "np₀ ≥ 10 and n(1 − p₀) ≥ 10",
+    "np̂ ≥ 5 and nq̂ ≥ 5 using the sample proportion",
+    "σ must be known"
+   ],
+   "answer": 1,
+   "explanation": "The check uses the null value p₀ and requires both np₀ and n(1−p₀) to be at least 10.",
+   "source": "s2 2.1 statistics box: validity np₀≥10 and n(1−p₀)≥10"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-z",
+   "bloom": "Apply",
+   "question": "Machine A: n₁ = 40, x̄₁ = 52.3, σ₁ = 6. Machine B: n₂ = 50, x̄₂ = 49.8, σ₂ = 7. For H₀: μ₁ = μ₂, what is the Z statistic?",
+   "options": [
+    "z ≈ 1.33",
+    "z ≈ 2.50",
+    "z ≈ 8.6",
+    "z ≈ 1.82"
+   ],
+   "answer": 3,
+   "explanation": "SE = √(36/40 + 49/50) = 1.3711, so z = 2.5/1.3711 ≈ 1.82. Forgetting the square root gives 1.33; using σ instead of σ² gives a far larger value.",
+   "source": "s2 2.1 worked example 1: two machines, SE=1.3711, z=1.823"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-z",
+   "bloom": "Apply",
+   "question": "A supplier claims at most 5% defective. In n = 200 items, 18 are defective (p̂ = 0.09). For H₀: p = 0.05 vs H₁: p > 0.05, what is z?",
+   "options": [
+    "z ≈ 1.98",
+    "z ≈ 0.62",
+    "z ≈ 2.60",
+    "z ≈ 0.04"
+   ],
+   "answer": 2,
+   "explanation": "SE₀ = √(0.05×0.95/200) = 0.01541, so z = 0.04/0.01541 ≈ 2.60. Using p̂ in the SE gives 1.98.",
+   "source": "s2 2.1 worked example 2: SE₀=0.01541, z=2.596"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-z",
+   "bloom": "Understand",
+   "question": "Why does the Z-test for a proportion use p₀ rather than p̂ in the standard error?",
+   "options": [
+    "A test assumes H₀ is true, so the null value p₀ is the correct basis for the variance of p̂",
+    "p̂ is unknown until after the test",
+    "p₀ makes the statistic follow a t-distribution",
+    "Using p̂ would make the sample size irrelevant"
+   ],
+   "answer": 0,
+   "explanation": "Under H₀, Var(p̂) = p₀(1−p₀)/n; confidence intervals use p̂ since they have no null value.",
+   "source": "s2 2.1 'why these denominators' and misconception about using p̂ in a test"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-z",
+   "bloom": "Analyze",
+   "question": "In the defective-items example (n = 200, 18 defective, H₀: p = 0.05), the z-test gives p ≈ 0.0047 while the exact binomial tail gives P(X ≥ 18) = 0.0121. What follows at α = 0.01?",
+   "options": [
+    "Both methods reject, so the choice does not matter",
+    "The approximation says reject but the exact test says do not reject; np₀ = 10 is at the lower limit, so the exact test is preferable",
+    "Both methods fail to reject at α = 0.01",
+    "The exact p-value is smaller, so the exact test rejects more easily"
+   ],
+   "answer": 1,
+   "explanation": "0.0047 < 0.01 < 0.0121; the normal approximation is rough in the tail when np₀ is near 10.",
+   "source": "s2 2.1 worked example 2: exact binomial check p=0.0121"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-z",
+   "bloom": "Evaluate",
+   "question": "The two-machine test gave two-sided p = 0.0683 (not significant at 5%). A technician notes that the one-sided p is 0.0341 and so reports a significant result for 'A is larger'. Evaluate this.",
+   "options": [
+    "Acceptable: one-sided tests are always valid when the sample difference is positive",
+    "Not acceptable: the one-sided direction was chosen after seeing the sign of the data, which is p-hacking",
+    "Acceptable because 0.0341 is exactly half of 0.0683",
+    "Not acceptable because one-sided p-values cannot be below two-sided ones"
+   ],
+   "answer": 1,
+   "explanation": "A one-sided H₁ is legitimate only if the question was posed in that direction in advance.",
+   "source": "s2 2.1 worked example 1: 'honest caution' p=0.0683 vs one-sided 0.0341"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-t",
+   "bloom": "Remember",
+   "question": "In the pooled two-sample t-test with sample sizes n₁ and n₂, how many degrees of freedom does the t-distribution have?",
+   "options": [
+    "n₁ + n₂",
+    "n₁ + n₂ − 2",
+    "n₁ + n₂ − 1",
+    "n₁ − 1 only"
+   ],
+   "answer": 1,
+   "explanation": "Two means were estimated, costing two degrees of freedom.",
+   "source": "s2 2.2 statistics box and misconception: ν = n₁+n₂−2 for pooled"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-t",
+   "bloom": "Apply",
+   "question": "A bulb maker claims mean life 50 (hundred hours). A sample of n = 10 gives x̄ = 48.2, s = 3.1. For H₀: μ = 50 vs H₁: μ ≠ 50 at α = 0.05 (critical values ±2.262), what is the outcome?",
+   "options": [
+    "t ≈ −1.84, which is below −1.645, so reject H₀",
+    "t ≈ −5.81, so reject H₀",
+    "t ≈ −1.84, which lies inside ±2.262, so fail to reject H₀",
+    "t ≈ −1.84, so reject H₀ because ν = 10"
+   ],
+   "answer": 2,
+   "explanation": "SE = 3.1/√10 = 0.980, t = −1.8/0.980 ≈ −1.84 with ν = 9; |t| < 2.262. Forgetting the √n gives −5.81.",
+   "source": "s2 2.2 worked example 1: t=−1.836, ν=9, crit 2.262, p=0.0995"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-t",
+   "bloom": "Apply",
+   "question": "Method 1: n₁ = 8, s₁ = 2.0. Method 2: n₂ = 10, s₂ = 2.4. What is the pooled variance S_p²?",
+   "options": [
+    "About 4.88",
+    "About 4.44",
+    "About 4.99",
+    "About 9.76"
+   ],
+   "answer": 2,
+   "explanation": "S_p² = (7×4 + 9×5.76)/16 = 79.84/16 ≈ 4.99. A plain average of the variances gives 4.88, and dividing by 18 gives 4.44.",
+   "source": "s2 2.2 worked example 2: S_p²=79.84/16=4.99"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-t",
+   "bloom": "Understand",
+   "question": "Why is a paired t-test usually more sensitive than treating before and after scores as two independent groups?",
+   "options": [
+    "It doubles the sample size",
+    "It uses the normal distribution instead of t",
+    "It analyses the differences, so subject-to-subject variation cancels",
+    "It assumes the two groups have equal variances"
+   ],
+   "answer": 2,
+   "explanation": "The paired test is a one-sample test on the differences d_i.",
+   "source": "s2 2.2 'why t, why pooled, why paired'"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-t",
+   "bloom": "Analyze",
+   "question": "Six students' scores before and after a course give paired t = 5.26 (p = 0.0033), but treating the same 12 numbers as independent groups gives t = 1.31 (p = 0.22). What explains the gap?",
+   "options": [
+    "The large spread between students (78 to 95) buries the effect in the independent analysis, while pairing removes it",
+    "The independent test has too many degrees of freedom",
+    "The paired test is wrong because the data are not normal",
+    "The independent test is only valid for n > 30"
+   ],
+   "answer": 0,
+   "explanation": "Pairing cancels between-student variation, leaving the consistent drop.",
+   "source": "s2 2.2 worked example 3: contrast with independent analysis, t=1.31 p=0.22"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-t",
+   "bloom": "Evaluate",
+   "question": "In the pooled test (t = 2.076, cut-off ±2.120, p = 0.0543) the unpooled Welch version gives p = 0.0500. Which report is best?",
+   "options": [
+    "Report 'significant' because Welch gives p = 0.0500",
+    "Report 'highly non-significant' because 2.076 < 2.120",
+    "Report the p-values and note that the verdict depends on the equal-variance assumption, since the result is right at the line",
+    "Report only whether H₀ was rejected, never the p-value"
+   ],
+   "answer": 2,
+   "explanation": "A result this close to the line depends on assumptions; give the p-value, not just a verdict.",
+   "source": "s2 2.2 worked example 2: pooled p=0.0543 vs Welch p=0.0500"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-t",
+   "bloom": "Create",
+   "question": "A clinic wants to test whether a diet changes weight, measuring the same 10 people before and after. Which analysis plan fits?",
+   "options": [
+    "Run a pooled two-sample t-test with ν = 18",
+    "Compute each person's difference d = x − y and run a one-sample t-test on the d's with ν = 9",
+    "Run a two-sample Z-test, assuming σ is known",
+    "Run an F-test of the before and after means"
+   ],
+   "answer": 1,
+   "explanation": "Same subjects measured twice form one sample of differences, with ν = n − 1.",
+   "source": "s2 2.2 paired design: d_i = x_i − y_i, T = d̄/(S_d/√n) ~ t_{n−1}"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-f",
+   "bloom": "Remember",
+   "question": "For independent normal samples, the F-test of H₀: σ₁² = σ₂² uses which statistic and reference distribution?",
+   "options": [
+    "F = S₁²/S₂² ~ F with (n₁, n₂) degrees of freedom",
+    "F = S₁ − S₂ ~ t with n₁+n₂−2 degrees of freedom",
+    "F = x̄₁/x̄₂ ~ F with (n₁−1, n₂−1) degrees of freedom",
+    "F = S₁²/S₂² ~ F with (n₁−1, n₂−1) degrees of freedom"
+   ],
+   "answer": 3,
+   "explanation": "Under H₀ the σ's cancel, leaving the ratio of sample variances.",
+   "source": "s2 2.3 statistic box"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-f",
+   "bloom": "Apply",
+   "question": "Instrument 1: n₁ = 10, s₁² = 18.5. Instrument 2: n₂ = 8, s₂² = 7.9, α = 0.05 two-sided, cut-offs 0.2383 and 4.823 for F(9,7). What is the conclusion?",
+   "options": [
+    "F = 2.34 lies between the cut-offs, so fail to reject equal variances",
+    "F = 2.34 exceeds 1.96, so reject",
+    "F = 2.34 lies between the cut-offs, so the variances are proved equal",
+    "F = 0.43, so reject because it is below 1"
+   ],
+   "answer": 0,
+   "explanation": "F = 18.5/7.9 = 2.342, inside (0.238, 4.823); two-sided p = 0.275.",
+   "source": "s2 2.3 worked example: F=2.342, cut-offs 4.823 and 0.2383"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-f",
+   "bloom": "Apply",
+   "question": "For the pooled-t data (n₁ = 8, s₁ = 2.0; n₂ = 10, s₂ = 2.4), the larger variance is placed on top. What are the F statistic and its degrees of freedom?",
+   "options": [
+    "F = 1.44 with (7, 9) degrees of freedom",
+    "F = 0.69 with (9, 7) degrees of freedom",
+    "F = 1.20 with (9, 7) degrees of freedom",
+    "F = 1.44 with (9, 7) degrees of freedom"
+   ],
+   "answer": 3,
+   "explanation": "F = 2.4²/2.0² = 1.44; the numerator is the n = 10 sample so ν₁ = 9, ν₂ = 7. 1.20 forgets to square.",
+   "source": "s2 2.3 'linking back': F=1.44 with df (9,7)"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-f",
+   "bloom": "Understand",
+   "question": "Why is it customary to put the larger sample variance in the numerator?",
+   "options": [
+    "It makes the F-test one-sided automatically",
+    "Then F ≥ 1 and only the upper cut-off (using α/2 for a two-sided test) is needed",
+    "It guarantees H₀ is rejected",
+    "It changes the degrees of freedom to n₁ + n₂ − 2"
+   ],
+   "answer": 1,
+   "explanation": "The lower-tail table value is awkward, so the ratio is arranged to be at least 1.",
+   "source": "s2 2.3 'convenient habit'"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-f",
+   "bloom": "Analyze",
+   "question": "P(F₉,₇ > 2.342) = 0.1374. Which statement correctly gives the two-sided p-value for H₁: σ₁² ≠ σ₂²?",
+   "options": [
+    "p = 0.1374, since one tail is enough",
+    "p = 1 − 0.1374 = 0.863",
+    "p = 0.1374² ≈ 0.019",
+    "p = 2 × 0.1374 ≈ 0.275, since P(F₇,₉ < 1/2.342) is the same event"
+   ],
+   "answer": 3,
+   "explanation": "Inverting the ratio and swapping the df gives the same probability, so the two tails are equal and are doubled.",
+   "source": "s2 2.3 worked example 'independent check (reciprocal rule)'"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-f",
+   "bloom": "Evaluate",
+   "question": "For the pooled-t data the F-test gave p = 0.645. A colleague says 'this proves the variances are equal'. Which evaluation is best?",
+   "options": [
+    "Correct: p = 0.645 is the probability the variances are equal",
+    "Wrong: p = 0.645 shows the variances differ",
+    "Correct: a large p proves H₀ in any F-test",
+    "Overstated: a non-significant F shows no sign of a difference, so pooling is reasonable, but it does not prove equality and small samples have little power"
+   ],
+   "answer": 3,
+   "explanation": "A non-significant F does not prove the variances equal.",
+   "source": "s2 2.3 'linking back' note on pooled-t data p=0.645"
+  },
+  {
+   "module": 3,
+   "topic": "m3-par",
+   "subtopic": "m3-par-f",
+   "bloom": "Analyze",
+   "question": "A researcher finds a 'significant' F-ratio for two populations that are known to have equal variances but heavy tails. What is the most likely explanation?",
+   "options": [
+    "The F-test is far more sensitive to non-normality than the t-test, so heavy tails can produce a spurious result",
+    "The F-test needs n > 30",
+    "Heavy tails reduce the F statistic below 1",
+    "The df were in the wrong order, which always causes a false rejection"
+   ],
+   "answer": 0,
+   "explanation": "Non-normality can make F significant even when σ₁² = σ₂².",
+   "source": "s2 2.3 misconception: F-test sensitive to non-normality"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-gof",
+   "bloom": "Remember",
+   "question": "In a chi-square goodness-of-fit test with k categories and m parameters estimated from the data, what are the degrees of freedom?",
+   "options": [
+    "k − 1",
+    "k − m",
+    "(k − 1)(m − 1)",
+    "k − 1 − m"
+   ],
+   "answer": 3,
+   "explanation": "Each constraint (fixed total, estimated parameter) removes one degree of freedom.",
+   "source": "s3 3.1 setting: ν = k−1−m"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-gof",
+   "bloom": "Apply",
+   "question": "120 die rolls give counts 25, 17, 15, 23, 24, 16 for faces 1 to 6 (expected 20 each). What is the χ² statistic?",
+   "options": [
+    "0.83",
+    "16.7",
+    "20.0",
+    "5.0"
+   ],
+   "answer": 3,
+   "explanation": "Σ(O−E)² = 100 and each E = 20, so χ² = 5.0. Dividing by n = 120 or by 6 are slips.",
+   "source": "s3 3.1 worked example 1: χ²=100/20=5.0"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-gof",
+   "bloom": "Apply",
+   "question": "Calls per minute over 200 minutes total 160 calls (λ̂ = 0.8). Poisson fitted counts use 4 categories (0, 1, 2, 3 or more). How many degrees of freedom does the goodness-of-fit test have?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "answer": 0,
+   "explanation": "ν = 4 − 1 − 1 = 2, because λ was estimated from the data.",
+   "source": "s3 3.1 worked example 2: k=4, one parameter, ν=2"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-gof",
+   "bloom": "Apply",
+   "question": "In the Poisson example with λ̂ = 0.8 and 200 minutes, P(0 calls) = 0.4493. What is the expected number of minutes with 0 calls?",
+   "options": [
+    "About 89.87",
+    "About 85",
+    "About 0.4493",
+    "About 160"
+   ],
+   "answer": 0,
+   "explanation": "E = n p = 200 × 0.4493 ≈ 89.87; 85 is the observed count.",
+   "source": "s3 3.1 worked example 2: expected counts 89.87, 71.89, 28.76, 9.48"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-gof",
+   "bloom": "Analyze",
+   "question": "For the Poisson data (χ² = 1.467), using ν = 3 gives p = 0.690 whereas the correct ν = 2 gives p = 0.480. What does this show?",
+   "options": [
+    "Using extra df makes the test more powerful",
+    "Forgetting the estimated λ makes the cut-off too generous and the model look better than it is",
+    "The p-value does not depend on the df",
+    "ν = 3 is correct because there are three expected counts above 5"
+   ],
+   "answer": 1,
+   "explanation": "The correct df subtract the estimated parameter.",
+   "source": "s3 3.1 'what goes wrong with the wrong df': p=0.690 vs 0.480"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-gof",
+   "bloom": "Evaluate",
+   "question": "A fair-die test gives χ² = 5.0 (ν = 5, p = 0.416). Which conclusion is best?",
+   "options": [
+    "The die is proved fair",
+    "The die is unfair because χ² is not 0",
+    "The die is fair with 41.6% probability",
+    "No significant evidence the die is unfair; gaps this size occur about 42% of the time with a fair die, but this does not prove fairness"
+   ],
+   "answer": 3,
+   "explanation": "Gaps of this size are typical for a fair die; non-significance does not prove the model.",
+   "source": "s3 3.1 worked example 1 conclusion and misconception on non-significance"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-gof",
+   "bloom": "Understand",
+   "question": "Why is the chi-square test always right-tailed?",
+   "options": [
+    "Because χ² can be negative",
+    "Because the expected counts are always larger than observed",
+    "Any mismatch between observed and expected counts, in either direction, increases the statistic",
+    "Because the α is always placed on the right by convention only"
+   ],
+   "answer": 2,
+   "explanation": "The squared differences are non-negative, so only large values contradict H₀.",
+   "source": "s3 chi-square statistic box: reject for large values"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-ind",
+   "bloom": "Remember",
+   "question": "In a contingency table, how is the expected count in cell (i, j) computed under independence?",
+   "options": [
+    "E = row total / column total",
+    "E = (row total × column total) / grand total",
+    "E = (row total + column total) / grand total",
+    "E = observed count / number of cells"
+   ],
+   "answer": 1,
+   "explanation": "Estimating P(row) = R/n and P(col) = C/n and multiplying by n gives RC/n.",
+   "source": "s3 3.2 setting: E_ij = R_i C_j / n"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-ind",
+   "bloom": "Apply",
+   "question": "Ratings (Low, Medium, High) for two groups of 130: Group A 90, 30, 10; Group B 70, 40, 20 (column totals 160, 70, 30; n = 260). What is the expected count for Group A, Medium?",
+   "options": [
+    "35",
+    "30",
+    "70",
+    "17.5"
+   ],
+   "answer": 0,
+   "explanation": "E = 130 × 70/260 = 35. 30 is the observed count.",
+   "source": "s3 3.2 worked example: Medium expected = 35"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-ind",
+   "bloom": "Apply",
+   "question": "In the same 2 × 3 table, χ² = 7.262. At α = 0.05 (cut-off 5.991), what are the degrees of freedom and the decision?",
+   "options": [
+    "ν = 2; reject H₀, the rating mix differs between groups",
+    "ν = 5; fail to reject H₀",
+    "ν = 2; fail to reject H₀",
+    "ν = 6; reject H₀"
+   ],
+   "answer": 0,
+   "explanation": "ν = (2−1)(3−1) = 2 and 7.262 > 5.991 (p = 0.0265).",
+   "source": "s3 3.2 worked example: ν=2, cut-off 5.991, reject"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-ind",
+   "bloom": "Understand",
+   "question": "Why does independence lead to the expected count R_i C_j / n?",
+   "options": [
+    "Because every cell must contain the same number of items",
+    "Because observed counts are forced to equal expected counts",
+    "Because the margins are unknown and replaced by n",
+    "Independence means P(row i and column j) = P(row i)P(column j), estimated from the margins, then multiplied by n"
+   ],
+   "answer": 3,
+   "explanation": "n × (R_i/n) × (C_j/n) = R_i C_j / n.",
+   "source": "s3 3.2 'why the expected count...'"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-ind",
+   "bloom": "Analyze",
+   "question": "The standardised residuals (O−E)/√E for the rating table are +1.12 (A, Low), −0.85 (A, Medium), −1.29 (A, High), with reversed signs for Group B. What do they show?",
+   "options": [
+    "Group A leans toward High, since its residual is largest in size",
+    "Only the (A, High) cell causes the significance",
+    "The test is invalid because residuals are not zero",
+    "Group A leans toward Low and Group B toward High; no single cell is extreme, the overall pattern is what is significant"
+   ],
+   "answer": 3,
+   "explanation": "Positive residual = more than expected, so A is over-represented in Low and under-represented in High.",
+   "source": "s3 3.2 worked example: standardised residuals"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-ind",
+   "bloom": "Apply",
+   "question": "For a 2 × 2 table (30/100 vs 45/100 successes) χ² = 4.8. What is |z| for the two-proportion z-test on the same data?",
+   "options": [
+    "√4.8 ≈ 2.19",
+    "4.8",
+    "2.4",
+    "4.8² ≈ 23"
+   ],
+   "answer": 0,
+   "explanation": "For a 2 × 2 table χ² = z², so |z| = √4.8 ≈ 2.19.",
+   "source": "s3 3.2 special case check: χ²=z²=4.8 for 30/100 vs 45/100"
+  },
+  {
+   "module": 3,
+   "topic": "m3-chi",
+   "subtopic": "m3-chi-ind",
+   "bloom": "Evaluate",
+   "question": "A significant independence test (χ² = 7.262, n = 260, Cramér's V ≈ 0.17) is reported as 'being in Group A causes lower ratings, strongly'. What is the best assessment?",
+   "options": [
+    "Correct: p < 0.05 shows causation",
+    "Overstated: significance shows association, not causation, and the effect size is modest",
+    "Correct: V = 0.17 shows a strong effect",
+    "Overstated only because the sample is too large for a chi-square test"
+   ],
+   "answer": 1,
+   "explanation": "A significant χ² shows association only; V = √(7.262/260) ≈ 0.17 is modest.",
+   "source": "s3 3.2 misconceptions: association not causation, V=0.17"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-build",
+   "bloom": "Remember",
+   "question": "What is the general shape of the confidence intervals in this course?",
+   "options": [
+    "estimate ± (standard error) / (critical value)",
+    "estimate × (critical value) ± standard error",
+    "estimate ± σ for individual observations",
+    "estimate ± (critical value) × (standard error)"
+   ],
+   "answer": 3,
+   "explanation": "The second term is the margin of error.",
+   "source": "s4 4.1 definition: estimate ± critical value × SE"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-build",
+   "bloom": "Apply",
+   "question": "n = 36, x̄ = 502.8, σ = 8. What is the 99% confidence interval for μ (z = 2.576)?",
+   "options": [
+    "(500.19, 505.41)",
+    "(500.61, 504.99)",
+    "(499.37, 506.23)",
+    "(494.2, 511.4)"
+   ],
+   "answer": 2,
+   "explanation": "Margin = 2.576 × 8/6 = 3.434. (500.19, 505.41) is the 95% interval.",
+   "source": "s4 4.1 worked example 1: 99% interval (499.37, 506.23)"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-build",
+   "bloom": "Apply",
+   "question": "n = 10, x̄ = 48.2, s = 3.1 with σ unknown. Which is the 95% confidence interval for the mean (t₀.₀₂₅,₉ = 2.262)?",
+   "options": [
+    "(46.28, 50.12)",
+    "(45.98, 50.42)",
+    "(45.00, 51.40)",
+    "(47.22, 49.18)"
+   ],
+   "answer": 1,
+   "explanation": "Margin = 2.262 × 3.1/√10 = 2.218. (46.28, 50.12) wrongly uses z = 1.96 and is too narrow.",
+   "source": "s4 4.1 worked example 2: t interval (45.98, 50.42)"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-build",
+   "bloom": "Apply",
+   "question": "Of 200 items, 18 are defective (p̂ = 0.09, SE = 0.02024). What is the 95% confidence interval for the defect proportion?",
+   "options": [
+    "(0.0503, 0.1297)",
+    "(0.0598, 0.1202)",
+    "(0.0900, 0.1297)",
+    "(0.0503, 0.0900)"
+   ],
+   "answer": 0,
+   "explanation": "Margin = 1.96 × 0.02024 ≈ 0.0397. (0.0598, 0.1202) wrongly uses the test's SE of 0.0154.",
+   "source": "s4 4.1 worked example 3: proportion CI"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-build",
+   "bloom": "Understand",
+   "question": "Why does the CI for a proportion use p̂ in the standard error while the Z-test uses p₀?",
+   "options": [
+    "Because p̂ is more accurate than p₀ for all tests",
+    "Because intervals only apply when n < 30",
+    "An interval has no null value, so p̂ is plugged in; a test assumes H₀",
+    "Because CIs ignore sampling variation"
+   ],
+   "answer": 2,
+   "explanation": "Test SE ≈ 0.0154; interval SE ≈ 0.0202.",
+   "source": "s4 4.1 'why the formula has this shape' and worked example 3 note"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-build",
+   "bloom": "Analyze",
+   "question": "Simulations show that x̄ ± 1.96 s/√n captured the true mean 87.9% of the time at n = 5 and 93.9% at n = 25, while the t-interval at n = 25 captured it 95.1%. What does this imply?",
+   "options": [
+    "With estimated σ and small n, z under-covers; the t correction is necessary",
+    "The t-interval is wider only to look cautious",
+    "z-intervals are always exactly 95%",
+    "Coverage does not depend on the critical value"
+   ],
+   "answer": 0,
+   "explanation": "Estimating σ by s adds variability that t accounts for.",
+   "source": "s4 4.1 worked example 2 simulation check"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-build",
+   "bloom": "Evaluate",
+   "question": "A student interprets the 95% CI (500.19, 505.41) as where an individual pack's weight will fall. Evaluate this reading.",
+   "options": [
+    "Wrong: a CI is about the mean; individuals vary by σ = 8, not σ/√n = 1.33",
+    "Correct: 95% of packs lie in the interval",
+    "Correct because the CI is based on the sample",
+    "Wrong because the interval should be centred at 500"
+   ],
+   "answer": 0,
+   "explanation": "The CI describes the mean, whereas individual measurements vary far more.",
+   "source": "s4 4.1 misconception: CI is for the mean not a single observation"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-interp",
+   "bloom": "Remember",
+   "question": "What does '95% confident' refer to?",
+   "options": [
+    "The long-run success rate of the method: about 95% of intervals from repeated samples contain μ",
+    "The probability that μ lies in this particular computed interval",
+    "The percentage of data inside the interval",
+    "The probability the next sample mean lies in the interval"
+   ],
+   "answer": 0,
+   "explanation": "The 95% describes the method, not any one interval.",
+   "source": "s4 4.2 'what 95% confident means'"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-interp",
+   "bloom": "Understand",
+   "question": "In 20 simulated samples of n = 25 from N(100, 10²), 18 intervals x̄ ± 1.96×2 capture 100 and 2 miss. What does this illustrate?",
+   "options": [
+    "The true mean moves from sample to sample",
+    "Exactly 19 of 20 intervals must capture the mean",
+    "Every interval has a 5% chance of being a different width",
+    "The interval moves from sample to sample while the true mean is fixed, and about 95% of intervals capture it"
+   ],
+   "answer": 3,
+   "explanation": "μ is a fixed number; the endpoints are random.",
+   "source": "s4 4.2 Figure 4.2 caption: 18 capture, 2 miss"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-interp",
+   "bloom": "Apply",
+   "question": "For the packing line, the 95% interval for the mean is (500.19, 505.41). Which statement is an acceptable reading?",
+   "options": [
+    "95% of packs weigh between 500.19 and 505.41 g",
+    "Values from 500.19 to 505.41 are plausible for μ; 500.0 is not",
+    "A second sample's mean will fall inside with 95% probability",
+    "There is a 95% probability that μ is in this interval, because μ is random"
+   ],
+   "answer": 1,
+   "explanation": "The others confuse the mean with individuals, future means, or a random μ.",
+   "source": "s4 4.2 worked example: right and wrong readings"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-interp",
+   "bloom": "Apply",
+   "question": "A 95% CI margin of error is based on σ/√n. By what factor must n be multiplied to halve the margin of error?",
+   "options": [
+    "2",
+    "8",
+    "√2",
+    "4"
+   ],
+   "answer": 3,
+   "explanation": "Margin falls like 1/√n; four times as much data halves it.",
+   "source": "s4 4.2 table: four times as much halves it"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-interp",
+   "bloom": "Evaluate",
+   "question": "Two researchers argue that because the 95% intervals of two means overlap, the means are not significantly different. Which is the best evaluation?",
+   "options": [
+    "Always valid",
+    "Not a reliable rule; test the difference directly",
+    "Valid only when the intervals are 99%",
+    "Valid because CIs for means cannot overlap if the means differ"
+   ],
+   "answer": 1,
+   "explanation": "Overlap of intervals does not settle significance.",
+   "source": "s4 4.2 misconceptions: overlap rule"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-interp",
+   "bloom": "Analyze",
+   "question": "Why does 'a 95% interval is the middle 95% of the data' fail?",
+   "options": [
+    "The CI is always wider than the data",
+    "The CI contains 95% of future sample means",
+    "The data are always normal",
+    "The CI shrinks with n, whereas the spread of the data does not; it is about the mean, not individuals"
+   ],
+   "answer": 3,
+   "explanation": "The margin scales with σ/√n, not σ.",
+   "source": "s4 4.2 misconceptions: CI is not the middle 95% of data"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-link",
+   "bloom": "Remember",
+   "question": "According to the duality between tests and intervals, when does a two-sided test of H₀: μ = μ₀ at level α reject?",
+   "options": [
+    "Exactly when μ₀ lies inside the interval",
+    "Exactly when x̄ equals μ₀",
+    "Exactly when μ₀ lies outside the 100(1−α)% confidence interval",
+    "Only when the sample is larger than 30"
+   ],
+   "answer": 2,
+   "explanation": "Reject ⇔ |x̄ − μ₀| exceeds one margin of error.",
+   "source": "s4 4.3 duality box"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-link",
+   "bloom": "Apply",
+   "question": "σ = 8. What sample size gives a margin of error E = 2 at 95% confidence?",
+   "options": [
+    "61",
+    "31",
+    "62",
+    "107"
+   ],
+   "answer": 2,
+   "explanation": "n ≥ (1.96×8/2)² = 61.47, rounded up to 62. 107 is the 99% answer.",
+   "source": "s4 4.3 worked example: n=62 (95%)"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-link",
+   "bloom": "Apply",
+   "question": "A poll wants a margin of ±3 percentage points at 95% with no prior guess for p. What sample size is needed?",
+   "options": [
+    "1067",
+    "385",
+    "534",
+    "1068"
+   ],
+   "answer": 3,
+   "explanation": "n ≥ (1.96/0.03)² × 0.25 = 1067.1, rounded up to 1068, using p̂ = 0.5.",
+   "source": "s4 4.3 worked example: proportion n=1068"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-link",
+   "bloom": "Analyze",
+   "question": "For the packing line, the 95% interval is (500.19, 505.41) and the 99% interval is (499.37, 506.23). What follows for H₀: μ = 500 (two-sided)?",
+   "options": [
+    "Rejected at both levels",
+    "Rejected at 5% (500 outside the 95% interval) but not at 1% (500 inside the 99% interval)",
+    "Not rejected at either level",
+    "Not rejected at 5% but rejected at 1%"
+   ],
+   "answer": 1,
+   "explanation": "Matches p = 0.0357 being below 0.05 but above 0.01.",
+   "source": "s4 4.3 worked example: one interval, several tests"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-link",
+   "bloom": "Analyze",
+   "question": "Raising confidence from 95% to 99% for σ = 8 and E = 2 changes the required n from 62 to 107. What is the cost?",
+   "options": [
+    "62 extra observations",
+    "45 extra observations",
+    "19 extra observations",
+    "2.6 times as many observations"
+   ],
+   "answer": 1,
+   "explanation": "107 − 62 = 45.",
+   "source": "s4 4.3 worked example: 99% needs n=107, 45 extra"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-link",
+   "bloom": "Evaluate",
+   "question": "A pollster argues that a larger sample will fix a survey drawn only from volunteers. Evaluate.",
+   "options": [
+    "Wrong: the margin of error measures only random sampling variation, so a bigger sample does not fix bias",
+    "Right: more data always removes bias",
+    "Right: the margin of error includes bias",
+    "Wrong because a larger sample widens the interval"
+   ],
+   "answer": 0,
+   "explanation": "A biased sample stays biased however large.",
+   "source": "s4 4.3 misconception: bigger sample does not fix bias"
+  },
+  {
+   "module": 3,
+   "topic": "m3-ci",
+   "subtopic": "m3-ci-link",
+   "bloom": "Create",
+   "question": "A planner wants a 95% interval for mean fill (σ = 8) with margin of error ±1 g. Which plan is correct?",
+   "options": [
+    "Use n = (1.96×8/1) = 15.7, so sample 16 packs",
+    "Use n ≥ (1.96×8/1)² = 245.9, so sample 245 packs",
+    "Use n ≥ (1.96×8/1)² = 245.9, so sample 246 packs",
+    "Use n ≥ (1.96/1)² × 0.25, so sample 1 pack"
+   ],
+   "answer": 2,
+   "explanation": "Always round up: 245.86 → 246; sample size grows with the square of 1/E.",
+   "source": "s4 4.3 sample-size formula n ≥ (zσ/E)² and round up"
+  }
+ ]
+}

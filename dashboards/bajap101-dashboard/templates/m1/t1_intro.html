@@ -1,0 +1,156 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m1-intro') %}
+
+{% call mac.sub('m1-intro-glance') %}
+<p>Before any characters, get the shape of the language. English says <i>who does what to what</i> in that order and leaves the grammar to word order. Japanese ends the sentence with the verb and uses tiny marker words (<b>particles</b>) to say what job each phrase does. Once you see this, the writing system and the sentences you build in this module will feel less foreign.</p>
+{% call mac.box('def') %}
+<p><b>Word order:</b> Japanese is a <b>subject – object – verb (SOV)</b> language: the verb (or です) comes last.</p>
+<p><b>Particle (助詞 joshi):</b> a short word placed <i>after</i> a phrase to mark its role. は marks the topic, を marks the object, か turns a sentence into a question.</p>
+{% endcall %}
+{% call mac.fig('English fixes roles by position; Japanese fixes them with particles, so the verb can sit at the end.') %}
+<svg viewBox="0 0 720 270" role="img" aria-label="Word order comparison between English and Japanese">
+  <text x="360" y="20" text-anchor="middle" font-size="14" fill="#6b645a">English: I (subject) – drink (verb) – coffee (object)</text>
+  <rect x="60" y="34" width="150" height="44" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="135" y="62" text-anchor="middle" font-size="18">I</text>
+  <rect x="285" y="34" width="150" height="44" rx="8" fill="#fbe8e5" stroke="#c0392b"/><text x="360" y="62" text-anchor="middle" font-size="18">drink</text>
+  <rect x="510" y="34" width="150" height="44" rx="8" fill="#e7f4ea" stroke="#3f8f55"/><text x="585" y="62" text-anchor="middle" font-size="18">coffee</text>
+  <path d="M135 80 L135 150" stroke="#4a6fc4" stroke-width="2" fill="none"/>
+  <path d="M360 80 C360 120 585 110 585 150" stroke="#c0392b" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+  <path d="M585 80 C585 120 360 110 360 150" stroke="#3f8f55" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+  <text x="150" y="122" font-size="12" fill="#6b645a">the verb moves to the end →</text>
+  <rect x="60" y="152" width="150" height="56" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text class="jpt" x="135" y="178" text-anchor="middle" font-size="20">わたしは</text><text x="135" y="198" text-anchor="middle" font-size="12" fill="#6a5a4a">watashi wa</text>
+  <rect x="285" y="152" width="150" height="56" rx="8" fill="#e7f4ea" stroke="#3f8f55"/><text class="jpt" x="360" y="178" text-anchor="middle" font-size="20">コーヒーを</text><text x="360" y="198" text-anchor="middle" font-size="12" fill="#6a5a4a">kōhī o</text>
+  <rect x="510" y="152" width="150" height="56" rx="8" fill="#fbe8e5" stroke="#c0392b"/><text class="jpt" x="585" y="178" text-anchor="middle" font-size="20">のみます</text><text x="585" y="198" text-anchor="middle" font-size="12" fill="#6a5a4a">nomimasu</text>
+  <text x="135" y="232" text-anchor="middle" font-size="12" fill="#4a6fc4">topic + は</text>
+  <text x="360" y="232" text-anchor="middle" font-size="12" fill="#3f8f55">object + を</text>
+  <text x="585" y="232" text-anchor="middle" font-size="12" fill="#c0392b">verb – always last</text>
+  <text x="360" y="258" text-anchor="middle" font-size="13" fill="#2a2622">Watashi wa kōhī o nomimasu. = “I drink coffee.”</text>
+</svg>
+{% endcall %}
+{% call mac.box('ex') %}
+<p><b>Say “I am a student” in Japanese word order.</b></p>
+<ol>
+<li>Pieces: <i>I</i> (topic), <i>student</i>, <i>am</i> (verb-like word).</li>
+<li>Attach the marker to the topic: わたし + は → <span class="jp">わたしは</span> (written は, spoken <i>wa</i>).</li>
+<li>Put the “am” word last: です.</li>
+<li>Result: <span class="jp say" data-say="わたしは がくせいです">わたしは がくせいです。</span> <i>Watashi wa gakusei desu.</i></li>
+</ol>
+<p>Check: there is no word for “a”, and the verb-like です is the last thing you hear.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Japanese is just English backwards.”</b> Not quite: only the verb is pinned to the end. The other phrases can move around because their particles say what they are. Also, you can drop the subject entirely when it is obvious: <span class="jp">がくせいです。</span> alone can mean “(I) am a student”.</p>
+<p><b>“は is read ha.”</b> As a character it is <i>ha</i>, but as the topic particle it is pronounced <i>wa</i>. Likewise the particle を is pronounced <i>o</i>, and へ (direction) is pronounced <i>e</i>.</p>
+{% endcall %}
+<p class="next">Next: the sentence above already uses three different kinds of characters. Section 1.2 shows who does which job.</p>
+{% endcall %}
+
+{% call mac.sub('m1-intro-scripts') %}
+<p>English needs only one alphabet. Japanese writes a single sentence with several systems at once, the way English mixes letters, digits and symbols. They are not alternatives; each has a job, and a sentence usually uses more than one.</p>
+{% call mac.box('def') %}
+<ul>
+<li><b>Hiragana (ひらがな):</b> 46 basic rounded characters, each a sound. Used for grammar words (particles, verb endings) and native words with no kanji.</li>
+<li><b>Katakana (カタカナ):</b> 46 basic angular characters with the <i>same sounds</i> as hiragana. Used for foreign loanwords, foreign names, and for emphasis or sound effects.</li>
+<li><b>Kanji (漢字):</b> characters borrowed from Chinese, each carrying <i>meaning</i>. Used for the core of nouns, verbs and adjectives. Japan’s official list of everyday kanji (jōyō kanji) has 2,136 characters.</li>
+<li><b>Romaji (ローマ字):</b> Japanese written in the Latin alphabet. Used on signs, for learners, and for typing.</li>
+</ul>
+{% endcall %}
+{% call mac.fig('One sentence, three Japanese scripts and romaji: 私はコーヒーを飲みます。 “I drink coffee.”') %}
+<svg viewBox="0 0 720 250" role="img" aria-label="A sentence broken into kanji, hiragana and katakana chunks">
+  <g class="jpt" font-size="34" text-anchor="middle">
+    <rect x="20" y="20" width="70" height="64" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="55" y="64" fill="#1f2d63">私</text>
+    <rect x="100" y="20" width="60" height="64" rx="8" fill="#fbe8e5" stroke="#c0392b"/><text x="130" y="64" fill="#8c2b1e">は</text>
+    <rect x="170" y="20" width="230" height="64" rx="8" fill="#e7f4ea" stroke="#3f8f55"/><text x="285" y="64" fill="#1f5a33">コーヒー</text>
+    <rect x="410" y="20" width="60" height="64" rx="8" fill="#fbe8e5" stroke="#c0392b"/><text x="440" y="64" fill="#8c2b1e">を</text>
+    <rect x="480" y="20" width="70" height="64" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="515" y="64" fill="#1f2d63">飲</text>
+    <rect x="560" y="20" width="110" height="64" rx="8" fill="#fbe8e5" stroke="#c0392b"/><text x="615" y="64" fill="#8c2b1e">みます</text>
+    <text x="695" y="64" fill="#2a2622">。</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#2a2622">
+    <text x="55" y="106">watashi</text><text x="130" y="106">wa</text><text x="285" y="106">kōhī</text><text x="440" y="106">o</text><text x="515" y="106">no</text><text x="615" y="106">mimasu</text>
+    <text x="55" y="130" fill="#4a6fc4" font-weight="700">kanji</text><text x="130" y="130" fill="#c0392b" font-weight="700">hiragana</text>
+    <text x="285" y="130" fill="#3f8f55" font-weight="700">katakana</text><text x="440" y="130" fill="#c0392b" font-weight="700">hiragana</text>
+    <text x="515" y="130" fill="#4a6fc4" font-weight="700">kanji</text><text x="615" y="130" fill="#c0392b" font-weight="700">hiragana</text>
+    <text x="55" y="150" fill="#6b645a">“I”</text><text x="130" y="150" fill="#6b645a">topic</text>
+    <text x="285" y="150" fill="#6b645a">foreign word “coffee”</text><text x="440" y="150" fill="#6b645a">object</text>
+    <text x="515" y="150" fill="#6b645a">“drink”</text><text x="615" y="150" fill="#6b645a">verb ending</text>
+  </g>
+  <rect x="20" y="175" width="680" height="62" rx="8" fill="#fffdf8" stroke="#e3dac8"/>
+  <text x="360" y="200" text-anchor="middle" font-size="14" fill="#2a2622">Kanji = the meaning core · Hiragana = grammar glue · Katakana = foreign words · Romaji = a bridge for you</text>
+  <text x="360" y="222" text-anchor="middle" font-size="13" fill="#6b645a">Notice the verb: kanji for the meaning (飲), hiragana for the ending (みます).</text>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Script</th><th>Count</th><th>Typical use</th><th>Example</th></tr>
+<tr><td>Hiragana</td><td>46 basic (+ marks)</td><td>particles, verb endings, native words</td><td class="k">ありがとう</td></tr>
+<tr><td>Katakana</td><td>46 basic (+ marks)</td><td>loanwords, foreign names, emphasis</td><td class="k">テレビ</td></tr>
+<tr><td>Kanji</td><td>2,136 everyday (jōyō)</td><td>meaning-carrying word cores</td><td class="k">日本</td></tr>
+<tr><td>Romaji</td><td>26 Latin letters</td><td>signs, learners, keyboard input</td><td class="k">Nihon</td></tr>
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Sort the scripts in <span class="jp">ミーラさんは学生です。</span></b></p>
+<ol>
+<li><span class="jp">ミーラ</span>: all angular, and it is a foreign name → <b>katakana</b>.</li>
+<li><span class="jp">さん</span>: round, a polite title → <b>hiragana</b>.</li>
+<li><span class="jp">は</span>: round, a particle → <b>hiragana</b>.</li>
+<li><span class="jp">学生</span>: dense characters with meaning (“study” + “life”) → <b>kanji</b>.</li>
+<li><span class="jp">です</span>: round, grammar → <b>hiragana</b>.</li>
+</ol>
+<p>Check: the four hiragana pieces are all grammar words; only the name and the noun use the other scripts.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I will just use romaji.”</b> Romaji hides distinctions that matter (for example <i>obasan</i> vs <i>obaasan</i>, or which of several kanji a sound means) and no real Japanese text uses it for ordinary reading. This course lists reading and writing among its four skills, so treat romaji only as a bridge that you remove as soon as you know the kana.</p>
+{% endcall %}
+<p class="next">Next: how these characters are arranged on the page (1.3), then the sounds they stand for (topic 2).</p>
+{% endcall %}
+
+{% call mac.sub('m1-intro-direction') %}
+<p>If you open a Japanese novel, you may start from the “back”. Japanese can be written two ways, and punctuation looks different from English.</p>
+{% call mac.box('def') %}
+<p><b>Yokogaki (横書き, horizontal):</b> left to right, top to bottom, like English. Used in textbooks, websites, forms and anything with numbers or foreign words.</p>
+<p><b>Tategaki (縦書き, vertical):</b> top to bottom within a column, and the columns run <b>right to left</b>. Used in novels, newspapers, manga and some signs. A vertical book opens from what an English reader would call the back.</p>
+<p><b>No spaces:</b> normal Japanese does not separate words. Beginner books add spaces (分かち書き <i>wakachigaki</i>) to help you see word boundaries; this dashboard does the same.</p>
+{% endcall %}
+{% call mac.fig('Reading order of vertical text: down each column, then to the next column on the left.') %}
+<svg viewBox="0 0 520 250" role="img" aria-label="Vertical Japanese reading order">
+  <rect x="140" y="20" width="240" height="190" rx="8" fill="#fff" stroke="#e3dac8"/>
+  <g class="jpt" font-size="26" text-anchor="middle" fill="#2a2622">
+    <text x="335" y="56">お</text><text x="335" y="88">は</text><text x="335" y="120">よ</text><text x="335" y="152">う</text>
+    <text x="260" y="56">ご</text><text x="260" y="88">ざ</text><text x="260" y="120">い</text><text x="260" y="152">ま</text><text x="260" y="184">す</text>
+    <text x="185" y="56">ミ</text><text x="185" y="88">ー</text><text x="185" y="120">ラ</text>
+  </g>
+  <g font-size="15" font-weight="700" fill="#c8452d" text-anchor="middle">
+    <circle cx="335" cy="30" r="0"/><text x="335" y="232">① first</text><text x="260" y="232">② second</text><text x="185" y="232">③ third</text>
+  </g>
+  <path d="M412 60 L412 190" stroke="#c8452d" stroke-width="2" marker-end="url(#ar1)"/>
+  <path d="M370 14 L150 14" stroke="#3f8f55" stroke-width="2" marker-end="url(#ar2)"/>
+  <defs>
+    <marker id="ar1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#c8452d"/></marker>
+    <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3f8f55"/></marker>
+  </defs>
+  <text x="460" y="130" font-size="12" fill="#c8452d" text-anchor="start">inside a</text><text x="460" y="146" font-size="12" fill="#c8452d" text-anchor="start">column: ↓</text>
+  <text x="30" y="18" font-size="12" fill="#3f8f55">columns: ←</text>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Mark</th><th>Name</th><th>Use</th><th>Example</th></tr>
+<tr><td class="k">。</td><td>maru / kuten</td><td>full stop; a small circle, not a dot</td><td class="k">がくせいです。</td></tr>
+<tr><td class="k">、</td><td>ten / tōten</td><td>comma; used where you would pause</td><td class="k">はい、そうです。</td></tr>
+<tr><td class="k">「 」</td><td>kagikakko</td><td>quotation marks</td><td class="k">「どうぞ」</td></tr>
+<tr><td class="k">・</td><td>nakaguro</td><td>middle dot separating foreign names or list items</td><td class="k">ミーラ・シン</td></tr>
+<tr><td class="k">？ ！</td><td>—</td><td>allowed in casual writing; a question normally ends with か and 。</td><td class="k">だいがくせいですか。</td></tr>
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Read the vertical block above.</b></p>
+<ol>
+<li>Start at the <b>right</b> column and read downward: <span class="jp">おはよう</span>.</li>
+<li>Move to the next column on its left and read downward: <span class="jp">ございます</span>.</li>
+<li>Finally the last column: <span class="jp">ミーラ</span> (a name; ー is the long-vowel mark).</li>
+<li>Combine: <i>ohayō gozaimasu, Mīra</i> – “Good morning, Meera.”</li>
+</ol>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“The little circle 。 is the same as a full stop dot.”</b> It plays the same role but is a different character, and it normally sits <i>at the bottom-left of the line</i> in horizontal text. When you write by hand, make it a small open circle, not a filled dot.</p>
+{% endcall %}
+<p class="next">Next: topic 2 explains how the sounds work, so every kana you meet afterwards has a sound to hang on.</p>
+{% endcall %}
+
+{% endcall %}

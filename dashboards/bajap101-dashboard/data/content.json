@@ -1,0 +1,1552 @@
+{
+ "word_per_kana": {
+  "あ": {
+   "word": "あさ",
+   "romaji": "asa",
+   "en": "morning"
+  },
+  "い": {
+   "word": "いぬ",
+   "romaji": "inu",
+   "en": "dog"
+  },
+  "う": {
+   "word": "うみ",
+   "romaji": "umi",
+   "en": "sea"
+  },
+  "え": {
+   "word": "えき",
+   "romaji": "eki",
+   "en": "station"
+  },
+  "お": {
+   "word": "おと",
+   "romaji": "oto",
+   "en": "sound"
+  },
+  "か": {
+   "word": "かさ",
+   "romaji": "kasa",
+   "en": "umbrella"
+  },
+  "き": {
+   "word": "き",
+   "romaji": "ki",
+   "en": "tree"
+  },
+  "く": {
+   "word": "くつ",
+   "romaji": "kutsu",
+   "en": "shoes"
+  },
+  "け": {
+   "word": "けさ",
+   "romaji": "kesa",
+   "en": "this morning"
+  },
+  "こ": {
+   "word": "こえ",
+   "romaji": "koe",
+   "en": "voice"
+  },
+  "さ": {
+   "word": "さかな",
+   "romaji": "sakana",
+   "en": "fish"
+  },
+  "し": {
+   "word": "しろ",
+   "romaji": "shiro",
+   "en": "white; castle"
+  },
+  "す": {
+   "word": "すし",
+   "romaji": "sushi",
+   "en": "sushi"
+  },
+  "せ": {
+   "word": "せかい",
+   "romaji": "sekai",
+   "en": "world"
+  },
+  "そ": {
+   "word": "そら",
+   "romaji": "sora",
+   "en": "sky"
+  },
+  "た": {
+   "word": "たまご",
+   "romaji": "tamago",
+   "en": "egg"
+  },
+  "ち": {
+   "word": "ちず",
+   "romaji": "chizu",
+   "en": "map"
+  },
+  "つ": {
+   "word": "つくえ",
+   "romaji": "tsukue",
+   "en": "desk"
+  },
+  "て": {
+   "word": "てがみ",
+   "romaji": "tegami",
+   "en": "letter"
+  },
+  "と": {
+   "word": "とり",
+   "romaji": "tori",
+   "en": "bird"
+  },
+  "な": {
+   "word": "なつ",
+   "romaji": "natsu",
+   "en": "summer"
+  },
+  "に": {
+   "word": "にく",
+   "romaji": "niku",
+   "en": "meat"
+  },
+  "ぬ": {
+   "word": "ぬの",
+   "romaji": "nuno",
+   "en": "cloth"
+  },
+  "ね": {
+   "word": "ねこ",
+   "romaji": "neko",
+   "en": "cat"
+  },
+  "の": {
+   "word": "のり",
+   "romaji": "nori",
+   "en": "seaweed (nori)"
+  },
+  "は": {
+   "word": "はな",
+   "romaji": "hana",
+   "en": "flower"
+  },
+  "ひ": {
+   "word": "ひと",
+   "romaji": "hito",
+   "en": "person"
+  },
+  "ふ": {
+   "word": "ふゆ",
+   "romaji": "fuyu",
+   "en": "winter"
+  },
+  "へ": {
+   "word": "へや",
+   "romaji": "heya",
+   "en": "room"
+  },
+  "ほ": {
+   "word": "ほし",
+   "romaji": "hoshi",
+   "en": "star"
+  },
+  "ま": {
+   "word": "まど",
+   "romaji": "mado",
+   "en": "window"
+  },
+  "み": {
+   "word": "みず",
+   "romaji": "mizu",
+   "en": "water"
+  },
+  "む": {
+   "word": "むし",
+   "romaji": "mushi",
+   "en": "insect"
+  },
+  "め": {
+   "word": "めがね",
+   "romaji": "megane",
+   "en": "glasses"
+  },
+  "も": {
+   "word": "もり",
+   "romaji": "mori",
+   "en": "forest"
+  },
+  "や": {
+   "word": "やま",
+   "romaji": "yama",
+   "en": "mountain"
+  },
+  "ゆ": {
+   "word": "ゆき",
+   "romaji": "yuki",
+   "en": "snow"
+  },
+  "よ": {
+   "word": "よる",
+   "romaji": "yoru",
+   "en": "night"
+  },
+  "ら": {
+   "word": "らいおん",
+   "romaji": "raion",
+   "en": "lion"
+  },
+  "り": {
+   "word": "りんご",
+   "romaji": "ringo",
+   "en": "apple"
+  },
+  "る": {
+   "word": "るす",
+   "romaji": "rusu",
+   "en": "being away from home"
+  },
+  "れ": {
+   "word": "れきし",
+   "romaji": "rekishi",
+   "en": "history"
+  },
+  "ろ": {
+   "word": "ろく",
+   "romaji": "roku",
+   "en": "six"
+  },
+  "わ": {
+   "word": "わたし",
+   "romaji": "watashi",
+   "en": "I; me"
+  },
+  "を": {
+   "word": "(particle)",
+   "romaji": "",
+   "en": "marks the object of a verb"
+  },
+  "ん": {
+   "word": "ほん",
+   "romaji": "hon",
+   "en": "book"
+  }
+ },
+ "hira_practice": [
+  {
+   "heading": "Plain vowel and consonant+vowel words",
+   "hint": "Read left to right; every character is one beat.",
+   "words": [
+    {
+     "kana": "あお",
+     "romaji": "ao",
+     "en": "blue"
+    },
+    {
+     "kana": "いえ",
+     "romaji": "ie",
+     "en": "house"
+    },
+    {
+     "kana": "うえ",
+     "romaji": "ue",
+     "en": "above"
+    },
+    {
+     "kana": "かき",
+     "romaji": "kaki",
+     "en": "persimmon; oyster"
+    },
+    {
+     "kana": "くも",
+     "romaji": "kumo",
+     "en": "cloud"
+    },
+    {
+     "kana": "さけ",
+     "romaji": "sake",
+     "en": "sake; salmon"
+    },
+    {
+     "kana": "たこ",
+     "romaji": "tako",
+     "en": "octopus"
+    },
+    {
+     "kana": "ねこ",
+     "romaji": "neko",
+     "en": "cat"
+    },
+    {
+     "kana": "はは",
+     "romaji": "haha",
+     "en": "my mother"
+    },
+    {
+     "kana": "ふね",
+     "romaji": "fune",
+     "en": "ship"
+    },
+    {
+     "kana": "まめ",
+     "romaji": "mame",
+     "en": "bean"
+    },
+    {
+     "kana": "みみ",
+     "romaji": "mimi",
+     "en": "ear"
+    },
+    {
+     "kana": "やすみ",
+     "romaji": "yasumi",
+     "en": "holiday; rest"
+    },
+    {
+     "kana": "りす",
+     "romaji": "risu",
+     "en": "squirrel"
+    },
+    {
+     "kana": "わに",
+     "romaji": "wani",
+     "en": "crocodile"
+    }
+   ]
+  },
+  {
+   "heading": "Voiced and p-sounds",
+   "hint": "Mind the two dots and the circle.",
+   "words": [
+    {
+     "kana": "かぎ",
+     "romaji": "kagi",
+     "en": "key"
+    },
+    {
+     "kana": "かぞく",
+     "romaji": "kazoku",
+     "en": "family"
+    },
+    {
+     "kana": "ひげ",
+     "romaji": "hige",
+     "en": "beard"
+    },
+    {
+     "kana": "かばん",
+     "romaji": "kaban",
+     "en": "bag"
+    },
+    {
+     "kana": "とだな",
+     "romaji": "todana",
+     "en": "cupboard"
+    },
+    {
+     "kana": "えんぴつ",
+     "romaji": "enpitsu",
+     "en": "pencil"
+    },
+    {
+     "kana": "ぺんぎん",
+     "romaji": "pengin",
+     "en": "penguin"
+    },
+    {
+     "kana": "ぶどう",
+     "romaji": "budō",
+     "en": "grapes"
+    },
+    {
+     "kana": "かぜ",
+     "romaji": "kaze",
+     "en": "wind; a cold"
+    }
+   ]
+  },
+  {
+   "heading": "Contracted sounds",
+   "hint": "A small や・ゆ・よ joins the character before it into one beat.",
+   "words": [
+    {
+     "kana": "きょう",
+     "romaji": "kyō",
+     "en": "today"
+    },
+    {
+     "kana": "しゃしん",
+     "romaji": "shashin",
+     "en": "photograph"
+    },
+    {
+     "kana": "おちゃ",
+     "romaji": "ocha",
+     "en": "tea"
+    },
+    {
+     "kana": "ちょうちょう",
+     "romaji": "chōchō",
+     "en": "butterfly"
+    },
+    {
+     "kana": "びょういん",
+     "romaji": "byōin",
+     "en": "hospital"
+    },
+    {
+     "kana": "りょこう",
+     "romaji": "ryokō",
+     "en": "travel"
+    },
+    {
+     "kana": "じゅぎょう",
+     "romaji": "jugyō",
+     "en": "class; lesson"
+    },
+    {
+     "kana": "ひゃく",
+     "romaji": "hyaku",
+     "en": "hundred"
+    },
+    {
+     "kana": "しゅくだい",
+     "romaji": "shukudai",
+     "en": "homework"
+    }
+   ]
+  },
+  {
+   "heading": "Small っ, ん and long vowels",
+   "hint": "Pause for っ; hold the vowel for the long ones.",
+   "words": [
+    {
+     "kana": "きって",
+     "romaji": "kitte",
+     "en": "postage stamp"
+    },
+    {
+     "kana": "ざっし",
+     "romaji": "zasshi",
+     "en": "magazine"
+    },
+    {
+     "kana": "がっこう",
+     "romaji": "gakkō",
+     "en": "school"
+    },
+    {
+     "kana": "にっぽん",
+     "romaji": "nippon",
+     "en": "Japan (formal)"
+    },
+    {
+     "kana": "おかあさん",
+     "romaji": "okāsan",
+     "en": "mother"
+    },
+    {
+     "kana": "おにいさん",
+     "romaji": "oniisan",
+     "en": "older brother"
+    },
+    {
+     "kana": "ゆうびん",
+     "romaji": "yūbin",
+     "en": "mail"
+    },
+    {
+     "kana": "せんせい",
+     "romaji": "sensei",
+     "en": "teacher"
+    },
+    {
+     "kana": "とうきょう",
+     "romaji": "tōkyō",
+     "en": "Tokyo"
+    },
+    {
+     "kana": "おおきい",
+     "romaji": "ōkii",
+     "en": "big"
+    }
+   ]
+  }
+ ],
+ "loanwords": [
+  {
+   "heading": "Drinks and food",
+   "words": [
+    {
+     "kata": "コーヒー",
+     "romaji": "kōhī",
+     "en": "coffee"
+    },
+    {
+     "kata": "ジュース",
+     "romaji": "jūsu",
+     "en": "juice"
+    },
+    {
+     "kata": "ミルク",
+     "romaji": "miruku",
+     "en": "milk"
+    },
+    {
+     "kata": "パン",
+     "romaji": "pan",
+     "en": "bread"
+    },
+    {
+     "kata": "ケーキ",
+     "romaji": "kēki",
+     "en": "cake"
+    },
+    {
+     "kata": "ハンバーガー",
+     "romaji": "hanbāgā",
+     "en": "hamburger"
+    },
+    {
+     "kata": "アイスクリーム",
+     "romaji": "aisukurīmu",
+     "en": "ice cream"
+    },
+    {
+     "kata": "レストラン",
+     "romaji": "resutoran",
+     "en": "restaurant"
+    }
+   ]
+  },
+  {
+   "heading": "Places and transport",
+   "words": [
+    {
+     "kata": "ホテル",
+     "romaji": "hoteru",
+     "en": "hotel"
+    },
+    {
+     "kata": "トイレ",
+     "romaji": "toire",
+     "en": "toilet"
+    },
+    {
+     "kata": "バス",
+     "romaji": "basu",
+     "en": "bus"
+    },
+    {
+     "kata": "タクシー",
+     "romaji": "takushī",
+     "en": "taxi"
+    },
+    {
+     "kata": "エレベーター",
+     "romaji": "erebētā",
+     "en": "elevator"
+    },
+    {
+     "kata": "コンビニ",
+     "romaji": "konbini",
+     "en": "convenience store"
+    },
+    {
+     "kata": "デパート",
+     "romaji": "depāto",
+     "en": "department store"
+    }
+   ]
+  },
+  {
+   "heading": "Things around you",
+   "words": [
+    {
+     "kata": "テレビ",
+     "romaji": "terebi",
+     "en": "television"
+    },
+    {
+     "kata": "カメラ",
+     "romaji": "kamera",
+     "en": "camera"
+    },
+    {
+     "kata": "パソコン",
+     "romaji": "pasokon",
+     "en": "personal computer"
+    },
+    {
+     "kata": "スマホ",
+     "romaji": "sumaho",
+     "en": "smartphone"
+    },
+    {
+     "kata": "ノート",
+     "romaji": "nōto",
+     "en": "notebook"
+    },
+    {
+     "kata": "ペン",
+     "romaji": "pen",
+     "en": "pen"
+    },
+    {
+     "kata": "テスト",
+     "romaji": "tesuto",
+     "en": "test"
+    },
+    {
+     "kata": "ニュース",
+     "romaji": "nyūsu",
+     "en": "news"
+    }
+   ]
+  },
+  {
+   "heading": "Countries and names",
+   "words": [
+    {
+     "kata": "インド",
+     "romaji": "indo",
+     "en": "India"
+    },
+    {
+     "kata": "アメリカ",
+     "romaji": "amerika",
+     "en": "America"
+    },
+    {
+     "kata": "イギリス",
+     "romaji": "igirisu",
+     "en": "Britain"
+    },
+    {
+     "kata": "ドイツ",
+     "romaji": "doitsu",
+     "en": "Germany"
+    },
+    {
+     "kata": "フランス",
+     "romaji": "furansu",
+     "en": "France"
+    },
+    {
+     "kata": "カナダ",
+     "romaji": "kanada",
+     "en": "Canada"
+    },
+    {
+     "kata": "ネパール",
+     "romaji": "nepāru",
+     "en": "Nepal"
+    },
+    {
+     "kata": "ミーラ",
+     "romaji": "mīra",
+     "en": "Meera (a name)"
+    }
+   ]
+  }
+ ],
+ "ext_words": {
+  "ファ": {
+   "word": "ファイル",
+   "romaji": "fairu",
+   "en": "file"
+  },
+  "フィ": {
+   "word": "フィルム",
+   "romaji": "firumu",
+   "en": "film"
+  },
+  "フェ": {
+   "word": "カフェ",
+   "romaji": "kafe",
+   "en": "café"
+  },
+  "フォ": {
+   "word": "フォーク",
+   "romaji": "fōku",
+   "en": "fork"
+  },
+  "ティ": {
+   "word": "パーティー",
+   "romaji": "pātī",
+   "en": "party"
+  },
+  "ディ": {
+   "word": "ディナー",
+   "romaji": "dinā",
+   "en": "dinner"
+  },
+  "ウィ": {
+   "word": "ウィンドウ",
+   "romaji": "windō",
+   "en": "window (screen)"
+  },
+  "ウェ": {
+   "word": "ウェブ",
+   "romaji": "webu",
+   "en": "web"
+  },
+  "ウォ": {
+   "word": "ウォーター",
+   "romaji": "wōtā",
+   "en": "water"
+  },
+  "シェ": {
+   "word": "シェフ",
+   "romaji": "shefu",
+   "en": "chef"
+  },
+  "ジェ": {
+   "word": "ジェット",
+   "romaji": "jetto",
+   "en": "jet"
+  },
+  "チェ": {
+   "word": "チェック",
+   "romaji": "chekku",
+   "en": "check"
+  }
+ },
+ "kanji": [
+  {
+   "k": "日",
+   "strokes": 4,
+   "on": "ニチ・ジツ",
+   "kun": "ひ・か",
+   "en": "sun; day",
+   "words": [
+    {
+     "w": "日本",
+     "kana": "にほん",
+     "romaji": "nihon",
+     "en": "Japan"
+    },
+    {
+     "w": "日曜日",
+     "kana": "にちようび",
+     "romaji": "nichiyōbi",
+     "en": "Sunday"
+    }
+   ]
+  },
+  {
+   "k": "月",
+   "strokes": 4,
+   "on": "ゲツ・ガツ",
+   "kun": "つき",
+   "en": "moon; month",
+   "words": [
+    {
+     "w": "月曜日",
+     "kana": "げつようび",
+     "romaji": "getsuyōbi",
+     "en": "Monday"
+    },
+    {
+     "w": "一月",
+     "kana": "いちがつ",
+     "romaji": "ichigatsu",
+     "en": "January"
+    }
+   ]
+  },
+  {
+   "k": "火",
+   "strokes": 4,
+   "on": "カ",
+   "kun": "ひ",
+   "en": "fire",
+   "words": [
+    {
+     "w": "火曜日",
+     "kana": "かようび",
+     "romaji": "kayōbi",
+     "en": "Tuesday"
+    }
+   ]
+  },
+  {
+   "k": "水",
+   "strokes": 4,
+   "on": "スイ",
+   "kun": "みず",
+   "en": "water",
+   "words": [
+    {
+     "w": "水曜日",
+     "kana": "すいようび",
+     "romaji": "suiyōbi",
+     "en": "Wednesday"
+    },
+    {
+     "w": "水",
+     "kana": "みず",
+     "romaji": "mizu",
+     "en": "water"
+    }
+   ]
+  },
+  {
+   "k": "木",
+   "strokes": 4,
+   "on": "モク・ボク",
+   "kun": "き",
+   "en": "tree; wood",
+   "words": [
+    {
+     "w": "木曜日",
+     "kana": "もくようび",
+     "romaji": "mokuyōbi",
+     "en": "Thursday"
+    },
+    {
+     "w": "木",
+     "kana": "き",
+     "romaji": "ki",
+     "en": "tree"
+    }
+   ]
+  },
+  {
+   "k": "金",
+   "strokes": 8,
+   "on": "キン・コン",
+   "kun": "かね",
+   "en": "gold; money",
+   "words": [
+    {
+     "w": "金曜日",
+     "kana": "きんようび",
+     "romaji": "kin'yōbi",
+     "en": "Friday"
+    },
+    {
+     "w": "お金",
+     "kana": "おかね",
+     "romaji": "okane",
+     "en": "money"
+    }
+   ]
+  },
+  {
+   "k": "土",
+   "strokes": 3,
+   "on": "ド・ト",
+   "kun": "つち",
+   "en": "earth; soil",
+   "words": [
+    {
+     "w": "土曜日",
+     "kana": "どようび",
+     "romaji": "doyōbi",
+     "en": "Saturday"
+    }
+   ]
+  },
+  {
+   "k": "山",
+   "strokes": 3,
+   "on": "サン",
+   "kun": "やま",
+   "en": "mountain",
+   "words": [
+    {
+     "w": "山",
+     "kana": "やま",
+     "romaji": "yama",
+     "en": "mountain"
+    },
+    {
+     "w": "富士山",
+     "kana": "ふじさん",
+     "romaji": "fujisan",
+     "en": "Mt Fuji"
+    }
+   ]
+  },
+  {
+   "k": "川",
+   "strokes": 3,
+   "on": "セン",
+   "kun": "かわ",
+   "en": "river",
+   "words": [
+    {
+     "w": "川",
+     "kana": "かわ",
+     "romaji": "kawa",
+     "en": "river"
+    }
+   ]
+  },
+  {
+   "k": "人",
+   "strokes": 2,
+   "on": "ジン・ニン",
+   "kun": "ひと",
+   "en": "person",
+   "words": [
+    {
+     "w": "人",
+     "kana": "ひと",
+     "romaji": "hito",
+     "en": "person"
+    },
+    {
+     "w": "日本人",
+     "kana": "にほんじん",
+     "romaji": "nihonjin",
+     "en": "Japanese person"
+    }
+   ]
+  },
+  {
+   "k": "口",
+   "strokes": 3,
+   "on": "コウ・ク",
+   "kun": "くち",
+   "en": "mouth; opening",
+   "words": [
+    {
+     "w": "口",
+     "kana": "くち",
+     "romaji": "kuchi",
+     "en": "mouth"
+    },
+    {
+     "w": "入口",
+     "kana": "いりぐち",
+     "romaji": "iriguchi",
+     "en": "entrance"
+    }
+   ]
+  },
+  {
+   "k": "大",
+   "strokes": 3,
+   "on": "ダイ・タイ",
+   "kun": "おお(きい)",
+   "en": "big",
+   "words": [
+    {
+     "w": "大学",
+     "kana": "だいがく",
+     "romaji": "daigaku",
+     "en": "university"
+    },
+    {
+     "w": "大きい",
+     "kana": "おおきい",
+     "romaji": "ōkii",
+     "en": "big"
+    }
+   ]
+  },
+  {
+   "k": "小",
+   "strokes": 3,
+   "on": "ショウ",
+   "kun": "ちい(さい)・こ",
+   "en": "small",
+   "words": [
+    {
+     "w": "小さい",
+     "kana": "ちいさい",
+     "romaji": "chiisai",
+     "en": "small"
+    },
+    {
+     "w": "小学生",
+     "kana": "しょうがくせい",
+     "romaji": "shōgakusei",
+     "en": "elementary pupil"
+    }
+   ]
+  },
+  {
+   "k": "学",
+   "strokes": 8,
+   "on": "ガク",
+   "kun": "まな(ぶ)",
+   "en": "study; learning",
+   "words": [
+    {
+     "w": "学生",
+     "kana": "がくせい",
+     "romaji": "gakusei",
+     "en": "student"
+    },
+    {
+     "w": "大学",
+     "kana": "だいがく",
+     "romaji": "daigaku",
+     "en": "university"
+    }
+   ]
+  },
+  {
+   "k": "生",
+   "strokes": 5,
+   "on": "セイ・ショウ",
+   "kun": "い(きる)・う(まれる)・なま",
+   "en": "life; birth; raw",
+   "words": [
+    {
+     "w": "先生",
+     "kana": "せんせい",
+     "romaji": "sensei",
+     "en": "teacher"
+    },
+    {
+     "w": "学生",
+     "kana": "がくせい",
+     "romaji": "gakusei",
+     "en": "student"
+    }
+   ]
+  },
+  {
+   "k": "先",
+   "strokes": 6,
+   "on": "セン",
+   "kun": "さき",
+   "en": "previous; ahead",
+   "words": [
+    {
+     "w": "先生",
+     "kana": "せんせい",
+     "romaji": "sensei",
+     "en": "teacher"
+    },
+    {
+     "w": "先月",
+     "kana": "せんげつ",
+     "romaji": "sengetsu",
+     "en": "last month"
+    }
+   ]
+  },
+  {
+   "k": "本",
+   "strokes": 5,
+   "on": "ホン",
+   "kun": "もと",
+   "en": "book; origin",
+   "words": [
+    {
+     "w": "本",
+     "kana": "ほん",
+     "romaji": "hon",
+     "en": "book"
+    },
+    {
+     "w": "日本",
+     "kana": "にほん",
+     "romaji": "nihon",
+     "en": "Japan"
+    }
+   ]
+  },
+  {
+   "k": "私",
+   "strokes": 7,
+   "on": "シ",
+   "kun": "わたし・わたくし",
+   "en": "I; private",
+   "words": [
+    {
+     "w": "私",
+     "kana": "わたし",
+     "romaji": "watashi",
+     "en": "I"
+    }
+   ]
+  },
+  {
+   "k": "名",
+   "strokes": 6,
+   "on": "メイ・ミョウ",
+   "kun": "な",
+   "en": "name",
+   "words": [
+    {
+     "w": "名前",
+     "kana": "なまえ",
+     "romaji": "namae",
+     "en": "name"
+    },
+    {
+     "w": "名刺",
+     "kana": "めいし",
+     "romaji": "meishi",
+     "en": "business card"
+    }
+   ]
+  }
+ ],
+ "greet_daily": [
+  {
+   "kana": "おはよう ございます",
+   "romaji": "ohayō gozaimasu",
+   "en": "Good morning",
+   "note": "Until roughly mid-morning. Between friends and family: おはよう."
+  },
+  {
+   "kana": "こんにちは",
+   "romaji": "konnichiwa",
+   "en": "Hello; good afternoon",
+   "note": "Daytime. Not normally said to family members at home."
+  },
+  {
+   "kana": "こんばんは",
+   "romaji": "konbanwa",
+   "en": "Good evening",
+   "note": "From dusk onwards."
+  },
+  {
+   "kana": "おやすみ なさい",
+   "romaji": "oyasumi nasai",
+   "en": "Good night",
+   "note": "Said when going to bed or parting late at night. Casual: おやすみ."
+  },
+  {
+   "kana": "さようなら",
+   "romaji": "sayōnara",
+   "en": "Goodbye",
+   "note": "A fairly final goodbye (end of class, a long parting). Everyday: じゃあ、また / また あした."
+  },
+  {
+   "kana": "また あした",
+   "romaji": "mata ashita",
+   "en": "See you tomorrow",
+   "note": "Used between classmates and colleagues who will meet the next day."
+  }
+ ],
+ "greet_home": [
+  {
+   "kana": "いって きます",
+   "romaji": "itte kimasu",
+   "en": "I'm off (and I'll be back)",
+   "note": "Said by the person leaving home, school or the office."
+  },
+  {
+   "kana": "いって らっしゃい",
+   "romaji": "itte rasshai",
+   "en": "Go and come back safely",
+   "note": "The reply from the person staying."
+  },
+  {
+   "kana": "ただいま",
+   "romaji": "tadaima",
+   "en": "I'm home",
+   "note": "Said on returning home."
+  },
+  {
+   "kana": "おかえり なさい",
+   "romaji": "okaeri nasai",
+   "en": "Welcome back",
+   "note": "The reply from the person at home."
+  },
+  {
+   "kana": "いただきます",
+   "romaji": "itadakimasu",
+   "en": "Thank you for the food (before eating)",
+   "note": "Said before every meal, with hands together."
+  },
+  {
+   "kana": "ごちそうさま でした",
+   "romaji": "gochisōsama deshita",
+   "en": "Thank you for the meal (after eating)",
+   "note": "Said when finished; also thanks the host or cook."
+  }
+ ],
+ "greet_meet": [
+  {
+   "kana": "はじめまして",
+   "romaji": "hajimemashite",
+   "en": "How do you do? (first meeting)",
+   "note": "Only the first time you meet someone."
+  },
+  {
+   "kana": "どうぞ よろしく おねがいします",
+   "romaji": "dōzo yoroshiku onegaishimasu",
+   "en": "Pleased to meet you; please look after me",
+   "note": "Closes a self-introduction."
+  },
+  {
+   "kana": "ありがとう ございます",
+   "romaji": "arigatō gozaimasu",
+   "en": "Thank you",
+   "note": "Polite. Casual: ありがとう."
+  },
+  {
+   "kana": "どういたしまして",
+   "romaji": "dōitashimashite",
+   "en": "You're welcome",
+   "note": "Reply to thanks."
+  },
+  {
+   "kana": "すみません",
+   "romaji": "sumimasen",
+   "en": "Excuse me; sorry; thank you for the trouble",
+   "note": "Getting attention, light apology, or gratitude for effort."
+  },
+  {
+   "kana": "ごめん なさい",
+   "romaji": "gomen nasai",
+   "en": "I'm sorry",
+   "note": "A heartfelt apology. Casual: ごめん."
+  },
+  {
+   "kana": "おねがい します",
+   "romaji": "onegai shimasu",
+   "en": "Please (asking for something)",
+   "note": "Said with the thing you want: コーヒー、おねがいします."
+  },
+  {
+   "kana": "どうぞ",
+   "romaji": "dōzo",
+   "en": "Please; go ahead; here you are",
+   "note": "Offering or inviting."
+  },
+  {
+   "kana": "はい / いいえ",
+   "romaji": "hai / iie",
+   "en": "Yes / No",
+   "note": "はい also means \"I'm listening\"."
+  },
+  {
+   "kana": "おげんき ですか",
+   "romaji": "ogenki desuka",
+   "en": "How are you?",
+   "note": "Reply: はい、げんき です."
+  }
+ ],
+ "register": [
+  {
+   "casual": "おはよう",
+   "casual_r": "ohayō",
+   "polite": "おはよう ございます",
+   "polite_r": "ohayō gozaimasu",
+   "note": "Casual to family, close friends and younger people; polite to teachers, seniors, strangers."
+  },
+  {
+   "casual": "ありがとう",
+   "casual_r": "arigatō",
+   "polite": "ありがとう ございます",
+   "polite_r": "arigatō gozaimasu",
+   "note": "Add ございます whenever you would use さん or せんせい for the person."
+  },
+  {
+   "casual": "ごめん",
+   "casual_r": "gomen",
+   "polite": "ごめん なさい / すみません",
+   "polite_r": "gomen nasai / sumimasen",
+   "note": "すみません is the safe all-round choice."
+  },
+  {
+   "casual": "じゃあ、また",
+   "casual_r": "jā、mata",
+   "polite": "さようなら / しつれい します",
+   "polite_r": "sayōnara / shitsurei shimasu",
+   "note": "しつれい します is used when leaving a formal setting."
+  },
+  {
+   "casual": "おやすみ",
+   "casual_r": "oyasumi",
+   "polite": "おやすみ なさい",
+   "polite_r": "oyasumi nasai",
+   "note": "Same rule: adding なさい makes it polite."
+  },
+  {
+   "casual": "うん / ううん",
+   "casual_r": "un / ūn",
+   "polite": "はい / いいえ",
+   "polite_r": "hai / iie",
+   "note": "うん = yes, ううん = no, among friends only."
+  }
+ ],
+ "countries": [
+  {
+   "c": "インド",
+   "c_r": "Indo",
+   "n": "インドじん",
+   "n_r": "Indo-jin",
+   "en": "India"
+  },
+  {
+   "c": "にほん",
+   "c_r": "Nihon",
+   "n": "にほんじん",
+   "n_r": "Nihon-jin",
+   "en": "Japan"
+  },
+  {
+   "c": "アメリカ",
+   "c_r": "Amerika",
+   "n": "アメリカじん",
+   "n_r": "Amerika-jin",
+   "en": "America"
+  },
+  {
+   "c": "イギリス",
+   "c_r": "Igirisu",
+   "n": "イギリスじん",
+   "n_r": "Igirisu-jin",
+   "en": "Britain"
+  },
+  {
+   "c": "ネパール",
+   "c_r": "Nepāru",
+   "n": "ネパールじん",
+   "n_r": "Nepāru-jin",
+   "en": "Nepal"
+  },
+  {
+   "c": "ちゅうごく",
+   "c_r": "Chūgoku",
+   "n": "ちゅうごくじん",
+   "n_r": "Chūgoku-jin",
+   "en": "China"
+  },
+  {
+   "c": "かんこく",
+   "c_r": "Kankoku",
+   "n": "かんこくじん",
+   "n_r": "Kankoku-jin",
+   "en": "South Korea"
+  },
+  {
+   "c": "ドイツ",
+   "c_r": "Doitsu",
+   "n": "ドイツじん",
+   "n_r": "Doitsu-jin",
+   "en": "Germany"
+  }
+ ],
+ "status": [
+  {
+   "k": "だいがくせい",
+   "romaji": "daigakusei",
+   "en": "university student"
+  },
+  {
+   "k": "がくせい",
+   "romaji": "gakusei",
+   "en": "student"
+  },
+  {
+   "k": "せんせい",
+   "romaji": "sensei",
+   "en": "teacher"
+  },
+  {
+   "k": "かいしゃいん",
+   "romaji": "kaishain",
+   "en": "company employee"
+  },
+  {
+   "k": "エンジニア",
+   "romaji": "enjinia",
+   "en": "engineer"
+  }
+ ],
+ "pattern": [
+  {
+   "label": "Statement",
+   "en": "I am Meera.",
+   "kana": "わたしは ミーラです。",
+   "romaji": "Watashi wa Mīra desu."
+  },
+  {
+   "label": "Statement",
+   "en": "Meera is Indian.",
+   "kana": "ミーラさんは インドじんです。",
+   "romaji": "Mīra-san wa Indo-jin desu."
+  },
+  {
+   "label": "Negative",
+   "en": "Mr/Ms Tanaka is not a student.",
+   "kana": "たなかさんは がくせい じゃ ありません。",
+   "romaji": "Tanaka-san wa gakusei ja arimasen."
+  },
+  {
+   "label": "Question",
+   "en": "Is Meera a university student?",
+   "kana": "ミーラさんは だいがくせいですか。",
+   "romaji": "Mīra-san wa daigakusei desu ka."
+  },
+  {
+   "label": "Yes answer",
+   "en": "Yes, (she) is a university student.",
+   "kana": "はい、だいがくせいです。",
+   "romaji": "Hai, daigakusei desu."
+  },
+  {
+   "label": "No answer",
+   "en": "No, (she) is not a university student.",
+   "kana": "いいえ、だいがくせい じゃ ありません。",
+   "romaji": "Iie, daigakusei ja arimasen."
+  },
+  {
+   "label": "Also",
+   "en": "I am a university student too.",
+   "kana": "わたしも だいがくせいです。",
+   "romaji": "Watashi mo daigakusei desu."
+  },
+  {
+   "label": "Possession",
+   "en": "My name is Meera.",
+   "kana": "わたしの なまえは ミーラです。",
+   "romaji": "Watashi no namae wa Mīra desu."
+  }
+ ],
+ "model_intro": [
+  {
+   "en": "How do you do?",
+   "kana": "はじめまして。",
+   "romaji": "Hajimemashite."
+  },
+  {
+   "en": "I am Meera.",
+   "kana": "わたしは ミーラです。",
+   "romaji": "Watashi wa Mīra desu."
+  },
+  {
+   "en": "I am Indian.",
+   "kana": "インドじんです。",
+   "romaji": "Indo-jin desu."
+  },
+  {
+   "en": "I am a university student.",
+   "kana": "だいがくせいです。",
+   "romaji": "Daigakusei desu."
+  },
+  {
+   "en": "I am nineteen.",
+   "kana": "じゅうきゅうさいです。",
+   "romaji": "Jūkyū-sai desu."
+  },
+  {
+   "en": "Pleased to meet you.",
+   "kana": "どうぞ よろしく おねがいします。",
+   "romaji": "Dōzo yoroshiku onegaishimasu."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "A",
+   "en": "How do you do? I am Meera. I am Indian. Pleased to meet you.",
+   "kana": "はじめまして。わたしは ミーラです。インドじんです。どうぞ よろしく おねがいします。",
+   "romaji": "Hajimemashite. Watashi wa Mīra desu. Indo-jin desu. Dōzo yoroshiku onegaishimasu."
+  },
+  {
+   "who": "B",
+   "en": "How do you do? I am Tanaka. I am Japanese. I am a teacher. Pleased to meet you.",
+   "kana": "はじめまして。たなかです。にほんじんです。せんせいです。どうぞ よろしく おねがいします。",
+   "romaji": "Hajimemashite. Tanaka desu. Nihon-jin desu. Sensei desu. Dōzo yoroshiku onegaishimasu."
+  },
+  {
+   "who": "A",
+   "en": "Ms/Mr Tanaka, are you Japanese?",
+   "kana": "たなかさんは にほんじんですか。",
+   "romaji": "Tanaka-san wa Nihon-jin desu ka."
+  },
+  {
+   "who": "B",
+   "en": "Yes, I am Japanese.",
+   "kana": "はい、にほんじんです。",
+   "romaji": "Hai, Nihon-jin desu."
+  },
+  {
+   "who": "A",
+   "en": "Are you a university student?",
+   "kana": "たなかさんは だいがくせいですか。",
+   "romaji": "Tanaka-san wa daigakusei desu ka."
+  },
+  {
+   "who": "B",
+   "en": "No, I am not a student. I am a teacher.",
+   "kana": "いいえ、だいがくせい じゃ ありません。せんせいです。",
+   "romaji": "Iie, daigakusei ja arimasen. Sensei desu."
+  }
+ ],
+ "etiquette_words": [
+  {
+   "kana": "おじぎ",
+   "romaji": "ojigi",
+   "en": "bow",
+   "note": ""
+  },
+  {
+   "kana": "あくしゅ",
+   "romaji": "akushu",
+   "en": "handshake",
+   "note": ""
+  },
+  {
+   "kana": "めいし",
+   "romaji": "meishi",
+   "en": "business card",
+   "note": ""
+  },
+  {
+   "kana": "げんかん",
+   "romaji": "genkan",
+   "en": "entrance hall (shoe area)",
+   "note": ""
+  },
+  {
+   "kana": "くつ",
+   "romaji": "kutsu",
+   "en": "shoes",
+   "note": ""
+  },
+  {
+   "kana": "スリッパ",
+   "romaji": "surippa",
+   "en": "slippers",
+   "note": ""
+  },
+  {
+   "kana": "はし",
+   "romaji": "hashi",
+   "en": "chopsticks",
+   "note": ""
+  },
+  {
+   "kana": "どうぞ",
+   "romaji": "dōzo",
+   "en": "please; go ahead",
+   "note": ""
+  },
+  {
+   "kana": "おじゃま します",
+   "romaji": "ojama shimasu",
+   "en": "excuse me for intruding (entering a home)",
+   "note": ""
+  },
+  {
+   "kana": "しつれい します",
+   "romaji": "shitsurei shimasu",
+   "en": "excuse me (entering / leaving a formal room)",
+   "note": ""
+  },
+  {
+   "kana": "いただきます",
+   "romaji": "itadakimasu",
+   "en": "before eating",
+   "note": ""
+  },
+  {
+   "kana": "ごちそうさま でした",
+   "romaji": "gochisōsama deshita",
+   "en": "after eating",
+   "note": ""
+  }
+ ]
+}

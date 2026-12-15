@@ -1,0 +1,171 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m4-routine') %}
+
+{% call mac.sub('m4-routine-verbs') %}
+<p>A routine is a list of actions, so this is the first time Japanese verbs become the centre of your sentences. You met たべます and のみます in Module 3; here you add a dozen more with exactly the same endings.</p>
+{% call mac.box('def') %}
+<p>The polite verb ends in <b>ます</b>. Every verb below changes the same way: <b>〜ます</b> (present / future), <b>〜ません</b> (negative), <b>〜ました</b> (past), <b>〜ませんでした</b> (past negative). Only the part before ます changes from verb to verb; there are <b>no irregular endings</b> in the polite form, even for します and きます.</p>
+{% endcall %}
+{% call mac.fig('A day in verbs: each action in the order you do it.') %}
+<svg viewBox="0 0 720 170" role="img" aria-label="Morning to night routine verbs in order">
+  <line x1="40" y1="80" x2="680" y2="80" stroke="#bdb6a6" stroke-width="4"/>
+  <g class="jpt" text-anchor="middle">
+    {% for v in [('おきます','okimasu','wake up'),('たべます','tabemasu','eat'),('いきます','ikimasu','go'),('べんきょうします','benkyō shimasu','study'),('かえります','kaerimasu','return'),('ねます','nemasu','sleep')] %}
+    {% set x = 75 + loop.index0 * 114 %}
+    <circle cx="{{ x }}" cy="80" r="9" fill="{{ ['#f3d34a','#f29a2e','#4a6fc4','#3f8f55','#c0392b','#2b3a67'][loop.index0] }}" stroke="#2a2622"/>
+    <text x="{{ x }}" y="{{ 52 if loop.index0 % 2 == 0 else 118 }}" font-size="{{ 13 if v[0]|length > 6 else 17 }}">{{ v[0] }}</text>
+    <text x="{{ x }}" y="{{ 68 if loop.index0 % 2 == 0 else 136 }}" font-size="10" fill="#6b645a" font-family="sans-serif">{{ v[2] }}</text>
+    {% endfor %}
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Verb</th><th>Meaning</th><th>Present</th><th>Negative</th><th>Past</th><th>Past negative</th></tr>
+{% for v in c4.verbs %}<tr><td class="k"><span class="say" data-say="{{ v.masu }}">{{ v.masu }}</span><br><small>{{ v.romaji }}</small></td><td>{{ v.en }}</td>{% for f in v.forms %}<td class="k"><span class="say" data-say="{{ f.kana }}">{{ f.kana }}</span><br><small>{{ f.romaji }}</small></td>{% endfor %}</tr>{% endfor %}
+</table></div>
+{{ mac.sentences(c4.verb_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Turn “I get up at 6:30” into negative and past.</b></p>
+<ol>
+<li>Base: ろくじはんに おきます。</li>
+<li>Negative: おきます → おきません.</li>
+<li>Past: おきます → おきました. Past negative: おきませんでした.</li>
+</ol>
+<p>Check: <span class="jp say" data-say="きのうは ろくじはんに おきませんでした。">きのうは ろくじはんに おきませんでした。</span> The time and the particle stay in place; only the ending changes.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“ます means ‘will’ only.”</b> The ます-form covers habits and near-future plans: まいあさ ろくじに おきます (habit), あした いきます (future). Past is ました.</p>
+<p><b>“みます and ききます are the same ‘perceive’ verb.”</b> みます is to look at or watch (テレビを みます); ききます is to listen (おんがくを ききます). Do not use みます for music.</p>
+<p><b>“いきます and きます can be swapped.”</b> いきます moves away from the speaker; きます moves towards the speaker’s place. “I come to school” by a student standing in school is きます, standing at home it is いきます.</p>
+{% endcall %}
+<p class="next">Next: the particles that link verbs to times, places and objects (3.2).</p>
+{% endcall %}
+
+{% call mac.sub('m4-routine-particles') %}
+<p>The verb comes last; everything before it is a set of labelled slots. The particle is the label that tells the listener what each slot is: when, where, what, with whom.</p>
+{% call mac.box('def') %}
+<p><b>に</b> time point and destination · <b>へ</b> direction (read <i>e</i>) · <b>を</b> object (read <i>o</i>) · <b>で</b> place of action or means · <b>から / まで</b> “from / until” · <b>と</b> “with”. The order of the slots is free, but the verb is always last.</p>
+{% endcall %}
+{% call mac.fig('One sentence, six slots. Each coloured chip has a particle that names its job.') %}
+<svg viewBox="0 0 720 230" role="img" aria-label="Sentence broken into slots by particle">
+  <g class="jpt" text-anchor="middle">
+    {% for w,p,role,col in [('あした','','when (no に)','#fff3d9'),('ともだち','と','with whom','#e8eefb'),('としょかん','で','where','#e7f4ea'),('にほんご','を','what','#f1e4e1'),('べんきょうします','','verb (last)','#fbe8e5')] %}
+    {% set x = 12 + loop.index0 * 142 %}
+    <rect x="{{ x }}" y="40" width="132" height="64" rx="10" fill="{{ col }}" stroke="#6b645a" stroke-width="2"/>
+    <text x="{{ x + 66 }}" y="{{ 78 if w|length > 6 else 80 }}" font-size="{{ 14 if w|length > 6 else 19 }}">{{ w }}<tspan fill="#c0392b" font-weight="700">{{ p }}</tspan></text>
+    <text x="{{ x + 66 }}" y="130" font-size="12" fill="#6b645a" font-family="sans-serif">{{ role }}</text>
+    {% endfor %}
+    <text x="360" y="30" font-size="13" fill="#6b645a" font-family="sans-serif">Tomorrow I will study Japanese with a friend at the library.</text>
+    <path d="M30 160 H690" stroke="#bdb6a6" stroke-dasharray="4 4"/>
+    <text x="360" y="190" font-size="14" fill="#2b3a67" font-family="sans-serif">Order of the slots can change; the verb stays last.</text>
+    <text x="360" y="212" font-size="14" fill="#2b3a67" font-family="sans-serif">Read へ as “e” and を as “o” when they are particles.</text>
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Particle</th><th>Job</th><th>Example</th><th>Romaji</th><th>Meaning</th></tr>
+{% for p in c4.particles %}<tr><td class="k"><b>{{ p.p }}</b></td><td>{{ p.role }}</td><td class="k"><span class="say" data-say="{{ p.kana }}">{{ p.kana }}</span></td><td>{{ p.romaji }}</td><td>{{ p.en }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Fill every slot.</b> “On Saturday I will watch a film with a friend at the cinema.”</p>
+<ol>
+<li>Day: どようび + に (a weekday takes に).</li>
+<li>With whom: ともだち + と. Place: えいがかん + で. What: えいが + を. Verb: みます.</li>
+<li>Whole: <span class="jp say" data-say="どようびに ともだちと えいがかんで えいがを みます。">どようびに ともだちと えいがかんで えいがを みます。</span></li>
+</ol>
+<p>Check: four particles, four jobs. The cinema is the place where the action happens, so it takes で.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“で and に are both ‘at’.”</b> で marks where an <i>action</i> happens (としょかんで べんきょうします); に marks where something <i>exists</i> (としょかんに ほんが あります, from Module 2) and a destination (としょかんに いきます).</p>
+<p><b>“へ and に are different for destinations.”</b> With いきます / きます / かえります they are interchangeable: がっこうへ / がっこうに いきます. Keep へ for a general direction.</p>
+<p><b>“バスで means ‘at the bus’.”</b> With vehicles で means <i>by</i>: バスで いきます (by bus). あるいて (on foot) takes no particle.</p>
+{% endcall %}
+<p class="next">Next: how often (3.3).</p>
+{% endcall %}
+
+{% call mac.sub('m4-routine-freq') %}
+<p>A routine is about habits, so you need words for how often you do something, from <i>every day</i> to <i>never</i>.</p>
+{% call mac.box('def') %}
+<p>Frequency words are adverbs and go <b>just before the verb</b> (or before the time and object phrase): <i>よく ともだちと ごはんを たべます</i>. <b>あまり</b> and <b>ぜんぜん</b> need a negative verb (Module 3, 1.4), exactly as with adjectives. <b>まい-</b> words (まいにち, まいあさ, まいばん) need no に.</p>
+{% endcall %}
+{% call mac.fig('The frequency scale: the more to the left, the more often. The dashed line marks where a negative ending is required.') %}
+<svg viewBox="0 0 720 190" role="img" aria-label="Frequency words on a scale from always to never">
+  <defs><linearGradient id="gfreq" x1="0" x2="1"><stop offset="0" stop-color="#3f8f55"/><stop offset="1" stop-color="#e8eefb"/></linearGradient></defs>
+  <rect x="40" y="70" width="640" height="24" rx="12" fill="url(#gfreq)" stroke="#bdb6a6"/>
+  <line x1="505" y1="50" x2="505" y2="118" stroke="#2a2622" stroke-width="2" stroke-dasharray="5 4"/>
+  <g class="jpt" text-anchor="middle">
+    <text x="70" y="55" font-size="17">いつも</text><text x="70" y="115" font-size="10" fill="#6b645a" font-family="sans-serif">always</text>
+    <text x="170" y="55" font-size="17">よく</text><text x="170" y="115" font-size="10" fill="#6b645a" font-family="sans-serif">often</text>
+    <text x="290" y="55" font-size="17">ときどき</text><text x="290" y="115" font-size="10" fill="#6b645a" font-family="sans-serif">sometimes</text>
+    <text x="410" y="55" font-size="17">たまに</text><text x="410" y="115" font-size="10" fill="#6b645a" font-family="sans-serif">once in a while</text>
+    <text x="570" y="55" font-size="17">あまり</text><text x="570" y="115" font-size="10" fill="#6b645a" font-family="sans-serif">not often (+ negative)</text>
+    <text x="660" y="55" font-size="17">ぜんぜん</text><text x="660" y="115" font-size="10" fill="#6b645a" font-family="sans-serif">never (+ neg.)</text>
+    <text x="360" y="160" font-size="13" fill="#6b645a" font-family="sans-serif">まいにち (every day) is a time word, not a degree: no に, positive verb.</text>
+  </g>
+</svg>
+{% endcall %}
+{{ mac.words(c4.freq) }}
+{{ mac.sentences(c4.freq_sentences) }}
+{% call mac.box('ex') %}
+<p><b>Say how often you do three things.</b> Always get up at 6; sometimes watch a film; never drink alcohol.</p>
+<ol>
+<li>Always: いつも ろくじに おきます。</li>
+<li>Sometimes: ときどき えいがを みます。</li>
+<li>Never: ぜんぜん おさけを のみません。 (negative required)</li>
+</ol>
+<p>Check: only the third uses a negative verb, because ぜんぜん demands one.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“ぜんぜん can pair with a positive verb: ぜんぜん たべます.”</b> It cannot. ぜんぜん in standard Japanese always takes a negative: ぜんぜん たべません.</p>
+<p><b>“あまり means ‘not much’ so I can drop the negative.”</b> The negative is required: あまり テレビを みません.</p>
+<p><b>“よく is only an adverb for ‘well’.”</b> It means both “often” (よく たべます) and “well” (よく わかります). The verb tells you which.</p>
+{% endcall %}
+<p class="next">Next: putting a whole day together (3.4).</p>
+{% endcall %}
+
+{% call mac.sub('m4-routine-day') %}
+<p>Now join times, verbs and particles into a full description of your day. The skeleton is one line per event: <b>time + に + (what) + verb</b>.</p>
+{% call mac.box('def') %}
+<p>A good routine description follows the clock: wake up → eat → travel → work or study → return → evening → sleep. Times with a verb take に; at the start you can mention a frequency word (<i>まいにち</i>) once to cover the whole list.</p>
+{% endcall %}
+{% call mac.fig('A model day as a timeline, generated from the clock rules.') %}
+<svg viewBox="0 0 720 {{ 40 + c4.routine|length * 38 }}" role="img" aria-label="Model daily routine with times and actions">
+  <g class="jpt">
+    {% for r in c4.routine %}
+    {% set y = 24 + loop.index0 * 38 %}
+    <circle cx="40" cy="{{ y }}" r="8" fill="#8a5a9e" stroke="#2a2622"/>
+    {% if not loop.last %}<line x1="40" y1="{{ y + 8 }}" x2="40" y2="{{ y + 30 }}" stroke="#bdb6a6" stroke-width="3"/>{% endif %}
+    <text x="62" y="{{ y + 5 }}" font-size="12" fill="#6b645a" font-family="sans-serif">{{ r.digital }}</text>
+    <text x="150" y="{{ y + 6 }}" font-size="17">{{ r.time }}</text>
+    <text x="360" y="{{ y + 6 }}" font-size="17">{{ r.kana }}</text>
+    {% endfor %}
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Time</th><th>Reading</th><th>Sentence</th><th>Romaji</th></tr>
+{% for r in c4.routine %}<tr><td>{{ r.digital }}</td><td class="k">{{ r.time }}</td><td class="k"><span class="say" data-say="{{ r.kana }}">{{ r.kana }}</span></td><td>{{ r.romaji }}</td></tr>{% endfor %}
+</table></div>
+<h4>Question and answer</h4>
+{{ mac.dialogue(c4.routine_dialogue) }}
+{% call mac.box('ex') %}
+<p><b>Describe your morning in four lines.</b> Template: ろくじはんに ____。____を たべます。____で ____へ いきます。____から ____まで ____。</p>
+<ol>
+<li>ろくじはんに おきます。</li>
+<li>パンを たべます。</li>
+<li>バスで がっこうへ いきます。</li>
+<li>くじから ごじまで べんきょうします。</li>
+</ol>
+<p>Check: four lines, one verb each, with に on the clock time, を on the food, で on the vehicle, へ on the destination and から / まで for the range.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“When I list a routine, I must repeat まいにち each line.”</b> Say it once at the start (まいにち, ろくじに おきます…) and the whole list is understood.</p>
+<p><b>“から is ‘from’ so くじ から is the same as くじに.”</b> くじに says an event happens <i>at</i> nine; くじから says it starts at nine and goes on. Add まで for the end.</p>
+{% endcall %}
+{% call mac.box('try') %}
+<p>Ask your partner the questions in the model dialogue and answer for yourself. Then swap partners and repeat from memory.</p>
+{% endcall %}
+<p class="next">Next: making plans and inviting someone (topic 4).</p>
+{% endcall %}
+
+{% endcall %}

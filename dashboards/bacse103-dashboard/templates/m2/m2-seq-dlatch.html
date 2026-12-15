@@ -2,3 +2,5 @@
 <table><tr><th>E</th><th>D</th><th>Q next</th></tr><tr><td>0</td><td>×</td><td>Q (hold)</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>
 <div class="box why"><span class="label">THE TRANSPARENCY PROBLEM</span>While E=1 the output follows every change of D. If Q is fed back through logic to D, it can race around the loop many times in one enable pulse. We want the state to change <i>once</i> per clock, which needs an edge-triggered element (§2.1).</div>
 <div class="box mis"><span class="label">MISCONCEPTION</span>"Latch and flip-flop are the same." A latch is level-sensitive (changes during the whole enable level); a flip-flop is edge-sensitive (samples only at the clock edge).</div>
+
+<figure>{% include 'figs/dlat_w.svg' %}<figcaption><b>Notice:</b> while E = 1 the output Q follows D (transparent); while E = 0 it holds. D changing at 230 (E low) is ignored, but changes while E is high pass straight through.</figcaption></figure>

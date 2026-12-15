@@ -1,0 +1,144 @@
+<h2 id="m5-ai">5. Application of AI to screen semiconductors</h2>
+<p class="lead">A single DFT calculation of a crystal may take hours. The number of possible inorganic compounds is astronomically large, so no group can compute them all. <strong>Machine learning</strong> learns from the calculations (and experiments) already done and predicts the rest in milliseconds, turning a million candidates into a short list worth making. This section is about how, and about where it fails.</p>
+
+<h3 id="m5-ai-ml">5.1 Machine learning basics for chemistry</h3>
+<div class="box def"><p><strong>Machine learning (ML)</strong> builds a function from examples rather than from explicit physics: given many pairs (<em>features X</em>, <em>property y</em>), it learns y ≈ f(X) and predicts y for new X. <strong>AI</strong> is the broader field; ML is its data-driven part; deep learning (neural networks with many layers) is a branch of ML.</p></div>
+<h4>The ingredients</h4>
+<div class="tbl"><table><tr><th>Ingredient</th><th>What it is</th><th>Chemistry example</th></tr>
+<tr><td><strong>Data</strong></td><td>labelled examples from calculations or experiments</td><td>10⁵ crystals with DFT band gaps (Materials Project, OQMD, AFLOW); 134 k small molecules with DFT properties (QM9)</td></tr>
+<tr><td><strong>Features / descriptors</strong></td><td>numbers that represent each example</td><td>composition: mean electronegativity, atomic radius, valence-electron count; structure: lattice constants, coordination numbers, density; molecules: fingerprints, graphs</td></tr>
+<tr><td><strong>Model</strong></td><td>the learned function</td><td>ridge regression; random forest, gradient boosting; neural networks; <em>graph neural networks</em> that take the atoms and bonds directly (CGCNN, MEGNet, ALIGNN)</td></tr>
+<tr><td><strong>Target (label)</strong></td><td>the property to predict</td><td>band gap, formation energy, energy above the hull, ionic conductivity, binding affinity</td></tr>
+<tr><td><strong>Validation</strong></td><td>testing on data the model hasn’t seen</td><td>train/validation/test split, k-fold cross-validation</td></tr></table></div>
+<h4>Error metrics</h4>
+<ul><li><strong>Regression</strong> (a number): <strong>MAE</strong> = mean |prediction − truth|; <strong>RMSE</strong> = √(mean (error)²) (penalises large errors); <strong>R²</strong> = 1 − SS<sub>res</sub>/SS<sub>tot</sub> (1 is perfect, 0 is no better than predicting the mean).</li>
+<li><strong>Classification</strong> (yes/no, e.g. “is this a suitable semiconductor?”): <strong>precision</strong> = true positives ÷ predicted positives; <strong>recall</strong> = true positives ÷ all actual positives; <strong>F1</strong> = harmonic mean of the two.</li></ul>
+<div class="box ex"><p><strong>Metrics by hand.</strong> Five test materials, true band gaps: 1.1, 1.5, 2.0, 0.8, 3.2 eV; model predicts 1.3, 1.4, 2.4, 0.6, 2.9. Errors: +0.2, −0.1, +0.4, −0.2, −0.3. <strong>MAE</strong> = (0.2 + 0.1 + 0.4 + 0.2 + 0.3)/5 = <strong>0.24 eV</strong>; <strong>RMSE</strong> = √(0.34/5) = <strong>0.26 eV</strong>; mean truth 1.72, SS<sub>tot</sub> = 3.548, SS<sub>res</sub> = 0.34, so <strong>R² = 0.90</strong>.</p>
+<p><strong>Classification.</strong> The model flags 120 candidates as “good”; 90 really are; there are 150 good ones in total. Precision = 90/120 = <strong>0.75</strong>; recall = 90/150 = <strong>0.60</strong>; F1 = 2(0.75)(0.60)/1.35 = <strong>0.67</strong>. Screening cares about recall (don’t miss good materials) <em>and</em> precision (don’t waste experiments).</p></div>
+<h4>Why bother? Cost</h4>
+<div class="box ex"><p>A DFT relaxation plus band-gap calculation costs about 10 CPU-hours per crystal. Screening 10⁶ candidates by DFT would take 10⁷ CPU-hours ≈ <strong>1100 CPU-years</strong>. A trained ML model predicts in about a millisecond: 10⁶ predictions in ≈ <strong>1000 s (17 min)</strong>, at the one-off cost of generating the training data and training. ML is a <em>fast surrogate</em> for the expensive calculation.</p></div>
+<div class="box mis"><p><strong>“ML discovers new physics.”</strong> ML models interpolate patterns in the data they were given; they do not know the Schrödinger equation unless the data encode it. They are surrogates for existing methods (DFT, experiment), not replacements for understanding. <strong>“High R² on test data means the model is reliable.”</strong> Only if the test data resemble the new materials you will apply it to (5.7).</p></div>
+
+<h3 id="m5-ai-pipeline">5.2 High-throughput screening pipeline</h3>
+<p><strong>High-throughput computational screening</strong> evaluates thousands to millions of candidates against a target specification, discarding those that fail. ML makes the early, cheap stages possible.</p>
+<figure>
+<svg viewBox="0 0 700 330" role="img" aria-label="Screening funnel from a million candidate materials to a few experimentally verified hits">
+<g font-size="12" font-weight="700">
+<polygon points="30,20 670,20 640,70 60,70" fill="#cfd8e8" stroke="#445"/><text x="350" y="40" text-anchor="middle">≈ 1 000 000 candidates (substitution in known crystal structures, database entries)</text><text x="350" y="58" text-anchor="middle" font-weight="400">ML filter 1: predicted stability (energy above hull ≲ 0.05 eV/atom)</text>
+<polygon points="60,74 640,74 610,124 90,124" fill="#d3e4d0" stroke="#454"/><text x="350" y="94" text-anchor="middle">≈ 50 000 stable-looking</text><text x="350" y="112" text-anchor="middle" font-weight="400">Filter 2: composition (no Pb, Cd, Hg, As; abundant elements)</text>
+<polygon points="90,128 610,128 580,178 120,178" fill="#e8e0c0" stroke="#664"/><text x="350" y="148" text-anchor="middle">≈ 12 000 abundant and non-toxic</text><text x="350" y="166" text-anchor="middle" font-weight="400">ML filter 3: predicted band gap 0.9–2.0 eV (wide window to allow for ML error)</text>
+<polygon points="120,182 580,182 550,232 150,232" fill="#e8d0c0" stroke="#644"/><text x="350" y="202" text-anchor="middle">≈ 1 500</text><text x="350" y="220" text-anchor="middle" font-weight="400">DFT: relax structure, hybrid-functional gap, absorption (≈ 10 CPU-h each)</text>
+<polygon points="150,236 550,236 520,286 180,286" fill="#e0c8e0" stroke="#646"/><text x="350" y="256" text-anchor="middle">≈ 15 best</text><text x="350" y="274" text-anchor="middle" font-weight="400">defects, carrier masses, synthesis feasibility, literature check</text>
+<polygon points="200,290 500,290 480,322 220,322" fill="#f0c8c0" stroke="#844"/><text x="350" y="310" text-anchor="middle">≈ 3 made and tested (XRD, UV–Vis)</text></g>
+</svg>
+<figcaption>Each stage uses a more expensive and more accurate method on a shorter list. (Illustrative numbers; real campaigns vary widely.)</figcaption></figure>
+<div class="tbl"><table><tr><th>Resource</th><th>Contents (approximate)</th></tr>
+<tr><td>Materials Project</td><td>~10⁵ inorganic materials with DFT energies, band structures, gaps</td></tr>
+<tr><td>OQMD, AFLOW</td><td>10⁶–10⁷ DFT-computed compounds</td></tr>
+<tr><td>ICSD / COD</td><td>experimentally determined crystal structures (the real, synthesised ones)</td></tr>
+<tr><td>PubChem, ZINC, ChEMBL</td><td>10⁸–10⁹ molecules; bioactivity data (drug discovery)</td></tr>
+<tr><td>QM9</td><td>134 k small organic molecules with DFT properties</td></tr></table></div>
+<p><em>(Sizes grow every year; check the current figures.)</em> Three developments matter:</p>
+<ul><li><strong>Active learning:</strong> the model suggests which materials to calculate next (the ones it is least sure about or most likely to be good), so the training set grows where it is most useful.</li>
+<li><strong>Machine-learned interatomic potentials</strong> (e.g. M3GNet, CHGNet, MACE): neural networks trained on DFT forces that relax crystals at close to DFT accuracy and a tiny fraction of the cost.</li>
+<li><strong>Generative models</strong> propose new compositions and structures rather than just scoring them: in 2023 the GNoME project reported ≈ 2.2 million new crystal structures, of which about 380 000 were predicted to be stable. (Predicted, not synthesised: verification is the bottleneck.)</li></ul>
+<div class="box mis"><p><strong>“Screening finds the best material automatically.”</strong> It finds <em>candidates</em> that meet the criteria encoded in the pipeline; criteria missing from the pipeline (synthesisability, cost, defect behaviour, stability in air and moisture) are not checked. <strong>“The more candidates, the better.”</strong> Without reliable filters, a larger list just means more false positives for experimenters to chase.</p></div>
+
+<h3 id="m5-ai-semis">5.3 Screening semiconductors: the criteria</h3>
+<p>“Semiconductor” is not one specification; the criteria depend on the application. For a <strong>solar absorber</strong> (the Module 2, 4 theme) the screen is:</p>
+<div class="tbl"><table><tr><th>Criterion</th><th>Target</th><th>Reason</th></tr>
+<tr><td><strong>Band gap</strong></td><td>≈ 1.1–1.7 eV (ideal ≈ 1.3–1.4)</td><td>Shockley–Queisser limit (Module 2, 4.7); matches the solar spectrum</td></tr>
+<tr><td><strong>Gap type</strong></td><td>direct, with strong absorption (α &gt; 10⁴ cm⁻¹)</td><td>a micrometre-thick film suffices; indirect gaps (Si) need ~100 µm (Module 2, 4.4)</td></tr>
+<tr><td><strong>Thermodynamic stability</strong></td><td>energy above the convex hull E<sub>hull</sub> ≲ 0.05 eV/atom (≈ 5 kJ/mol per atom)</td><td>the compound should not decompose into neighbouring phases</td></tr>
+<tr><td><strong>Abundance and cost</strong></td><td>earth-abundant elements</td><td>terawatt-scale deployment</td></tr>
+<tr><td><strong>Toxicity</strong></td><td>avoid Pb, Cd, Hg, As</td><td>safety and regulation</td></tr>
+<tr><td><strong>Carrier transport</strong></td><td>low effective masses, defect tolerance</td><td>photogenerated carriers must reach the contacts</td></tr></table></div>
+<div class="box ex"><p><strong>Applying a screen.</strong> Hypothetical candidates:</p>
+<div class="tbl"><table><tr><th></th><th>E<sub>g</sub> (eV)</th><th>Gap type</th><th>E<sub>hull</sub> (eV/atom)</th><th>Toxic element?</th><th>Verdict</th></tr>
+<tr><td>A</td><td>1.35</td><td>direct</td><td>0.01</td><td>no</td><td><strong>pass</strong></td></tr>
+<tr><td>B</td><td>1.40</td><td>direct</td><td>0.12</td><td>no</td><td>fail: unstable (0.12 eV/atom ≈ 12 kJ/mol per atom: will decompose)</td></tr>
+<tr><td>C</td><td>0.50</td><td>direct</td><td>0.00</td><td>no</td><td>fail: gap too small (thermalisation and leakage)</td></tr>
+<tr><td>D</td><td>1.50</td><td>direct</td><td>0.02</td><td>Pb</td><td>fail: toxicity</td></tr>
+<tr><td>E</td><td>1.20</td><td>indirect</td><td>0.03</td><td>no</td><td>conditional: needs a thick film</td></tr></table></div>
+<p>Only A passes cleanly. Real campaigns apply exactly this kind of table to 10⁴–10⁶ entries automatically.</p></div>
+<p><strong>Materials that have appeared in such studies</strong> (approximate gaps): CuInS₂ ≈ 1.5 eV (direct), Sb₂Se₃ ≈ 1.2 eV, Cu₂ZnSnS₄ ≈ 1.5 eV, BaZrS₃ (a chalcogenide perovskite) ≈ 1.8 eV, and halide double perovskites such as Cs₂AgBiBr₆ ≈ 2.0 eV (indirect). Different applications change the targets: LED emitters need E<sub>g</sub> in the visible (1.8–3.1 eV), UV detectors and power electronics need wide gaps (&gt; 3 eV), water-splitting photoelectrodes need band edges straddling the H⁺/H₂ and O₂/H₂O levels (Module 2, 4.2), thermoelectrics need low thermal conductivity (Module 3, 3.1).</p>
+<div class="box mis"><p><strong>“Band gap is the only property that matters for a semiconductor.”</strong> A perfect gap is useless if the material is unstable in air, toxic, or full of defects that trap carriers. <strong>“A smaller gap always absorbs more sunlight and so is better.”</strong> Below the optimum, voltage loss outweighs the extra current (Module 2, 4.7).</p></div>
+
+<h3 id="m5-ai-gap">5.4 The band-gap problem: DFT errors and how screens correct them <span class="pill">extra</span></h3>
+<p>The labels used to train an ML model come from calculations, and the standard calculation, DFT with a GGA functional such as PBE (1.3), is known to <strong>underestimate band gaps</strong> badly: it treats the energy of an added electron incorrectly (self-interaction and missing derivative discontinuity). A model trained on PBE gaps can at best reproduce PBE gaps.</p>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Band gaps of Si, GaAs and ZnO from PBE, HSE06 and experiment">
+<line x1="60" y1="20" x2="60" y2="250" stroke="#333" stroke-width="2"/><line x1="60" y1="250" x2="620" y2="250" stroke="#333" stroke-width="2"/>
+<g font-size="11" fill="#555"><text x="54" y="254" text-anchor="end">0</text><text x="54" y="204" text-anchor="end">1</text><text x="54" y="154" text-anchor="end">2</text><text x="54" y="104" text-anchor="end">3</text><text x="54" y="54" text-anchor="end">4</text></g>
+<g><rect x="100" y="220" width="30" height="30" fill="#b3261e"/><rect x="132" y="190" width="30" height="60" fill="#c9a227"/><rect x="164" y="194" width="30" height="56" fill="#2a8a4a"/>
+<rect x="270" y="225" width="30" height="25" fill="#b3261e"/><rect x="302" y="185" width="30" height="65" fill="#c9a227"/><rect x="334" y="179" width="30" height="71" fill="#2a8a4a"/>
+<rect x="440" y="212" width="30" height="38" fill="#b3261e"/><rect x="472" y="125" width="30" height="125" fill="#c9a227"/><rect x="504" y="80" width="30" height="170" fill="#2a8a4a"/></g>
+<g font-size="13" font-weight="700" text-anchor="middle"><text x="147" y="272">Si</text><text x="317" y="272">GaAs</text><text x="487" y="272">ZnO</text></g>
+<g font-size="11" text-anchor="middle"><text x="115" y="215">0.6</text><text x="147" y="185">1.2</text><text x="179" y="189">1.12</text><text x="285" y="220">0.5</text><text x="317" y="180">1.3</text><text x="349" y="174">1.42</text><text x="455" y="207">0.75</text><text x="487" y="120">2.5</text><text x="519" y="75">3.4</text></g>
+<g font-size="12"><rect x="400" y="22" width="12" height="12" fill="#b3261e"/><text x="418" y="33">PBE (GGA)</text><rect x="400" y="40" width="12" height="12" fill="#c9a227"/><text x="418" y="51">HSE06 (hybrid)</text><rect x="400" y="58" width="12" height="12" fill="#2a8a4a"/><text x="418" y="69">experiment</text></g>
+<text x="340" y="292" text-anchor="middle" font-size="12" fill="#555">Band gap (eV). Approximate, literature-typical values; they vary by implementation and structure.</text>
+</svg>
+<figcaption>PBE misses the gap by 40–80 %, hybrid HSE06 gets much closer (but still short for ZnO), and a many-body method (GW) is closer still but far more expensive.</figcaption></figure>
+<ul><li><strong>Consequence for a screen:</strong> if you threshold PBE gaps at 1.1–1.7 eV, you will wrongly <em>keep</em> materials that are really 2–3 eV, and wrongly <em>include</em> metal-like materials whose true gap is 0.5. A PBE screening window must be shifted or widened, and the survivors recomputed with a better method.</li>
+<li><strong>Fixes:</strong> train the ML model on hybrid-functional (HSE06) or GW gaps, or on experimental gaps; apply a calibration fit on a trusted subset (but the error depends on chemistry, so one scissor shift won’t fit all: the error in ZnO (≈ 2.6 eV) is far larger than in Si (≈ 0.5 eV)); or use PBE only for the first coarse filter, as in the funnel above.</li>
+<li><strong>Ranking vs absolute value:</strong> within one chemical family PBE often ranks materials correctly even when absolute values are off. Check that the ranking, not just the value, is preserved before relying on it.</li></ul>
+<div class="box ex"><p><strong>Quantify the problem.</strong> For ZnO: error(PBE) = 0.75 − 3.4 = <strong>−2.65 eV</strong> (−78 %); error(HSE06) = 2.5 − 3.4 = <strong>−0.9 eV</strong> (−26 %). For Si: −0.52 eV (−46 %) and +0.08 eV (+7 %). An ML model whose test MAE against PBE labels is a respectable 0.2 eV can still be wrong by 2 eV against reality: <em>the model’s error budget starts with the label’s error</em>. This is why experimental verification (UV–Vis/Tauc for the gap, XRD for the phase: Module 4) closes every credible screening study.</p></div>
+<div class="box mis"><p><strong>“ML that matches DFT within 0.1 eV predicts the experimental gap within 0.1 eV.”</strong> It predicts the <em>calculated</em> gap, with all the DFT error inherited. <strong>“Hybrid functionals are always right.”</strong> They improve gaps but still err (ZnO) and cost 10–100 times more.</p></div>
+
+<h3 id="m5-ai-drugs">5.5 Screening materials and drugs: docking, QSAR and Lipinski’s rules <span class="pill">extra</span></h3>
+<p>The same pipeline works for drug discovery; only the property and the filters change. Your lab’s “AI to screen semiconductors, materials, drugs: case study” uses this idea.</p>
+<div class="tbl"><table><tr><th>Step</th><th>Materials</th><th>Drugs</th></tr>
+<tr><td>Candidate library</td><td>substituted crystal structures</td><td>10⁶–10⁹ purchasable or enumerated molecules</td></tr>
+<tr><td>Cheap filter</td><td>ML stability, composition rules</td><td><strong>Lipinski’s rule of five</strong>, ADMET prediction</td></tr>
+<tr><td>Property model</td><td>band gap, formation energy</td><td><strong>QSAR</strong> (quantitative structure–activity relationship): activity predicted from molecular descriptors</td></tr>
+<tr><td>Physics-based refinement</td><td>DFT / hybrid DFT</td><td><strong>Molecular docking</strong>: fit the molecule into the protein’s pocket and score the binding; then molecular dynamics</td></tr>
+<tr><td>Verification</td><td>synthesis, XRD, UV–Vis</td><td>binding and cell assays</td></tr></table></div>
+<div class="box def"><p><strong>Lipinski’s rule of five</strong> (for oral drugs): molecular weight ≤ 500, log P ≤ 5, hydrogen-bond donors ≤ 5, hydrogen-bond acceptors ≤ 10. Drug-like molecules violate at most one.</p></div>
+<div class="box ex"><p><strong>Aspirin</strong> (acetylsalicylic acid): MW 180.2, log P ≈ 1.2, donors 1, acceptors 4 → <strong>passes</strong> all four. <strong>Cyclosporine</strong> (an immunosuppressant peptide): MW ≈ 1202, far above 500 → fails the rule (it is an exception, absorbed by special mechanisms), a reminder that rules are guides, not laws.</p>
+<p><strong>What a docking score means.</strong> Scores are often given in kcal/mol, an estimated ΔG of binding: ΔG = RT ln K<sub>d</sub>. A score of −9 kcal/mol (−37.7 kJ/mol) corresponds to K<sub>d</sub> = e<sup>−37 700/2478</sup> ≈ <strong>2.5 × 10⁻⁷ M (≈ 250 nM)</strong>. Each 1 kcal/mol changes K<sub>d</sub> by a factor 5.4; docking errors of ±2 kcal/mol (typical) therefore correspond to a factor ≈ 30: docking is good for <em>ranking and enriching</em> the list, poor for exact affinities. This is the same “exponential amplification of energy errors” as in reaction barriers (4.2).</p></div>
+<div class="box mis"><p><strong>“A good docking score means a good drug.”</strong> Binding strength is one of many requirements: the molecule must be absorbed, reach the target, avoid off-target effects, be metabolically stable and non-toxic.</p></div>
+
+<h3 id="m5-ai-lab">5.6 Case study: a screening workflow in code <span class="pill">extra</span></h3>
+<p>The workflow of the lab case study in six steps:</p>
+<ol><li><strong>Get data:</strong> download a table of materials with a property label (e.g. DFT band gap) from an open database (Materials Project, OQMD, a CSV from your lab handout).</li>
+<li><strong>Featurise:</strong> convert each formula to numbers (mean electronegativity, mean atomic radius, mean valence electrons, element fractions, …; libraries such as <em>matminer</em> or <em>pymatgen</em> automate this).</li>
+<li><strong>Split</strong> into training and test sets (e.g. 80/20), keeping related compounds together (5.7).</li>
+<li><strong>Train</strong> a model (random forest or gradient boosting to start; a graph network later).</li>
+<li><strong>Evaluate</strong> with MAE and R² on the held-out test set, and look at where the largest errors occur.</li>
+<li><strong>Predict and rank</strong> a list of new candidates, filter by the window and stability, then check the top few with DFT or experiment.</li></ol>
+<div class="box ex"><p><strong>A minimal example</strong> (Python, scikit-learn; file names and columns are placeholders for your own data):</p>
+<pre style="overflow-x:auto;background:#f6f3ea;padding:8px;border-radius:6px;font-size:.84rem">import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, r2_score
+
+df = pd.read_csv("materials.csv")   # columns: formula, mean_electronegativity,
+                                    # mean_radius, mean_valence, band_gap
+features = ["mean_electronegativity", "mean_radius", "mean_valence"]
+X, y = df[features], df["band_gap"]
+
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, random_state=0)
+model = RandomForestRegressor(n_estimators=300, random_state=0).fit(Xtr, ytr)
+
+pred = model.predict(Xte)
+print("MAE (eV):", mean_absolute_error(yte, pred), " R2:", r2_score(yte, pred))
+
+cand = pd.read_csv("candidates.csv")            # new compositions, same features
+cand["pred_gap"] = model.predict(cand[features])
+hits = cand[(cand.pred_gap &gt; 1.0) &amp; (cand.pred_gap &lt; 1.8)]
+print(hits.sort_values("pred_gap").head(20))</pre>
+<p>On a synthetic dataset I used to check that the script runs, a random forest reached MAE ≈ 0.1 and R² ≈ 0.92; on real materials data the numbers depend entirely on the data and features. The same structure works for drugs: replace composition features with molecular fingerprints (e.g. from RDKit) and the label with measured activity.</p></div>
+<div class="box mis"><p><strong>“The code gave a prediction, so the material works.”</strong> The output is a ranked list of hypotheses. Each must be checked by a higher-level calculation or an experiment before it means anything.</p></div>
+
+<h3 id="m5-ai-pitfalls">5.7 Pitfalls, ethics and good practice <span class="pill">extra</span></h3>
+<ul>
+<li><strong>Data leakage.</strong> Materials come in families (Li₂O, Na₂O, K₂O …). If relatives land in both train and test sets, the model “remembers” and R² looks great. Split by chemical system or structure type (group k-fold) so the test measures true generalisation.</li>
+<li><strong>Extrapolation.</strong> ML interpolates within the chemistry it has seen. A model trained on oxides is unreliable for sulfides; always check an applicability domain and use uncertainty estimates (ensembles, dropout).</li>
+<li><strong>Label quality.</strong> Mixing DFT settings, functionals and experimental values in one dataset adds noise; label bias (5.4) is passed into predictions.</li>
+<li><strong>Publication bias.</strong> Databases contain mostly <em>successful</em> compounds, so models rarely see failures: poor at predicting what will not form.</li>
+<li><strong>Class imbalance.</strong> Truly good materials are rare (maybe 0.1 %); accuracy is misleading (99.9 % by predicting “bad” for all); use precision, recall and enrichment.</li>
+<li><strong>Interpretability.</strong> Feature importance and attribution tools (e.g. SHAP) show what the model relies on, sometimes revealing physically sensible trends (electronegativity difference raising the gap) and sometimes artefacts.</li>
+<li><strong>Reproducibility and cost.</strong> Record data versions, random seeds and software versions; remember that large-scale computation has an energy and carbon cost.</li>
+<li><strong>Verification.</strong> Close the loop: synthesise the top candidates, confirm the phase with <strong>XRD</strong> (peak list, Scherrer size, Module 4), the optical gap with <strong>UV–Vis/Tauc</strong> (Module 4, 2.7), and feed the results back to improve the model.</li></ul>
+<div class="box ex"><p><strong>Where it has paid off.</strong> The same ideas guide the search for solid electrolytes and cathodes for batteries (Module 2), photocatalysts and absorbers for solar fuels (Module 2, 4.2), quantum-dot compositions (Module 3, 4.5) and thermal-management materials (Module 3, 3.1). In each case the pipeline is “compute or collect, learn, screen, verify”, and each case depends on the quantum-chemistry fundamentals of Sections 1–4 to produce trustworthy labels.</p></div>
+<div class="box mis"><p><strong>“AI will replace computational chemists.”</strong> It changes the work: the person who understands the labels (what DFT can and cannot do), chooses the filters and designs the verification is exactly what the pipeline cannot do for itself. <strong>“More data fixes everything.”</strong> Biased or noisy data at scale gives confident, systematically wrong answers.</p></div>

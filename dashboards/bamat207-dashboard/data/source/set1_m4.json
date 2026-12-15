@@ -1,0 +1,1348 @@
+{
+ "questions": [
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Remember",
+   "question": "Which expression defines the sample Pearson correlation coefficient r, with Sxx = Σ(x−x̄)², Syy = Σ(y−ȳ)², Sxy = Σ(x−x̄)(y−ȳ)?",
+   "options": [
+    "r = Sxy / (Sxx·Syy)",
+    "r = Sxy / √(Sxx·Syy)",
+    "r = Sxy / √(Sxx + Syy)",
+    "r = Sxx / √(Sxy·Syy)"
+   ],
+   "answer": 1,
+   "explanation": "r divides the cross-product sum by √(SxxSyy), which equals Cov(X,Y)/(sX·sY).",
+   "source": "1.1 Definition: r = Sxy/√(SxxSyy)"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Understand",
+   "question": "Why is the cross-product sum Sxy divided by √(Sxx·Syy) to get r?",
+   "options": [
+    "Sxy has awkward units and grows with the spread of the data; dividing cancels units and scale, so |r| ≤ 1",
+    "To make r always positive so that direction is not an issue",
+    "To remove the effect of outliers from the cross-products",
+    "To force the data to be bivariate normal"
+   ],
+   "answer": 0,
+   "explanation": "Sxy carries units such as hours×marks and scales with spread; the division removes both.",
+   "source": "1.1 'Why this formula': units and scale cancel; Cauchy-Schwarz bound"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Apply",
+   "question": "For eight students, Sxx = 92, Syy = 1181.875 and Sxy = 322 (hours studied vs marks). What is Pearson's r?",
+   "options": [
+    "0.9536",
+    "0.9765",
+    "3.5",
+    "0.2724"
+   ],
+   "answer": 1,
+   "explanation": "r = 322/√(92×1181.875) = 322/329.75 = 0.9765. 0.9536 is r², 3.5 is the slope Sxy/Sxx, 0.2724 is Sxy/Syy.",
+   "source": "1.1 worked example: Sxx=92, Syy=1181.875, Sxy=322, r=0.9765"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Apply",
+   "question": "For the hours–marks data r = 0.9765 with n = 8. Which t statistic, and degrees of freedom, test H0: ρ = 0?",
+   "options": [
+    "t = 11.99 on 7 df",
+    "t = 2.39 on 6 df",
+    "t = 5.55 on 6 df",
+    "t = 11.10 on 6 df"
+   ],
+   "answer": 3,
+   "explanation": "t = r√(n−2)/√(1−r²) = 0.9765×√6/√(1−0.9536) = 11.10 on n−2 = 6 df; using 7 df gives 11.99 (wrong df) and omitting the denominator gives 2.39.",
+   "source": "1.1 testing H0:ρ=0, worked example t=11.10 on 6 df"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Analyze",
+   "question": "Four small data sets share the same r = 0.816, means, spreads and fitted line, yet one is a clean line, one a curve, one a line with an outlier and one a vertical stack held up by a single point. What does this show?",
+   "options": [
+    "The four data sets must actually be the same data in different order",
+    "r is unreliable only for small samples and becomes trustworthy once n is large",
+    "r alone cannot distinguish very different situations, so it should never be quoted without a plot",
+    "A common r = 0.816 proves all four relationships are equally linear"
+   ],
+   "answer": 2,
+   "explanation": "Identical summary r can hide curvature and outliers; the scatter plot is needed.",
+   "source": "1.1 Figure 1.3 Anscombe's quartet; misconception 'never quote r without the picture'"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-pear",
+   "bloom": "Evaluate",
+   "question": "An analyst finds r ≈ 0 for a perfectly curved (parabolic) relationship and concludes the variables are unrelated. Judge this conclusion.",
+   "options": [
+    "Flawed: r measures only linear association, so r ≈ 0 can coexist with perfect dependence",
+    "Sound: r ≈ 0 means the variables are independent",
+    "Sound, provided the sample is at least 40 points",
+    "Flawed: r ≈ 0 for a parabola means the data contain an outlier"
+   ],
+   "answer": 0,
+   "explanation": "Independence implies r ≈ 0 but not conversely; the parabola has r ≈ 0 and perfect dependence.",
+   "source": "1.1 properties and misconceptions: r=0 does not mean unrelated; Figure 1.1 parabola"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Remember",
+   "question": "Spearman's rank correlation coefficient is equivalent to which calculation?",
+   "options": [
+    "Pearson's r computed on the squared deviations",
+    "The slope of y regressed on x",
+    "Pearson's r computed on the ranks of the x and y values",
+    "The median of the products (x−x̄)(y−ȳ)"
+   ],
+   "answer": 2,
+   "explanation": "Replace each value by its rank and compute Pearson's r on the ranks.",
+   "source": "1.2 Definition"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Understand",
+   "question": "Rising but strongly curved data have Pearson r = 0.774 but Spearman ρs = 1. What does ρs = 1 tell you?",
+   "options": [
+    "The points lie exactly on the line y = x",
+    "The relationship is perfectly linear",
+    "Pearson's r must have been miscalculated",
+    "The relationship is perfectly monotone (always rising), though not necessarily a straight line"
+   ],
+   "answer": 3,
+   "explanation": "Ranks of a monotone relationship line up perfectly; ρs = 1 means perfectly monotone, not straight or y = x.",
+   "source": "1.2 Figure 1.4 (0.774 vs 1) and misconceptions"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Apply",
+   "question": "Two judges rank eight performances and the sum of squared rank differences is Σd² = 8. What is ρs = 1 − 6Σd²/(n(n²−1))?",
+   "options": [
+    "0.250",
+    "0.857",
+    "0.095",
+    "0.905"
+   ],
+   "answer": 3,
+   "explanation": "ρs = 1 − 48/(8×63) = 0.905. 0.25 uses n² instead of n²−1, 0.857 uses n(n−1), and 0.095 forgets to subtract from 1.",
+   "source": "1.2 worked example 1: Σd²=8, ρs=0.905"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Apply",
+   "question": "For x = 10, 20, 20, 30, 40, 40, 40, what rank does each of the three tied 40's receive?",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "4"
+   ],
+   "answer": 0,
+   "explanation": "The tied values occupy ranks 5, 6 and 7, and each gets the average, 6.",
+   "source": "1.2 worked example 2: ties, ranks of x = 1, 2.5, 2.5, 4, 6, 6, 6"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Analyze",
+   "question": "For ten points, changing the last y from 9 to 30 drops Pearson's r from 0.903 to 0.743 but moves Spearman's from 0.903 to 0.915. What explains the difference?",
+   "options": [
+    "Spearman uses ranks, and the rank order barely changes when the last value becomes more extreme",
+    "Spearman ignores the last observation",
+    "Pearson is only valid for values below 10",
+    "Spearman's coefficient always exceeds Pearson's"
+   ],
+   "answer": 0,
+   "explanation": "An extreme value is still just the largest rank, so ρs is robust while r is dragged down.",
+   "source": "1.2 Figure 1.5 outlier comparison (0.903→0.743 vs 0.903→0.915)"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-spear",
+   "bloom": "Evaluate",
+   "question": "With tied data, a student uses the shortcut 1 − 6Σd²/(n(n²−1)) and gets 0.884, while Pearson's r on the average ranks gives 0.8795. Which judgement is correct?",
+   "options": [
+    "The shortcut is correct and the average-rank method is biased",
+    "Both are exact; the difference is rounding",
+    "Ties should simply be deleted so the shortcut can be used",
+    "The Pearson-on-ranks value is the correct one; the shortcut is exact only when there are no ties"
+   ],
+   "answer": 3,
+   "explanation": "The shortcut derivation needs ranks 1..n without ties; with ties it is slightly off.",
+   "source": "1.2 worked example 2 (0.8795 vs 0.884) and misconception on ties"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Remember",
+   "question": "What is the partial correlation of y and x1 controlling for x2?",
+   "options": [
+    "The correlation between what is left of y and of x1 after the linear effect of x2 is removed from each",
+    "The correlation between y and x1 multiplied by that between y and x2",
+    "The correlation between y and its best linear prediction from x1 and x2",
+    "The simple correlation of y and x1 recalculated using only the largest x2 values"
+   ],
+   "answer": 0,
+   "explanation": "Residuals of y on x2 and of x1 on x2 are correlated; the other option describes multiple correlation R.",
+   "source": "1.3 Definitions: partial and multiple correlation"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Understand",
+   "question": "With simple correlations ry1 = 0.942 and ry2 = 0.938, why must the multiple correlation R of y on x1 and x2 be at least 0.942?",
+   "options": [
+    "Adding a predictor cannot make the best linear prediction worse, so R is never below the largest single |r|",
+    "R is defined as the average of the simple correlations",
+    "R is signed, so it takes the sign of the largest r",
+    "R must exceed 1 minus the product of the two correlations"
+   ],
+   "answer": 0,
+   "explanation": "R ≥ largest |r|; in the stores data R = 0.985.",
+   "source": "1.3 'Why the partial formula looks like that': R never smaller than the largest |r|"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Apply",
+   "question": "Stores data: ry1 = 0.9424, ry2 = 0.9381, r12 = 0.8215. What is the partial correlation ry2·1 of sales and salespeople controlling for advertising?",
+   "options": [
+    "0.869",
+    "0.859",
+    "0.164",
+    "0.938"
+   ],
+   "answer": 1,
+   "explanation": "ry2·1 = (0.9381 − 0.9424×0.8215)/√((1−0.9424²)(1−0.8215²)) = 0.859; 0.869 is the other partial (swapped roles), 0.164 is the numerator only.",
+   "source": "1.3 worked example: ry1·2=0.869 and ry2·1=0.859"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Apply",
+   "question": "In the stores data R² = 0.9707 for sales on advertising and salespeople. What is the multiple correlation R?",
+   "options": [
+    "0.9707",
+    "0.985",
+    "0.485",
+    "0.942"
+   ],
+   "answer": 1,
+   "explanation": "R = √0.9707 = 0.985; it is unsigned. 0.942 is only the single-predictor correlation with advertising.",
+   "source": "1.3 worked example: R²=0.9707, R=0.985"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Analyze",
+   "question": "Stores data: the raw ry1 = 0.942 but the partial ry1·2 = 0.869 (with r12 = 0.82). Which reading is best supported?",
+   "options": [
+    "Advertising and sales are unrelated once x2 is considered",
+    "Part of the raw link travels through the overlap with x2, so the raw figure overstated advertising's own association",
+    "The partial correlation must be wrong because it is smaller than the raw one",
+    "Salespeople cause advertising to rise"
+   ],
+   "answer": 1,
+   "explanation": "The numerator subtracts ry2·r12 (the part passing through x2); advertising still has a strong link of 0.869.",
+   "source": "1.3 worked example and Figure 1.6 (predictors overlap, r12 = 0.82)"
+  },
+  {
+   "module": 4,
+   "topic": "m4-corr",
+   "subtopic": "m4-corr-mp",
+   "bloom": "Evaluate",
+   "question": "A colleague finds the partial correlation of sales and advertising (controlling for number of salespeople) is still 0.869 and says this proves advertising causes sales. Evaluate the claim.",
+   "options": [
+    "Valid, because partial correlation removes every other possible cause",
+    "Valid, because 0.869 is above the 0.82 correlation between predictors",
+    "Unsupported: controlling removes only the linear effect of variables actually measured and does not prove cause",
+    "Unsupported, because a partial correlation must be negative to indicate cause"
+   ],
+   "answer": 2,
+   "explanation": "Controlling is limited to linear effects of measured variables.",
+   "source": "1.3 Misconceptions: controlling for a variable does not prove cause"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Remember",
+   "question": "In simple linear regression, what does the equal-variance (homoscedasticity) assumption say?",
+   "options": [
+    "The errors have the same variance σ² at every value of x",
+    "The x values all have the same variance",
+    "The residuals sum to zero",
+    "The variance of y equals the variance of x"
+   ],
+   "answer": 0,
+   "explanation": "Equal variance means one common σ² at every x.",
+   "source": "2.1 assumptions list: Equal variance / homoscedasticity"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Understand",
+   "question": "Why is y = β0 + β1x + β2x² still called a linear regression model?",
+   "options": [
+    "Because x² is approximately linear for small x",
+    "Because it has only one predictor",
+    "It is linear in the coefficients, not necessarily in x",
+    "Because the errors are assumed linear"
+   ],
+   "answer": 2,
+   "explanation": "'Linear' refers to linearity in the coefficients.",
+   "source": "2.1 Misconceptions: linear means linear in the coefficients"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Understand",
+   "question": "The normality assumption in simple regression is about which quantity?",
+   "options": [
+    "The raw y values taken together",
+    "The x values",
+    "The errors (equivalently y given x), not the raw y values",
+    "The fitted line b0 + b1x"
+   ],
+   "answer": 2,
+   "explanation": "Errors ε ~ N(0,σ²); the raw y values need not be normal.",
+   "source": "2.1 Misconceptions: assumptions are about errors"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Apply",
+   "question": "Suppose the true model is marks = 43 + 3.5×hours + ε with σ = 3. About 95% of students who study 7 hours score between roughly which marks?",
+   "options": [
+    "61.5 and 73.5",
+    "64.5 and 70.5",
+    "67.5 and 79.5",
+    "43 and 67.5"
+   ],
+   "answer": 0,
+   "explanation": "Mean is 43+24.5 = 67.5; about 95% lie within ±2σ = ±6, i.e. 61.5 to 73.5.",
+   "source": "2.1 worked example: mean 67.5, 67.5±6"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Analyze",
+   "question": "A residuals-versus-fitted plot shows a funnel shape (spread grows with the fitted value). Which assumption fails and what is the consequence?",
+   "options": [
+    "Independence fails; the coefficients become biased",
+    "Equal variance fails; standard errors and prediction intervals are wrong (too narrow where spread is large)",
+    "Linearity fails; the standard errors are too small everywhere",
+    "Normality fails; the fitted line stops being a good line"
+   ],
+   "answer": 1,
+   "explanation": "A funnel indicates non-constant variance.",
+   "source": "2.1 table: equal variance, checked by residuals vs fitted funnel"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-model",
+   "bloom": "Evaluate",
+   "question": "A student says: 'My errors are clearly not normal, so least squares cannot give a good line.' Evaluate this.",
+   "options": [
+    "Correct: non-normal errors make the line biased",
+    "Correct: normality is needed for the line to pass through (x̄, ȳ)",
+    "Overstated: normality is not needed to compute the line or for it to be a good line, only for exact small-sample t and F inference",
+    "Overstated: normality is needed only for independence"
+   ],
+   "answer": 2,
+   "explanation": "Normality affects exact t and F inference, mildly for large n.",
+   "source": "2.1 note after table: normality not needed to compute the line"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Remember",
+   "question": "For the least-squares line, which property follows from the first normal equation?",
+   "options": [
+    "The line passes through (x̄, ȳ), so b0 = ȳ − b1x̄",
+    "The slope equals the correlation r",
+    "The residuals all have equal size",
+    "The intercept is always zero"
+   ],
+   "answer": 0,
+   "explanation": "Σe = 0 gives b0 = ȳ − b1x̄.",
+   "source": "2.2 Derivation: normal equations"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Apply",
+   "question": "The study-hours line is ŷ = 43.125 + 3.5x. What mark does it predict for a student who studies 8 hours?",
+   "options": [
+    "28.0",
+    "71.125",
+    "95.6",
+    "46.6"
+   ],
+   "answer": 1,
+   "explanation": "43.125 + 3.5×8 = 71.125. 28 forgets the intercept; 95.6 wrongly uses ȳ instead of b0.",
+   "source": "2.2 worked example: ŷ=43.125+3.5x"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Apply",
+   "question": "A student who studied 8 hours scored 72, and the fitted line gives 71.125. What is the residual?",
+   "options": [
+    "−0.875",
+    "+0.875",
+    "+3.5",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": "e = y − ŷ = 72 − 71.125 = +0.875 (observed minus fitted).",
+   "source": "2.2 residual list (+0.875) and definition e = y − ŷ"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Understand",
+   "question": "The fitted intercept is 43.125 while the hours data run from 2 to 12. How should it be read?",
+   "options": [
+    "As the average mark of students who study 0 hours",
+    "As a plotting anchor, not a claim about students who never study, since x = 0 is outside the data",
+    "As the average improvement per hour",
+    "As the mark every student gets with no effort"
+   ],
+   "answer": 1,
+   "explanation": "The intercept is meaningful only if x = 0 is within or near the data.",
+   "source": "2.2 interpretation of intercept"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Analyze",
+   "question": "For the study data the slope of y on x is 3.5 and the slope of x on y is 0.272. Why is 0.272 not equal to 1/3.5 = 0.286?",
+   "options": [
+    "The second regression has a different number of observations",
+    "Rounding error in the data",
+    "The slopes multiply to r, which is 0.976",
+    "The two slopes multiply to r² = 0.954, not 1; they agree only for perfect correlation"
+   ],
+   "answer": 3,
+   "explanation": "3.5 × 0.272 ≈ 0.954 = r², so y-on-x and x-on-y are different lines.",
+   "source": "2.2 Misconceptions: y on x is not x on y"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-ols",
+   "bloom": "Evaluate",
+   "question": "A report states that because the slope is 3.5, one more hour of study would raise any particular student's mark by 3.5. Evaluate.",
+   "options": [
+    "Justified, because least squares estimates causal effects",
+    "Unjustified: the slope describes an association across students, not what would happen for one student",
+    "Justified, because the slope has a standard error",
+    "Unjustified, because the true slope must be exactly 3"
+   ],
+   "answer": 1,
+   "explanation": "The slope is an association across students.",
+   "source": "2.2 Misconceptions: slope is an association not proof for an individual"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Remember",
+   "question": "Why is the error variance in simple regression estimated by s² = SSE/(n−2)?",
+   "options": [
+    "Because two observations are discarded",
+    "Two degrees of freedom are used up by estimating b0 and b1",
+    "Because the errors have two components",
+    "Because SSE is the sum of two squares"
+   ],
+   "answer": 1,
+   "explanation": "s² = SSE/(n−2).",
+   "source": "2.3 variance estimate"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Apply",
+   "question": "For the study data s = 3.024 and Sxx = 92. What is SE(b1) = s/√Sxx?",
+   "options": [
+    "0.0329",
+    "0.953",
+    "29.0",
+    "0.3153"
+   ],
+   "answer": 3,
+   "explanation": "3.024/√92 = 0.3153. 0.0329 divides by 92, 0.953 uses s² instead of s, 29.0 multiplies.",
+   "source": "2.3 worked example SE(b1)=0.3153"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Apply",
+   "question": "For the study data b1 = 3.5, SE(b1) = 0.3153 and n = 8. What is the 95% confidence interval for β1?",
+   "options": [
+    "(2.88, 4.12)",
+    "(2.75, 4.25)",
+    "(−3.90, 10.90)",
+    "(2.73, 4.27)"
+   ],
+   "answer": 3,
+   "explanation": "Use t0.025,6 = 2.447: 3.5 ± 2.447×0.3153. (2.88, 4.12) uses 1.96; (2.75, 4.25) uses 7 df.",
+   "source": "2.3 worked example: CI (2.73, 4.27)"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Understand",
+   "question": "For the study data R² = 0.9536. What does this mean?",
+   "options": [
+    "95.4% of the predicted marks are exactly right",
+    "The slope is 0.954",
+    "About 95.4% of the variation in marks is accounted for by hours through the line",
+    "The line is correct 95.4% of the time"
+   ],
+   "answer": 2,
+   "explanation": "R² = SSR/SST = 1127.0/1181.875.",
+   "source": "2.3 worked example: R²=0.9536"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Analyze",
+   "question": "In the study data the slope's t statistic is 11.10. With one predictor, what overall ANOVA F would you expect?",
+   "options": [
+    "About 11.10",
+    "About 5.55",
+    "About 0.954",
+    "About 123.2, since F = t²"
+   ],
+   "answer": 3,
+   "explanation": "11.10² = 123.2; one predictor means the t-test and F-test are equivalent.",
+   "source": "2.3 independent checks: F=123.2=t²"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-inf",
+   "bloom": "Evaluate",
+   "question": "With a very large n, a regression slope is tiny but has p < 0.001. Someone calls it a useful predictor. Evaluate.",
+   "options": [
+    "Yes: significance guarantees usefulness",
+    "Not necessarily: with large n a tiny slope can be significant, so judge the size of b1 and s in context",
+    "Yes: a small p-value means a large R²",
+    "No: a significant slope is impossible when the slope is small"
+   ],
+   "answer": 1,
+   "explanation": "Significance is not practical usefulness.",
+   "source": "2.3 Misconceptions: significant slope not useful predictor"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Remember",
+   "question": "What distinguishes the prediction interval for a new observation from the confidence interval for the mean response at x0?",
+   "options": [
+    "The PI uses a z critical value",
+    "The PI is centred at ȳ",
+    "The PI uses n−1 degrees of freedom",
+    "The PI has an extra 1 under the root, √(1+h0), for the new observation's own error variance"
+   ],
+   "answer": 3,
+   "explanation": "CI: ŷ0 ± t·s·√h0; PI: ŷ0 ± t·s·√(1+h0).",
+   "source": "2.4 intervals at x0"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Understand",
+   "question": "Why does the prediction interval not shrink to zero width as n grows?",
+   "options": [
+    "It includes the new observation's own random error, which more data cannot remove",
+    "The critical value t grows with n",
+    "The line becomes steeper with more data",
+    "Because h0 grows with n"
+   ],
+   "answer": 0,
+   "explanation": "The extra 1 reflects irreducible error variance.",
+   "source": "2.4: PI does not shrink to zero as n grows"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Apply",
+   "question": "For the study data (ŷ0 = 67.625 at 7 hours, s = 3.024, t0.025,6 = 2.447, h0 = 1/8), what is the 95% prediction interval for one new student's mark?",
+   "options": [
+    "(65.0, 70.2)",
+    "(59.8, 75.5)",
+    "(60.2, 75.0)",
+    "(61.3, 73.9)"
+   ],
+   "answer": 1,
+   "explanation": "Half-width 2.447×3.024×√1.125 = 7.85. (65.0, 70.2) is the CI; (60.2, 75.0) drops h0; (61.3, 73.9) uses 1.96.",
+   "source": "2.4 worked example x0=7: PI (59.8, 75.5)"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Analyze",
+   "question": "For the study data the 95% CI for the mean mark is (65.0, 70.2) at 7 hours but (74.6, 81.6) at 10 hours. What explains the wider interval at 10 hours?",
+   "options": [
+    "x0 = 10 is farther from x̄ = 7, so (x0−x̄)²/Sxx is larger and the uncertain tilt of the line matters more",
+    "The mark is higher at 10 hours so errors are larger",
+    "The sample contains more students near 10 hours",
+    "The critical t value is larger at 10 hours"
+   ],
+   "answer": 0,
+   "explanation": "The h0 term grows away from the centre.",
+   "source": "2.4 'Why both bands bulge outward' and worked examples"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Evaluate",
+   "question": "The line predicts 148.1 marks at 30 hours of study, with a confidence interval 148.1 ± 17.9. Someone says the narrow interval shows the prediction is reliable. Evaluate.",
+   "options": [
+    "Right: a narrow interval proves reliability anywhere",
+    "Wrong: the interval should be wider because n is small",
+    "Wrong: 30 hours is far outside the data, the straight-line assumption is untested there, and 148 marks is impossible on a 100-mark paper",
+    "Right, provided the prediction interval is also computed"
+   ],
+   "answer": 2,
+   "explanation": "Extrapolation is dangerous.",
+   "source": "2.4 extrapolation worked example: 148.1 ± 17.9 at 30 hours"
+  },
+  {
+   "module": 4,
+   "topic": "m4-slr",
+   "subtopic": "m4-slr-pred",
+   "bloom": "Create",
+   "question": "A teacher wants one range that will contain a particular new student's own mark about 95% of the time, for a student who studies 9 hours. Which construction should she use?",
+   "options": [
+    "ŷ0 ± t0.025,6 · s · √h0",
+    "ŷ0 ± t0.025,6 · s · √(1 + h0)",
+    "b1 ± t0.025,6 · SE(b1)",
+    "ȳ ± t0.025,6 · s"
+   ],
+   "answer": 1,
+   "explanation": "A range for an individual outcome needs the prediction interval.",
+   "source": "2.4 Misconception: confidence band for an individual"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mmodel",
+   "bloom": "Remember",
+   "question": "Which expression gives the least-squares estimate of the coefficient vector in multiple regression?",
+   "options": [
+    "b = (XᵀX)⁻¹Xᵀy",
+    "b = (XXᵀ)⁻¹y",
+    "b = Xᵀy / XᵀX with no inverse",
+    "b = (XᵀX)Xᵀy"
+   ],
+   "answer": 0,
+   "explanation": "Normal equations XᵀXb = Xᵀy.",
+   "source": "3.1 b=(XᵀX)⁻¹Xᵀy"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mmodel",
+   "bloom": "Apply",
+   "question": "In the stores model SSE = 92.30 with n = 12 stores and k = 2 predictors. What is s² = SSE/(n−k−1)?",
+   "options": [
+    "7.69",
+    "8.39",
+    "10.256",
+    "9.23"
+   ],
+   "answer": 2,
+   "explanation": "Residual df = 12−2−1 = 9, so 92.30/9 = 10.256. 7.69, 8.39 and 9.23 divide by 12, 11 and 10.",
+   "source": "3.1/3.3 s²=SSE/(n−k−1); stores SSE=92.30, s²=10.256"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mmodel",
+   "bloom": "Apply",
+   "question": "The hat matrix X(XᵀX)⁻¹Xᵀ for the stores model (two predictors plus an intercept) has trace exactly equal to what?",
+   "options": [
+    "2, the number of predictors",
+    "12, the number of stores",
+    "1",
+    "3, the number of fitted coefficients"
+   ],
+   "answer": 3,
+   "explanation": "The trace is k+1 = 3.",
+   "source": "3.1 independent check (3): trace of hat matrix is 3"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mmodel",
+   "bloom": "Understand",
+   "question": "Why does an exactly duplicated predictor break the fit?",
+   "options": [
+    "The residuals become zero",
+    "The design matrix has too many rows",
+    "The columns of X become linearly dependent, so XᵀX has no inverse",
+    "SSE becomes negative"
+   ],
+   "answer": 2,
+   "explanation": "The inverse exists only if columns of X are linearly independent.",
+   "source": "3.1 why b=(XᵀX)⁻¹Xᵀy"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mmodel",
+   "bloom": "Analyze",
+   "question": "Least squares gives Xᵀe = 0, where X includes a column of ones. What does this imply about the residuals of the stores model?",
+   "options": [
+    "They are all equal in size",
+    "Their squares sum to zero",
+    "They are uncorrelated with every column of X and sum to zero",
+    "They are perfectly correlated with the fitted values"
+   ],
+   "answer": 2,
+   "explanation": "The ones column gives Σe = 0.",
+   "source": "3.1: Xᵀe = 0 includes the column of ones so Σe_i=0"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mmodel",
+   "bloom": "Evaluate",
+   "question": "A classmate says 'multiple regression is just several simple regressions done separately'. Evaluate.",
+   "options": [
+    "Correct: each coefficient equals its simple-regression slope",
+    "Incorrect: only the intercept differs between the two approaches",
+    "Correct, as long as the predictors are in the same units",
+    "Incorrect: the model is fitted jointly, and a coefficient changes with which other predictors are included (e.g. advertising 4.42 alone vs 2.479 jointly)"
+   ],
+   "answer": 3,
+   "explanation": "Joint fitting changes the coefficients.",
+   "source": "3.1 Misconception; 3.2 slopes 4.42 vs 2.479"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Remember",
+   "question": "In multiple regression, what does the coefficient βj represent?",
+   "options": [
+    "The correlation between y and xj",
+    "The change in y for a one-unit increase in xj ignoring other predictors",
+    "The fraction of variation explained by xj",
+    "The change in the average of y for a one-unit increase in xj with the other predictors held constant"
+   ],
+   "answer": 3,
+   "explanation": "Partial effect.",
+   "source": "3.2 Reading a coefficient"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Apply",
+   "question": "In the stores model ŷ = 20.61 + 2.479x1 + 4.877x2. With the same number of salespeople, about how many more weekly units are expected if advertising rises by 4 (thousand)?",
+   "options": [
+    "About 2.5 units",
+    "About 19.5 units",
+    "About 9.9 units",
+    "About 17.7 units"
+   ],
+   "answer": 2,
+   "explanation": "4×2.479 = 9.92.",
+   "source": "3.2 interpretation of b1=2.479"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Apply",
+   "question": "Using ŷ = 20.61 + 2.479x1 + 4.877x2, what is the predicted weekly sales for advertising 10 and 5 salespeople?",
+   "options": [
+    "45.4",
+    "27.97",
+    "49.17",
+    "69.78"
+   ],
+   "answer": 3,
+   "explanation": "20.61 + 24.79 + 24.38 = 69.78. 45.4 omits x2; 27.97 forgets to multiply; 49.17 forgets the intercept.",
+   "source": "3.2 prediction at x1=10, x2=5: 69.78"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Analyze",
+   "question": "Sales regressed on advertising alone gives slope 4.42, but the multiple regression gives 2.479. Why is the simple slope about twice as large?",
+   "options": [
+    "The multiple model contains an arithmetic error",
+    "Advertising and salespeople are correlated, so the simple slope absorbs the effect of salespeople that rises with advertising",
+    "Adding any predictor halves every slope",
+    "Simple regression ignores the intercept"
+   ],
+   "answer": 1,
+   "explanation": "Simple slopes carry along the other predictor's effect.",
+   "source": "3.2 'Why it differs' and worked example"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Evaluate",
+   "question": "In the stores model b2 = 4.877 exceeds b1 = 2.479. A manager concludes salespeople are more important than advertising. Evaluate.",
+   "options": [
+    "Justified: the larger coefficient always marks the more important predictor",
+    "Not justified: the coefficients are in different units, so compare standardised coefficients or t-values and the drop in fit",
+    "Justified: because b2 has the smaller p-value",
+    "Not justified: because b1 is negative"
+   ],
+   "answer": 1,
+   "explanation": "Coefficient size depends on units.",
+   "source": "3.2 Misconceptions: bigger b does not mean more important"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-mint",
+   "bloom": "Understand",
+   "question": "What does the added-variable plot for advertising show?",
+   "options": [
+    "Sales with x2's influence removed against advertising with x2's influence removed; its slope equals the multiple-regression b1 = 2.479",
+    "Sales against advertising ignoring x2, with slope 4.42",
+    "The residuals against the fitted values",
+    "Advertising against salespeople, with slope 0.82"
+   ],
+   "answer": 0,
+   "explanation": "Partial regression slope equals b1.",
+   "source": "3.2 Figure 3.2 and check b1 = 2.4791"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Remember",
+   "question": "What is the null hypothesis of the overall F-test in multiple regression, and its null distribution?",
+   "options": [
+    "H0: β0 = 0, with F ~ F(1, n−1)",
+    "H0: β1 = … = βk = 0, with F = MSR/MSE ~ F(k, n−k−1)",
+    "H0: all predictors correlate with y, with F ~ F(k, n)",
+    "H0: R² = 1, with F ~ t(n−k−1)"
+   ],
+   "answer": 1,
+   "explanation": "Tests that no predictor helps.",
+   "source": "3.3 Overall F-test"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Apply",
+   "question": "Stores model: SSR = 3057.95, SSE = 92.30, k = 2, n = 12. What is the overall F?",
+   "options": [
+    "298.2",
+    "182.2",
+    "24.8",
+    "149.1"
+   ],
+   "answer": 3,
+   "explanation": "F = (3057.95/2)/(92.30/9) = 149.1. 298.2 forgets to divide by k, 182.2 uses 11 df, 24.8 divides by 12.",
+   "source": "3.3 worked example F=149.1"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Apply",
+   "question": "For the stores model R² = 0.9707, n = 12, k = 2. What is the adjusted R²?",
+   "options": [
+    "0.9707",
+    "0.9642",
+    "0.9609",
+    "0.9678"
+   ],
+   "answer": 1,
+   "explanation": "1 − 0.0293×11/9 = 0.9642. 0.9609 uses 12/9; 0.9678 uses 11/10.",
+   "source": "3.3 R²adj=0.9642"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Understand",
+   "question": "Why can R² not be used to decide whether a new predictor earns its place?",
+   "options": [
+    "R² is always above 0.99",
+    "R² ignores the response variable",
+    "R² never decreases when a predictor is added, even pure noise",
+    "R² is calculated only from the first predictor"
+   ],
+   "answer": 2,
+   "explanation": "Adjusted R² divides by df and so penalises.",
+   "source": "3.3 'Why we need adjusted R²'; Figure 3.3"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Analyze",
+   "question": "Adding an arbitrary column to the stores model raises R² from 0.9707 to 0.9715 but lowers R²adj from 0.9642 to 0.9608, and its t is −0.47. What do these results together indicate?",
+   "options": [
+    "The column is useless: adjusted R² and its t agree, while the rise in R² is misleading",
+    "The column is valuable because R² rose",
+    "The column is valuable but needs a larger sample",
+    "The overall F must be non-significant"
+   ],
+   "answer": 0,
+   "explanation": "Adjusted R² falls and t is small.",
+   "source": "3.3 independent check (3) noise column"
+  },
+  {
+   "module": 4,
+   "topic": "m4-mlr",
+   "subtopic": "m4-mlr-minf",
+   "bloom": "Evaluate",
+   "question": "In a multiple regression one predictor has an insignificant t. A student concludes it is unrelated to y and drops it with the other insignificant ones simultaneously. Evaluate.",
+   "options": [
+    "Sound: an insignificant t proves no relationship",
+    "Sound: dropping several at once is the recommended practice",
+    "Flawed: with correlated predictors each can look unnecessary given the other, so drop one variable at a time",
+    "Flawed: insignificant t means the overall F must also be insignificant"
+   ],
+   "answer": 2,
+   "explanation": "Misconception.",
+   "source": "3.3 Misconceptions"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Remember",
+   "question": "What does a funnel shape in a plot of residuals against fitted values indicate?",
+   "options": [
+    "Non-normal errors",
+    "Dependent errors",
+    "A perfectly linear relationship",
+    "Non-constant variance: the spread grows with the fitted value"
+   ],
+   "answer": 3,
+   "explanation": "Funnel indicates non-constant variance.",
+   "source": "4.1 Figure 4.2 and symptom table"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Understand",
+   "question": "In a normal Q-Q plot of residuals, what does a bend away from the straight line suggest?",
+   "options": [
+    "Skewed or heavy-tailed errors",
+    "Non-constant variance",
+    "A good fit",
+    "Positive autocorrelation"
+   ],
+   "answer": 0,
+   "explanation": "A bend means skewness or heavy tails.",
+   "source": "4.1 Why residual plots reveal problems; symptom table"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Apply",
+   "question": "The study-fit residuals, in order, give successive-difference squares summing to 115, and SSE = 54.875. What is the Durbin-Watson d?",
+   "options": [
+    "2.10",
+    "0.48",
+    "1.05",
+    "4.20"
+   ],
+   "answer": 0,
+   "explanation": "d = 115/54.875 = 2.10. 0.48 inverts the ratio; 1.05 halves it.",
+   "source": "4.1 worked example d=2.10"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Apply",
+   "question": "A series of residuals has correlation r1 = 0.40 between successive residuals. What does d ≈ 2(1−r1) give?",
+   "options": [
+    "0.8",
+    "2.8",
+    "0.4",
+    "1.2"
+   ],
+   "answer": 3,
+   "explanation": "2×0.6 = 1.2, below 2, indicating positive autocorrelation.",
+   "source": "4.1 independent check: r1=0.40, 2(1−r1)=1.21"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Analyze",
+   "question": "A residuals-versus-fitted plot shows a leftover curve. What is the likely cause and a suitable remedy?",
+   "options": [
+    "Non-constant variance; weighted least squares",
+    "Dependent errors; time-series models",
+    "A non-linear relationship; add x² or transform x or y",
+    "An outlier; delete it at once"
+   ],
+   "answer": 2,
+   "explanation": "Curve → non-linear.",
+   "source": "4.1 symptom table"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-resid",
+   "bloom": "Evaluate",
+   "question": "A analyst checks only a plot of y against ŷ and a high R², and declares all assumptions satisfied. Evaluate.",
+   "options": [
+    "Adequate: high R² guarantees assumptions hold",
+    "Adequate: y against ŷ is the best check for variance",
+    "Inadequate: y against ŷ hides problems, and R² does not replace residual plots against fitted values or x",
+    "Inadequate: Q-Q plots are the only needed check"
+   ],
+   "answer": 2,
+   "explanation": "Residual plots are useful ones.",
+   "source": "4.1 Misconceptions"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Remember",
+   "question": "What is the value of Σh_ii (the sum of leverages) in a regression with k predictors?",
+   "options": [
+    "k",
+    "n",
+    "k + 1",
+    "1"
+   ],
+   "answer": 2,
+   "explanation": "Eight-point study fit leverages sum to 2.",
+   "source": "4.2 Σh_ii = k+1"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Understand",
+   "question": "Why is a point far out in x but exactly on the trend not influential, while one far out in x and off the trend is?",
+   "options": [
+    "Cook's distance multiplies the squared residual by the leverage factor, so both are needed",
+    "Cook's distance depends only on leverage",
+    "Points on the trend are always outliers",
+    "Leverage is irrelevant to influence"
+   ],
+   "answer": 0,
+   "explanation": "Both B and C have leverage 0.78.",
+   "source": "4.2 'Why leverage and residual must be combined'"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Apply",
+   "question": "With n = 9 points and k = 1 predictor, what is the high-leverage cut-off 2(k+1)/n?",
+   "options": [
+    "0.22",
+    "0.44",
+    "0.33",
+    "0.11"
+   ],
+   "answer": 1,
+   "explanation": "2×2/9 = 0.444.",
+   "source": "4.2 cut-off 4/9=0.44"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Apply",
+   "question": "In the eight-point study data (x̄ = 7, Sxx = 92), what is the leverage of the student who studied 12 hours, h = 1/n + (x−x̄)²/Sxx?",
+   "options": [
+    "0.272",
+    "0.125",
+    "0.500",
+    "0.397"
+   ],
+   "answer": 3,
+   "explanation": "1/8 + 25/92 = 0.397.",
+   "source": "4.2 leverage list 0.397"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Analyze",
+   "question": "Added points B and C both have leverage 0.78, but Cook's D is about 0 for B and 12.38 for C. What explains this?",
+   "options": [
+    "C has a smaller leverage",
+    "B has a larger sample size",
+    "Cook's D ignores leverage",
+    "B lies on the trend (tiny residual) whereas C is far off the line; only C combines high leverage with a large residual"
+   ],
+   "answer": 3,
+   "explanation": "Influence needs both.",
+   "source": "4.2 worked example table"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-infl",
+   "bloom": "Evaluate",
+   "question": "An analyst finds one influential point and deletes it because it spoils the fit. Evaluate.",
+   "options": [
+    "Not automatically acceptable: first check for a recording error; if genuine, report the fit with and without it or use a robust method",
+    "Acceptable: influential points should always be deleted",
+    "Acceptable if the point has Cook's D above 1",
+    "Not acceptable: high-leverage points can never be examined"
+   ],
+   "answer": 0,
+   "explanation": "Misconception.",
+   "source": "4.2 Misconceptions: delete outliers"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Remember",
+   "question": "What is the formula for the variance inflation factor of predictor j?",
+   "options": [
+    "VIF_j = 1 − R_j²",
+    "VIF_j = R_j²/(1 − R_j²)",
+    "VIF_j = 1/R_j²",
+    "VIF_j = 1/(1 − R_j²), where R_j² is from regressing xj on the other predictors"
+   ],
+   "answer": 3,
+   "explanation": "Definition.",
+   "source": "4.3 Definition"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Apply",
+   "question": "In the stores data r12 = 0.8215 with two predictors. What is the VIF?",
+   "options": [
+    "3.08",
+    "1.22",
+    "5.60",
+    "0.33"
+   ],
+   "answer": 0,
+   "explanation": "1/(1−0.8215²) = 3.08.",
+   "source": "4.3 worked example VIF=3.08"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Analyze",
+   "question": "A model with two near-copy predictors has overall F p = 4.8×10⁻⁵, R² = 0.890, individual t = 1.18 and −0.42 and VIF of 125.7. What is the best diagnosis?",
+   "options": [
+    "The model explains nothing",
+    "Non-constant variance",
+    "Heavy influence from one outlier",
+    "Multicollinearity: the model predicts well but cannot separate the near-identical predictors"
+   ],
+   "answer": 3,
+   "explanation": "Classic signature.",
+   "source": "4.3 collinear model worked example"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Understand",
+   "question": "What does multicollinearity do to the regression?",
+   "options": [
+    "It biases the coefficients",
+    "It reduces R² to zero",
+    "It inflates the variance of coefficients but does not bias them or hurt overall fit",
+    "It makes residuals autocorrelated"
+   ],
+   "answer": 2,
+   "explanation": "Variance inflated by VIF.",
+   "source": "4.3 Misconceptions"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Evaluate",
+   "question": "In the near-copy model both t's are insignificant, yet overall F is significant. A student says neither predictor is related to sales. Evaluate.",
+   "options": [
+    "Right: insignificant t's prove no relationship",
+    "Wrong: the F test must be incorrect",
+    "Wrong: the overall F shows the model predicts sales; the individual t's are unreliable because the predictors carry the same information",
+    "Right: because R² is 0.890"
+   ],
+   "answer": 2,
+   "explanation": "Collinearity signature.",
+   "source": "4.3"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-collin",
+   "bloom": "Create",
+   "question": "Two predictors are almost copies of each other and have VIFs above 10. Which construction best addresses this?",
+   "options": [
+    "Replace them with a single combined predictor such as their average (or drop one)",
+    "Add a third near-copy predictor",
+    "Keep both and interpret each coefficient's sign carefully",
+    "Multiply the coefficients by the VIF"
+   ],
+   "answer": 0,
+   "explanation": "Combine redundant predictors.",
+   "source": "4.3 fixes"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Remember",
+   "question": "For linear regression, what is the leave-one-out residual?",
+   "options": [
+    "e_i/(1 − h_ii)",
+    "e_i·(1 − h_ii)",
+    "e_i/h_ii",
+    "e_i/(n−1)"
+   ],
+   "answer": 0,
+   "explanation": "No refitting needed.",
+   "source": "4.4 LOOCV"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Understand",
+   "question": "Why is training error a poor guide for choosing a model?",
+   "options": [
+    "It is always larger than test error",
+    "It is optimistic and can only fall as the model becomes more flexible",
+    "It ignores the data",
+    "It is U-shaped in complexity"
+   ],
+   "answer": 1,
+   "explanation": "Training error keeps falling.",
+   "source": "4.4"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Apply",
+   "question": "For the study data PRESS = 95.02 with n = 8. What is the leave-one-out RMSE?",
+   "options": [
+    "2.62",
+    "11.88",
+    "3.45",
+    "9.75"
+   ],
+   "answer": 2,
+   "explanation": "√(95.02/8)=3.45; 2.62 is the in-sample figure.",
+   "source": "4.4 worked example 2"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Analyze",
+   "question": "Polynomial degrees 1, 2, 3, 5, 8 have training RMSEs 1.499, 1.279, 1.255, 1.247, 1.188 and CV RMSEs 1.708, 1.577, 1.579, 1.755, 3.245. Which degree does cross-validation favour and why?",
+   "options": [
+    "Degree 8, with lowest training error",
+    "Degree 1, because it is simplest",
+    "Degree 2, whose CV RMSE is lowest, while training error keeps falling toward degree 8",
+    "Degree 5, as the midpoint"
+   ],
+   "answer": 2,
+   "explanation": "CV minimum at 2.",
+   "source": "4.4 worked example 1"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Evaluate",
+   "question": "An analyst picks predictors by looking at test-set error and reports that error as final performance. Evaluate.",
+   "options": [
+    "Sound: test error is always unbiased",
+    "Sound if the test set is large",
+    "Flawed only if the data are time-ordered",
+    "Flawed: choices made using test data contaminate it (data leakage); keep a final test set untouched"
+   ],
+   "answer": 3,
+   "explanation": "Leakage.",
+   "source": "4.4 Misconceptions"
+  },
+  {
+   "module": 4,
+   "topic": "m4-diag",
+   "subtopic": "m4-diag-valid",
+   "bloom": "Create",
+   "question": "Monthly sales are time-ordered. Which validation design is most appropriate?",
+   "options": [
+    "Randomly split months 70/30",
+    "Fit on earlier months and test on the later period",
+    "Fit and test on all months",
+    "Leave out only odd months"
+   ],
+   "answer": 1,
+   "explanation": "Random split not enough for time-ordered data.",
+   "source": "4.4 Misconceptions"
+  }
+ ]
+}

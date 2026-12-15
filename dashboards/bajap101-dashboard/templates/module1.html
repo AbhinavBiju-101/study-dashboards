@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Module 1 – {{ m.title }} · BAJAP101{% endblock %}
+{% macro stepbar(cls='') %}
+<nav class="stepbar {{ cls }}" aria-label="Module navigation"><div class="wrap">
+  {% if prev_m %}<a href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% else %}<span class="dis">← Previous</span>{% endif %}
+  <a href="{{ url_for('index') }}">Dashboard</a>
+  <span class="mid">Module {{ m.n }} · {{ m.short }}</span>
+  {% if cls == '' %}<button class="rombtn" id="rom-toggle" type="button" aria-pressed="false" title="Hide romaji on the kana charts so you can test yourself">Self-test: hide romaji</button>{% endif %}
+  {% if next_m %}<a href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% else %}{% set up = (modules|selectattr('n','gt',m.n)|list|first) %}<span class="dis">Next: Module {{ up.n if up else '—' }} (not built yet)</span>{% endif %}
+</div></nav>
+{% endmacro %}
+{% block content %}
+{{ stepbar() }}
+<main class="wrap notes">
+  <h1>Module 1 · {{ m.title }}</h1>
+  <p class="lead">{{ m.hours }} lecture hours · {{ m.syllabus }}</p>
+  <div class="note"><b>Built without lesson notes.</b> This content was written from the syllabus line above and checked by code where it involves data (kana charts, romaji, number readings). Where your teacher or the Marugoto coursebook differs (stroke order details, romanisation style), follow them. Sections tagged <span class="tag extra">extra</span> go slightly beyond the syllabus wording.
+  <br>Tap any kana, word or phrase with a dotted underline or border to hear it (needs a Japanese voice in your browser).</div>
+  <div class="chips" aria-label="Jump to topic">
+    {% for t in m.topics %}<a href="#{{ t.id }}">{{ nodes[t.id].num }}. {{ t.title.split(' and ')[0] if t.title|length > 34 else t.title }}</a>{% endfor %}
+    <a href="#m1-selftest">Self-test checklist</a>
+  </div>
+
+  {% include 'm1/t1_intro.html' %}
+  {% include 'm1/t2_sound.html' %}
+  {% include 'm1/t3_hira.html' %}
+  {% include 'm1/t4_kata.html' %}
+  {% include 'm1/t5_kanji.html' %}
+  {% include 'm1/t6_greet.html' %}
+  {% include 'm1/t7_num.html' %}
+  {% include 'm1/t8_self.html' %}
+  {% include 'm1/t9_manners.html' %}
+
+  <section class="topic-sec" id="m1-selftest">
+    <h2>Module 1 self-test checklist</h2>
+    <p class="lead">Tick each line only when you can do it without looking. Saved in this browser.</p>
+    <ul class="checklist">
+      {% for item in [
+        'I can say the five vowels and explain what a mora is.',
+        'I can read all 46 basic hiragana aloud (use the self-test mode).',
+        'I can write the hiragana for my own name and for 10 words from the practice lists.',
+        'I can read the dakuten, handakuten and contracted sounds (が ぱ きゃ しゅ ちょ).',
+        'I can tell シ/ツ, ソ/ン, ノ/メ and ウ/ワ apart.',
+        'I can read katakana loanwords such as コーヒー and テレビ, including the ー mark.',
+        'I can explain on-yomi vs kun-yomi and read the 19 starter kanji.',
+        'I can use the right greeting for morning, afternoon, evening, leaving, returning and meals.',
+        'I can count 0–100 and read 300, 600, 800, 3000, 8000 and 10,000 correctly.',
+        'I can read out a phone number digit by digit.',
+        'I can give a 6-line self-introduction (greeting, name, country, status, age, closing) while bowing correctly.',
+        'I can explain two things to do and two to avoid when entering a Japanese home or eating with chopsticks.'] %}
+      <li><label><input type="checkbox" data-check="m1-{{ loop.index }}">{{ item }}</label></li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>
+{{ stepbar('bottom') }}
+{% endblock %}

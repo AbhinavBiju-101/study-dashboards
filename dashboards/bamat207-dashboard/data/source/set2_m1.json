@@ -1,0 +1,1572 @@
+{
+ "questions": [
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Remember",
+   "question": "Which axiom states that the whole sample space has probability 1?",
+   "options": [
+    "The complement rule: P(Aᶜ) = 1 − P(A)",
+    "Additivity for mutually exclusive events",
+    "Non-negativity: P(A) ≥ 0 for every event A",
+    "Normalisation: P(Ω) = 1"
+   ],
+   "answer": 3,
+   "explanation": "A2 (normalisation) says P(Ω)=1; the complement rule is a consequence, not an axiom.",
+   "source": "1.1: the three axioms A1-A3 (A2 normalisation)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Understand",
+   "question": "Why is P(∅) = 0 a consequence of the axioms rather than something extra to assume?",
+   "options": [
+    "∅ is the complement of Ω, so P(∅) = 1 − P(Ω) = 1 − 1 = 0",
+    "∅ is a subset of every event, so its probability must be smaller than every other probability",
+    "Non-negativity says probabilities cannot be below 0, and nothing forces any value higher, so 0 is the only choice",
+    "∅ contains no outcomes, so counting favourable outcomes gives 0 whatever the probabilities are"
+   ],
+   "answer": 0,
+   "explanation": "Ω and ∅ are mutually exclusive and cover Ω, so additivity plus normalisation gives P(∅)=0.",
+   "source": "1.1 'Why the other rules follow': complement rule, P(∅)=1−P(Ω)=0"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Apply",
+   "question": "Two fair dice are rolled. A = 'sum is 7' (6 of the 36 cells), B = 'at least one die shows a six' (11 cells) and A∩B has 2 cells. What is P(B but not A)?",
+   "options": [
+    "9/36 = 1/4",
+    "11/36",
+    "4/36 = 1/9",
+    "13/36"
+   ],
+   "answer": 0,
+   "explanation": "B∖A removes the overlap from B: 11 − 2 = 9 cells out of 36.",
+   "source": "1.1 addition-rule derivation: B∖A = B minus A∩B, with the two-dice cell counts 11 and 2"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Analyze",
+   "question": "A report states that two mutually exclusive events have P(A) = 0.7 and P(B) = 0.5. Which diagnosis is correct?",
+   "options": [
+    "Possible: mutually exclusive events have P(A∩B) = P(A)P(B) = 0.35",
+    "Possible: the events overlap in 0.2, so P(A∪B) = 1",
+    "Impossible: additivity would give P(A∪B) = 1.2, which exceeds 1",
+    "Possible: P(A∪B) = 0.7 + 0.5 − 1 = 0.2"
+   ],
+   "answer": 2,
+   "explanation": "For exclusive events P(A∪B)=P(A)+P(B)=1.2 > 1, violating 0 ≤ P ≤ 1.",
+   "source": "1.1 axiom A3 additivity combined with P(A) ≤ 1 consequence"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Evaluate",
+   "question": "A student says: 'The three axioms only give P(A) ≥ 0 and P(Ω) = 1, so P(A) ≤ 1 needs to be added as a fourth axiom.' Judge this.",
+   "options": [
+    "Not needed: P(Ω) = 1 by itself says every event has probability at most 1",
+    "Correct for infinite sample spaces, but unnecessary for finite ones",
+    "Correct: nothing in the three axioms bounds P(A) above by 1",
+    "Not needed: A and Aᶜ are exclusive with P(A) + P(Aᶜ) = 1, and A1 gives P(Aᶜ) ≥ 0, so P(A) ≤ 1"
+   ],
+   "answer": 3,
+   "explanation": "The bound follows from the complement rule: P(A)=1−P(Aᶜ) ≤ 1 since P(Aᶜ) ≥ 0.",
+   "source": "1.1: complement rule, 'A1 with this gives 0 ≤ P(A) ≤ 1'"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-axioms",
+   "bloom": "Create",
+   "question": "You must construct a valid probability assignment on the sample space {a, b, c} (a, b, c mutually exclusive). Which assignment works?",
+   "options": [
+    "P(a) = 0.4, P(b) = 0.3, P(c) = 0.2",
+    "P(a) = 0.6, P(b) = 0.5, P(c) = −0.1",
+    "P(a) = 0.5, P(b) = 0.3, P(c) = 0.2",
+    "P(a) = 0.5, P(b) = 0.4, P(c) = 0.3"
+   ],
+   "answer": 2,
+   "explanation": "A valid assignment needs every value ≥ 0 (A1) and a total of 1 (A2 with additivity); only the first meets both.",
+   "source": "1.1: axioms A1, A2, A3 define a probability space on a finite Ω"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Remember",
+   "question": "Which formula is the multiplication rule for P(A∩B)?",
+   "options": [
+    "P(A∩B) = P(A|B) + P(B)",
+    "P(A∩B) = P(B) / P(A|B)",
+    "P(A∩B) = P(B) · P(A|B)",
+    "P(A∩B) = P(A) · P(B) for all events"
+   ],
+   "answer": 2,
+   "explanation": "Rearranging P(A|B)=P(A∩B)/P(B) gives P(A∩B)=P(B)P(A|B).",
+   "source": "1.2 multiplication rule"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Apply",
+   "question": "Two fair dice are rolled and you are told the sum is 7 (6 of the 36 cells). Two of those 6 cells contain a six. What is P(at least one six | sum is 7)?",
+   "options": [
+    "2/6 = 1/3",
+    "11/36",
+    "2/11",
+    "2/36 = 1/18"
+   ],
+   "answer": 0,
+   "explanation": "Conditioning on the sum being 7 leaves 6 cells, of which 2 contain a six. 2/11 is the reverse conditional.",
+   "source": "1.2 misconception 2: P(B|A) = 2/6 = 1/3 versus P(A|B) = 2/11"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Apply",
+   "question": "A box has 20 chips, 5 of them defective. Three chips are drawn one after another without replacement. What is the probability that all three are defective?",
+   "options": [
+    "5/20 · 4/19 · 3/18 = 1/114",
+    "5·4·3 / 20³ = 3/400",
+    "(5/20)³ = 1/64",
+    "5/20 · 4/19 = 1/19"
+   ],
+   "answer": 0,
+   "explanation": "The chain rule multiplies conditional probabilities; each draw removes one defective chip and one chip from the box.",
+   "source": "1.2 multiplication rule extends to chains; chip-box example extended to a third draw"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Analyze",
+   "question": "Which pair of events forms a partition of the 36-outcome two-dice sample space (mutually exclusive and together covering every outcome)?",
+   "options": [
+    "'sum is 7' and 'at least one die shows a six'",
+    "'first die is at most 3' and 'first die is at least 3'",
+    "'first die is even' and 'first die is odd'",
+    "'sum is less than 7' and 'sum is greater than 7'"
+   ],
+   "answer": 2,
+   "explanation": "The first pair has no overlap and no gap; sum 7 and a six overlap, sums below and above 7 leave out sum 7, and the last pair share first die = 3.",
+   "source": "1.2 definition of a partition: mutually exclusive events that cover Ω"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Evaluate",
+   "question": "A student says: 'P(A∩B) = P(A)P(B) is the multiplication rule, so it holds for any two events.' Judge this.",
+   "options": [
+    "Wrong: it holds only for independent events; in general P(A∩B) = P(B)P(A|B)",
+    "Wrong: it holds only for mutually exclusive events",
+    "Correct: P(A|B) always reduces to P(A) once the events are defined",
+    "Correct, but only when P(B) is larger than P(A)"
+   ],
+   "answer": 0,
+   "explanation": "Independence is exactly the condition P(A∩B)=P(A)P(B); otherwise the conditional factor is needed.",
+   "source": "1.2 multiplication rule versus independence definition"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-cond",
+   "bloom": "Create",
+   "question": "You want P(sum is 7) for two fair dice by the law of total probability. Which partition of the sample space makes the calculation easiest?",
+   "options": [
+    "'at least one six' and 'at least one five'",
+    "The six events 'first die shows i' (i = 1 to 6): each has P(sum 7 | first = i) = 1/6",
+    "Only the event 'first die is even'",
+    "'sum is 7' and 'sum is not 7'"
+   ],
+   "answer": 1,
+   "explanation": "Whatever the first die shows, exactly one second value gives 7, so each term is (1/6)(1/6) and the six terms add to 1/6; the other choices are not partitions or are circular.",
+   "source": "1.2: partition + total probability; for any first-die value exactly one second value gives sum 7"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Remember",
+   "question": "In Bayes' theorem, the denominator Σ P(A|Bⱼ)P(Bⱼ) equals which quantity?",
+   "options": [
+    "P(A|Bᵢ), the likelihood",
+    "1, because the Bⱼ form a partition",
+    "P(Bᵢ|A), the posterior",
+    "P(A), obtained from the law of total probability"
+   ],
+   "answer": 3,
+   "explanation": "The denominator is P(A) written by total probability over the partition.",
+   "source": "1.3 definition of Bayes' theorem: denominator is P(A)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Understand",
+   "question": "On a probability tree with branches 'faulty / good' followed by 'alarm / no alarm', what does Bayes' theorem compute for P(faulty | alarm)?",
+   "options": [
+    "The faulty-then-alarm path divided by the probability of the faulty branch alone",
+    "The sum of the two alarm paths divided by the faulty-then-alarm path",
+    "The probability of the faulty-then-alarm path divided by the sum of the two paths that end in alarm",
+    "The faulty-then-alarm path divided by the sum of all four paths"
+   ],
+   "answer": 2,
+   "explanation": "Once an alarm has sounded only the two alarm paths remain possible; the answer is the faulty share of them. Dividing by P(faulty) would give P(alarm | faulty).",
+   "source": "1.3 probability-tree figure caption: fault path over sum of two alarm paths"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Apply",
+   "question": "Faulty units are 1% of production, so the prior odds of 'faulty : good' are 1 : 99. Each independent alarm from a sensor multiplies the odds by 0.95/0.04 ≈ 23.75. What are the odds of 'faulty : good' after ONE alarm?",
+   "options": [
+    "About 0.0101",
+    "About 0.24 (that is, 23.75/99)",
+    "About 23.75",
+    "About 0.193"
+   ],
+   "answer": 1,
+   "explanation": "Odds = (1/99) × 23.75 ≈ 0.24, which corresponds to a probability of about 0.193; 0.193 is the probability, not the odds.",
+   "source": "1.3 updating figure: each alarm multiplies the odds by 0.95/0.04 ≈ 24"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Analyze",
+   "question": "With a 1% prior, the share of alarmed units that are truly faulty is 19.3% after one alarm and 85.1% after two. Each alarm multiplies the odds by the same factor (about 24). Why do the two alarms add very different amounts of probability (about 18 points, then about 66 points)?",
+   "options": [
+    "Odds multiply by a fixed factor, and probability is not proportional to odds, so equal factors give unequal probability gains",
+    "Probabilities add, so the second alarm should add the same 18 points",
+    "The second sensor is more reliable than the first",
+    "The second alarm is counted twice by the formula"
+   ],
+   "answer": 0,
+   "explanation": "A constant multiplier on odds moves a small probability little and a mid-sized probability a lot.",
+   "source": "1.3 'Updating again' and bars figure: 1% to 19.3% to 85.1% with constant odds factor ≈ 24"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Evaluate",
+   "question": "A defective chip could have come from any of three suppliers that partition the supply. A student reports posterior probabilities of 0.40, 0.35 and 0.30 for the three suppliers. Judge this.",
+   "options": [
+    "Not valid: posteriors over a partition must add to 1, and these add to 1.05",
+    "Not valid: each posterior must equal its prior",
+    "Valid: only the priors have to add to 1, the posteriors need not",
+    "Valid: each posterior lies between 0 and 1"
+   ],
+   "answer": 0,
+   "explanation": "Posteriors share the same denominator P(A), so over a partition they sum to 1 (in the supplier example 10+9+10 = 29 parts of 29).",
+   "source": "1.3 worked example 1 check: posteriors add to 1"
+  },
+  {
+   "module": 1,
+   "topic": "m1-prob",
+   "subtopic": "m1-prob-bayes",
+   "bloom": "Create",
+   "question": "You know the prior P(Bᵢ) for each of several causes and each likelihood P(A|Bᵢ), and you observe A. Which plan finds P(Bᵢ|A)?",
+   "options": [
+    "Add the priors, then divide by the sum of the likelihoods",
+    "Multiply each likelihood by its prior, add these products over all causes to get P(A), then divide cause i's product by P(A)",
+    "Report P(A|Bᵢ) directly, since it already links A and Bᵢ",
+    "Divide each likelihood by P(A) and ignore the priors"
+   ],
+   "answer": 1,
+   "explanation": "This is Bayes' theorem: the prior is part of the numerator and the sum of products supplies the denominator.",
+   "source": "1.3 Bayes' theorem definition and summary table"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-def",
+   "bloom": "Remember",
+   "question": "In the notation for random variables, what do capital X and lowercase x denote?",
+   "options": [
+    "X is the probability; x is the outcome",
+    "X names the random variable; x is a particular number it may take",
+    "X is a particular number; x names the random variable",
+    "They are interchangeable names for the sample space"
+   ],
+   "answer": 1,
+   "explanation": "Capital letters name the random variable (a function), lowercase letters are the values it may take.",
+   "source": "2.1 definition: capital vs lowercase convention"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-def",
+   "bloom": "Understand",
+   "question": "For X = number of heads in three tosses of a coin, which set of outcomes is the event {X = 2}?",
+   "options": [
+    "{HHT, HTH, THH, HHH}",
+    "{HHT, HTH, THH}",
+    "{HH}",
+    "{2}"
+   ],
+   "answer": 1,
+   "explanation": "{X=2} is the set of outcomes that X sends to 2: the three sequences with exactly two heads.",
+   "source": "2.1 definition: 'X = 2' is an event; three-coin outcome list"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-def",
+   "bloom": "Apply",
+   "question": "X is the number of heads in three fair tosses. What is P(X = 0 or X = 3)?",
+   "options": [
+    "1/2",
+    "3/4",
+    "1/8",
+    "1/4"
+   ],
+   "answer": 3,
+   "explanation": "Only TTT and HHH qualify: 1/8 + 1/8 = 1/4. The values 1 and 2 account for the other 6 outcomes.",
+   "source": "2.1 three-coin worked example: P(X=0)=P(X=3)=1/8"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-def",
+   "bloom": "Analyze",
+   "question": "Which list contains only quantities that would be modelled by continuous random variables?",
+   "options": [
+    "Bulb lifetime, voltage, length of a rod",
+    "Voltage, packets lost, length of a rod",
+    "Bulb lifetime, defects in a batch, voltage",
+    "Defects in a batch, packets lost, heads in three tosses"
+   ],
+   "answer": 0,
+   "explanation": "Counted quantities are discrete; measured quantities fill an interval.",
+   "source": "2.1 discrete vs continuous table (counting vs measuring, examples)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-def",
+   "bloom": "Evaluate",
+   "question": "A student says: 'X = number of heads in three tosses takes 4 values (0, 1, 2, 3), so each value has probability 1/4.' Judge this.",
+   "options": [
+    "Correct: probabilities of the possible values of X are always equal",
+    "Wrong: values 1 and 2 each collect 3 of the 8 equally likely outcomes, values 0 and 3 only 1 each",
+    "Correct: the 8 outcomes are equally likely, so any two values of X are equally likely",
+    "Wrong: P(X = 0) and P(X = 3) are both 0"
+   ],
+   "answer": 1,
+   "explanation": "A value's probability is the total probability of the outcomes mapped to it, giving 1/8, 3/8, 3/8, 1/8.",
+   "source": "2.1: several outcomes share a value, so P(X=x) is the total over those outcomes"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pmf",
+   "bloom": "Understand",
+   "question": "Why does P(X ∈ A) equal the sum of p(x) over the values x in A?",
+   "options": [
+    "The events {X = x} for different x are mutually exclusive, so their probabilities add",
+    "Because the PMF values over A must add to 1",
+    "Because a PMF is a density and sums are areas",
+    "Because every p(x) equals 1/|A|"
+   ],
+   "answer": 0,
+   "explanation": "Additivity of probability over disjoint events {X=x} gives the sum.",
+   "source": "2.2 definition: P(X ∈ A) = Σ_{x∈A} p(x)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pmf",
+   "bloom": "Apply",
+   "question": "For the sum of two fair dice, the number of cells giving each sum k = 2,...,12 is 1,2,3,4,5,6,5,4,3,2,1 out of 36. What is P(sum ≥ 10)?",
+   "options": [
+    "1/36",
+    "6/36 = 1/6",
+    "3/36 = 1/12",
+    "3/11"
+   ],
+   "answer": 1,
+   "explanation": "Sums 10, 11, 12 have 3 + 2 + 1 = 6 cells. 1/12 would be P(sum > 10); 3/11 treats the three sums as equally likely.",
+   "source": "2.2 two-dice PMF counts 1,2,3,4,5,6,5,4,3,2,1"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pmf",
+   "bloom": "Analyze",
+   "question": "For the sum of two fair dice, how many times as likely is a sum of 7 as a sum of 2?",
+   "options": [
+    "6 times",
+    "3.5 times",
+    "Equally likely",
+    "2 times"
+   ],
+   "answer": 0,
+   "explanation": "p(7)=6/36 and p(2)=1/36, because 6 cells give 7 and only (1,1) gives 2.",
+   "source": "2.2 PMF p(k) = (6 − |k − 7|)/36, tent shape"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pmf",
+   "bloom": "Evaluate",
+   "question": "A student says: 'The sum of two dice can be 2, 3, ..., 12, which is 11 values, so each sum has probability 1/11.' Judge this.",
+   "options": [
+    "Correct: 1/11 sums to 1 over the 11 values, so it matches the grid",
+    "Correct: a PMF over 11 values must give each value 1/11",
+    "Wrong: the 36 cells are equally likely, but different sums contain different numbers of cells (1 to 6)",
+    "Wrong: each sum has probability 1/36"
+   ],
+   "answer": 2,
+   "explanation": "Probability of a sum is (cells with that sum)/36, giving a tent shape, not a flat one.",
+   "source": "2.2 two-dice example: counts 1,...,6,...,1 not equal"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pmf",
+   "bloom": "Create",
+   "question": "You want a formula p(k) for the sum k = 2,...,12 of two fair dice that matches the cell counts 1,2,3,4,5,6,5,4,3,2,1 out of 36 and is a valid PMF. Which formula builds it?",
+   "options": [
+    "p(k) = (k − 1)/36",
+    "p(k) = (7 − |k − 7|)/36",
+    "p(k) = |k − 7|/36",
+    "p(k) = (6 − |k − 7|)/36"
+   ],
+   "answer": 3,
+   "explanation": "Only (6 − |k − 7|)/36 reproduces the counts, which add to 36. The others total 66, 30 and 47 cells.",
+   "source": "2.2 two-dice PMF formula and its counts adding to 36"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pdf",
+   "bloom": "Remember",
+   "question": "What does the height f(x) of a probability density function represent?",
+   "options": [
+    "The total area under the curve up to x",
+    "The probability that X is at most x",
+    "The probability that X equals x",
+    "Probability per unit length near x: P(x ≤ X ≤ x+dx) ≈ f(x)dx"
+   ],
+   "answer": 3,
+   "explanation": "f is a rate (density); only areas under it are probabilities.",
+   "source": "2.3 'Why P(X=x)=0' box: height is not a probability"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pdf",
+   "bloom": "Understand",
+   "question": "Why do we describe the probability of a bulb lifetime with a density rather than asking for the probability of exactly 2.000... hours?",
+   "options": [
+    "Densities are used because a lifetime can be larger than 1",
+    "Probabilities of exact lifetimes are small but not zero",
+    "Bulb lifetimes cannot be measured exactly, so the exact value is unknown",
+    "An exact value is a point of zero width, so it carries zero probability; probability lives in intervals as area"
+   ],
+   "answer": 3,
+   "explanation": "With uncountably many possible values, each single value has zero width and zero area.",
+   "source": "2.3 intuition: uncountably many values, density as mass per unit length"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pdf",
+   "bloom": "Apply",
+   "question": "A load X has density f(x) = x²/9 on 0 ≤ x ≤ 3. What is P(X ≤ 2)?",
+   "options": [
+    "7/27",
+    "4/9",
+    "8/27",
+    "19/27"
+   ],
+   "answer": 2,
+   "explanation": "P(X ≤ 2) = ∫₀² x²/9 dx = 8/27. 4/9 is f(2), a density value, not a probability; 19/27 is P(X > 2).",
+   "source": "2.3 worked example: P(X ≤ 2) = 8/27 in the check line"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pdf",
+   "bloom": "Analyze",
+   "question": "Which of these is a valid probability density on 0 ≤ x ≤ 3 (non-negative with total area 1)?",
+   "options": [
+    "f(x) = x²/3",
+    "f(x) = x²/27",
+    "f(x) = x²/9",
+    "f(x) = x/3"
+   ],
+   "answer": 2,
+   "explanation": "The areas are 1, 3, 1/3 and 3/2 respectively; only x²/9 has area 1.",
+   "source": "2.3 PDF definition and k = 1/9 normalisation for kx²"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-pdf",
+   "bloom": "Evaluate",
+   "question": "For f(x) = x²/9 on [0, 3] we have f(3) = 1. A student concludes 'X = 3 is certain'. Judge this.",
+   "options": [
+    "Correct, because x = 3 is the largest value in the range",
+    "Correct: a density value of 1 means probability 1",
+    "Wrong: a density cannot reach 1",
+    "Wrong: f(3) = 1 is a density height, not a probability; P(X = 3) = 0"
+   ],
+   "answer": 3,
+   "explanation": "Only areas are probabilities. Single points have probability 0 even where f is largest.",
+   "source": "2.3 misconceptions: f(x) is not the probability of x"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-cdf",
+   "bloom": "Remember",
+   "question": "For a continuous random variable with CDF F and density f, which relationship holds wherever F is differentiable?",
+   "options": [
+    "F(x) = f(x) for all x",
+    "f(x) = F′(x)",
+    "F(x) = f′(x)",
+    "f(x) = F(x)/x"
+   ],
+   "answer": 1,
+   "explanation": "The density is the derivative of the CDF; the CDF is the integral of the density.",
+   "source": "2.4 definition of CDF: f(x) = F′(x)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-cdf",
+   "bloom": "Apply",
+   "question": "A discrete X has F(0) = 1/8, F(1) = 4/8, F(2) = 7/8, F(3) = 1. What is P(X > 0)?",
+   "options": [
+    "1 − F(0) = 7/8",
+    "F(1) = 4/8",
+    "F(0) = 1/8",
+    "F(2) − F(1) = 3/8"
+   ],
+   "answer": 0,
+   "explanation": "P(X > 0) = 1 − P(X ≤ 0) = 1 − 1/8 = 7/8.",
+   "source": "2.4 discrete CDF values; complement via F"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-cdf",
+   "bloom": "Analyze",
+   "question": "A discrete X has F(0) = 1/8, F(1) = 4/8, F(2) = 7/8, F(3) = 1. Which value is P(1 < X < 3)?",
+   "options": [
+    "F(2) − F(1) = 3/8",
+    "F(2) − F(0) = 6/8",
+    "F(3) − F(0) = 7/8",
+    "F(3) − F(1) = 4/8"
+   ],
+   "answer": 0,
+   "explanation": "For integer values, 1 < X < 3 means X = 2 only. Using F(3) would also include X = 3.",
+   "source": "2.4 P(a < X ≤ b) = F(b) − F(a) with endpoint care for discrete variables"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-cdf",
+   "bloom": "Evaluate",
+   "question": "A student says: 'For a continuous X, the CDF jumps at x = 2 by P(X = 2).' Judge this.",
+   "options": [
+    "Correct: every CDF jumps at each value by the probability of that value",
+    "Wrong: a continuous CDF jumps by f(2)",
+    "Correct, but only at the endpoints of the range",
+    "Wrong: a continuous X has P(X = 2) = 0 and a smooth CDF, so there is no jump"
+   ],
+   "answer": 3,
+   "explanation": "Jumps equal p(x) only for discrete variables; continuous CDFs are smooth with F′ = f.",
+   "source": "2.4 and section 2 summary: staircase with jumps p(x) vs smooth, F′ = f"
+  },
+  {
+   "module": 1,
+   "topic": "m1-rv",
+   "subtopic": "m1-rv-cdf",
+   "bloom": "Create",
+   "question": "A discrete X has p(x) = x/10 for x = 1, 2, 3, 4. Which list correctly builds the CDF values F(1), F(2), F(3), F(4)?",
+   "options": [
+    "0.1, 0.3, 0.6, 0.9",
+    "0.4, 0.7, 0.9, 1.0",
+    "0.1, 0.2, 0.3, 0.4",
+    "0.1, 0.3, 0.6, 1.0"
+   ],
+   "answer": 3,
+   "explanation": "F(x) = Σ_{t≤x} p(t) accumulates from the smallest value upward and ends at 1.",
+   "source": "2.4 discrete CDF as a running sum of the PMF; PMF p(x)=x/10 from 2.2"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-joint",
+   "bloom": "Remember",
+   "question": "Which conditions make f(x, y) a valid joint probability density?",
+   "options": [
+    "f(x, y) ≤ 1 everywhere and f(x, y) = f_X(x)f_Y(y)",
+    "The integral of f over x equals 1 for every y",
+    "f(x, y) ≥ 0 everywhere and the double integral of f over the plane equals 1",
+    "f(x, y) ≥ 0 and the sum of f over a grid equals 1"
+   ],
+   "answer": 2,
+   "explanation": "A joint density is non-negative with total volume 1.",
+   "source": "3.1 definition of the joint PDF"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-joint",
+   "bloom": "Understand",
+   "question": "When finding P(X + Y < 1) for f(x, y) = x + y on the unit square, the inner integral over y runs from 0 to 1 − x. Why is the upper limit 1 − x?",
+   "options": [
+    "Because the density equals 0 once y exceeds x",
+    "For a fixed x, the condition x + y < 1 means y < 1 − x",
+    "Because the total probability must be reduced by x",
+    "Because the marginal of X is 1 − x"
+   ],
+   "answer": 1,
+   "explanation": "The region x+y<1 is a triangle; for each x the y-values inside it are 0 ≤ y < 1−x.",
+   "source": "3.1 continuous example: inner integral treating x as constant"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-joint",
+   "bloom": "Apply",
+   "question": "Joint PMF of X (defects, 0 to 2) and Y (reworks, 0 to 2), rows x=0,1,2 and columns y=0,1,2: x=0: 0.12, 0.08, 0; x=1: 0.10, 0.30, 0.10; x=2: 0.03, 0.12, 0.15. What is P(X = 2 and Y ≥ 1)?",
+   "options": [
+    "0.15",
+    "0.12",
+    "0.30",
+    "0.27"
+   ],
+   "answer": 3,
+   "explanation": "Add the cells (2,1) and (2,2): 0.12 + 0.15 = 0.27. 0.30 ignores the condition on Y.",
+   "source": "3.1 joint table (Figure data): region probability as a sum of cells"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-joint",
+   "bloom": "Analyze",
+   "question": "Joint PMF of X (defects, 0 to 2) and Y (reworks, 0 to 2), rows x=0,1,2 and columns y=0,1,2: x=0: 0.12, 0.08, 0; x=1: 0.10, 0.30, 0.10; x=2: 0.03, 0.12, 0.15. A student finds P(X = Y) = 0.57 and P(X > Y) = 0.25, and treats 'X < Y', 'X = Y', 'X > Y' as covering all outcomes with no overlap. What is P(X < Y)?",
+   "options": [
+    "0.43",
+    "0.18",
+    "0.82",
+    "0.25"
+   ],
+   "answer": 1,
+   "explanation": "1 − 0.57 − 0.25 = 0.18, matching the direct sum 0.08 + 0 + 0.10 from the cells above the diagonal.",
+   "source": "3.1 joint table: diagonal 0.57; the three comparisons partition the outcomes"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-joint",
+   "bloom": "Evaluate",
+   "question": "A student says the joint table is invalid because cell (0, 2) has probability 0 and 'probabilities must be positive'. Judge this.",
+   "options": [
+    "Correct: every cell of a joint PMF must be strictly positive",
+    "Correct: a zero cell makes the marginal of X equal to 0",
+    "Wrong: zero cells are allowed, but only in the first row",
+    "Wrong: a joint PMF only needs p ≥ 0 and a total of 1, so a zero cell is allowed"
+   ],
+   "answer": 3,
+   "explanation": "The validity conditions are p ≥ 0 and Σ p = 1; zero is non-negative.",
+   "source": "3.1 definition and validity check: all cells non-negative, total 1.00"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Remember",
+   "question": "For a continuous pair with joint density f(x, y), which expression gives the marginal density of Y?",
+   "options": [
+    "f_Y(y) = f(x, y)/f_X(x)",
+    "f_Y(y) = ∫ f(x, y) dx over all x",
+    "f_Y(y) = ∫ f(x, y) dy over all y",
+    "f_Y(y) = f_X(x) · f(x, y)"
+   ],
+   "answer": 1,
+   "explanation": "To get the marginal of Y, integrate out x.",
+   "source": "3.2 definition of marginal distributions"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Understand",
+   "question": "Why does the continuous marginal f_X(x) = ∫ f(x, y) dy have the same form as the discrete p_X(x) = Σ_y p(x, y)?",
+   "options": [
+    "Because integrating always converts a joint density into a PMF",
+    "Because marginals are defined as conditional distributions given the most likely y",
+    "Because a density is a probability, so integrating is the same as adding probabilities",
+    "It is the same total-probability statement over all values of y, with the sum replaced by an integral"
+   ],
+   "answer": 3,
+   "explanation": "The events {Y=y} partition the sample space; summing or integrating over them removes y.",
+   "source": "3.2 'Why it works': total probability, integral is the same statement"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Apply",
+   "question": "For f(x, y) = x + y on the unit square, f_X(x) = x + 1/2 for 0 ≤ x ≤ 1. What is f_X(0.8)?",
+   "options": [
+    "1.6",
+    "1.8",
+    "1.3",
+    "0.8"
+   ],
+   "answer": 2,
+   "explanation": "f_X(0.8) = 0.8 + 0.5 = 1.3. A density value may exceed 1.",
+   "source": "3.2 continuous worked example: f_X(x) = x + 1/2"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Analyze",
+   "question": "A student reports the marginals of a joint table as p_X = (0.20, 0.50, 0.30) and p_Y = (0.25, 0.50, 0.30). Which statement is correct?",
+   "options": [
+    "Both are fine because marginals only need to add to 1 together",
+    "Both are fine because every entry is between 0 and 1",
+    "p_Y is wrong: a marginal PMF must add to 1, and these add to 1.05",
+    "p_X is wrong because its entries differ"
+   ],
+   "answer": 2,
+   "explanation": "Each marginal is itself a PMF, so each must sum to 1.",
+   "source": "3.2 worked example: both marginals add to 1"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-marg",
+   "bloom": "Evaluate",
+   "question": "A student integrates y out of f(x, y) = x + y over 0 ≤ y ≤ 1 and gets f_X(x) = x, 'because y just disappears'. Judge this.",
+   "options": [
+    "Wrong: the answer should be x + 1",
+    "Wrong: ∫₀¹ y dy = 1/2 also contributes, so f_X(x) = x + 1/2, which integrates to 1 while x integrates to 1/2",
+    "Correct: the y term averages to 0",
+    "Correct: marginal densities are allowed to integrate to 1/2"
+   ],
+   "answer": 1,
+   "explanation": "A marginal density must integrate to 1; x on [0,1] integrates to 1/2, exposing the lost term.",
+   "source": "3.2 continuous example: f_X = x + 1/2 and check ∫(x+1/2)dx = 1"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Remember",
+   "question": "Which statement is equivalent to X and Y being independent random variables?",
+   "options": [
+    "Cov(X, Y) = 0",
+    "The joint table has a zero in at least one cell",
+    "p(x, y) = p_X(x) + p_Y(y) in every cell",
+    "The conditional distribution of Y given X = x does not depend on x"
+   ],
+   "answer": 3,
+   "explanation": "Independence means p_{Y|X}(y|x) = p_Y(y) for every x (and p = p_X p_Y).",
+   "source": "3.3 definition of independent random variables"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Understand",
+   "question": "For a fixed x, what kind of function of y is the conditional PMF p(y | x) = p(x, y)/p_X(x)?",
+   "options": [
+    "A joint PMF that adds to p_X(x)",
+    "A density, because it is a ratio",
+    "An ordinary PMF in y: non-negative and adding to 1",
+    "A function that can add to more than 1 if p_X(x) is small"
+   ],
+   "answer": 2,
+   "explanation": "Dividing the row by its total p_X(x) makes it add to exactly 1.",
+   "source": "3.3 definition: for each fixed x these are an ordinary PMF/PDF in y"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Apply",
+   "question": "For f(x, y) = x + y on the unit square, f_X(0) = 1/2, so f(y | x = 0) = 2y. What is P(Y > 1/2 | X = 0)?",
+   "options": [
+    "3/8",
+    "1/2",
+    "1/4",
+    "3/4"
+   ],
+   "answer": 3,
+   "explanation": "∫ from 1/2 to 1 of 2y dy = 1 − 1/4 = 3/4. 3/8 forgets to divide by f_X(0).",
+   "source": "3.3 continuous conditional: f(y|x) = f(x,y)/f_X(x)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Analyze",
+   "question": "For f(x, y) = x + y on the unit square, f_X(0) = 1/2 and f_X(1) = 3/2. Compare the conditional density of Y at y = 0 for x = 0 and for x = 1. What does the comparison show?",
+   "options": [
+    "It is 0 for x = 1 and 2/3 for x = 0, so X and Y are independent",
+    "It is 0 for x = 0 and 2/3 for x = 1; the conditional distribution of Y changes with x, so X and Y are dependent",
+    "It is the same for both, so X and Y are independent",
+    "It differs only because of the different normalisations, so it says nothing about dependence"
+   ],
+   "answer": 1,
+   "explanation": "f(0|0) = 0/(1/2) = 0 and f(0|1) = 1/(3/2) = 2/3; independence would require the same conditional density for every x.",
+   "source": "3.3 independence = conditional of Y does not depend on x; f(y|x) = (x+y)/(x+1/2)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-joint",
+   "subtopic": "m1-joint-cond",
+   "bloom": "Evaluate",
+   "question": "Joint PMF of X (defects, 0 to 2) and Y (reworks, 0 to 2), rows x=0,1,2 and columns y=0,1,2: x=0: 0.12, 0.08, 0; x=1: 0.10, 0.30, 0.10; x=2: 0.03, 0.12, 0.15. A student says P(Y = 1 | X = 0) = 0.08 because 0.08 is the cell for x = 0, y = 1. Judge this.",
+   "options": [
+    "Wrong: that cell is P(X = 0, Y = 1); dividing by p_X(0) = 0.20 gives 0.40",
+    "Wrong: the answer is 0.08/0.50 = 0.16",
+    "Correct: the cell value is the conditional probability",
+    "Wrong: the answer is 0.08 × 0.20 = 0.016"
+   ],
+   "answer": 0,
+   "explanation": "Conditioning on X = 0 renormalises the row (0.12, 0.08, 0) by its total 0.20.",
+   "source": "3.3 conditional PMF: p(x,y)/p_X(x); row total is the marginal"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Remember",
+   "question": "For constants a and b, which is correct?",
+   "options": [
+    "E[aX + b] = a(E[X] + b)",
+    "E[aX + b] = a²E[X] + b",
+    "E[aX + b] = aE[X] + b",
+    "E[aX + b] = aE[X]"
+   ],
+   "answer": 2,
+   "explanation": "Expectation is linear: the constant b passes through unscaled.",
+   "source": "4.1 linearity box"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Understand",
+   "question": "Why does E[X + Y] = E[X] + E[Y] hold even when X and Y are dependent?",
+   "options": [
+    "Splitting the double sum Σ(x + y)p(x, y) leaves Σ x p_X(x) and Σ y p_Y(y); no product of probabilities is needed",
+    "Because E[XY] = E[X]E[Y] always",
+    "Because independence is automatic for any sum of two variables",
+    "Because variances add for every pair of variables"
+   ],
+   "answer": 0,
+   "explanation": "The proof only sums out one variable at a time using the joint, so it never uses independence.",
+   "source": "4.1 linearity: E[X+Y]=E[X]+E[Y] always, with no independence needed"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Apply",
+   "question": "X is the number of heads in three fair tosses, with p = 1/8, 3/8, 3/8, 1/8 for x = 0, 1, 2, 3. What is E[X]?",
+   "options": [
+    "1.5",
+    "1.0",
+    "3/8",
+    "2.0"
+   ],
+   "answer": 0,
+   "explanation": "E[X] = 0(1/8) + 1(3/8) + 2(3/8) + 3(1/8) = 12/8 = 1.5.",
+   "source": "4.1 definition E[X]=Σ x p(x) applied to the three-coin PMF from 2.1"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Analyze",
+   "question": "For p(x) = x/10 on x = 1, 2, 3, 4, the terms x·p(x) in E[X] are 0.1, 0.4, 0.9 and 1.6. Which statement is true?",
+   "options": [
+    "Each value contributes in proportion to p(x) only",
+    "The value x = 3 contributes most, because the mean is 3",
+    "Every value contributes equally, since p is proportional to x",
+    "The value x = 4 alone contributes more to E[X] than x = 1, 2 and 3 combined"
+   ],
+   "answer": 3,
+   "explanation": "1.6 exceeds 0.1 + 0.4 + 0.9 = 1.4; each term is x·p(x), so contributions grow like x².",
+   "source": "4.1 worked example: E[X] = 0.1 + 0.4 + 0.9 + 1.6 = 3.0"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-exp",
+   "bloom": "Evaluate",
+   "question": "A student says: 'E[X + Y] = E[X] + E[Y] only when X and Y are independent, so for the dependent defect and rework counts I cannot add the means.' Judge this.",
+   "options": [
+    "Wrong: this holds for any X and Y; independence is only needed for results such as Var(X + Y) = Var(X) + Var(Y)",
+    "Correct: dependence invalidates adding expectations",
+    "Correct, unless both variables are discrete",
+    "Wrong, but only when the covariance is positive"
+   ],
+   "answer": 0,
+   "explanation": "Linearity of expectation needs no independence.",
+   "source": "4.1 linearity box and summary table"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-mom",
+   "bloom": "Remember",
+   "question": "The fourth standardised central moment E[(X − μ)⁴]/σ⁴ is called the kurtosis. What does it describe?",
+   "options": [
+    "Asymmetry (long left or right tail)",
+    "Peakedness and tail weight",
+    "Only the variance of X",
+    "The location of the centre"
+   ],
+   "answer": 1,
+   "explanation": "Mean gives location, variance spread, skewness asymmetry, kurtosis peakedness and tail weight.",
+   "source": "4.2 moments table: kurtosis row"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-mom",
+   "bloom": "Understand",
+   "question": "How does the second raw moment E[X²] differ from the second central moment E[(X − μ)²]?",
+   "options": [
+    "E[X²] measures squared values about 0, the central one squares deviations from the mean; they differ by μ²",
+    "The central moment is always larger",
+    "E[X²] measures spread about the median",
+    "They are always equal"
+   ],
+   "answer": 0,
+   "explanation": "Expanding the square gives E[(X−μ)²] = E[X²] − μ², so E[X²] = Var(X) + μ².",
+   "source": "4.2 definition of raw vs central moments and the expansion"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-mom",
+   "bloom": "Apply",
+   "question": "For f(x) = x²/9 on [0, 3], the raw moments are E[Xᵏ] = 3^(k+1)/(k + 3). What is E[X⁴] (to one decimal place)?",
+   "options": [
+    "20.3",
+    "40.5",
+    "11.6",
+    "34.7"
+   ],
+   "answer": 3,
+   "explanation": "3⁵/7 = 243/7 ≈ 34.7. Using 3⁴ or a denominator of 6 or 4 gives the other options.",
+   "source": "4.2 raw-moment formula E[X^k] = 3^(k+1)/(k+3)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-mom",
+   "bloom": "Analyze",
+   "question": "Distribution A has a long right tail. Distribution B is its mirror image about the mean (long left tail). Which comparison is correct?",
+   "options": [
+    "Opposite variance and opposite skewness",
+    "Same skewness; opposite variance",
+    "Same variance; skewness of equal size but opposite sign",
+    "Same skewness and same variance"
+   ],
+   "answer": 2,
+   "explanation": "Mirroring about the mean preserves squared deviations but flips the sign of odd powers of deviations.",
+   "source": "4.2 skewness row (>0 right tail, <0 left tail) and skew figure"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-mom",
+   "bloom": "Evaluate",
+   "question": "An engineer says: 'The skewness of my data is 2 when measured in tonnes, so it will be 2000 if I switch to kilograms.' Judge this.",
+   "options": [
+    "Correct: all moments scale with the unit",
+    "Correct: the cube of the unit change is 10⁹, so it will be even larger",
+    "Wrong: skewness divides E[(X − μ)³] by σ³, so it is unit-free and unchanged",
+    "Wrong: it will become 2/1000"
+   ],
+   "answer": 2,
+   "explanation": "Both numerator and σ³ scale by the same cubed factor.",
+   "source": "4.2 table: skewness = E[(X−μ)³]/σ³"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Remember",
+   "question": "Which equation is correct?",
+   "options": [
+    "Var(−X) = −σ",
+    "Var(−X) = Var(X)²",
+    "Var(−X) = −Var(X)",
+    "Var(−X) = Var(X)"
+   ],
+   "answer": 3,
+   "explanation": "Var(aX) = a²Var(X) and (−1)² = 1.",
+   "source": "4.3 misconceptions: Var(aX) = a²Var(X), Var(−X) = Var(X)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Understand",
+   "question": "In deriving Var(X) = E[X²] − μ² from E[X² − 2μX + μ²], what happens to the cross term −2μX?",
+   "options": [
+    "It is dropped because μ is a constant",
+    "Its expectation is −2μE[X] = −2μ², which combines with +μ² to leave −μ²",
+    "Its expectation is +2μ², giving E[X²] + μ²",
+    "It vanishes because E[X − μ] = 0"
+   ],
+   "answer": 1,
+   "explanation": "E[X²] − 2μ² + μ² = E[X²] − μ².",
+   "source": "4.3 'Why the shortcut formula holds'"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Apply",
+   "question": "X is the number of heads in three fair tosses, with p = 1/8, 3/8, 3/8, 1/8 for x = 0, 1, 2, 3, so E[X] = 1.5 and E[X²] = 3. What is Var(X)?",
+   "options": [
+    "0.75",
+    "3.0",
+    "2.25",
+    "1.5"
+   ],
+   "answer": 0,
+   "explanation": "Var(X) = E[X²] − μ² = 3 − 2.25 = 0.75.",
+   "source": "4.3 shortcut formula applied to the three-coin PMF of 2.1"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Analyze",
+   "question": "For p(x) = x/10 on x = 1..4 with μ = 3, the terms (x − 3)²p(x) are 0.4, 0.2, 0 and 0.4. Yet x = 1 has probability 0.1 while x = 4 has 0.4. Why do they contribute equally?",
+   "options": [
+    "x = 1 is 2 units from the mean, so its squared deviation 4 offsets its small probability; x = 4 deviates by 1",
+    "Both values are the same distance from the median",
+    "Because the mean is the average of 1 and 4",
+    "Variance weights each value only by its probability, so there must be an error"
+   ],
+   "answer": 0,
+   "explanation": "4 × 0.1 = 1 × 0.4: variance multiplies squared distance by probability.",
+   "source": "4.3 worked example check Σ(x−3)²p(x) = 4(0.1)+1(0.2)+0+1(0.4)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-var",
+   "bloom": "Evaluate",
+   "question": "A load X in tonnes has Var(X) = 0.3375. A student reports 'the typical spread is 0.3375 tonnes'. Judge this.",
+   "options": [
+    "Correct: variance is in the same units as X",
+    "Wrong: spread should be 0.3375/2",
+    "Wrong: variance is in tonnes²; the spread in tonnes is σ = √0.3375 ≈ 0.58",
+    "Correct: variance and spread are the same quantity"
+   ],
+   "answer": 2,
+   "explanation": "Variance is in squared units, so quote σ when a physical size is needed.",
+   "source": "4.3 misconceptions: variance is in squared units; f = x²/9 variance 0.3375"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Understand",
+   "question": "Why does covariance average the product (X − μ_X)(Y − μ_Y)?",
+   "options": [
+    "The product is positive when both deviations have the same sign and negative when they have opposite signs, so it measures moving together",
+    "The product is always positive, which measures total spread",
+    "The product measures how far X is from Y",
+    "Averaging the product makes the result independent of the units"
+   ],
+   "answer": 0,
+   "explanation": "Both above or both below the means gives a positive contribution; opposite sides gives a negative one.",
+   "source": "4.4 intuition and cov-quadrants figure"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Apply",
+   "question": "Cov(X, Y) = 0.24 and Var(X) = 0.49. What is Cov(3X + 2, Y)?",
+   "options": [
+    "0.24",
+    "0.72",
+    "2.72",
+    "2.16"
+   ],
+   "answer": 1,
+   "explanation": "Cov(aX + b, cY + d) = ac·Cov(X, Y) = 3(0.24) = 0.72; the shift does not matter and the factor is a, not a².",
+   "source": "4.4 properties: Cov(aX+b, cY+d) = ac Cov(X,Y); Try-it in 4.5"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Analyze",
+   "question": "Var(X) = 0.49, Var(Y) = 0.50 and Cov(X, Y) = 0.24. Using Var(U + V) = Var(U) + Var(V) + 2Cov(U, V) with U = X and V = −Y, what is Var(X − Y)?",
+   "options": [
+    "1.47",
+    "0.99",
+    "0.51",
+    "0.75"
+   ],
+   "answer": 2,
+   "explanation": "Var(−Y) = 0.50 and Cov(X, −Y) = −0.24, so 0.49 + 0.50 − 0.48 = 0.51.",
+   "source": "4.4 variance of a sum formula and covariance properties applied to the defects/rework table"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Evaluate",
+   "question": "A student says: 'If two sensors' errors tend to move in opposite directions, the sum of their readings fluctuates MORE than for independent sensors.' Judge this.",
+   "options": [
+    "Wrong: opposite movements cancel, so the covariance is negative and Var(X + Y) is smaller than Var(X) + Var(Y)",
+    "Correct: opposing errors add up in size",
+    "Wrong: the sum has exactly the independent-case variance",
+    "Correct: Var(X + Y) = Var(X) + Var(Y) − Cov(X, Y) is always larger"
+   ],
+   "answer": 0,
+   "explanation": "Var(X+Y) = Var X + Var Y + 2Cov; negative Cov reduces it.",
+   "source": "4.4 'Properties' box: if they oppose, they cancel and the sum fluctuates less"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-cov",
+   "bloom": "Create",
+   "question": "You must add two sensor readings and want the sum to fluctuate as little as possible. Which pair of sensors should you choose?",
+   "options": [
+    "Two sensors that share the same noise (positive covariance)",
+    "Two sensors whose errors have negative covariance",
+    "Any pair, since Var(X + Y) never depends on the covariance",
+    "Two sensors whose correlation is exactly +1"
+   ],
+   "answer": 1,
+   "explanation": "Var(X + Y) = Var X + Var Y + 2Cov, so negative covariance minimises the fluctuation of the sum.",
+   "source": "4.4 variance of a sum and the shared-noise remark"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Remember",
+   "question": "Which interval always contains the correlation coefficient ρ?",
+   "options": [
+    "−∞ < ρ < ∞",
+    "−1 ≤ ρ ≤ 1",
+    "−2 ≤ ρ ≤ 2",
+    "0 ≤ ρ ≤ 1"
+   ],
+   "answer": 1,
+   "explanation": "ρ is always between −1 and 1, with sign equal to that of the covariance.",
+   "source": "4.5 definition: −1 ≤ ρ ≤ 1"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Understand",
+   "question": "Why does independence of X and Y imply Cov(X, Y) = 0?",
+   "options": [
+    "Independence forces Y to be a straight-line function of X",
+    "Independence makes both means equal to 0",
+    "Independence gives E[XY] = E[X]E[Y], so E[XY] − E[X]E[Y] = 0",
+    "Independent variables always have equal variances"
+   ],
+   "answer": 2,
+   "explanation": "With p = p_X p_Y the double sum factorises into the product of the two means.",
+   "source": "4.5 'Independent ⇒ uncorrelated' box"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Apply",
+   "question": "Var(X) = 0.49. What is the standard deviation of 3X + 2?",
+   "options": [
+    "4.41",
+    "2.1",
+    "4.1",
+    "0.7"
+   ],
+   "answer": 1,
+   "explanation": "σ_{aX+b} = |a|σ_X = 3 × 0.7 = 2.1. 4.41 is the variance; adding b to σ is a slip.",
+   "source": "4.3 scaling and 4.5 Try-it: σ_{3X+2} = 3(0.7) = 2.1"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Analyze",
+   "question": "Standardising gives Var(Z_X − Z_Y) = 2 − 2ρ. A program reports ρ = 1.2 for some data. What does this tell you?",
+   "options": [
+    "The data are independent",
+    "The result is impossible: it would give a negative variance of −0.4, so there is a computational error",
+    "The variables have unequal standard deviations",
+    "A very strong positive relationship, stronger than a straight line"
+   ],
+   "answer": 1,
+   "explanation": "A variance cannot be negative, which forces ρ ≤ 1 (and similarly ρ ≥ −1).",
+   "source": "4.5 'Why |ρ| ≤ 1' box"
+  },
+  {
+   "module": 1,
+   "topic": "m1-ev",
+   "subtopic": "m1-ev-corr",
+   "bloom": "Evaluate",
+   "question": "One process has Cov(defects, reworks) = 0.24; another has Cov(load, deflection) = 15 in different units. An engineer says the second relationship is far stronger. Judge this.",
+   "options": [
+    "Justified: covariances in different units can be compared directly if the sign is the same",
+    "Justified: a larger covariance always means a stronger relationship",
+    "Unjustified: covariance cannot be larger than 1",
+    "Unjustified: covariance depends on the units; compare the unit-free ρ instead"
+   ],
+   "answer": 3,
+   "explanation": "Dividing by σ_Xσ_Y gives a pure number that does not depend on scale.",
+   "source": "4.5 opening: covariance has awkward units and depends on scale"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-disc",
+   "bloom": "Understand",
+   "question": "X takes the values −2, −1, 0, 1, 2. What are the possible values of Y = X²?",
+   "options": [
+    "0, 1, 2, 3 and 4",
+    "0, 1 and 4",
+    "−4, −1, 0, 1 and 4",
+    "1 and 4"
+   ],
+   "answer": 1,
+   "explanation": "Squaring merges −1 with 1 and −2 with 2, leaving 0, 1, 4.",
+   "source": "5.1: Y = X² can be 0, 1 or 4"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-disc",
+   "bloom": "Understand",
+   "question": "After finding p_Y(0), p_Y(1) and p_Y(4) for Y = X², why must they add to 1?",
+   "options": [
+    "Because probabilities of squares are always larger",
+    "Because the original probabilities were chosen to add to 1 after squaring",
+    "Because squaring is a one-to-one map",
+    "Every x is sent to exactly one y, so each mass of X is counted exactly once"
+   ],
+   "answer": 3,
+   "explanation": "Grouping the x-values by their y just reorganises the same total mass.",
+   "source": "5.1 worked example check and rule: add the masses of all x giving the same y"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-disc",
+   "bloom": "Apply",
+   "question": "X takes −2, −1, 0, 1, 2 with probabilities 0.10, 0.20, 0.30, 0.25, 0.15. What is P(X² = 4)?",
+   "options": [
+    "0.45",
+    "0.15",
+    "0.25",
+    "0.10"
+   ],
+   "answer": 2,
+   "explanation": "Both x = −2 and x = 2 give 4: 0.10 + 0.15 = 0.25.",
+   "source": "5.1 worked example: p_Y(4) = p_X(−2) + p_X(2)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-disc",
+   "bloom": "Analyze",
+   "question": "X takes −2, −1, 0, 1, 2 with probabilities 0.10, 0.20, 0.30, 0.25, 0.15. P(Y = 4) for Y = X² is larger than both P(X = −2) and P(X = 2). Why?",
+   "options": [
+    "Two x-values map to y = 4 and their masses add",
+    "The probabilities of X were normalised again after squaring",
+    "Squaring multiplies each probability by 4",
+    "P(Y = 4) uses the larger of the two masses doubled"
+   ],
+   "answer": 0,
+   "explanation": "p_Y(4) = 0.10 + 0.15; the map is many-to-one.",
+   "source": "5.1 figure: where two arrows meet, the masses add"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-disc",
+   "bloom": "Evaluate",
+   "question": "A student computes p_Y(0) for Y = X² as p_X(0) + p_X(0) = 0.60 'because ±0 both square to 0'. The PMF of X has p_X(0) = 0.30. Judge this.",
+   "options": [
+    "Wrong: only the single value x = 0 maps to 0, so p_Y(0) = 0.30",
+    "Correct: every y value gets contributions from a positive and a negative x",
+    "Correct, as long as the probabilities still add to 1",
+    "Wrong: p_Y(0) = 0, since 0 has no sign"
+   ],
+   "answer": 0,
+   "explanation": "Zero has no distinct negative partner, so nothing is added twice.",
+   "source": "5.1 rule: sum over all x with g(x) = y (each x once)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-cdfm",
+   "bloom": "Remember",
+   "question": "In the CDF method for Y = g(X), which step comes last?",
+   "options": [
+    "Differentiate F_Y(y) to get f_Y(y)",
+    "Write F_Y(y) = P(g(X) ≤ y)",
+    "State the range of y",
+    "Turn the inequality g(X) ≤ y into a statement about X"
+   ],
+   "answer": 2,
+   "explanation": "The four steps end with stating the range of y after differentiating.",
+   "source": "5.2 method box, steps 1-4"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-cdfm",
+   "bloom": "Apply",
+   "question": "X is uniform on [−1, 1] and Y = X². What is P(Y ≤ 0.25)?",
+   "options": [
+    "0.75",
+    "0.25",
+    "0.5",
+    "0.0625"
+   ],
+   "answer": 2,
+   "explanation": "F_Y(y) = √y, so F_Y(0.25) = 0.5: the event is −0.5 ≤ X ≤ 0.5, half of the range.",
+   "source": "5.2 worked example B: F_Y(y) = √y"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-cdfm",
+   "bloom": "Analyze",
+   "question": "X has density 2x on [0, 1] and Y = X². A simulation of Y gave mean ≈ 0.4999 and variance ≈ 0.0833 (that is, 1/12). Which distribution for Y fits these numbers?",
+   "options": [
+    "Density 3y² on [0, 1] (mean 3/4)",
+    "Density 1/(2√y) on (0, 1) (mean 1/3)",
+    "Density 2y on [0, 1] (mean 2/3)",
+    "Uniform on [0, 1]"
+   ],
+   "answer": 3,
+   "explanation": "Only the uniform on [0,1] has mean 1/2 and variance 1/12, matching f_Y = 1 derived by the CDF method.",
+   "source": "5.2 worked example A: simulation mean ≈ 0.4999 and variance ≈ 0.0833"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-cdfm",
+   "bloom": "Evaluate",
+   "question": "X has density f_X(x) = 2x on [0, 1] and Y = X². A student writes f_Y(y) = f_X(√y) = 2√y. Judge this.",
+   "options": [
+    "Wrong, but only because the range should be [0, 2]",
+    "Wrong: 2√y integrates to 4/3 over [0, 1], so it is not a density; substituting into the density ignores the change of scale",
+    "Correct: Y = X², so x = √y can be substituted into f_X",
+    "Correct: it integrates to 1"
+   ],
+   "answer": 1,
+   "explanation": "Densities are rates per unit length, which change under g; the CDF method gives f_Y = 1.",
+   "source": "5.2 misconception: f_Y(y) = f_X(√y)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-cdfm",
+   "bloom": "Create",
+   "question": "You need the density of Y = X² where X is continuous on [−1, 1]. Which plan is correct?",
+   "options": [
+    "CDF method: F_Y(y) = P(−√y ≤ X ≤ √y), then differentiate",
+    "Apply LOTUS, which gives the density of Y directly",
+    "Add the masses of all x that give the same y",
+    "Change-of-variables formula with a single inverse h(y) = √y"
+   ],
+   "answer": 0,
+   "explanation": "X² is not monotone on [−1, 1], so the one-inverse formula fails; LOTUS only gives averages and the mass rule is for discrete X.",
+   "source": "5.2 and 5.3 misconception; overview table of tools"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Understand",
+   "question": "For a strictly decreasing g, the CDF method gives F_Y(y) = 1 − F_X(h(y)). Why does the resulting density f_X(h(y))|h′(y)| still come out positive?",
+   "options": [
+    "Because F_X is always decreasing",
+    "Because h′ is positive for decreasing g",
+    "Because the minus sign is dropped by convention",
+    "Differentiating gives −f_X(h(y))h′(y), and h′ < 0, so the product is positive; the absolute value covers both cases"
+   ],
+   "answer": 3,
+   "explanation": "The negative derivative of the inverse cancels the minus sign.",
+   "source": "5.3 'Why' box: decreasing g"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Apply",
+   "question": "X is uniform on [0, 1] and Y = e^X, so f_Y(y) = 1/y on [1, e]. What is f_Y(2)?",
+   "options": [
+    "2",
+    "ln 2 ≈ 0.693",
+    "1/2",
+    "1"
+   ],
+   "answer": 2,
+   "explanation": "f_Y(2) = 1/2. Using f_X = 1 without the factor dx/dy would give 1.",
+   "source": "5.3 worked example B: f_Y(y) = 1/y"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Analyze",
+   "question": "X has density x²/9 on [0, 3], so its peak is f_X(3) = 1. For Y = 2X + 1 on [1, 7], what is the peak density f_Y(7), and why?",
+   "options": [
+    "0.25: the stretch factor enters squared",
+    "0.5: the map stretches lengths by 2, so the same probability is spread over twice the length",
+    "1: adding 1 and multiplying by 2 do not change heights",
+    "2: stretching multiplies density by 2"
+   ],
+   "answer": 1,
+   "explanation": "f_Y(7) = (36/72) = 0.5 = f_X(3)·|dx/dy| = 1 × 1/2.",
+   "source": "5.3 worked example A: f_Y = (y−1)²/72 and the dx/dy = 1/2 factor"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Evaluate",
+   "question": "For Y = 2X + 1 with f_X(x) = x²/9 on [0, 3], a student writes f_Y(y) = ((y − 1)/2)²/9 on [1, 7], leaving out dx/dy. Judge this.",
+   "options": [
+    "Correct: it integrates to 1",
+    "Wrong: it should be multiplied by 2",
+    "Wrong: it integrates to 2, not 1, so the factor 1/2 is missing",
+    "Correct: the Jacobian is only needed when g is decreasing"
+   ],
+   "answer": 2,
+   "explanation": "∫₁⁷ (y−1)²/36 dy = 72/36 = 2.",
+   "source": "5.3 misconceptions: forgetting the Jacobian; linear map example"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-chg",
+   "bloom": "Create",
+   "question": "You need a variable Y with density 1/y on [1, e], built from X uniform on [0, 1]. Which transformation constructs it?",
+   "options": [
+    "Y = X + 1",
+    "Y = e^(−X)",
+    "Y = ln X",
+    "Y = e^X"
+   ],
+   "answer": 3,
+   "explanation": "e^(−X) has density 1/y but on [1/e, 1]; X + 1 is uniform on [1, 2]; ln X takes non-positive values.",
+   "source": "5.3 worked example B: Y = e^X has f_Y = 1/y on [1, e]"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Remember",
+   "question": "For a continuous X with density f_X, which expression gives E[g(X)]?",
+   "options": [
+    "g(∫ x f_X(x) dx)",
+    "∫ g(x) f_X(x) dx",
+    "∫ x f_X(g(x)) dx",
+    "∫ g(x) dx"
+   ],
+   "answer": 1,
+   "explanation": "LOTUS weights g(x) by the density of X, not of Y.",
+   "source": "5.4 rule (law of the unconscious statistician)"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Understand",
+   "question": "To get Var(g(X)) = E[g(X)²] − (E[g(X)])², how is the rule for E[g(X)] used?",
+   "options": [
+    "It cannot be used because Var needs the distribution of Y",
+    "Twice, but both times with g(x)",
+    "Twice: once with g(x) and once with g(x)²",
+    "Only once, with g(x), since E[g(X)²] equals (E[g(X)])²"
+   ],
+   "answer": 2,
+   "explanation": "E[Y] = Σ g(x)p(x) and E[Y²] = Σ g(x)²p(x).",
+   "source": "5.4 'Variance of g(X)' paragraph"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Apply",
+   "question": "X takes −2, −1, 0, 1, 2 with probabilities 0.10, 0.20, 0.30, 0.25, 0.15. Using LOTUS, what is E[|X|]?",
+   "options": [
+    "0.45",
+    "0.15",
+    "1.45",
+    "0.95"
+   ],
+   "answer": 3,
+   "explanation": "E|X| = 2(0.10) + 1(0.20) + 0 + 1(0.25) + 2(0.15) = 0.95; 0.15 is E[X].",
+   "source": "5.4 rule E[g(X)] = Σ g(x)p_X(x) with the PMF of 5.1"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Analyze",
+   "question": "For X uniform on [0, 1], you want (i) E[e^X], (ii) the variance of e^X, (iii) the density of e^X. Which tasks can be done with the rule E[g(X)] = ∫ g f_X alone, without first finding the distribution of Y = e^X?",
+   "options": [
+    "All three",
+    "(i) and (ii) only; the density in (iii) needs the change-of-variables or CDF method",
+    "(i) only",
+    "(iii) only"
+   ],
+   "answer": 1,
+   "explanation": "LOTUS gives E[Y] and E[Y²], hence the variance, but not the distribution.",
+   "source": "5.4 rule: no need for distribution of Y for its mean; overview table of tools"
+  },
+  {
+   "module": 1,
+   "topic": "m1-fn",
+   "subtopic": "m1-fn-lotus",
+   "bloom": "Evaluate",
+   "question": "For X uniform on [0, 1] and Y = e^X, a student says E[Y²] = (E[Y])² = (e − 1)² ≈ 2.95, so Var(Y) = 0. Judge this.",
+   "options": [
+    "Wrong: E[Y²] = ∫₀¹ e^(2x) dx = (e² − 1)/2 ≈ 3.19, so Var(Y) ≈ 0.24",
+    "Correct: e^X is increasing, so it has no spread",
+    "Correct: for a function of X, E[Y²] and (E[Y])² are always equal",
+    "Wrong: E[Y²] = e² ≈ 7.39"
+   ],
+   "answer": 0,
+   "explanation": "E[g(X)²] ≠ (E[g(X)])² in general; the gap is the variance.",
+   "source": "5.4 variance of g(X) and E[Y] = e − 1 example"
+  }
+ ]
+}

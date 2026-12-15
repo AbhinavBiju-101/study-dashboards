@@ -1,0 +1,68 @@
+<h2 id="m1-theory">5. Collision theory, temperature and catalysts</h2>
+<p class="lead">Why are most reactions slow even when ΔG is very negative? Why does a 10 K rise in temperature typically double the rate, though molecules only move ~1.7 % faster? And what do catalysts actually do? One idea (the <em>activation energy</em>) answers all three.</p>
+
+<h3 id="m1-theory-collision">5.1 Collision theory of reaction rate</h3>
+<div class="box def"><p><strong>Collision theory:</strong> for A and B to react, their molecules must (1) <strong>collide</strong>, (2) with <strong>kinetic energy ≥ the activation energy E<sub>a</sub></strong> (enough to break old bonds as new ones form), and (3) with a suitable <strong>orientation</strong>. The rate is the collision rate × fraction with enough energy × fraction with the right orientation.</p></div>
+<div class="eq">rate = Z<sub>AB</sub> · e<sup>−E<sub>a</sub>/RT</sup> · p &nbsp;&nbsp;⟹&nbsp;&nbsp; k = p Z₀ e<sup>−E<sub>a</sub>/RT</sup></div>
+<ul>
+<li><strong>Collision frequency Z.</strong> In a gas at room conditions each molecule collides ~10⁹–10¹⁰ times per second. If every collision reacted, reactions would finish in nanoseconds, which they don’t. So most collisions are ineffective.</li>
+<li><strong>Boltzmann factor e<sup>−E<sub>a</sub>/RT</sup>.</strong> The fraction of collisions with energy ≥ E<sub>a</sub>, the tail of the Maxwell–Boltzmann distribution.</li>
+<li><strong>Steric factor p ≤ 1.</strong> The fraction with a reactive orientation: small for large, awkward molecules (p ~ 10⁻⁶ for complex reactions); close to 1 for atoms.</li></ul>
+<figure>{% include "m1/fig_mb.svg" %}<figcaption>Raising T shifts the peak only a little but fattens the high-energy tail: the shaded fraction beyond E<sub>a</sub> (blue at T₁, red at T₂) grows enormously. That is why rate depends so sensitively on temperature.</figcaption></figure>
+<div class="box ex"><p><strong>The tail does the work.</strong> E<sub>a</sub> = 50 kJ mol⁻¹. Fraction with E ≥ E<sub>a</sub>: at 300 K, e<sup>−50 000/(8.314 × 300)</sup> = e<sup>−20.05</sup> = <strong>2.0 × 10⁻⁹</strong>; at 310 K, e<sup>−19.40</sup> = <strong>3.8 × 10⁻⁹</strong>. The ratio is <strong>1.9</strong>, nearly a doubling for a 10 K rise.</p>
+<p>By contrast, the collision frequency rises only as √T: √(310/300) = 1.017, just <strong>1.7 %</strong>. So almost all of the temperature effect comes from the exponential tail, not from molecules colliding more often.</p></div>
+<p><strong>Limitations.</strong> Collision theory gives the right form but p is an empirical fudge factor; it ignores that energy must be in the right <em>bonds</em>. <strong>Transition-state theory</strong> improves this: reactants climb to an activated complex (the peak of the energy profile, 5.3), and k = (k<sub>B</sub>T/h) e<sup>−ΔG‡/RT</sup> with k<sub>B</sub>T/h ≈ 6.2 × 10¹² s⁻¹ at 300 K, a universal “attempt rate”.</p>
+<div class="box mis"><p><strong>“Heating speeds a reaction because molecules collide harder and more often.”</strong> Collision frequency barely changes; it’s the fraction of molecules above E<sub>a</sub> that jumps. <strong>“Every collision with E ≥ E<sub>a</sub> reacts.”</strong> Orientation matters too; hence p.</p></div>
+
+<h3 id="m1-theory-arrhenius">5.2 Effect of temperature: the Arrhenius equation</h3>
+<p>Arrhenius (1889) found empirically that k varies with temperature as</p>
+<div class="eq">k = A e<sup>−E<sub>a</sub>/RT</sup> &nbsp;&nbsp;⟺&nbsp;&nbsp; ln k = ln A − E<sub>a</sub>/(RT) &nbsp;&nbsp;⟺&nbsp;&nbsp; log k = log A − E<sub>a</sub>/(2.303RT)</div>
+<p>A is the <strong>pre-exponential (frequency) factor</strong> (same units as k; collision frequency × orientation, from 5.1). E<sub>a</sub> is the <strong>activation energy</strong>, the minimum energy the colliding species must have. It is a barrier height in J mol⁻¹, always positive for ordinary reactions.</p>
+<figure>{% include "m1/fig_arrhenius.svg" %}<figcaption>ln k against 1/T is a straight line: slope −E<sub>a</sub>/R gives the activation energy, intercept gives ln A. Note the axis runs from high T (left) to low T (right).</figcaption></figure>
+<h4>Two-temperature form (derivation)</h4>
+<p>Write the equation at T₁ and T₂ and subtract: ln k₂ − ln k₁ = −(E<sub>a</sub>/R)(1/T₂ − 1/T₁):</p>
+<div class="eq">ln(k₂/k₁) = (E<sub>a</sub>/R)(1/T₁ − 1/T₂) &nbsp;&nbsp; ⟺ &nbsp; log(k₂/k₁) = E<sub>a</sub>(T₂ − T₁)/(2.303 R T₁T₂)</div>
+<div class="box ex"><p><strong>Finding E<sub>a</sub>.</strong> A rate constant doubles from 300 K to 310 K: E<sub>a</sub> = R ln 2/(1/300 − 1/310) = 8.314 × 0.6931/(1.075 × 10⁻⁴) = <strong>53.6 kJ mol⁻¹</strong>.</p>
+<p><strong>Predicting k.</strong> E<sub>a</sub> = 60 kJ mol⁻¹, k = 1.5 × 10⁻³ s⁻¹ at 300 K. At 320 K: ln(k₂/k₁) = (60 000/8.314)(1/300 − 1/320) = 7217 × 2.083 × 10⁻⁴ = 1.503; k₂/k₁ = 4.50; k₂ = <strong>6.7 × 10⁻³ s⁻¹</strong>.</p>
+<p><strong>From a graph.</strong> A plot of ln k vs 1/T has slope −6014 K: E<sub>a</sub> = 6014 × 8.314 = <strong>50.0 kJ mol⁻¹</strong>.</p>
+<p><strong>The “doubling per 10 K” rule</strong> depends on E<sub>a</sub>: for 300 → 310 K the rate factor is 1.9 for E<sub>a</sub> = 50 kJ, 2.8 for 80 kJ and 3.6 for 100 kJ mol⁻¹. High-barrier reactions are the most temperature-sensitive: foods spoil fast at room temperature but slow in a fridge for exactly this reason.</p></div>
+<ul><li>Strictly, A also depends weakly on T (∝ √T from collisions, or T from transition-state theory), but over modest ranges the exponential dominates.</li>
+<li>If a plot of ln k vs 1/T is curved, the mechanism changes with temperature (a different step becomes rate-determining).</li></ul>
+<div class="box mis"><p><strong>“Exothermic reactions don’t need activation energy.”</strong> Matches burn (very exothermic) only after being struck: E<sub>a</sub> is the barrier on the way, independent of whether the overall ΔH is − or +. <strong>“Higher E<sub>a</sub> means a faster reaction.”</strong> The opposite: a bigger barrier means a smaller k at a given T.</p></div>
+
+<h3 id="m1-theory-catalyst">5.3 Effect of catalysts</h3>
+<div class="box def"><p>A <strong>catalyst</strong> is a substance that increases the rate of a reaction without being consumed overall. It provides an <em>alternative mechanism with a lower activation energy</em>.</p></div>
+<figure>{% include "m1/fig_profile.svg" %}<figcaption>The catalyst lowers the hump, not the endpoints. ΔH, ΔG and K are the same with or without it.</figcaption></figure>
+<div class="box ex"><p><strong>How much faster?</strong> Suppose the catalyst lowers E<sub>a</sub> from 75 to 50 kJ mol⁻¹ at 300 K (A unchanged): k<sub>cat</sub>/k = e<sup>25 000/(8.314 × 300)</sup> = e<sup>10.02</sup> ≈ <strong>2.3 × 10⁴</strong>. A 25 kJ lowering speeds the reaction ~20 000-fold, equivalent to heating by well over 100 K.</p></div>
+<h4>What a catalyst can and cannot do</h4>
+<div class="tbl"><table><tr><th>Does</th><th>Does not</th></tr>
+<tr><td>lower E<sub>a</sub> (new pathway)</td><td>change ΔH, ΔG or K (cannot make a ΔG &gt; 0 reaction go)</td></tr>
+<tr><td>speed forward and reverse reactions equally (reach equilibrium sooner)</td><td>shift the equilibrium composition</td></tr>
+<tr><td>allow milder conditions (lower T, p)</td><td>get used up (though it may be slowly poisoned or degraded)</td></tr>
+<tr><td>give <em>selectivity</em> (choose one product among several)</td><td>help reactions that are not thermodynamically allowed</td></tr></table></div>
+<h4>Types</h4>
+<ul>
+<li><strong>Homogeneous</strong> (same phase as reactants): H⁺ in ester hydrolysis (4.4); Cl atoms catalysing ozone breakdown in the stratosphere.</li>
+<li><strong>Heterogeneous</strong> (different phase, usually solid): Fe in the Haber process (adsorption of N₂ and H₂ on the surface weakens the bonds, atoms react, NH₃ desorbs); Pt/Rh in a car’s catalytic converter (2CO + 2NO → 2CO₂ + N₂); Ni for hydrogenation of oils; <em>Pt in the fuel-cell electrodes of Module 2</em>, where it lowers the activation barrier of the oxygen-reduction reaction (the activation loss in the polarization curve).</li>
+<li><strong>Enzymes</strong>: protein catalysts, highly specific (substrate fits the active site), working at body temperature. Catalase decomposes H₂O₂ about 10⁷ times faster than the uncatalysed reaction. At low substrate concentration rate ∝ [S] (first order); at high [S] all active sites are occupied and the rate saturates, <em>zero order</em> in substrate (the Michaelis–Menten picture).</li>
+<li><strong>Autocatalysis</strong>: a product catalyses its own formation (Mn²⁺ in the MnO₄⁻/oxalate titration: slow at first, then suddenly fast).</li></ul>
+<p><strong>Promoters and poisons.</strong> A promoter (K₂O or Al₂O₃ in the Fe/Haber catalyst) boosts activity. A poison blocks active sites (sulfur or lead on Pt; CO on the Pt of a PEM fuel cell).</p>
+<div class="box ex"><p><strong>Haber–Bosch in perspective.</strong> 3.2 showed that ΔG° flips sign at 464 K; low T favours yield but kills the rate. Iron catalyst + 400–500 °C + 150–300 bar is the engineered compromise: the catalyst makes a workable rate available at a temperature where the (pressure-boosted) equilibrium still gives a reasonable yield.</p></div>
+<div class="box mis"><p><strong>“A catalyst gives you more product.”</strong> It gives the <em>same</em> equilibrium yield faster. If the yield is poor, change T, p or concentrations (Le Chatelier), not the catalyst. <strong>“Catalysts take no part in the reaction.”</strong> They participate (adsorb, bond, release); they are just regenerated.</p></div>
+
+<h3 id="m1-theory-mechanism">5.4 Reaction mechanisms and the rate-determining step <span class="pill">extra</span></h3>
+<p>A balanced equation is the net result; the <strong>mechanism</strong> is the sequence of <strong>elementary steps</strong> (single collisions or decompositions) that produce it. For an elementary step, the rate law <em>is</em> read off the equation: molecularity = order.</p>
+<ul><li>A <strong>reaction intermediate</strong> is formed in one step and consumed in a later one (it never appears in the net equation); it is a real, if short-lived, species (a valley in the energy profile).</li>
+<li>A <strong>transition state</strong> is the energy maximum along a step (a peak), not an isolable species.</li>
+<li>The <strong>rate-determining step (RDS)</strong> is the slowest step, the bottleneck, like the narrowest part of a funnel. The overall rate law is the rate law of the RDS, with any intermediate in it expressed in terms of reactants.</li></ul>
+<div class="box ex"><p><strong>Slow first step.</strong> 2NO₂ + F₂ → 2NO₂F. Observed: rate = k[NO₂][F₂]. Mechanism: (1) NO₂ + F₂ → NO₂F + F (slow); (2) NO₂ + F → NO₂F (fast). Steps sum to the net equation ✓ (the intermediate F cancels). Rate = rate of step 1 = k₁[NO₂][F₂] ✓ matches experiment.</p>
+<p><strong>Fast pre-equilibrium.</strong> 2NO + O₂ → 2NO₂. Observed: rate = k[NO]²[O₂] (third order overall). Mechanism: (1) 2NO ⇌ N₂O₂ (fast, equilibrium constant K = [N₂O₂]/[NO]²); (2) N₂O₂ + O₂ → 2NO₂ (slow, k₂). Rate = k₂[N₂O₂][O₂] = k₂K[NO]²[O₂] ✓. Here the third-order law comes from <em>two</em> bimolecular steps, not an unlikely three-body collision, and the intermediate N₂O₂ has been eliminated using the equilibrium.</p></div>
+<h4>Rules for testing a mechanism</h4>
+<ol><li>The steps must add up to the net equation.</li><li>Each step should be unimolecular or bimolecular (termolecular is rare).</li><li>The predicted rate law (from the RDS) must match the experimental one. A mechanism can be <em>disproved</em> by a mismatch but never proved: other mechanisms might fit equally.</li></ol>
+<h4>Beyond a single path</h4>
+<ul>
+<li><strong>Opposing (reversible) reactions:</strong> A ⇌ B with rate constants k<sub>f</sub>, k<sub>r</sub>. At equilibrium the forward and reverse rates are equal, so <strong>K = k<sub>f</sub>/k<sub>r</sub></strong>: the bridge between kinetics and thermodynamics. E.g. k<sub>f</sub> = 2.0 × 10⁻³ s⁻¹, k<sub>r</sub> = 5.0 × 10⁻⁴ s⁻¹ gives K = <strong>4.0</strong>.</li>
+<li><strong>Parallel reactions:</strong> A → B (k₁) and A → C (k₂) at the same time: the product ratio [B]/[C] = k₁/k₂, and the overall k = k₁ + k₂. A catalyst that speeds only one path controls selectivity.</li>
+<li><strong>Consecutive reactions:</strong> A → B → C: [B] rises, peaks, then falls; the overall rate is limited by the slower step.</li>
+<li><strong>Chain reactions:</strong> initiation, propagation, termination (H₂ + Br₂ → 2HBr; combustion), often giving fractional orders.</li></ul>
+<div class="box mis"><p><strong>“The rate law proves the mechanism.”</strong> It only <em>constrains</em> it: the mechanism must be consistent with the observed law. <strong>“The slowest step is the one with the highest E<sub>a</sub>, so the overall reaction has that E<sub>a</sub>.”</strong> Roughly true for a single dominant barrier, but for pre-equilibria the measured E<sub>a</sub> is a combination of several steps’ energies.</p></div>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Module 5 · Computational chemistry · BACHY105{% endblock %}
+{% block accent %}{{ m.color }}{% endblock %}
+{% block body %}
+<header class="hero"><div style="max-width:900px;margin:0 auto">
+  <h1>Module 5 · Computational chemistry</h1>
+  <p>Instead of (or before) the lab, solve the quantum mechanics on a computer: orbitals, bonds, energies, shapes, barriers, and finally let machine learning scan a million candidate materials. {{ m.hours }} lecture hours; this version adds a full textbook layer on top of the syllabus topics.</p>
+</div></header>
+<main class="wrap">
+<div class="modnav"><a class="btn" href="{{ url_for('index') }}">← Dashboard</a>
+  <span>{% if prev_m %}<a class="btn" href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% endif %}
+  <a class="btn" href="{{ url_for('quiz') }}">Quiz</a></span></div>
+
+<article>
+<div class="card toc"><strong>In this module</strong> <span class="t-sum" style="margin:0">(items marked <span class="chip">extra</span> go beyond the one-line syllabus wording)</span>
+{% for t in m.topics %}<details class="topic"><summary><span class="chev">▸</span><a class="t-title" href="#{{ t.id }}">{{ loop.index }}. {{ t.title }}</a></summary>
+{% for sb in t.subtopics %}<a class="sub" style="display:block" href="#{{ sb.id }}">{{ loop.index }}. {{ sb.title }}{% if sb.extra %}<span class="chip">extra</span>{% endif %}</a>{% endfor %}</details>{% endfor %}
+<a href="#m5-summary">Summary tables and self-test</a></div>
+
+<p class="lead">Everything chemical comes from electrons obeying quantum mechanics, and the equation that governs them was written down in 1926. The catch is that it can be solved exactly only for hydrogen. <strong>Computational chemistry</strong> is the art of solving it <em>approximately but usefully</em> for real molecules and solids: predict a bond length before making the compound, see an orbital you cannot photograph, find a reaction barrier no experiment can isolate, or rank a million materials for a solar cell. This module builds that toolkit in order: orbitals (what electrons occupy), molecular orbitals (how bonds form), potential energy surfaces (the landscape of all structures), mechanisms (paths across the landscape), and AI screening (searching the landscape at scale).</p>
+<div class="box def"><p><strong>One-sentence summary.</strong> A computational chemist chooses nuclear positions, solves for the electrons, reads off the energy, and then moves the nuclei to explore how that energy changes; every topic below is a variation on that loop. The modules you have done supply the experiments these calculations predict: band gaps (Modules 2–4), bond energies and barriers (Module 1), orbital pictures of O₂ magnetism (Module 3).</p></div>
+
+{% include "m5/_1_qm.html" %}
+{% include "m5/_2_orbitals.html" %}
+{% include "m5/_3_surfaces.html" %}
+{% include "m5/_4_rxn.html" %}
+{% include "m5/_5_ai.html" %}
+{% include "m5/_6_practice.html" %}
+{% include "m5/_7_summary.html" %}
+
+</article>
+
+<div class="modnav"><a class="btn" href="{{ url_for('index') }}">← Dashboard</a>
+  <span>{% if prev_m %}<a class="btn" href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% endif %}
+  <a class="btn" href="{{ url_for('quiz') }}">Quiz</a></span></div>
+</main>
+<script>
+try{document.querySelectorAll('ul.check input').forEach(function(c){var k='bachy105-m5-'+c.dataset.k;c.checked=localStorage.getItem(k)==='1';c.addEventListener('change',function(){localStorage.setItem(k,c.checked?'1':'0')})})}catch(e){}
+</script>
+{% endblock %}

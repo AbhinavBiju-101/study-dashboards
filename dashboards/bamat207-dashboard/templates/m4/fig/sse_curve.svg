@@ -1,0 +1,43 @@
+<svg class="fig" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sum of squared errors as a function of the slope: a parabola with its minimum at 3.5" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="sse_curve-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="sse_curve-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="640" height="280" fill="#fbf8f1"/>
+<line x1="70.00" y1="210.00" x2="590.00" y2="210.00" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="70.00" y1="158.57" x2="590.00" y2="158.57" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="70.00" y1="107.14" x2="590.00" y2="107.14" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="70.00" y1="55.71" x2="590.00" y2="55.71" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="70.00" y1="210.00" x2="596.00" y2="210.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#sse_curve-ar)"/>
+<line x1="70.00" y1="210.00" x2="70.00" y2="24.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#sse_curve-ar)"/>
+<line x1="70.00" y1="210.00" x2="70.00" y2="214.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="70.00" y="227.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">1</text>
+<line x1="174.00" y1="210.00" x2="174.00" y2="214.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="174.00" y="227.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">2</text>
+<line x1="278.00" y1="210.00" x2="278.00" y2="214.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="278.00" y="227.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">3</text>
+<line x1="330.00" y1="210.00" x2="330.00" y2="214.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="330.00" y="227.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">3.5</text>
+<line x1="382.00" y1="210.00" x2="382.00" y2="214.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="382.00" y="227.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">4</text>
+<line x1="486.00" y1="210.00" x2="486.00" y2="214.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="486.00" y="227.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">5</text>
+<line x1="590.00" y1="210.00" x2="590.00" y2="214.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="590.00" y="227.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">6</text>
+<line x1="66.00" y1="210.00" x2="70.00" y2="210.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="63.00" y="214.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">0</text>
+<line x1="66.00" y1="158.57" x2="70.00" y2="158.57" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="63.00" y="162.57" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">200</text>
+<line x1="66.00" y1="107.14" x2="70.00" y2="107.14" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="63.00" y="111.14" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">400</text>
+<line x1="66.00" y1="55.71" x2="70.00" y2="55.71" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="63.00" y="59.71" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">600</text>
+<text x="330.00" y="244.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal" font-style="italic">trial slope b₁ (intercept re-chosen each time)</text>
+<text x="32.00" y="120.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal" font-style="italic" transform="rotate(-90 32.00 120.00)">SSE</text>
+<polyline points="70.00,48.03 72.61,50.99 75.23,53.92 77.84,56.81 80.45,59.68 83.07,62.52 85.68,65.33 88.29,68.10 90.90,70.85 93.52,73.57 96.13,76.26 98.74,78.92 101.36,81.55 103.97,84.14 106.58,86.71 109.20,89.25 111.81,91.76 114.42,94.24 117.04,96.69 119.65,99.11 122.26,101.50 124.87,103.86 127.49,106.19 130.10,108.49 132.71,110.76 135.33,113.00 137.94,115.21 140.55,117.39 143.17,119.54 145.78,121.66 148.39,123.75 151.01,125.81 153.62,127.84 156.23,129.84 158.84,131.82 161.46,133.76 164.07,135.67 166.68,137.55 169.30,139.40 171.91,141.22 174.52,143.02 177.14,144.78 179.75,146.51 182.36,148.21 184.97,149.89 187.59,151.53 190.20,153.14 192.81,154.73 195.43,156.28 198.04,157.80 200.65,159.30 203.27,160.76 205.88,162.19 208.49,163.60 211.11,164.97 213.72,166.31 216.33,167.63 218.94,168.91 221.56,170.17 224.17,171.39 226.78,172.59 229.40,173.75 232.01,174.89 234.62,175.99 237.24,177.07 239.85,178.11 242.46,179.13 245.08,180.11 247.69,181.07 250.30,182.00 252.91,182.89 255.53,183.76 258.14,184.59 260.75,185.40 263.37,186.18 265.98,186.92 268.59,187.64 271.21,188.33 273.82,188.99 276.43,189.61 279.05,190.21 281.66,190.78 284.27,191.32 286.88,191.82 289.50,192.30 292.11,192.75 294.72,193.17 297.34,193.56 299.95,193.91 302.56,194.24 305.18,194.54 307.79,194.81 310.40,195.05 313.02,195.26 315.63,195.44 318.24,195.59 320.85,195.71 323.47,195.80 326.08,195.86 328.69,195.89 331.31,195.89 333.92,195.86 336.53,195.80 339.15,195.71 341.76,195.59 344.37,195.44 346.98,195.26 349.60,195.05 352.21,194.81 354.82,194.54 357.44,194.24 360.05,193.91 362.66,193.56 365.28,193.17 367.89,192.75 370.50,192.30 373.12,191.82 375.73,191.32 378.34,190.78 380.95,190.21 383.57,189.61 386.18,188.99 388.79,188.33 391.41,187.64 394.02,186.92 396.63,186.18 399.25,185.40 401.86,184.59 404.47,183.76 407.09,182.89 409.70,182.00 412.31,181.07 414.92,180.11 417.54,179.13 420.15,178.11 422.76,177.07 425.38,175.99 427.99,174.89 430.60,173.75 433.22,172.59 435.83,171.39 438.44,170.17 441.06,168.91 443.67,167.63 446.28,166.31 448.89,164.97 451.51,163.60 454.12,162.19 456.73,160.76 459.35,159.30 461.96,157.80 464.57,156.28 467.19,154.73 469.80,153.14 472.41,151.53 475.03,149.89 477.64,148.21 480.25,146.51 482.86,144.78 485.48,143.02 488.09,141.22 490.70,139.40 493.32,137.55 495.93,135.67 498.54,133.76 501.16,131.82 503.77,129.84 506.38,127.84 508.99,125.81 511.61,123.75 514.22,121.66 516.83,119.54 519.45,117.39 522.06,115.21 524.67,113.00 527.29,110.76 529.90,108.49 532.51,106.19 535.13,103.86 537.74,101.50 540.35,99.11 542.96,96.69 545.58,94.24 548.19,91.76 550.80,89.25 553.42,86.71 556.03,84.14 558.64,81.55 561.26,78.92 563.87,76.26 566.48,73.57 569.10,70.85 571.71,68.10 574.32,65.33 576.93,62.52 579.55,59.68 582.16,56.81 584.77,53.92 587.39,50.99 590.00,48.03" fill="none" fill-opacity="1" stroke="#1f6f8b" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="330.00" cy="195.89" r="5.5" fill="#c2410c" fill-opacity="1" stroke="#c2410c" stroke-width="1.2"/>
+<text x="330.00" y="96.86" font-size="12.5" text-anchor="middle" fill="#c2410c" font-weight="bold">minimum: b₁ = 3.5, SSE = 54.9</text>
+<line x1="330.00" y1="104.57" x2="330.00" y2="187.89" stroke="#c2410c" stroke-width="1.2" stroke-opacity="1"/>
+<circle cx="174.00" cy="142.66" r="4" fill="#1f6f8b" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.2"/>
+<text x="182.00" y="138.66" font-size="11.5" text-anchor="start" fill="#1f6f8b" font-weight="normal">b₁=2: SSE 262</text>
+<circle cx="486.00" cy="142.66" r="4" fill="#1f6f8b" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.2"/>
+<text x="478.00" y="138.66" font-size="11.5" text-anchor="end" fill="#1f6f8b" font-weight="normal">b₁=5: SSE 262</text>
+<text x="320.00" y="270.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">SSE(b₁) = Syy − 2b₁Sxy + b₁²Sxx. Setting the derivative −2Sxy + 2b₁Sxx to zero gives b₁ = Sxy/Sxx = 322/92.</text>
+</svg>

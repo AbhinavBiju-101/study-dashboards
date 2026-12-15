@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Module 1 · Chemical thermodynamics and kinetics · BACHY105{% endblock %}
+{% block accent %}{{ m.color }}{% endblock %}
+{% block body %}
+<header class="hero"><div style="max-width:900px;margin:0 auto">
+  <h1>Module 1 · Chemical thermodynamics and kinetics</h1>
+  <p>Why reactions happen (thermodynamics: energy, entropy, free energy) and how fast they happen (kinetics: rate laws, collisions, catalysts). {{ m.hours }} lecture hours; this version adds a full textbook layer on top of the syllabus topics.</p>
+</div></header>
+<main class="wrap">
+<div class="modnav"><a class="btn" href="{{ url_for('index') }}">← Dashboard</a>
+  <span>{% if prev_m %}<a class="btn" href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% endif %}
+  <a class="btn" href="{{ url_for('quiz') }}">Quiz</a></span></div>
+
+<article>
+<div class="card toc"><strong>In this module</strong> <span class="t-sum" style="margin:0">(items marked <span class="chip">extra</span> go beyond the one-line syllabus wording)</span>
+{% for t in m.topics %}<details class="topic"><summary><span class="chev">▸</span><a class="t-title" href="#{{ t.id }}">{{ loop.index }}. {{ t.title }}</a></summary>
+{% for sb in t.subtopics %}<a class="sub" style="display:block" href="#{{ sb.id }}">{{ loop.index }}. {{ sb.title }}{% if sb.extra %}<span class="chip">extra</span>{% endif %}</a>{% endfor %}</details>{% endfor %}
+<a href="#m1-summary">Summary tables and self-test</a></div>
+
+<p class="lead">Two questions run through everything here. <strong>Can it happen?</strong> (thermodynamics: does the reaction lower the free energy, and by how much?) and <strong>how fast will it happen?</strong> (kinetics: how big is the barrier in the way?). A reaction can be thermodynamically downhill and still take a million years (diamond turning to graphite), which is why chemists need both halves. Module 2 used both without saying so: ΔG = −nFE decides whether a cell can run, and the slow oxygen-reduction step is why fuel cells need platinum.</p>
+<div class="box def"><p><strong>Two words to fix first.</strong> <em>Thermodynamics</em> tells you the <em>direction</em> and the <em>limit</em> of change (where equilibrium lies). It says nothing about speed. <em>Kinetics</em> tells you the <em>speed</em> and the <em>path</em>. Never use one to answer the other’s question.</p></div>
+
+{% include "m1/_1_first.html" %}
+{% include "m1/_2_second.html" %}
+{% include "m1/_3_gibbs.html" %}
+{% include "m1/_4_rates.html" %}
+{% include "m1/_5_theory.html" %}
+{% include "m1/_6_practice.html" %}
+{% include "m1/_7_summary.html" %}
+</article>
+
+<div class="modnav"><a class="btn" href="{{ url_for('index') }}">← Dashboard</a>
+  <span>{% if prev_m %}<a class="btn" href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% endif %}
+  <a class="btn" href="{{ url_for('quiz') }}">Quiz</a></span></div>
+</main>
+<script>
+try{document.querySelectorAll('ul.check input').forEach(function(c){var k='bachy105-m1-'+c.dataset.k;c.checked=localStorage.getItem(k)==='1';c.addEventListener('change',function(){localStorage.setItem(k,c.checked?'1':'0')})})}catch(e){}
+</script>
+{% endblock %}

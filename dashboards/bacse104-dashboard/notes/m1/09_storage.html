@@ -1,0 +1,108 @@
+<h2 id="m1-storage">9. Storage classes, scope, visibility &amp; lifetime</h2>
+<p class="lead">Every variable has answers to four questions: where does it live in memory, what is its first value, which lines of code may use its name, and how long does it exist? Storage classes are how you choose those answers.</p>
+
+<h3 id="m1-storage-scope">9.1 Scope, visibility and lifetime</h3>
+<div class="box def">
+<ul>
+<li><b>Scope</b>: the region of the source text where a name is declared and may be used. <b>Block scope</b> (inside <c>{ }</c>, including function bodies and parameters), <b>file scope</b> (outside every function; from the declaration to the end of the file), plus <b>function scope</b> (only for <c>goto</c> labels) and <b>prototype scope</b> (parameter names in a prototype).</li>
+<li><b>Visibility</b>: whether a name <i>currently refers to</i> that variable at a given line. An inner declaration can <b>hide</b> (shadow) an outer one of the same name.</li>
+<li><b>Lifetime</b> (extent): the period during which the variable's memory exists.</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:scope_nesting--><figcaption><b>What to notice:</b> three different variables are all called <c>x</c>. A name refers to the nearest enclosing declaration, so the inner block sees 3, <c>main</c> after the block sees 2, and <c>f</c> (outside <c>main</c>) sees the global 1.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int x = 1;                               /* file scope (global) */
+void f(void) { printf("f sees x = %d\n", x); }
+
+int main(void) {
+    int x = 2;                           /* hides the global x inside main */
+    {
+        int x = 3;                       /* hides main's x inside this block */
+        printf("inner block: x = %d\n", x);
+    }
+    printf("main: x = %d\n", x);         /* inner x is gone */
+    f();
+    return 0;
+}
+</pre>
+<pre class="out">
+inner block: x = 3
+main: x = 2
+f sees x = 1
+</pre>
+<p><b>Check:</b> <c>f</c> was written outside <c>main</c>, so main's local <c>x</c> is not in its scope; the only <c>x</c> it can see is the global.</p>
+</div>
+<h4>Alive is not the same as visible</h4>
+<figure class="fig"><!--svg:lifetime_timeline--><figcaption><b>What to notice:</b> the static local <c>s</c> exists for the entire run but can be named only inside <c>f</c>. The auto local <c>a</c> is created at each call and destroyed at return, so it forgets its value between calls. <c>main</c>'s own variable stays alive while <c>f</c> runs but is not visible there.</figcaption></figure>
+<div class="box mis">
+<p><b>"If I cannot use the name, the variable is gone."</b> Not so. A hidden or out-of-scope variable may still be alive (a static local between calls; main's local while <c>f</c> runs). Scope and visibility are about <i>names</i> and source text; lifetime is about <i>memory</i> and run time.</p>
+<p><b>"Global variables make sharing data easy, so use them."</b> Any function can change a global, so bugs are hard to trace. Prefer parameters and return values (Topic 8).</p>
+</div>
+<p class="fwd">Next: the storage-class keywords let you choose lifetime and scope explicitly.</p>
+
+<h3 id="m1-storage-classes">9.2 Storage classes: auto, register, static, extern</h3>
+<div class="box def">
+<p>A <b>storage class</b> specifier tells the compiler where to keep a variable, what its default initial value is, and what its scope and lifetime are.</p>
+</div>
+<div class="tw"><table>
+<tr><th>Class</th><th>Stored in</th><th>Default initial value</th><th>Scope</th><th>Lifetime</th></tr>
+<tr><td><c>auto</c> (default for locals)</td><td>stack</td><td>garbage</td><td>block</td><td>until the block ends</td></tr>
+<tr><td><c>register</c></td><td>CPU register if available (a hint), else stack</td><td>garbage</td><td>block</td><td>until the block ends</td></tr>
+<tr><td><c>static</c> local</td><td>data / BSS area</td><td><b>0</b></td><td>block</td><td><b>whole program</b> (value remembered)</td></tr>
+<tr><td>global (no keyword)</td><td>data / BSS area</td><td><b>0</b></td><td>file, and other files via <c>extern</c></td><td>whole program</td></tr>
+<tr><td><c>static</c> global / function</td><td>data / BSS area</td><td><b>0</b></td><td>this file <b>only</b></td><td>whole program</td></tr>
+<tr><td><c>extern</c></td><td>(declares; no new storage)</td><td>n/a</td><td>refers to a global defined elsewhere</td><td>whole program</td></tr>
+</table></div>
+<figure class="fig"><!--svg:memory_map--><figcaption><b>What to notice:</b> automatic variables sit on the <b>stack</b>, which grows and shrinks with function calls. Globals and statics live in the <b>data/BSS</b> area for the whole run, which is why they are zero-initialised and persistent.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+void counter(void) {
+    int a = 0;                 /* auto: re-created and re-set on every call */
+    static int s = 0;          /* static: created once, keeps its value */
+    a++; s++;
+    printf("auto a = %d, static s = %d\n", a, s);
+}
+int g;                         /* global: starts as 0 */
+
+int main(void) {
+    for (int i = 0; i < 3; i++) counter();
+    printf("g = %d\n", g);
+    extern int later;          /* declared here, defined below */
+    printf("later = %d\n", later);
+    register int r = 5;
+    printf("r = %d\n", r);
+    return 0;
+}
+int later = 99;
+</pre>
+<pre class="out">
+auto a = 1, static s = 1
+auto a = 1, static s = 2
+auto a = 1, static s = 3
+g = 0
+later = 99
+r = 5
+</pre>
+<p><b>Check:</b> <c>a</c> is rebuilt as 0 on each call, so it always prints 1. <c>s</c>'s initialiser <c>= 0</c> runs <b>once</b>, before the program starts; afterwards <c>s++</c> accumulates 1, 2, 3. The uninitialised global <c>g</c> is 0 automatically.</p>
+</div>
+<h4>extern across files</h4>
+<p>Splitting a program over files is where <c>extern</c> matters: one file <i>defines</i> the variable (allocates storage) and others <i>declare</i> it.</p>
+<pre class="code cx">
+/* file1.c */                      /* file2.c */
+int count = 0;                     extern int count;     /* declaration only */
+void bump(void);                   void bump(void) { count++; }
+int main(void) { bump(); return count; }
+</pre>
+<pre class="code sh">
+gcc file1.c file2.c -o prog        # compile both and link them together
+</pre>
+<p>Writing <c>static int count;</c> in <c>file1.c</c> instead would make <c>count</c> private to that file, and the <c>extern</c> in <c>file2.c</c> would fail to link. This is C's way of hiding internals ("information hiding").</p>
+<div class="box mis">
+<p><b>"A static local is reset every time the function runs."</b> It is initialised <i>once</i>; later calls skip the initialiser and see the previous value.</p>
+<p><b>"<c>register</c> forces the variable into a CPU register."</b> It is only a request, and modern compilers decide for themselves. One rule does follow: you cannot take the address (<c>&amp;r</c>) of a register variable.</p>
+<p><b>"<c>extern int x;</c> creates <c>x</c>."</b> It only <i>declares</i> that an <c>x</c> exists somewhere. If no file defines it, the linker reports an undefined reference.</p>
+</div>
+<p class="fwd">That completes Module 1. The checklist below pulls it together; Module 2 builds on it with pointers, structures and files.</p>

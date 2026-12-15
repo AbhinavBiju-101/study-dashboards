@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Module 5 - ANOVA and Design of Experiments - {{ course.code }}{% endblock %}
+{% block body %}
+{% macro mnav() %}
+<div class="modnav">
+  <span>{% if prev_n %}<a class="btn ghost" href="{{ url_for('module', n=prev_n) }}">&larr; Module {{ prev_n }}</a>{% else %}<a class="btn ghost" href="{{ url_for('index') }}">&larr; Dashboard</a>{% endif %}</span>
+  <span><a class="btn ghost" href="{{ url_for('index') }}">Dashboard</a>{% if has_quiz %} <a class="btn ghost" href="{{ url_for('quiz_setup', module=m.n) }}">Quiz</a>{% endif %}</span>
+  <span>{% if next_n %}<a class="btn ghost" href="{{ url_for('module', n=next_n) }}">Module {{ next_n }} &rarr;</a>{% else %}<span class="stat">Module 6: not built yet</span>{% endif %}</span>
+</div>
+{% endmacro %}
+<header class="hero" style="background:linear-gradient(120deg,#4a2a0e,{{ m.color }} 60%,#e0a064)"><div class="in">
+  <h1>Module {{ m.n }} &middot; {{ m.title }}</h1>
+  <p>{{ m.hours }} lecture hours &middot; {{ course.code }} {{ course.title }}. Notes written from the syllabus topics (no lecture notes were supplied). Built on Module 2 (the \(F\) and \(t\) distributions), Module 3 (tests, confidence intervals, p-values) and Module 4 (regression ideas: sums of squares, residuals, degrees of freedom). All data in the examples are made up for teaching.</p>
+  <div class="chips"><span class="chip">Intuition &rarr; definition &rarr; why &rarr; worked example &rarr; misconception</span><span class="chip">All numbers checked by code</span></div>
+</div></header>
+<div class="wrap notes">
+  {{ mnav() }}
+  <div class="howto"><b>Legend.</b> Grey boxes are <b>definitions</b>; blue boxes explain <b>why</b> a result is true; green boxes are <b>worked examples</b> (each carries an independent check or a comparison); orange boxes name a <b>misconception</b>. A tag "extra" marks material not named in the syllabus but needed to follow what is. Every number in the worked examples was recomputed with code, and the simulations quoted are real runs.</div>
+  <nav class="toc" aria-label="Contents">
+    {% for t in m.topics %}<a class="l2" href="#{{ t.id }}">{{ loop.index }}. {{ t.title }}</a>
+      {% for s in t.subtopics %}<a class="l3" href="#{{ s.id }}">{{ loop.index0 + 1 }}. {{ s.title.split(' (extra')[0] }}</a>{% endfor %}{% endfor %}
+    <a class="l2" href="#m5-selftest">Self-test checklist</a>
+  </nav>
+  {% include 'm5/s1_oneway.html' %}
+  {% include 'm5/s2_twoway.html' %}
+  {% include 'm5/s3_latin.html' %}
+  {% include 'm5/s4_selftest.html' %}
+  {{ mnav() }}
+</div>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m1-self') %}
+
+{% call mac.sub('m1-self-pattern') %}
+<p>Your first self-introduction needs exactly one sentence pattern. Every line you say (name, nationality, job, age) is the same frame with a different word dropped in.</p>
+{% call mac.box('def') %}
+<p><b>A は B です</b> — “A is B.”</p>
+<ul>
+<li><b>は</b> (read <i>wa</i>) is the <b>topic marker</b>: “as for A…”.</li>
+<li><b>です</b> is the polite “is / am / are” and comes last. It is whispered: “dess”.</li>
+<li><b>か</b> after です turns it into a question. <b>じゃ ありません</b> makes it negative. <b>も</b> replaces は to mean “also”. <b>の</b> links two nouns (わたしの なまえ, “my name”).</li>
+</ul>
+{% endcall %}
+{% call mac.fig('The frame, with the four small words that change its meaning.') %}
+<svg viewBox="0 0 720 270" role="img" aria-label="The A wa B desu pattern and its variants">
+  <g class="jpt" text-anchor="middle">
+    <rect x="40" y="20" width="150" height="70" rx="10" fill="#e8eefb" stroke="#4a6fc4"/><text x="115" y="62" font-size="26">わたし</text><text x="115" y="82" font-size="11" fill="#6b645a" class="">A: topic (I)</text>
+    <rect x="205" y="20" width="70" height="70" rx="10" fill="#fff3d9" stroke="#c28a10"/><text x="240" y="64" font-size="30">は</text><text x="240" y="82" font-size="11" fill="#6b645a">read “wa”</text>
+    <rect x="290" y="20" width="190" height="70" rx="10" fill="#e7f4ea" stroke="#3f8f55"/><text x="385" y="62" font-size="26">がくせい</text><text x="385" y="82" font-size="11" fill="#6b645a">B: noun (student)</text>
+    <rect x="495" y="20" width="110" height="70" rx="10" fill="#fbe8e5" stroke="#c0392b"/><text x="550" y="64" font-size="30">です</text><text x="550" y="82" font-size="11" fill="#6b645a">is / am</text>
+    <text x="640" y="64" font-size="30">。</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#2a2622">
+    
+    <rect x="30" y="128" width="200" height="62" rx="8" fill="#fff" stroke="#c0392b"/><text x="130" y="150" font-weight="700" fill="#8c2b1e">question</text><text class="jpt" x="130" y="172" font-size="17">がくせいですか。</text>
+    <rect x="250" y="128" width="210" height="62" rx="8" fill="#fff" stroke="#c0392b"/><text x="355" y="150" font-weight="700" fill="#8c2b1e">negative</text><text class="jpt" x="355" y="172" font-size="17">がくせい じゃ ありません。</text>
+    <rect x="480" y="128" width="210" height="62" rx="8" fill="#fff" stroke="#c28a10"/><text x="585" y="150" font-weight="700" fill="#8a5f00">“also”  (は → も)</text><text class="jpt" x="585" y="172" font-size="17">わたしも がくせいです。</text>
+    <rect x="30" y="204" width="660" height="52" rx="8" fill="#fffdf8" stroke="#e3dac8"/>
+    <text x="360" y="226" fill="#2a2622">Same frame every time: swap the B word and add か, じゃ ありません or も as needed.</text>
+    <text x="360" y="244" fill="#6b645a">The ending です never moves; it stays the last thing you say.</text>
+  </g>
+</svg>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Type</th><th>Japanese</th><th>Romaji</th><th>Meaning</th></tr>
+{% for p in content.pattern %}<tr><td>{{ p.label }}</td><td class="k"><span class="say" data-say="{{ p.kana }}">{{ p.kana }}</span></td><td>{{ p.romaji }}</td><td>{{ p.en }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Turn “Meera is Indian” into a question and a negative.</b></p>
+<ol>
+<li>Statement: <span class="jp">ミーラさんは インドじんです。</span></li>
+<li>Question: add か (no change of order): <span class="jp">ミーラさんは インドじんですか。</span></li>
+<li>Negative: replace です with じゃ ありません: <span class="jp">ミーラさんは インドじん じゃ ありません。</span></li>
+</ol>
+<p>Check: the order never changes; only the ending does. Question and negative are not formed by moving words.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“The question needs a question mark.”</b> The か does that job; a question mark is optional in writing. Do <i>not</i> use か in the answer.</p>
+<p><b>“は is ha here.”</b> As the topic marker it is <i>wa</i>. And watch the written form: わたしわ is wrong.</p>
+{% endcall %}
+<p class="next">Next: the words you drop into B (8.2).</p>
+{% endcall %}
+
+{% call mac.sub('m1-self-parts') %}
+<p>An introduction is a short checklist: greeting, name, where you are from, what you do, age, closing. Each item below is one slot.</p>
+{% call mac.fig('The six moves of a first introduction, in the usual order.') %}
+<svg viewBox="0 0 730 190" role="img" aria-label="Order of a self introduction">
+  <defs><marker id="sf" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#2b3a67"/></marker></defs>
+  <g class="jpt" text-anchor="middle">
+    <rect x="10" y="30" width="98" height="86" rx="10" fill="#fff3d9" stroke="#c28a10"/><text x="59" y="56" font-size="12" fill="#6b645a">1 greet + bow</text><text x="59" y="92" font-size="12">はじめまして</text>
+    <rect x="132" y="30" width="98" height="86" rx="10" fill="#e8eefb" stroke="#4a6fc4"/><text x="181" y="56" font-size="12" fill="#6b645a">2 name</text><text x="181" y="92" font-size="12">わたしは</text><text x="181" y="108" font-size="12">○○です</text>
+    <rect x="254" y="30" width="98" height="86" rx="10" fill="#e7f4ea" stroke="#3f8f55"/><text x="303" y="56" font-size="12" fill="#6b645a">3 country</text><text x="303" y="92" font-size="12">○○じんです</text>
+    <rect x="376" y="30" width="98" height="86" rx="10" fill="#e7f4ea" stroke="#3f8f55"/><text x="425" y="56" font-size="12" fill="#6b645a">4 status</text><text x="425" y="92" font-size="12">○○です</text>
+    <rect x="498" y="30" width="98" height="86" rx="10" fill="#e8eefb" stroke="#4a6fc4"/><text x="547" y="56" font-size="12" fill="#6b645a">5 age</text><text x="547" y="92" font-size="12">○○さいです</text>
+    <rect x="620" y="30" width="100" height="86" rx="10" fill="#fff3d9" stroke="#c28a10"/><text x="670" y="56" font-size="12" fill="#6b645a">6 close + bow</text><text x="670" y="86" font-size="11">どうぞ よろしく</text><text x="670" y="102" font-size="11">おねがいします</text>
+  </g>
+  <g stroke="#2b3a67" stroke-width="2" fill="none"><path d="M110 73 H129" marker-end="url(#sf)"/><path d="M232 73 H251" marker-end="url(#sf)"/><path d="M354 73 H373" marker-end="url(#sf)"/><path d="M476 73 H495" marker-end="url(#sf)"/><path d="M598 73 H617" marker-end="url(#sf)"/></g>
+  <text x="365" y="150" text-anchor="middle" font-size="13" fill="#2a2622">Bow lightly at 1 and again at 6 (see 9.1). Items 3–5 can be skipped or reordered if they are not needed.</text>
+  <text x="365" y="172" text-anchor="middle" font-size="12" fill="#6b645a">Short, steady and slow beats a long speech: the audience wants to catch your name.</text>
+</svg>
+{% endcall %}
+<h4>Country and nationality</h4>
+<p>Nationality = country + <b>じん</b> (人, “person”): インド + じん → インドじん.</p>
+<div class="tw"><table>
+<tr><th>Country</th><th>Romaji</th><th>Nationality</th><th>Romaji</th><th>English</th></tr>
+{% for c in content.countries %}<tr><td class="k"><span class="say" data-say="{{ c.c }}">{{ c.c }}</span></td><td>{{ c.c_r }}</td><td class="k"><span class="say" data-say="{{ c.n }}">{{ c.n }}</span></td><td>{{ c.n_r }}</td><td>{{ c.en }}</td></tr>{% endfor %}
+</table></div>
+<p>A set phrase you can also use: <span class="jp say" data-say="インドから きました">インドから きました。</span> <i>Indo kara kimashita.</i> “I came from India.” (<span class="tag extra">extra</span> it is a past-tense verb, learned later as a whole phrase.)</p>
+<h4>Status</h4>
+<div class="tw"><table>
+<tr><th>Word</th><th>Romaji</th><th>Meaning</th></tr>
+{% for s in content.status %}<tr><td class="k"><span class="say" data-say="{{ s.k }}">{{ s.k }}</span></td><td>{{ s.romaji }}</td><td>{{ s.en }}</td></tr>{% endfor %}
+</table></div>
+<h4>Your name in katakana</h4>
+<ol>
+<li>Write your name as it sounds, in beats (Meera → mi · i · ra).</li>
+<li>Use ー for long vowels (ミーラ).</li>
+<li>Add a vowel after every stand-alone consonant: Smith → su-mi-su → スミス.</li>
+</ol>
+{% call mac.box('ex') %}
+<p><b>Fill the slots for “Meera, Indian, university student, 19”.</b></p>
+<ol>
+<li>Greeting: はじめまして。</li>
+<li>Name: わたしは ミーラです。</li>
+<li>Country: インドじんです。</li>
+<li>Status: だいがくせいです。</li>
+<li>Age: じゅうきゅうさいです。</li>
+<li>Closing: どうぞ よろしく おねがいします。</li>
+</ol>
+<p>Check: every line is one of the frames from 8.1; the age follows the rule in 7.4 (19 has no sound change).</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I add さん to my own name to be polite.”</b> Never. さん is for other people. For yourself, say the bare name: ミーラです.</p>
+<p><b>“I must say the family name first like in Japan.”</b> Japanese order is family name first (たなか はなこ), but you may introduce yourself in the order of your own name; just say it clearly.</p>
+{% endcall %}
+<p class="next">Next: a full model and a role-play (8.3).</p>
+{% endcall %}
+
+{% call mac.sub('m1-self-dialogue') %}
+<p>You now have everything needed to meet someone. First read a model, then fill the template with your own details, then practise with a partner.</p>
+<h4>Model introduction</h4>
+<div class="tw"><table>
+<tr><th>#</th><th>Japanese</th><th>Romaji</th><th>Meaning</th></tr>
+{% for l in content.model_intro %}<tr><td>{{ loop.index }}</td><td class="k"><span class="say" data-say="{{ l.kana }}">{{ l.kana }}</span></td><td>{{ l.romaji }}</td><td>{{ l.en }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('try', 'Fill-in template (write your own)') %}
+<p class="jp" style="font-size:1.1rem;line-height:2">
+はじめまして。<br>
+わたしは ＿＿＿＿＿＿ です。<br>
+＿＿＿＿＿＿ じんです。<br>
+＿＿＿＿＿＿ です。　<span class="ro">(だいがくせい / がくせい / …)</span><br>
+＿＿＿＿＿＿ さいです。<br>
+どうぞ よろしく おねがいします。
+</p>
+<p>Write your version in the kana of your coursebook; check each blank against the tables in 8.2 and the age rules in 7.4.</p>
+{% endcall %}
+<h4>Two-person dialogue</h4>
+<div class="tw"><table>
+<tr><th></th><th>Japanese</th><th>Romaji</th><th>Meaning</th></tr>
+{% for l in content.dialogue %}<tr><td><b>{{ l.who }}</b></td><td class="k"><span class="say" data-say="{{ l.kana }}">{{ l.kana }}</span></td><td>{{ l.romaji }}</td><td>{{ l.en }}</td></tr>{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Adapt the dialogue to you and your partner.</b></p>
+<ol>
+<li>Replace ミーラ, インド and だいがくせい with your own name, country and status.</li>
+<li>Partner replaces たなか, にほん and せんせい.</li>
+<li>Ask: <i>〜さんは ＿＿＿ですか。</i> The partner answers <i>はい、＿＿＿です</i> or <i>いいえ、＿＿＿ じゃ ありません。</i></li>
+</ol>
+<p>Check: after four exchanges both of you can name the other’s country and status.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“I should make the introduction longer to impress.”</b> A short, clearly said introduction with correct bowing is better. Extra details (hobbies, major) come later in the course.</p>
+{% endcall %}
+<p class="next">Next: manners; the physical half of every introduction (topic 9).</p>
+{% endcall %}
+
+{% endcall %}

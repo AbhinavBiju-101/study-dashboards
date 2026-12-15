@@ -1,4 +1,5 @@
 <div class="box def"><span class="label">DEFINITION</span><b>BCD (8421)</b>: each decimal digit is written as its own 4-bit binary number (0000–1001); codes 1010–1111 are invalid. <b>Excess-3</b>: the BCD code plus 3 (0011).</div>
+<figure>{% include 'figs/bcd_d.svg' %}<figcaption><b>Notice:</b> each decimal digit gets its own 4-bit group; when a 4-bit sum exceeds 9 (1001), adding 0110 skips the six unused codes and produces the decimal carry.</figcaption></figure>
 <div class="box ex"><span class="label">WORKED EXAMPLE — BCD ADDITION</span>27 + 35. BCD: 0010 0111 + 0011 0101. Low digit: 0111+0101 = 1100 (12 &gt; 9, invalid) → add 0110 → 1 0010: digit 2, carry 1. High digit: 0010+0011+1 = 0110 = 6. Result 0110 0010 = <code>62</code> ✓.</div>
 <div class="box why"><span class="label">WHY ADD 6</span>A 4-bit sum skips six codes (1010–1111) that BCD never uses; adding 6 jumps over them and produces the decimal carry.</div>
 <div class="box mis"><span class="label">MISCONCEPTION</span>"BCD of 27 is 11011." That is plain binary; BCD is 0010 0111 and wastes some codes in exchange for easy decimal display.</div>

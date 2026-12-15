@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Module 4 · Spectroscopic and diffraction techniques · BACHY105{% endblock %}
+{% block accent %}{{ m.color }}{% endblock %}
+{% block body %}
+<header class="hero"><div style="max-width:900px;margin:0 auto">
+  <h1>Module 4 · Spectroscopic and diffraction techniques</h1>
+  <p>Two ways to look at matter you cannot see: shine light and watch what is absorbed (UV–Visible), or shine X-rays and watch how they scatter from the crystal (XRD). {{ m.hours }} lecture hours; this version adds a full textbook layer on top of the syllabus topics.</p>
+</div></header>
+<main class="wrap">
+<div class="modnav"><a class="btn" href="{{ url_for('index') }}">← Dashboard</a>
+  <span>{% if prev_m %}<a class="btn" href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% endif %}
+  <a class="btn" href="{{ url_for('quiz') }}">Quiz</a></span></div>
+
+<article>
+<div class="card toc"><strong>In this module</strong> <span class="t-sum" style="margin:0">(items marked <span class="chip">extra</span> go beyond the one-line syllabus wording)</span>
+{% for t in m.topics %}<details class="topic"><summary><span class="chev">▸</span><a class="t-title" href="#{{ t.id }}">{{ loop.index }}. {{ t.title }}</a></summary>
+{% for sb in t.subtopics %}<a class="sub" style="display:block" href="#{{ sb.id }}">{{ loop.index }}. {{ sb.title }}{% if sb.extra %}<span class="chip">extra</span>{% endif %}</a>{% endfor %}</details>{% endfor %}
+<a href="#m4-summary">Summary tables and self-test</a></div>
+
+<p class="lead">Chemistry is about what atoms and molecules <em>are</em> and <em>do</em>, and you can’t see either. So we probe. <strong>Spectroscopy</strong> asks <em>“which energies does this sample absorb?”</em> and so reveals its electrons, bonds and concentration. <strong>Diffraction</strong> asks <em>“in which directions do waves scatter?”</em> and so reveals how atoms are arranged in space. Throughout the course you have already met the results: band gaps of Si, TiO₂ and quantum dots (Modules 2 and 3), the plasmon colour of gold, the crystallite size of a nanoparticle (Module 3, 4.6). This module shows how those numbers are measured.</p>
+<div class="box def"><p><strong>The unifying rule.</strong> A probe must have a wavelength or energy <em>matched to the thing probed</em>: visible/UV photons (1.5–6 eV) match the energy gaps between electron levels; X-rays (wavelength ≈ 0.1 nm) match the spacing between atoms in a crystal. Use the wrong probe and the sample is invisible to it.</p></div>
+
+{% include "m4/_1_basics.html" %}
+{% include "m4/_2_uv.html" %}
+{% include "m4/_3_xrd.html" %}
+{% include "m4/_4_practice.html" %}
+{% include "m4/_5_summary.html" %}
+
+</article>
+
+<div class="modnav"><a class="btn" href="{{ url_for('index') }}">← Dashboard</a>
+  <span>{% if prev_m %}<a class="btn" href="{{ url_for('module', n=prev_m.n) }}">← Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} →</a>{% endif %}
+  <a class="btn" href="{{ url_for('quiz') }}">Quiz</a></span></div>
+</main>
+<script>
+try{document.querySelectorAll('ul.check input').forEach(function(c){var k='bachy105-m4-'+c.dataset.k;c.checked=localStorage.getItem(k)==='1';c.addEventListener('change',function(){localStorage.setItem(k,c.checked?'1':'0')})})}catch(e){}
+</script>
+{% endblock %}

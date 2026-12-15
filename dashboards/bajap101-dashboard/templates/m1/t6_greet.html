@@ -1,0 +1,131 @@
+{% import '_macros.html' as mac with context %}
+{% call mac.topic('m1-greet') %}
+
+{% call mac.sub('m1-greet-daily') %}
+<p>Greetings are the one part of Japanese you will use within the first minute of any encounter, and they are fixed phrases: you do not build them, you pick the right one for the time and the person.</p>
+{% call mac.box('def') %}
+<p><b>Aisatsu (挨拶):</b> set greeting phrases. Several of them depend on the <b>time of day</b>. Japanese has separate words for “good morning”, “hello” (daytime) and “good evening”; there is no single “hi”.</p>
+{% endcall %}
+{% call mac.fig('Which greeting fits which part of the day (the boundaries are approximate and flexible).') %}
+<svg viewBox="0 0 720 270" role="img" aria-label="Greetings across the day">
+  <path d="M40 200 Q360 -60 680 200" stroke="#bdb6a6" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+  <line x1="20" y1="200" x2="700" y2="200" stroke="#bdb6a6" stroke-width="2"/>
+  <circle cx="110" cy="146" r="22" fill="#f6c453" stroke="#c28a10"/><text x="110" y="151" text-anchor="middle" font-size="13">AM</text>
+  <circle cx="360" cy="56" r="26" fill="#f6c453" stroke="#c28a10"/><text x="360" y="61" text-anchor="middle" font-size="13">noon</text>
+  <circle cx="610" cy="146" r="22" fill="#9aa5d6" stroke="#2b3a67"/><text x="610" y="151" text-anchor="middle" font-size="13">dusk</text>
+  <g class="jpt" text-anchor="middle">
+    <rect x="30" y="212" width="190" height="48" rx="8" fill="#fff3d9" stroke="#c28a10"/><text x="125" y="233" font-size="16">おはようございます</text><text x="125" y="250" font-size="11" fill="#6b645a">morning · ohayō gozaimasu</text>
+    <rect x="265" y="212" width="190" height="48" rx="8" fill="#e7f4ea" stroke="#3f8f55"/><text x="360" y="233" font-size="18">こんにちは</text><text x="360" y="250" font-size="11" fill="#6b645a">daytime · konnichiwa</text>
+    <rect x="500" y="212" width="190" height="48" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="595" y="233" font-size="18">こんばんは</text><text x="595" y="250" font-size="11" fill="#6b645a">evening · konbanwa</text>
+  </g>
+  <text x="360" y="22" text-anchor="middle" font-size="12" fill="#6b645a">late night: おやすみなさい (oyasuminasai) when going to bed</text>
+</svg>
+{% endcall %}
+{{ mac.phrases(content.greet_daily) }}
+{% call mac.box('ex') %}
+<p><b>Greet three people in the right order.</b> It is 8:30 a.m.; you meet your teacher; at 2 p.m. you meet a classmate; at 7 p.m. you phone a friend.</p>
+<ol>
+<li>8:30 a.m. to the teacher (polite): <span class="jp say" data-say="せんせい、おはようございます">せんせい、おはようございます。</span></li>
+<li>2 p.m.: <span class="jp say" data-say="こんにちは">こんにちは。</span></li>
+<li>7 p.m.: <span class="jp say" data-say="こんばんは">こんばんは。</span></li>
+</ol>
+<p>Check: the full おはようございます goes to a teacher; plain おはよう is for friends.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“こんにちは is ‘hi’, so I can say it any time.”</b> It literally belongs to the daytime. Use おはよう(ございます) in the morning and こんばんは from the evening. The written は in こんにちは and こんばんは is read <i>wa</i>.</p>
+<p><b>“さようなら is the normal way to say goodbye.”</b> It is rather final (end of class, a long separation). In daily life people say じゃあ、また / また あした.</p>
+{% endcall %}
+<p class="next">Next: phrases for the home and the table (6.2).</p>
+{% endcall %}
+
+{% call mac.sub('m1-greet-home') %}
+<p>Japanese has phrases for <i>leaving</i> and <i>returning</i> that work as a pair, and for <i>starting</i> and <i>finishing</i> a meal. Skipping them is noticed, and saying them is an easy way to sound natural.</p>
+{% call mac.box('def') %}
+<p>These are <b>paired exchanges</b>: the person who leaves speaks first and the person who stays replies. Their meanings are not translated word by word in English; learn them as units.</p>
+{% endcall %}
+{% call mac.fig('Two pairs of phrases around the same door. The speaker is shown with the arrow.') %}
+<svg viewBox="0 0 720 260" role="img" aria-label="Leaving and returning exchange">
+  <rect x="270" y="50" width="180" height="150" rx="6" fill="#fff" stroke="#6b645a" stroke-width="3"/>
+  <polygon points="250,50 360,5 470,50" fill="#fbe8e5" stroke="#c0392b" stroke-width="3"/>
+  <rect x="335" y="130" width="50" height="70" fill="#e3dac8" stroke="#6b645a"/>
+  <text x="360" y="105" text-anchor="middle" font-size="14" fill="#6b645a">home</text>
+  <g class="jpt" text-anchor="middle">
+    <text x="130" y="60" font-size="15" fill="#2a2622">Leaving</text>
+    <rect x="30" y="72" width="200" height="50" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="130" y="94" font-size="17">いってきます</text><text x="130" y="112" font-size="11" fill="#6b645a">leaver · ittekimasu</text>
+    <rect x="30" y="140" width="200" height="50" rx="8" fill="#e7f4ea" stroke="#3f8f55"/><text x="130" y="162" font-size="17">いってらっしゃい</text><text x="130" y="180" font-size="11" fill="#6b645a">stayer · itterasshai</text>
+    <text x="590" y="60" font-size="15" fill="#2a2622">Returning</text>
+    <rect x="490" y="72" width="200" height="50" rx="8" fill="#e8eefb" stroke="#4a6fc4"/><text x="590" y="94" font-size="17">ただいま</text><text x="590" y="112" font-size="11" fill="#6b645a">returner · tadaima</text>
+    <rect x="490" y="140" width="200" height="50" rx="8" fill="#e7f4ea" stroke="#3f8f55"/><text x="590" y="162" font-size="17">おかえりなさい</text><text x="590" y="180" font-size="11" fill="#6b645a">stayer · okaerinasai</text>
+  </g>
+  <g stroke="#2b3a67" stroke-width="2" fill="none"><path d="M232 97 H268"/><path d="M268 165 H232"/><path d="M488 97 H452"/><path d="M452 165 H488"/></g>
+  <text x="360" y="240" text-anchor="middle" font-size="13" fill="#2a2622">Say both pairs to family, housemates and colleagues in the same office.</text>
+</svg>
+{% endcall %}
+{{ mac.phrases(content.greet_home) }}
+{% call mac.box('ex') %}
+<p><b>Role-play a day at home.</b></p>
+<ol>
+<li>You leave for class: <span class="jp">いってきます。</span> — Host: <span class="jp">いってらっしゃい。</span></li>
+<li>You return: <span class="jp">ただいま。</span> — Host: <span class="jp">おかえりなさい。</span></li>
+<li>Dinner is served: say <span class="jp">いただきます。</span> before the first bite, and <span class="jp">ごちそうさまでした。</span> when finished.</li>
+</ol>
+<p>Check: each phrase has a partner; if the other person says nothing, ask who should answer.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“いただきます means ‘Let’s eat’ or is a prayer.”</b> It is not religious. It is a way of thanking the people who prepared the food and, more broadly, the food itself. ごちそうさまでした thanks the cook or host once the meal is over.</p>
+{% endcall %}
+<p class="next">Next: meeting people, thanking and apologising (6.3).</p>
+{% endcall %}
+
+{% call mac.sub('m1-greet-meeting') %}
+<p>This group carries a conversation: starting it (はじめまして), keeping it kind (thanks, sorry, please) and answering (はい / いいえ). Master these ten phrases and you can be polite in most first-day situations.</p>
+{% call mac.box('def') %}
+<p><b>すみません</b> has three jobs: <i>“excuse me”</i> to get attention, <i>“sorry”</i> for a small apology, and <i>“thank you for going to the trouble”</i> when someone does something for you. <b>ごめんなさい</b> is only an apology. <b>ありがとうございます</b> is plain thanks.</p>
+{% endcall %}
+{{ mac.phrases(content.greet_meet) }}
+{% call mac.box('ex') %}
+<p><b>Order and thank, step by step.</b> You are at a café and the staff member brings your coffee.</p>
+<ol>
+<li>To call the staff: <span class="jp">すみません。</span></li>
+<li>To order: <span class="jp">コーヒー、おねがいします。</span> (<i>Kōhī, onegaishimasu</i>: “Coffee, please.”)</li>
+<li>When it arrives: <span class="jp">ありがとうございます。</span></li>
+<li>They reply: <span class="jp">どうぞ。</span> (“Here you are.”) You answer <span class="jp">どうも。</span> or bow slightly.</li>
+</ol>
+<p>Check: すみません got the staff’s attention; ありがとうございます thanked them. You could also say すみません to thank them for the trouble.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“はい always means yes.”</b> はい also means “I hear you / I follow”, and in conversation it is said often while listening. Do not assume agreement from a stream of はい.</p>
+<p><b>“はじめまして can be used every time I meet someone.”</b> Only the <i>first</i> time. Afterwards use こんにちは.</p>
+{% endcall %}
+<p class="next">Next: the same phrase in a casual and a polite level (6.4).</p>
+{% endcall %}
+
+{% call mac.sub('m1-greet-register') %}
+<p>Japanese marks respect inside the words. With friends and family you use the short, casual form; with teachers, seniors, customers and strangers you use the longer, polite one. Choosing wrongly does not make you wrong, but being too casual with the wrong person is the common mistake.</p>
+{% call mac.box('def') %}
+<p><b>Register:</b> the level of politeness of a phrase. <b>Casual</b> (くだけた): to family, close friends, younger people. <b>Polite</b> (ていねい): to teachers, elders, strangers, in formal settings. When unsure, be polite.</p>
+{% endcall %}
+<div class="tw"><table>
+<tr><th>Casual</th><th>Polite</th><th>Who gets which</th></tr>
+{% for r in content.register %}
+<tr><td class="k"><span class="say" data-say="{{ r.casual }}">{{ r.casual }}</span><br><span class="ro">{{ r.casual_r }}</span></td>
+<td class="k"><span class="say" data-say="{{ r.polite }}">{{ r.polite }}</span><br><span class="ro">{{ r.polite_r }}</span></td>
+<td>{{ r.note }}</td></tr>
+{% endfor %}
+</table></div>
+{% call mac.box('ex') %}
+<p><b>Upgrade “ありがとう” for a teacher.</b></p>
+<ol>
+<li>Identify the listener: a teacher, so polite level.</li>
+<li>Add the polite ending: ありがとう + <b>ございます</b>.</li>
+<li>Add the title if you use their name: <span class="jp">たなかせんせい、ありがとうございます。</span></li>
+</ol>
+<p>Check: the extra word is the whole difference, so the pattern repeats in おはよう → おはようございます.</p>
+{% endcall %}
+{% call mac.box('mis') %}
+<p><b>“Casual Japanese is rude.”</b> Not among friends; it would sound cold to use full polite forms with a close friend. The rule is fit, not always-polite or always-casual.</p>
+{% endcall %}
+<p class="next">Next: numbers, the other vocabulary you need from day one (topic 7).</p>
+{% endcall %}
+
+{% endcall %}

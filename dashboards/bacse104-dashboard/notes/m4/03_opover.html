@@ -1,0 +1,176 @@
+<h2 id="m4-opover">4. Operator overloading</h2>
+<p class="lead">For two <c>int</c>s, <c>a + b</c> is obvious. For two <c>Vec</c> objects, or two <c>Money</c> objects, it can be just as natural, if you tell C++ what <c>+</c> should do. Operator overloading is function overloading with operator symbols.</p>
+
+<h3 id="m4-opover-basics">4.1 Operator overloading basics</h3>
+<div class="box def">
+<p><b>Operator overloading</b> gives an existing operator a new meaning for a <b>user-defined type</b>, by writing a function named <c>operator</c> followed by the symbol, for example <c>operator+</c>. The compiler rewrites <c>a + b</c> as <c>a.operator+(b)</c> (a <b>member</b> function) or <c>operator+(a, b)</c> (a <b>non-member</b>). You cannot invent new operators, change an operator's number of operands or its precedence, or change the meaning for built-in types.</p>
+<ul>
+<li><b>Binary member operator:</b> one parameter (the right operand); the left operand is <c>*this</c>.</li>
+<li><b>Unary member operator:</b> no parameters (<c>operator-()</c>).</li>
+<li><b>Prefix vs postfix <c>++</c>:</b> <c>operator++()</c> is prefix; <c>operator++(int)</c> is postfix (the unused <c>int</c> is only a marker).</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:operator_translate--><figcaption><b>What to notice:</b> an overloaded operator is an ordinary function call in disguise. The last two rows need a non-member because the left operand is not an object of your class (4.2).</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Vec {
+    int x, y;
+public:
+    Vec(int x = 0, int y = 0) : x(x), y(y) {}
+    Vec operator+(const Vec &o) const { return Vec(x + o.x, y + o.y); }   // a + b
+    Vec operator-() const { return Vec(-x, -y); }                          // unary minus
+    bool operator==(const Vec &o) const { return x == o.x && y == o.y; }
+    Vec &operator+=(const Vec &o) { x += o.x; y += o.y; return *this; }    // modifies and returns *this
+    Vec &operator++() { ++x; ++y; return *this; }                          // prefix: increment, then return
+    Vec operator++(int) { Vec old = *this; ++x; ++y; return old; }         // postfix: return the OLD value
+    void show() const { cout << "(" << x << "," << y << ")\n"; }
+};
+
+int main() {
+    Vec a(1, 2), b(3, 4);
+    Vec c = a + b;   c.show();
+    (-c).show();
+    cout << boolalpha << (a == Vec(1, 2)) << "\n";
+    c += a;          c.show();
+    Vec d = c++;     d.show();  c.show();           // d gets the old value
+    ++c;             c.show();
+}
+</pre>
+<pre class="out">
+(4,6)
+(-4,-6)
+true
+(5,8)
+(5,8)
+(6,9)
+(7,10)
+</pre>
+<p><b>Check:</b> (1,2)+(3,4) = (4,6). <c>c += a</c> gives (5,8). <c>d = c++</c> copies the <i>old</i> (5,8) into <c>d</c> and then increments <c>c</c> to (6,9); <c>++c</c> makes (7,10). That is why postfix returns a copy by value (slightly slower than prefix, which returns a reference).</p>
+</div>
+<div class="box mis">
+<p><b>"I can define any symbol as an operator."</b> Only existing operators; the number of operands and the precedence are fixed.</p>
+<p><b>"Overloading <c>==</c> comes for free."</b> For a class, <c>a == b</c> does not compile until you write it. (Assignment <c>=</c> is the exception: the compiler supplies a member-wise one; see 4.3.)</p>
+<p><b>Overloading with surprising meanings.</b> Make an operator do what readers expect (<c>+</c> adds, <c>==</c> compares). Overloading <c>&amp;&amp;</c> or <c>||</c> also loses their short-circuit behaviour, so avoid it.</p>
+</div>
+<p class="fwd">Next: operators whose left operand is not your class.</p>
+
+<h3 id="m4-opover-friend">4.2 Non-member and friend operators</h3>
+<div class="box def">
+<p>A member operator always has an object of its class on the <b>left</b>. For <c>2 * v</c> the left is an <c>int</c>, and for <c>cout &lt;&lt; v</c> it is a stream, so these must be <b>non-member</b> functions: <c>operator*(int, const Vec &amp;)</c> and <c>operator&lt;&lt;(ostream &amp;, const Vec &amp;)</c>. If they need private data they are declared <c>friend</c> inside the class (Module 3, section 7). Stream operators take and <b>return the stream by reference</b> so calls can be chained: <c>cout &lt;&lt; a &lt;&lt; b</c>.</p>
+</div>
+<div class="box ex">
+<p>Input typed: <c>12.5</c></p>
+<pre class="code cpp" data-run data-cpp data-in="12.5">
+#include <iostream>
+using namespace std;
+
+class Money {
+    int paise;
+public:
+    Money(int p = 0) : paise(p) {}
+    friend Money operator*(int k, const Money &m) { return Money(k * m.paise); }   // 3 * money
+    friend ostream &operator<<(ostream &os, const Money &m) {                      // cout << money
+        os << "Rs " << m.paise / 100 << "." << (m.paise % 100 < 10 ? "0" : "") << m.paise % 100;
+        return os;                                 // returned so the chain can continue
+    }
+    friend istream &operator>>(istream &is, Money &m) {                            // cin >> money
+        double rupees;
+        is >> rupees;
+        m.paise = int(rupees * 100 + 0.5);
+        return is;
+    }
+};
+
+int main() {
+    Money m;
+    cin >> m;
+    cout << m << "\n";
+    cout << 3 * m << "\n";
+    Money z;
+    cout << z << endl;
+}
+</pre>
+<pre class="out">
+Rs 12.50
+Rs 37.50
+Rs 0.00
+</pre>
+<p><b>Check:</b> 12.5 rupees is stored as 1250 paise. <c>3 * m</c> is 3750 paise = Rs 37.50. The padding rule prints a leading zero when the paise part is below 10 (Rs 0.00). Because <c>operator&lt;&lt;</c> returns the stream, <c>cout &lt;&lt; m &lt;&lt; "\n"</c> works.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>operator&lt;&lt;</c> can be a member of my class."</b> As a member it would be called as <c>obj &lt;&lt; cout</c> (left operand is <c>*this</c>), the wrong way round. It must be a non-member.</p>
+<p><b>"Return the stream by value."</b> Streams cannot be copied. Return <c>ostream &amp;</c>.</p>
+<p><b>"Making it a friend is mandatory."</b> Only if it needs private members. If the class has public accessors, a plain non-member works.</p>
+</div>
+<p class="fwd">Next: the rules, and the operators that manage an object's memory and indexing.</p>
+
+<h3 id="m4-opover-rules">4.3 Rules, assignment, subscript and call operators</h3>
+<div class="box def">
+<ul>
+<li>Almost all operators can be overloaded: arithmetic, comparison, logical, bitwise, <c>++ --</c>, assignment forms, <c>[]</c>, <c>()</c>, <c>-&gt;</c>, <c>&lt;&lt; &gt;&gt;</c>, <c>new</c>, <c>delete</c> and others.</li>
+<li><b>Cannot</b> be overloaded: <c>::</c> (scope), <c>.</c> (member access), <c>.*</c>, <c>?:</c> (conditional), <c>sizeof</c>, <c>typeid</c>.</li>
+<li>At least one operand must be a user-defined type. <c>=</c>, <c>[]</c>, <c>()</c> and <c>-&gt;</c> must be <b>members</b>.</li>
+<li><b>Copy assignment</b> <c>X &amp;operator=(const X &amp;)</c> copies into an <i>existing</i> object. Like the copy constructor, the compiler's version is shallow, so a class owning memory needs its own: the <b>rule of three</b> (destructor, copy constructor, copy assignment).</li>
+<li><c>operator[]</c> returns a <b>reference</b> so that <c>a[i] = 5</c> works; <c>operator()</c> makes an object callable like a function.</li>
+</ul>
+</div>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class IntArr {
+    int *d;
+    int n;
+public:
+    IntArr(int n) : d(new int[n]()), n(n) {}
+    IntArr(const IntArr &o) : d(new int[o.n]), n(o.n) {              // copy constructor (new object)
+        for (int i = 0; i < n; i++) d[i] = o.d[i];
+    }
+    IntArr &operator=(const IntArr &o) {                             // copy assignment (existing object)
+        if (this != &o) {                                            // guard against a = a
+            delete[] d;                                              // release the old block
+            n = o.n;
+            d = new int[n];
+            for (int i = 0; i < n; i++) d[i] = o.d[i];
+        }
+        return *this;                                                // allows a = b = c
+    }
+    ~IntArr() { delete[] d; }
+    int &operator[](int i) { return d[i]; }                          // reference: can be assigned to
+    int operator()(int a, int b) const {                             // range sum, called like a function
+        int s = 0;
+        for (int i = a; i <= b; i++) s += d[i];
+        return s;
+    }
+    int size() const { return n; }
+};
+
+int main() {
+    IntArr a(4);
+    for (int i = 0; i < 4; i++) a[i] = (i + 1) * 10;
+    IntArr b(2);
+    b = a;                                                           // b was size 2, becomes a copy of a
+    b[0] = 99;
+    cout << a[0] << " " << b[0] << " " << b.size() << "\n";
+    cout << a(1, 3) << "\n";
+    a = a;                                                           // self-assignment must be safe
+    cout << a[3] << "\n";
+}
+</pre>
+<pre class="out">
+10 99 4
+90
+40
+</pre>
+<p><b>Check:</b> after <c>b = a</c> the two objects have separate arrays (changing <c>b[0]</c> left <c>a[0]</c> at 10) and <c>b</c> grew to size 4. <c>a(1, 3)</c> sums 20 + 30 + 40 = 90. Without the <c>this != &amp;o</c> check, <c>a = a</c> would delete the array and then copy from the freed memory.</p>
+</div>
+<div class="box mis">
+<p><b>"Copy constructor and assignment operator are the same."</b> The constructor builds a <i>new</i> object; the assignment operator overwrites an <i>existing</i> one, so it must first release the old resources.</p>
+<p><b>"I can overload <c>sizeof</c> or <c>?:</c>."</b> Not allowed (see the list).</p>
+<p><b>"<c>operator[]</c> may return by value."</b> Then <c>a[i] = 5</c> would assign to a temporary copy and do nothing. Return a reference.</p>
+</div>
+<p class="fwd">Next: the second kind of polymorphism, decided while the program runs.</p>

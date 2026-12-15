@@ -1,0 +1,293 @@
+<div class="note" style="margin-top:0"><b>About these notes.</b> No lesson notes were supplied, so Module 2 is written fresh from the syllabus. Every program was compiled and run (with address and undefined-behaviour sanitizers switched on) to check its output. Module 1 ideas (arrays, strings, functions, call by reference) are used throughout.</div>
+
+<h2 id="m2-pointers">1. Pointers</h2>
+<p class="lead">Every byte of memory has an address. A <b>pointer</b> is a variable whose value <i>is</i> such an address. Pointers are what let a function change its caller's data, let a program ask for memory while running, and let one structure link to another.</p>
+
+<h3 id="m2-pointers-basics">1.1 Pointer basics: declaration, &amp; and *</h3>
+<p class="lead">A house has contents and an address. A variable is the house; a pointer is a piece of paper with the address written on it. With the paper you can walk to the house and look inside (or rearrange it).</p>
+<div class="box def">
+<ul>
+<li>A <b>pointer</b> is a variable that stores the memory address of another object. Declare it with <c>*</c>: <c>int *p;</c> reads "p is a pointer to int".</li>
+<li><b>Address-of</b> <c>&amp;x</c> gives the address of <c>x</c>.</li>
+<li><b>Dereference</b> <c>*p</c> means "the object stored at the address in <c>p</c>"; it can be read or assigned.</li>
+<li><b>NULL</b> is the special "points to nothing" value. <b><c>void *</c></b> is a generic pointer that can hold any object's address but cannot be dereferenced until converted to a real type.</li>
+</ul>
+<p>The type in <c>int *p</c> matters: it tells the compiler how many bytes to read at that address and how to interpret them.</p>
+</div>
+<figure class="fig"><!--svg:ptr_basics--><figcaption><b>What to notice:</b> <c>p</c> is itself a variable with its own address (2000). What it <i>contains</i> is the address of <c>x</c> (1000). <c>*p</c> follows that address to reach <c>x</c>.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    int x = 42;
+    int *p = &x;              /* p holds the address of x */
+    int **pp = &p;            /* pointer to a pointer */
+    printf("x=%d *p=%d **pp=%d\n", x, *p, **pp);
+    *p = 7;                   /* write through the pointer */
+    printf("x=%d\n", x);
+    **pp = 9;                 /* two hops */
+    printf("x=%d\n", x);
+    int *q = NULL;
+    if (q == NULL) printf("q points nowhere\n");
+    printf("sizeof(p)=%zu sizeof(int)=%zu\n", sizeof p, sizeof x);
+    return 0;
+}
+</pre>
+<pre class="out">
+x=42 *p=42 **pp=42
+x=7
+x=9
+q points nowhere
+sizeof(p)=8 sizeof(int)=4
+</pre>
+<p><b>Check:</b> <c>*p = 7</c> changed <c>x</c> because <c>*p</c> <i>is</i> <c>x</c>. <c>pp</c> holds the address of <c>p</c>, so <c>*pp</c> is <c>p</c> and <c>**pp</c> is <c>x</c>. Every pointer to an object has the same size regardless of target type (8 bytes on a 64-bit system). To print an address use <c>%p</c> with a <c>(void *)</c> cast; the number differs on every run, so it is not shown here.</p>
+</div>
+<div class="box mis">
+<p><b>"An uninitialised pointer is NULL."</b> A local pointer without an initialiser holds garbage (a <i>wild pointer</i>). Dereferencing it writes to a random place. Initialise to a real address or to <c>NULL</c>.</p>
+<p><b>"<c>int *a, b;</c> makes two pointers."</b> The <c>*</c> binds to the name, so <c>a</c> is a pointer and <c>b</c> is a plain <c>int</c>. Write <c>int *a, *b;</c> for two.</p>
+<p><b>"Dereferencing NULL is harmless."</b> It is undefined behaviour and normally crashes the program (segmentation fault). Check <c>if (p != NULL)</c> before using a pointer that might be unset.</p>
+<p><b>"<c>*</c> in a declaration and <c>*</c> in an expression are the same."</b> In <c>int *p</c> it declares a pointer; in <c>*p = 5</c> it dereferences. Same symbol, two roles (see also 8.3 of Module 1).</p>
+</div>
+<p class="fwd">Next: since an address is just a number, you can move it. Pointer arithmetic is how a pointer walks through an array.</p>
+
+<h3 id="m2-pointers-arith">1.2 Pointer arithmetic</h3>
+<div class="box def">
+<p>Arithmetic on a pointer is <b>scaled by the size of the type it points to</b>. If <c>p</c> is an <c>int *</c> holding address 1000, then <c>p + 1</c> is 1004 (one <i>int</i> further), not 1001. Allowed operations:</p>
+<ul>
+<li><c>p + n</c>, <c>p - n</c>, <c>p++</c>, <c>p--</c>, <c>p += n</c> (move by <i>n</i> elements)</li>
+<li><c>p - q</c> for two pointers into the <i>same array</i>: the number of elements between them (type <c>ptrdiff_t</c>, print with <c>%td</c>)</li>
+<li>comparisons <c>&lt;  &lt;=  ==  !=  &gt;=  &gt;</c> for pointers into the same array</li>
+</ul>
+<p>Not allowed: adding two pointers, multiplying or dividing a pointer.</p>
+</div>
+<figure class="fig"><!--svg:ptr_arith--><figcaption><b>What to notice:</b> the addresses step by 4 because <c>sizeof(int)</c> is 4. The same <c>p + 1</c> on a <c>double *</c> would step by 8.</figcaption></figure>
+<div class="box why">
+<p><b>Why scale?</b> So that <c>p + i</c> always lands on the start of the <i>i</i>-th element, whatever its size. You think in elements; the compiler converts to bytes: address = base + <i>i</i> &times; <c>sizeof(*p)</c>. That is exactly how <c>a[i]</c> works (1.3).</p>
+</div>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    int a[5] = {10, 20, 30, 40, 50};
+    int *p = a;
+    printf("%d %d %d\n", *p, *(p + 2), *(p + 4));
+    p++;                                   /* now at a[1] */
+    printf("%d\n", *p);
+    int *e = &a[4];
+    printf("distance = %td elements\n", e - p);
+    printf("bytes between = %td\n", (char *)e - (char *)p);
+
+    int b[3] = {5, 6, 7};
+    int *q = b;
+    int v = *q++;                          /* read b[0], THEN move q */
+    (*q)++;                                /* b[1] becomes 7 */
+    printf("v=%d b=%d %d %d\n", v, b[0], b[1], b[2]);
+    return 0;
+}
+</pre>
+<pre class="out">
+10 30 50
+20
+distance = 3 elements
+bytes between = 12
+v=5 b=5 7 7
+</pre>
+<p><b>Check:</b> <c>e</c> is at index 4 and <c>p</c> at index 1, so 3 elements apart, which is 3 &times; 4 = 12 bytes (casting to <c>char *</c> counts raw bytes). In <c>*q++</c>, postfix <c>++</c> has higher precedence than <c>*</c>, but it yields the <i>old</i> pointer value: so it reads <c>b[0]</c> then advances <c>q</c>. <c>(*q)++</c> increments the <i>value</i> the pointer points to.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>p + 1</c> adds one byte."</b> It adds <c>sizeof(*p)</c> bytes.</p>
+<p><b>"I can subtract any two pointers."</b> Only pointers into the same array (or one past its end) give a meaningful result. Also, moving a pointer more than one element past the end of an array is undefined behaviour, even if you never dereference it.</p>
+<p><b><c>*p++</c> vs <c>(*p)++</c> vs <c>*++p</c>:</b> use brackets or separate statements; these three do different things and are a favourite exam trap.</p>
+</div>
+<p class="fwd">Next: arrays and pointers are so intertwined that the array name itself acts like a pointer.</p>
+
+<h3 id="m2-pointers-arrays">1.3 Pointers with arrays</h3>
+<div class="box def">
+<p>In most expressions the name of an array <b>decays</b> to a pointer to its first element: <c>a</c> means <c>&amp;a[0]</c>. The subscript is defined through pointer arithmetic: <b><c>a[i]</c> is exactly <c>*(a + i)</c></b>. So if <c>p = a</c>, then <c>p[i]</c>, <c>*(p + i)</c>, <c>a[i]</c> and <c>*(a + i)</c> all name the same element.</p>
+<p>But an array is <b>not</b> a pointer: <c>sizeof(a)</c> is the whole array (20 for five ints), <c>a</c> itself cannot be reassigned or incremented, whereas a real pointer variable can.</p>
+</div>
+<figure class="fig"><!--svg:array_ptr--><figcaption><b>What to notice:</b> three notations, one cell. Notice also the last note: the array has a size of 20 bytes, but a pointer to it is only 8.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int my_strlen(const char *s) {
+    const char *p = s;
+    while (*p) p++;                  /* stop at the '\0' */
+    return p - s;                    /* element distance = length */
+}
+int main(void) {
+    int a[5] = {10, 20, 30, 40, 50};
+    int *p = a, sum = 0;
+    for (; p < a + 5; p++) sum += *p;        /* walk with a pointer */
+    printf("sum=%d\n", sum);
+
+    int *lo = a, *hi = a + 4;                /* reverse with two pointers */
+    while (lo < hi) { int t = *lo; *lo++ = *hi; *hi-- = t; }
+    for (int i = 0; i < 5; i++) printf("%d ", a[i]);
+    printf("\n");
+
+    char word[] = "pointer";                 /* array: a modifiable copy */
+    char *msg = "hello";                     /* pointer to a string literal */
+    printf("%d %d\n", my_strlen(word), my_strlen(msg));
+    word[0] = 'P';
+    printf("%s %c\n", word, *(msg + 1));
+    printf("%zu %zu\n", sizeof(a), sizeof(p));
+    return 0;
+}
+</pre>
+<pre class="out">
+sum=150
+50 40 30 20 10 
+7 5
+Pointer e
+20 8
+</pre>
+<p><b>Check:</b> the loop's last increment leaves <c>p</c> one past the end (<c>a + 5</c>), which is legal to hold and compare but not to dereference. <c>my_strlen</c> measures length as the pointer distance between the terminator and the start. <c>word</c> is writable; <c>msg</c> points at a string literal that must <b>not</b> be modified.</p>
+</div>
+<h4>Two-dimensional arrays and arrays of pointers</h4>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    int m[2][3] = { {1, 2, 3}, {4, 5, 6} };
+    printf("%d %d\n", m[1][2], *(*(m + 1) + 2));     /* same element */
+    int (*row)[3] = m;                               /* pointer to a row of 3 ints */
+    printf("%d\n", row[1][0]);
+
+    const char *names[] = {"Asha", "Ravi", "Meena"}; /* array of pointers to strings */
+    for (int i = 0; i < 3; i++) printf("%s ", names[i]);
+    printf("\n");
+    return 0;
+}
+</pre>
+<pre class="out">
+6 6
+4
+Asha Ravi Meena 
+</pre>
+<p><b>Check:</b> <c>m + 1</c> steps over a whole row (3 ints), so <c>*(m + 1)</c> is row 1, and adding 2 then dereferencing gives column 2. <c>int (*row)[3]</c> is a pointer to an array of 3 ints; the brackets matter (<c>int *row[3]</c> would be an array of three pointers). <c>names</c> stores three addresses, each pointing at a string of a different length.</p>
+</div>
+<div class="box mis">
+<p><b>"An array name is just a pointer variable."</b> It is a constant address: <c>a++</c> and <c>a = p</c> are errors. And <c>sizeof</c> treats them differently (above). Inside a function a parameter declared <c>int a[]</c> <i>is</i> a pointer, so <c>sizeof</c> there gives 8: pass the length separately.</p>
+<p><b><c>char s[] = "hi"</c> vs <c>char *s = "hi"</c>.</b> The first copies the text into a modifiable array; the second points at read-only literal storage, so <c>s[0] = 'H'</c> may crash. Use <c>const char *</c> for literals.</p>
+</div>
+<p class="fwd">Next: pointers become really useful once you pass them into and out of functions.</p>
+
+<h3 id="m2-pointers-functions">1.4 Pointers with functions</h3>
+<div class="box def">
+<ul>
+<li><b>Passing a pointer</b> gives the function access to the caller's object (call by reference, Module 1 section 8.3). An array parameter <c>int a[]</c> is really <c>int *a</c>, so a function can read and modify the caller's array.</li>
+<li><b>Returning a pointer</b> is fine if it points to something that outlives the function: a static or global variable, memory from <c>malloc</c> (section 2), or an element of an array passed in. <b>Never</b> return the address of an ordinary local variable.</li>
+<li><b><c>const</c></b> promises not to modify.</li>
+</ul>
+</div>
+<div class="tw"><table>
+<tr><th>Declaration</th><th>Meaning</th><th>Allowed</th><th>Not allowed</th></tr>
+<tr><td><c>const int *p</c></td><td>pointer to constant int</td><td><c>p = &amp;y;</c></td><td><c>*p = 5;</c></td></tr>
+<tr><td><c>int *const p</c></td><td>constant pointer to int</td><td><c>*p = 5;</c></td><td><c>p = &amp;y;</c></td></tr>
+<tr><td><c>const int *const p</c></td><td>constant pointer to constant int</td><td>read only</td><td>both</td></tr>
+</table></div>
+<p class="mini">Read declarations right to left: "p is a pointer to an int that is const".</p>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+void fill(int *a, int n, int v) { for (int i = 0; i < n; i++) a[i] = v * (i + 1); }
+int *max_ptr(int *a, int n) {                 /* returns a pointer INTO the caller's array */
+    int *m = a;
+    for (int i = 1; i < n; i++) if (a[i] > *m) m = &a[i];
+    return m;
+}
+int total(const int *a, int n) {              /* const: this function only reads */
+    int s = 0;
+    for (int i = 0; i < n; i++) s += a[i];
+    return s;
+}
+static int counter = 100;
+int *next_id(void) { counter++; return &counter; }   /* static outlives the call: safe */
+
+int main(void) {
+    int v[5];
+    fill(v, 5, 3);
+    printf("%d %d %d\n", v[0], v[2], v[4]);
+    int *m = max_ptr(v, 5);
+    *m = 0;                                   /* changes the array element itself */
+    printf("total=%d idx=%td\n", total(v, 5), m - v);
+    printf("%d\n", *next_id());
+    return 0;
+}
+</pre>
+<pre class="out">
+3 9 15
+total=30 idx=4
+101
+</pre>
+<p><b>Check:</b> <c>fill</c> stores 3, 6, 9, 12, 15. <c>max_ptr</c> returns the address of the 15 (index 4); writing 0 through it leaves 3+6+9+12+0 = 30. <c>m - v</c> recovers the index.</p>
+</div>
+<h4>The classic bug: returning the address of a local</h4>
+<pre class="code cx">
+int *bad(void) {
+    int x = 5;          /* lives on bad()'s stack frame ...            */
+    return &x;          /* ... which is destroyed at return: DANGLING   */
+}
+/* the caller receives an address of memory that no longer belongs to x */
+</pre>
+<div class="box mis">
+<p><b>"Returning &amp;local is fine, the value is still there."</b> It may appear to work for a moment, then be overwritten by the next function call. The fixes: use <c>static</c>, return a value instead, let the caller supply the storage, or use <c>malloc</c>.</p>
+<p><b>"A function gets a copy of my array."</b> It gets the <i>address</i>, so changes persist and the function cannot know the size. Mark read-only parameters <c>const</c> so mistakes are compile errors.</p>
+</div>
+<p class="fwd">Next: functions themselves live in memory too, so you can point at them.</p>
+
+<h3 id="m2-pointers-funcptr">1.5 Function pointers</h3>
+<div class="box def">
+<p>A <b>function pointer</b> stores the address of a function's code. Declaration: <c>return_type (*name)(parameter_types);</c>. Assign with the bare function name (<c>op = add;</c>, no <c>()</c>, no <c>&amp;</c> needed) and call with <c>op(7, 3)</c> or <c>(*op)(7, 3)</c>. Uses: choosing behaviour at run time, <b>dispatch tables</b> (arrays of function pointers) and <b>callbacks</b> (passing a function to another function, as <c>qsort</c> does).</p>
+</div>
+<figure class="fig"><!--svg:func_ptr--><figcaption><b>What to notice:</b> the pointer holds the code's address, so reassigning it changes which function <c>op(7, 3)</c> runs. The parentheses around <c>*op</c> are essential.</figcaption></figure>
+<div class="box ex">
+<pre class="code" data-run>
+#include <stdio.h>
+#include <stdlib.h>
+int add(int a, int b) { return a + b; }
+int sub(int a, int b) { return a - b; }
+int mul(int a, int b) { return a * b; }
+int sq(int x) { return x * x; }
+void apply(int (*f)(int), int a[], int n) {       /* callback parameter */
+    for (int i = 0; i < n; i++) a[i] = f(a[i]);
+}
+int cmp_desc(const void *x, const void *y) {      /* qsort's required shape */
+    int p = *(const int *)x, q = *(const int *)y;
+    return (q > p) - (q < p);                     /* descending */
+}
+int main(void) {
+    int (*op)(int, int) = add;
+    printf("%d\n", op(7, 3));
+    op = sub;
+    printf("%d\n", (*op)(7, 3));
+    int (*table[3])(int, int) = { add, sub, mul }; /* dispatch table */
+    for (int i = 0; i < 3; i++) printf("%d ", table[i](6, 2));
+    printf("\n");
+    int a[4] = {1, 2, 3, 4};
+    apply(sq, a, 4);
+    for (int i = 0; i < 4; i++) printf("%d ", a[i]);
+    printf("\n");
+    int b[5] = {30, 10, 50, 20, 40};
+    qsort(b, 5, sizeof b[0], cmp_desc);
+    for (int i = 0; i < 5; i++) printf("%d ", b[i]);
+    printf("\n");
+    return 0;
+}
+</pre>
+<pre class="out">
+10
+4
+8 4 12 
+1 4 9 16 
+50 40 30 20 10 
+</pre>
+<p><b>Check:</b> 7+3 = 10, then after <c>op = sub</c> 7&minus;3 = 4. The table gives 6+2, 6&minus;2, 6&times;2 = 8, 4, 12. <c>apply</c> squares each element by calling whatever function it was handed. <c>qsort</c> knows nothing about ints; it calls your comparison function, which returns negative, zero or positive, to decide the order.</p>
+</div>
+<div class="box mis">
+<p><b><c>int *fp(int);</c> is a function pointer.</b> It declares a <i>function</i> returning <c>int *</c>. A function pointer needs the parentheses: <c>int (*fp)(int);</c>.</p>
+<p><b><c>fp = add();</c></b> calls <c>add</c> and stores its <i>result</i>. To store the function itself write <c>fp = add;</c>.</p>
+<p><b>Comparators that subtract.</b> <c>return *a - *b;</c> can overflow for extreme values; compare with <c>(x &gt; y) - (x &lt; y)</c> as above.</p>
+</div>
+<p class="fwd">Next: pointers meet their biggest job: managing memory you request while the program runs.</p>

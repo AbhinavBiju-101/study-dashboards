@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero"><div class="in">
+  <span class="tag">{{ course.code }}</span><span class="tag">L-T-P-C {{ course.ltpc }}</span><span class="tag">Study dashboard</span>
+  <h1>{{ course.title }}</h1>
+  <p>Illustrated notes with diagrams and worked C examples. <b>Modules 1&ndash;5</b> are built; Module 6 is listed from the syllabus and will be added later.</p>
+</div></header>
+<main class="wrap">
+  <div class="note"><b>How to use this page.</b> Open a module, then a topic with its <b>Show subtopics</b> arrow to see what each subtopic covers.
+    Click a title to jump to that exact place in the notes.
+    {% if has_quiz %}The small <i>Quiz</i> links start a quiz pre-selected to that topic.{% else %}Quizzes will appear here once a question bank is added (see README).{% endif %}</div>
+  <div class="stats">
+    <div class="stat"><b>{{ modules|selectattr('available')|list|length }} / {{ modules|length }}</b>modules built</div>
+    <div class="stat"><b>{{ modules|map(attribute='topics')|map('length')|sum }}</b>topics built</div>
+    <div class="stat"><b>{% set ns = namespace(n=0) %}{% for m in modules %}{% for t in m.topics %}{% set ns.n = ns.n + t.subtopics|length %}{% endfor %}{% endfor %}{{ ns.n }}</b>subtopics built</div>
+    <div class="stat"><b id="overall">&ndash;</b>quiz accuracy (this browser)</div>
+  </div>
+  <div class="toolbar"><button id="expandAll">Expand all</button><button id="collapseAll">Collapse all</button>
+    <span style="color:var(--mute);font-size:.88rem">Full syllabus &amp; topics covered, module by module</span></div>
+  {% for m in modules %}
+  <details class="mod" style="--mc:{{ m.color }}" {% if m.n == 1 %}open{% endif %} id="mod{{ m.n }}">
+    <summary><span class="chev">&#9656;</span>
+      <h2>Module {{ m.n }} &middot; {{ m.title }} <small>{{ m.hours }} hours</small></h2>
+      {% if m.available %}<span class="badge ok">notes ready</span>{% else %}<span class="badge">not built yet</span>{% endif %}
+    </summary>
+    <div class="modbody">
+      <p class="syl"><b>Syllabus:</b> {{ m.syllabus }}</p>
+      {% if m.available %}
+      <p><a class="btn primary" href="{{ url_for('module', n=m.n) }}">Open Module {{ m.n }} notes</a>
+         {% if qcount.get('m' ~ m.n) %}<a class="qlink" href="{{ url_for('quiz_setup', module=m.n) }}">Quiz this module ({{ qcount['m' ~ m.n] }})</a>{% endif %}</p>
+      {% for t in m.topics %}
+      <details class="topic" style="--mc:{{ m.color }}" id="d-{{ t.id }}">
+        <summary>
+          <span class="tnum">{{ loop.index }}</span>
+          <span class="ttitle"><a href="{{ url_for('module', n=m.n) }}#{{ t.id }}">{{ t.title }}</a></span>
+          <span class="showsub"><span class="chev">&#9656;</span> Show subtopics ({{ t.subtopics|length }})</span>
+          {% if qcount.get(t.id) %}<a class="qlink" href="{{ url_for('quiz_setup', module=m.n, topic=t.id) }}">Quiz ({{ qcount[t.id] }})</a>{% endif %}
+          <span class="tsum">{{ t.summary }}</span>
+        </summary>
+        <ul class="subs">
+          {% for s in t.subtopics %}
+          <li>
+            <span class="st"><a href="{{ url_for('module', n=m.n) }}#{{ s.id }}">{{ loop.index0 + 1 }}. {{ s.title }}</a></span>
+            {% if qcount.get(s.id) %}<a class="qlink" href="{{ url_for('quiz_setup', module=m.n, topic=t.id, subtopic=s.id) }}">Quiz ({{ qcount[s.id] }})</a><span class="chip" data-chip="{{ s.id }}" hidden></span>{% endif %}
+            <span class="ss">{{ s.summary }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endfor %}
+      {% else %}
+      <p style="color:var(--mute)">{{ m.scope }} The syllabus line above is what this module will cover.</p>
+      <a class="btn" href="{{ url_for('module', n=m.n) }}">Module {{ m.n }} page</a>
+      {% endif %}
+    </div>
+  </details>
+  {% endfor %}
+</main>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}

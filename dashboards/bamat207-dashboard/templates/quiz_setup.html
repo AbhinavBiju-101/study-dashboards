@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Quiz setup - {{ course.code }}{% endblock %}
+{% block body %}
+<header class="hero"><div class="in"><h1>Quiz</h1><p>Pick whole modules, or drill into specific topics and subtopics. Choose how many questions you want; options are freshly shuffled every time.</p></div></header>
+<div class="wrap">
+{% if total == 0 %}
+  <div class="empty"><b>No question bank yet.</b><p>Nothing has been made up. Put a bank in <code>data/source/</code> and run <code>python scripts/build_quiz_bank.py</code>.</p></div>
+{% else %}
+  <form class="qform2" method="post" action="{{ url_for('quiz_start') }}" id="qf">
+    {% for m in all_modules if m.built %}
+    {% set mt = namespace(n=0) %}{% for t in m.topics %}{% for s in t.subtopics %}{% set mt.n = mt.n + counts.get(s.id,0) %}{% endfor %}{% endfor %}
+    <section class="week-block" style="--accent:{{ m.color }};">
+      <div class="week-head">
+        <input type="checkbox" class="pm" data-m="{{ m.n }}" aria-label="Select all of Module {{ m.n }}">
+        <div class="w-title"><span class="tag">Module {{ m.n }}</span><h2>{{ m.title }}</h2></div>
+        <span class="w-count">{{ mt.n }} questions available</span>
+        <button type="button" class="w-toggle" data-tog="{{ m.n }}">Expand topics</button>
+      </div>
+      <div class="topic-body" id="tb-{{ m.n }}" style="display:none">
+        {% for t in m.topics %}
+        <div class="topic-head"><label><input type="checkbox" class="pt" data-t="{{ t.id }}" data-m="{{ m.n }}"> {{ t.title }}</label></div>
+        <div class="topic-grid">
+          {% for s in t.subtopics %}
+          <div class="topic-row">
+            <input type="checkbox" class="ps" name="sub" value="{{ s.id }}" id="s-{{ s.id }}" data-t="{{ t.id }}" data-m="{{ m.n }}" data-n="{{ counts.get(s.id,0) }}" {% if not counts.get(s.id) %}disabled{% endif %}>
+            <label for="s-{{ s.id }}">{{ s.title }}</label><span class="t-n">{{ counts.get(s.id,0) }} q</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <div class="bloom-bar"><b>Bloom's level</b>
+      {% for b in blooms %}<label><input type="checkbox" class="pb" name="bloom" value="{{ b }}" checked> {{ b }}</label>{% endfor %}
+    </div>
+
+    <div class="control-bar">
+      <div class="count-field"><label for="cnt">Number of questions</label><input type="number" name="count" id="cnt" min="1" value="10"></div>
+      <label class="backtrack-field"><input type="checkbox" name="back" value="1" checked> Allow going back to previous questions</label>
+      <span class="avail" id="avail">Select topics to see how many are available</span>
+      <span class="grow"></span>
+      <span class="selected-count" id="selcount">0 subtopics selected</span>
+      <button class="start-btn" type="submit" id="go" disabled>Start quiz &rarr;</button>
+    </div>
+  </form>
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+{% if total %}
+<script>
+(function(){
+  var qs=function(x){return Array.prototype.slice.call(document.querySelectorAll(x));};
+  var pre={{ pre|tojson }};
+  var subs=qs('.ps:not(:disabled)');
+  var anyPre=pre.subtopic||pre.topic||pre.module;
+  subs.forEach(function(c){c.checked=!!anyPre&&((pre.subtopic&&c.value===pre.subtopic)||(!pre.subtopic&&pre.topic&&c.dataset.t===pre.topic)||(!pre.subtopic&&!pre.topic&&pre.module&&c.dataset.m===pre.module));});
+  function sync(sel,key,attr){qs(sel).forEach(function(p){var k=qs('.ps:not(:disabled)['+attr+'="'+p.dataset[key]+'"]');var n=k.filter(function(c){return c.checked;}).length;p.checked=n===k.length&&n>0;p.indeterminate=n>0&&n<k.length;});}
+  function update(){
+    sync('.pt','t','data-t');sync('.pm','m','data-m');
+    var on=subs.filter(function(c){return c.checked;});
+    var avail=on.reduce(function(a,c){return a+(+c.dataset.n);},0);
+    document.getElementById('avail').textContent=avail>0?avail+' question'+(avail===1?'':'s')+' available from your selection (before the Bloom filter)':'Select topics to see how many are available';
+    document.getElementById('selcount').textContent=on.length+' subtopic'+(on.length===1?'':'s')+' selected';
+    var cnt=document.getElementById('cnt');cnt.max=Math.max(avail,1);if(avail>0&&+cnt.value>avail)cnt.value=avail;
+    document.getElementById('go').disabled=avail===0;
+  }
+  qs('.ps').forEach(function(c){c.addEventListener('change',update);});
+  qs('.pt').forEach(function(p){p.addEventListener('change',function(){qs('.ps:not(:disabled)[data-t="'+p.dataset.t+'"]').forEach(function(c){c.checked=p.checked;});update();});});
+  qs('.pm').forEach(function(p){p.addEventListener('change',function(){qs('.ps:not(:disabled)[data-m="'+p.dataset.m+'"]').forEach(function(c){c.checked=p.checked;});update();});});
+  qs('[data-tog]').forEach(function(b){b.addEventListener('click',function(){var g=document.getElementById('tb-'+b.dataset.tog);var open=g.style.display!=='none';g.style.display=open?'none':'block';b.textContent=open?'Expand topics':'Collapse topics';});});
+  if(anyPre){qs('.ps:checked').forEach(function(c){var g=document.getElementById('tb-'+c.dataset.m);if(g){g.style.display='block';var b=document.querySelector('[data-tog="'+c.dataset.m+'"]');if(b)b.textContent='Collapse topics';}});}
+  update();
+})();
+</script>
+{% endif %}
+{% endblock %}

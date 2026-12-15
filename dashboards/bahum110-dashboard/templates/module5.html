@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% from "_m.html" import flow %}
+{% block body %}<header><div><h1>Module 5: Sustainability Debates</h1>Global and Indian perspectives · 9 hours</div></header><main>{% set p=m.topics %}
+<details class="box" open><summary><b>Contents</b></summary>{% for t in p %}<div><a href="#{{t.id}}">{{t.title}}</a>{% for u in t.subtopics %}<br>&nbsp;&nbsp;<a href="#{{u.id}}">{{u.title}}</a>{% endfor %}</div>{% endfor %}</details>
+
+<h2 id="m5-1">1. Resource challenges</h2>
+<h3 id="m5-1-1">1.1 Food security</h3>
+<div class="box"><b>Definition.</b> All people, at all times, have physical, social and economic access to sufficient, safe and nutritious food for an active, healthy life (World Food Summit, 1996, paraphrased).</div>
+{{ flow(["Availability: is food produced or supplied?","Access: can people obtain and afford it?","Utilisation: can the body use it well?","Stability: does this hold through shocks?"],"Four dimensions of food security") }}
+<p><b>World:</b> the SOFI 2026 report estimates 645 million people (7.8%) faced hunger in 2025, down for a third year. <b>India:</b> large grain stocks sit alongside undernutrition. The National Food Security Act (2013) covers up to 75% of rural and 50% of urban people; school meals and Anganwadi services add support.</p>
+<div class="box ex"><b>Worked example.</b> A district has enough grain, but a labourer loses work and children have repeated diarrhoea. Availability: pass. Access and utilisation: fail. Respond with income or ration support plus safe water.</div>
+<div class="box mis"><b>Misconception.</b> “Hunger only means not enough food is grown.” Sen showed famines can occur when people lose the <i>entitlement</i> to food.</div>
+<h3 id="m5-1-2">1.2 Agricultural distress</h3>
+<p>Distress is sustained pressure on farm livelihoods: small holdings (about 86% are small or marginal, Agriculture Census 2015–16), rain dependence, price swings, costly inputs, debt and weak market access.</p>
+{{ flow(["Borrow for inputs","Drought or price crash","Cannot repay","Borrow again or sell assets"],"Debt cycle") }}
+<p>Responses: minimum support prices, crop insurance (PMFBY), income support (PM-KISAN), irrigation, producer organisations and diversification. The debate: price guarantees protect income but cost money and can favour water-hungry crops.</p>
+<div class="box ex"><b>Worked example.</b> Cost ₹40,000, yield 20 quintals. At ₹2,500 revenue is ₹50,000 and profit ₹10,000. A yield fall to 14 quintals gives ₹35,000, a ₹5,000 loss, at the same price.</div>
+<h3 id="m5-1-3">1.3 Water scarcity</h3>
+<p><i>Physical</i> scarcity: too little water. <i>Economic</i> scarcity: water exists but infrastructure or money is lacking. India has about 18% of the world’s people and 4% of its freshwater. By the Falkenmark indicator, under 1,700 m³ per person a year signals stress and under 1,000 signals scarcity; India is in the stressed range. Irrigation takes most withdrawals.</p>
+<div class="box ex"><b>Worked example: rooftop harvesting.</b> 100 m² roof × 1.2 m annual rain × 0.8 collection = 96 m³ = 96,000 litres. At 500 litres a day for one household, that is 192 days of use, if it can be stored or recharged.</div>
+<div class="box mis"><b>Misconception.</b> “Heavy rainfall means no scarcity.” Rain concentrated in a few months runs off; pollution also removes usable water. Chennai’s 2019 crisis and 2015 floods show both extremes.</div>
+<h3 id="m5-1-4">1.4 Energy</h3>
+<p>The <b>trilemma</b>: energy should be secure, affordable and clean.</p>
+<svg viewBox="0 0 360 180" role="img" aria-label="Energy trilemma triangle"><path d="M180 25L60 145H300Z" fill="#e3efe5" stroke="#26231e"/><g text-anchor="middle"><text x="180" y="18">Security</text><text x="60" y="165">Affordability</text><text x="300" y="165">Cleanliness</text></g></svg>
+<p><b>World:</b> fossil fuels still supply most primary energy while solar and wind grow fast. <b>India:</b> non-fossil sources were 54.18% of installed power capacity on 30 June 2026, yet coal still generates most electricity.</p>
+<div class="box why"><b>Capacity is not generation.</b> A 1 MW solar plant at 20% utilisation makes 1 × 8,760 × 0.2 = 1,752 MWh a year. A 1 MW plant at 70% makes 6,132 MWh, 3.5 times as much. So storage and grids matter.</div>
+
+<h2 id="m5-2">2. Development pressures</h2>
+<h3 id="m5-2-1">2.1 Impact of globalization</h3>
+<div class="box"><b>Definition.</b> Growing interdependence through trade, investment, technology, migration and ideas. India’s 1991 reforms deepened its integration.</div>
+<div class="scroll"><table><tr><th>Area</th><th>Gain</th><th>Cost</th></tr><tr><td>Economy</td><td>Markets, jobs, investment</td><td>Exposure to global shocks</td></tr><tr><td>Environment</td><td>Clean technology spreads</td><td>Pollution shifts to producers; transport emissions</td></tr><tr><td>Culture</td><td>Exchange of ideas</td><td>Homogenisation</td></tr></table></div>
+<div class="box ex"><b>Worked example.</b> A shirt made in India and worn abroad: emissions from dyeing count in India’s territorial account, though the buyer consumes them. Compare production-based and consumption-based accounts.</div>
+<h3 id="m5-2-2">2.2 Rapid urbanization and slums</h3>
+<p>India was 31.2% urban in Census 2011, which counted about 6.5 crore people in slums. UN-Habitat identifies a slum household by lack of one or more of: safe water, sanitation, enough space, durable housing and secure tenure.</p>
+{{ flow(["Migration for work","Formal housing unaffordable","Informal settlement grows","Poor services and insecure tenure","Upgrade in place or relocate"],"How slums form") }}
+<p>In-situ upgrading keeps people near jobs; relocation can cut livelihoods. PMAY–Urban supports housing and AMRUT supports water and sewerage.</p>
+<div class="box ex"><b>Worked example.</b> A city of 10 lakh growing 3% a year doubles in about 70 ÷ 3 ≈ 23 years, so water, transit and housing plans must anticipate that.</div>
+<div class="box mis"><b>Misconception.</b> “Slum residents contribute little.” They supply much of the city’s construction, domestic, transport and recycling labour.</div>
+
+<h2 id="m5-3">3. Ways forward</h2>
+<h3 id="m5-3-1">3.1 Innovation and technologies</h3>
+<div class="scroll"><table><tr><th>Need</th><th>Innovation</th><th>Check</th></tr><tr><td>Food</td><td>Drip irrigation, stress-tolerant seeds</td><td>Affordable to smallholders?</td></tr><tr><td>Water</td><td>Leak sensors, wastewater reuse</td><td>Who maintains it?</td></tr><tr><td>Energy</td><td>Storage, green hydrogen</td><td>Cost and materials?</td></tr><tr><td>Services</td><td>Digital payments, early-warning alerts</td><td>Who is left offline?</td></tr></table></div>
+<p><b>Frugal innovation</b> meets needs with few resources. Recall the rebound effect (Module 1): drip irrigation may save water per hectare yet raise total use if irrigated area expands.</p>
+<h3 id="m5-3-2">3.2 Case studies</h3>
+<div class="scroll"><table><tr><th>Case</th><th>What happened</th><th>Lesson</th></tr><tr><td>Cochin airport</td><td>Became fully solar-powered in 2015 on an annual-balance basis</td><td>Institutions can generate their own power</td></tr><tr><td>Sikkim</td><td>Declared a fully organic State in 2016</td><td>Transition needs markets and farmer support</td></tr><tr><td>Sri Lanka, 2021</td><td>Abrupt chemical fertiliser ban; yields suffered and it was reversed</td><td>Pace and preparation matter</td></tr><tr><td>Indore</td><td>Door-to-door segregated waste collection</td><td>Behaviour plus municipal systems</td></tr></table></div>
+<p>Use one frame: problem, stakeholders, action, evidence, trade-off, transferability.</p>
+<h3 id="m5-3-3">3.3 Ethics and culture for a sustainable future</h3>
+<div class="scroll"><table><tr><th>Idea</th><th>Asks</th></tr><tr><td>Intergenerational justice</td><td>What do we owe the future?</td></tr><tr><td>Intragenerational justice</td><td>Who bears costs now?</td></tr><tr><td>Anthropocentric / ecocentric</td><td>Is nature valued for human use or for itself?</td></tr><tr><td>Stewardship and sufficiency</td><td>How much is enough?</td></tr></table></div>
+<p>Culture carries habits of repair, sharing and seasonal food; it can also carry exclusion, so tradition needs ethical scrutiny. Article 51A(g) asks for compassion towards living creatures.</p>
+<div class="box ex"><b>Worked example.</b> A campus festival: set reuse rules, donate safe surplus food, pay waste workers fairly and review the waste weight afterwards.</div>
+
+<h2>Exam practice</h2>
+{% for q,a in [("Is India food secure?","Four dimensions; stocks versus nutrition; policy and gaps."),("Explain agricultural distress and remedies.","Causes, debt cycle, measures and trade-offs."),("Has globalization helped sustainability?","Economy, environment, culture; winners and losers."),("Plan a sustainable fast-growing city.","Housing, water, transit, waste, inclusion, finance.")] %}<details class="box"><summary>{{q}}</summary>Answer outline: {{a}}</details>{% endfor %}
+<h2>Self-test</h2>
+{% for q in ["Name the four dimensions of food security","Trace the farm debt cycle","Separate physical and economic water scarcity","Explain capacity versus generation","Give UN-Habitat’s five slum deprivations","Analyse one case with the six-part frame","Contrast anthropocentric and ecocentric ethics"] %}<label style="display:block"><input type="checkbox"> {{q}}</label>{% endfor %}
+<p><a href="{{url_for('module',n=4)}}">← Module 4</a> · <a href="{{url_for('index')}}">Dashboard</a></p></main>{% endblock %}

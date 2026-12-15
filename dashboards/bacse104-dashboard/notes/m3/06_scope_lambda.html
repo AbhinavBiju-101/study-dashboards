@@ -1,0 +1,216 @@
+<h2 id="m3-scope">8. Scope resolution operator</h2>
+
+<h3 id="m3-scope-op">8.1 The scope resolution operator ::</h3>
+<p class="lead">Two people in different cities can both be called Ravi; you say "Ravi from Chennai" to be exact. The <c>::</c> operator does that for names: <i>this name, from that scope</i>.</p>
+<div class="box def">
+<p>The <b>scope resolution operator</b> <c>::</c> selects a name from a specific scope. It does four main jobs:</p>
+<ol>
+<li><b>Access a hidden global:</b> <c>::x</c> is the global <c>x</c> even if a local <c>x</c> hides it.</li>
+<li><b>Define a member function outside its class:</b> <c>void Item::show() const { ... }</c> says "this <c>show</c> belongs to <c>Item</c>".</li>
+<li><b>Access class members through the class name:</b> <c>Item::count</c> for a static member (5.1, 5.2).</li>
+<li><b>Access a name inside a namespace:</b> <c>std::cout</c>, <c>Metric::rate</c>.</li>
+</ol>
+<p>A <b>namespace</b> is a named region that groups declarations so that identical names in different libraries do not clash.</p>
+</div>
+<figure class="fig"><!--svg:scope_resolution--><figcaption><b>What to notice:</b> the same name <c>x</c> exists in three scopes at once, and <c>rate</c> exists in two namespaces. Plain <c>x</c> finds the nearest; <c>::</c> says exactly where to look.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+int x = 100;                                      // global
+
+namespace Metric   { double rate = 1.0;  double convert(double v) { return v * rate; } }
+namespace Imperial { double rate = 2.54; double convert(double v) { return v * rate; } }
+
+class Item {
+public:
+    static int count;
+    int x;
+    Item(int x);                                  // the parameter will hide the member
+    void show() const;
+};
+int Item::count = 0;                              // static member defined with Item::
+Item::Item(int x) { this->x = x; count++; }       // constructor defined outside
+void Item::show() const {
+    cout << "member x=" << x << " global x=" << ::x << "\n";
+}
+
+int main() {
+    int x = 5;                                    // local x hides the global x
+    cout << x << " " << ::x << "\n";
+    Item it(7);
+    it.show();
+    cout << Item::count << "\n";
+    cout << Metric::convert(10) << " " << Imperial::convert(10) << "\n";
+    std::cout << "done\n";                        // fully qualified: no using-directive needed
+}
+</pre>
+<pre class="out">
+5 100
+member x=7 global x=100
+1
+10 25.4
+done
+</pre>
+<p><b>Check:</b> inside <c>main</c>, <c>x</c> is the local 5 and <c>::x</c> the global 100. In <c>show</c>, plain <c>x</c> is the member (7) and <c>::x</c> the global. The two <c>convert</c> functions are told apart by their namespace: 10 &times; 1.0 and 10 &times; 2.54.</p>
+</div>
+<div class="tw"><table>
+<tr><th>Operator</th><th>Used with</th><th>Example</th></tr>
+<tr><td><c>::</c></td><td>a scope (class, namespace, global)</td><td><c>Item::count</c>, <c>std::cout</c>, <c>::x</c></td></tr>
+<tr><td><c>.</c></td><td>an object</td><td><c>it.show()</c></td></tr>
+<tr><td><c>-&gt;</c></td><td>a pointer to an object</td><td><c>p-&gt;show()</c></td></tr>
+</table></div>
+<div class="box mis">
+<p><b>Forgetting <c>Item::</c> in an out-of-class definition.</b> <c>void show() const { ... }</c> outside the class defines a brand-new ordinary function, not the member; the member is then "declared but never defined".</p>
+<p><b>"<c>::</c> can reach an outer <i>local</i> variable."</b> It reaches only the <i>global</i> scope (or a named class/namespace). A local hidden by an inner local cannot be reached this way.</p>
+<p><b>Mixing up <c>::</c>, <c>.</c> and <c>-&gt;</c>.</b> <c>::</c> is for scopes (names), <c>.</c> and <c>-&gt;</c> are for objects (values). <c>Item.count</c> and <c>it::show()</c> are errors.</p>
+</div>
+<p class="fwd">Next: the newest feature in the syllabus, from C++11.</p>
+
+<h2 id="m3-lambda">9. Lambda expressions</h2>
+<p class="lead">To sort numbers in descending order you would normally write a separate comparison function somewhere else in the file (like <c>cmp_desc</c> for <c>qsort</c> in Module 2). A lambda lets you write that tiny function <i>on the spot</i>, where you use it.</p>
+
+<h3 id="m3-lambda-basics">9.1 Lambda expression basics</h3>
+<div class="box def">
+<p>A <b>lambda expression</b> (C++11) defines an <b>anonymous function</b> inline:</p>
+<p><c>[capture](parameters) -&gt; return_type { body }</c></p>
+<ul>
+<li>The <b>return type</b> is optional; it is deduced from the <c>return</c> statement.</li>
+<li>It can be stored in a variable declared with <c>auto</c>, called immediately (<c>[](int a){ ... }(5)</c>), or passed to functions that expect a callable, such as the standard algorithms <c>sort</c>, <c>count_if</c> and <c>for_each</c>.</li>
+<li>Behind the scenes the compiler makes an unnamed class with an <c>operator()</c>; the lambda is an object of that class.</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:lambda_anatomy--><figcaption><b>What to notice:</b> apart from the capture list, a lambda looks exactly like an ordinary function without a name.</figcaption></figure>
+<div class="box ex">
+<p>The container <c>vector</c> and the algorithms are covered properly in Module 5; here they simply give lambdas something to do.</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    auto square = [](int x) { return x * x; };            // stored in a variable
+    cout << square(7) << "\n";
+    cout << [](int a, int b) { return a + b; }(3, 4) << "\n";   // defined and called at once
+    auto half = [](double v) -> double { return v / 2; };       // explicit return type
+    cout << half(5) << "\n";
+
+    vector<int> v = {5, 2, 9, 1, 7};
+    sort(v.begin(), v.end(), [](int a, int b) { return a > b; });      // descending order
+    for (int n : v) cout << n << " ";
+    cout << "\n";
+    int evens = count_if(v.begin(), v.end(), [](int n) { return n % 2 == 0; });
+    cout << evens << "\n";
+    for_each(v.begin(), v.end(), [](int &n) { n *= 10; });             // modifies the elements
+    for (int n : v) cout << n << " ";
+    cout << "\n";
+}
+</pre>
+<pre class="out">
+49
+7
+2.5
+9 7 5 2 1 
+1
+90 70 50 20 10 
+</pre>
+<p><b>Check:</b> <c>sort</c> calls the lambda to decide whether one element should come before another; returning <c>a &gt; b</c> puts bigger numbers first. Only one element (2) is even. The last lambda takes <c>int &amp;n</c>, so it changes the vector's own elements.</p>
+</div>
+<div class="box mis">
+<p><b>"A lambda is a macro or a function pointer."</b> It is an <i>object</i> (of a compiler-generated class) that can also carry captured data, which a plain function pointer cannot.</p>
+<p><b>"I must always write the return type."</b> Usually the compiler deduces it. Write <c>-&gt; type</c> only when it cannot (for example when different <c>return</c> statements give different types).</p>
+<p><b>"Lambdas are only for sorting."</b> They are for any short piece of behaviour passed to other code: callbacks, filters, event handlers.</p>
+</div>
+<p class="fwd">Next: the one new idea in lambdas, the capture list.</p>
+
+<h3 id="m3-lambda-capture">9.2 Capture lists</h3>
+<div class="box def">
+<p>A lambda body can use its own parameters and globals freely, but <b>local variables of the enclosing function</b> must be <b>captured</b> in the square brackets:</p>
+<ul>
+<li><c>[ ]</c> captures nothing.</li>
+<li><c>[x]</c> captures <c>x</c> <b>by value</b>: the lambda keeps its own <i>copy</i>, made when the lambda is created; it is read-only unless the lambda is declared <c>mutable</c>.</li>
+<li><c>[&amp;x]</c> captures <c>x</c> <b>by reference</b>: the lambda uses the original; changes work in both directions.</li>
+<li><c>[=]</c> captures everything the body uses by value; <c>[&amp;]</c> by reference; <c>[=, &amp;y]</c> mixes (copy all, but <c>y</c> by reference).</li>
+<li><c>[this]</c> captures the current object inside a member function, giving access to its members.</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:capture_modes--><figcaption><b>What to notice:</b> by value freezes the number at creation; by reference keeps a live link to the original.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int base = 10, total = 0;
+    auto addBase = [base](int x) { return x + base; };      // copy of base (10)
+    auto accumulate = [&total](int x) { total += x; };       // reference to total
+    base = 1000;                                             // the lambda's copy is unaffected
+    cout << addBase(5) << "\n";
+    for (int i = 1; i <= 4; i++) accumulate(i);
+    cout << total << "\n";
+
+    int counter = 0;
+    auto next = [counter]() mutable { return ++counter; };   // modifies ITS OWN copy
+    int a = next();
+    int b = next();
+    cout << a << b << " " << counter << "\n";
+
+    auto both = [=, &total](int x) { total += x * base; return total; };   // base by copy (1000), total by reference
+    cout << both(2) << "\n";
+}
+</pre>
+<pre class="out">
+15
+10
+12 0
+2010
+</pre>
+<p><b>Check:</b> <c>addBase</c> kept the old base (10), so 5 + 10 = 15 even though <c>base</c> is now 1000. <c>total</c> accumulates 1+2+3+4 = 10 through the reference. The <c>mutable</c> lambda counts 1, 2 on its private copy, and the outer <c>counter</c> stays 0. The last lambda copies <c>base</c> (1000) when it is created and updates <c>total</c> in place: 10 + 2&times;1000 = 2010.</p>
+</div>
+<div class="box ex">
+<p>Inside a class, <c>[this]</c> gives the lambda access to the object's members:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+class Scaler {
+    int k;
+public:
+    Scaler(int k) : k(k) {}
+    vector<int> apply(const vector<int> &in) const {
+        vector<int> out;
+        for_each(in.begin(), in.end(), [this, &out](int x) { out.push_back(x * k); });
+        return out;
+    }
+};
+
+int main() {
+    Scaler s(3);
+    for (int v : s.apply({1, 2, 3})) cout << v << " ";
+    cout << "\n";
+}
+</pre>
+<pre class="out">
+3 6 9 
+</pre>
+<p><b>Check:</b> <c>this</c> lets the lambda read the member <c>k</c>; <c>&amp;out</c> lets it append to the local vector.</p>
+</div>
+<h4>The dangling-reference trap</h4>
+<pre class="code cxx">
+auto makeGetter() {
+    int local = 5;
+    return [&local]() { return local; };   // BAD: local is destroyed when makeGetter returns
+}
+// calling the returned lambda reads a dead variable: undefined behaviour
+// fix: capture by value  [local]  so the lambda carries its own copy
+</pre>
+<div class="box mis">
+<p><b>"<c>[=]</c> copies all my variables."</b> Only the ones the body actually uses, and the copies are read-only unless the lambda is <c>mutable</c>.</p>
+<p><b>"Capturing by reference is always cheaper, so use <c>[&amp;]</c>."</b> Only safe while the original is still alive. A lambda that is stored or returned should capture by value.</p>
+<p><b>"A by-value capture follows the original variable."</b> The copy is made once, when the lambda is created, and never updated (the <c>addBase</c> example).</p>
+</div>
+<p class="fwd">That completes Module 3. The checklist below ties it together; Module 4 builds on classes with inheritance and polymorphism.</p>

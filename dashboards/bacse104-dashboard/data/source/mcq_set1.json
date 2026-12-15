@@ -1,0 +1,6904 @@
+{
+ "questions": [
+  {
+   "section": "m1-structure-layout",
+   "bloom": "Remember",
+   "question": "Which section of a C source file contains lines such as #include <stdio.h> that are handled before compilation?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The preprocessor directives",
+    "The documentation section",
+    "The global declarations section",
+    "The user-defined function section"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-structure-layout",
+   "bloom": "Understand",
+   "question": "Why does #define PI 3.14159; (with a trailing semicolon) lead to baffling errors?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Every PI is replaced by 3.14159; including the semicolon",
+    "A #define line must be placed inside main()",
+    "The compiler treats PI as a variable that cannot change",
+    "Semicolons are illegal anywhere in a C file"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-structure-layout",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "#define PI 3.14159\nint main(void) {\n    float r = 2.0;\n    printf(\"%.2f\\n\", PI * r * r);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "12.57",
+    "12.56",
+    "12.00",
+    "6.28"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-structure-layout",
+   "bloom": "Analyze",
+   "question": "A classmate says '#include <stdio.h> pastes the code of printf into my program.' Which analysis is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The header supplies only declarations; the linker later adds the library code for printf",
+    "It is correct: the preprocessor copies printf's machine code into the file",
+    "The header deletes printf's code so that the compiler can generate it again",
+    "It is correct, but only for functions that return int"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-structure-layout",
+   "bloom": "Create",
+   "question": "You need main() to call area(), but you want area()'s definition after main(). Which file layout is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Comment, #include, prototype of area, main, definition of area",
+    "#include, main, definition of area, prototype of area",
+    "main, #include, prototype of area, definition of area",
+    "Prototype of area, definition of area, main, then #include"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-structure-compinterp",
+   "bloom": "Remember",
+   "question": "Which translator converts the whole program into machine code before the program runs?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Compiler",
+    "Interpreter",
+    "Debugger",
+    "Text editor"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-structure-compinterp",
+   "bloom": "Understand",
+   "question": "Which statement correctly contrasts compilers and interpreters?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A compiler reports all syntax errors before running; an interpreter reports an error when execution reaches that line",
+    "An interpreter produces an executable file; a compiler does not",
+    "A compiler translates and runs one statement at a time",
+    "Both report errors only when the faulty line runs"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-structure-compinterp",
+   "bloom": "Apply",
+   "question": "In the C build pipeline, which command stops after the preprocessing stage and produces hello.i?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "gcc -E hello.c -o hello.i",
+    "gcc -S hello.c -o hello.i",
+    "gcc -c hello.c -o hello.i",
+    "gcc hello.o -o hello.i"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-structure-compinterp",
+   "bloom": "Analyze",
+   "question": "Program A has a missing semicolon; program B divides by zero. Which description is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A fails at compile time and no executable is produced; B compiles and fails when run",
+    "Both fail at compile time",
+    "A compiles and fails when run; B fails at compile time",
+    "Both compile and run, printing warnings"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-structure-compinterp",
+   "bloom": "Evaluate",
+   "question": "A programmer says: 'My program compiled with no errors, so it is correct.' Which evaluation is best?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Wrong: compiling shows only that syntax and types are acceptable; logic and run-time errors can remain",
+    "Correct: the compiler checks every value that will flow through the program",
+    "Correct: warnings are irrelevant once there are no errors",
+    "Wrong: only the linker can find logic errors"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-variables",
+   "bloom": "Remember",
+   "question": "Which of these is a valid C variable name?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "_count",
+    "1total",
+    "my-var",
+    "float"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-variables",
+   "bloom": "Understand",
+   "question": "Which pair correctly distinguishes declaration from initialisation?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "int age; declares the variable; int age = 21; also gives it its first value",
+    "int age; gives it the value 0; int age = 21; declares it twice",
+    "int age; allocates no memory; int age = 21; allocates memory",
+    "They mean the same thing in C"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-variables",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "#define TAX 0.18\nint main(void) {\n    int qty = 3;\n    float price = 250.0f, total;\n    const int free_limit = 500;\n    total = qty * price;\n    total = total + total * TAX;\n    printf(\"%.2f %d\\n\", total, total >= free_limit);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "885.00 1",
+    "750.00 1",
+    "885.00 0",
+    "135.00 1"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-variables",
+   "bloom": "Analyze",
+   "question": "A local int x is declared without an initialiser and then printed. Which statement best describes the result?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The value is indeterminate (garbage); only globals and statics are zeroed",
+    "It always prints 0",
+    "It always prints the last value printed by the program",
+    "The program cannot compile"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-variables",
+   "bloom": "Evaluate",
+   "question": "Which is the better way to define a named constant when you want the compiler to enforce its type and stop changes?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "const int LIMIT = 500;",
+    "#define LIMIT 500",
+    "int LIMIT = 500; declared as a global",
+    "#define LIMIT 500; with a trailing semicolon"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-reserved",
+   "bloom": "Remember",
+   "question": "How many keywords does standard C (C89/C90) have, according to the notes?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "32",
+    "24",
+    "40",
+    "16"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-reserved",
+   "bloom": "Understand",
+   "question": "Why can the word while not be used as a variable name?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Keywords have a fixed meaning, so the compiler could not tell the loop from the variable",
+    "while is a library function that is already declared",
+    "Names must be at least six characters long",
+    "while is reserved only inside main()"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-reserved",
+   "bloom": "Apply",
+   "question": "Which of these is a legal variable name in C?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Int",
+    "int",
+    "else if",
+    "float"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-reserved",
+   "bloom": "Analyze",
+   "question": "Which statement about main and printf is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Both are ordinary identifiers, not keywords",
+    "Both are keywords",
+    "main is a keyword but printf is not",
+    "printf is a keyword but main is not"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-reserved",
+   "bloom": "Create",
+   "question": "You are making a revision chart that groups the 32 keywords. Which grouping matches the notes?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "9 basic types and modifiers, 2 qualifiers, 4 storage classes, 12 decisions/loops/jumps, 4 user-defined types, 1 operator",
+    "8 basic types, 3 qualifiers, 4 storage classes, 12 decisions/loops/jumps, 4 user-defined types, 1 operator",
+    "9 basic types, 2 qualifiers, 5 storage classes, 12 decisions/loops/jumps, 4 user-defined types, 1 operator",
+    "9 basic types, 2 qualifiers, 4 storage classes, 11 decisions/loops/jumps, 4 user-defined types, 2 operators"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-datatypes",
+   "bloom": "Remember",
+   "question": "What is the typical size of a double on a 64-bit Linux/macOS system, according to the notes?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "8 bytes",
+    "4 bytes",
+    "2 bytes",
+    "16 bytes"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-datatypes",
+   "bloom": "Understand",
+   "question": "Why is the range of a signed 8-bit type -128 to 127?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "There are 256 bit patterns, split about zero as -2^7 to 2^7-1",
+    "One bit is reserved for the decimal point",
+    "The sign takes a full byte, leaving 7 bits unused",
+    "Signed types lose one pattern to mark overflow"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-datatypes",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    unsigned char u = 250;\n    u = u + 10;\n    printf(\"%d\\n\", u);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "4",
+    "260",
+    "0",
+    "250"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-datatypes",
+   "bloom": "Analyze",
+   "question": "Why is 0.1 + 0.2 == 0.3 false in C?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Many decimal fractions cannot be stored exactly in binary floating point",
+    "The + operator rounds towards zero",
+    "float values are stored as text",
+    "0.3 is an integer constant"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-basics-datatypes",
+   "bloom": "Evaluate",
+   "question": "Which is the recommended way to test whether two floating-point values a and b are equal?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Check whether fabs(a - b) is smaller than a tiny tolerance such as 1e-9",
+    "Use a == b",
+    "Cast both to int and compare",
+    "Test (a - b) == 0.0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-families",
+   "bloom": "Remember",
+   "question": "Which operator gives the remainder of an integer division?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "%",
+    "/",
+    "&",
+    "^"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-families",
+   "bloom": "Understand",
+   "question": "What value does a relational expression such as a > b produce in C?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The int 1 for true or 0 for false",
+    "The word true or false",
+    "The larger of the two operands",
+    "A value of type bool only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-families",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int a = 17, b = 5;\n    printf(\"%d %d\\n\", a / b, a % b);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "3 2",
+    "3.4 2",
+    "2 3",
+    "85 12"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-families",
+   "bloom": "Analyze",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int x = 5;\n    int y = x++;\n    int z = ++x;\n    printf(\"%d %d %d\\n\", x, y, z);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "7 5 7",
+    "6 5 7",
+    "7 6 7",
+    "7 5 6"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-families",
+   "bloom": "Evaluate",
+   "question": "A student writes if (x = 5) intending to test equality. Which assessment is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It assigns 5 to x, so the condition is always true; == was intended",
+    "It compares x with 5 correctly",
+    "It is a compile error in C",
+    "It tests whether x is greater than 5"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-precedence",
+   "bloom": "Remember",
+   "question": "Which associativity does the assignment operator = have?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Right to left",
+    "Left to right",
+    "None",
+    "It depends on the operands"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-precedence",
+   "bloom": "Understand",
+   "question": "What do precedence and associativity decide?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "How an expression is grouped, not the order in which operands are evaluated",
+    "The order in which function arguments are evaluated",
+    "Which variables are initialised first",
+    "The size of each operand"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-precedence",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int x = 10 - 4 / 2 * 3 + 1;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "5",
+    "4",
+    "7",
+    "-1"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-precedence",
+   "bloom": "Analyze",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int p = 0, q = 5;\n    int r = (p != 0) && (++q > 3);\n    printf(\"%d %d\\n\", r, q);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "0 5",
+    "0 6",
+    "1 6",
+    "1 5"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-precedence",
+   "bloom": "Evaluate",
+   "question": "A programmer writes if (0 < x < 10) to test that x lies between 0 and 10. Which is the best fix?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "if (x > 0 && x < 10)",
+    "if (x > 0 || x < 10)",
+    "if ((0 < x) < 10)",
+    "Leave it: chained comparisons work as in mathematics"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-typeconv",
+   "bloom": "Remember",
+   "question": "Which conversion turns char and short operands into int before arithmetic is performed?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Integer promotion",
+    "Explicit casting",
+    "Truncation",
+    "Demotion"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-typeconv",
+   "bloom": "Understand",
+   "question": "Why does float f1 = 7 / 2; store 3.0?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The division happens on two ints first (giving 3); only then is it converted to float",
+    "float cannot hold the value 3.5",
+    "The compiler rounds all float results to the nearest even number",
+    "7 / 2 is evaluated as a string"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-typeconv",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    printf(\"%.1f %.1f %.1f\\n\", (float)7 / 2, (float)(7 / 2), 7 / 2.0);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "3.5 3.0 3.5",
+    "3.5 3.5 3.5",
+    "3.0 3.0 3.5",
+    "3.5 3.0 3.0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-typeconv",
+   "bloom": "Analyze",
+   "question": "What does this program print, and why?",
+   "code": "int main(void) {\n    printf(\"%d\\n\", -1 < 1u);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "0",
+    "1",
+    "-1",
+    "2"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-operators-typeconv",
+   "bloom": "Evaluate",
+   "question": "Given int a = 7, b = 2, which expression is the best way to get 3.5?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "(float)a / b",
+    "(float)(a / b)",
+    "a / b stored into a float variable",
+    "a / b + 0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-io-formatted",
+   "bloom": "Remember",
+   "question": "What does scanf return?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The number of items successfully read",
+    "The number of characters typed",
+    "The value that was read",
+    "Always 0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-io-formatted",
+   "bloom": "Understand",
+   "question": "Why does scanf need &n to read into an int variable n?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It needs the address so it can store the value into your variable",
+    "& converts the text into a number",
+    "& skips leading whitespace",
+    "& makes scanf return the value"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-io-formatted",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    printf(\"[%5d] [%-5d] [%05d]\\n\", 42, 42, 42);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "[   42] [42   ] [00042]",
+    "[42] [42] [42]",
+    "[42   ] [   42] [00042]",
+    "[   42] [   42] [42000]"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-io-formatted",
+   "bloom": "Analyze",
+   "question": "The user types 25, presses Enter, then types A and Enter. After scanf(\"%d\", &n) reads 25, scanf(\"%c\", &ch) is called. What does ch hold?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The newline left in the buffer",
+    "The character 'A'",
+    "The digit '5'",
+    "Nothing: scanf waits for new input"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-io-formatted",
+   "bloom": "Evaluate",
+   "question": "Which is the best change so the second scanf skips whitespace and reads the next real character?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "scanf(\" %c\", &ch);",
+    "scanf(\"%c \", &ch);",
+    "scanf(\"%c\", ch);",
+    "scanf(\"%s\", &ch);"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-io-char",
+   "bloom": "Remember",
+   "question": "What does getchar() return when the input has ended?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "EOF (-1)",
+    "0",
+    "'\\n'",
+    "'\\0'"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-io-char",
+   "bloom": "Understand",
+   "question": "Why should the result of getchar() be stored in an int rather than a char?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "So that EOF (-1) can be told apart from every real character",
+    "Because characters cannot be printed with putchar",
+    "Because char cannot hold letters",
+    "Because int is faster than char"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-io-char",
+   "bloom": "Apply",
+   "question": "fgets reads \"Asha Rao\" plus Enter into a 50-element array and the newline is then removed. What does strlen give?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "8",
+    "9",
+    "4",
+    "50"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-io-char",
+   "bloom": "Analyze",
+   "question": "A program reads a name with scanf(\"%s\", name) and the user types Asha Rao. Which statement is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "name holds Asha and ' Rao' stays in the buffer",
+    "name holds Asha Rao",
+    "name holds Rao",
+    "scanf fails and returns 0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-io-char",
+   "bloom": "Evaluate",
+   "question": "Which is the safest way to read a whole line of text into buf?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "fgets(buf, sizeof buf, stdin)",
+    "gets(buf)",
+    "scanf(\"%s\", buf)",
+    "getchar() called once"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-cond",
+   "bloom": "Remember",
+   "question": "In C, which values count as 'true' in a condition?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Any non-zero value",
+    "Only 1",
+    "Only values greater than 0",
+    "Only the keyword true"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-cond",
+   "bloom": "Understand",
+   "question": "With nested if statements, an else pairs with which if?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The nearest unmatched if",
+    "The first if in the function",
+    "The outermost if",
+    "The if with the same indentation"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-cond",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int year = 2100;\n    printf(\"%d\\n\", (year % 4 == 0 && year % 100 != 0) || year % 400 == 0);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "0",
+    "1",
+    "2100",
+    "-1"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-cond",
+   "bloom": "Analyze",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int a = 1, b = 0;\n    if (a)\n        if (b) printf(\"X\\n\");\n        else   printf(\"Y\\n\");\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "Y",
+    "X",
+    "XY",
+    "Nothing"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-cond",
+   "bloom": "Create",
+   "question": "You must classify marks as S (>= 90), A (>= 80), B (>= 70), otherwise C using else-if. Which design is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Test >= 90 first, then >= 80, then >= 70, then else",
+    "Test >= 70 first, then >= 80, then >= 90, then else",
+    "Use three separate if statements with no else",
+    "Use a switch statement on marks with case labels such as >= 80"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-switch",
+   "bloom": "Remember",
+   "question": "Which statement ends a case so that execution does not fall into the next one?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "break",
+    "continue",
+    "default",
+    "case"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-switch",
+   "bloom": "Understand",
+   "question": "Which statement about case labels is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "They must be integer constants and no two may be equal",
+    "They may be string literals",
+    "They may be ranges such as 1..5",
+    "They may be floating-point values"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-switch",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int x = 2;\n    switch (x) {\n        case 1: printf(\"One \");\n        case 2: printf(\"Two \");\n        case 3: printf(\"Three \");\n        default: printf(\"Other\");\n    }\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "Two Three Other",
+    "Two",
+    "One Two Three Other",
+    "Other"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-switch",
+   "bloom": "Analyze",
+   "question": "Why is switch unsuitable for testing whether marks >= 80?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Case labels need discrete integer constants; ranges are not allowed",
+    "switch can only test the value 0",
+    "switch cannot be used with int variables",
+    "switch always runs every case"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-switch",
+   "bloom": "Evaluate",
+   "question": "Which construct is best for a calculator that chooses among the operators '+', '-', '*' and '/'?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "switch on the operator character",
+    "A switch cannot test char values",
+    "A while loop over the operator",
+    "goto labels"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-loops",
+   "bloom": "Remember",
+   "question": "Which loop tests its condition at the end, so its body runs at least once?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "do-while",
+    "while",
+    "for",
+    "Every loop runs at least once"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-loops",
+   "bloom": "Understand",
+   "question": "How many times does the body of for (i = 0; i < n; i++) run?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "n times",
+    "n + 1 times",
+    "n - 1 times",
+    "Once only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-loops",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int n = 4821, digits = 0, dsum = 0;\n    while (n > 0) { dsum += n % 10; n /= 10; digits++; }\n    printf(\"%d %d\\n\", digits, dsum);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "4 15",
+    "4 8",
+    "15 4",
+    "5 15"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-loops",
+   "bloom": "Analyze",
+   "question": "What happens with for (i = 0; i < 3; i++); followed by printf(\"hi\");?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The empty loop runs three times, then printf runs once",
+    "printf runs three times",
+    "printf never runs",
+    "The code does not compile"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-loops",
+   "bloom": "Evaluate",
+   "question": "Which loop is the best choice to guarantee that a menu is shown at least once?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "do-while",
+    "while",
+    "for with a false condition",
+    "An if statement"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-jump",
+   "bloom": "Remember",
+   "question": "What does break do inside nested loops?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Leaves only the innermost loop",
+    "Leaves all the loops",
+    "Skips to the next pass of the outer loop",
+    "Ends the program"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-jump",
+   "bloom": "Understand",
+   "question": "What does continue do inside a for loop?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Skips the rest of the pass and goes to the update step",
+    "Leaves the loop",
+    "Skips the update step",
+    "Restarts the loop from the initial value"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-jump",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int sum = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) continue;\n        sum += i;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "25",
+    "30",
+    "55",
+    "20"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-jump",
+   "bloom": "Analyze",
+   "question": "What happens with while (i < 5) { if (i == 2) continue; i++; } when i starts at 0?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It loops forever: continue skips i++, so i stays 2",
+    "It ends when i reaches 5",
+    "It prints 2 and stops",
+    "It skips only the value 2 and ends"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-control-jump",
+   "bloom": "Evaluate",
+   "question": "Which use of goto is described in the notes as defensible?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Escaping several nested loops",
+    "Replacing every for loop",
+    "Jumping between functions",
+    "Skipping variable declarations"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-arrays-1d",
+   "bloom": "Remember",
+   "question": "What is the valid index range of int a[5]?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "0 to 4",
+    "1 to 5",
+    "0 to 5",
+    "1 to 4"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-arrays-1d",
+   "bloom": "Understand",
+   "question": "Why is a[i] fast to compute?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Its address is base + i x element size",
+    "The compiler searches the array for index i",
+    "Each element stores its own index",
+    "Arrays are stored in sorted order"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-arrays-1d",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int m[6] = {72, 55, 91, 38, 64, 85};\n    int s = 0;\n    for (int i = 0; i < 6; i++) s += m[i];\n    printf(\"%d %.2f\\n\", s, (float)s / 6);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "405 67.50",
+    "405 67",
+    "67.50 405",
+    "400 66.67"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-arrays-1d",
+   "bloom": "Analyze",
+   "question": "For int a[5], what happens when the code executes a[5] = 1;?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "There is no compile error and no run-time check; it writes past the array",
+    "The compiler rejects the program",
+    "C automatically grows the array",
+    "The value is stored in a[0]"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-arrays-1d",
+   "bloom": "Create",
+   "question": "Which expression counts the elements of an array named marks without hard-coding its size?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "sizeof marks / sizeof marks[0]",
+    "sizeof marks",
+    "sizeof marks[0]",
+    "strlen(marks)"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-arrays-2d",
+   "bloom": "Remember",
+   "question": "In row-major storage of a 2-D array, which part is stored first?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "All of row 0, then row 1, and so on",
+    "All of column 0, then column 1",
+    "The diagonal elements",
+    "The largest elements"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-arrays-2d",
+   "bloom": "Understand",
+   "question": "Why must the number of columns be known to find a[i][j]?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The location is computed as i x COLS + j",
+    "The compiler needs it to print the array",
+    "It is needed only for string arrays",
+    "Columns are stored separately from rows"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-arrays-2d",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int a[3][4], v = 1;\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 4; j++) a[i][j] = v++;\n    printf(\"%d\\n\", a[1][2]);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "7",
+    "6",
+    "8",
+    "10"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-arrays-2d",
+   "bloom": "Analyze",
+   "question": "What does a[1, 2] mean in C?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The comma operator: it evaluates to a[2]",
+    "The element in row 1, column 2",
+    "The same as a[1][2]",
+    "A syntax error"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-arrays-2d",
+   "bloom": "Create",
+   "question": "Which statement correctly accumulates the product term in matrix multiplication of a and b into c?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "c[i][j] += a[i][k] * b[k][j];",
+    "c[i][j] += a[i][j] * b[i][j];",
+    "c[i][j] = a[k][i] * b[j][k];",
+    "c[i][j] += a[k][k] * b[k][k];"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-strings-basics",
+   "bloom": "Remember",
+   "question": "Which character marks the end of a C string?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "'\\0'",
+    "'\\n'",
+    "'\\t'",
+    "'.'"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-strings-basics",
+   "bloom": "Understand",
+   "question": "Why does char word[] = \"HELLO\"; have size 6?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Five letters plus the terminating null character",
+    "C always adds one extra space",
+    "The array stores the length in the last cell",
+    "Strings need an even number of bytes"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-strings-basics",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    char w[] = \"HELLO\";\n    int len = 0;\n    while (w[len] != '\\0') len++;\n    printf(\"%d %zu\\n\", len, sizeof w);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "5 6",
+    "5 5",
+    "6 6",
+    "6 5"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-strings-basics",
+   "bloom": "Analyze",
+   "question": "Why is char s[5] = \"HELLO\"; a problem?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "There is no room for '\\0', so it is not a valid string",
+    "HELLO is too short for the array",
+    "Strings must be declared with 10 elements",
+    "The compiler converts it to an int"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-strings-basics",
+   "bloom": "Evaluate",
+   "question": "Which statement about 'A' and \"A\" is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "'A' is one character; \"A\" is an array of two bytes (A and '\\0')",
+    "They are interchangeable",
+    "\"A\" is a character value of 65",
+    "'A' needs two bytes"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-strings-ops",
+   "bloom": "Remember",
+   "question": "Which function appends one string to the end of another?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "strcat",
+    "strcpy",
+    "strlen",
+    "strcmp"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-strings-ops",
+   "bloom": "Understand",
+   "question": "What does strcmp return when the first string is alphabetically smaller than the second?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A negative value",
+    "Exactly 1",
+    "Zero",
+    "A positive value"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-strings-ops",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    char a[30] = \"data\", b[30] = \"base\", c[30];\n    strcpy(c, a);\n    strcat(c, b);\n    printf(\"%s %zu\\n\", c, strlen(c));\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "database 8",
+    "data 4",
+    "basedata 8",
+    "database 9"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-strings-ops",
+   "bloom": "Analyze",
+   "question": "What does if (s1 == s2) compare when s1 and s2 are char arrays?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Their addresses, not their contents",
+    "Their contents character by character",
+    "Their lengths",
+    "Their first characters only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-strings-ops",
+   "bloom": "Evaluate",
+   "question": "Which test of strcmp's result is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Test < 0, == 0 or > 0, because it need not return exactly -1, 0 or 1",
+    "Test == -1 for smaller",
+    "Test == 1 for larger",
+    "Compare the result to the string length"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-udf",
+   "bloom": "Remember",
+   "question": "What does a function prototype tell the compiler?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The name, parameter types and return type",
+    "The body of the function",
+    "The function's local variables",
+    "The address of the function"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-udf",
+   "bloom": "Understand",
+   "question": "What is the difference between formal and actual parameters?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Formal parameters are the names in the definition; actual parameters are the values passed in the call",
+    "Formal parameters are passed by reference, actual by value",
+    "Actual parameters appear only in the prototype",
+    "There is no difference"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-udf",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int max2(int a, int b) { return a > b ? a : b; }\nint main(void) {\n    printf(\"%d\\n\", max2(14, 9));\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "14",
+    "9",
+    "23",
+    "5"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-udf",
+   "bloom": "Analyze",
+   "question": "A function must hand back two results to its caller. Which fact explains the difficulty?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "return gives back exactly one value",
+    "Functions cannot have parameters",
+    "void functions cannot call other functions",
+    "A function can only be called once"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-udf",
+   "bloom": "Evaluate",
+   "question": "Why does is_prime test d * d <= n rather than d < n?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A divisor larger than the square root of n would have a smaller partner that is already tested",
+    "It makes the loop run longer for safety",
+    "d * d <= n is required by the C standard",
+    "It avoids using the % operator"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-cbv",
+   "bloom": "Remember",
+   "question": "How does C pass ordinary arguments to functions?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "By value: the argument is copied",
+    "By reference automatically",
+    "By name",
+    "By address always"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-cbv",
+   "bloom": "Understand",
+   "question": "Why does swap_bad(int a, int b) fail to swap the caller's x and y?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It swaps copies that vanish at return",
+    "The function is not declared void",
+    "Swapping needs a third variable in main",
+    "a and b are global variables"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-cbv",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "void bump(int n) { n = n + 100; }\nint main(void) {\n    int x = 5;\n    bump(x);\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "5",
+    "105",
+    "100",
+    "0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-cbv",
+   "bloom": "Analyze",
+   "question": "zero_first(int arr[]) { arr[0] = 0; } changes the caller's array. Why?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "An array argument is passed as the address of its first element",
+    "Arrays are copied element by element",
+    "arr[0] is a global variable",
+    "The compiler passes arrays by value"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-cbv",
+   "bloom": "Evaluate",
+   "question": "A function receives an array parameter and needs its length. What is the best design?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Pass the size as a separate parameter",
+    "Use sizeof on the parameter inside the function",
+    "Use strlen on the parameter",
+    "Declare the length as a global"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-cbr",
+   "bloom": "Remember",
+   "question": "Which operator gives the address of a variable?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "&",
+    "*",
+    "%",
+    "->"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-cbr",
+   "bloom": "Understand",
+   "question": "In swap(int *a, int *b), what is *a?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The caller's variable whose address was passed",
+    "The address of a",
+    "A copy of the caller's variable",
+    "The size of a"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-cbr",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }\nint main(void) {\n    int x = 10, y = 20;\n    swap(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "20 10",
+    "10 20",
+    "20 20",
+    "10 10"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-cbr",
+   "bloom": "Analyze",
+   "question": "Why does scanf(\"%d\", n) (without &) misbehave?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "scanf receives n's value as if it were an address and writes there",
+    "scanf cannot read integers",
+    "% needs to be doubled",
+    "n must be a float"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-cbr",
+   "bloom": "Create",
+   "question": "Which signature lets a function give back both the minimum and the maximum of an array?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "void min_max(int arr[], int n, int *mn, int *mx)",
+    "int min_max(int arr[], int n)",
+    "void min_max(int arr[], int n, int mn, int mx)",
+    "int min_max(int *arr)"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-recursion",
+   "bloom": "Remember",
+   "question": "Which two parts must a recursive function have?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A base case and a recursive case",
+    "A loop and a counter",
+    "A prototype and a macro",
+    "A global variable and a return"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-recursion",
+   "bloom": "Understand",
+   "question": "Why is fact(n) = n * fact(n - 1) correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "n! = n x (n-1)!, and the base case 1! = 1 stops the chain",
+    "Each call multiplies by 1",
+    "The compiler converts it to a loop",
+    "It is correct only for even n"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-recursion",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "long fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }\nint main(void) {\n    printf(\"%ld\\n\", fact(4));\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "24",
+    "10",
+    "12",
+    "4"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-recursion",
+   "bloom": "Analyze",
+   "question": "How many calls (including the first) does the naive recursive fib(4) make?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "9",
+    "4",
+    "5",
+    "8"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-functions-recursion",
+   "bloom": "Evaluate",
+   "question": "What is the outcome of a recursive function that has no base case?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Endless calls until the stack is exhausted (stack overflow)",
+    "It returns 0",
+    "It runs once and stops",
+    "The compiler fixes it automatically"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-storage-scope",
+   "bloom": "Remember",
+   "question": "Which scope applies to a variable declared outside every function?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "File scope (global)",
+    "Block scope",
+    "Prototype scope",
+    "Function scope"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-storage-scope",
+   "bloom": "Understand",
+   "question": "What is the difference between scope/visibility and lifetime?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Scope is about where a name can be used; lifetime is about when its storage exists",
+    "They are two names for the same idea",
+    "Lifetime concerns only global variables",
+    "Scope concerns only run time"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-storage-scope",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int x = 1;\nvoid f(void) { printf(\"%d \", x); }\nint main(void) {\n    int x = 2;\n    {\n        int x = 3;\n        printf(\"%d \", x);\n    }\n    printf(\"%d \", x);\n    f();\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "3 2 1",
+    "1 2 3",
+    "3 3 1",
+    "3 2 2"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-storage-scope",
+   "bloom": "Analyze",
+   "question": "A static local variable is alive for the whole run but cannot be named outside its function. What does this show?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Visibility and lifetime are different things",
+    "Static variables are destroyed on return",
+    "Static variables are global",
+    "Scope and lifetime always match"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-storage-scope",
+   "bloom": "Evaluate",
+   "question": "Why does the notes' advice prefer parameters and return values to global variables?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Any function can change a global, so bugs are hard to trace",
+    "Globals are slower to read",
+    "Globals cannot hold arrays",
+    "Parameters never need initialising"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-storage-classes",
+   "bloom": "Remember",
+   "question": "What is the default initial value of a global or static variable?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "0",
+    "Garbage",
+    "-1",
+    "NULL only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-storage-classes",
+   "bloom": "Understand",
+   "question": "Where do automatic (auto) local variables normally live?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "On the stack",
+    "In the BSS area",
+    "In the Text segment",
+    "On the heap"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-storage-classes",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "void c(void) {\n    int a = 0;\n    static int s = 0;\n    a++; s++;\n    printf(\"%d%d \", a, s);\n}\nint main(void) {\n    c(); c(); c();\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "11 12 13",
+    "11 11 11",
+    "11 22 33",
+    "12 13 14"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-storage-classes",
+   "bloom": "Analyze",
+   "question": "What does extern int x; do?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It declares that x is defined elsewhere and creates no new storage",
+    "It defines x and sets it to 0",
+    "It makes x a register variable",
+    "It makes x private to the file"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m1-storage-classes",
+   "bloom": "Evaluate",
+   "question": "Which statement about the register storage class is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It is only a hint, and the address of a register variable cannot be taken",
+    "It forces the variable into a CPU register",
+    "It gives the variable a default value of 0",
+    "It makes the variable global"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-basics",
+   "bloom": "Remember",
+   "question": "What does a pointer variable store?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The memory address of another object",
+    "A copy of the object's value",
+    "The size of the object",
+    "The name of the object"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-basics",
+   "bloom": "Understand",
+   "question": "What does *p mean when p holds the address of x?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The value stored at that address (x itself)",
+    "The address of p",
+    "The address of x",
+    "The size of x"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-basics",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int x = 42;\n    int *p = &x;\n    int **pp = &p;\n    **pp = 9;\n    printf(\"%d %d\\n\", x, *p);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "9 9",
+    "42 9",
+    "9 42",
+    "42 42"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-basics",
+   "bloom": "Analyze",
+   "question": "What does the declaration int *a, b; create?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A pointer a and a plain int b",
+    "Two pointers a and b",
+    "Two plain ints",
+    "A pointer to a pointer"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-basics",
+   "bloom": "Evaluate",
+   "question": "Which is the safest practice for a pointer that does not yet have a target?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Initialise it to NULL and check before dereferencing",
+    "Leave it uninitialised",
+    "Assign it the address 0 and dereference it",
+    "Declare it as void * and dereference it directly"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-arith",
+   "bloom": "Remember",
+   "question": "If p is an int * holding address 1000 (int = 4 bytes), what is p + 1?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "1004",
+    "1001",
+    "1008",
+    "1000"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-arith",
+   "bloom": "Understand",
+   "question": "Why is pointer arithmetic scaled by the size of the pointed-to type?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "So p + i lands on the start of the i-th element whatever its size",
+    "Because pointers are always 4 bytes",
+    "To make addresses even",
+    "Because the compiler cannot add 1 to an address"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-arith",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int a[5] = {10, 20, 30, 40, 50};\n    int *p = a + 1;\n    int *e = &a[4];\n    printf(\"%d %td\\n\", *p, e - p);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "20 3",
+    "30 3",
+    "20 12",
+    "10 4"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-arith",
+   "bloom": "Analyze",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int b[3] = {5, 6, 7};\n    int *q = b;\n    int v = *q++;\n    (*q)++;\n    printf(\"%d %d %d\\n\", v, b[1], b[2]);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "5 7 7",
+    "5 6 7",
+    "6 6 7",
+    "5 7 6"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-arith",
+   "bloom": "Evaluate",
+   "question": "Which statement about pointer operations is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Subtracting two pointers into the same array gives the number of elements between them; adding two pointers is not allowed",
+    "Two pointers may be added to find their midpoint",
+    "Pointers may be multiplied by integers to scale them",
+    "Subtracting pointers gives a result in bytes always"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-arrays",
+   "bloom": "Remember",
+   "question": "What is a[i] defined as in terms of pointers?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "*(a + i)",
+    "&(a + i)",
+    "*a + i",
+    "a + *i"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-arrays",
+   "bloom": "Understand",
+   "question": "What is the difference between sizeof(a) for int a[5] and sizeof(p) for int *p = a (64-bit)?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "20 for the whole array, 8 for the pointer",
+    "Both are 20",
+    "Both are 8",
+    "4 for the array, 20 for the pointer"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-arrays",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int m[2][3] = { {1, 2, 3}, {4, 5, 6} };\n    printf(\"%d %d\\n\", m[1][2], *(*(m + 1) + 2));\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "6 6",
+    "6 5",
+    "5 6",
+    "3 6"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-arrays",
+   "bloom": "Analyze",
+   "question": "Why is s[0] = 'H' risky for char *s = \"hi\"; but safe for char s[] = \"hi\";?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The pointer refers to read-only string literal storage; the array holds a modifiable copy",
+    "Pointers cannot be indexed",
+    "Arrays are always stored in read-only memory",
+    "Only arrays can hold two characters"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-arrays",
+   "bloom": "Create",
+   "question": "Which declaration makes row a pointer to an array of 3 ints so that row[1][0] reaches the second row of m[2][3]?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "int (*row)[3] = m;",
+    "int *row[3] = m;",
+    "int row[3] = *m;",
+    "int **row = m;"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-functions",
+   "bloom": "Remember",
+   "question": "An array parameter declared int a[] in a function is really which type?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "int *a",
+    "int a[1]",
+    "const int a",
+    "int **a"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-functions",
+   "bloom": "Understand",
+   "question": "Why must a function never return the address of an ordinary local variable?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The local is destroyed when the function returns, so the pointer dangles",
+    "Locals cannot have addresses",
+    "The compiler cannot compute the address",
+    "It always returns NULL"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-functions",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "void fill(int *a, int n, int v) { for (int i = 0; i < n; i++) a[i] = v * (i + 1); }\nint *max_ptr(int *a, int n) {\n    int *m = a;\n    for (int i = 1; i < n; i++) if (a[i] > *m) m = &a[i];\n    return m;\n}\nint main(void) {\n    int v[5];\n    fill(v, 5, 3);\n    int *m = max_ptr(v, 5);\n    *m = 0;\n    int s = 0;\n    for (int i = 0; i < 5; i++) s += v[i];\n    printf(\"%d %td\\n\", s, m - v);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "30 4",
+    "15 4",
+    "30 5",
+    "45 0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-functions",
+   "bloom": "Analyze",
+   "question": "Which statement is true of const int *p and int *const p?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The first forbids changing *p; the second forbids changing p itself",
+    "Both forbid changing *p",
+    "The first forbids changing p; the second forbids changing *p",
+    "They are identical"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-functions",
+   "bloom": "Evaluate",
+   "question": "Which choice is a safe way for a function to return a pointer?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Return a pointer to a static variable or to malloc'd memory",
+    "Return &local",
+    "Return the address of a parameter copy that is destroyed",
+    "Return a pointer to an auto array declared in the function"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-funcptr",
+   "bloom": "Remember",
+   "question": "Which declaration makes op a pointer to a function taking (int, int) and returning int?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "int (*op)(int, int);",
+    "int *op(int, int);",
+    "int op(*int, *int);",
+    "int (op*)(int, int);"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-funcptr",
+   "bloom": "Understand",
+   "question": "How do you store the function add in the function pointer op?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "op = add;",
+    "op = add();",
+    "op = &add();",
+    "op = *add;"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-funcptr",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int add(int a, int b) { return a + b; }\nint sub(int a, int b) { return a - b; }\nint mul(int a, int b) { return a * b; }\nint main(void) {\n    int (*table[3])(int, int) = { add, sub, mul };\n    for (int i = 0; i < 3; i++) printf(\"%d \", table[i](6, 2));\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "8 4 12",
+    "8 12 4",
+    "4 8 12",
+    "12 4 8"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-funcptr",
+   "bloom": "Analyze",
+   "question": "What does int *fp(int); declare?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A function taking an int and returning an int pointer",
+    "A pointer to a function taking an int",
+    "An array of int pointers",
+    "A pointer to an int array"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-pointers-funcptr",
+   "bloom": "Evaluate",
+   "question": "Why is the comparator for qsort better written with (x > y) - (x < y) than with *a - *b?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Subtraction can overflow for extreme values",
+    "Subtraction is slower than comparison",
+    "qsort requires subtraction to be avoided in all cases",
+    "The subtraction version cannot sort negative numbers"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-dma-alloc",
+   "bloom": "Remember",
+   "question": "Which function allocates memory and sets every byte to zero?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "calloc",
+    "malloc",
+    "realloc",
+    "free"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-dma-alloc",
+   "bloom": "Understand",
+   "question": "Why is p = malloc(n * sizeof *p) the safest allocation idiom?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "sizeof *p is the element size whatever p's type is",
+    "It zero-fills the block",
+    "It avoids the NULL check",
+    "It allocates on the stack"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-dma-alloc",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main(void) {\n    int *z = calloc(4, sizeof *z);\n    printf(\"%d %d %d %d\\n\", z[0], z[1], z[2], z[3]);\n    free(z);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "0 0 0 0",
+    "garbage values",
+    "1 2 3 4",
+    "NULL"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-dma-alloc",
+   "bloom": "Analyze",
+   "question": "A programmer writes malloc(10) intending room for 10 ints. What is the problem?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It allocates 10 bytes, not 10 ints; multiply by sizeof(int)",
+    "It allocates 10 ints but uninitialised",
+    "It allocates 40 bytes",
+    "It always returns NULL"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-dma-alloc",
+   "bloom": "Evaluate",
+   "question": "For copying the string src into new heap memory, which allocation is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "malloc(strlen(src) + 1)",
+    "malloc(strlen(src))",
+    "malloc(sizeof src) where src is a char *",
+    "malloc(1)"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-dma-realloc",
+   "bloom": "Remember",
+   "question": "What does free(NULL) do?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Nothing: it is safe",
+    "Crashes the program",
+    "Frees all heap memory",
+    "Returns NULL"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-dma-realloc",
+   "bloom": "Understand",
+   "question": "Why is p = realloc(p, n) a risky idiom?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "If realloc fails it returns NULL and the only pointer to the old block is lost",
+    "realloc always moves the block",
+    "realloc zero-fills only the old part",
+    "realloc cannot grow a block"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-dma-realloc",
+   "bloom": "Apply",
+   "question": "An array starts with capacity 2 and doubles whenever it is full. After reading 6 values, what is the capacity?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "8",
+    "6",
+    "4",
+    "12"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-dma-realloc",
+   "bloom": "Analyze",
+   "question": "Which situation is a memory leak?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "p = malloc(20); p = malloc(40); free(p);",
+    "free(p); p = NULL;",
+    "free(NULL);",
+    "char *p = malloc(8); free(p); p = NULL;"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-dma-realloc",
+   "bloom": "Evaluate",
+   "question": "Which habit best prevents use-after-free and double free?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Set the pointer to NULL immediately after free",
+    "Call free twice to be safe",
+    "Never check malloc's result",
+    "Use the pointer once more after free to confirm"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-basics",
+   "bloom": "Remember",
+   "question": "Which operator accesses a member of a structure variable?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The dot operator",
+    "The arrow operator",
+    "The scope operator ::",
+    "The comma operator"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-basics",
+   "bloom": "Understand",
+   "question": "What does the declaration struct Student { ... }; do on its own?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Describes a new type but reserves no memory",
+    "Creates one Student variable",
+    "Allocates memory on the heap",
+    "Initialises all members to zero"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-basics",
+   "bloom": "Apply",
+   "question": "What does this program print on a typical 64-bit system?",
+   "code": "struct A { char a; int b; char c; };\nstruct B { int b; char a; char c; };\nint main(void) {\n    printf(\"%zu %zu\\n\", sizeof(struct A), sizeof(struct B));\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "12 8",
+    "6 6",
+    "8 12",
+    "12 12"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-basics",
+   "bloom": "Analyze",
+   "question": "Why can sizeof a structure be larger than the sum of its members?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The compiler inserts padding so members start at suitable addresses",
+    "Structures store a hidden header",
+    "Every member is rounded up to 8 bytes",
+    "Padding is added only to unions"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-basics",
+   "bloom": "Evaluate",
+   "question": "Which statement correctly sets the char array member name of struct variable s to \"Asha\"?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "strcpy(s.name, \"Asha\");",
+    "s.name = \"Asha\";",
+    "s->name = \"Asha\";",
+    "s.name == \"Asha\";"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-array",
+   "bloom": "Remember",
+   "question": "How are the elements of an array of structures stored in memory?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "One after another, contiguously",
+    "Scattered on the heap",
+    "Sorted by member value",
+    "Each in a separate file"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-array",
+   "bloom": "Understand",
+   "question": "In scanf(\"%d %19s %f\", &s[i].id, s[i].name, &s[i].marks), why does name have no &?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "An array name is already an address",
+    "Strings do not need to be stored",
+    "name is a pointer to a pointer",
+    "scanf adds the & itself"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-array",
+   "bloom": "Apply",
+   "question": "In the notes' example, records 101 Asha 88.5, 102 Ravi 72 and 103 Meena 91 are read. Who is the topper?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Meena (91.0)",
+    "Asha (88.5)",
+    "Ravi (72.0)",
+    "Nobody: marks are equal"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-array",
+   "bloom": "Analyze",
+   "question": "A bubble sort on student records swaps only s[j].marks. What goes wrong?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Names and ids stay behind while the marks move, scrambling the records",
+    "Nothing: the sort is correct",
+    "The array shrinks",
+    "The compiler rejects the swap"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-array",
+   "bloom": "Create",
+   "question": "To sort records by marks in descending order, which swap should be used?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Student t = s[j]; s[j] = s[j + 1]; s[j + 1] = t;",
+    "float t = s[j].marks; s[j].marks = s[j + 1].marks; s[j + 1].marks = t;",
+    "s[j] == s[j + 1];",
+    "swap(s[j].name, s[j + 1].name);"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-nested",
+   "bloom": "Remember",
+   "question": "How do you reach the year member of the dob member of structure variable s?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "s.dob.year",
+    "s->dob->year",
+    "s.year.dob",
+    "dob.s.year"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-nested",
+   "bloom": "Understand",
+   "question": "Why can a structure not contain a member of its own type?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It would have infinite size; a pointer to its own type is allowed",
+    "Structures cannot have members",
+    "Only unions may do that",
+    "The member would be read-only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-nested",
+   "bloom": "Apply",
+   "question": "In the notes, struct Student has int id, char name[20] and struct Date dob (three ints). What does sizeof give?",
+   "code": "struct Date { int day, month, year; };\nstruct Student { int id; char name[20]; struct Date dob; };\nint main(void) {\n    printf(\"%zu\\n\", sizeof(struct Student));\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "36",
+    "28",
+    "24",
+    "40"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-nested",
+   "bloom": "Analyze",
+   "question": "Given struct Student *p = &s;, which expression reaches the month of the date of birth?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "p->dob.month",
+    "p->dob->month",
+    "p.dob.month",
+    "(*p)->dob.month"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-nested",
+   "bloom": "Evaluate",
+   "question": "Which is the right way to give struct Date member dob values at initialisation?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "struct Student s = {101, \"Asha\", {14, 3, 2006}};",
+    "struct Student s = {101, \"Asha\", 14, 3, 2006, {}};",
+    "s.dob = {14, 3, 2006}; after declaration",
+    "struct Student s = dob(14, 3, 2006);"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-functions",
+   "bloom": "Remember",
+   "question": "When a structure is passed to a function by value, what happens?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Its members are copied into the parameter",
+    "Only its address is passed",
+    "It is passed as a global",
+    "The function receives a pointer to its first member only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-functions",
+   "bloom": "Understand",
+   "question": "Why is passing a large structure by const pointer often preferred?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It copies one address instead of the whole structure and prevents modification",
+    "Pointers are always faster than values for ints",
+    "Structures cannot be passed by value",
+    "It lets the function return two structures"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-functions",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "typedef struct { double x, y; } Vec;\ndouble dot_scaled(Vec a, Vec b) { a.x *= 2; return a.x * b.x + a.y * b.y; }\nint main(void) {\n    Vec a = {1, 2}, b = {3, 4};\n    printf(\"%.1f \", dot_scaled(a, b));\n    printf(\"(%.1f, %.1f)\\n\", a.x, a.y);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "14.0 (1.0, 2.0)",
+    "14.0 (2.0, 2.0)",
+    "10.0 (1.0, 2.0)",
+    "14.0 (3.0, 4.0)"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-functions",
+   "bloom": "Analyze",
+   "question": "A structure contains an array member and is passed by value. What happens to the array?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The whole array is copied too",
+    "Only its address is copied",
+    "It is not copied",
+    "It becomes read-only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-functions",
+   "bloom": "Evaluate",
+   "question": "A function modifies a Vec and the caller must see the change. Which parameter is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Vec *v",
+    "Vec v",
+    "const Vec v",
+    "const Vec *v"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-selfref",
+   "bloom": "Remember",
+   "question": "What does a self-referential structure contain?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A pointer to a structure of its own type",
+    "A copy of itself",
+    "An array of itself",
+    "A function that deletes itself"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-selfref",
+   "bloom": "Understand",
+   "question": "In a singly linked list, what is the next member of the last node?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "NULL",
+    "The head",
+    "Garbage",
+    "0 only after free"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-selfref",
+   "bloom": "Apply",
+   "question": "Four values 10, 20, 30, 40 are pushed one after another at the front of an initially empty list. How does traversal from head print them?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "40 30 20 10",
+    "10 20 30 40",
+    "40 10 20 30",
+    "10 40 20 30"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-selfref",
+   "bloom": "Analyze",
+   "question": "Why must the next pointer be saved before free(head) when freeing a list?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Once freed, the node's next member can no longer be read safely",
+    "free sets next to NULL",
+    "free changes the data field only",
+    "head cannot be freed otherwise"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-selfref",
+   "bloom": "Evaluate",
+   "question": "Compared with an array, which statement about a linked list is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Inserting at the front is a couple of pointer changes, but reaching the k-th element takes k steps",
+    "Element k is reached instantly",
+    "It needs no extra memory",
+    "Inserting at the front shifts every element"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-bitfields",
+   "bloom": "Remember",
+   "question": "What range of values can the bit field unsigned mode : 3; hold?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "0 to 7",
+    "0 to 3",
+    "0 to 8",
+    "-4 to 3"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-bitfields",
+   "bloom": "Understand",
+   "question": "Why should bit-field structures not be written to a file for other machines to read?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The bit order is implementation-defined, so layouts differ between compilers",
+    "Bit fields cannot be stored",
+    "Files accept only whole bytes",
+    "Bit fields are encrypted"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-bitfields",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "struct S { unsigned mode : 3; unsigned level : 4; };\nint main(void) {\n    struct S s = {0, 15};\n    s.mode = 9;\n    s.level++;\n    printf(\"%u %u\\n\", s.mode, s.level);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "1 0",
+    "9 16",
+    "1 16",
+    "9 0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-bitfields",
+   "bloom": "Analyze",
+   "question": "Why is &s.mode (the address of a bit field) not allowed?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A bit field can start in the middle of a byte, so it has no ordinary address",
+    "Bit fields are constants",
+    "Pointers cannot point to unsigned values",
+    "It is allowed in standard C"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-bitfields",
+   "bloom": "Evaluate",
+   "question": "When are bit fields a good choice?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "When many small flags or values must be packed compactly and portability across compilers is not needed",
+    "When code must be as fast as possible in all cases",
+    "When values need negative ranges larger than int",
+    "When structures must be exchanged between platforms in binary"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-pointers",
+   "bloom": "Remember",
+   "question": "Which expression is shorthand for (*p).id?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "p->id",
+    "p.id",
+    "*p.id",
+    "&p->id"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-pointers",
+   "bloom": "Understand",
+   "question": "Why does *p.id fail to compile when p is a pointer to a structure?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It parses as *(p.id), and p is not a structure",
+    "The arrow operator is required for ints",
+    "id is private",
+    "Pointers cannot have members"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-pointers",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "typedef struct { int id; float marks; } Student;\nvoid bump(Student *p) { p->marks += 5; }\nint main(void) {\n    Student s = {7, 88.5f};\n    bump(&s);\n    printf(\"%.1f\\n\", s.marks);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "93.5",
+    "88.5",
+    "5.0",
+    "98.5"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-pointers",
+   "bloom": "Analyze",
+   "question": "With Student *arr = malloc(3 * sizeof *arr);, why is arr[i].id written with a dot?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "arr[i] is already a structure, because the subscript dereferenced the pointer",
+    "arr is a structure",
+    "The dot works only on heap memory",
+    "Arrows are only for local variables"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-structs-pointers",
+   "bloom": "Create",
+   "question": "Which loop prints id of every element of a heap array arr of n Student records using a walking pointer q?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "for (Student *q = arr; q < arr + n; q++) printf(\"%d \", q->id);",
+    "for (Student *q = arr; q < n; q++) printf(\"%d \", q.id);",
+    "for (Student q = arr; q != NULL; q++) printf(\"%d \", q);",
+    "for (Student *q = arr + n; q > arr; q++) printf(\"%d \", q->id);"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-unions-basics",
+   "bloom": "Remember",
+   "question": "How large is a union?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "As large as its largest member (with alignment)",
+    "The sum of all members",
+    "Always 8 bytes",
+    "As large as its smallest member"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-unions-basics",
+   "bloom": "Understand",
+   "question": "What does it mean that only one member of a union is valid at a time?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Writing one member overwrites the bytes another was using",
+    "Unions allow only one member to be declared",
+    "Only the first member can ever be read",
+    "Members are read-only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-unions-basics",
+   "bloom": "Apply",
+   "question": "On a little-endian machine, what does this program print?",
+   "code": "union Data { int i; float f; char c[4]; };\nint main(void) {\n    union Data u;\n    u.i = 65;\n    printf(\"%d %c\\n\", u.i, u.c[0]);\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "65 A",
+    "65 65",
+    "A 65",
+    "0 A"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-unions-basics",
+   "bloom": "Analyze",
+   "question": "In the patient-record example, why does the structure contain the char type field next to the union?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "As a tag telling which union member is currently valid",
+    "To pad the structure",
+    "Unions must be followed by a char",
+    "To store the patient's name"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-unions-basics",
+   "bloom": "Create",
+   "question": "You need a Patient record that stores days and room for in-patients but fee and doctor's name for out-patients, sharing space. Which design fits?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A struct with common fields, a type tag, and a union of two inner structures",
+    "Two independent global arrays",
+    "A union with the common fields only",
+    "A struct with every field and no tag"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-unions-compare",
+   "bloom": "Remember",
+   "question": "Which keyword declares a type whose members share one block of memory?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "union",
+    "struct",
+    "typedef",
+    "enum"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-unions-compare",
+   "bloom": "Understand",
+   "question": "Which statement about initialising a union with a brace list is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Only the first member is initialised",
+    "Every member must be given a value",
+    "The last member is initialised",
+    "Unions cannot be initialised"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-unions-compare",
+   "bloom": "Apply",
+   "question": "What does this program print on a typical 64-bit system?",
+   "code": "struct S { int i; float f; char c; };\nunion U { int i; float f; char c; };\nint main(void) {\n    printf(\"%zu %zu\\n\", sizeof(struct S), sizeof(union U));\n    return 0;\n}",
+   "lang": "c",
+   "options": [
+    "12 4",
+    "9 4",
+    "12 12",
+    "4 12"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-unions-compare",
+   "bloom": "Analyze",
+   "question": "Why is struct S { int; float; char; } 12 bytes rather than 9?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Padding rounds its size up to a multiple of 4",
+    "Characters occupy 4 bytes always",
+    "The compiler adds a union",
+    "A struct needs a terminating byte"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-unions-compare",
+   "bloom": "Evaluate",
+   "question": "Which description best contrasts a structure with a union?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A structure says 'I have all of these'; a union says 'I have one of these'",
+    "A union stores all members separately; a structure overlaps them",
+    "Structures are always smaller",
+    "Unions are for strings only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-text",
+   "bloom": "Remember",
+   "question": "What does fopen return if the file cannot be opened?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "NULL",
+    "-1",
+    "0 as an int",
+    "EOF"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-text",
+   "bloom": "Understand",
+   "question": "What does opening an existing file with mode \"w\" do?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Erases its contents",
+    "Appends to the end",
+    "Opens it read-only",
+    "Fails with NULL"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-text",
+   "bloom": "Apply",
+   "question": "In the notes, a file holds \"C is fun\\n\" and \"Files too\\n\" and is read with fgetc to EOF. What are chars and lines?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "chars=19 lines=2",
+    "chars=17 lines=2",
+    "chars=19 lines=1",
+    "chars=20 lines=2"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-text",
+   "bloom": "Analyze",
+   "question": "Why does while (!feof(fp)) often process the last record twice?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "feof becomes true only after a read has already failed",
+    "feof is true before reading",
+    "feof reads one extra record itself",
+    "The file is opened twice"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-text",
+   "bloom": "Evaluate",
+   "question": "Which loop condition reads a text file to the end correctly?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "while (fscanf(fp, \"%d %19s %f\", &id, name, &m) == 3)",
+    "while (!feof(fp))",
+    "while (fp != NULL)",
+    "while (fscanf(fp, ...) != 0)"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-binary",
+   "bloom": "Remember",
+   "question": "Which function writes raw bytes of data to a file?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "fwrite",
+    "fprintf",
+    "fputs",
+    "fgets"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-binary",
+   "bloom": "Understand",
+   "question": "What does fread(&in, sizeof in, 1, fp) == 1 mean?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "One complete record was read",
+    "One byte was read",
+    "The file has one record only",
+    "The record has size one"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-binary",
+   "bloom": "Apply",
+   "question": "A Student record is 28 bytes. How many bytes does a binary file with 3 such records hold?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "84",
+    "28",
+    "31",
+    "56"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-binary",
+   "bloom": "Analyze",
+   "question": "Why does fwrite of a structure containing a pointer give poor results for the next run?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The pointer's address is saved, which means nothing in another run",
+    "fwrite cannot write pointers at all",
+    "It saves the data pointed to automatically",
+    "The structure becomes text"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-binary",
+   "bloom": "Evaluate",
+   "question": "Which statement compares text and binary storage of the int 12345 correctly?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Text uses 5 bytes (one per digit); binary uses 4 bytes",
+    "Text uses 4 bytes; binary uses 5",
+    "Both use 5 bytes",
+    "Both use 4 bytes"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-seek",
+   "bloom": "Remember",
+   "question": "Which function returns the current byte offset in a file?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "ftell",
+    "fseek",
+    "rewind",
+    "fflush"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-seek",
+   "bloom": "Understand",
+   "question": "For records of 28 bytes, where does record 2 start, counting from byte 0?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "56",
+    "28",
+    "84",
+    "2"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-seek",
+   "bloom": "Apply",
+   "question": "After reading record 1 (28-byte records), which call positions the file at the start of that record again?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "fseek(fp, -(long)sizeof(Student), SEEK_CUR);",
+    "fseek(fp, sizeof(Student), SEEK_SET);",
+    "rewind(fp);",
+    "fseek(fp, 0, SEEK_END);"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-seek",
+   "bloom": "Analyze",
+   "question": "What is required between a read and a write on the same r+b stream?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A call to fseek (or fflush)",
+    "A call to fclose",
+    "Nothing at all",
+    "A call to malloc"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-files-seek",
+   "bloom": "Create",
+   "question": "To print the number of records in a file of 28-byte records, which code is right?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "fseek(fp, 0, SEEK_END); long n = ftell(fp) / (long)sizeof(Student);",
+    "long n = ftell(fp) * sizeof(Student);",
+    "rewind(fp); long n = fseek(fp, 0, SEEK_SET);",
+    "long n = sizeof(fp) / 28;"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-cmdline-args",
+   "bloom": "Remember",
+   "question": "In main(int argc, char *argv[]), what is argv[0]?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The program name",
+    "The first user argument",
+    "The number of arguments",
+    "NULL"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-cmdline-args",
+   "bloom": "Understand",
+   "question": "For ./greet Asha 3, what is argc?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-cmdline-args",
+   "bloom": "Apply",
+   "question": "Run as ./prog 10 20 30 40, a program sums atoi(argv[i]) for i from 1 to argc - 1. What is the sum?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "100",
+    "10",
+    "90",
+    "40"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-cmdline-args",
+   "bloom": "Analyze",
+   "question": "Why is argv[2] + 1 not the numeric value of the argument plus one?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "argv[2] is a string, so adding 1 is pointer arithmetic",
+    "argv holds only integers",
+    "+ is not allowed on arguments",
+    "The shell converts it to a float"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m2-cmdline-args",
+   "bloom": "Evaluate",
+   "question": "Why use strtol with an end pointer instead of atoi to validate an argument?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It can detect trailing non-digit characters such as in \"3x\"",
+    "atoi cannot read digits",
+    "strtol is the only function that returns an int",
+    "atoi crashes on any input"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-oop-paradigm",
+   "bloom": "Remember",
+   "question": "Which pair of OOP features is covered later, in Module 4?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Inheritance and polymorphism",
+    "Encapsulation and abstraction",
+    "Classes and objects",
+    "Constructors and destructors"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-oop-paradigm",
+   "bloom": "Understand",
+   "question": "According to the notes, why does hiding data make a program easier to get right?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "If only a few functions can change a value, only those need to be checked when something goes wrong",
+    "It keeps the data secret from the user",
+    "It makes the program run faster",
+    "It removes the need for functions"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-oop-paradigm",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Account {\n    double balance = 0;\npublic:\n    void deposit(double a) { if (a > 0) balance += a; }\n    double getBalance() const { return balance; }\n};\nint main() {\n    Account acc;\n    acc.deposit(500);\n    acc.deposit(-20);\n    cout << acc.getBalance() << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "500",
+    "480",
+    "-20",
+    "0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-oop-paradigm",
+   "bloom": "Analyze",
+   "question": "A programmer says 'OOP just means using classes.' Which analysis fits the notes?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Classes are the tool; the idea is objects with hidden internals, and a class with only public data and no behaviour is just a C structure",
+    "Correct: any program using class is object-oriented",
+    "Wrong: OOP means avoiding functions",
+    "Correct: classes are the only OOP feature"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-oop-paradigm",
+   "bloom": "Evaluate",
+   "question": "In the procedural picture of the notes, what is the main risk of keeping the balance as global data?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Any function, including a buggy one, can change it",
+    "Global data cannot be read",
+    "Functions cannot be named deposit()",
+    "It uses more memory"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-oop-cpp-basics",
+   "bloom": "Remember",
+   "question": "Which operator is used with cin to read a value?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    ">>",
+    "<<",
+    "&",
+    "::"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-oop-cpp-basics",
+   "bloom": "Understand",
+   "question": "How does a C++ reference differ from a pointer?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It must be bound when declared, can never be re-bound and can never be null",
+    "It can be null",
+    "It can be re-bound to another variable at any time",
+    "It must be dereferenced with *"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-oop-cpp-basics",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "void addOne(int &n) { n++; }\nint main() {\n    int x = 5;\n    int &r = x;\n    r = 9;\n    addOne(x);\n    cout << x << \" \" << r << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "10 10",
+    "9 10",
+    "10 9",
+    "9 9"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-oop-cpp-basics",
+   "bloom": "Analyze",
+   "question": "Why must memory from new[] be released with delete[] and not free?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "new also runs constructors and the matching delete form must be used; malloc/new/free/delete must not be mixed",
+    "free cannot free arrays",
+    "delete[] is faster",
+    "free works only on ints"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-oop-cpp-basics",
+   "bloom": "Evaluate",
+   "question": "What is the difference between endl and '\\n' when printing with cout?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "endl prints a newline and flushes the output; '\\n' only prints the newline",
+    "They are identical",
+    "endl prints two newlines",
+    "'\\n' flushes the stream"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-classes-basics",
+   "bloom": "Remember",
+   "question": "What is an object?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A variable of a class type (an instance of the class)",
+    "A blueprint for a class",
+    "A header file",
+    "A member function"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-classes-basics",
+   "bloom": "Understand",
+   "question": "Why does making a million objects of a class not copy its member functions a million times?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The member functions exist once and are shared; each object stores only its data",
+    "The compiler deletes unused functions",
+    "Objects hold function pointers to every function",
+    "Member functions are copied lazily"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-classes-basics",
+   "bloom": "Apply",
+   "question": "What does this program print on a typical 64-bit system?",
+   "code": "class Rectangle {\npublic:\n    double w, h;\n    double area() { return w * h; }\n    void scale(double k) { w *= k; h *= k; }\n};\nint main() {\n    Rectangle a, b;\n    a.w = 3; a.h = 4;\n    b = a;\n    b.scale(2);\n    cout << a.area() << \" \" << b.area() << \" \" << sizeof(Rectangle) << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "12 48 16",
+    "12 12 16",
+    "12 48 24",
+    "7 14 16"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-classes-basics",
+   "bloom": "Analyze",
+   "question": "What does Rectangle a(); declare?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A function named a returning a Rectangle (the most vexing parse)",
+    "A Rectangle object named a",
+    "A pointer to a Rectangle",
+    "A syntax error"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-classes-basics",
+   "bloom": "Evaluate",
+   "question": "What is the difference between a C++ struct and a class?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A struct defaults to public access and a class to private; otherwise they are the same",
+    "A struct cannot have functions",
+    "A class cannot have data",
+    "A struct is always smaller"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-classes-access",
+   "bloom": "Remember",
+   "question": "What is the default access of members in a class?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "private",
+    "public",
+    "protected",
+    "There is no default"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-classes-access",
+   "bloom": "Understand",
+   "question": "Who can use a protected member?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The class, its friends and derived classes, but not outsiders",
+    "Anyone",
+    "Only the class itself",
+    "Only the main function"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-classes-access",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Student {\n    int marks;\npublic:\n    void set(int m) { marks = (m < 0) ? 0 : (m > 100 ? 100 : m); }\n    int getMarks() const { return marks; }\n    string grade() const { return marks >= 90 ? \"S\" : marks >= 75 ? \"A\" : \"B\"; }\n};\nint main() {\n    Student s;\n    s.set(120);\n    cout << s.getMarks() << \" \" << s.grade() << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "100 S",
+    "120 S",
+    "100 A",
+    "0 B"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-classes-access",
+   "bloom": "Analyze",
+   "question": "Why can sameMarks(const Student &o) read o.marks even though marks is private?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Access is controlled per class, not per object",
+    "marks is secretly public",
+    "const references ignore access rules",
+    "o is a friend"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-classes-access",
+   "bloom": "Evaluate",
+   "question": "Which statement about private data is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It is a compile-time check to prevent accidents, not protection against a determined programmer",
+    "It makes data completely secure",
+    "It prevents any function from reading the data",
+    "It works only for strings"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-ctor-constructors",
+   "bloom": "Remember",
+   "question": "What is the return type of a constructor?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It has none, not even void",
+    "void",
+    "The class type",
+    "int"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-ctor-constructors",
+   "bloom": "Understand",
+   "question": "When does the compiler supply a default constructor?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Only if you declare no constructor at all",
+    "Always",
+    "Only if the class has no data members",
+    "Only for abstract classes"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-ctor-constructors",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Box {\npublic:\n    Box() { cout << \"default\\n\"; }\n    Box(int s) { cout << \"cube \" << s << \"\\n\"; }\n    Box(int a, int b, int c) { cout << \"box \" << a << \"x\" << b << \"x\" << c << \"\\n\"; }\n};\nint main() {\n    Box a;\n    Box b(3);\n    Box c(2, 3, 4);\n    Box arr[2];\n}",
+   "lang": "cpp",
+   "options": [
+    "default / cube 3 / box 2x3x4 / default / default",
+    "cube 3 / box 2x3x4 / default",
+    "default / cube 3 / box 2x3x4",
+    "default / default / cube 3 / box 2x3x4"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-ctor-constructors",
+   "bloom": "Analyze",
+   "question": "Why must a const data member be initialised in the member initialiser list?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "By the time the constructor body runs the member already exists and being const cannot be assigned",
+    "const members are initialised to zero automatically",
+    "The body cannot use members",
+    "Only reference members need it"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-ctor-constructors",
+   "bloom": "Evaluate",
+   "question": "A class defines only Box(int s). What happens to the declaration Box a;?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It does not compile unless a default constructor is added",
+    "It compiles and a is zero",
+    "The compiler supplies Box()",
+    "It calls Box(int) with a garbage argument"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-ctor-copy",
+   "bloom": "Remember",
+   "question": "Which is the correct signature of a copy constructor of class X?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "X(const X &other)",
+    "X(X other)",
+    "X(const X other)",
+    "void X(const X &other)"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-ctor-copy",
+   "bloom": "Understand",
+   "question": "Why must a copy constructor take its argument by reference?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Passing by value would need the copy constructor itself, forever",
+    "References are faster for ints",
+    "Constructors cannot take values",
+    "It is only a convention"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-ctor-copy",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Noisy {\npublic:\n    Noisy() {}\n    Noisy(const Noisy &) { cout << \"copy \"; }\n};\nvoid byValue(Noisy n) {}\nvoid byRef(const Noisy &n) {}\nint main() {\n    Noisy a;\n    Noisy b = a;\n    Noisy c(a);\n    byValue(a);\n    byRef(a);\n    cout << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "copy copy copy",
+    "copy",
+    "copy copy",
+    "copy copy copy copy"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-ctor-copy",
+   "bloom": "Analyze",
+   "question": "Why does the compiler-generated copy of a class owning a raw array pointer cause a crash?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Both objects point at the same array and it is freed twice",
+    "The pointer is set to NULL",
+    "The copy leaves the array uninitialised",
+    "The compiler deletes the array immediately"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-ctor-copy",
+   "bloom": "Evaluate",
+   "question": "Box b = a; with existing Box a invokes which special member?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The copy constructor, because it is initialisation, not assignment",
+    "The assignment operator",
+    "The destructor",
+    "The default constructor"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-dtor",
+   "bloom": "Remember",
+   "question": "How many destructors can a class have?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "One",
+    "Any number",
+    "Two",
+    "One per member"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-dtor",
+   "bloom": "Understand",
+   "question": "When is an object created with new destroyed?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Only when delete is called on it",
+    "At the end of the block",
+    "When main ends automatically",
+    "When its constructor ends"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-dtor",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "struct T {\n    string n;\n    T(string s) : n(s) { cout << n << \" \"; }\n    ~T() { cout << \"~\" << n << \" \"; }\n};\nint main() {\n    T a(\"A\");\n    T b(\"B\");\n}",
+   "lang": "cpp",
+   "options": [
+    "A B ~B ~A",
+    "A B ~A ~B",
+    "~A ~B A B",
+    "A ~A B ~B"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-dtor",
+   "bloom": "Analyze",
+   "question": "In the Tracer example, where is the global object G destroyed relative to main's locals?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "After main returns, after all locals",
+    "Before the locals",
+    "At the first closing brace",
+    "It is never destroyed"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-dtor",
+   "bloom": "Evaluate",
+   "question": "What does the RAII idea recommend?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Acquire the resource in the constructor and release it in the destructor",
+    "Release resources manually at the end of main",
+    "Avoid destructors",
+    "Allocate in the destructor"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-this-pointer",
+   "bloom": "Remember",
+   "question": "What is this inside a non-static member function?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A hidden pointer to the object the function was called on",
+    "A copy of the object",
+    "The class name",
+    "A reference to the class"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-this-pointer",
+   "bloom": "Understand",
+   "question": "Why does a chainable add(int) return Counter & rather than Counter?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A reference returns the same object; returning by value would work on copies",
+    "References are faster for ints",
+    "Constructors require it",
+    "Chaining requires void"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-this-pointer",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Counter {\n    int n;\npublic:\n    Counter(int n) { this->n = n; }\n    Counter &add(int k) { n += k; return *this; }\n    Counter &twice() { n *= 2; return *this; }\n    int get() const { return n; }\n};\nint main() {\n    Counter c(1);\n    c.add(4).twice().add(1);\n    cout << c.get() << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "11",
+    "5",
+    "10",
+    "6"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-this-pointer",
+   "bloom": "Analyze",
+   "question": "Why does c.same(d) give false for two counters that both hold 11?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "same compares addresses (this == &o), so different objects are not the same object",
+    "11 is not equal to 11",
+    "same compares only strings",
+    "d is const"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-this-pointer",
+   "bloom": "Evaluate",
+   "question": "Which statement about this is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Static member functions have no this pointer",
+    "Every function has this",
+    "this is a data member",
+    "this can be assigned a new address"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-data",
+   "bloom": "Remember",
+   "question": "How many copies of a static data member exist?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "One, shared by all objects",
+    "One per object",
+    "Two",
+    "None until an object exists"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-data",
+   "bloom": "Understand",
+   "question": "Where must a static data member be defined and initialised (before C++17 inline)?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Once outside the class, e.g. int Book::alive = 0;",
+    "Inside the constructor",
+    "Inside every member function",
+    "In the destructor"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-data",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Book {\npublic:\n    static int alive;\n    Book() { alive++; }\n    ~Book() { alive--; }\n};\nint Book::alive = 0;\nint main() {\n    Book a, b;\n    cout << Book::alive << \" \";\n    {\n        Book c;\n        cout << Book::alive << \" \";\n    }\n    cout << Book::alive << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "2 3 2",
+    "2 2 2",
+    "3 3 3",
+    "0 3 2"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-data",
+   "bloom": "Analyze",
+   "question": "A program compiles but fails at link time with 'undefined reference to Book::alive'. What is the likely cause?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The static data member was declared in the class but never defined outside it",
+    "The constructor is missing",
+    "alive is private",
+    "Book has no destructor"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-data",
+   "bloom": "Evaluate",
+   "question": "To give every Book a unique serial number starting at 1001, what design is best?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A private static nextSerial initialised to 1001 and incremented in the constructor",
+    "A non-static serial initialised to 1001 in every object",
+    "A global array of serials",
+    "Setting the static to 1001 in the constructor each time"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-func",
+   "bloom": "Remember",
+   "question": "How is a static member function normally called?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "ClassName::function()",
+    "object->function() only",
+    "this->function()",
+    "function::ClassName()"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-func",
+   "bloom": "Understand",
+   "question": "Why can a static member function not use ordinary data members directly?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It has no this pointer, so there is no object to take them from",
+    "Static functions cannot read anything",
+    "Data members are always private",
+    "It runs before main only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-func",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Temp {\npublic:\n    static double toF(double c) { return c * 9 / 5 + 32; }\n};\nint main() {\n    cout << Temp::toF(100) << \" \" << Temp::toF(0) << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "212 32",
+    "100 0",
+    "212 0",
+    "32 212"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-func",
+   "bloom": "Analyze",
+   "question": "A programmer writes static int get() { return c; } where c is a non-static member. What happens?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It is an error: there is no object whose c could be used",
+    "It returns 0",
+    "It returns the first object's c",
+    "It compiles with a warning"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-func",
+   "bloom": "Evaluate",
+   "question": "How can code outside the class read a private static counter?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Through a public static member function such as Temp::count()",
+    "By making the counter public always",
+    "It cannot be read",
+    "Through this->counter"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-objects",
+   "bloom": "Remember",
+   "question": "When is a global object constructed?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Before main starts",
+    "When main ends",
+    "At its first use inside a function",
+    "Never automatically"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-objects",
+   "bloom": "Understand",
+   "question": "When is a static local object constructed?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The first time control reaches its declaration",
+    "At program start",
+    "Each time the function is called",
+    "When the function returns"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-objects",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "struct O {\n    string n;\n    O(string s) : n(s) { cout << \"+\" << n << \" \"; }\n    ~O() { cout << \"-\" << n << \" \"; }\n};\nvoid f() {\n    static O s(\"s\");\n    O a(\"a\");\n}\nint main() {\n    f();\n    f();\n}",
+   "lang": "cpp",
+   "options": [
+    "+s +a -a +a -a -s",
+    "+s +a -a -a -s",
+    "+a +s -a +a -a -s",
+    "+s +a -a +s -s"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-objects",
+   "bloom": "Analyze",
+   "question": "Why is the static local destroyed after the automatic object a in the example?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It lives until program exit, while a is destroyed when f() returns",
+    "Statics are destroyed first",
+    "a is global",
+    "Destruction order is random"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-static-objects",
+   "bloom": "Evaluate",
+   "question": "Which statement about global objects in different source files is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The order in which they are constructed is unspecified, so one must not depend on another",
+    "They are constructed in alphabetical order of file names",
+    "They are constructed in the order of the link command always",
+    "They are constructed after main"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-constfn",
+   "bloom": "Remember",
+   "question": "Where is const written to make a member function constant?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "After the parameter list",
+    "Before the class name",
+    "Before the function name only",
+    "Inside the body"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-constfn",
+   "bloom": "Understand",
+   "question": "Which functions may a const object call?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Only const member functions",
+    "Any function",
+    "Only static functions",
+    "Only constructors"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-constfn",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Account {\n    double balance;\n    mutable int reads;\npublic:\n    Account(double b) : balance(b), reads(0) {}\n    double getBalance() const { reads++; return balance; }\n    int readCount() const { return reads; }\n};\nint main() {\n    const Account fixed(10);\n    cout << fixed.getBalance() << \" \";\n    cout << fixed.readCount() << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "10 1",
+    "10 0",
+    "0 1",
+    "1 10"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-constfn",
+   "bloom": "Analyze",
+   "question": "Why can getBalance() change reads although it is const?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "reads is declared mutable",
+    "const functions may change any member",
+    "reads is static",
+    "const is ignored for ints"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-constfn",
+   "bloom": "Evaluate",
+   "question": "Why should every function that does not modify the object be marked const?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Otherwise it cannot be called on const objects or through const references",
+    "It makes the function run faster",
+    "It allows the function to be virtual",
+    "It hides the function from derived classes"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-inline",
+   "bloom": "Remember",
+   "question": "Which member functions are implicitly inline?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Those defined inside the class body",
+    "Those declared in the class and defined outside",
+    "Static functions only",
+    "Constructors only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-inline",
+   "bloom": "Understand",
+   "question": "What is inline in C++ primarily?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A request to the compiler to replace calls with the function body",
+    "A command that is always obeyed",
+    "A way to hide a function",
+    "A type of macro that is expanded by the preprocessor"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-inline",
+   "bloom": "Apply",
+   "question": "What does this program print when i is 3?",
+   "code": "#define SQUARE(x) x * x\ninline int square(int x) { return x * x; }\nint main() {\n    int i = 3;\n    cout << SQUARE(i + 1) << \" \" << square(i + 1) << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "7 16",
+    "16 16",
+    "7 7",
+    "16 7"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-inline",
+   "bloom": "Analyze",
+   "question": "Why does SQUARE(i + 1) give 7?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The macro expands to i + 1 * i + 1 without brackets",
+    "Macros evaluate i twice",
+    "The inline function is called",
+    "i is changed by the macro"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-inline",
+   "bloom": "Evaluate",
+   "question": "Which statement about inlining trade-offs is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It removes call overhead but can enlarge the program because each use gets a copy of the body",
+    "It always makes programs smaller",
+    "It is required for recursion",
+    "It changes the function's behaviour"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-friend-func",
+   "bloom": "Remember",
+   "question": "Is a friend function a member of the class that declares it?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "No, it is an ordinary non-member function with access to private members",
+    "Yes",
+    "Only if defined inside the class",
+    "Only if it is static"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-friend-func",
+   "bloom": "Understand",
+   "question": "How is a friend function defined outside the class?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Without the friend keyword and without ClassName::",
+    "With ClassName:: before its name",
+    "With the friend keyword",
+    "As a static member"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-friend-func",
+   "bloom": "Apply",
+   "question": "A friend function total(Meter, Feet) returns metres plus feet x 0.3048. For 2 metres and 10 feet it prints?",
+   "code": "class Feet;\nclass Meter {\n    double m;\npublic:\n    Meter(double v) : m(v) {}\n    friend double total(const Meter &, const Feet &);\n};\nclass Feet {\n    double f;\npublic:\n    Feet(double v) : f(v) {}\n    friend double total(const Meter &, const Feet &);\n};\ndouble total(const Meter &a, const Feet &b) { return a.m + b.f * 0.3048; }\nint main() {\n    cout << total(Meter(2), Feet(10)) << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "5.048",
+    "12",
+    "3.048",
+    "2.3048"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-friend-func",
+   "bloom": "Analyze",
+   "question": "Why does total need friendship with both classes?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It reads the private data of two different classes",
+    "It must be a member of both",
+    "Friendship is required for any function",
+    "To avoid including headers"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-friend-func",
+   "bloom": "Evaluate",
+   "question": "Which statement about using friends is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Every friend widens the code that must be checked when the class's invariants break, so use sparingly",
+    "Friends are always the best design",
+    "Friends improve encapsulation",
+    "A public getter never works instead"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-friend-class",
+   "bloom": "Remember",
+   "question": "What does friend class Mechanic; inside Engine grant?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "All member functions of Mechanic may use Engine's private members",
+    "Engine may use Mechanic's private members",
+    "Only one function of Mechanic gets access",
+    "Nothing until Mechanic is derived"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-friend-class",
+   "bloom": "Understand",
+   "question": "Which is NOT a limit of friendship?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It is mutual",
+    "It is one-way",
+    "It is not inherited",
+    "It is not transitive"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-friend-class",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Engine {\n    int rpm;\n    friend class Mechanic;\npublic:\n    Engine() : rpm(800) {}\n};\nclass Mechanic {\npublic:\n    void tune(Engine &e) { e.rpm += 200; }\n    int peek(const Engine &e) { return e.rpm; }\n};\nint main() {\n    Engine e;\n    Mechanic m;\n    m.tune(e);\n    m.tune(e);\n    cout << m.peek(e) << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "1200",
+    "800",
+    "1000",
+    "1400"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-friend-class",
+   "bloom": "Analyze",
+   "question": "In the example, why can Driver not use Engine's rpm?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Driver is not a friend of Engine",
+    "Driver is derived from Mechanic",
+    "rpm is protected",
+    "Driver has no members"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-friend-class",
+   "bloom": "Evaluate",
+   "question": "When is a friend class a reasonable design?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "For tightly coupled pairs such as a container and its iterator",
+    "For every pair of classes",
+    "To avoid writing constructors",
+    "To make private members public"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-scope-op",
+   "bloom": "Remember",
+   "question": "Which expression names the global x even when a local x hides it?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "::x",
+    "x::",
+    "global.x",
+    "this->x"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-scope-op",
+   "bloom": "Understand",
+   "question": "What does void Item::show() const { ... } outside the class indicate?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "This show is the member function of Item",
+    "A new ordinary function named show",
+    "A friend of Item",
+    "A static function"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-scope-op",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int x = 100;\nint main() {\n    int x = 5;\n    cout << x << \" \" << ::x << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "5 100",
+    "100 5",
+    "5 5",
+    "100 100"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-scope-op",
+   "bloom": "Analyze",
+   "question": "What does Imperial::convert(10) differ from Metric::convert(10) by in the notes' example?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "They are in different namespaces with different rate values",
+    "They are member functions of one class",
+    "One is static",
+    "They differ in return type"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-scope-op",
+   "bloom": "Evaluate",
+   "question": "Which statement about :: is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It reaches only the global scope or a named class or namespace, not an outer local variable",
+    "It can reach any outer local variable",
+    "It is the same as . for objects",
+    "It works only inside classes"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-lambda-basics",
+   "bloom": "Remember",
+   "question": "Which is the general form of a lambda expression?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "[capture](parameters) -> return_type { body }",
+    "(parameters)[capture] { body }",
+    "lambda(parameters) { body }",
+    "{ body }(parameters)[capture]"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-lambda-basics",
+   "bloom": "Understand",
+   "question": "When can the return type of a lambda be omitted?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "When it can be deduced from the return statement",
+    "Never",
+    "Only for void lambdas",
+    "Only for int results"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-lambda-basics",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main() {\n    auto square = [](int x) { return x * x; };\n    cout << square(7) << \" \";\n    cout << [](int a, int b) { return a + b; }(3, 4) << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "49 7",
+    "14 12",
+    "7 49",
+    "49 12"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-lambda-basics",
+   "bloom": "Analyze",
+   "question": "What does sort(v.begin(), v.end(), [](int a, int b) { return a > b; }) do?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Sorts in descending order",
+    "Sorts in ascending order",
+    "Reverses without sorting",
+    "Counts the elements greater than b"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-lambda-basics",
+   "bloom": "Evaluate",
+   "question": "Which statement about lambdas is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A lambda is an object of a compiler-generated class and can carry captured data",
+    "It is the same as a macro",
+    "It is a plain function pointer only",
+    "It must always be named"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-lambda-capture",
+   "bloom": "Remember",
+   "question": "Which capture list captures every used variable by reference?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "[&]",
+    "[=]",
+    "[x]",
+    "[this]"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-lambda-capture",
+   "bloom": "Understand",
+   "question": "What does [x] capture?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "x by value: the lambda keeps its own copy made when the lambda is created",
+    "x by reference",
+    "Nothing",
+    "All variables"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-lambda-capture",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main() {\n    int base = 10, total = 0;\n    auto addBase = [base](int x) { return x + base; };\n    auto accumulate = [&total](int x) { total += x; };\n    base = 1000;\n    cout << addBase(5) << \" \";\n    for (int i = 1; i <= 4; i++) accumulate(i);\n    cout << total << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "15 10",
+    "1005 10",
+    "15 15",
+    "1005 1005"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-lambda-capture",
+   "bloom": "Analyze",
+   "question": "Why is returning [&local]() { return local; } from a function dangerous?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "local is destroyed when the function returns, leaving a dangling reference",
+    "References cannot be returned",
+    "The lambda cannot be called",
+    "local becomes const"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m3-lambda-capture",
+   "bloom": "Create",
+   "question": "You need a lambda that counts calls in its own private counter, starting at 0 without changing the outer variable. Which is right?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "[counter]() mutable { return ++counter; }",
+    "[counter]() { return ++counter; }",
+    "[&counter]() { return ++counter; }",
+    "[]() { return ++counter; }"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-single",
+   "bloom": "Remember",
+   "question": "Which of these is NOT inherited by a derived class?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Constructors",
+    "Public data members",
+    "Ordinary member functions",
+    "Protected data members"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-single",
+   "bloom": "Understand",
+   "question": "What is the default inheritance mode for class D : Base (with class, not struct)?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "private",
+    "public",
+    "protected",
+    "virtual"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-single",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Base {\npublic:    int pub = 1;\nprotected: int prot = 2;\n};\nclass DPub  : public  Base { public: int sum() const { return pub + prot; } };\nclass DPriv : private Base { public: int sum() const { return pub + prot; } };\nint main() {\n    DPub a;\n    DPriv b;\n    cout << a.pub << \" \" << a.sum() << \" \" << b.sum() << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "1 3 3",
+    "1 2 3",
+    "1 3 6",
+    "3 3 3"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-single",
+   "bloom": "Analyze",
+   "question": "In the Person/Student example, why can Student use name directly but must call getId() for id?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "name is protected (visible to derived classes) and id is private (visible only inside Person)",
+    "name is public and id is protected",
+    "Both are private",
+    "Student is a friend of Person"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-single",
+   "bloom": "Evaluate",
+   "question": "For a Car and an Engine, which relationship does the notes' guidance suggest?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Make the Engine a member object (has-a), because a Car is not an Engine",
+    "Derive Car publicly from Engine",
+    "Derive Engine from Car",
+    "Use private inheritance of Car from Engine only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multiple",
+   "bloom": "Remember",
+   "question": "Which declaration shows multiple inheritance?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "class C : public A, public B { };",
+    "class C : public A { class B; };",
+    "class C : A; B;",
+    "class C(A, B) { };"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multiple",
+   "bloom": "Understand",
+   "question": "When both bases A and B declare val(), what does c.val() do?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It is a compile error because the name is ambiguous",
+    "It calls A::val",
+    "It calls B::val",
+    "It calls both"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multiple",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class A { public: int val() const { return 1; } };\nclass B { public: int val() const { return 2; } };\nclass C : public A, public B {\npublic:\n    int total() const { return A::val() + B::val(); }\n};\nint main() {\n    C c;\n    cout << c.A::val() << c.B::val() << \" \" << c.total() << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "12 3",
+    "21 3",
+    "1 2",
+    "12 12"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multiple",
+   "bloom": "Analyze",
+   "question": "When does the compiler report the ambiguity from the same name in two bases?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Only when the ambiguous name is actually used",
+    "As soon as the class is declared",
+    "Only at run time",
+    "Never"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multiple",
+   "bloom": "Evaluate",
+   "question": "What decides the order in which base-class parts are constructed in class C : public Student, public Employee?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The order in the class header (Student, then Employee)",
+    "Alphabetical order of the class names",
+    "The order in the constructor's initialiser list",
+    "A random order at each run"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multilevel",
+   "bloom": "Remember",
+   "question": "In Vehicle <- Car <- SportsCar, which inheritance type is shown?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Multilevel",
+    "Multiple",
+    "Hierarchical",
+    "Hybrid with a diamond"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multilevel",
+   "bloom": "Understand",
+   "question": "Which class does SportsCar's constructor initialise through its initialiser list?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Its direct base Car only",
+    "Vehicle and Car both",
+    "Vehicle only",
+    "No base"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multilevel",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Vehicle {\n    int wheels;\npublic:\n    Vehicle(int w) : wheels(w) {}\n    void info() const { cout << wheels << \" wheels\\n\"; }\n};\nclass Car : public Vehicle {\n    int doors;\npublic:\n    Car(int d) : Vehicle(4), doors(d) {}\n    void info() const { Vehicle::info(); cout << doors << \" doors\\n\"; }\n};\nclass SportsCar : public Car {\n    int topSpeed;\npublic:\n    SportsCar(int s) : Car(2), topSpeed(s) {}\n    void info() const { Car::info(); cout << \"top speed \" << topSpeed << \"\\n\"; }\n};\nint main() {\n    SportsCar s(300);\n    s.info();\n}",
+   "lang": "cpp",
+   "options": [
+    "4 wheels / 2 doors / top speed 300",
+    "top speed 300 / 2 doors / 4 wheels",
+    "2 doors / 4 wheels",
+    "4 wheels / top speed 300"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multilevel",
+   "bloom": "Analyze",
+   "question": "Why does the output of SportsCar::info() start with the wheels line?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It calls Car::info(), which first calls Vehicle::info()",
+    "Vehicle's constructor prints it",
+    "Wheels are always printed first by cout",
+    "The compiler reorders the lines"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multilevel",
+   "bloom": "Evaluate",
+   "question": "What is a drawback of very long inheritance chains?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A change near the top ripples through every level, and understanding a class means reading all its ancestors",
+    "They cannot compile",
+    "They use no memory",
+    "They forbid constructors"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-hierarchical",
+   "bloom": "Remember",
+   "question": "Which pattern has several classes derived from the same base?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Hierarchical inheritance",
+    "Multilevel inheritance",
+    "Multiple inheritance",
+    "Single inheritance"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-hierarchical",
+   "bloom": "Understand",
+   "question": "In the Employee example, where is the shared member name stored?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Once, in the Employee base class",
+    "Separately in each derived class only",
+    "In main",
+    "In Manager only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-hierarchical",
+   "bloom": "Apply",
+   "question": "A Manager has base 50000 and bonus 10000; an Engineer has base 40000 and 8 overtime units (pay = base + overtime x 100). What does this program print?",
+   "code": "class Employee { protected: double base; public: Employee(double b) : base(b) {} };\nclass Manager : public Employee {\n    double bonus;\npublic:\n    Manager(double b, double bo) : Employee(b), bonus(bo) {}\n    double pay() const { return base + bonus; }\n};\nclass Engineer : public Employee {\n    int overtime;\npublic:\n    Engineer(double b, int o) : Employee(b), overtime(o) {}\n    double pay() const { return base + overtime * 100; }\n};\nint main() {\n    Manager m(50000, 10000);\n    Engineer e(40000, 8);\n    cout << m.pay() << \" \" << e.pay() << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "60000 40800",
+    "50000 40000",
+    "60000 48000",
+    "10000 800"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-hierarchical",
+   "bloom": "Analyze",
+   "question": "Can a Manager object use the overtime member of Engineer?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "No: siblings are unrelated and share only what the base provides",
+    "Yes, both derive from Employee",
+    "Yes, if declared public",
+    "Only through a friend"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-hierarchical",
+   "bloom": "Evaluate",
+   "question": "What is the fragile base class problem?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A change in the base can break every derived class",
+    "Derived classes cannot be changed",
+    "Base classes cannot be tested",
+    "Derived classes ignore the base"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multipath",
+   "bloom": "Remember",
+   "question": "Which shape describes multipath inheritance?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A diamond: two classes derive from one base and a fourth derives from both",
+    "A straight chain",
+    "One base with a single child",
+    "Two unrelated classes"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multipath",
+   "bloom": "Understand",
+   "question": "By default, how many Person sub-objects does a TA contain when Student and Employee both derive from Person?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Two",
+    "One",
+    "Zero",
+    "Three"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multipath",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Person { public: int age = 0; };\nclass Student : public Person {};\nclass Employee : public Person {};\nclass TA : public Student, public Employee {};\nint main() {\n    TA t;\n    t.Student::age = 20;\n    t.Employee::age = 30;\n    cout << t.Student::age << \" \" << t.Employee::age << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "20 30",
+    "30 30",
+    "20 20",
+    "30 20"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multipath",
+   "bloom": "Analyze",
+   "question": "What does the output 20 30 prove about the TA object?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It holds two separate age members",
+    "It holds one shared age",
+    "age is constant",
+    "The assignments failed"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-multipath",
+   "bloom": "Evaluate",
+   "question": "Which statement about the diamond problem is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It wastes memory, can leave inconsistent copies of the base data and makes member names ambiguous",
+    "It only makes programs faster",
+    "It occurs in single inheritance",
+    "It is solved by declaring TA virtual"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-ambiguity",
+   "bloom": "Remember",
+   "question": "Which keyword makes Student and Employee share one Person part?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "virtual",
+    "static",
+    "friend",
+    "mutable"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-ambiguity",
+   "bloom": "Understand",
+   "question": "On which classes is virtual written to fix the diamond?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The intermediate classes Student and Employee",
+    "The bottom class TA",
+    "The top class Person",
+    "main"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-ambiguity",
+   "bloom": "Apply",
+   "question": "What does this program print (P = Person, S = Student, E = Employee, T = TA)?",
+   "code": "class Person { public: Person() { cout << \"P \"; } };\nclass Student  : virtual public Person { public: Student() { cout << \"S \"; } };\nclass Employee : virtual public Person { public: Employee() { cout << \"E \"; } };\nclass TA : public Student, public Employee { public: TA() { cout << \"T\"; } };\nint main() {\n    TA t;\n    cout << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "P S E T",
+    "P S P E T",
+    "P P S E T",
+    "S E T"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-ambiguity",
+   "bloom": "Analyze",
+   "question": "If Student and Employee each declare their own id(), is t.id() still ambiguous after virtual inheritance of Person?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Yes: virtual removes ambiguity only for the shared base",
+    "No: virtual removes all ambiguity",
+    "No: id() is merged",
+    "Yes, but only at run time"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-inherit-ambiguity",
+   "bloom": "Evaluate",
+   "question": "Which statement about virtual base and virtual function is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "They use the same keyword for different features: one prevents duplicate base data, the other gives run-time dispatch",
+    "They are the same feature",
+    "A virtual base makes functions virtual",
+    "A virtual function removes duplicate data"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-ctorinh-order",
+   "bloom": "Remember",
+   "question": "In which order do the parts of a derived object get constructed?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Base, then member objects, then the derived constructor body",
+    "Derived body, then base",
+    "Member objects, then base, then derived body",
+    "In random order"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-ctorinh-order",
+   "bloom": "Understand",
+   "question": "What is the destruction order of a derived object?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The exact reverse of construction",
+    "The same as construction",
+    "Base first, then derived",
+    "Members only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-ctorinh-order",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "struct Engine  { Engine()  { cout << \"Engine \"; }  ~Engine()  { cout << \"~Engine \"; } };\nstruct Base    { Base()    { cout << \"Base \"; }    ~Base()    { cout << \"~Base \"; } };\nstruct Derived : Base {\n    Engine e;\n    Derived()  { cout << \"Derived \"; }\n    ~Derived() { cout << \"~Derived \"; }\n};\nint main() {\n    Derived d;\n}",
+   "lang": "cpp",
+   "options": [
+    "Base Engine Derived ~Derived ~Engine ~Base",
+    "Derived Base Engine ~Base ~Engine ~Derived",
+    "Base Derived Engine ~Engine ~Derived ~Base",
+    "Engine Base Derived ~Derived ~Base ~Engine"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-ctorinh-order",
+   "bloom": "Analyze",
+   "question": "A student says 'the derived constructor runs first because I called it.' What is the accurate statement?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It is entered first but its body runs last, after the base constructor",
+    "Correct: derived always runs first",
+    "The base constructor never runs",
+    "The derived constructor runs twice"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-ctorinh-order",
+   "bloom": "Evaluate",
+   "question": "Why is the base built first and destroyed last?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The derived code may use the base part, so it must exist before and until the derived part is done",
+    "To save memory",
+    "To make output look nice",
+    "Because bases are smaller"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-ctorinh-args",
+   "bloom": "Remember",
+   "question": "How does a derived constructor pass arguments to its base class?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Through the member initialiser list, e.g. Derived(int x) : Base(x)",
+    "By assigning to base members in the body",
+    "With a static call",
+    "It cannot"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-ctorinh-args",
+   "bloom": "Understand",
+   "question": "What happens if the base class has only Base(int) and the derived constructor does not call it?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Compile error: no matching function for Base::Base()",
+    "The base is built with 0",
+    "The base is skipped",
+    "The program uses a default argument"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-ctorinh-args",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "struct A { A(int x) { cout << \"A\" << x << \" \"; } };\nstruct B { B(int x) { cout << \"B\" << x << \" \"; } };\nstruct C : A, B {\n    C() : B(2), A(1) {}\n};\nint main() {\n    C c;\n}",
+   "lang": "cpp",
+   "options": [
+    "A1 B2",
+    "B2 A1",
+    "A1",
+    "B2"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-ctorinh-args",
+   "bloom": "Analyze",
+   "question": "Why does the order A then B hold although the list says B(2), A(1)?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Bases are constructed in the order they are declared in the class header",
+    "Lists are sorted alphabetically",
+    "B is a virtual base",
+    "The compiler uses the arguments' values"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-ctorinh-args",
+   "bloom": "Evaluate",
+   "question": "With virtual bases, which class is responsible for constructing the shared Person?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The most-derived class (TA)",
+    "Student",
+    "Employee",
+    "Whichever is declared first"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-overload-func",
+   "bloom": "Remember",
+   "question": "Which element can distinguish two overloaded functions?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Their parameter lists",
+    "Their return type only",
+    "Their local variables",
+    "Their file names"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-overload-func",
+   "bloom": "Understand",
+   "question": "When does the compiler choose an overloaded function?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "At compile time",
+    "At run time",
+    "At link time only",
+    "When the program exits"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-overload-func",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "void print(int x)    { cout << \"int \" << x << \"\\n\"; }\nvoid print(double x) { cout << \"double \" << x << \"\\n\"; }\nint main() {\n    print('A');\n    print(3.5f);\n}",
+   "lang": "cpp",
+   "options": [
+    "int 65 / double 3.5",
+    "double 65 / double 3.5",
+    "int 65 / int 3",
+    "char A / double 3.5"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-overload-func",
+   "bloom": "Analyze",
+   "question": "Why is f(5) ambiguous when only f(long) and f(double) exist?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "int to long and int to double are equally good conversions",
+    "5 is a string",
+    "f cannot take numbers",
+    "Both functions are static"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-overload-func",
+   "bloom": "Evaluate",
+   "question": "Which statement distinguishes overloading from overriding?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Overloading uses different signatures in one scope at compile time; overriding uses the same signature in base and derived classes",
+    "They are the same",
+    "Overloading is for classes only",
+    "Overriding changes the return type"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-basics",
+   "bloom": "Remember",
+   "question": "How does the compiler treat a + b for a member operator+?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "As a.operator+(b)",
+    "As operator+(a)",
+    "As a(b)+",
+    "As +(a.b)"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-basics",
+   "bloom": "Understand",
+   "question": "How does postfix ++ differ from prefix in an overloaded operator?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Postfix has an unused int parameter and returns the old value by value",
+    "Prefix has the int parameter",
+    "They are identical",
+    "Postfix cannot be overloaded"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-basics",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Vec {\n    int x, y;\npublic:\n    Vec(int x, int y) : x(x), y(y) {}\n    Vec operator++(int) { Vec old = *this; ++x; ++y; return old; }\n    void show() const { cout << \"(\" << x << \",\" << y << \") \"; }\n};\nint main() {\n    Vec c(5, 8);\n    Vec d = c++;\n    d.show();\n    c.show();\n}",
+   "lang": "cpp",
+   "options": [
+    "(5,8) (6,9)",
+    "(6,9) (6,9)",
+    "(5,8) (5,8)",
+    "(6,9) (5,8)"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-basics",
+   "bloom": "Analyze",
+   "question": "Why does postfix operator++ return a copy rather than a reference?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It must return the object's old value, which no longer exists in the object after incrementing",
+    "References cannot be returned",
+    "Postfix is faster by value",
+    "The compiler requires it for ints"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-basics",
+   "bloom": "Evaluate",
+   "question": "Which is a poor use of operator overloading?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Overloading && or || (they lose short-circuit behaviour) or giving + a surprising meaning",
+    "Overloading + for vectors",
+    "Overloading == for comparing records",
+    "Overloading [] for an array class"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-friend",
+   "bloom": "Remember",
+   "question": "Why must operator<< for cout << obj be a non-member?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The left operand is a stream, not an object of the class",
+    "Streams cannot be members",
+    "Member operators cannot print",
+    "It must be static"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-friend",
+   "bloom": "Understand",
+   "question": "What should operator<< return?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The stream by reference, so calls can be chained",
+    "void",
+    "The stream by value",
+    "The object"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-friend",
+   "bloom": "Apply",
+   "question": "Money stores paise. With cin >> m reading 12.5 (stored as 1250 paise) and 3 * m defined as a friend, what is printed for 3 * m using the notes' format?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Rs 37.50",
+    "Rs 12.50",
+    "Rs 3.75",
+    "Rs 375.00"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-friend",
+   "bloom": "Analyze",
+   "question": "Why is a friend declaration needed for operator<< in the Money example?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It reads the private paise member",
+    "All operators need friend",
+    "cout is a friend",
+    "paise is static"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-friend",
+   "bloom": "Evaluate",
+   "question": "When is making an operator a friend NOT needed?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "When the class has public accessors the operator can use",
+    "When the operator reads private data",
+    "When the operator is a member",
+    "When it is unary"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-rules",
+   "bloom": "Remember",
+   "question": "Which operator can NOT be overloaded?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "?: (the conditional operator)",
+    "[]",
+    "()",
+    "+="
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-rules",
+   "bloom": "Understand",
+   "question": "Which operators must be members?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "=, [], () and ->",
+    "+ and -",
+    "<< and >>",
+    "== and !="
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-rules",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class IntArr {\n    int *d; int n;\npublic:\n    IntArr(int n) : d(new int[n]()), n(n) {}\n    IntArr(const IntArr &o) : d(new int[o.n]), n(o.n) { for (int i = 0; i < n; i++) d[i] = o.d[i]; }\n    IntArr &operator=(const IntArr &o) {\n        if (this != &o) { delete[] d; n = o.n; d = new int[n]; for (int i = 0; i < n; i++) d[i] = o.d[i]; }\n        return *this;\n    }\n    ~IntArr() { delete[] d; }\n    int &operator[](int i) { return d[i]; }\n};\nint main() {\n    IntArr a(4), b(2);\n    a[0] = 10;\n    b = a;\n    b[0] = 99;\n    cout << a[0] << \" \" << b[0] << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "10 99",
+    "99 99",
+    "10 10",
+    "99 10"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-rules",
+   "bloom": "Analyze",
+   "question": "Why does copy assignment need the check this != &o?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Self-assignment would delete the array and then copy from freed memory",
+    "To make assignment faster",
+    "Because assignment returns void",
+    "It is required for const objects"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-opover-rules",
+   "bloom": "Evaluate",
+   "question": "Which return type makes a[i] = 5 work for an array-like class?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A reference to the element (int &)",
+    "int by value",
+    "void",
+    "const int"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-override",
+   "bloom": "Remember",
+   "question": "What is function overriding?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A derived class redefines a base function with the same name and parameters",
+    "Giving two functions in one class the same name with different parameters",
+    "Deleting a base function",
+    "Declaring a function static"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-override",
+   "bloom": "Understand",
+   "question": "Without virtual, which version does a call through an Animal * pointer to a Dog object run?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Animal's version",
+    "Dog's version",
+    "Both",
+    "Neither"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-override",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Animal { public: void speak() const { cout << \"...\\n\"; } };\nclass Dog : public Animal { public: void speak() const { cout << \"Woof\\n\"; } };\nint main() {\n    Dog d;\n    Animal *p = &d;\n    d.speak();\n    p->speak();\n    Animal &r = d;\n    r.speak();\n}",
+   "lang": "cpp",
+   "options": [
+    "Woof / ... / ...",
+    "Woof / Woof / Woof",
+    "... / ... / ...",
+    "Woof / Woof / ..."
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-override",
+   "bloom": "Analyze",
+   "question": "In the hiding example, what does the using B::f; line do in D?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Brings B's overloads of f into D's scope so they are candidates again",
+    "Deletes D::f",
+    "Makes f virtual",
+    "Prevents overloading"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-override",
+   "bloom": "Evaluate",
+   "question": "A derived function has the same name as a base function but a different parameter list. What is the result?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It hides the base functions of that name; it does not override them",
+    "It overrides the base function",
+    "It is a compile error",
+    "It overloads across classes automatically"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-virtual",
+   "bloom": "Remember",
+   "question": "What hidden member does an object of a class with virtual functions carry?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A vptr pointing to the class's vtable",
+    "A copy of every function",
+    "A string with the class name",
+    "A reference to main"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-virtual",
+   "bloom": "Understand",
+   "question": "What does the override keyword do?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Makes the compiler check that the function really overrides a virtual base function",
+    "Makes a function virtual in a non-class",
+    "Prevents inheritance",
+    "Renames the function"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-virtual",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Shape  { public: virtual string name() const { return \"Shape\"; } virtual ~Shape() = default; };\nclass Circle : public Shape { public: string name() const override { return \"Circle\"; } };\nvoid byValue(Shape s)      { cout << s.name() << \"\\n\"; }\nvoid byRef(const Shape &s) { cout << s.name() << \"\\n\"; }\nint main() {\n    Circle c;\n    byRef(c);\n    byValue(c);\n    Shape s = c;\n    cout << s.name() << \"\\n\";\n}",
+   "lang": "cpp",
+   "options": [
+    "Circle / Shape / Shape",
+    "Circle / Circle / Circle",
+    "Shape / Shape / Shape",
+    "Circle / Circle / Shape"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-virtual",
+   "bloom": "Analyze",
+   "question": "In the example where Base's constructor calls the virtual who(), why does it print Base for a Derived object?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "While Base() runs the Derived part does not exist yet, so the Base version is used",
+    "who is not virtual",
+    "Derived overrides nothing",
+    "Constructors cannot call functions"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-virtual",
+   "bloom": "Evaluate",
+   "question": "In the participant example, why is adding a new participant type easy?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The loop calling p->showAccess() needs no change because dispatch happens at run time",
+    "Every loop must be rewritten",
+    "Virtual functions are resolved at compile time",
+    "New types need a macro"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-vdtor",
+   "bloom": "Remember",
+   "question": "Which keyword on the base destructor makes delete through a base pointer call the derived destructor?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "virtual",
+    "static",
+    "friend",
+    "inline"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-vdtor",
+   "bloom": "Understand",
+   "question": "With a non-virtual ~Base, what happens on delete p where p is a Base * pointing to a Derived?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Only ~Base runs and the Derived part leaks (undefined behaviour)",
+    "Both destructors run",
+    "Only ~Derived runs",
+    "Nothing runs"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-vdtor",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "struct Base { virtual ~Base() { cout << \"~Base \"; } };\nstruct Derived : Base { ~Derived() override { cout << \"~Derived \"; } };\nint main() {\n    Base *p = new Derived;\n    delete p;\n}",
+   "lang": "cpp",
+   "options": [
+    "~Derived ~Base",
+    "~Base ~Derived",
+    "~Base",
+    "~Derived"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-vdtor",
+   "bloom": "Analyze",
+   "question": "A base has virtual functions but its destructor was not declared virtual. What does the notes' warning say?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The compiler-generated destructor is not virtual, so you must declare it yourself",
+    "It is automatically virtual",
+    "It is protected",
+    "It runs twice"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-vdtor",
+   "bloom": "Evaluate",
+   "question": "Why does a base class need a virtual destructor even if it holds no memory today?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A later derived class may allocate, and deletion through a base pointer must be correct",
+    "Virtual destructors are faster",
+    "Base classes cannot have destructors",
+    "To avoid constructors"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-abstract",
+   "bloom": "Remember",
+   "question": "Which declaration makes area() a pure virtual function?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "virtual double area() const = 0;",
+    "virtual double area() const { return 0; }",
+    "static double area() = 0;",
+    "double area() const override;"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-abstract",
+   "bloom": "Understand",
+   "question": "What can you do with an abstract class?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Use pointers and references to it, but not create objects of it",
+    "Create objects of it directly",
+    "Nothing",
+    "Only derive from it with private inheritance"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-abstract",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class Shape {\npublic:\n    virtual double area() const = 0;\n    virtual string name() const = 0;\n    void describe() const { cout << name() << \" area \" << area() << \"\\n\"; }\n    virtual ~Shape() {}\n};\nclass Circle : public Shape {\n    double r;\npublic:\n    Circle(double r) : r(r) {}\n    double area() const override { return 3.14 * r * r; }\n    string name() const override { return \"Circle\"; }\n};\nclass Rectangle : public Shape {\n    double w, h;\npublic:\n    Rectangle(double w, double h) : w(w), h(h) {}\n    double area() const override { return w * h; }\n    string name() const override { return \"Rectangle\"; }\n};\nint main() {\n    Shape *list[2] = { new Circle(2), new Rectangle(3, 4) };\n    for (Shape *p : list) p->describe();\n    for (Shape *p : list) delete p;\n}",
+   "lang": "cpp",
+   "options": [
+    "Circle area 12.56 / Rectangle area 12",
+    "Circle area 12 / Rectangle area 12.56",
+    "Circle area 6.28 / Rectangle area 7",
+    "Shape area 0 / Shape area 0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-abstract",
+   "bloom": "Analyze",
+   "question": "Triangle overrides area() but forgets name(). What is Triangle?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Still abstract, so Triangle t; is an error",
+    "A concrete class",
+    "A friend of Shape",
+    "An interface with no functions"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m4-poly-abstract",
+   "bloom": "Create",
+   "question": "You need a hierarchy where every concrete shape must provide area() but Shape itself has no meaningful area. Which design fits?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "An abstract Shape with a pure virtual area() and concrete subclasses overriding it",
+    "A concrete Shape returning 0 and no overrides",
+    "Static functions in Shape",
+    "Private inheritance of Circle from Rectangle"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-basics",
+   "bloom": "Remember",
+   "question": "Which keyword signals an error by throwing an object?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "throw",
+    "catch",
+    "try",
+    "return"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-basics",
+   "bloom": "Understand",
+   "question": "What happens to the rest of a try block after a statement throws?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It is skipped and control jumps to the first matching catch",
+    "It continues running",
+    "It runs again from the start",
+    "It runs after the catch"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-basics",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "void test(int k) {\n    try {\n        if (k == 1) throw 42;\n        if (k == 2) throw 3.14;\n    }\n    catch (int n) { cout << \"int \" << n << \"\\n\"; }\n    catch (...)   { cout << \"something else\\n\"; }\n}\nint main() {\n    test(1);\n    test(2);\n}",
+   "lang": "cpp",
+   "options": [
+    "int 42 / something else",
+    "int 42 / string x",
+    "something else / int 42",
+    "int 3 / something else"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-basics",
+   "bloom": "Analyze",
+   "question": "What does this program print?",
+   "code": "struct Guard {\n    string n;\n    Guard(string s) : n(s) { cout << \"acquire \" << n << \"\\n\"; }\n    ~Guard() { cout << \"release \" << n << \"\\n\"; }\n};\nvoid inner() { Guard g(\"inner\"); throw runtime_error(\"boom\"); }\nvoid outer() { Guard g(\"outer\"); inner(); cout << \"not reached\\n\"; }\nint main() {\n    try { outer(); }\n    catch (const exception &e) { cout << \"caught \" << e.what() << \"\\n\"; }\n}",
+   "lang": "cpp",
+   "options": [
+    "acquire outer / acquire inner / release inner / release outer / caught boom",
+    "acquire outer / release outer / acquire inner / release inner / caught boom",
+    "acquire inner / acquire outer / release outer / release inner / caught boom",
+    "caught boom / release inner / release outer"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-basics",
+   "bloom": "Evaluate",
+   "question": "Why is catch (const exception &e) better than catch (exception e)?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Catching by value copies and slices a derived exception, losing information",
+    "Values are faster",
+    "References cannot be used in catch",
+    "There is no difference"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-runtime",
+   "bloom": "Remember",
+   "question": "Which exception does vector::at(i) throw for an invalid index?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "out_of_range",
+    "invalid_argument",
+    "bad_alloc",
+    "overflow_error"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-runtime",
+   "bloom": "Understand",
+   "question": "Which class is the common base of the standard exception classes?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "std::exception",
+    "std::error",
+    "std::runtime",
+    "std::throwable"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-runtime",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main() {\n    try { int n = stoi(\"abc\"); cout << n << endl; }\n    catch (const invalid_argument &) { cout << \"invalid_argument caught\" << endl; }\n}",
+   "lang": "cpp",
+   "options": [
+    "invalid_argument caught",
+    "0",
+    "abc",
+    "out_of_range caught"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-runtime",
+   "bloom": "Analyze",
+   "question": "For parseAge(\"30x\"), stoi reads 30 and used is 2 while the length is 3. What does the function do in the notes' example?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Throws invalid_argument because of trailing text",
+    "Returns 30",
+    "Throws out_of_range",
+    "Returns 0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-runtime",
+   "bloom": "Evaluate",
+   "question": "How does C++ new report that memory ran out?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It throws bad_alloc",
+    "It returns NULL",
+    "It returns -1",
+    "It exits silently"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-custom",
+   "bloom": "Remember",
+   "question": "Which class do custom exceptions normally derive from?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "std::exception (or a class derived from it)",
+    "std::string",
+    "std::vector",
+    "No base class is allowed"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-custom",
+   "bloom": "Understand",
+   "question": "Why are catch handlers ordered from most specific to most general?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The first matching handler wins, so a base-class handler first would swallow derived exceptions",
+    "The last handler wins",
+    "Order has no effect",
+    "General handlers are slower"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-custom",
+   "bloom": "Apply",
+   "question": "Following the loan rules (age 21-60, income at least 15000, loan at most 10 x income), what happens for Kiran: age 40, income 20000, loan 500000?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "LoanLimitExceeded: the limit is 200000",
+    "Eligible",
+    "InvalidAgeException",
+    "LowIncomeException"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-custom",
+   "bloom": "Analyze",
+   "question": "Ravi (age 19) and Meena (income 12000) are rejected through the LoanException handler. Why does that handler catch both?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "InvalidAgeException and LowIncomeException both derive from LoanException",
+    "They are the same class",
+    "They are caught by catch (...)",
+    "The loop catches everything"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-custom",
+   "bloom": "Create",
+   "question": "You need an exception that also reports the maximum allowed amount to the handler. Which design fits?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A class derived from LoanException with a data member and a getAllowed() accessor",
+    "Throw a plain int with the amount",
+    "Print the amount in the constructor only",
+    "Use a global variable"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-rethrow",
+   "bloom": "Remember",
+   "question": "Which statement re-throws the current exception inside a catch block?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "throw;",
+    "throw e;",
+    "return;",
+    "catch;"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-rethrow",
+   "bloom": "Understand",
+   "question": "Why does throw e; slice a ParseError caught as DataError?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "It throws a copy of e as the catch parameter's declared type",
+    "e is const",
+    "It re-throws the original object",
+    "ParseError cannot be copied"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-rethrow",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "class DataError  : public runtime_error { public: using runtime_error::runtime_error; };\nclass ParseError : public DataError     { public: using DataError::DataError; };\nvoid a() { try { throw ParseError(\"x\"); } catch (DataError &e) { throw; } }\nvoid b() { try { throw ParseError(\"x\"); } catch (DataError &e) { throw e; } }\nint main() {\n    try { a(); } catch (const ParseError &) { cout << \"a: still ParseError\\n\"; } catch (...) { cout << \"a: something else\\n\"; }\n    try { b(); } catch (const ParseError &) { cout << \"b: still ParseError\\n\"; } catch (const DataError &) { cout << \"b: sliced to DataError\\n\"; }\n}",
+   "lang": "cpp",
+   "options": [
+    "a: still ParseError / b: sliced to DataError",
+    "a: still ParseError / b: still ParseError",
+    "a: sliced / b: sliced",
+    "a: something else / b: still ParseError"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-rethrow",
+   "bloom": "Analyze",
+   "question": "In the layered example, what does loadLine() do with a ParseError?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Logs it and re-throws it with throw;",
+    "Handles it completely",
+    "Ignores it",
+    "Converts it to an int"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-exc-rethrow",
+   "bloom": "Evaluate",
+   "question": "Which design principle does hierarchical error management follow?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Each layer handles what it understands and passes the rest upward: low levels report, high levels decide",
+    "Every layer catches everything",
+    "Only main may throw",
+    "Layers must hide errors"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-function",
+   "bloom": "Remember",
+   "question": "Which line begins a function template with type parameter T?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "template <typename T>",
+    "template T",
+    "typename <T>",
+    "generic <T>"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-function",
+   "bloom": "Understand",
+   "question": "When are the versions of a function template for int, double and string created?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "At compile time, by the compiler instantiating the template",
+    "At run time",
+    "At link time by the OS",
+    "Never"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-function",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "template <typename T>\nT maxOf(T a, T b) { return (a > b) ? a : b; }\nint main() {\n    cout << maxOf(3, 7) << \" \" << maxOf(2.5, 1.5) << \" \" << maxOf(string(\"apple\"), string(\"pear\")) << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "7 2.5 pear",
+    "7 2.5 apple",
+    "3 1.5 apple",
+    "7 3.5 pear"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-function",
+   "bloom": "Analyze",
+   "question": "Why does maxOf(3, 4.5) fail to compile?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "T is deduced as both int and double",
+    "The values are too large",
+    "maxOf needs three arguments",
+    "double cannot be compared"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-function",
+   "bloom": "Evaluate",
+   "question": "Which call fixes maxOf(3, 4.5)?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "maxOf<double>(3, 4.5)",
+    "maxOf(3.0)",
+    "maxOf(int, double)",
+    "maxOf<int, double>(3, 4.5)"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-class",
+   "bloom": "Remember",
+   "question": "Which syntax creates a stack of ints from the class template Stack?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Stack<int> s;",
+    "Stack s<int>;",
+    "int Stack s;",
+    "Stack(int) s;"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-class",
+   "bloom": "Understand",
+   "question": "How are Stack<int> and Stack<string> related?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "They are unrelated, separate classes",
+    "Stack<string> derives from Stack<int>",
+    "They are the same class",
+    "They share one object"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-class",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "template <typename T>\nclass Stack {\n    T data[10]; int n = 0;\npublic:\n    void push(const T &v) { data[n++] = v; }\n    T pop() { return data[--n]; }\n    bool empty() const { return n == 0; }\n};\nint main() {\n    Stack<int> s;\n    for (int i = 1; i <= 3; i++) s.push(i);\n    while (!s.empty()) cout << s.pop() << \" \";\n    cout << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "3 2 1",
+    "1 2 3",
+    "3 1 2",
+    "2 3 1"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-class",
+   "bloom": "Analyze",
+   "question": "How must a member function push of Stack<T> be written when defined outside the class?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "template <typename T> void Stack<T>::push(const T &v) { ... }",
+    "void Stack::push(const T &v) { ... }",
+    "void push<Stack>(T v) { ... }",
+    "template void Stack::push() { ... }"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-class",
+   "bloom": "Evaluate",
+   "question": "Why does template code normally live in the header?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The compiler needs the full definition wherever it instantiates the template",
+    "Templates cannot be compiled",
+    "Headers run faster",
+    "Linkers delete .cpp templates"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-typeparams",
+   "bloom": "Remember",
+   "question": "In template <typename T, int N>, what kind of parameter is N?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A non-type parameter (a compile-time constant)",
+    "A type parameter",
+    "A default argument",
+    "A runtime variable"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-typeparams",
+   "bloom": "Understand",
+   "question": "What is the difference between typename T and class T in a template parameter list?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "None here: they are interchangeable",
+    "typename is for ints only",
+    "class T forces T to be a class",
+    "class T is C-only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-typeparams",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "template <typename T, int N>\nclass FixedArray {\n    T a[N];\npublic:\n    FixedArray() { for (int i = 0; i < N; i++) a[i] = T(); }\n    T &operator[](int i) { return a[i]; }\n    int size() const { return N; }\n    T sum() const { T s = T(); for (int i = 0; i < N; i++) s = s + a[i]; return s; }\n};\nint main() {\n    FixedArray<int, 5> a;\n    for (int i = 0; i < a.size(); i++) a[i] = i + 1;\n    cout << a.sum() << \" \" << a.size() << \"\\n\";\n    cout << boolalpha << is_same<FixedArray<int, 5>, FixedArray<int, 6>>::value << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "15 5 / false",
+    "5 15 / true",
+    "15 5 / true",
+    "15 6 / false"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-typeparams",
+   "bloom": "Analyze",
+   "question": "Why is FixedArray<int, n> with a run-time variable n not allowed?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Non-type template arguments must be compile-time constants",
+    "n must be a string",
+    "Templates accept only one argument",
+    "int is not a valid type"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-typeparams",
+   "bloom": "Evaluate",
+   "question": "When does a missing operation such as operator+ in a template argument type get reported?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "When the template is instantiated with that type",
+    "When the template is written",
+    "Only at run time",
+    "Never"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-special",
+   "bloom": "Remember",
+   "question": "Which prefix introduces a full template specialization?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "template <>",
+    "template<specialized>",
+    "special template",
+    "template<T>"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-special",
+   "bloom": "Understand",
+   "question": "Why does maxOf need a specialization for const char *?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Without it the general template compares two addresses, not the text",
+    "const char * is not copyable",
+    "Strings are integers",
+    "The general template cannot be called"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-special",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "template <typename T>\nT maxOf(T a, T b) { return (a > b) ? a : b; }\ntemplate <>\nconst char *maxOf<const char *>(const char *a, const char *b) { return strcmp(a, b) > 0 ? a : b; }\nint main() {\n    cout << maxOf(\"pear\", \"apple\") << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "pear",
+    "apple",
+    "5",
+    "0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-special",
+   "bloom": "Analyze",
+   "question": "Which specialization handles Printer<int *>?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The partial specialization Printer<T *>",
+    "The full specialization Printer<bool>",
+    "The general template only",
+    "None: pointers are not allowed"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-tmpl-special",
+   "bloom": "Evaluate",
+   "question": "Which statement about specializing function templates is correct?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Functions cannot be partially specialized; an ordinary overload is usually simpler",
+    "Functions can be partially specialized",
+    "Specialization is mandatory",
+    "Overloads are forbidden for templates"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-vector",
+   "bloom": "Remember",
+   "question": "Which vector function checks the index and throws on error?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "at(i)",
+    "operator[]",
+    "front()",
+    "size()"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-vector",
+   "bloom": "Understand",
+   "question": "What is the difference between size() and capacity() of a vector?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "size is the number of elements in use; capacity is the room before the next reallocation",
+    "They are always equal",
+    "size is bytes, capacity is elements",
+    "capacity is the number of erased elements"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-vector",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main() {\n    vector<int> v;\n    for (int i = 1; i <= 5; i++) v.push_back(i * 10);\n    v.pop_back();\n    v.insert(v.begin() + 1, 15);\n    v.erase(v.begin());\n    for (int x : v) cout << x << \" \";\n    cout << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "15 20 30 40",
+    "10 20 30 40",
+    "10 15 20 30 40",
+    "15 10 20 30"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-vector",
+   "bloom": "Analyze",
+   "question": "Why can v.size() - 1 be a dangerous last-index expression?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "size() is unsigned, so on an empty vector it wraps to a huge number",
+    "size() returns a string",
+    "It always returns 0",
+    "It is negative for any vector"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-vector",
+   "bloom": "Evaluate",
+   "question": "Which is a risk of keeping an iterator across push_back on a vector?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A reallocation can invalidate it",
+    "push_back deletes iterators of other vectors",
+    "Iterators become const",
+    "There is no risk"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-list",
+   "bloom": "Remember",
+   "question": "Which structure does std::list use?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A doubly linked list",
+    "A dynamic array",
+    "A balanced tree",
+    "A hash table"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-list",
+   "bloom": "Understand",
+   "question": "Why does a list have no subscript operator l[i]?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Reaching the k-th element needs walking k nodes; there is no random access",
+    "It is forbidden by the standard for style",
+    "Elements have no order",
+    "list stores only one element"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-list",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main() {\n    list<int> l = {30, 10, 20};\n    l.push_front(5);\n    l.push_back(40);\n    l.sort();\n    auto it = l.begin();\n    ++it; ++it;\n    l.insert(it, 15);\n    l.remove(30);\n    l.reverse();\n    for (int x : l) cout << x << \" \";\n    cout << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "40 20 15 10 5",
+    "5 10 15 20 40",
+    "40 30 20 10 5",
+    "5 15 10 20 40"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-list",
+   "bloom": "Analyze",
+   "question": "Why does sort(l.begin(), l.end()) not work on a list?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The generic sort needs random-access iterators; use the member l.sort()",
+    "list cannot be sorted",
+    "sort works only on set",
+    "list iterators are const"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-list",
+   "bloom": "Evaluate",
+   "question": "When is a list a good choice over a vector?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "When many insertions and removals happen in the middle and iterators must stay valid",
+    "Whenever speed matters",
+    "When random access is needed",
+    "When memory is tight"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-set",
+   "bloom": "Remember",
+   "question": "Which property describes a std::set?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Sorted and unique elements",
+    "Insertion order with duplicates",
+    "Key-value pairs",
+    "A fixed size"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-set",
+   "bloom": "Understand",
+   "question": "What does set::insert(x) return?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "A pair of an iterator and a bool telling whether x was newly inserted",
+    "void",
+    "The new size",
+    "A bool only"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-set",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main() {\n    set<int> s = {50, 20, 40, 20, 10};\n    for (int x : s) cout << x << \" \";\n    cout << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "10 20 40 50",
+    "50 20 40 10 20",
+    "20 50 40 10",
+    "10 20 20 40 50"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-set",
+   "bloom": "Analyze",
+   "question": "For s = {10, 30, 40, 50}, what does *s.lower_bound(25) give?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "30",
+    "40",
+    "10",
+    "25"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-set",
+   "bloom": "Evaluate",
+   "question": "Why are the elements of a set const?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Changing one in place could break the ordering; erase and insert instead",
+    "To save memory",
+    "Because sets store only constants",
+    "So they print faster"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-map",
+   "bloom": "Remember",
+   "question": "What does a map store?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Key-value pairs sorted by key, with unique keys",
+    "Only values",
+    "Unsorted duplicates",
+    "Only keys"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-map",
+   "bloom": "Understand",
+   "question": "What does m[key] do when key is missing?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Inserts the key with a default value and returns a reference to it",
+    "Throws out_of_range",
+    "Returns end()",
+    "Returns -1"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-map",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main() {\n    map<string, int> freq;\n    istringstream in(\"to be or not to be\");\n    string w;\n    while (in >> w) freq[w]++;\n    for (const auto &p : freq) cout << p.first << \":\" << p.second << \" \";\n    cout << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "be:2 not:1 or:1 to:2",
+    "to:2 be:2 or:1 not:1",
+    "be:1 not:1 or:1 to:1",
+    "to:2 not:1 or:1 be:2"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-map",
+   "bloom": "Analyze",
+   "question": "A map has 3 entries and the code reads marks[\"Kiran\"] for a missing key. What is the size afterwards?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "0"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-map",
+   "bloom": "Evaluate",
+   "question": "Which lookup is the safe way to test whether a key exists without changing the map?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "find (compare the result with end()) or count",
+    "m[key]",
+    "m.at(key) without a handler",
+    "m.insert(key)"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-iterators",
+   "bloom": "Remember",
+   "question": "What does c.end() refer to?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "One position past the last element",
+    "The last element",
+    "The first element",
+    "The middle element"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-iterators",
+   "bloom": "Understand",
+   "question": "Why do iterator loops test it != c.end() rather than it < c.end()?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "!= works for every container; < needs random-access iterators",
+    "< is not allowed in C++",
+    "!= is faster",
+    "< always fails"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-iterators",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main() {\n    vector<int> w = {1, 2, 3, 4, 5, 6};\n    for (auto it = w.begin(); it != w.end(); ) {\n        if (*it % 2 == 0) it = w.erase(it);\n        else ++it;\n    }\n    for (int x : w) cout << x << \" \";\n    cout << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "1 3 5",
+    "2 4 6",
+    "1 2 3 4 5 6",
+    "1 3 5 6"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-iterators",
+   "bloom": "Analyze",
+   "question": "Why does the erase loop assign it = w.erase(it)?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "erase returns the next valid iterator and the old one is invalidated",
+    "erase returns the erased value",
+    "It avoids a compile error only",
+    "It copies the vector"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-iterators",
+   "bloom": "Evaluate",
+   "question": "Which is an iterator pitfall?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "Dereferencing end(), or using an iterator after the container changed",
+    "Using ++it",
+    "Using auto",
+    "Using const_iterator"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-algorithms",
+   "bloom": "Remember",
+   "question": "Which algorithm returns an iterator to the largest element?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "max_element",
+    "max",
+    "accumulate",
+    "count_if"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-algorithms",
+   "bloom": "Understand",
+   "question": "Why must remove_if be followed by erase?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "remove_if only moves the kept elements to the front and returns the new end; it does not shrink the container",
+    "It deletes elements itself",
+    "It sorts the vector",
+    "erase is optional and does nothing"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-algorithms",
+   "bloom": "Apply",
+   "question": "What does this program print?",
+   "code": "int main() {\n    vector<int> v = {5, 3, 8, 1, 9, 3, 7};\n    sort(v.begin(), v.end());\n    v.erase(unique(v.begin(), v.end()), v.end());\n    cout << v.size() << \" \" << accumulate(v.begin(), v.end(), 0) << endl;\n}",
+   "lang": "cpp",
+   "options": [
+    "6 33",
+    "7 33",
+    "6 36",
+    "9 33"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-algorithms",
+   "bloom": "Analyze",
+   "question": "Why does the certificate example use stable_sort rather than sort?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "To keep Asha ahead of Meena, who share the year 2023, in their original order",
+    "sort cannot take a lambda",
+    "stable_sort is faster",
+    "sort needs sorted input"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  },
+  {
+   "section": "m5-stl-algorithms",
+   "bloom": "Evaluate",
+   "question": "accumulate(v.begin(), v.end(), 0) is used on a vector of doubles. What is the problem?",
+   "code": "",
+   "lang": "c",
+   "options": [
+    "The 0 is an int, so partial sums are truncated; use 0.0",
+    "accumulate cannot sum doubles",
+    "It returns the maximum",
+    "There is no problem"
+   ],
+   "answer": 0,
+   "set": "Set 1"
+  }
+ ]
+}

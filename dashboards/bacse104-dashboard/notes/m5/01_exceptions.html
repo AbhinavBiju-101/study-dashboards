@@ -1,0 +1,351 @@
+<div class="note" style="margin-top:0"><b>About these notes.</b> No lesson notes were supplied, so Module 5 is written fresh from the syllabus. All programs are C++17, compiled with <c>g++</c> and run with address and undefined-behaviour sanitizers on, so every output shown comes from a real run. The worked examples follow the patterns of lab exercises 15 (certificate verification with templates and the STL) and 16 (loan eligibility with custom exceptions).</div>
+
+<h2 id="m5-exc">1. Exception handling</h2>
+<p class="lead">In C a failing function returns a special value (<c>-1</c>, <c>NULL</c>) and every caller has to remember to check it. Forget once and the error is silently ignored. <b>Exceptions</b> make an error impossible to ignore: it jumps over everything in between until somebody handles it.</p>
+
+<h3 id="m5-exc-basics">1.1 try, catch and throw</h3>
+<div class="box def">
+<p>Three keywords:</p>
+<ul>
+<li><b><c>try { ... }</c></b> marks code in which errors may occur and are to be handled.</li>
+<li><b><c>throw expr;</c></b> signals an error by throwing an object (any type: an <c>int</c>, a <c>string</c>, preferably a class derived from <c>std::exception</c>). The current function stops immediately.</li>
+<li><b><c>catch (Type &amp;e) { ... }</c></b> is a handler for exceptions of that type, placed right after the <c>try</c> block. <c>catch (...)</c> catches <i>any</i> type.</li>
+</ul>
+<p>When something is thrown, the rest of the <c>try</c> block is <b>skipped</b>, and the first <c>catch</c> whose type matches runs. If no <c>catch</c> in the whole call chain matches, the program ends (<c>std::terminate</c>). Catch class types <b>by <c>const</c> reference</b> to avoid copying and slicing.</p>
+</div>
+<figure class="fig"><!--svg:exc_flow--><figcaption><b>What to notice:</b> the thrown line never returns to the try block. Control goes to the handler, then continues <i>after</i> the whole try/catch.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+double divide(double a, double b) {
+    if (b == 0) throw runtime_error("division by zero");      // signal the problem
+    return a / b;
+}
+
+int main() {
+    try {
+        cout << divide(10, 4) << "\n";
+        cout << divide(1, 0) << "\n";                         // throws here
+        cout << "never printed\n";                            // skipped
+    } catch (const runtime_error &e) {
+        cout << "caught: " << e.what() << "\n";
+    }
+    cout << "program continues\n";
+}
+</pre>
+<pre class="out">
+2.5
+caught: division by zero
+program continues
+</pre>
+<p><b>Check:</b> the first division printed 2.5. The second threw, so neither its output nor the line after it ran. After the handler, execution carried on normally.</p>
+</div>
+<div class="box ex">
+<p>Different types of thrown value, and the catch-all handler:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+void test(int k) {
+    try {
+        if (k == 1) throw 42;
+        if (k == 2) throw string("text error");
+        if (k == 3) throw 3.14;
+        cout << "no error\n";
+    }
+    catch (int n)             { cout << "int " << n << "\n"; }
+    catch (const string &s)   { cout << "string " << s << "\n"; }
+    catch (...)               { cout << "something else\n"; }       // anything not matched above
+}
+
+int main() {
+    for (int k = 0; k <= 3; k++) test(k);
+}
+</pre>
+<pre class="out">
+no error
+int 42
+string text error
+something else
+</pre>
+<p><b>Check:</b> each handler is chosen by the <i>type</i> of the thrown value; the order is tested top to bottom. A <c>double</c> matches neither <c>int</c> nor <c>string</c>, so <c>catch (...)</c> takes it. (No implicit conversion happens when matching: <c>3.14</c> is not converted to <c>int</c>.)</p>
+</div>
+<h4>Stack unwinding</h4>
+<p>When an exception leaves a function, that function's frame is popped and the destructors of its local objects run; this repeats up the call chain until a handler is found. This is called <b>stack unwinding</b>.</p>
+<figure class="fig"><!--svg:stack_unwinding--><figcaption><b>What to notice:</b> <c>outer()</c> never mentions the exception, yet its local object is cleaned up on the way through.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+using namespace std;
+
+struct Guard {
+    string n;
+    Guard(string s) : n(s) { cout << "acquire " << n << "\n"; }
+    ~Guard()               { cout << "release " << n << "\n"; }
+};
+void inner() { Guard g("inner"); throw runtime_error("boom"); }
+void outer() { Guard g("outer"); inner(); cout << "not reached\n"; }
+
+int main() {
+    try { outer(); }
+    catch (const exception &e) { cout << "caught " << e.what() << "\n"; }
+}
+</pre>
+<pre class="out">
+acquire outer
+acquire inner
+release inner
+release outer
+caught boom
+</pre>
+<p><b>Check:</b> the releases happen innermost-first <i>before</i> the handler prints. This is why resources should be owned by objects with destructors: they are released even when an error aborts the function.</p>
+</div>
+<div class="box mis">
+<p><b>"<c>throw</c> is like <c>return</c>."</b> A return goes back one level. A throw can unwind many levels at once, to wherever the matching handler is.</p>
+<p><b>"I can catch by value: <c>catch (exception e)</c>."</b> It compiles, but copies the object and <i>slices</i> a derived exception down to the base, losing information. Use <c>const exception &amp;e</c>.</p>
+<p><b>"Exceptions are a fancy <c>if</c>."</b> They are for genuinely exceptional conditions (failed input, missing file, impossible argument). Ordinary expected outcomes such as "search found nothing" are better as return values.</p>
+<p><b>Uncaught exceptions.</b> If nothing catches, the program terminates abruptly, often without cleaning up. Make sure <c>main</c> (or a top layer) can handle what the code below it throws.</p>
+</div>
+<p class="fwd">Next: the exceptions that the standard library itself throws.</p>
+
+<h3 id="m5-exc-runtime">1.2 Handling runtime errors</h3>
+<div class="box def">
+<p>A <b>runtime error</b> is a problem that can only be discovered while the program runs: bad user input, an index out of range, no memory, a file that is missing. The standard library reports many of them by throwing classes from <c>&lt;stdexcept&gt;</c> (and <c>&lt;new&gt;</c>), all derived from <c>std::exception</c>, whose virtual function <c>what()</c> returns a description.</p>
+</div>
+<figure class="fig"><!--svg:exc_hierarchy--><figcaption><b>What to notice:</b> because everything derives from <c>exception</c>, one <c>catch (const exception &amp;)</c> is a safety net for all of them, while a specific type lets you react precisely.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <vector>
+#include <string>
+#include <stdexcept>
+using namespace std;
+
+int main() {
+    vector<int> v = {1, 2, 3};
+    try { cout << v.at(5) << "\n"; }                     // at() checks; v[5] would not
+    catch (const out_of_range &) { cout << "out_of_range caught\n"; }
+
+    try { int n = stoi("abc"); cout << n << "\n"; }      // text that is not a number
+    catch (const invalid_argument &) { cout << "invalid_argument caught\n"; }
+
+    try { string s = "hi"; (void)s.substr(10); }               // start position past the end
+    catch (const out_of_range &) { cout << "substr out_of_range\n"; }
+
+    try { throw overflow_error("too big"); }
+    catch (const exception &e) { cout << "base catch: " << e.what() << "\n"; }
+}
+</pre>
+<pre class="out">
+out_of_range caught
+invalid_argument caught
+substr out_of_range
+base catch: too big
+</pre>
+<p><b>Check:</b> <c>v.at(5)</c> throws where <c>v[5]</c> would silently read invalid memory. The last handler catches an <c>overflow_error</c> through its base class <c>exception</c>.</p>
+</div>
+<div class="box ex">
+<p>Validating input with exceptions: the function reports <i>what</i> is wrong, the caller decides what to do.</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+#include <stdexcept>
+using namespace std;
+
+int parseAge(const string &s) {
+    size_t used = 0;
+    int a = stoi(s, &used);                                   // throws invalid_argument if no digits
+    if (used != s.size()) throw invalid_argument("trailing text");
+    if (a < 0 || a > 120) throw out_of_range("age out of range");
+    return a;
+}
+
+int main() {
+    for (string s : {"25", "abc", "200", "30x"}) {
+        try {
+            cout << parseAge(s) << "\n";
+        }
+        catch (const invalid_argument &) { cout << "invalid: " << s << "\n"; }
+        catch (const out_of_range &)     { cout << "range: " << s << "\n"; }
+    }
+}
+</pre>
+<pre class="out">
+25
+invalid: abc
+range: 200
+invalid: 30x
+</pre>
+<p><b>Check:</b> "30x" parses as 30 but <c>used</c> (2) is less than the length (3), so the extra text is rejected. Two handlers give two different user-facing messages.</p>
+</div>
+<pre class="code cxx">
+try { int *p = new int[1000000000000]; }     // far more memory than exists
+catch (const bad_alloc &e) { std::cout << "out of memory\n"; }    // new throws bad_alloc instead of returning NULL
+</pre>
+<div class="tw"><table>
+<tr><th></th><th>Error codes (C style)</th><th>Exceptions</th></tr>
+<tr><td>Can be ignored by accident</td><td>yes</td><td>no (an uncaught exception ends the program)</td></tr>
+<tr><td>Error handling code</td><td>mixed with normal code at every call</td><td>separated into catch blocks</td></tr>
+<tr><td>Passing through layers</td><td>every layer must forward the code</td><td>automatic (stack unwinding)</td></tr>
+<tr><td>Cost when no error occurs</td><td>a check per call</td><td>essentially none</td></tr>
+</table></div>
+<div class="box mis">
+<p><b>"<c>stoi</c> returns 0 on bad input."</b> That is <c>atoi</c>. <c>stoi</c> throws <c>invalid_argument</c> (no digits) or <c>out_of_range</c> (value too large for an <c>int</c>).</p>
+<p><b>"<c>vector[i]</c> checks the index."</b> Only <c>at(i)</c> does. <c>operator[]</c> is unchecked for speed (Module 5, 3.1).</p>
+<p><b>"<c>new</c> returns <c>NULL</c> on failure."</b> In C++ it throws <c>bad_alloc</c>.</p>
+</div>
+<p class="fwd">Next: defining exception types that describe <i>your</i> program's errors.</p>
+
+<h3 id="m5-exc-custom">1.3 Custom exceptions</h3>
+<div class="box def">
+<p>A <b>custom exception</b> is a class you write to describe a specific error. Derive it from <c>std::exception</c> (or <c>runtime_error</c>), override <c>const char *what() const noexcept</c> (or pass the message to <c>runtime_error</c>), and add data members if the handler needs more than text. A <b>family</b> of related errors usually shares a common base class so callers can catch them together or separately.</p>
+</div>
+<figure class="fig"><!--svg:custom_exception_tree--><figcaption><b>What to notice:</b> handlers are tried in order, so put the <b>most specific first</b>. A handler for the base class placed first would swallow all the derived ones.</figcaption></figure>
+<div class="box ex">
+<p>The loan-eligibility checker (lab exercise 16). Rules: age 21&ndash;60, monthly income at least 15000, loan at most 10 times the income.</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+#include <exception>
+using namespace std;
+
+class LoanException : public exception {                    // common base for this family
+    string msg;
+public:
+    LoanException(const string &m) : msg(m) {}
+    const char *what() const noexcept override { return msg.c_str(); }
+};
+class InvalidAgeException : public LoanException {
+public:
+    InvalidAgeException(int age) : LoanException("age " + to_string(age) + " is not between 21 and 60") {}
+};
+class LowIncomeException : public LoanException {
+public:
+    LowIncomeException(double inc) : LoanException("income " + to_string((int)inc) + " is below 15000") {}
+};
+class LoanLimitExceeded : public LoanException {
+    double allowed;                                         // extra data for the handler
+public:
+    LoanLimitExceeded(double a) : LoanException("loan exceeds the limit"), allowed(a) {}
+    double getAllowed() const { return allowed; }
+};
+
+void check(const string &name, int age, double income, double loan) {
+    if (age < 21 || age > 60) throw InvalidAgeException(age);
+    if (income < 15000)       throw LowIncomeException(income);
+    if (loan > 10 * income)   throw LoanLimitExceeded(10 * income);
+    cout << name << ": eligible\n";                         // reached only if every rule passed
+}
+
+int main() {
+    struct Case { string n; int a; double inc, loan; } cases[] = {
+        {"Asha", 30, 40000, 300000}, {"Ravi", 19, 50000, 100000},
+        {"Meena", 35, 12000, 50000}, {"Kiran", 40, 20000, 500000} };
+    for (auto &c : cases) {
+        try { check(c.n, c.a, c.inc, c.loan); }
+        catch (const LoanLimitExceeded &e) { cout << c.n << ": " << e.what() << " (max " << e.getAllowed() << ")\n"; }
+        catch (const LoanException &e)     { cout << c.n << ": rejected: " << e.what() << "\n"; }
+    }
+}
+</pre>
+<pre class="out">
+Asha: eligible
+Ravi: rejected: age 19 is not between 21 and 60
+Meena: rejected: income 12000 is below 15000
+Kiran: loan exceeds the limit (max 200000)
+</pre>
+<p><b>Check:</b> Asha passes all three tests (300000 &le; 10 &times; 40000). Ravi and Meena fail the first two rules and are handled by the base-class handler through <c>what()</c>. Kiran asks for more than 10 &times; 20000 = 200000, so the more specific handler uses the extra <c>getAllowed()</c> data. The program never crashes: every error is reported and the loop moves on.</p>
+</div>
+<div class="box mis">
+<p><b>"Throwing a plain <c>int</c> or <c>string</c> is fine."</b> It works, but carries no type information about <i>what</i> went wrong and cannot be handled by a general <c>catch (const exception &amp;)</c>. Use classes.</p>
+<p><b>"Handler order does not matter."</b> The first matching handler wins. Putting <c>catch (const LoanException &amp;)</c> before <c>catch (const LoanLimitExceeded &amp;)</c> makes the second one unreachable (the compiler warns).</p>
+<p><b>"<c>what()</c> may build the message on the fly."</b> It returns a pointer, so the text must stay alive as long as the exception does: store it in a member (as above) rather than returning a pointer to a temporary.</p>
+</div>
+<p class="fwd">Next: what to do when a handler can only partly deal with an error.</p>
+
+<h3 id="m5-exc-rethrow">1.4 Re-throwing and hierarchical error management</h3>
+<div class="box def">
+<p>Sometimes a function can do <i>part</i> of the response (log it, release something, add context) but not decide the final action. It catches the exception and then <b>re-throws</b> it with a bare <b><c>throw;</c></b> inside the <c>catch</c> block. This passes the <b>same, original</b> exception object up to the next enclosing handler, keeping its real type.</p>
+<p><b>Hierarchical error management</b> means each layer of the program handles what it understands and passes the rest upward: low-level code <i>detects</i> and reports, middle layers <i>add context</i>, and the top layer <i>decides</i> (retry, reject, quit).</p>
+</div>
+<figure class="fig"><!--svg:rethrow_layers--><figcaption><b>What to notice:</b> the exception travels up through <c>loadLine()</c>, which does its bit and re-throws. Note the difference between <c>throw;</c> and <c>throw e;</c> in the right-hand boxes.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+using namespace std;
+
+class DataError  : public runtime_error { public: using runtime_error::runtime_error; };
+class ParseError : public DataError     { public: using DataError::DataError; };
+
+int parseQty(const string &s) {                              // bottom layer: detect and report
+    if (s.empty() || s.find_first_not_of("0123456789") != string::npos)
+        throw ParseError("bad quantity '" + s + "'");
+    return stoi(s);
+}
+int loadLine(const string &line) {                          // middle layer: add context, pass it on
+    try { return parseQty(line); }
+    catch (const ParseError &e) {
+        cout << "[loadLine] logging: " << e.what() << "\n";
+        throw;                                               // the SAME exception object continues upward
+    }
+}
+void process(const string &line) {                           // top layer: decide
+    try { int q = loadLine(line); cout << "qty = " << q << "\n"; }
+    catch (const DataError &e) { cout << "[process] rejected line: " << e.what() << "\n"; }
+}
+
+int main() {
+    process("42");
+    process("4x2");
+}
+</pre>
+<pre class="out">
+qty = 42
+[loadLine] logging: bad quantity '4x2'
+[process] rejected line: bad quantity '4x2'
+</pre>
+<p><b>Check:</b> for "42" nothing is thrown. For "4x2" the error is logged in the middle layer and then handled at the top; the top layer catches it as the broader <c>DataError</c> because a <c>ParseError</c> <i>is a</i> <c>DataError</c>.</p>
+</div>
+<div class="box ex">
+<p><c>throw;</c> versus <c>throw e;</c>:</p>
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+class DataError  : public runtime_error { public: using runtime_error::runtime_error; };
+class ParseError : public DataError     { public: using DataError::DataError; };
+
+void a() { try { throw ParseError("x"); } catch (DataError &e) { throw; } }       // rethrows the original
+void b() { try { throw ParseError("x"); } catch (DataError &e) { throw e; } }     // throws a COPY of e as a DataError
+
+int main() {
+    try { a(); }
+    catch (const ParseError &) { cout << "a: still a ParseError\n"; }
+    catch (...)                { cout << "a: something else\n"; }
+    try { b(); }
+    catch (const ParseError &) { cout << "b: still a ParseError\n"; }
+    catch (const DataError &)  { cout << "b: sliced to DataError\n"; }
+}
+</pre>
+<pre class="out">
+a: still a ParseError
+b: sliced to DataError
+</pre>
+<p><b>Check:</b> <c>throw e;</c> makes a new exception from <c>e</c>'s <i>declared</i> type (<c>DataError</c>), losing the <c>ParseError</c> part. Always write a bare <c>throw;</c> to re-throw.</p>
+</div>
+<p>A layer can also <b>translate</b> an error: catch a low-level exception and throw a different, higher-level one (for example catching <c>out_of_range</c> from an array and throwing <c>InvalidAgeException</c>). The caller then deals in the terms of the layer it talks to.</p>
+<div class="box mis">
+<p><b>"<c>throw;</c> can be used anywhere."</b> Only while an exception is being handled (inside a <c>catch</c> block or a function called from one). Outside, it calls <c>std::terminate</c>.</p>
+<p><b>"Every layer should catch everything."</b> A layer should catch only what it can meaningfully handle or add to; otherwise let the exception pass.</p>
+<p><b>"Catching and ignoring is safe."</b> An empty <c>catch (...) { }</c> hides bugs. At minimum log, then re-throw or exit.</p>
+</div>
+<p class="fwd">Next: writing code once that works for many types: templates.</p>

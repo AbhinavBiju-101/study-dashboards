@@ -1,0 +1,175 @@
+<h2 id="m4-ctorinh">2. Constructors under inheritance</h2>
+<p class="lead">A derived object is built in layers: first the foundation (base), then the new parts on top. Destruction takes the layers off in the opposite order.</p>
+
+<h3 id="m4-ctorinh-order">2.1 Order of construction and destruction</h3>
+<div class="box def">
+<p>When a derived object is created:</p>
+<ol>
+<li>the <b>base class constructor(s)</b> run first,</li>
+<li>then the <b>member objects</b> of the derived class (in the order they are declared),</li>
+<li>then the <b>body</b> of the derived constructor.</li>
+</ol>
+<p>Destruction runs the <b>exact reverse</b>: derived destructor body, member objects, base destructor. So a base part never exists without being fully built before the derived code uses it, and is never destroyed while the derived code might still need it.</p>
+</div>
+<figure class="fig"><!--svg:inherit_ctor_order--><figcaption><b>What to notice:</b> the two columns are mirror images. The base is first in and last out.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+using namespace std;
+
+class Engine  { public: Engine()  { cout << "Engine\n"; }  ~Engine()  { cout << "~Engine\n"; } };
+class Base    { public: Base()    { cout << "Base\n"; }    ~Base()    { cout << "~Base\n"; } };
+class Derived : public Base {
+    Engine e;                                      // a member object
+public:
+    Derived()  { cout << "Derived\n"; }
+    ~Derived() { cout << "~Derived\n"; }
+};
+
+int main() {
+    cout << "start\n";
+    {
+        Derived d;
+        cout << "in block\n";
+    }                                              // d destroyed here
+    cout << "end\n";
+}
+</pre>
+<pre class="out">
+start
+Base
+Engine
+Derived
+in block
+~Derived
+~Engine
+~Base
+end
+</pre>
+<p><b>Check:</b> the construction lines <c>Base, Engine, Derived</c> appear in that order, and the destruction lines <c>~Derived, ~Engine, ~Base</c> in the reverse. Nothing is written in <c>Derived</c>'s constructor about calling <c>Base()</c>: the compiler does it automatically (a default constructor).</p>
+</div>
+<div class="box mis">
+<p><b>"The derived constructor runs first because it is the one I called."</b> It is <i>entered</i> first, but its body runs last. The base constructor runs before the first line of the body.</p>
+<p><b>"Destructors run in the same order as constructors."</b> They run in reverse.</p>
+</div>
+<p class="fwd">Next: what if the base constructor needs arguments?</p>
+
+<h3 id="m4-ctorinh-args">2.2 Passing arguments to base constructors</h3>
+<div class="box def">
+<p>A derived constructor passes arguments to its base through the <b>member initialiser list</b>: <c>Derived(int x, int y) : Base(x), y(y) { }</c>. If the base has <b>no default constructor</b>, the derived class <b>must</b> call a suitable one explicitly; otherwise the program does not compile.</p>
+<ul>
+<li><b>Several bases:</b> constructed in the order they are <i>declared in the class header</i>, whatever order the initialiser list uses.</li>
+<li><b>Virtual bases</b> (1.6) are built <i>first</i>, and by the <b>most-derived</b> class: the <c>Person(n)</c> calls written in <c>Student</c> and <c>Employee</c> are ignored when a <c>TA</c> is being built.</li>
+</ul>
+</div>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+class A { public: A(int x) { cout << "A(" << x << ")\n"; } };
+class B { public: B(int x) { cout << "B(" << x << ")\n"; } };
+class C : public A, public B {
+public:
+    C() : B(2), A(1) { cout << "C\n"; }            // list order is B, A but A is declared first
+};
+
+class Person   { public: Person(string n) { cout << "Person " << n << "\n"; } };
+class Student  : virtual public Person { public: Student(string n)  : Person(n) { cout << "Student\n"; } };
+class Employee : virtual public Person { public: Employee(string n) : Person(n) { cout << "Employee\n"; } };
+class TA : public Student, public Employee {
+public:
+    TA(string n) : Person(n), Student(n), Employee(n) { cout << "TA\n"; }   // TA builds the shared Person
+};
+
+int main() {
+    C c;
+    TA t("Asha");
+}
+</pre>
+<pre class="out">
+A(1)
+B(2)
+C
+Person Asha
+Student
+Employee
+TA
+</pre>
+<p><b>Check:</b> <c>C</c> lists <c>B</c> first but <c>A</c> is declared first in <c>class C : public A, public B</c>, so <c>A(1)</c> prints first. (The compiler warns about the mismatch; keep the two orders the same.) For <c>TA</c>, <c>Person</c> is constructed once, by <c>TA</c> itself, <i>before</i> <c>Student</c> and <c>Employee</c>; their own <c>Person(n)</c> calls are skipped.</p>
+</div>
+<div class="box mis">
+<p><b>"The initialiser list order controls the construction order."</b> Declaration order does (for bases and for members).</p>
+<p><b>"I can initialise a base-class member in the derived initialiser list."</b> <c>Derived() : baseMember(5)</c> is an error. Call the base <i>constructor</i>: <c>Base(5)</c>.</p>
+<p><b>Forgetting the base call.</b> If the base has only <c>Base(int)</c>, a derived constructor without <c>: Base(...)</c> fails with "no matching function for call to Base::Base()".</p>
+</div>
+<p class="fwd">Next: sharing one function name across different parameter lists: compile-time polymorphism.</p>
+
+<h2 id="m4-overload">3. Function overloading</h2>
+
+<h3 id="m4-overload-func">3.1 Function overloading</h3>
+<p class="lead">In C every function needs a unique name: <c>print_int</c>, <c>print_double</c>, <c>print_string</c>. C++ lets them all be called <c>print</c>, and chooses by the arguments.</p>
+<div class="box def">
+<p><b>Function overloading</b> means several functions in the same scope share a name but differ in their <b>parameter lists</b> (number, types or order of parameters). The return type alone does <b>not</b> distinguish overloads. The choice is made by the compiler at <b>compile time</b> (static binding): this is <b>compile-time polymorphism</b>.</p>
+<p>Resolution order, from best to worst match: (1) <b>exact match</b>; (2) <b>promotion</b> (<c>char</c>/<c>short</c> to <c>int</c>, <c>float</c> to <c>double</c>); (3) <b>standard conversion</b> (<c>int</c> to <c>double</c>, <c>int</c> to <c>long</c>) or a user-defined conversion; if two candidates are equally good, the call is <b>ambiguous</b> and is an error.</p>
+</div>
+<figure class="fig"><!--svg:overload_resolution--><figcaption><b>What to notice:</b> <c>print('A')</c> does not call a char version (none exists): <c>char</c> is promoted to <c>int</c>, which beats converting to <c>double</c>.</figcaption></figure>
+<div class="box ex">
+<pre class="code cpp" data-run data-cpp>
+#include <iostream>
+#include <string>
+using namespace std;
+
+void print(int x)            { cout << "int " << x << "\n"; }
+void print(double x)         { cout << "double " << x << "\n"; }
+void print(const string &s)  { cout << "string " << s << "\n"; }
+void print(int a, int b)     { cout << "two ints " << a + b << "\n"; }
+
+int    area(int s)           { return s * s; }              // square
+int    area(int l, int w)    { return l * w; }              // rectangle
+double area(double r)        { return 3.14 * r * r; }       // circle
+
+int main() {
+    print(5);
+    print(2.5);
+    print("hi");                                   // const char* converts to string
+    print(3, 4);
+    print('A');                                    // char promoted to int (code 65)
+    print(3.5f);                                   // float promoted to double
+    cout << area(4) << " " << area(3, 5) << " " << area(1.0) << "\n";
+}
+</pre>
+<pre class="out">
+int 5
+double 2.5
+string hi
+two ints 7
+int 65
+double 3.5
+16 15 3.14
+</pre>
+<p><b>Check:</b> the argument types alone chose each function. <c>area(4)</c> (an <c>int</c>) and <c>area(1.0)</c> (a <c>double</c>) pick different versions even though both take one argument.</p>
+</div>
+<pre class="code cxx">
+void f(long);   void f(double);
+f(5);                      // ERROR: ambiguous: int to long and int to double are equally good conversions
+
+int g();   double g();     // ERROR: return type alone cannot distinguish overloads
+
+void h(int a);  void h(int a, int b = 0);
+h(1);                      // ERROR: ambiguous: both versions can be called with one argument
+</pre>
+<div class="tw"><table>
+<tr><th></th><th>Overloading</th><th>Overriding (5.1)</th></tr>
+<tr><td>Where</td><td>same scope (same class or namespace)</td><td>base class and derived class</td></tr>
+<tr><td>Signatures</td><td>must <b>differ</b></td><td>must be the <b>same</b></td></tr>
+<tr><td>Decided</td><td>at compile time</td><td>at run time (if <c>virtual</c>)</td></tr>
+<tr><td>Purpose</td><td>one name for similar actions on different inputs</td><td>specialise behaviour for a subclass</td></tr>
+</table></div>
+<div class="box mis">
+<p><b>"I can overload on return type."</b> No: the call <c>x = g();</c> gives the compiler nothing to choose with. The parameter list must differ.</p>
+<p><b>"Constructors cannot be overloaded."</b> They can, and usually are (Module 3, 3.1). Destructors cannot, because they take no parameters.</p>
+<p><b>"Overloading is the same as overriding."</b> Overloading: <i>different</i> signatures, same scope, compile time. Overriding: <i>same</i> signature, base versus derived, run time.</p>
+</div>
+<p class="fwd">Next: the same idea applied to operators.</p>

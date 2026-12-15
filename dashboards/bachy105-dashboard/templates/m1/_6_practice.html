@@ -1,0 +1,64 @@
+<h2 id="m1-practice">6. Practice problems and glossary <span class="pill">extra</span></h2>
+<p class="lead">Attempt each problem first, then open the answer. All answers were recomputed in code. Use R = 8.314 J K⁻¹ mol⁻¹, T = 298 K unless stated, and the data tables in the sections referenced.</p>
+
+<h3 id="m1-practice-problems">6.1 Numerical problems with answers</h3>
+
+<details class="box try"><summary><strong>P1. First law.</strong> A gas absorbs 350 J of heat and 120 J of work is done on it. Find ΔU. <em>[1.3]</em></summary><p>q = +350 J, w = +120 J (done on the system): ΔU = 350 + 120 = <strong>+470 J</strong>.</p></details>
+
+<details class="box try"><summary><strong>P2. Reversible isothermal work.</strong> 2.00 mol of ideal gas expands reversibly and isothermally at 300 K from 10.0 L to 40.0 L. Find w, q and ΔU. <em>[1.4]</em></summary><p>w = −nRT ln(V₂/V₁) = −2.00 × 8.314 × 300 × ln 4 = −4988 × 1.386 = <strong>−6.92 kJ</strong>. ΔU = 0 (isothermal ideal gas), so q = <strong>+6.92 kJ</strong>.</p></details>
+
+<details class="box try"><summary><strong>P3. ΔH vs ΔU.</strong> 2CO(g) + O₂(g) → 2CO₂(g) has ΔH = −566.0 kJ at 298 K. Find ΔU. <em>[1.5]</em></summary><p>Δn<sub>g</sub> = 2 − 3 = −1. ΔU = ΔH − Δn<sub>g</sub>RT = −566.0 − (−1)(8.314)(298)/1000 = −566.0 + 2.48 = <strong>−563.5 kJ</strong>.</p></details>
+
+<details class="box try"><summary><strong>P4. Hess’s law.</strong> ΔH<sub>c</sub> of C₂H₆(g) = −1560 kJ mol⁻¹ (to CO₂ and H₂O(l)); ΔH<sub>f</sub>(CO₂) = −393.5, ΔH<sub>f</sub>(H₂O, l) = −285.8. Find ΔH<sub>f</sub>(C₂H₆). <em>[1.7]</em></summary><p>C₂H₆ + 7/2 O₂ → 2CO₂ + 3H₂O: ΔH<sub>c</sub> = 2(−393.5) + 3(−285.8) − ΔH<sub>f</sub>(C₂H₆). So ΔH<sub>f</sub>(C₂H₆) = −787.0 − 857.4 + 1560 = <strong>−84.4 kJ mol⁻¹</strong>.</p></details>
+
+<details class="box try"><summary><strong>P5. Carnot engine.</strong> A reversible engine works between 600 K and 300 K and absorbs 2000 J per cycle. Find η, w and the heat rejected. <em>[2.2]</em></summary><p>η = 1 − 300/600 = <strong>0.50</strong>. w = 0.50 × 2000 = <strong>1000 J</strong>. Heat rejected = 2000 − 1000 = <strong>1000 J</strong> (q<sub>c</sub> = −1000 J). Check: q<sub>h</sub>/T<sub>h</sub> + q<sub>c</sub>/T<sub>c</sub> = 3.33 − 3.33 = 0 ✓.</p></details>
+
+<details class="box try"><summary><strong>P6. Entropy of expansion.</strong> 2.00 mol of ideal gas expands isothermally from 5.0 L to 20.0 L (any path). ΔS<sub>sys</sub>? <em>[2.3]</em></summary><p>ΔS = nR ln(V₂/V₁) = 2.00 × 8.314 × ln 4 = 16.63 × 1.386 = <strong>+23.1 J K⁻¹</strong>.</p></details>
+
+<details class="box try"><summary><strong>P7. Entropy of heating.</strong> 100 g of water (c = 4.18 J g⁻¹ K⁻¹) is warmed from 300 K to 350 K. ΔS? <em>[2.3]</em></summary><p>ΔS = mc ln(T₂/T₁) = 100 × 4.18 × ln(350/300) = 418 × 0.1542 = <strong>+64.4 J K⁻¹</strong>.</p></details>
+
+<details class="box try"><summary><strong>P8. ΔS° of a reaction.</strong> CH₄ + 2O₂ → CO₂ + 2H₂O(l). S°: CH₄ 186.3, O₂ 205.1, CO₂ 213.8, H₂O(l) 70.0 J K⁻¹ mol⁻¹. <em>[2.4]</em></summary><p>ΔS° = (213.8 + 2 × 70.0) − (186.3 + 2 × 205.1) = 353.8 − 596.5 = <strong>−242.7 J K⁻¹</strong>. Negative because three moles of gas become one.</p></details>
+
+<details class="box try"><summary><strong>P9. Spontaneity.</strong> ΔH = +30 kJ and ΔS = +100 J K⁻¹. At what temperature does the reaction become spontaneous? ΔG at 350 K? <em>[3.1]</em></summary><p>T = ΔH/ΔS = 30 000/100 = <strong>300 K</strong>; spontaneous above this. At 350 K: ΔG = 30 − 350(0.100) = <strong>−5.0 kJ</strong>.</p></details>
+
+<details class="box try"><summary><strong>P10. Gibbs–Helmholtz.</strong> For a reaction ΔG = −20.0 kJ at 300 K and ΔH = −50.0 kJ (constant). Find ΔG at 350 K. <em>[3.2]</em></summary><p>ΔG/T at 350 K = (−20 000/300) + (−50 000)(1/350 − 1/300) = −66.67 + 23.81 = −42.86 J K⁻¹ → ΔG = 350 × (−42.86) = <strong>−15.0 kJ</strong>. (Check: ΔS = (ΔH − ΔG)/T = −100 J K⁻¹; ΔG<sub>350</sub> = −50 + 35 = −15 kJ ✓.)</p></details>
+
+<details class="box try"><summary><strong>P11. Equilibrium constant.</strong> ΔG° = −11.4 kJ mol⁻¹ at 298 K. Find K. <em>[3.3]</em></summary><p>ln K = 11 400/(8.314 × 298) = 4.60; K = <strong>≈ 100</strong> (99.6).</p></details>
+
+<details class="box try"><summary><strong>P12. First-order kinetics.</strong> k = 2.0 × 10⁻³ s⁻¹. Find t<sub>½</sub>, the time to 75 % decomposition, and [A] after 600 s if [A]₀ = 0.80 M. <em>[4.2]</em></summary><p>t<sub>½</sub> = 0.693/0.0020 = <strong>347 s</strong>. 75 % decomposed = two half-lives = <strong>693 s</strong>. [A] = 0.80 e<sup>−0.0020 × 600</sup> = 0.80 × e<sup>−1.2</sup> = <strong>0.241 M</strong>.</p></details>
+
+<details class="box try"><summary><strong>P13. Activation energy.</strong> k = 4.0 × 10⁻⁵ s⁻¹ at 300 K and 6.0 × 10⁻³ s⁻¹ at 350 K. Find E<sub>a</sub>. <em>[5.2]</em></summary><p>ln(k₂/k₁) = ln 150 = 5.011. E<sub>a</sub> = R × 5.011/(1/300 − 1/350) = 8.314 × 5.011/(4.762 × 10⁻⁴) = <strong>87.5 kJ mol⁻¹</strong>.</p></details>
+
+<details class="box try"><summary><strong>P14. Rate law from initial rates.</strong> [A], [B] (M), rate (M s⁻¹): (0.20, 0.10, 3.0 × 10⁻³); (0.40, 0.10, 1.2 × 10⁻²); (0.40, 0.30, 3.6 × 10⁻²). Find the rate law and k. <em>[4.3]</em></summary><p>Exp 1→2: [A] ×2, rate ×4 ⟹ second order in A. Exp 2→3: [B] ×3, rate ×3 ⟹ first order in B. Rate = k[A]²[B]; k = 3.0 × 10⁻³ /(0.20² × 0.10) = <strong>0.75 L² mol⁻² s⁻¹</strong> (overall order 3).</p></details>
+
+<h3 id="m1-practice-glossary">6.2 Glossary of key terms</h3>
+<div class="tbl"><table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>System / surroundings</td><td>the part studied / everything else</td></tr>
+<tr><td>Open, closed, isolated</td><td>exchanges matter+energy / energy only / neither</td></tr>
+<tr><td>State function</td><td>depends only on the state (U, H, S, G); path function: q, w</td></tr>
+<tr><td>Zeroth law</td><td>equal-temperature relation is transitive; defines temperature</td></tr>
+<tr><td>Internal energy U</td><td>total energy of the molecules in the system</td></tr>
+<tr><td>First law</td><td>ΔU = q + w</td></tr>
+<tr><td>Enthalpy H</td><td>U + pV; ΔH = q at constant p</td></tr>
+<tr><td>Heat capacity</td><td>heat per kelvin; C<sub>p</sub> − C<sub>V</sub> = R for an ideal gas</td></tr>
+<tr><td>Isothermal / adiabatic</td><td>constant T / no heat exchange</td></tr>
+<tr><td>Reversible process</td><td>infinitely slow, always at equilibrium; gives maximum work</td></tr>
+<tr><td>Hess’s law</td><td>ΔH of a reaction is route-independent</td></tr>
+<tr><td>Second law</td><td>ΔS<sub>univ</sub> ≥ 0; no engine is 100 % efficient</td></tr>
+<tr><td>Entropy S</td><td>q<sub>rev</sub>/T; measure of microstates, S = k ln W</td></tr>
+<tr><td>Carnot cycle</td><td>reversible cycle: 2 isotherms + 2 adiabats; η = 1 − T<sub>c</sub>/T<sub>h</sub></td></tr>
+<tr><td>COP</td><td>coefficient of performance of a refrigerator or heat pump</td></tr>
+<tr><td>Third law</td><td>S = 0 for a perfect crystal at 0 K</td></tr>
+<tr><td>Gibbs energy G</td><td>H − TS; ΔG &lt; 0 means spontaneous at constant T, p</td></tr>
+<tr><td>Gibbs–Helmholtz</td><td>[∂(ΔG/T)/∂T]<sub>p</sub> = −ΔH/T²</td></tr>
+<tr><td>van’t Hoff equation</td><td>d ln K/dT = ΔH°/RT²</td></tr>
+<tr><td>Rate, rate law, rate constant</td><td>d[ ]/dt; rate = k[A]<sup>m</sup>[B]<sup>n</sup>; k depends on T, not concentration</td></tr>
+<tr><td>Order / molecularity</td><td>experimental exponent sum / number of species in an elementary step</td></tr>
+<tr><td>Half-life</td><td>time for [A] to fall to half</td></tr>
+<tr><td>Pseudo-first-order</td><td>second-order law behaving as first order because one reactant is in large excess</td></tr>
+<tr><td>Activation energy E<sub>a</sub></td><td>barrier height; minimum collision energy to react</td></tr>
+<tr><td>Arrhenius equation</td><td>k = A e<sup>−E<sub>a</sub>/RT</sup></td></tr>
+<tr><td>Steric (orientation) factor</td><td>fraction of collisions with a reactive geometry</td></tr>
+<tr><td>Catalyst</td><td>lowers E<sub>a</sub> by an alternative path; unchanged overall</td></tr>
+<tr><td>Intermediate / transition state</td><td>real species in a valley / energy maximum, not isolable</td></tr>
+<tr><td>Rate-determining step</td><td>slowest step in a mechanism</td></tr></table></div>

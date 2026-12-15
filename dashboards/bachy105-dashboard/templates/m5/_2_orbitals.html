@@ -1,0 +1,164 @@
+<h2 id="m5-orbitals">2. Atomic orbitals, molecular orbitals and bonding</h2>
+<p class="lead">An <strong>orbital</strong> is the wavefunction of a single electron: a region of space with a definite shape and energy. Chemistry is the story of how orbitals on different atoms overlap, combine, and are filled with electrons. Get comfortable with the shapes and signs of orbitals and bonding, magnetism, colour and reactivity all follow.</p>
+
+<h3 id="m5-orbitals-ao">2.1 Atomic orbitals: quantum numbers, shapes and nodes</h3>
+<p>Solving the Schrödinger equation for hydrogen gives orbitals labelled by quantum numbers:</p>
+<div class="tbl"><table><tr><th>Number</th><th>Name</th><th>Allowed values</th><th>Controls</th></tr>
+<tr><td><strong>n</strong></td><td>principal</td><td>1, 2, 3 …</td><td>size and energy (shell)</td></tr>
+<tr><td><strong>l</strong></td><td>angular momentum</td><td>0 … n − 1 (s, p, d, f)</td><td>shape (subshell)</td></tr>
+<tr><td><strong>m<sub>l</sub></strong></td><td>magnetic</td><td>−l … +l (2l + 1 values)</td><td>orientation</td></tr>
+<tr><td><strong>m<sub>s</sub></strong></td><td>spin</td><td>+½, −½</td><td>electron spin</td></tr></table></div>
+<p>Counting: a subshell holds 2l + 1 orbitals (s: 1, p: 3, d: 5, f: 7), a shell has n² orbitals, and each orbital holds two electrons of opposite spin (Pauli).</p>
+<figure>
+<svg viewBox="0 0 720 220" role="img" aria-label="Shapes of s, p and d atomic orbitals with phase colours">
+<g font-size="13" text-anchor="middle" font-weight="700"><text x="70" y="22">1s</text><text x="215" y="22">2s</text><text x="360" y="22">2p<tspan font-size="10" dy="3">z</tspan></text><text x="505" y="22">3d<tspan font-size="10" dy="3">xy</tspan></text><text x="650" y="22">3d<tspan font-size="10" dy="3">z²</tspan></text></g>
+<circle cx="70" cy="100" r="42" fill="#2a5fd0" opacity=".55" stroke="#1d3d8f" stroke-width="2"/>
+<circle cx="215" cy="100" r="50" fill="#2a5fd0" opacity=".25" stroke="#1d3d8f" stroke-width="2"/><circle cx="215" cy="100" r="24" fill="#b3261e" opacity=".5" stroke="#8a1c15" stroke-width="2"/>
+<ellipse cx="360" cy="62" rx="26" ry="38" fill="#2a5fd0" opacity=".55" stroke="#1d3d8f" stroke-width="2"/><ellipse cx="360" cy="138" rx="26" ry="38" fill="#b3261e" opacity=".55" stroke="#8a1c15" stroke-width="2"/>
+<g transform="rotate(45 505 100)"><ellipse cx="505" cy="62" rx="22" ry="36" fill="#2a5fd0" opacity=".55" stroke="#1d3d8f" stroke-width="2"/><ellipse cx="505" cy="138" rx="22" ry="36" fill="#2a5fd0" opacity=".55" stroke="#1d3d8f" stroke-width="2"/><ellipse cx="467" cy="100" rx="36" ry="22" fill="#b3261e" opacity=".55" stroke="#8a1c15" stroke-width="2"/><ellipse cx="543" cy="100" rx="36" ry="22" fill="#b3261e" opacity=".55" stroke="#8a1c15" stroke-width="2"/></g>
+<ellipse cx="650" cy="58" rx="22" ry="36" fill="#2a5fd0" opacity=".55" stroke="#1d3d8f" stroke-width="2"/><ellipse cx="650" cy="142" rx="22" ry="36" fill="#2a5fd0" opacity=".55" stroke="#1d3d8f" stroke-width="2"/><ellipse cx="650" cy="100" rx="40" ry="12" fill="#b3261e" opacity=".55" stroke="#8a1c15" stroke-width="2"/>
+<g font-size="11" text-anchor="middle" fill="#333"><text x="70" y="168">spherical;</text><text x="70" y="182">no nodes</text><text x="215" y="168">spherical; 1 radial</text><text x="215" y="182">node (ring, sign change)</text><text x="360" y="168">two lobes;</text><text x="360" y="182">1 nodal plane (xy)</text><text x="505" y="168">four lobes;</text><text x="505" y="182">2 nodal planes</text><text x="650" y="168">two lobes + ring;</text><text x="650" y="182">2 nodal surfaces (cones)</text></g>
+<text x="360" y="208" text-anchor="middle" font-size="12" fill="#555">Blue and red mark the opposite signs (phases) of the wavefunction; the sign, not the colour, matters when orbitals combine.</text>
+</svg>
+<figcaption>Orbital pictures are boundary surfaces enclosing about 90 % of the electron probability.</figcaption></figure>
+<h4>Nodes</h4>
+<p>A <strong>node</strong> is a place where the wavefunction is zero (and changes sign); there the electron is never found. Rule: <strong>total nodes = n − 1</strong>, made of l <em>angular</em> nodes (planes/cones through the nucleus) and n − l − 1 <em>radial</em> nodes (spheres). So 1s has 0 nodes; 2s has 1 radial; 2p has 1 angular (a plane); 3s has 2 radial; 3p has 1 radial + 1 angular; 3d has 2 angular nodes. More nodes means higher kinetic energy: the same logic as the particle in a box (Module 3, 4.5), where level n has n − 1 nodes.</p>
+<div class="box ex"><p><strong>Size and energy in hydrogen.</strong> The 1s orbital has its maximum radial probability at the Bohr radius a₀ = 52.9 pm; the 2s at ≈ 5.2 a₀. E<sub>n</sub> = −13.6/n² eV: E₁ = −13.6, E₂ = −3.40, E₃ = −1.51 eV. In hydrogen all orbitals of the same n have the same energy; in multi-electron atoms the inner electrons <em>shield</em> the nucleus and s orbitals (which penetrate close to the nucleus) are lower than p, then d, which is why 4s fills before 3d.</p></div>
+<div class="box mis"><p><strong>“Electrons orbit the nucleus like planets.”</strong> An orbital is a probability distribution, not a path. <strong>“A p orbital has a node at the nucleus, so the electron can’t get through to the other lobe.”</strong> The electron has no trajectory; the lobes are connected parts of a single wavefunction.</p></div>
+
+<h3 id="m5-orbitals-config">2.2 Electron configuration and the aufbau rules <span class="pill">extra</span></h3>
+<ul><li><strong>Aufbau:</strong> fill lowest energy first: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d …</li>
+<li><strong>Pauli exclusion:</strong> no two electrons share all four quantum numbers (at most 2 per orbital, opposite spins).</li>
+<li><strong>Hund’s rule:</strong> degenerate orbitals fill singly with parallel spins first.</li></ul>
+<div class="tbl"><table><tr><th>Species</th><th>Configuration</th><th>Unpaired</th><th>Magnetism</th></tr>
+<tr><td>O</td><td>1s² 2s² 2p⁴</td><td>2</td><td>paramagnetic</td></tr>
+<tr><td>Cr</td><td>[Ar] 3d⁵ 4s¹ (exception: half-filled d)</td><td>6</td><td>paramagnetic</td></tr>
+<tr><td>Cu</td><td>[Ar] 3d¹⁰ 4s¹ (exception: filled d)</td><td>1</td><td>paramagnetic</td></tr>
+<tr><td>Fe²⁺ / Fe³⁺</td><td>[Ar] 3d⁶ / [Ar] 3d⁵</td><td>4 / 5</td><td>paramagnetic (spin-only 4.90 / 5.92 μ<sub>B</sub>, Module 3, 2.1)</td></tr>
+<tr><td>Zn²⁺</td><td>[Ar] 3d¹⁰</td><td>0</td><td>diamagnetic</td></tr></table></div>
+<p>Transition-metal atoms lose their <strong>4s</strong> electrons first when they ionise (Fe → Fe²⁺ removes 4s², leaving 3d⁶), even though 4s fills first, because once 3d is occupied it falls below 4s in energy.</p>
+<div class="box mis"><p><strong>“Cr and Cu break the rules.”</strong> They follow the rule “minimise total energy”; the exchange stabilisation of half-filled and filled d shells just outweighs the small 3d–4s gap. Always ask which is lower overall.</p></div>
+
+<h3 id="m5-orbitals-hybrid">2.3 Hybridisation and orbital contributions</h3>
+<p>Methane has four identical C–H bonds at 109.5°, but carbon’s ground configuration (2s² 2p²) has one s and three p orbitals of different shape. <strong>Hybridisation</strong> is the mathematical mixing of these into equivalent orbitals pointing where the bonds are:</p>
+<figure>
+<svg viewBox="0 0 700 240" role="img" aria-label="sp, sp2 and sp3 hybridisation and bond angles">
+<g font-size="13" text-anchor="middle" font-weight="700"><text x="115" y="22">sp (linear)</text><text x="350" y="22">sp² (trigonal planar)</text><text x="585" y="22">sp³ (tetrahedral)</text></g>
+<g fill="#2a5fd0" opacity=".6" stroke="#1d3d8f" stroke-width="2"><ellipse cx="62" cy="95" rx="40" ry="15"/><ellipse cx="168" cy="95" rx="40" ry="15"/></g>
+<g fill="#2a5fd0" opacity=".6" stroke="#1d3d8f" stroke-width="2"><ellipse cx="350" cy="55" rx="14" ry="34"/><g transform="rotate(120 350 100)"><ellipse cx="350" cy="55" rx="14" ry="34"/></g><g transform="rotate(240 350 100)"><ellipse cx="350" cy="55" rx="14" ry="34"/></g></g>
+<g fill="#2a5fd0" opacity=".6" stroke="#1d3d8f" stroke-width="2"><ellipse cx="585" cy="58" rx="14" ry="34"/><g transform="rotate(109.5 585 100)"><ellipse cx="585" cy="58" rx="14" ry="34"/></g><g transform="rotate(-109.5 585 100)"><ellipse cx="585" cy="58" rx="14" ry="34"/></g><g transform="rotate(180 585 100)"><ellipse cx="585" cy="58" rx="9" ry="22"/></g></g>
+<g fill="#222"><circle cx="115" cy="95" r="5"/><circle cx="350" cy="100" r="5"/><circle cx="585" cy="100" r="5"/></g>
+<g font-size="12" text-anchor="middle"><text x="115" y="182">180°</text><text x="115" y="198">1 s + 1 p: 50 % s</text><text x="115" y="214">ethyne, CO₂, BeCl₂</text>
+<text x="350" y="182">120°</text><text x="350" y="198">1 s + 2 p: 33 % s</text><text x="350" y="214">ethene, benzene, BF₃</text>
+<text x="585" y="182">109.5°</text><text x="585" y="198">1 s + 3 p: 25 % s</text><text x="585" y="214">methane, ethane, NH₄⁺</text></g>
+</svg>
+<figcaption>More s character means a shorter, stronger, more electronegative-looking bond.</figcaption></figure>
+<h4>Why those angles? (derivation)</h4>
+<p>Write a hybrid as h = s + λp (p pointing along its own direction). For two such hybrids to be orthogonal (independent), their overlap must vanish: 1 + λ² cos θ = 0, so</p>
+<div class="eq">cos θ = −1/λ² &nbsp;&nbsp; fraction of s = 1/(1 + λ²)</div>
+<div class="tbl"><table><tr><th>Hybrid</th><th>λ²</th><th>cos θ</th><th>θ</th><th>% s</th></tr><tr><td>sp</td><td>1</td><td>−1</td><td>180°</td><td>50</td></tr><tr><td>sp²</td><td>2</td><td>−1/2</td><td>120°</td><td>33</td></tr><tr><td>sp³</td><td>3</td><td>−1/3</td><td>109.47°</td><td>25</td></tr></table></div>
+<div class="box ex"><p><strong>Water.</strong> The measured H–O–H angle is 104.5°: cos θ = −0.2504, so λ² = 3.99, i.e. the O–H bonding hybrids are about <strong>sp⁴</strong> (≈ 20 % s). The oxygen lone pairs take the extra s character (so they are more s-rich than the bonds). Hybridisation is a description of the observed angle, not a prerequisite: lone pairs, which repel more than bonding pairs, squeeze the angle below 109.5°.</p></div>
+<div class="tbl"><table><tr><th></th><th>Ethane</th><th>Ethene</th><th>Ethyne</th></tr>
+<tr><td>C hybridisation</td><td>sp³</td><td>sp²</td><td>sp</td></tr><tr><td>C–C length</td><td>154 pm</td><td>134 pm</td><td>120 pm</td></tr><tr><td>C–C bond energy</td><td>347 kJ/mol</td><td>614 kJ/mol</td><td>839 kJ/mol</td></tr><tr><td>C–H length</td><td>109 pm</td><td>108 pm</td><td>106 pm</td></tr><tr><td>C–H acidity (pK<sub>a</sub>)</td><td>≈ 50</td><td>≈ 44</td><td>≈ 25</td></tr></table></div>
+<p>More s character brings the electrons closer to the nucleus, so sp C–H bonds are shorter and their conjugate base (the acetylide) more stable: hence the large drop in pK<sub>a</sub>. <strong>The lab experiment</strong> “visualisation of atomic orbitals and hybridised orbitals, calculating the orbital contributions” does this on a computer: a population analysis (e.g. natural bond orbitals, NBO) reports, for each bond, the percentage of s and p character on each atom, which you can compare with 25/33/50 % above.</p>
+<div class="box mis"><p><strong>“Hybridisation is a physical process the atom goes through.”</strong> It is a way of mixing wavefunctions to describe a given geometry. <strong>“All C–H bonds in a molecule have exactly 25 % s.”</strong> Real calculated hybrids deviate (for example, ≈ 24 % in methane, higher in strained rings), but the trend with sp, sp², sp³ is robust.</p></div>
+
+<h3 id="m5-orbitals-lcao">2.4 Molecular orbital theory: LCAO, bonding and antibonding</h3>
+<p>Valence-bond theory pairs electrons in bonds between atoms. <strong>Molecular orbital (MO) theory</strong> instead treats electrons as spread over the whole molecule, in orbitals built by adding atomic orbitals: the <strong>Linear Combination of Atomic Orbitals (LCAO)</strong>.</p>
+<div class="eq">ψ<sub>σ</sub> = (φ<sub>A</sub> + φ<sub>B</sub>)/√(2(1 + S)) &nbsp;&nbsp; (bonding) &nbsp;&nbsp;&nbsp;&nbsp; ψ<sub>σ*</sub> = (φ<sub>A</sub> − φ<sub>B</sub>)/√(2(1 − S)) &nbsp;&nbsp; (antibonding)</div>
+<p>S is the <strong>overlap integral</strong> between φ<sub>A</sub> and φ<sub>B</sub>. Two AOs give two MOs (conservation of orbitals):</p>
+<figure>
+<svg viewBox="0 0 640 330" role="img" aria-label="Molecular orbital diagram of H2 with bonding and antibonding orbitals">
+<line x1="40" y1="20" x2="40" y2="285" stroke="#333" stroke-width="2"/><text x="24" y="150" transform="rotate(-90 24,150)" text-anchor="middle" font-size="13">energy</text>
+<g stroke="#333" stroke-width="4"><line x1="100" y1="150" x2="190" y2="150"/><line x1="450" y1="150" x2="540" y2="150"/><line x1="260" y1="60" x2="380" y2="60"/><line x1="260" y1="235" x2="380" y2="235"/></g>
+<g font-size="13" font-weight="700" text-anchor="middle"><text x="145" y="172">1s (H<tspan font-size="10" dy="3">A</tspan><tspan dy="-3">)</tspan></text><text x="495" y="172">1s (H<tspan font-size="10" dy="3">B</tspan><tspan dy="-3">)</tspan></text><text x="320" y="48">σ* (antibonding)</text><text x="320" y="258">σ (bonding)</text></g>
+<g stroke="#555" stroke-width="1.5" stroke-dasharray="4 3"><line x1="190" y1="150" x2="260" y2="235"/><line x1="190" y1="150" x2="260" y2="60"/><line x1="450" y1="150" x2="380" y2="235"/><line x1="450" y1="150" x2="380" y2="60"/></g>
+<g fill="#b3261e" font-size="20"><text x="115" y="140">↑</text><text x="510" y="140">↓</text><text x="296" y="230">↑</text><text x="326" y="230">↓</text></g>
+<g transform="translate(560,70)"><ellipse cx="0" cy="0" rx="26" ry="14" fill="#2a5fd0" opacity=".5" stroke="#1d3d8f" stroke-width="2"/><ellipse cx="45" cy="0" rx="26" ry="14" fill="#b3261e" opacity=".5" stroke="#8a1c15" stroke-width="2"/><text x="22" y="40" text-anchor="middle" font-size="11">node between</text><text x="22" y="54" text-anchor="middle" font-size="11">nuclei (σ*)</text></g>
+<g transform="translate(560,236)"><ellipse cx="10" cy="0" rx="40" ry="14" fill="#2a5fd0" opacity=".5" stroke="#1d3d8f" stroke-width="2"/><text x="10" y="40" text-anchor="middle" font-size="11">density between</text><text x="10" y="54" text-anchor="middle" font-size="11">nuclei (σ)</text></g>
+<text x="320" y="320" text-anchor="middle" font-size="12" fill="#555">H₂: two electrons in σ, bond order = ½(2 − 0) = 1. The σ* is raised more than σ is lowered.</text>
+</svg>
+<figcaption>Bonding MO: waves in phase, electron density builds up between the nuclei, energy lower than the separated atoms. Antibonding MO: waves out of phase, a node between the nuclei, energy higher.</figcaption></figure>
+<div class="box def"><p><strong>Bond order</strong> = ½ (number of bonding electrons − number of antibonding electrons). Positive values mean a bond; the larger, the stronger and shorter.</p></div>
+<ul><li><strong>σ</strong> orbitals have cylindrical symmetry about the bond axis (head-on overlap); <strong>π</strong> orbitals have a nodal plane containing the axis (side-on overlap of p orbitals), and are weaker.</li>
+<li>Electrons fill the MOs by the same rules as atomic orbitals: lowest first, Pauli, Hund.</li></ul>
+<div class="box ex"><p><strong>H₂⁺, H₂, He₂⁺, He₂.</strong> H₂⁺ (1 electron in σ): bond order 0.5, bond energy 255 kJ/mol, length 106 pm (it exists in space). H₂ (2 electrons): order 1, 436 kJ/mol, 74 pm. He₂⁺ (3 electrons: σ², σ*¹): order 0.5, a weak bond. He₂ (4 electrons: σ², σ*²): order <strong>0</strong>, so no chemical bond; helium is monatomic. The antibonding electrons cancel the bonding ones, which is the MO explanation of the inert pair of two filled shells.</p></div>
+<div class="box mis"><p><strong>“Antibonding orbitals are empty by definition.”</strong> They are simply higher in energy; they are occupied whenever there are enough electrons (as in O₂, He₂). <strong>“MO theory and valence-bond theory contradict each other.”</strong> They are two descriptions of the same wavefunction; MO is better for magnetism, colour and delocalisation, VB for local, localised bonds.</p></div>
+
+<h3 id="m5-orbitals-diatomics">2.5 MO diagrams of diatomic molecules and bond order</h3>
+<p>For second-row homonuclear diatomics the valence AOs (2s and 2p) give eight MOs: σ2s, σ*2s, σ2p, π2p (two), π*2p (two), σ*2p. Their order depends on whether the 2s and 2p energies are close (Li₂–N₂) or far apart (O₂, F₂):</p>
+<figure>
+<svg viewBox="0 0 720 320" role="img" aria-label="Valence MO energy orderings for N2 and O2 with electron occupancy">
+<g font-size="14" font-weight="700" text-anchor="middle"><text x="170" y="22">N₂ (and Li₂–N₂)</text><text x="540" y="22">O₂ (and F₂)</text></g>
+<g stroke="#333" stroke-width="4">
+<line x1="110" y1="40" x2="230" y2="40"/><line x1="110" y1="95" x2="165" y2="95"/><line x1="175" y1="95" x2="230" y2="95"/><line x1="110" y1="140" x2="230" y2="140"/><line x1="110" y1="185" x2="165" y2="185"/><line x1="175" y1="185" x2="230" y2="185"/><line x1="110" y1="225" x2="230" y2="225"/><line x1="110" y1="275" x2="230" y2="275"/>
+<line x1="480" y1="40" x2="600" y2="40"/><line x1="480" y1="95" x2="535" y2="95"/><line x1="545" y1="95" x2="600" y2="95"/><line x1="480" y1="140" x2="535" y2="140"/><line x1="545" y1="140" x2="600" y2="140"/><line x1="480" y1="185" x2="600" y2="185"/><line x1="480" y1="225" x2="600" y2="225"/><line x1="480" y1="275" x2="600" y2="275"/></g>
+<g font-size="12" text-anchor="start" fill="#333"><text x="240" y="44">σ*2p</text><text x="240" y="99">π*2p</text><text x="240" y="144">σ2p</text><text x="240" y="189">π2p</text><text x="240" y="229">σ*2s</text><text x="240" y="279">σ2s</text>
+<text x="610" y="44">σ*2p</text><text x="610" y="99">π*2p</text><text x="610" y="144">π2p</text><text x="610" y="189">σ2p</text><text x="610" y="229">σ*2s</text><text x="610" y="279">σ2s</text></g>
+<g font-size="18" fill="#b3261e" text-anchor="middle"><text x="170" y="136">↑↓</text><text x="137" y="181">↑↓</text><text x="203" y="181">↑↓</text><text x="170" y="221">↑↓</text><text x="170" y="271">↑↓</text>
+<text x="570" y="181">↑↓</text><text x="507" y="136">↑↓</text><text x="572" y="136">↑↓</text><text x="507" y="91">↑</text><text x="572" y="91">↑</text><text x="540" y="221">↑↓</text><text x="540" y="271">↑↓</text></g>
+<text x="170" y="304" text-anchor="middle" font-size="12">10 valence e⁻: bond order 3, diamagnetic</text><text x="540" y="304" text-anchor="middle" font-size="12">12 valence e⁻: bond order 2, two unpaired e⁻ → paramagnetic</text>
+</svg>
+<figcaption>In N₂ and lighter molecules, 2s–2p mixing pushes σ2p above π2p; for O₂ and F₂ the 2s–2p gap is large, so σ2p lies below π2p. Both diagrams are drawn for the ground state.</figcaption></figure>
+<div class="tbl"><table><tr><th>Molecule</th><th>Valence e⁻</th><th>Bond order</th><th>Length (pm)</th><th>Bond energy (kJ/mol)</th><th>Magnetism</th></tr>
+<tr><td>Li₂</td><td>2</td><td>1</td><td>267</td><td>105</td><td>dia</td></tr><tr><td>B₂</td><td>6</td><td>1</td><td>159</td><td>≈ 290</td><td>para (two unpaired π e⁻)</td></tr><tr><td>C₂</td><td>8</td><td>2</td><td>124</td><td>≈ 600</td><td>dia</td></tr><tr><td>N₂</td><td>10</td><td>3</td><td>110</td><td>945</td><td>dia</td></tr><tr><td>O₂</td><td>12</td><td>2</td><td>121</td><td>498</td><td><strong>para</strong></td></tr><tr><td>F₂</td><td>14</td><td>1</td><td>141</td><td>158</td><td>dia</td></tr><tr><td>Ne₂</td><td>16</td><td>0</td><td>—</td><td>—</td><td>does not exist</td></tr></table></div>
+<p><strong>The triumph of MO theory:</strong> the Lewis structure of O₂ (O=O with all electrons paired) predicts diamagnetism, but liquid oxygen is attracted to a magnet. The MO diagram places the last two electrons in the two degenerate π* orbitals with parallel spins (Hund), so O₂ has two unpaired electrons: it is a <strong>triplet</strong> and paramagnetic (this is the molecular origin of the paramagnetism in Module 3, 2.1).</p>
+<div class="tbl"><table><tr><th>Species</th><th>Electrons in π*</th><th>Bond order</th><th>O–O length (pm)</th></tr><tr><td>O₂⁺ (dioxygenyl)</td><td>1</td><td>2.5</td><td>112</td></tr><tr><td>O₂</td><td>2</td><td>2</td><td>121</td></tr><tr><td>O₂⁻ (superoxide)</td><td>3</td><td>1.5</td><td>133</td></tr><tr><td>O₂²⁻ (peroxide)</td><td>4</td><td>1</td><td>149</td></tr></table></div>
+<p>Adding electrons to an antibonding orbital lengthens and weakens the bond, as the table shows (this is the chemistry behind oxygen reduction in fuel cells, Module 2, 3.1, where O₂ is reduced to peroxide and water). <strong>Heteronuclear diatomics:</strong> CO is isoelectronic with N₂ (bond order 3, 113 pm, ≈ 1070 kJ/mol); in HF the H 1s (−13.6 eV) combines with the lower-lying F 2p (≈ −18.7 eV), so the bonding MO is mostly fluorine in character, shifting electron density toward F and giving a polar bond with dipole moment 1.8 D. The more electronegative atom contributes more to the bonding MO; the less electronegative contributes more to the antibonding MO.</p>
+<div class="box ex"><p><strong>Predict from the diagram.</strong> Is N₂⁺ stable? Removing one electron from σ2p (the HOMO in N₂) leaves 9 valence electrons: bond order = ½(7 − 2) = 2.5; it is paramagnetic (one unpaired electron) and the bond lengthens a little (112 pm). Is O₂⁺ shorter than O₂? Removing a π* (antibonding) electron raises the bond order (2 → 2.5) and shortens the bond (121 → 112 pm). Removing an <em>antibonding</em> electron strengthens a bond; removing a <em>bonding</em> one weakens it.</p></div>
+<div class="box mis"><p><strong>“Bond order is the same as the number of Lewis bonds.”</strong> They agree for simple molecules, but MO bond orders can be half-integers (O₂⁻ = 1.5) and explain cases where Lewis structures fail. <strong>“Paramagnetism always requires an odd number of electrons.”</strong> O₂ has 12 valence electrons (even) but two unpaired.</p></div>
+
+<h3 id="m5-orbitals-interactions">2.6 Orbital interactions and chemical bonding</h3>
+<p>Bonding between <em>any</em> two fragments (atoms, molecules, a molecule and a surface) can be read from three questions about their orbitals:</p>
+<ol><li><strong>Overlap:</strong> do they share space? The larger the overlap S, the larger the interaction. Overlap falls with distance and depends on orientation.</li>
+<li><strong>Energy match:</strong> are their energies similar? Strong mixing needs a small energy gap ΔE; the stabilisation of the lower orbital is roughly |H<sub>12</sub>|²/ΔE (second-order perturbation theory), so close-lying orbitals interact strongly and a large gap gives almost no mixing.</li>
+<li><strong>Symmetry:</strong> do they have the same symmetry about the bond axis? An s orbital has zero net overlap with a p orbital perpendicular to the bond (equal positive and negative contributions cancel); such interactions are symmetry-forbidden.</li></ol>
+<figure>
+<svg viewBox="0 0 700 270" role="img" aria-label="Two orbital interactions: equal energy and unequal energy, and electron counting">
+<g font-size="13" font-weight="700" text-anchor="middle"><text x="170" y="22">equal energies: large splitting</text><text x="530" y="22">unequal energies: small mixing</text></g>
+<g stroke="#333" stroke-width="4"><line x1="40" y1="130" x2="100" y2="130"/><line x1="240" y1="130" x2="300" y2="130"/><line x1="120" y1="70" x2="220" y2="70"/><line x1="120" y1="190" x2="220" y2="190"/>
+<line x1="400" y1="85" x2="460" y2="85"/><line x1="600" y1="190" x2="660" y2="190"/><line x1="500" y1="62" x2="580" y2="62"/><line x1="500" y1="212" x2="580" y2="212"/></g>
+<g stroke="#555" stroke-width="1.5" stroke-dasharray="4 3"><line x1="100" y1="130" x2="120" y2="190"/><line x1="100" y1="130" x2="120" y2="70"/><line x1="240" y1="130" x2="220" y2="190"/><line x1="240" y1="130" x2="220" y2="70"/><line x1="460" y1="85" x2="500" y2="62"/><line x1="460" y1="85" x2="500" y2="212"/><line x1="600" y1="190" x2="580" y2="212"/><line x1="600" y1="190" x2="580" y2="62"/></g>
+<g font-size="12" fill="#333"><text x="170" y="62" text-anchor="middle">antibonding</text><text x="170" y="206" text-anchor="middle">bonding</text><text x="530" y="55" text-anchor="middle">antibonding (mostly higher AO)</text><text x="530" y="230" text-anchor="middle">bonding (mostly lower AO)</text></g>
+<text x="170" y="250" text-anchor="middle" font-size="12" fill="#555">splitting ±β</text><text x="530" y="250" text-anchor="middle" font-size="12" fill="#555">stabilisation ≈ |H₁₂|²/ΔE, polar bond</text>
+</svg>
+<figcaption>The bonding combination always goes down and the antibonding up; how far depends on overlap and energy gap.</figcaption></figure>
+<h4>Electron counting decides attraction or repulsion</h4>
+<div class="tbl"><table><tr><th>Electrons in the two-orbital interaction</th><th>Result</th><th>Example</th></tr>
+<tr><td><strong>2</strong> (bonding MO only)</td><td>net stabilisation: <strong>a bond</strong></td><td>H–H, covalent bond</td></tr>
+<tr><td><strong>2</strong> from one donor into an empty acceptor orbital</td><td>net stabilisation: <strong>dative (donor–acceptor) bond</strong></td><td>NH₃ → BF₃ (lone pair into empty B 2p); CO → metal</td></tr>
+<tr><td><strong>4</strong> (both orbitals full)</td><td>net <strong>repulsion</strong> (the antibonding orbital is raised more than the bonding is lowered)</td><td>He···He, closed-shell steric repulsion; why atoms “have size”</td></tr></table></div>
+<h4>Frontier orbitals</h4>
+<p>In a reaction, the most important interactions are between the <strong>highest occupied MO (HOMO)</strong> of one molecule (the electron donor, nucleophile) and the <strong>lowest unoccupied MO (LUMO)</strong> of the other (the acceptor, electrophile): the two orbitals closest in energy and richest in overlap. Pictures of the HOMO and LUMO therefore show <em>where</em> a molecule reacts.</p>
+<div class="box ex"><p><strong>HOMO–LUMO gap as a diagnostic.</strong> A <em>large</em> gap (N₂, alkanes) means high stability and low reactivity, and absorption only in the far UV. A <em>small</em> gap means a reactive and/or coloured species (the HOMO → LUMO excitation is the UV–Vis transition of Module 4, 2.1; and in a solid the corresponding gap is the band gap of Module 3, 1.2). A longer conjugated π system has a smaller HOMO–LUMO gap (2.7), so its absorption moves toward the visible, exactly the trend in Module 4, 2.5.</p></div>
+<div class="box mis"><p><strong>“The HOMO is always the lone pair.”</strong> The HOMO is whichever occupied orbital is highest in energy, which may be a π bond or a metal d orbital. <strong>“Only atoms of similar energy form bonds.”</strong> Energy match increases covalency; a big mismatch gives an ionic bond (NaCl) where electron density sits almost entirely on one atom.</p></div>
+
+<h3 id="m5-orbitals-huckel">2.7 Hückel theory of conjugated molecules <span class="pill">extra</span></h3>
+<p>For planar conjugated hydrocarbons (ethene, butadiene, benzene) the π electrons can be handled by an extremely simple model: Hückel theory. Treat only the p orbitals perpendicular to the molecular plane, and use two parameters:</p>
+<ul><li><strong>α</strong>: the energy of an electron in an isolated carbon p orbital (the reference);</li><li><strong>β</strong>: the interaction energy between two <em>neighbouring</em> p orbitals (negative, so bonding is lower in energy); non-neighbours are neglected.</li></ul>
+<p>The MO energies are E = α + xβ, where x are the eigenvalues of the connectivity (adjacency) matrix. Each π electron pair goes in the lowest MOs.</p>
+<figure>
+<svg viewBox="0 0 700 300" role="img" aria-label="Hückel pi energy levels of ethene, butadiene and benzene">
+<g font-size="13" font-weight="700" text-anchor="middle"><text x="105" y="20">ethene (2 π e⁻)</text><text x="350" y="20">butadiene (4 π e⁻)</text><text x="590" y="20">benzene (6 π e⁻)</text></g>
+<line x1="20" y1="150" x2="680" y2="150" stroke="#bbb" stroke-dasharray="5 4"/><text x="680" y="145" text-anchor="end" font-size="11" fill="#777">E = α (non-bonding level)</text>
+<g stroke="#333" stroke-width="4">
+<line x1="60" y1="95" x2="150" y2="95"/><line x1="60" y1="205" x2="150" y2="205"/>
+<line x1="300" y1="55" x2="400" y2="55"/><line x1="300" y1="118" x2="400" y2="118"/><line x1="300" y1="182" x2="400" y2="182"/><line x1="300" y1="245" x2="400" y2="245"/>
+<line x1="540" y1="45" x2="640" y2="45"/><line x1="530" y1="110" x2="580" y2="110"/><line x1="595" y1="110" x2="645" y2="110"/><line x1="530" y1="190" x2="580" y2="190"/><line x1="595" y1="190" x2="645" y2="190"/><line x1="540" y1="255" x2="640" y2="255"/></g>
+<g font-size="12" fill="#333"><text x="160" y="99">α − β</text><text x="160" y="209">α + β</text><text x="410" y="59">α − 1.618β</text><text x="410" y="122">α − 0.618β</text><text x="410" y="186">α + 0.618β</text><text x="410" y="249">α + 1.618β</text><text x="650" y="49">α − 2β</text><text x="650" y="114">α − β</text><text x="650" y="194">α + β</text><text x="650" y="259">α + 2β</text></g>
+<g font-size="17" fill="#b3261e" text-anchor="middle"><text x="105" y="201">↑↓</text><text x="350" y="178">↑↓</text><text x="350" y="241">↑↓</text><text x="555" y="186">↑↓</text><text x="620" y="186">↑↓</text><text x="590" y="251">↑↓</text></g>
+<text x="350" y="288" text-anchor="middle" font-size="12" fill="#555">Lower on the page = more bonding (β is negative). Filled levels are the occupied π MOs.</text>
+</svg>
+<figcaption>Number of nodes increases up the ladder: 0, 1, 2, 3 for butadiene; benzene’s two middle pairs are degenerate.</figcaption></figure>
+<div class="tbl"><table><tr><th>Molecule</th><th>π electron energy</th><th>Same electrons in isolated C=C bonds</th><th>Delocalisation energy</th></tr>
+<tr><td>Ethene</td><td>2α + 2β</td><td>—</td><td>—</td></tr>
+<tr><td>1,3-Butadiene</td><td>4α + 4.472β</td><td>4α + 4β (two ethenes)</td><td><strong>0.472β</strong></td></tr>
+<tr><td>Benzene</td><td>6α + 8β</td><td>6α + 6β (three ethenes)</td><td><strong>2β</strong></td></tr></table></div>
+<p>The extra stabilisation that comes from spreading the electrons over the whole ring/chain (delocalisation or <strong>resonance energy</strong>) explains benzene’s special stability. β is an empirical parameter; if the thermochemical resonance energy of benzene (≈ 150 kJ/mol) is used to fix it, |β| ≈ 75 kJ/mol.</p>
+<h4>Link to UV–Vis: longer conjugation, smaller gap</h4>
+<div class="tbl"><table><tr><th>Polyene</th><th>Number of C</th><th>Hückel HOMO–LUMO gap (in |β|)</th><th>Measured λ<sub>max</sub> (nm)</th></tr>
+<tr><td>Ethene</td><td>2</td><td>2.000</td><td>≈ 165</td></tr><tr><td>Butadiene</td><td>4</td><td>1.236</td><td>217</td></tr><tr><td>Hexatriene</td><td>6</td><td>0.890</td><td>258</td></tr><tr><td>Octatetraene</td><td>8</td><td>0.695</td><td>290</td></tr></table></div>
+<p>The gap shrinks steadily with chain length while λ<sub>max</sub> grows. The trend is right (Hückel is only qualitative; a single β does not fit all four numbers quantitatively). Extending the chain to N → ∞, the levels merge into a <strong>band</strong> of width ≈ 4|β| with vanishing spacing: the bridge between molecular orbitals and the band structure of solids in Module 3.</p>
+<div class="box ex"><p><strong>Compute it yourself.</strong> Butadiene’s four carbons in a chain have the connectivity matrix with 1 between neighbours; its eigenvalues are ±1.618 and ±0.618, giving the diagram above. Two electrons pairs fill x = +1.618 and +0.618: E<sub>π</sub> = 2(1.618) + 2(0.618) = 4.472 (in units of β, plus 4α). Hence delocalisation energy = 4.472 − 4 = <strong>0.472β</strong>. For benzene’s six-membered ring the eigenvalues are +2, +1, +1, −1, −1, −2; filling 2, 1, 1 gives 2(2 + 1 + 1) = 8.</p></div>
+<div class="box mis"><p><strong>“Hückel gives accurate energies.”</strong> It is a one-parameter-set qualitative model: excellent for patterns (number of nodes, degeneracy, trends in gap, aromatic stability with 4n + 2 electrons) but not for absolute energies, which need DFT or better. <strong>“Benzene has alternating single and double bonds.”</strong> Its six C–C bonds are equal (139 pm), between a single (154) and a double (134), because the π electrons are delocalised over the whole ring.</p></div>
+<p class="fwd">With orbitals and bonds understood, the next section follows how total energy changes as atoms move.</p>

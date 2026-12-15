@@ -1,0 +1,912 @@
+[
+ {
+  "sub": "m5-demo-kosoado",
+  "level": "Remember",
+  "q": "In the こ・そ・あ・ど system, what does あ indicate?",
+  "options": [
+   "Close to the speaker",
+   "Far from both speaker and listener",
+   "Close to the listener",
+   "The question word (which?)"
+  ],
+  "answer": "B",
+  "evidence": "あ = far from both (that over there)"
+ },
+ {
+  "sub": "m5-demo-kosoado",
+  "level": "Understand",
+  "q": "What does the こ・そ・あ・ど system take into account that English “this/that” does not?",
+  "options": [
+   "Only how far the object is from the speaker",
+   "How expensive the object is",
+   "Whether the object is a person or a thing",
+   "The position of the listener as well as the speaker"
+  ],
+  "answer": "D",
+  "evidence": "The system looks at where the listener is as well as the speaker."
+ },
+ {
+  "sub": "m5-demo-kosoado",
+  "level": "Apply",
+  "q": "You hold a pen, your friend across the table holds a book, and a clock hangs on the far wall. Which word names the book?",
+  "options": [
+   "それ",
+   "これ",
+   "あれ",
+   "どれ"
+  ],
+  "answer": "A",
+  "evidence": "The book is in your friend’s hand: そ → それ."
+ },
+ {
+  "sub": "m5-demo-kosoado",
+  "level": "Analyze",
+  "q": "You and a friend sit side by side and an object lies near both of you. Which prefix fits, and why?",
+  "options": [
+   "そ, because it is near the listener",
+   "あ, because it is far from the other person",
+   "こ, because it is near both of you",
+   "ど, because it is shared by two people"
+  ],
+  "answer": "C",
+  "evidence": "objects near both of you are こ"
+ },
+ {
+  "sub": "m5-demo-kosoado",
+  "level": "Evaluate",
+  "q": "A learner says: “あ is for anything far away, even something near the listener.” Which judgment is correct?",
+  "options": [
+   "Correct: あ is used for everything that is not near the speaker",
+   "Wrong: あ is far from both, and something near the listener is そ even if it is far from you",
+   "Wrong: あ is used for things near the listener",
+   "Correct: そ is only used for things the listener just touched"
+  ],
+  "answer": "B",
+  "evidence": "for something near the listener it is そ even when it is far from you"
+ },
+ {
+  "sub": "m5-demo-noun",
+  "level": "Remember",
+  "q": "Which set of words must be followed by a noun?",
+  "options": [
+   "これ / それ / あれ / どれ",
+   "ここ / そこ / あそこ / どこ",
+   "この / その / あの / どの",
+   "こちら / そちら / あちら / どちら"
+  ],
+  "answer": "C",
+  "evidence": "この / その / あの / どの are modifiers: they must be followed by a noun"
+ },
+ {
+  "sub": "m5-demo-noun",
+  "level": "Understand",
+  "q": "What is the test for choosing between この and これ?",
+  "options": [
+   "Whether a noun comes right after the word",
+   "Whether the object is near the speaker",
+   "Whether the sentence ends in です",
+   "Whether the sentence is a question"
+  ],
+  "answer": "A",
+  "evidence": "The test: is there a noun right after it? Yes → この. No → これ."
+ },
+ {
+  "sub": "m5-demo-noun",
+  "level": "Apply",
+  "q": "Fix 「それ かばんは わたしのです」. Which is correct?",
+  "options": [
+   "それは かばんは わたしのです。",
+   "その は かばんは わたしのです。",
+   "これ かばんは わたしのです。",
+   "その かばんは わたしのです。"
+  ],
+  "answer": "D",
+  "evidence": "A noun (かばん) follows, so use その"
+ },
+ {
+  "sub": "m5-demo-noun",
+  "level": "Analyze",
+  "q": "Why is 「この は ペンです」 wrong, and what is the fix?",
+  "options": [
+   "この needs です right after it, so write この ペンです。",
+   "Only a particle follows この, so use これ: これは ペンです。",
+   "Nothing is wrong; は may follow この",
+   "A noun follows この, so use その: その は ペンです。"
+  ],
+  "answer": "B",
+  "evidence": "Nothing follows この but a particle, so use これ"
+ },
+ {
+  "sub": "m5-demo-noun",
+  "level": "Create",
+  "q": "Which sentence correctly says “Please give me this pen”?",
+  "options": [
+   "これ ペンを ください。",
+   "この は ペンを ください。",
+   "この ペンを ください。",
+   "この ペン ください を。"
+  ],
+  "answer": "C",
+  "evidence": "この ペンを ください。"
+ },
+ {
+  "sub": "m5-demo-noun",
+  "level": "Evaluate",
+  "q": "A learner says “あの ひと is rude.” Which assessment fits the notes?",
+  "options": [
+   "Wrong: あの ひと is neutral; the polite form is あの かた",
+   "Correct: あの ひと is rude and should be avoided",
+   "Wrong: あの ひと is the polite form",
+   "Correct: only あの かた is neutral"
+  ],
+  "answer": "A",
+  "evidence": "あの ひと is neutral. The polite form is あの かた"
+ },
+ {
+  "sub": "m5-demo-place",
+  "level": "Remember",
+  "q": "What does あそこ mean?",
+  "options": [
+   "Here",
+   "There, near you",
+   "Over there",
+   "Where"
+  ],
+  "answer": "C",
+  "evidence": "ここ here · そこ there (near you) · あそこ over there · どこ where."
+ },
+ {
+  "sub": "m5-demo-place",
+  "level": "Understand",
+  "q": "Besides “this way”, what else can こちら express?",
+  "options": [
+   "It is the casual word for a thing",
+   "It is a polite word that can also point to people",
+   "It asks a question about time",
+   "It only refers to places far away"
+  ],
+  "answer": "B",
+  "evidence": "is also used for people"
+ },
+ {
+  "sub": "m5-demo-place",
+  "level": "Apply",
+  "q": "You ask a stranger politely where the toilet is. Which is best?",
+  "options": [
+   "トイレは どちらですか。",
+   "トイレは どこ?",
+   "トイレは あちらですか。",
+   "トイレは これですか。"
+  ],
+  "answer": "A",
+  "evidence": "Ask politely: トイレは どちらですか。"
+ },
+ {
+  "sub": "m5-demo-place",
+  "level": "Analyze",
+  "q": "A learner says 「ここは ペンです」 to mean “This is a pen”. What is the problem?",
+  "options": [
+   "ここ must be replaced by そこ",
+   "ペン needs a place particle",
+   "ここ is correct for things near the speaker",
+   "ここ is a place word only; things need これ or この + noun"
+  ],
+  "answer": "D",
+  "evidence": "ここ is a place only."
+ },
+ {
+  "sub": "m5-demo-place",
+  "level": "Evaluate",
+  "q": "A learner claims “こちら only means ‘this way’.” Which judgment is right?",
+  "options": [
+   "Correct: it never refers to people",
+   "Wrong: it only refers to people",
+   "Wrong: it is also polite for “this person” and “this place”, as in こちらは せんせいです",
+   "Correct: it only means a direction"
+  ],
+  "answer": "C",
+  "evidence": "こちらは せんせいです。"
+ },
+ {
+  "sub": "m5-demo-place",
+  "level": "Create",
+  "q": "Which sentence says “There is a bank over there”?",
+  "options": [
+   "そこに ぎんこうが あります。",
+   "あそこに ぎんこうが あります。",
+   "あそこは ぎんこうが どこですか。",
+   "ここは ぎんこうです。"
+  ],
+  "answer": "B",
+  "evidence": "あそこに ぎんこうが あります。"
+ },
+ {
+  "sub": "m5-demo-possess",
+  "level": "Remember",
+  "q": "What does だれの ask?",
+  "options": [
+   "Who?",
+   "Where?",
+   "Which?",
+   "Whose?"
+  ],
+  "answer": "D",
+  "evidence": "だれの asks “whose?”."
+ },
+ {
+  "sub": "m5-demo-possess",
+  "level": "Understand",
+  "q": "What does の do in わたしの ほん?",
+  "options": [
+   "It links two nouns, owner to thing",
+   "It marks a question",
+   "It makes the sentence polite",
+   "It replaces the noun"
+  ],
+  "answer": "A",
+  "evidence": "の links two nouns: owner → thing."
+ },
+ {
+  "sub": "m5-demo-possess",
+  "level": "Apply",
+  "q": "How do you ask “Whose umbrella is this?”, in Japanese?",
+  "options": [
+   "これは だれ かさですか。",
+   "これは わたしの かさですか。",
+   "これは だれの かさですか。",
+   "これは だれが かさですか。"
+  ],
+  "answer": "C",
+  "evidence": "これは だれの かさですか。"
+ },
+ {
+  "sub": "m5-demo-possess",
+  "level": "Apply",
+  "q": "The umbrella belongs to Tanaka-san and the noun is already understood. Which reply is correct?",
+  "options": [
+   "たなかさん です。",
+   "たなかさんの です。",
+   "たなかさんの かさ だれです。",
+   "わたしの です。"
+  ],
+  "answer": "B",
+  "evidence": "たなかさんの です。"
+ },
+ {
+  "sub": "m5-demo-possess",
+  "level": "Analyze",
+  "q": "Why is 「わたし かさ」 wrong for “my umbrella”?",
+  "options": [
+   "Because かさ must come first",
+   "Because わたし cannot be an owner",
+   "Because it needs だれ added",
+   "Because の is required between owner and thing: わたしの かさ"
+  ],
+  "answer": "D",
+  "evidence": "The の is required: わたしの かさ."
+ },
+ {
+  "sub": "m5-demo-possess",
+  "level": "Evaluate",
+  "q": "A learner says “の always means ‘of’.” Which assessment is right?",
+  "options": [
+   "Not always: it also joins other relationships, e.g. にほんごの ほん (a Japanese-language book)",
+   "Correct: it only ever means ‘of’ with owners",
+   "Wrong: it only marks questions",
+   "Correct: it cannot join a type and a thing"
+  ],
+  "answer": "A",
+  "evidence": "It also joins other relationships"
+ },
+ {
+  "sub": "m5-demo-pronouns",
+  "level": "Remember",
+  "q": "What kind of words are これ, それ, あれ and どれ?",
+  "options": [
+   "Modifiers that need a noun after them",
+   "Place words",
+   "Pronouns that stand in for a noun",
+   "Question particles"
+  ],
+  "answer": "C",
+  "evidence": "are pronouns: they stand in for a noun"
+ },
+ {
+  "sub": "m5-demo-pronouns",
+  "level": "Understand",
+  "q": "When is どれ used rather than どちら?",
+  "options": [
+   "どれ is for choosing between exactly two",
+   "どれ is for choosing among three or more",
+   "どれ is only for places",
+   "どれ is the polite form of どこ"
+  ],
+  "answer": "B",
+  "evidence": "どれ is for choosing among three or more; for two, use どちら"
+ },
+ {
+  "sub": "m5-demo-pronouns",
+  "level": "Apply",
+  "q": "Your friend asks 「それは なんですか」 about a notebook near you. How do you answer?",
+  "options": [
+   "これは ノートです。",
+   "それは ノートです。",
+   "あれは ノートです。",
+   "どれは ノートです。"
+  ],
+  "answer": "A",
+  "evidence": "you answer with これ"
+ },
+ {
+  "sub": "m5-demo-pronouns",
+  "level": "Analyze",
+  "q": "A learner says 「これ ほんです」 for “This is a book”. What is wrong?",
+  "options": [
+   "これ must be replaced by ここ",
+   "ほん cannot follow これは",
+   "これ is only for far objects",
+   "これ stands alone, so you need この ほん or これは ほん"
+  ],
+  "answer": "D",
+  "evidence": "これ stands alone"
+ },
+ {
+  "sub": "m5-demo-pronouns",
+  "level": "Create",
+  "q": "You want to ask what an object is. Which sentence is built correctly by replacing the noun with なん?",
+  "options": [
+   "これは ほんですか。",
+   "これは なんですか。",
+   "なんは これですか。",
+   "これ ほん なんですか。"
+  ],
+  "answer": "B",
+  "evidence": "Replace the noun with なん to ask."
+ },
+ {
+  "sub": "m5-person-describe",
+  "level": "Remember",
+  "q": "What does あおい シャツの ひと mean?",
+  "options": [
+   "The person in the blue hat",
+   "The person in the blue shirt",
+   "The person with glasses",
+   "The blue shirt's owner"
+  ],
+  "answer": "B",
+  "evidence": "The person in the blue shirt is Ms Miller."
+ },
+ {
+  "sub": "m5-person-describe",
+  "level": "Understand",
+  "q": "Why should you say せが たかいです instead of たかいです for a tall person?",
+  "options": [
+   "たかい only describes buildings",
+   "たかいです is impolite for people",
+   "Plain たかいです would sound like “Mr Tanaka is expensive”",
+   "せ must always come after the adjective"
+  ],
+  "answer": "C",
+  "evidence": "That would sound like “Mr Tanaka is expensive”."
+ },
+ {
+  "sub": "m5-person-describe",
+  "level": "Apply",
+  "q": "Which sentence says “Ms Miller has long hair”?",
+  "options": [
+   "ミラーさんは ながいです。",
+   "ミラーさんは かみが たかいです。",
+   "ミラーさんが かみは ながいです。",
+   "ミラーさんは かみが ながいです。"
+  ],
+  "answer": "D",
+  "evidence": "ミラーさんは かみが ながいです。"
+ },
+ {
+  "sub": "m5-person-describe",
+  "level": "Apply",
+  "q": "How is a 21-year-old age said using the age counter?",
+  "options": [
+   "にじゅういっさいです。",
+   "にじゅうさいです。",
+   "にじゅうひとさいです。",
+   "にじゅうさんさいです。"
+  ],
+  "answer": "A",
+  "evidence": "21 is にじゅういっさい"
+ },
+ {
+  "sub": "m5-person-describe",
+  "level": "Analyze",
+  "q": "Why is 「たなかさんが せんせいです」 not the best plain description?",
+  "options": [
+   "が cannot be used with names",
+   "が would stress who the teacher is; plain descriptions use は",
+   "は makes the sentence a question",
+   "が means “is not”"
+  ],
+  "answer": "B",
+  "evidence": "が would stress who the teacher is"
+ },
+ {
+  "sub": "m5-person-describe",
+  "level": "Create",
+  "q": "Which sentence says “Mr Tanaka is my Japanese teacher”?",
+  "options": [
+   "たなかさんは わたしの せんせいの にほんごです。",
+   "たなかさんが わたしの にほんご せんせい。",
+   "たなかさんは わたしの にほんごの せんせいです。",
+   "たなかさんは にほんじんです。"
+  ],
+  "answer": "C",
+  "evidence": "たなかさんは わたしの にほんごの せんせいです。"
+ },
+ {
+  "sub": "m5-person-dialogue",
+  "level": "Remember",
+  "q": "What does わかりません mean?",
+  "options": [
+   "I don’t know",
+   "No, that is wrong",
+   "I see",
+   "Which one?"
+  ],
+  "answer": "A",
+  "evidence": "When you are not sure, say わかりません (“I don’t know”)."
+ },
+ {
+  "sub": "m5-person-dialogue",
+  "level": "Understand",
+  "q": "Why do you answer 「どの ひとですか」 with a clue rather than はい?",
+  "options": [
+   "はい is rude in a photo",
+   "It is a yes-no question that needs the verb repeated",
+   "A clue is only for people you know",
+   "It is a question-word question, so you give the clue"
+  ],
+  "answer": "D",
+  "evidence": "It is a question-word question: answer with the clue"
+ },
+ {
+  "sub": "m5-person-dialogue",
+  "level": "Apply",
+  "q": "In the group photo, person 3 wears a yellow jacket. Asked 「どの ひとですか」, what do you answer?",
+  "options": [
+   "あかい セーターの ひとです。",
+   "きいろい ジャケットの ひとです。",
+   "みどりの スカートの ひとです。",
+   "しろい ぼうしの ひとです。"
+  ],
+  "answer": "B",
+  "evidence": "きいろい ジャケットの ひとです。"
+ },
+ {
+  "sub": "m5-person-dialogue",
+  "level": "Analyze",
+  "q": "What is wrong with 「あかいは だれですか」?",
+  "options": [
+   "あかい must be changed to あか",
+   "だれ cannot follow an adjective",
+   "An い-adjective needs a noun after it, e.g. あかい セーターの ひと",
+   "は must be replaced by の"
+  ],
+  "answer": "C",
+  "evidence": "You need a noun after an い-adjective"
+ },
+ {
+  "sub": "m5-person-dialogue",
+  "level": "Evaluate",
+  "q": "A learner thinks わかりません means “no”. Which judgment is correct?",
+  "options": [
+   "Wrong: it means “I don’t know”; say ちがいます for “no, that’s wrong”",
+   "Correct: it is the polite “no”",
+   "Wrong: it means “yes”",
+   "Correct: but only on the phone"
+  ],
+  "answer": "A",
+  "evidence": "Say ちがいます for “no, that’s wrong”."
+ },
+ {
+  "sub": "m5-person-dialogue",
+  "level": "Create",
+  "q": "You want to ask Tanaka-san whether an umbrella is theirs. Which is correct?",
+  "options": [
+   "たなかさん、これは だれの かさですか。",
+   "たなかさん、これは あなたの かさです。",
+   "たなかさん、あなたは かさの これですか。",
+   "たなかさん、これは あなたの かさですか。"
+  ],
+  "answer": "D",
+  "evidence": "たなかさん、これは あなたの かさですか。"
+ },
+ {
+  "sub": "m5-person-intro",
+  "level": "Remember",
+  "q": "Which sentence introduces someone politely?",
+  "options": [
+   "これは たなかさんです。",
+   "あの ひとは たなかさんですか。",
+   "こちらは たなかさんです。",
+   "あそこは たなかさんです。"
+  ],
+  "answer": "C",
+  "evidence": "こちらは 〔name〕さんです introduces someone politely"
+ },
+ {
+  "sub": "m5-person-intro",
+  "level": "Understand",
+  "q": "Why should you not use これ to introduce a person?",
+  "options": [
+   "これ is only for far objects",
+   "これ is for things; people take こちら or この ひと",
+   "これ cannot be followed by さん",
+   "これ is too polite"
+  ],
+  "answer": "B",
+  "evidence": "これ is for things."
+ },
+ {
+  "sub": "m5-person-intro",
+  "level": "Apply",
+  "q": "You must ask staff about a person, politely. Which is correct?",
+  "options": [
+   "あの かたは どなたですか。",
+   "あの ひとは だれですか。",
+   "これは だれですか。",
+   "おなまえは なんですか。"
+  ],
+  "answer": "A",
+  "evidence": "With teachers or customers use あの かたは どなたですか"
+ },
+ {
+  "sub": "m5-person-intro",
+  "level": "Apply",
+  "q": "How do you give your own name, Tanaka?",
+  "options": [
+   "わたしは たなかさんです。",
+   "これは たなかです。",
+   "たなかさんが わたしです。",
+   "わたしは たなかです。"
+  ],
+  "answer": "D",
+  "evidence": "For yourself say わたしは たなかです"
+ },
+ {
+  "sub": "m5-person-intro",
+  "level": "Evaluate",
+  "q": "A learner says あの ひとは だれですか is rude everywhere. Which assessment is right?",
+  "options": [
+   "Correct: it is rude in every situation",
+   "Wrong: it is fine among peers; use the polite form only with teachers or customers",
+   "Wrong: it is the form for teachers",
+   "Correct: it is only for children"
+  ],
+  "answer": "B",
+  "evidence": "It is fine among peers."
+ },
+ {
+  "sub": "m5-person-intro",
+  "level": "Analyze",
+  "q": "How do the uses of こちら and あの ひと differ?",
+  "options": [
+   "こちら is for asking; あの ひと is for introducing",
+   "Both are used only for introductions",
+   "こちら is used for introductions; あの ひと for asking about someone at a distance",
+   "Both are used only for distant strangers"
+  ],
+  "answer": "C",
+  "evidence": "Use こちら for introductions; あの ひと for asking about someone at a distance."
+ },
+ {
+  "sub": "m5-ques-answer",
+  "level": "Remember",
+  "q": "What is the standard polite “no” to a noun question?",
+  "options": [
+   "はい、です",
+   "ちがいます",
+   "わかりません",
+   "そうです"
+  ],
+  "answer": "B",
+  "evidence": "いいえ、ちがいます。ノートです。"
+ },
+ {
+  "sub": "m5-ques-answer",
+  "level": "Understand",
+  "q": "Why does 「なにを たべますか」 get no はい or いいえ in reply?",
+  "options": [
+   "It is a yes-no question already answered by を",
+   "Verbs cannot be answered with はい",
+   "It has a question word, so you put the answer in the slot",
+   "Food questions are always answered with そうです"
+  ],
+  "answer": "C",
+  "evidence": "A question-word question has no yes or no: put the answer in the slot"
+ },
+ {
+  "sub": "m5-ques-answer",
+  "level": "Apply",
+  "q": "Asked 「それは ほんですか」, you hold a notebook. What do you say?",
+  "options": [
+   "いいえ、ちがいます。ノートです。",
+   "はい、そうです。ノートです。",
+   "はい、です。",
+   "いいえ、ろっぴゃくえんです。"
+  ],
+  "answer": "A",
+  "evidence": "いいえ、ちがいます。ノートです。"
+ },
+ {
+  "sub": "m5-ques-answer",
+  "level": "Apply",
+  "q": "Asked 「これは いくらですか」, the price is 600 yen. What do you say?",
+  "options": [
+   "はい、ろっぴゃくえんです。",
+   "いいえ、ろっぴゃくえんです。",
+   "はい、そうです。",
+   "ろっぴゃくえんです。"
+  ],
+  "answer": "D",
+  "evidence": "Price question: ろっぴゃくえんです。"
+ },
+ {
+  "sub": "m5-ques-answer",
+  "level": "Evaluate",
+  "q": "A learner avoids ちがいます because it seems rude. Which judgment is right?",
+  "options": [
+   "Correct: use はい、です instead",
+   "Wrong: it is the standard polite “no” for nouns, and a short correction makes it helpful",
+   "Correct: it is only for children",
+   "Wrong: it is the polite “yes”"
+  ],
+  "answer": "B",
+  "evidence": "It is the standard polite “no” for nouns."
+ },
+ {
+  "sub": "m5-ques-answer",
+  "level": "Analyze",
+  "q": "Which question calls for a はい or いいえ answer?",
+  "options": [
+   "ここに ぎんこうが ありますか。",
+   "トイレは どこですか。",
+   "これは いくらですか。",
+   "あの ひとは だれですか。"
+  ],
+  "answer": "A",
+  "evidence": "A yes-no question ends in か with no question word."
+ },
+ {
+  "sub": "m5-ques-classify",
+  "level": "Remember",
+  "q": "How many kinds of missing information do Japanese question words ask about, according to the notes?",
+  "options": [
+   "Eight",
+   "Five",
+   "Six",
+   "Ten"
+  ],
+  "answer": "A",
+  "evidence": "there are only eight kinds"
+ },
+ {
+  "sub": "m5-ques-classify",
+  "level": "Understand",
+  "q": "What does いくら ask about?",
+  "options": [
+   "A place",
+   "A reason",
+   "A person",
+   "A number, specifically a price"
+  ],
+  "answer": "D",
+  "evidence": "いくら → a number (a price)."
+ },
+ {
+  "sub": "m5-ques-classify",
+  "level": "Apply",
+  "q": "You want to ask “Which do you like, coffee or tea?” Which question word fits?",
+  "options": [
+   "どれ",
+   "どちら",
+   "どの",
+   "どこ"
+  ],
+  "answer": "B",
+  "evidence": "コーヒーと おちゃと どちらが すきですか。"
+ },
+ {
+  "sub": "m5-ques-classify",
+  "level": "Analyze",
+  "q": "Which list contains only question words that begin with ど?",
+  "options": [
+   "だれ, どこ, どう",
+   "いつ, どれ, どの",
+   "どれ, どこ, どう, どうして",
+   "なに, どちら, どんな"
+  ],
+  "answer": "C",
+  "evidence": "Only the choice set (どれ, どの, どちら), place (どこ), manner (どう, どんな) and reason (どうして) do."
+ },
+ {
+  "sub": "m5-ques-classify",
+  "level": "Evaluate",
+  "q": "A learner says どれ, どの and どちら are all “which”, so one is enough. Which assessment is right?",
+  "options": [
+   "Correct: they are interchangeable",
+   "Wrong: どれ means a place",
+   "Correct: どの means which of two",
+   "Wrong: どれ is which thing, どの + noun is which N, どちら is which of two or which way"
+  ],
+  "answer": "D",
+  "evidence": "どれ = which thing, どの + noun = which N, どちら = which of two (or which way)."
+ },
+ {
+  "sub": "m5-ques-classify",
+  "level": "Understand",
+  "q": "How is なんじ related to なん?",
+  "options": [
+   "なんじ is なん + じ, the same なん as in なんですか",
+   "なんじ is an unrelated word",
+   "なんじ is the polite form of なに",
+   "なんじ is a different word with a place meaning"
+  ],
+  "answer": "A",
+  "evidence": "なんじ = なん + じ “how many o’clock”, the same なん as in なんですか"
+ },
+ {
+  "sub": "m5-ques-nan",
+  "level": "Remember",
+  "q": "Which form of “what” is used before です, の and counters?",
+  "options": [
+   "なに",
+   "だれ",
+   "なん",
+   "どなた"
+  ],
+  "answer": "C",
+  "evidence": "なん before です, の and counters"
+ },
+ {
+  "sub": "m5-ques-nan",
+  "level": "Understand",
+  "q": "What is the relationship between なん and なに?",
+  "options": [
+   "They mean different things",
+   "They are two readings of the same word",
+   "なに is polite and なん is casual",
+   "なん is only for people"
+  ],
+  "answer": "B",
+  "evidence": "They are two readings of the same word (何)."
+ },
+ {
+  "sub": "m5-ques-nan",
+  "level": "Apply",
+  "q": "Which word fills the blank in 「___いろが すきですか」?",
+  "options": [
+   "なに",
+   "なん",
+   "だれ",
+   "どなた"
+  ],
+  "answer": "A",
+  "evidence": "いろ follows (compound) → なにいろが すきですか。"
+ },
+ {
+  "sub": "m5-ques-nan",
+  "level": "Apply",
+  "q": "Which word fills the blank in 「___じですか」 (What time is it?)?",
+  "options": [
+   "なに",
+   "だれ",
+   "どなた",
+   "なん"
+  ],
+  "answer": "D",
+  "evidence": "a counter (じ) follows → なんじですか。"
+ },
+ {
+  "sub": "m5-ques-nan",
+  "level": "Evaluate",
+  "q": "A learner says だれ and どなた are identical. Which assessment is right?",
+  "options": [
+   "Correct: they are interchangeable in every situation",
+   "Wrong: どなた is the polite form, used for people you do not know or must respect",
+   "Wrong: だれ is the polite form",
+   "Correct: どなた is only for friends"
+  ],
+  "answer": "B",
+  "evidence": "どなた is the polite version of だれ and is used for people you do not know or must respect"
+ },
+ {
+  "sub": "m5-ques-nan",
+  "level": "Analyze",
+  "q": "Why is it なにじん but なんにん?",
+  "options": [
+   "Both are counters so both take なに",
+   "Both are particles so both take なん",
+   "なにじん is a compound word taking なに, while なんにん uses a counter, which takes なん",
+   "なにじん is polite and なんにん is casual"
+  ],
+  "answer": "C",
+  "evidence": "なに before most particles (を, が, に, も) and in compound words (なにいろ, なにじん)"
+ },
+ {
+  "sub": "m5-ques-pattern",
+  "level": "Remember",
+  "q": "What do you add at the end after swapping in the question word?",
+  "options": [
+   "か",
+   "だ",
+   "A separate yes/no particle",
+   "A rising question mark"
+  ],
+  "answer": "A",
+  "evidence": "(3) end with か."
+ },
+ {
+  "sub": "m5-ques-pattern",
+  "level": "Understand",
+  "q": "What happens to word order when you turn a statement into a question?",
+  "options": [
+   "The question word moves to the front",
+   "It stays the same; you only swap in a question word and add か",
+   "The verb is inverted",
+   "A word like “do” is added"
+  ],
+  "answer": "B",
+  "evidence": "word order never changes"
+ },
+ {
+  "sub": "m5-ques-pattern",
+  "level": "Apply",
+  "q": "Turn 「トイレは あそこです」 into a question about place.",
+  "options": [
+   "どこは トイレですか。",
+   "トイレは なんですか。",
+   "トイレは あそこですか。",
+   "トイレは どこですか。"
+  ],
+  "answer": "D",
+  "evidence": "あそこ → どこ"
+ },
+ {
+  "sub": "m5-ques-pattern",
+  "level": "Apply",
+  "q": "Turn 「ラーメンを たべます」 into a question about the food.",
+  "options": [
+   "なにを たべますか。",
+   "ラーメンを いつ たべますか。",
+   "ラーメンを なにですか。",
+   "だれを たべますか。"
+  ],
+  "answer": "A",
+  "evidence": "ラーメン → なに"
+ },
+ {
+  "sub": "m5-ques-pattern",
+  "level": "Analyze",
+  "q": "Why is 「だれは あの ひとですか」 wrong?",
+  "options": [
+   "か must come before だれ",
+   "だれ cannot be used with あの ひと",
+   "The question word was moved to the front; Japanese keeps the original order",
+   "は must be removed from questions"
+  ],
+  "answer": "C",
+  "evidence": "Keep the Japanese order: あの ひとは だれですか, not だれは あの ひとですか."
+ },
+ {
+  "sub": "m5-ques-pattern",
+  "level": "Evaluate",
+  "q": "A learner says question-word questions also need a yes/no answer. Which is right?",
+  "options": [
+   "Wrong: you fill the slot instead",
+   "Correct: always start with はい",
+   "Correct: always start with いいえ",
+   "Wrong: you answer with ちがいます"
+  ],
+  "answer": "A",
+  "evidence": "You fill the slot."
+ }
+]

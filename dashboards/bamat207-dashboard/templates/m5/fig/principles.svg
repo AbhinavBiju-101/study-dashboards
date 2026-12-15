@@ -1,0 +1,17 @@
+<svg class="fig" viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three principles of experimental design: randomisation, replication, blocking" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="principles-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="principles-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="780" height="250" fill="#fbf8f1"/>
+<rect x="14.00" y="30.00" width="240.00" height="150.00" rx="10" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="134.00" y="62.00" font-size="16" text-anchor="middle" fill="#1f6f8b" font-weight="bold">Randomisation</text>
+<text x="134.00" y="96.00" font-size="11.5" text-anchor="middle" fill="#1d2433" font-weight="normal">chance picks each unit's treatment</text>
+<text x="134.00" y="140.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="bold">protects against hidden bias</text>
+<rect x="270.00" y="30.00" width="240.00" height="150.00" rx="10" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="390.00" y="62.00" font-size="16" text-anchor="middle" fill="#c2410c" font-weight="bold">Replication</text>
+<text x="390.00" y="96.00" font-size="11.5" text-anchor="middle" fill="#1d2433" font-weight="normal">each treatment on several units</text>
+<text x="390.00" y="140.00" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="bold">lets us estimate the error variance</text>
+<rect x="526.00" y="30.00" width="240.00" height="150.00" rx="10" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="646.00" y="62.00" font-size="16" text-anchor="middle" fill="#2e7d4f" font-weight="bold">Blocking</text>
+<text x="646.00" y="96.00" font-size="11.5" text-anchor="middle" fill="#1d2433" font-weight="normal">compare like with like, then combine</text>
+<text x="646.00" y="140.00" font-size="12" text-anchor="middle" fill="#2e7d4f" font-weight="bold">removes a known source of variation</text>
+<text x="390.00" y="240.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">A design is good when the error it leaves is honest (randomised), measurable (replicated) and small (blocked).</text>
+</svg>

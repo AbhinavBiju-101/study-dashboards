@@ -1,0 +1,63 @@
+<h2 id="m2-samp">4. Sampling Distributions (concept only)</h2>
+<p>The syllabus asks for the <b>concept</b> of the chi-square, t and F distributions, not heavy computation. We give exactly that: what each one is made from, what it is used for, how to read a table value, and why Module 3 needs it. First the general idea.</p>
+<div class="box def"><b class="t">Definition: statistic and sampling distribution</b>
+<p>A <b>statistic</b> is a quantity computed from a sample (\(\bar X\), the sample variance \(S^2\), a ratio of them). Because the sample is random, so is the statistic. Its probability distribution over repeated sampling is its <b>sampling distribution</b>; \(\bar X\) in Section 3 was our first example.</p></div>
+<figure id="fig-sampidea">{% include 'm2/fig/samp_idea.svg' %}
+<figcaption><b>Figure 4.1.</b> Draw many samples from one population, compute the same statistic from each, and the spread of those values is the sampling distribution. Tests and confidence intervals ask: is the statistic I actually observed typical or extreme for this curve?</figcaption></figure>
+<figure id="fig-srel">{% include 'm2/fig/samp_relations.svg' %}
+<figcaption><b>Figure 4.2.</b> All three are built from standard normals. Squaring and adding gives chi-square; dividing a normal by an independent chi-square gives t; dividing two chi-squares gives F. Keep this picture in mind: the three sections below are its three arrows.</figcaption></figure>
+
+<h3 id="m2-samp-chi">4.1 Chi-square distribution</h3>
+<div class="box def"><b class="t">Definition: \(\chi^2_\nu\)</b>
+<p>If \(Z_1,\dots,Z_\nu\) are independent \(N(0,1)\), then \(V=Z_1^2+\cdots+Z_\nu^2\) has the <b>chi-square distribution with \(\nu\) degrees of freedom</b> (df). It lives on \(v>0\), has \(E[V]=\nu\), \(\operatorname{Var}(V)=2\nu\), and is the Gamma(\(\nu/2\), rate \(\tfrac12\)) distribution from 2.4.</p></div>
+<div class="box why"><b class="t">Why the mean and variance</b>
+<p>For one standard normal, \(E[Z^2]=\operatorname{Var}(Z)=1\) and \(E[Z^4]=3\), so \(\operatorname{Var}(Z^2)=3-1=2\). Adding \(\nu\) independent copies adds means and variances: \(E[V]=\nu\), \(\operatorname{Var}(V)=2\nu\).</p>
+<p><b>Why it matters: the sample variance.</b> If \(X_1,\dots,X_n\) are \(N(\mu,\sigma^2)\) and \(S^2=\frac1{n-1}\sum(X_i-\bar X)^2\), then
+\[\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}.\]
+The df is \(n-1\), not \(n\), because the deviations \(X_i-\bar X\) are forced to sum to zero: one piece of information was spent estimating \(\mu\) by \(\bar X\). (A simulation of 200,000 samples of size 10 gave mean 8.98 and variance 17.95 for this quantity, against \(\chi^2_9\)'s 9 and 18.)</p></div>
+<figure id="fig-chi">{% include 'm2/fig/chi2_pdf.svg' %}
+<figcaption><b>Figure 4.3.</b> Chi-square densities. Right-skewed, positive only; the skew fades and the hump moves right as df grows. Right panel: the value 11.07 cuts off the upper 5% for \(\nu=5\).</figcaption></figure>
+<div class="box ex"><b class="t">Worked example</b>
+<p><b>Reading a table:</b> for \(\nu=5\), the upper 5% point is \(\chi^2_{0.05,5}=11.07\), i.e. \(P(\chi^2_5>11.07)=0.05\). For \(\nu=9\) the 5% points at each end are 3.325 (lower) and 16.919 (upper). Because the curve is not symmetric, both ends need their own table entries.</p>
+<p><b>Application:</b> a normal process has \(\sigma^2=4\). A sample of \(n=10\) has \(S^2>7.2\) with probability \(P\big(\chi^2_9>\tfrac{9\times7.2}{4}\big)=P(\chi^2_9>16.2)=0.0628\). About 6% of samples would show that much spread by chance alone.</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p>The \((n-1)S^2/\sigma^2\sim\chi^2_{n-1}\) result needs the <b>population to be normal</b>; unlike \(\bar X\), the sample variance gets no help from the CLT at small \(n\). And degrees of freedom are not "sample size": it is \(n-1\) here.</p></div>
+
+<h3 id="m2-samp-t">4.2 Student's t distribution</h3>
+<div class="box def"><b class="t">Definition: \(t_\nu\)</b>
+<p>If \(Z\sim N(0,1)\) and \(V\sim\chi^2_\nu\) are independent, then \(T=\dfrac{Z}{\sqrt{V/\nu}}\) has the <b>t distribution with \(\nu\) df</b>. It is symmetric about 0 (mean 0 for \(\nu>1\)), \(\operatorname{Var}(T)=\dfrac\nu{\nu-2}\) for \(\nu>2\), and \(t_\nu\to N(0,1)\) as \(\nu\to\infty\).</p></div>
+<div class="box why"><b class="t">Why it is the right tool</b>
+<p>If \(\sigma\) were known, \(\dfrac{\bar X-\mu}{\sigma/\sqrt n}\) would be exactly \(N(0,1)\). In practice \(\sigma\) is unknown and we replace it by \(S\). That replaces a fixed number by a <b>random</b> one, and the extra randomness fattens the tails. The ratio is
+\[T=\frac{\bar X-\mu}{S/\sqrt n}=\frac{(\bar X-\mu)/(\sigma/\sqrt n)}{\sqrt{[(n-1)S^2/\sigma^2]/(n-1)}}=\frac{Z}{\sqrt{V/(n-1)}}\ \sim t_{n-1},\]
+exactly the definition above with the \(\chi^2_{n-1}\) of 4.1. A simulation of \(n=10\) normal samples gave \(P(|T|>2.262)=0.0494\), matching the theoretical 0.05.</p></div>
+<figure id="fig-t">{% include 'm2/fig/t_pdf.svg' %}
+<figcaption><b>Figure 4.4.</b> Left: the t curves look like the normal but with lower peaks and heavier tails; df 10 is already close. Right: zoom on the right tail, where the t has visibly more area.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example</b>
+<p>Two-sided 95% critical values \(t_{0.025,\nu}\): \(\nu=1\): 12.706; \(\nu=9\): 2.262; \(\nu=10\): 2.228; normal: 1.960. With \(n=10\) (so \(\nu=9\)), \(P(|T|>2.262)=0.05\). <b>What goes wrong with 1.96:</b> using the normal value with \(\nu=9\) would capture only \(1-2P(T_9>1.96)=91.8\%\), not 95%, so a "95% interval" would really be a 92% one.</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"t is just a fussy version of z."</i> It is the <b>correct</b> distribution when \(\sigma\) is estimated from a small normal sample. The difference fades as \(n\) grows (at \(\nu=30\) the critical value is already 2.04), which is why large-sample methods can use the normal.</p></div>
+
+<h3 id="m2-samp-f">4.3 F distribution</h3>
+<div class="box def"><b class="t">Definition: \(F_{\nu_1,\nu_2}\)</b>
+<p>If \(U\sim\chi^2_{\nu_1}\) and \(V\sim\chi^2_{\nu_2}\) are independent, then
+\[F=\frac{U/\nu_1}{V/\nu_2}\]
+has the <b>F distribution with \(\nu_1\) numerator and \(\nu_2\) denominator df</b>. It lives on \(x>0\), is right-skewed, and has \(E[F]=\dfrac{\nu_2}{\nu_2-2}\) for \(\nu_2>2\).</p></div>
+<div class="box why"><b class="t">Why it is used: comparing variances</b>
+<p>Two independent normal samples, sizes \(n_1,n_2\), with sample variances \(S_1^2,S_2^2\). Each \((n_i-1)S_i^2/\sigma_i^2\) is a chi-square, so
+\[\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F_{n_1-1,\,n_2-1}.\]
+If \(\sigma_1=\sigma_2\) this is just \(S_1^2/S_2^2\): a ratio near 1 supports "equal variances", a ratio far from 1 does not. The same ratio of "between" to "within" variability drives ANOVA (Module 5).</p>
+<p><b>Two useful identities.</b> Swapping the df inverts the value: \(F_{1-\alpha}(\nu_1,\nu_2)=1/F_\alpha(\nu_2,\nu_1)\). And \(t_\nu^2\sim F_{1,\nu}\) (a squared standard normal is \(\chi^2_1\)).</p></div>
+<figure id="fig-f">{% include 'm2/fig/f_pdf.svg' %}
+<figcaption><b>Figure 4.5.</b> F densities for several pairs of df, and the upper 5% point 3.33 for \(F_{5,10}\). The order of the df matters.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example</b>
+<p><b>Table values:</b> the upper 5% point \(F_{0.05}(5,10)=3.326\) but \(F_{0.05}(10,5)=4.735\): swapping df changes the answer. By the reciprocal identity the <b>lower</b> 5% point of \(F_{5,10}\) is \(1/F_{0.05}(10,5)=1/4.735=0.2112\). For \(\nu_2=10\), \(E[F]=10/8=1.25\).</p>
+<p><b>Identity check:</b> \(t_{0.025,10}^2=2.2281^2=4.965=F_{0.05}(1,10)\).</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>The F ratio is never negative and is not symmetric about 1 (the mean exceeds 1). Listing the df in the wrong order (numerator first) gives the wrong critical value. And, like the chi-square result for \(S^2\), the F result for variances assumes normal populations.</p></div>
+<p class="fwd">These three reference curves are exactly what Module 3 uses: z and t tests for means, the chi-square test for goodness of fit and independence, and the F test for variances.</p>
+
+<h4>Section 4 summary</h4>
+<div class="scroll"><table class="t"><tr><th>Distribution</th><th>Built as</th><th>Mean / variance</th><th>Used for</th><th>Typical 5% value</th></tr>
+<tr><td>\(\chi^2_\nu\)</td><td>\(Z_1^2+\cdots+Z_\nu^2\)</td><td>\(\nu\) / \(2\nu\)</td><td>sample variance; goodness of fit</td><td>\(\chi^2_{0.05,5}=11.07\)</td></tr>
+<tr><td>\(t_\nu\)</td><td>\(Z/\sqrt{V/\nu}\)</td><td>0 / \(\nu/(\nu-2)\)</td><td>mean when \(\sigma\) unknown</td><td>\(t_{0.025,9}=2.262\)</td></tr>
+<tr><td>\(F_{\nu_1,\nu_2}\)</td><td>\((U/\nu_1)/(V/\nu_2)\)</td><td>\(\nu_2/(\nu_2-2)\) / —</td><td>ratio of variances; ANOVA</td><td>\(F_{0.05}(5,10)=3.326\)</td></tr></table></div>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero" style="background:linear-gradient(120deg,{{ m.color if m else '#6b6b6b' }},#3b2a22)"><div class="in">
+  {% if m %}<span class="tag">Module {{ m.n }}</span><span class="tag">{{ m.hours }} hours</span><h1>{{ m.title }}</h1>
+  {% else %}<h1>Page not found</h1>{% endif %}
+</div></header>
+<main class="wrap">
+  {% if m %}
+  <div class="note"><b>Not built yet.</b> {{ m.scope }} Only the modules marked <i>notes ready</i> on the dashboard have notes so far.</div>
+  <div class="card"><b>Syllabus line</b><p>{{ m.syllabus }}</p></div>
+  {% else %}<p>That page does not exist.</p>{% endif %}
+  <p><a class="btn" href="{{ url_for('index') }}">&larr; Dashboard</a>
+  {% if prev_m %} <a class="btn" href="{{ url_for('module', n=prev_m.n) }}">&larr; Module {{ prev_m.n }}</a>{% endif %}
+  {% if next_m %} <a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} &rarr;</a>{% endif %}</p>
+</main>
+{% endblock %}

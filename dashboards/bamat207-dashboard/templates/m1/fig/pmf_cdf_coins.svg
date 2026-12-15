@@ -1,0 +1,79 @@
+<svg class="fig" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PMF bars and CDF staircase for the number of heads in three tosses" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="pmf_cdf_coins-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="pmf_cdf_coins-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="760" height="270" fill="#fbf8f1"/>
+<line x1="60.00" y1="205.00" x2="336.00" y2="205.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#pmf_cdf_coins-ar)"/>
+<line x1="60.00" y1="205.00" x2="60.00" y2="29.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#pmf_cdf_coins-ar)"/>
+<line x1="102.95" y1="205.00" x2="102.95" y2="209.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="102.95" y="222.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">0</text>
+<line x1="164.32" y1="205.00" x2="164.32" y2="209.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="164.32" y="222.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">1</text>
+<line x1="225.68" y1="205.00" x2="225.68" y2="209.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="225.68" y="222.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">2</text>
+<line x1="287.05" y1="205.00" x2="287.05" y2="209.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="287.05" y="222.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">3</text>
+<line x1="56.00" y1="205.00" x2="60.00" y2="205.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="209.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">0</text>
+<line x1="56.00" y1="162.50" x2="60.00" y2="162.50" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="166.50" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">1/8</text>
+<line x1="56.00" y1="120.00" x2="60.00" y2="120.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="124.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">2/8</text>
+<line x1="56.00" y1="77.50" x2="60.00" y2="77.50" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="81.50" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">3/8</text>
+<line x1="56.00" y1="35.00" x2="60.00" y2="35.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="53.00" y="39.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">4/8</text>
+<text x="195.00" y="239.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal" font-style="italic">x (heads)</text>
+<text x="195.00" y="20.00" font-size="13.5" text-anchor="middle" fill="#1d2433" font-weight="bold">PMF  p(x) = P(X = x)</text>
+<rect x="82.95" y="162.50" width="40.00" height="42.50" rx="0" fill="#1f6f8b" fill-opacity="0.55" stroke="#1f6f8b" stroke-width="1.2" />
+<text x="102.95" y="156.50" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="bold">1/8</text>
+<rect x="144.32" y="77.50" width="40.00" height="127.50" rx="0" fill="#1f6f8b" fill-opacity="0.55" stroke="#1f6f8b" stroke-width="1.2" />
+<text x="164.32" y="71.50" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="bold">3/8</text>
+<rect x="205.68" y="77.50" width="40.00" height="127.50" rx="0" fill="#1f6f8b" fill-opacity="0.55" stroke="#1f6f8b" stroke-width="1.2" />
+<text x="225.68" y="71.50" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="bold">3/8</text>
+<rect x="267.05" y="162.50" width="40.00" height="42.50" rx="0" fill="#1f6f8b" fill-opacity="0.55" stroke="#1f6f8b" stroke-width="1.2" />
+<text x="287.05" y="156.50" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="bold">1/8</text>
+<line x1="440.00" y1="205.00" x2="720.00" y2="205.00" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="440.00" y1="184.76" x2="720.00" y2="184.76" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="440.00" y1="124.05" x2="720.00" y2="124.05" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="440.00" y1="63.33" x2="720.00" y2="63.33" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="440.00" y1="43.10" x2="720.00" y2="43.10" stroke="#d9d4c7" stroke-width="0.8" stroke-opacity="1"/>
+<line x1="440.00" y1="205.00" x2="726.00" y2="205.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#pmf_cdf_coins-ar)"/>
+<line x1="440.00" y1="205.00" x2="440.00" y2="29.00" stroke="#1d2433" stroke-width="1.4" stroke-opacity="1" marker-end="url(#pmf_cdf_coins-ar)"/>
+<line x1="496.00" y1="205.00" x2="496.00" y2="209.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="496.00" y="222.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">0</text>
+<line x1="552.00" y1="205.00" x2="552.00" y2="209.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="552.00" y="222.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">1</text>
+<line x1="608.00" y1="205.00" x2="608.00" y2="209.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="608.00" y="222.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">2</text>
+<line x1="664.00" y1="205.00" x2="664.00" y2="209.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="664.00" y="222.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">3</text>
+<line x1="436.00" y1="205.00" x2="440.00" y2="205.00" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="433.00" y="209.00" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">0</text>
+<line x1="436.00" y1="184.76" x2="440.00" y2="184.76" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="433.00" y="188.76" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">1/8</text>
+<line x1="436.00" y1="124.05" x2="440.00" y2="124.05" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="433.00" y="128.05" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">4/8</text>
+<line x1="436.00" y1="63.33" x2="440.00" y2="63.33" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="433.00" y="67.33" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">7/8</text>
+<line x1="436.00" y1="43.10" x2="440.00" y2="43.10" stroke="#1d2433" stroke-width="1" stroke-opacity="1"/>
+<text x="433.00" y="47.10" font-size="11.5" text-anchor="end" fill="#6b7280" font-weight="normal">1</text>
+<text x="580.00" y="239.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal" font-style="italic">x</text>
+<text x="580.00" y="20.00" font-size="13.5" text-anchor="middle" fill="#1d2433" font-weight="bold">CDF  F(x) = P(X ≤ x)</text>
+<line x1="440.00" y1="205.00" x2="496.00" y2="205.00" stroke="#c2410c" stroke-width="2.4" stroke-opacity="1"/>
+<line x1="496.00" y1="184.76" x2="552.00" y2="184.76" stroke="#c2410c" stroke-width="2.4" stroke-opacity="1"/>
+<line x1="496.00" y1="205.00" x2="496.00" y2="184.76" stroke="#c2410c" stroke-width="1" stroke-opacity="1" stroke-dasharray="3 3"/>
+<circle cx="496.00" cy="184.76" r="4.2" fill="#c2410c" fill-opacity="1" stroke="#c2410c" stroke-width="1"/>
+<circle cx="496.00" cy="205.00" r="4.2" fill="#fbf8f1" fill-opacity="1" stroke="#c2410c" stroke-width="1.6"/>
+<line x1="552.00" y1="124.05" x2="608.00" y2="124.05" stroke="#c2410c" stroke-width="2.4" stroke-opacity="1"/>
+<line x1="552.00" y1="184.76" x2="552.00" y2="124.05" stroke="#c2410c" stroke-width="1" stroke-opacity="1" stroke-dasharray="3 3"/>
+<circle cx="552.00" cy="124.05" r="4.2" fill="#c2410c" fill-opacity="1" stroke="#c2410c" stroke-width="1"/>
+<circle cx="552.00" cy="184.76" r="4.2" fill="#fbf8f1" fill-opacity="1" stroke="#c2410c" stroke-width="1.6"/>
+<line x1="608.00" y1="63.33" x2="664.00" y2="63.33" stroke="#c2410c" stroke-width="2.4" stroke-opacity="1"/>
+<line x1="608.00" y1="124.05" x2="608.00" y2="63.33" stroke="#c2410c" stroke-width="1" stroke-opacity="1" stroke-dasharray="3 3"/>
+<circle cx="608.00" cy="63.33" r="4.2" fill="#c2410c" fill-opacity="1" stroke="#c2410c" stroke-width="1"/>
+<circle cx="608.00" cy="124.05" r="4.2" fill="#fbf8f1" fill-opacity="1" stroke="#c2410c" stroke-width="1.6"/>
+<line x1="664.00" y1="43.10" x2="720.00" y2="43.10" stroke="#c2410c" stroke-width="2.4" stroke-opacity="1"/>
+<line x1="664.00" y1="63.33" x2="664.00" y2="43.10" stroke="#c2410c" stroke-width="1" stroke-opacity="1" stroke-dasharray="3 3"/>
+<circle cx="664.00" cy="43.10" r="4.2" fill="#c2410c" fill-opacity="1" stroke="#c2410c" stroke-width="1"/>
+<circle cx="664.00" cy="63.33" r="4.2" fill="#fbf8f1" fill-opacity="1" stroke="#c2410c" stroke-width="1.6"/>
+<text x="380.00" y="262.00" font-size="11.5" text-anchor="middle" fill="#6b7280" font-weight="normal">filled dot = value at the jump (F is right-continuous); open dot = value just before the jump</text>
+</svg>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}BACHY105 Applied Chemistry{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>:root{--accent:{% block accent %}#1f6f6b{% endblock %}}</style>
+</head><body>
+<nav class="topnav">
+  <a class="brand" href="{{ url_for('index') }}">BACHY105 · Applied Chemistry</a>
+  <a href="{{ url_for('index') }}">Dashboard</a>
+  {% for x in modules if x.built %}<a href="{{ url_for('module', n=x.n) }}">Module {{ x.n }}</a>{% endfor %}
+  <a href="{{ url_for('quiz') }}">Quiz</a>
+</nav>
+{% block body %}{% endblock %}
+</body></html>

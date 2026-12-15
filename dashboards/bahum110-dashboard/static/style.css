@@ -1,0 +1,11 @@
+body{margin:0;background:#f7f2e7;color:#26231e;font:16px/1.6 system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;background:#1f2a24;padding:10px 16px;position:sticky;top:0}nav a{color:#fff;margin-right:16px}
+header{background:linear-gradient(120deg,#1f4d36,#2f7d4f);color:#fff;padding:28px 16px}
+main,header div{max-width:760px;margin:auto}main{padding:16px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.25}h2{border-top:2px solid #cbbf9f;padding-top:20px}h2,h3{scroll-margin-top:56px}
+a{color:#1f6b45}svg{width:100%;max-width:560px;display:block;margin:12px auto;font-size:13px}
+.card,.box{background:#fffdf7;border:1px solid #d8ceb4;border-radius:8px;padding:10px 14px;margin:12px 0}
+.card{border-top:5px solid var(--c)}.box{border-left:5px solid #555}.why{border-left-color:#1e468c}.ex{border-left-color:#146e3c}.mis{border-left-color:#b45a0a}
+details details{margin-left:14px}summary{cursor:pointer;padding:4px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d8ceb4;padding:5px 8px;text-align:left;vertical-align:top}
+.tag{background:#f2e7b8;border-radius:4px;padding:1px 6px;font:12px sans-serif}

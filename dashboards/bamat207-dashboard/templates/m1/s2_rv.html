@@ -1,0 +1,80 @@
+<h2 id="m1-rv">2. Random Variables and Distributions</h2>
+<p>Outcomes such as "HTH" or "(3,5)" are awkward to calculate with. A <b>random variable</b> replaces each outcome by a number, and a <b>distribution</b> says how the probability is spread over those numbers. Sections 3 to 5 all work with these two ideas, so it is worth getting the notation exactly right here.</p>
+
+<h3 id="m1-rv-def">2.1 What a random variable is</h3>
+<h4>Intuition</h4>
+<p>You toss three coins. You rarely care about the exact sequence; you care about "how many heads". The count is a rule that looks at an outcome and returns a number. That rule is the random variable.</p>
+<div class="box def"><b class="t">Definition: random variable</b>
+<p>A <b>random variable</b> \(X\) is a function \(X:\Omega\to\mathbb R\) that assigns a real number \(X(\omega)\) to every outcome \(\omega\). A statement like "\(X=2\)" is an <b>event</b>: the set of outcomes that \(X\) sends to 2, and
+\[P(X=x)=P\big(\{\omega\in\Omega: X(\omega)=x\}\big).\]
+Capital letters (\(X\)) name the random variable; lowercase (\(x\)) are the particular numbers it may take.</p></div>
+<figure id="fig-rvmap">{% include 'm1/fig/rv_mapping.svg' %}
+<figcaption><b>Figure 2.1.</b> \(X\) = number of heads in three tosses. The eight outcomes (left) are sent to four numbers (right). Several outcomes can share a value, so the probability of a value is the total probability of all outcomes that land on it.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: three coins</b>
+<p>All 8 outcomes are equally likely (probability \(1/8\)). Count the outcomes sent to each value: 0 heads: TTT (1); 1 head: HTT, THT, TTH (3); 2 heads: HHT, HTH, THH (3); 3 heads: HHH (1). So
+\(P(X=0)=\tfrac18,\ P(X=1)=\tfrac38,\ P(X=2)=\tfrac38,\ P(X=3)=\tfrac18\).
+<b>Check:</b> \(\tfrac18+\tfrac38+\tfrac38+\tfrac18=1\) (every outcome is sent somewhere, exactly once).</p></div>
+<table class="t"><tr><th></th><th>Discrete</th><th>Continuous</th></tr>
+<tr><td>Values</td><td>finite or countable list (0, 1, 2, ...)</td><td>an interval of the real line</td></tr>
+<tr><td>Comes from</td><td>counting</td><td>measuring</td></tr>
+<tr><td>Examples</td><td>defects in a batch, packets lost, heads in 3 tosses</td><td>bulb lifetime, voltage, length of a rod</td></tr>
+<tr><td>Described by</td><td>PMF \(p(x)\) (2.2)</td><td>PDF \(f(x)\) (2.3)</td></tr></table>
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"A random variable is just a number whose value we do not know yet."</i> It is better to see it as a <b>function</b> on the sample space. That is why \(X\) and \(X^2\) and \(2X+1\) are all random variables on the same experiment (Section 5), and why \(\{X=2\}\) is an event you can take the probability of.</p></div>
+<p class="fwd">Next: for a discrete \(X\), the list of probabilities we just computed has a name, the PMF.</p>
+
+<h3 id="m1-rv-pmf">2.2 Discrete random variables and the PMF</h3>
+<div class="box def"><b class="t">Definition: probability mass function (PMF)</b>
+<p>For a discrete \(X\), \(p(x)=P(X=x)\). A function is a valid PMF exactly when
+\[p(x)\ge 0\ \text{ for all }x,\qquad \sum_{x}p(x)=1.\]
+For any set \(A\) of values, \(P(X\in A)=\sum_{x\in A}p(x)\).</p></div>
+<figure id="fig-pmf">{% include 'm1/fig/pmf_cdf_coins.svg' %}
+<figcaption><b>Figure 2.2.</b> <b>Left:</b> the PMF of the three-coin example: the bar <i>height</i> is the probability. The heights add to 1. <b>Right:</b> its CDF, a staircase that climbs by the bar heights; this is explained in Section 2.4.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: finding an unknown constant</b>
+<p>The number of retries \(X\) needed by a connection satisfies \(p(x)=c\,x\) for \(x=1,2,3,4\) and 0 otherwise. Find \(c\), then \(P(X\ge3)\) and \(P(X\text{ even})\).</p>
+<p><b>Constant:</b> normalisation requires \(c(1+2+3+4)=10c=1\), so \(c=\tfrac1{10}\). Then \(p(1..4)=0.1,\,0.2,\,0.3,\,0.4\); all are non-negative.</p>
+<p>\(P(X\ge3)=p(3)+p(4)=0.3+0.4=0.7\). \(P(X\text{ even})=p(2)+p(4)=0.2+0.4=0.6\).</p>
+<p><b>Check:</b> \(P(X\ge3)=1-P(X\le2)=1-(0.1+0.2)=0.7\).</p></div>
+<div class="box ex"><b class="t">Worked example: sum of two dice</b>
+<p>From the grid in Figure 1.3, the number of cells with sum \(k\) is \(6-|k-7|\), so \(p(k)=\dfrac{6-|k-7|}{36}\) for \(k=2,\dots,12\). The counts \(1,2,3,4,5,6,5,4,3,2,1\) add to 36, so the PMF sums to 1. It is tent-shaped: the middle value 7 has the most ways to occur.</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"Any list of numbers that adds to 1 is a PMF, and any single \(p(x)\) can be as big as I like."</i> A PMF value is a probability, so it must lie in \([0,1]\). (Contrast with a density in 2.3, which <i>can</i> exceed 1.)</p></div>
+
+<h3 id="m1-rv-pdf">2.3 Continuous random variables and the PDF</h3>
+<h4>Intuition</h4>
+<p>For a measured quantity such as a lifetime, there are uncountably many possible values; asking for the probability of <i>exactly</i> 2.000000... hours is asking for a point of zero width. So we describe probability the way you would describe a rod with varying thickness: not "mass at a point" but <b>mass per unit length</b>, a <i>density</i>. Probability is the area under it.</p>
+<div class="box def"><b class="t">Definition: probability density function (PDF)</b>
+<p>\(X\) is continuous with PDF \(f\) if \(f(x)\ge0\), \(\displaystyle\int_{-\infty}^{\infty}f(x)\,dx=1\), and for all \(a\le b\)
+\[P(a\le X\le b)=\int_a^b f(x)\,dx.\]</p></div>
+<div class="box why"><b class="t">Why \(P(X=x)=0\), and why that is harmless</b>
+<p>A single point is an interval of width 0, and \(\int_a^a f=0\). So \(P(X=a)=0\) for every \(a\). Consequently \(P(a \lt X \lt b)=P(a\le X\le b)\): <b>endpoints do not matter</b> for continuous variables (they do for discrete ones). A zero-probability event is not impossible; something has to happen, and each particular value has probability 0 only because there are so many of them.</p>
+<p>The height \(f(x)\) is not a probability: for a tiny width \(dx\), \(P(x\le X\le x+dx)\approx f(x)\,dx\). Hence \(f\) can exceed 1. For instance, a variable uniform on \([0,\tfrac12]\) has \(f=2\) there (area \(2\times\tfrac12=1\)).</p></div>
+<figure id="fig-pdf">{% include 'm1/fig/pdf_area.svg' %}
+<figcaption><b>Figure 2.3.</b> <b>Left:</b> the density \(f(x)=x^2/9\) on \([0,3]\); the shaded area is \(P(1 \lt X \lt 2)\). <b>Right:</b> its CDF (Section 2.4). The same number \(7/27\) appears as an <i>area</i> on the left and as a <i>rise</i> on the right.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: finding k and a probability</b>
+<p>A load \(X\) (in tonnes) has density \(f(x)=k x^2\) on \(0\le x\le3\) and 0 elsewhere. Find \(k\), \(P(1 \lt X \lt 2)\) and \(P(X>2)\).</p>
+<p><b>k:</b> \(\displaystyle\int_0^3kx^2\,dx=k\,\frac{x^3}{3}\Big|_0^3=9k=1\), so \(k=\tfrac19\).</p>
+<p><b>P(1&lt;X&lt;2):</b> \(\displaystyle\int_1^2\frac{x^2}{9}dx=\frac{x^3}{27}\Big|_1^2=\frac{8-1}{27}=\frac7{27}\approx0.259\).</p>
+<p><b>P(X&gt;2):</b> \(\displaystyle\int_2^3\frac{x^2}{9}dx=\frac{27-8}{27}=\frac{19}{27}\approx0.704\).</p>
+<p><b>Check:</b> \(P(X\le2)+P(X>2)=\tfrac{8}{27}+\tfrac{19}{27}=1\), and \(f\) is never negative.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p><i>"\(f(x)\) is the probability of \(x\)."</i> No: it is a rate; only <b>areas</b> are probabilities. <i>"\(P(X=2)=0\) so 2 can't happen."</i> See the box above, and recall the same warning in 1.1.</p></div>
+
+<h3 id="m1-rv-cdf">2.4 Cumulative distribution function <span class="tag">extra: not named in the syllabus, but Section 5 depends on it</span></h3>
+<div class="box def"><b class="t">Definition: CDF</b>
+<p>For any random variable, \(F(x)=P(X\le x)\). Discrete: \(F(x)=\sum_{t\le x}p(t)\) (a staircase). Continuous: \(F(x)=\int_{-\infty}^xf(t)\,dt\), and \(f(x)=F'(x)\) wherever \(F\) is differentiable.</p></div>
+<p>Properties (all clear from the pictures): \(F\) never decreases; \(F(-\infty)=0\) and \(F(+\infty)=1\); \(F\) is right-continuous (at a jump it takes the upper value, the filled dots in Figure 2.2); and
+\[P(a \lt X\le b)=F(b)-F(a).\]
+<div class="box ex"><b class="t">Worked example: reading probabilities from a CDF</b>
+<p><b>Discrete (Figure 2.2):</b> \(F(0)=\tfrac18,\ F(1)=\tfrac48,\ F(2)=\tfrac78,\ F(3)=1\). Then \(P(1\le X\le2)=F(2)-F(0)=\tfrac78-\tfrac18=\tfrac68=\tfrac34\). The subtraction starts at \(F(0)\), not \(F(1)\), because \(X=1\) must be included. <b>Check:</b> \(p(1)+p(2)=\tfrac38+\tfrac38=\tfrac34\).</p>
+<p><b>Continuous (Figure 2.3):</b> for \(f=x^2/9\), \(F(x)=\int_0^x\frac{t^2}{9}dt=\dfrac{x^3}{27}\) for \(0\le x\le3\). Then \(P(1 \lt X \lt 2)=F(2)-F(1)=\tfrac8{27}-\tfrac1{27}=\tfrac7{27}\), the same as the area. Differentiating, \(F'(x)=x^2/9=f(x)\) recovers the density.</p></div>
+<p class="fwd">The CDF is the master tool of Section 5: to find the distribution of a function \(Y=g(X)\) you will work with \(P(Y\le y)\), then differentiate.</p>
+
+<h4>Section 2 summary</h4>
+<table class="t"><tr><th></th><th>Discrete</th><th>Continuous</th></tr>
+<tr><td>Describing function</td><td>PMF \(p(x)=P(X=x)\)</td><td>PDF \(f(x)\) (a density)</td></tr>
+<tr><td>Valid when</td><td>\(p\ge0,\ \sum p=1\)</td><td>\(f\ge0,\ \int f=1\)</td></tr>
+<tr><td>\(P(X\in A)\)</td><td>sum of \(p\) over \(A\)</td><td>integral of \(f\) over \(A\)</td></tr>
+<tr><td>\(P(X=x)\)</td><td>\(p(x)\), can be positive</td><td>always 0</td></tr>
+<tr><td>Value of the function</td><td>a probability, \(\le1\)</td><td>a density, may exceed 1</td></tr>
+<tr><td>CDF</td><td>staircase with jumps \(p(x)\)</td><td>smooth, \(F'=f\)</td></tr></table>

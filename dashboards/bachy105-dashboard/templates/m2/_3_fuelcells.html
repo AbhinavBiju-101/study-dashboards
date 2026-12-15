@@ -1,0 +1,175 @@
+<h2 id="m2-fuelcells">3. Fuel cells: H₂–O₂ and SOFC</h2>
+<p class="lead">A battery is a closed box: when the stored reactants run out, it’s flat. A <strong>fuel cell</strong> is a galvanic cell whose reactants are fed in continuously from outside, so it keeps producing electricity as long as fuel and oxidant keep arriving. The electrodes only host the reaction; they are not used up.</p>
+<div class="box def"><p>A <strong>fuel cell</strong> converts the chemical energy of a fuel (e.g. H₂) and an oxidant (O₂ from air) directly into electricity by an electrochemical reaction, without combustion. Net reaction of the H₂–O₂ cell: <em>H₂ + ½O₂ → H₂O</em>, the same reaction as burning hydrogen, but with the electrons forced through a wire.</p></div>
+
+<h3 id="m2-fuelcells-h2o2">3.1 H₂–O₂ fuel cell</h3>
+<figure>
+<svg viewBox="0 0 720 340" role="img" aria-label="H2-O2 fuel cell with acidic electrolyte">
+<defs><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f6b"/></marker>
+<marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker>
+<marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect x="210" y="100" width="300" height="160" fill="#e6eef2" stroke="#555" stroke-width="2"/>
+<rect x="190" y="100" width="22" height="160" fill="#555"/><rect x="508" y="100" width="22" height="160" fill="#555"/>
+<text x="360" y="150" text-anchor="middle" font-size="13" fill="#444">electrolyte</text><text x="360" y="168" text-anchor="middle" font-size="13" fill="#444">(acid: conducts H⁺)</text>
+<path d="M240,200 H480" stroke="#1f6f6b" stroke-width="3" marker-end="url(#a6)" fill="none"/><text x="360" y="222" text-anchor="middle" font-size="14" fill="#1f6f6b" font-weight="700">H⁺</text>
+<path d="M20,160 H185" stroke="#333" stroke-width="3" marker-end="url(#a8)" fill="none"/><text x="100" y="150" text-anchor="middle" font-size="14" font-weight="700">H₂ in</text>
+<path d="M700,160 H535" stroke="#333" stroke-width="3" marker-end="url(#a8)" fill="none"/><text x="620" y="150" text-anchor="middle" font-size="14" font-weight="700">O₂ (air) in</text>
+<path d="M520,265 V318" stroke="#333" stroke-width="3" marker-end="url(#a8)" fill="none"/><text x="560" y="312" font-size="14" font-weight="700">H₂O out</text>
+<path d="M201,100 V50 H320 M400,50 H519 V100" fill="none" stroke="#333" stroke-width="2.5"/>
+<rect x="320" y="34" width="80" height="32" fill="#fff" stroke="#333" stroke-width="2"/><text x="360" y="55" text-anchor="middle" font-size="13">load</text>
+<path d="M215,22 H305" stroke="#b3261e" stroke-width="2.5" marker-end="url(#a7)" fill="none"/><text x="260" y="16" font-size="12" fill="#b3261e" text-anchor="middle">e⁻</text>
+<text x="120" y="215" text-anchor="middle" font-size="13" font-weight="700">ANODE (−)</text><text x="120" y="233" text-anchor="middle" font-size="13">H₂ → 2H⁺ + 2e⁻</text>
+<text x="615" y="215" text-anchor="middle" font-size="13" font-weight="700">CATHODE (+)</text><text x="615" y="233" text-anchor="middle" font-size="13">½O₂ + 2H⁺ + 2e⁻ → H₂O</text>
+</svg>
+<figcaption>Hydrogen is split at the anode into H⁺ (which crosses the electrolyte) and electrons (which can’t, so they take the wire). They meet again at the cathode with oxygen, and water is the only product.</figcaption></figure>
+
+<div class="tbl"><table><tr><th>Electrolyte</th><th>Anode</th><th>Cathode</th></tr>
+<tr><td>Acidic (e.g. proton-exchange membrane)</td><td>H₂ → 2H⁺ + 2e⁻</td><td>½O₂ + 2H⁺ + 2e⁻ → H₂O</td></tr>
+<tr><td>Alkaline (KOH)</td><td>H₂ + 2OH⁻ → 2H₂O + 2e⁻</td><td>½O₂ + H₂O + 2e⁻ → 2OH⁻</td></tr></table></div>
+<p>Whichever electrolyte is used, the net reaction is identical, and the number of electrons per H₂ is 2.</p>
+
+<div class="box ex"><p><strong>Voltage and ideal efficiency.</strong> For H₂(g) + ½O₂(g) → H₂O(l) at 25 °C: ΔH° = −285.8 kJ mol⁻¹, ΔG° = −237.1 kJ mol⁻¹, n = 2.</p>
+<p>E° = −ΔG°/nF = 237 130 / (2 × 96 485) = <strong>1.23 V</strong> (matches the O₂/H₂O entry in the table of 1.2: the anode H⁺/H₂ is 0).</p>
+<p>Maximum (thermodynamic) efficiency = ΔG°/ΔH° = 237.1/285.8 = <strong>0.83 = 83 %</strong>, since ΔG is the part that can become electrical work.</p>
+<p><strong>Hydrogen use.</strong> At 1.00 A for 1 h, Q = 3600 C = 0.0373 mol e⁻, so H₂ used = 0.0373/2 = 0.0187 mol = <strong>0.0376 g</strong>.</p></div>
+<p><strong>Why 83 % is a big deal.</strong> A heat engine first burns the fuel to heat and then turns heat into work, and the Carnot limit from Module 1 caps it at 1 − T<sub>cold</sub>/T<sub>hot</sub> (e.g. 1 − 300/600 = 50 % for 300 K and 600 K), and real engines do worse. A fuel cell skips the heat step, so it isn’t bound by that formula, only by ΔG/ΔH. (In practice, losses from slow reactions and resistance bring real cells to 40–60 %.)</p>
+<div class="tbl"><table><tr><th></th><th>Battery</th><th>Fuel cell</th></tr>
+<tr><td>Reactants</td><td>stored inside the cell</td><td>supplied continuously from outside</td></tr>
+<tr><td>Runs out?</td><td>yes (or recharge)</td><td>no, while fuel is fed</td></tr>
+<tr><td>Electrodes</td><td>take part (change)</td><td>catalytic, unchanged</td></tr>
+<tr><td>Product</td><td>various</td><td>H₂O (for H₂)</td></tr></table></div>
+<div class="box mis"><p><strong>“A fuel cell makes hydrogen” or “stores energy”.</strong> No: it <em>consumes</em> hydrogen (made elsewhere). <strong>“It burns hydrogen quietly.”</strong> No flame, no combustion: the H₂ and O₂ never mix; they react only through the electron and ion paths on opposite sides.</p></div>
+<p class="fwd">The H₂–O₂ cell above carries H⁺ through a liquid or polymer. The SOFC swaps that for a hot ceramic carrying a completely different ion, and that reverses the picture.</p>
+
+<h3 id="m2-fuelcells-sofc">3.2 Solid oxide fuel cell (SOFC)</h3>
+<div class="box def"><p>A <strong>solid oxide fuel cell</strong> uses a dense <em>solid ceramic oxide electrolyte</em> that conducts <strong>oxide ions (O²⁻)</strong> at high temperature, typically 600–1000 °C. Oxygen is reduced at the cathode; O²⁻ crosses the ceramic to the anode, where it oxidises the fuel.</p></div>
+<figure>
+<svg viewBox="0 0 720 330" role="img" aria-label="SOFC with oxide ion conducting electrolyte">
+<defs><marker id="a9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a0402f"/></marker>
+<marker id="a10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<marker id="a11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<rect x="210" y="100" width="40" height="170" fill="#6b6b6b"/><rect x="250" y="100" width="40" height="170" fill="#d9c8a6" stroke="#8a7a5a"/><rect x="290" y="100" width="40" height="170" fill="#9aa9b8"/>
+<text x="230" y="285" text-anchor="middle" font-size="12">anode</text><text x="270" y="285" text-anchor="middle" font-size="12">YSZ</text><text x="310" y="285" text-anchor="middle" font-size="12">cathode</text>
+<path d="M20,150 H205" stroke="#333" stroke-width="3" marker-end="url(#a10)" fill="none"/><text x="110" y="140" text-anchor="middle" font-size="14" font-weight="700">H₂ (or CO, CH₄) in</text>
+<path d="M205,220 H20" stroke="#333" stroke-width="3" marker-end="url(#a10)" fill="none"/><text x="110" y="245" text-anchor="middle" font-size="14" font-weight="700">H₂O, CO₂ out</text>
+<path d="M700,150 H335" stroke="#333" stroke-width="3" marker-end="url(#a10)" fill="none"/><text x="520" y="140" text-anchor="middle" font-size="14" font-weight="700">O₂ (air) in</text>
+<path d="M300,190 H260" stroke="#a0402f" stroke-width="3" marker-end="url(#a9)" fill="none"/><text x="280" y="212" text-anchor="middle" font-size="12" fill="#a0402f" font-weight="700">O²⁻</text>
+<path d="M230,100 V30 H450 V50" fill="none" stroke="#333" stroke-width="2.5"/><path d="M310,100 V66 H420" fill="none" stroke="#333" stroke-width="2.5"/>
+<rect x="420" y="50" width="60" height="32" fill="#fff" stroke="#333" stroke-width="2"/><text x="450" y="71" text-anchor="middle" font-size="13">load</text>
+<path d="M245,20 H330" stroke="#b3261e" stroke-width="2.5" marker-end="url(#a11)" fill="none"/><text x="288" y="14" text-anchor="middle" font-size="12" fill="#b3261e">e⁻</text>
+<text x="440" y="215" font-size="13" font-weight="700">Cathode (+):  ½O₂ + 2e⁻ → O²⁻</text>
+<text x="440" y="237" font-size="13" font-weight="700">Anode (−):  H₂ + O²⁻ → H₂O + 2e⁻</text>
+<text x="440" y="259" font-size="13">   CO + O²⁻ → CO₂ + 2e⁻</text>
+<text x="440" y="285" font-size="13" fill="#555">Net: H₂ + ½O₂ → H₂O  (same as 3.1)</text>
+</svg>
+<figcaption><strong>Compare with 3.1.</strong> The ion travels from <em>cathode to anode</em> here (O²⁻), and water forms at the <em>anode</em>. In the acid H₂–O₂ cell the ion went anode → cathode and water formed at the cathode.</figcaption></figure>
+
+<p><strong>Typical components</strong> (standard in the field; the syllabus names only the SOFC itself): electrolyte YSZ (yttria-stabilised zirconia, ZrO₂ doped with Y₂O₃), cathode LSM (lanthanum strontium manganite), anode Ni–YSZ cermet. Doping ZrO₂ with Y³⁺ creates oxide-ion vacancies, which lets O²⁻ hop through the solid; the ceramic only conducts well when hot.</p>
+<div class="tbl"><table><tr><th>Feature</th><th>H₂–O₂ (PEM/acid or alkaline)</th><th>SOFC</th></tr>
+<tr><td>Electrolyte</td><td>liquid or polymer</td><td>solid ceramic oxide</td></tr>
+<tr><td>Mobile ion</td><td>H⁺ (or OH⁻)</td><td>O²⁻</td></tr>
+<tr><td>Temperature</td><td>room to ~100 °C</td><td>600–1000 °C</td></tr>
+<tr><td>Fuel</td><td>pure H₂ (CO poisons Pt)</td><td>H₂, CO, natural gas/biogas (reformed inside)</td></tr>
+<tr><td>Catalyst</td><td>Pt (costly)</td><td>cheap ceramics and Ni; heat does the work</td></tr>
+<tr><td>Waste heat</td><td>low-grade</td><td>high-grade, usable for turbines (combined cycles)</td></tr>
+<tr><td>Drawback</td><td>needs pure H₂, Pt</td><td>slow start-up, thermal stress, materials degrade</td></tr></table></div>
+<div class="box ex"><p><strong>Count the electrons.</strong> Per mole of H₂ at the SOFC anode: H₂ + O²⁻ → H₂O + 2e⁻ gives n = 2. For CO: CO + O²⁻ → CO₂ + 2e⁻ also gives n = 2, so for the same current the molar fuel consumption is identical. At 1.00 A for 1 h, 0.0187 mol of either gas is consumed (0.0373 mol e⁻ / 2).</p></div>
+<div class="box mis"><p><strong>“The ions in every fuel cell move from anode to cathode.”</strong> That is true of H⁺ in the acid cell but <em>not</em> of O²⁻ in the SOFC; always follow the species: the ion moves toward the electrode where it is <em>consumed</em>. A second trap: “high temperature is a flaw only”. It replaces the platinum catalyst and allows fuel flexibility, which is the SOFC’s selling point.</p></div>
+<p class="fwd">Fuel cells make electricity from chemicals. The last section makes it from light, the same electron-moving story with a photon as the “fuel”.</p>
+
+<hr>
+<p class="fwd"><span class="pill">extra</span> 3.1 and 3.2 gave the two cells the syllabus names. The five subsections below place them in the wider family, explain the voltage you actually get from a real stack, and cover where the hydrogen comes from.</p>
+
+<h3 id="m2-fuelcells-types">3.3 Fuel-cell types at a glance <span class="pill">extra</span></h3>
+<p>Fuel cells are classified by their <strong>electrolyte</strong>, which fixes the mobile ion, the operating temperature, the catalyst and the sensible application.</p>
+<div class="tbl"><table>
+<tr><th>Type</th><th>Electrolyte</th><th>Mobile ion</th><th>T (°C)</th><th>Typical use</th><th>Remarks</th></tr>
+<tr><td>PEMFC</td><td>proton-exchange polymer membrane (Nafion)</td><td>H⁺</td><td>60–80</td><td>cars, buses, backup power</td><td>fast start; Pt catalyst; needs pure H₂ (CO poisons Pt)</td></tr>
+<tr><td>AFC</td><td>aqueous KOH</td><td>OH⁻</td><td>60–90</td><td>spacecraft (Apollo, Shuttle)</td><td>high efficiency; CO₂ in air forms K₂CO₃ and ruins electrolyte</td></tr>
+<tr><td>PAFC</td><td>concentrated H₃PO₄ in a matrix</td><td>H⁺</td><td>150–200</td><td>stationary plants</td><td>tolerates ~1 % CO; mature but bulky</td></tr>
+<tr><td>MCFC</td><td>molten Li/K carbonate</td><td>CO₃²⁻</td><td>600–700</td><td>large stationary plants</td><td>Ni catalysts; CO₂ must be recycled from anode to cathode</td></tr>
+<tr><td>SOFC</td><td>solid ceramic oxide (YSZ)</td><td>O²⁻</td><td>600–1000</td><td>stationary, CHP, auxiliary power</td><td>fuel-flexible; slow start-up</td></tr>
+<tr><td>DMFC</td><td>polymer membrane</td><td>H⁺</td><td>50–120</td><td>small portable power</td><td>methanol fuel; low power density (3.6)</td></tr></table></div>
+<div class="box ex"><p><strong>Carbonate cell reactions (MCFC).</strong> Anode: H₂ + CO₃²⁻ → H₂O + CO₂ + 2e⁻. Cathode: ½O₂ + CO₂ + 2e⁻ → CO₃²⁻. Net: H₂ + ½O₂ → H₂O, but note that CO₂ is <em>consumed</em> at the cathode and <em>released</em> at the anode, so it circulates inside the cell.</p>
+<p><strong>The family pattern to learn:</strong> in every type the anode releases electrons and the cathode accepts them; the net reaction is always the same; the types differ only in <em>which ion carries charge through the electrolyte and which side the water appears on</em>. H⁺ conductors (PEMFC, PAFC, DMFC) make water at the cathode; O²⁻ and CO₃²⁻ conductors (SOFC, MCFC) make water at the anode; OH⁻ conductors (AFC) make water at the anode too.</p></div>
+<div class="box mis"><p><strong>“Higher temperature always means a better fuel cell.”</strong> It means faster reactions and cheaper catalysts, but slower start-up, thermal stress and more costly materials. PEMFC is chosen for cars because it starts quickly from cold; SOFC for steady power where heat is useful.</p></div>
+
+<h3 id="m2-fuelcells-thermo">3.4 Fuel-cell thermodynamics and the Nernst voltage <span class="pill">extra</span></h3>
+<p>3.1 gave E° = 1.23 V under standard conditions. A real cell runs on air, not pure O₂, at varying temperature and pressure. The Nernst equation (1.2) tells us what to expect.</p>
+<div class="eq">E = E° + (RT/2F) ln [ p(H₂) · p(O₂)<sup>½</sup> / p(H₂O) ]</div>
+<div class="box ex"><p><strong>Hydrogen/air at 25 °C.</strong> p(H₂) = 1 bar, p(O₂) = 0.21 bar (air), liquid water so its activity is 1: E = 1.229 + (0.0592/2) × log(0.21<sup>½</sup>) = 1.229 + 0.0296 × (−0.339) = <strong>1.219 V</strong>. A small penalty: using air instead of pure O₂ costs only about 10 mV. Raising the pressure to 5 bar of both gases would <em>increase</em> the voltage (more reactants, Q smaller).</p></div>
+<h4>Which efficiency?</h4>
+<p>Two heat values exist for burning hydrogen, depending on whether the water leaves as liquid or vapour:</p>
+<div class="tbl"><table><tr><th></th><th>Product</th><th>|ΔH| (kJ mol⁻¹)</th><th>Name</th></tr>
+<tr><td>HHV (higher heating value)</td><td>liquid water</td><td>285.8</td><td>includes latent heat</td></tr>
+<tr><td>LHV (lower heating value)</td><td>water vapour</td><td>241.8</td><td>excludes latent heat</td></tr></table></div>
+<p>The <strong>thermoneutral voltage</strong> is E<sub>tn</sub> = −ΔH/nF = 285 800/(2 × 96 485) = <strong>1.481 V</strong> (HHV). A cell running at voltage V converts the fraction V/1.481 of the fuel’s HHV to electricity.</p>
+<div class="box ex"><p><strong>Real PEMFC.</strong> A cell working at V = 0.70 V has efficiency (HHV) = 0.70/1.481 = <strong>47 %</strong>. On an LHV basis the same cell has 0.70/1.254 ≈ 56 %. <em>Always ask which basis a quoted efficiency uses; LHV figures look larger.</em></p></div>
+<h4>Temperature: the opposite trend to a heat engine</h4>
+<p>H₂ + ½O₂ → H₂O(g) has ΔS &lt; 0 (three moles of gas → one), so |ΔG| <em>falls</em> with temperature while |ΔH| barely changes:</p>
+<div class="tbl"><table><tr><th>T</th><th>ΔG (kJ mol⁻¹)</th><th>E = −ΔG/2F</th><th>ΔG/ΔH</th></tr>
+<tr><td>298 K (H₂O liquid)</td><td>−237.1</td><td>1.23 V</td><td>0.83</td></tr>
+<tr><td>1000 K (H₂O vapour)</td><td>−192.6</td><td>0.998 V</td><td>≈ 0.78 (ΔH ≈ −247.9)</td></tr></table></div>
+<p>Thermodynamically, a hotter fuel cell has a <em>lower</em> ideal voltage. So why run an SOFC at 1000 K? Because at room temperature the reaction rates would be hopelessly slow with cheap catalysts, and the lost voltage is recovered as usable heat. At the same time a Carnot engine’s limit rises with T<sub>hot</sub>. The two ideal limits cross at roughly 800–900 °C, where both are about 70–75 % (taking 300 K as the cold side of the Carnot engine).</p>
+<div class="box mis"><p><strong>“A fuel cell is Carnot-limited like an engine.”</strong> It isn’t; its upper bound is ΔG/ΔH. But that bound is also not “free”: real cells at 0.7 V are about 47 % efficient (HHV), comparable with the best large combined-cycle plants, though much better than a car engine (~25–35 %).</p></div>
+
+<h3 id="m2-fuelcells-polar">3.5 Polarization curve and voltage losses <span class="pill">extra</span></h3>
+<p>The voltage you read from a fuel cell is not 1.23 V. It starts near 1.0 V with no load and falls as you draw more current. That curve, V against current density j, is the <strong>polarization curve</strong>.</p>
+<figure>
+<svg viewBox="0 0 680 320" role="img" aria-label="Fuel cell polarization curve with three loss regions and power density">
+<line x1="80" y1="20" x2="80" y2="260" stroke="#333" stroke-width="2"/><line x1="80" y1="260" x2="620" y2="260" stroke="#333" stroke-width="2"/>
+<line x1="80" y1="40" x2="620" y2="40" stroke="#bbb" stroke-dasharray="5 4"/><text x="86" y="34" font-size="12" fill="#777">theoretical E = 1.23 V</text>
+<path d="M80,75 C95,125 110,140 150,150 L400,190 C470,198 520,215 560,255" fill="none" stroke="#1f6f6b" stroke-width="3.5"/>
+<path d="M80,260 C200,225 300,170 380,145 C440,130 500,150 560,260" fill="none" stroke="#a0402f" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="150" y1="40" x2="150" y2="262" stroke="#999" stroke-dasharray="2 3"/><line x1="430" y1="40" x2="430" y2="262" stroke="#999" stroke-dasharray="2 3"/>
+<text x="118" y="100" text-anchor="middle" font-size="12" fill="#1f6f6b" font-weight="700">①</text><text x="290" y="145" text-anchor="middle" font-size="12" fill="#1f6f6b" font-weight="700">②</text><text x="520" y="190" text-anchor="middle" font-size="12" fill="#1f6f6b" font-weight="700">③</text>
+<text x="86" y="62" font-size="12" fill="#555">OCV ≈ 1.0 V (below 1.23: crossover, mixed potential)</text>
+<text x="25" y="140" transform="rotate(-90 25,140)" text-anchor="middle" font-size="13">cell voltage V</text><text x="350" y="298" text-anchor="middle" font-size="13">current density j →</text>
+<text x="300" y="237" font-size="12" fill="#a0402f">power density V·j (peak, then falls)</text>
+<text x="85" y="285" font-size="12">① activation (kinetics) &nbsp;② ohmic (iR, straight line) &nbsp;③ concentration (mass transport)</text>
+</svg>
+<figcaption>Operate in region ②: not at the power peak (efficiency would be too low), nor at low current (power too small).</figcaption></figure>
+<div class="eq">V = E<sub>Nernst</sub> − η<sub>act</sub> − j·R<sub>area</sub> − η<sub>conc</sub></div>
+<ul>
+<li><strong>① Activation loss</strong> (steep drop at low current): the oxygen reduction reaction at the cathode is intrinsically slow and needs a driving force; it is why Pt is used and why catalyst research matters. Falls logarithmically with j (Tafel).</li>
+<li><strong>② Ohmic loss</strong> (linear): resistance of the membrane or ceramic, electrodes and contacts: η<sub>ohm</sub> = j R<sub>area</sub> (area-specific resistance in Ω cm²). Thin electrolytes reduce it.</li>
+<li><strong>③ Concentration loss</strong> (sharp drop at high current): reactants cannot reach the catalyst fast enough, or water floods the pores.</li>
+</ul>
+<div class="box ex"><p><strong>Stack calculation.</strong> A stack of N = 100 cells, each 200 cm², operates at V<sub>cell</sub> = 0.70 V, j = 0.60 A cm⁻².</p>
+<p>Current I = 0.60 × 200 = <strong>120 A</strong> (the same through every series cell). Stack voltage = 100 × 0.70 = <strong>70 V</strong>. Power = 70 × 120 = <strong>8.4 kW</strong>.</p>
+<p><strong>H₂ use.</strong> Each cell consumes I/(2F) mol s⁻¹; for the stack: 100 × 120/(2 × 96 485) = 0.0622 mol s⁻¹ = <strong>0.125 g s⁻¹ ≈ 451 g h⁻¹</strong>. Energy check: 8.4 kW × 1 h = 8.4 kWh from 0.451 kg × 33.3 kWh kg⁻¹ (LHV) = 15.0 kWh ⇒ 56 % (LHV) ✓ agrees with the 0.70 V figure in 3.4.</p>
+<p><strong>Ohmic part.</strong> With area-specific resistance 0.15 Ω cm²: η<sub>ohm</sub> = 0.60 × 0.15 = <strong>0.09 V</strong> of the ~0.3 V lost in total.</p></div>
+<div class="box mis"><p><strong>“Series stack means adding currents.”</strong> Cells in series add voltage, and current is common; <em>area</em> (bigger plates) raises current. That is the opposite of the intuition from a battery pack (2.6), where parallel adds capacity.</p></div>
+
+<h3 id="m2-fuelcells-dmfc">3.6 Direct methanol fuel cell and hydrogen supply <span class="pill">extra</span></h3>
+<h4>Direct methanol fuel cell (DMFC)</h4>
+<p>Hydrogen is hard to carry. Methanol is a liquid at room temperature with high energy per litre, so a DMFC feeds it straight into the anode of a PEM-type cell.</p>
+<div class="eq">Anode: CH₃OH + H₂O → CO₂ + 6H⁺ + 6e⁻<br>Cathode: 3/2 O₂ + 6H⁺ + 6e⁻ → 3H₂O<br>Net: CH₃OH + 3/2 O₂ → CO₂ + 2H₂O</div>
+<div class="box ex"><p>ΔG° = ΔG°<sub>f</sub>(CO₂) + 2 ΔG°<sub>f</sub>(H₂O, l) − ΔG°<sub>f</sub>(CH₃OH, l) = −394.4 + 2(−237.1) − (−166.6) = <strong>−702.0 kJ mol⁻¹</strong>; n = 6, so E° = 702 000/(6 × 96 485) = <strong>1.21 V</strong>, almost the same as H₂/O₂. But practical DMFCs give only ~0.3–0.5 V under load because oxidising CH₃OH (six electrons, several intermediates) is slow and methanol <em>crossover</em> through the membrane to the cathode wastes fuel and poisons the cathode.</p></div>
+<h4>Where the hydrogen comes from</h4>
+<div class="tbl"><table><tr><th>Route</th><th>Reaction</th><th>Remarks</th></tr>
+<tr><td>Steam methane reforming (≈ 95 % of H₂ today)</td><td>CH₄ + H₂O → CO + 3H₂ (endothermic); then water–gas shift: CO + H₂O → CO₂ + H₂</td><td>cheap, but emits CO₂: “grey” hydrogen; “blue” if CO₂ is captured</td></tr>
+<tr><td>Water electrolysis</td><td>2H₂O → 2H₂ + O₂ (electricity)</td><td>“green” hydrogen if the power is renewable; ≈ 48 kWh per kg at 1.8 V (1.9)</td></tr>
+<tr><td>Biomass / photolysis</td><td>gasification; photoelectrochemical (4.2)</td><td>developing</td></tr></table></div>
+<h4>Storage: the difficulty</h4>
+<p>Hydrogen has the highest energy per mass of any fuel (33.3 kWh kg⁻¹ LHV, from 120 MJ kg⁻¹ ÷ 3.6) but the lowest per volume. Options: compressed gas at 350–700 bar; liquid at 20 K; solid-state in metal hydrides or on porous materials; chemical carriers (NH₃, liquid organic carriers). Each costs energy or weight, and system energy density is the main limitation for hydrogen cars.</p>
+<div class="box mis"><p><strong>“Hydrogen is an energy source.”</strong> It is an energy <em>carrier</em>, not found free on Earth: it has to be made using energy first. Whether a hydrogen vehicle is “clean” depends on how that hydrogen was produced.</p></div>
+
+<h3 id="m2-fuelcells-sofcdepth">3.7 SOFC in depth: ionic conduction and cell design <span class="pill">extra</span></h3>
+<h4>Why does a ceramic conduct O²⁻?</h4>
+<p>Pure ZrO₂ is an insulator. Doping with Y₂O₃ (typically 8 mol % → “8YSZ”) replaces some Zr⁴⁺ with Y³⁺. To keep charge neutral, the lattice loses oxygen: every two Y³⁺ create one <strong>oxygen vacancy</strong>.</p>
+<div class="eq">Y₂O₃ → 2 Y′<sub>Zr</sub> + V<sub>O</sub>•• + 3 O<sub>O</sub><sup>×</sup> &nbsp;&nbsp; (Kröger–Vink notation)</div>
+<p>Oxide ions hop into neighbouring vacancies when thermally activated. The conductivity follows an Arrhenius law, σT = A exp(−E<sub>a</sub>/kT), with E<sub>a</sub> ≈ 0.8–1.0 eV.</p>
+<div class="box ex"><p><strong>How much does temperature matter?</strong> With E<sub>a</sub> = 0.9 eV and k = 8.617 × 10⁻⁵ eV K⁻¹: raising T from 873 K (600 °C) to 1073 K (800 °C) gives σ(1073)/σ(873) = (873/1073) × exp[(0.9/8.617×10⁻⁵)(1/873 − 1/1073)] = 0.814 × 9.30 = <strong>≈ 7.6</strong>. A 200 K rise gives roughly eight times higher conductivity. This is why SOFCs need to be hot (and why researchers hunt for lower-temperature conductors such as doped ceria, and thinner electrolytes).</p></div>
+<h4>Electrode design</h4>
+<ul><li><strong>Anode: Ni–YSZ cermet</strong> (ceramic–metal composite). Ni catalyses H₂ oxidation and carries electrons; YSZ carries O²⁻ and holds the structure.</li>
+<li><strong>Triple-phase boundary (TPB):</strong> the reaction happens only where gas, electron conductor and ion conductor meet, so performance rises with TPB length: hence fine, porous microstructures.</li>
+<li><strong>Cathode:</strong> LSM (La₁₋ₓSrₓMnO₃) or the mixed-conductor LSCF, which conducts both e⁻ and O²⁻ so that the reaction zone extends over the whole surface.</li>
+<li><strong>Interconnect:</strong> a metal or ceramic plate that joins anode of one cell to cathode of the next and separates the gases.</li></ul>
+<h4>Geometry and operation</h4>
+<div class="tbl"><table><tr><th></th><th>Tubular</th><th>Planar</th></tr>
+<tr><td>Build</td><td>tubes, one electrode inside, one outside</td><td>flat plates stacked like PEM</td></tr>
+<tr><td>Sealing</td><td>easy (seals at the cool end)</td><td>hard (high-temp glass seals)</td></tr>
+<tr><td>Power density</td><td>low</td><td>high</td></tr></table></div>
+<p><strong>Internal reforming:</strong> CH₄ + H₂O → CO + 3H₂ takes place on the Ni anode, using heat from the cell itself, so natural gas can be fed directly. <strong>Combined heat and power:</strong> SOFC electrical efficiency is 45–60 %; capturing the exhaust heat raises total fuel use to ~85 %. <strong>Reversibility:</strong> run backwards (solid-oxide electrolysis) it makes H₂ from steam more efficiently than room-temperature electrolysis, because part of the energy demand is supplied as heat.</p>
+<div class="box mis"><p><strong>“Carbon monoxide kills every fuel cell.”</strong> It poisons the Pt catalyst of a PEMFC at ppm levels, but in an SOFC or MCFC it is a <em>fuel</em> (CO + O²⁻ → CO₂ + 2e⁻). Same molecule, opposite role, because of the different catalyst and temperature.</p></div>

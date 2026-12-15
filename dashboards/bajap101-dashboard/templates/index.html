@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}BAJAP101 Japanese Level I – Study dashboard{% endblock %}
+{% block content %}
+<header class="hero">
+  <div class="wrap">
+    <div class="jp">日本語 レベル 1</div>
+    <h1>BAJAP101 · Japanese Level I</h1>
+    <p>Illustrated study notes built from the official syllabus (Academic Council 78, 12-06-2025). {% if built|length == modules|length %}All {{ modules|length }} modules are ready.{% else %}{{ built|length }} of {{ modules|length }} modules are ready; the rest are listed with their syllabus lines and will follow.{% endif %}</p>
+    <div class="stats">
+      <div class="stat"><b>{{ built|length }} / {{ modules|length }}</b><span>modules built</span></div>
+      <div class="stat"><b>{{ n_topics }}</b><span>topics</span></div>
+      <div class="stat"><b>{{ n_subs }}</b><span>subtopics</span></div>
+      <div class="stat"><b><span data-stat-studied>0</span> / {{ n_subs }}</b><span>marked studied</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note"><b>How to use this page.</b> Click a <b>topic title</b> to open the notes at that exact place. Click <b>“Show subtopics”</b> to see what each subtopic covers without leaving the dashboard. Every notes section ends with a “mark as studied” tick that is remembered in this browser.
+  The <a href="{{ url_for('quiz_setup') }}">Question bank</a> has {{ n_subs }} subtopics × two drafted MCQ sets, filterable by module, topic, subtopic and Bloom's level. Kana charts have a self-test mode (hide the romaji and tap a cell to reveal it).</div>
+
+  <div class="toolbar">
+    <button class="btn" data-expand="all" type="button">Expand all subtopics</button>
+    <button class="btn" data-expand="none" type="button">Collapse all</button>
+    <a class="btn" href="#outline" style="text-decoration:none">Full syllabus outline ↓</a>
+  </div>
+
+  {% for mod in modules %}
+  <section class="card {% if not mod.built %}pending{% endif %}" style="border-top-color:{{ mod.color }}" id="mod{{ mod.n }}">
+    <div class="modhead">
+      <div class="modnum" style="color:{{ mod.color }}">{{ mod.n }}</div>
+      <div style="flex:1;min-width:220px">
+        <h2>Module {{ mod.n }}: {{ mod.title }}</h2>
+        <div>
+          <span class="tag">{{ mod.hours }} lecture hours</span>
+          {% if mod.built %}<span class="tag" style="background:#d9efe0;color:#245c36">built</span>
+          {% else %}<span class="tag todo">not built yet</span>{% endif %}
+        </div>
+      </div>
+      {% if mod.built %}<a class="btn" style="text-decoration:none" href="{{ url_for('module', n=mod.n) }}">Open notes →</a>{% endif %}
+    </div>
+    <p class="syl"><b>Syllabus:</b> {{ mod.syllabus }}</p>
+    {% if mod.built %}
+      {% for t in mod.topics %}
+      <article class="topic">
+        <div class="trow">
+          <span class="tnum">{{ nodes[t.id].num }}</span>
+          <a class="tlink" href="{{ url_for('module', n=mod.n) }}#{{ t.id }}">{{ t.title }}</a>
+          <span class="chip" data-chip-topic data-ids="{% for s in t.subtopics %}{{ s.id }}{% if not loop.last %},{% endif %}{% endfor %}">0/{{ t.subtopics|length }} studied</span>
+        </div>
+        <p class="tsum">{{ t.summary }}</p>
+        <details>
+          <summary>Show subtopics ({{ t.subtopics|length }})</summary>
+          <ul class="subs">
+            {% for s in t.subtopics %}
+            <li>
+              <a href="{{ url_for('module', n=mod.n) }}#{{ s.id }}"><span class="snum">{{ nodes[s.id].num }}</span>{{ s.title }}</a>
+              <span class="chip" data-chip-sub="{{ s.id }}">not yet</span>
+              <p>{{ s.summary }}</p>
+            </li>
+            {% endfor %}
+          </ul>
+        </details>
+      </article>
+      {% endfor %}
+    {% else %}
+      <p style="margin:0;color:var(--muted)">Notes for this module have not been written yet. Send lesson notes or ask for it next and it will follow the same layout as Module 1.</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <section class="card" id="outline" style="border-top-color:var(--indigo)">
+    <h2>Full syllabus outline: every built module at a glance</h2>
+    <p class="syl">Every topic and subtopic covered, in order. Links jump straight to the notes.</p>
+    {% for mod in built %}
+    <h3 style="margin:14px 0 6px;color:{{ mod.color }}">Module {{ mod.n }}: {{ mod.title }}</h3>
+    <div class="outline">
+      {% for t in mod.topics %}
+      <div><b>{{ nodes[t.id].num }}. <a href="{{ url_for('module', n=mod.n) }}#{{ t.id }}">{{ t.title }}</a></b>
+        <ol>{% for s in t.subtopics %}<li><a href="{{ url_for('module', n=mod.n) }}#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ol>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="card" style="border-top-color:#5b7f3a">
+    <h2>Course information</h2>
+    <dl class="facts">
+      <dt>Course</dt><dd>{{ course.code }} · {{ course.title }}</dd>
+      <dt>L-T-P-C</dt><dd>{{ course.ltpc.L }} - {{ course.ltpc.T }} - {{ course.ltpc.P }} - {{ course.ltpc.C }} &nbsp;(lecture {{ course.lecture_hours }} h; laboratory {{ course.lab_hours_total }} h)</dd>
+      <dt>Pre-requisite</dt><dd>{{ course.prerequisite }} · Syllabus version {{ course.syllabus_version }}</dd>
+      <dt>Lab work</dt><dd>{{ course.lab_experiment }}. <span class="tag extra">note</span> The syllabus lists 15 h of experiments but a laboratory total of 30 h; both figures are as printed.</dd>
+      <dt>Evaluation</dt><dd>{{ course.evaluation }}</dd>
+    </dl>
+    <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--indigo)">Objectives and outcomes</summary>
+      <h4>Course objectives</h4><ol>{% for o in course.objectives %}<li>{{ o }}</li>{% endfor %}</ol>
+      <h4>Course outcomes</h4><ol>{% for o in course.outcomes %}<li>{{ o }}</li>{% endfor %}</ol>
+    </details>
+    <details style="margin-top:6px"><summary style="cursor:pointer;color:var(--indigo)">Text and reference books</summary>
+      <p><b>Text book:</b> {{ course.textbook }}</p>
+      <ol>{% for r in course.references %}<li>{{ r }}</li>{% endfor %}</ol>
+    </details>
+  </section>
+</main>
+{% endblock %}

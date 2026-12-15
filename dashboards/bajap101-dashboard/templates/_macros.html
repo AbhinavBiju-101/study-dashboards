@@ -1,0 +1,63 @@
+{# Shared macros. Import with: {% import '_macros.html' as m with context %} #}
+
+{% macro topic(id) -%}
+{% set n = nodes[id] -%}
+<section class="topic-sec" id="{{ id }}">
+  <h2><span class="num">{{ n.num }}</span>{{ n.title }}</h2>
+  <p class="lead">{{ n.summary }}</p>
+  {{ caller() }}
+</section>
+{%- endmacro %}
+
+{% macro sub(id) -%}
+{% set n = nodes[id] -%}
+<section class="sub-sec" id="{{ id }}">
+  <h3><span class="num">{{ n.num }}</span>{{ n.title }}</h3>
+  {{ caller() }}
+  <label class="studied"><input type="checkbox" data-studied="{{ id }}"> Mark “{{ n.title|truncate(48) }}” as studied</label>
+</section>
+{%- endmacro %}
+
+{% macro box(kind, title=None) -%}
+{% set labels = {'def': 'Definition', 'why': 'Why it works', 'ex': 'Worked example', 'mis': 'Misconception', 'try': 'Try it'} -%}
+<div class="box {{ kind }}"><div class="bt">{{ title or labels[kind] }}</div>{{ caller() }}</div>
+{%- endmacro %}
+
+{% macro fig(caption='') -%}
+<figure class="dg">{{ caller() }}{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
+{%- endmacro %}
+
+{% macro kgrid(rows, heads=['a','i','u','e','o'], cls='') -%}
+<div class="kgrid {{ cls }}" style="--cols:{{ heads|length }}">
+  <div class="kh"></div>{% for h in heads %}<div class="kh">{{ h }}</div>{% endfor %}
+  {% for r in rows %}
+  <div class="kh">{{ r.label }}</div>
+  {% for c in r.cells %}{% if c %}<button type="button" class="kc" data-say="{{ c.k }}"><span class="kk">{{ c.k }}</span><span class="ro">{{ c.r }}</span>{% if c.alt %}<span class="alt">({{ c.alt }})</span>{% endif %}</button>{% else %}<div class="kc empty"></div>{% endif %}{% endfor %}
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro words(items, key='kana') -%}
+<div class="wgrid">{% for w in items %}<button type="button" class="wp" data-say="{{ w[key] }}"><span class="w">{{ w[key] }}</span><span class="ro">{{ w.romaji }}</span><span class="en">{{ w.en }}</span></button>{% endfor %}</div>
+{%- endmacro %}
+
+{% macro phrases(items) -%}
+<div class="tw"><table>
+<tr><th>Japanese</th><th>Romaji</th><th>Meaning</th><th>When</th></tr>
+{% for p in items %}<tr><td class="k"><span class="say" data-say="{{ p.kana }}">{{ p.kana }}</span></td><td>{{ p.romaji }}</td><td>{{ p.en }}</td><td>{{ p.note }}</td></tr>{% endfor %}
+</table></div>
+{%- endmacro %}
+
+{% macro sentences(items) -%}
+<div class="tw"><table>
+<tr>{% if items and items[0].label %}<th>Use</th>{% endif %}<th>Japanese</th><th>Romaji</th><th>Meaning</th></tr>
+{% for p in items %}<tr>{% if p.label %}<td>{{ p.label }}</td>{% endif %}<td class="k"><span class="say" data-say="{{ p.kana }}">{{ p.kana }}</span></td><td>{{ p.romaji }}</td><td>{{ p.en }}</td></tr>{% endfor %}
+</table></div>
+{%- endmacro %}
+
+{% macro dialogue(items) -%}
+<div class="tw"><table>
+<tr><th></th><th>Japanese</th><th>Romaji</th><th>Meaning</th></tr>
+{% for p in items %}<tr><td><b>{{ p.who }}</b></td><td class="k"><span class="say" data-say="{{ p.kana }}">{{ p.kana }}</span></td><td>{{ p.romaji }}</td><td>{{ p.en }}</td></tr>{% endfor %}
+</table></div>
+{%- endmacro %}

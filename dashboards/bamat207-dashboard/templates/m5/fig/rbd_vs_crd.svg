@@ -1,0 +1,19 @@
+<svg class="fig" viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Same weight-gain data: error sum of squares in a CRD analysis versus a RBD analysis" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="rbd_vs_crd-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="rbd_vs_crd-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="780" height="260" fill="#fbf8f1"/>
+<text x="140.00" y="78.00" font-size="13" text-anchor="end" fill="#1d2433" font-weight="bold">CRD analysis</text>
+<rect x="150.00" y="50.00" width="169.34" height="44.00" rx="0" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="234.67" y="77.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="bold">treatments 144.6</text>
+<rect x="319.34" y="50.00" width="390.66" height="44.00" rx="0" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="514.67" y="77.00" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="bold">error 333.6</text>
+<text x="140.00" y="158.00" font-size="13" text-anchor="end" fill="#1d2433" font-weight="bold">RBD analysis</text>
+<rect x="150.00" y="130.00" width="169.34" height="44.00" rx="0" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="234.67" y="157.00" font-size="12" text-anchor="middle" fill="#1f6f8b" font-weight="bold">treatments 144.6</text>
+<rect x="319.34" y="130.00" width="360.33" height="44.00" rx="0" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="499.50" y="157.00" font-size="12" text-anchor="middle" fill="#2e7d4f" font-weight="bold">blocks 307.7</text>
+<rect x="679.67" y="130.00" width="30.33" height="44.00" rx="0" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="694.83" y="192.00" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="bold">error 25.9</text>
+<line x1="694.83" y1="176.00" x2="694.83" y2="182.00" stroke="#c2410c" stroke-width="1.4" stroke-opacity="1"/>
+<text x="390.00" y="232.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal">Blocks absorb 307.7 of the 333.6 that CRD wrongly calls error: F jumps from 2.31 (p = 0.115) to 22.3 (p less than 0.0001).</text>
+<text x="390.00" y="250.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">Total 478.2 in both rows.</text>
+</svg>

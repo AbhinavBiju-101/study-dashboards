@@ -1,0 +1,977 @@
+[
+ {
+  "sub": "m3-adj-degree",
+  "level": "Remember",
+  "q": "Which degree word must be followed by a negative form?",
+  "options": [
+   "とても",
+   "あまり",
+   "ちょっと",
+   "すこし"
+  ],
+  "answer": "B",
+  "evidence": "あまり (not very) and ぜんぜん (not at all) must be followed by a negative form."
+ },
+ {
+  "sub": "m3-adj-degree",
+  "level": "Understand",
+  "q": "Why is the negative form the signal you listen for when you hear あまり or ぜんぜん?",
+  "options": [
+   "Degree words always come after the adjective",
+   "とても always forces a negative ending",
+   "Negative forms are always spoken louder",
+   "The answer comes only at the end of the sentence"
+  ],
+  "answer": "D",
+  "evidence": "The answer comes only at the end of the sentence, so the negative is the signal you listen for."
+ },
+ {
+  "sub": "m3-adj-degree",
+  "level": "Apply",
+  "q": "Which sentence says \"The curry is not spicy at all\"?",
+  "options": [
+   "ぜんぜん からくないです。",
+   "ぜんぜん からいです。",
+   "あまり からいです。",
+   "ちょっと からいです。"
+  ],
+  "answer": "A",
+  "evidence": "ぜんぜん からくないです。"
+ },
+ {
+  "sub": "m3-adj-degree",
+  "level": "Analyze",
+  "q": "A learner writes あまり おいしいです to mean \"not very delicious\". What is wrong with it?",
+  "options": [
+   "あまり cannot be used with おいしい at all",
+   "It should use とても instead of あまり",
+   "あまり needs a negative ending: あまり おいしくないです",
+   "The adjective must be in the past form"
+  ],
+  "answer": "C",
+  "evidence": "The negative is required: あまり おいしくないです."
+ },
+ {
+  "sub": "m3-adj-degree",
+  "level": "Evaluate",
+  "q": "A friend says ちょっと… about a dish you cooked. Which judgment of what they mean is best supported?",
+  "options": [
+   "It simply means the dish is a little spicy",
+   "It is strong praise, like とても",
+   "It is an incomplete sentence because it lacks a negative",
+   "It is probably a gentle complaint or refusal, understood even without a clear negative"
+  ],
+  "answer": "D",
+  "evidence": "It is also a gentle way to refuse or complain"
+ },
+ {
+  "sub": "m3-adj-i",
+  "level": "Remember",
+  "q": "Which form is the correct polite past of おいしい?",
+  "options": [
+   "おいしいでした",
+   "おいしくないです",
+   "おいしくなかったです",
+   "おいしかったです"
+  ],
+  "answer": "D",
+  "evidence": "おいしかったです is right; おいしいでした is wrong."
+ },
+ {
+  "sub": "m3-adj-i",
+  "level": "Understand",
+  "q": "What does です do after an い-adjective such as おいしかったです?",
+  "options": [
+   "It only adds politeness and does not change tense",
+   "It marks the past tense",
+   "It marks the negative",
+   "It turns the adjective into a noun"
+  ],
+  "answer": "A",
+  "evidence": "です only adds politeness and does not change tense."
+ },
+ {
+  "sub": "m3-adj-i",
+  "level": "Apply",
+  "q": "Which is the polite past negative of やすい (cheap)?",
+  "options": [
+   "やすいくなかったです",
+   "やすくないでした",
+   "やすくなかったです",
+   "やすいじゃ ありませんでした"
+  ],
+  "answer": "C",
+  "evidence": "やすくなかったです"
+ },
+ {
+  "sub": "m3-adj-i",
+  "level": "Analyze",
+  "q": "Why is the negative of いいです written よくないです rather than いくないです?",
+  "options": [
+   "いい is a な-adjective and takes じゃ ありません",
+   "The first い is always dropped from the stem",
+   "いくないです is correct and よくないです is only casual",
+   "いい is the one exception and uses the older form よい for its stem"
+  ],
+  "answer": "D",
+  "evidence": "it uses the older form よい for its stem"
+ },
+ {
+  "sub": "m3-adj-i",
+  "level": "Create",
+  "q": "You want to write \"Yesterday was not good\" in polite Japanese. Which is correct?",
+  "options": [
+   "きのうは いくなかったです。",
+   "きのうは よくなかったです。",
+   "きのうは いいじゃ ありませんでした。",
+   "きのうは よかったでした。"
+  ],
+  "answer": "B",
+  "evidence": "よくなかったです"
+ },
+ {
+  "sub": "m3-adj-na",
+  "level": "Remember",
+  "q": "What follows a な-adjective in the polite negative?",
+  "options": [
+   "じゃ ありません",
+   "くないです",
+   "かったです",
+   "なです"
+  ],
+  "answer": "A",
+  "evidence": "じゃ ありません in the negative"
+ },
+ {
+  "sub": "m3-adj-na",
+  "level": "Understand",
+  "q": "How is the negative of きれい (pretty; clean) formed, and why?",
+  "options": [
+   "きれくないです, because it ends in い",
+   "きれいくないです, because the word never changes",
+   "きれいじゃ ありません, because it is a な-adjective despite ending in い",
+   "きれいなじゃ ありません, because な goes before the ending"
+  ],
+  "answer": "C",
+  "evidence": "きれいじゃ ありません"
+ },
+ {
+  "sub": "m3-adj-na",
+  "level": "Apply",
+  "q": "Which sentence means \"The restaurant was not quiet\"?",
+  "options": [
+   "レストランは しずかくなかったです。",
+   "レストランは しずかでした。",
+   "レストランは しずか じゃ ありません です。",
+   "レストランは しずか じゃ ありませんでした。"
+  ],
+  "answer": "D",
+  "evidence": "レストランは しずか じゃ ありませんでした。"
+ },
+ {
+  "sub": "m3-adj-na",
+  "level": "Analyze",
+  "q": "In ラーメンが すきです, why is the liked thing marked with が?",
+  "options": [
+   "すき is a verb meaning to like",
+   "すき is a な-adjective, not a verb",
+   "が always marks the topic of a sentence",
+   "すき is an い-adjective that ends in き"
+  ],
+  "answer": "B",
+  "evidence": "which is why the liked thing takes が"
+ },
+ {
+  "sub": "m3-adj-na",
+  "level": "Evaluate",
+  "q": "Which claim about な is correct?",
+  "options": [
+   "な goes before です, so しずかなです is right",
+   "な is never used with な-adjectives",
+   "な must be added in every tense including before です",
+   "な appears only before a noun, so しずかです is right and しずかなです is wrong"
+  ],
+  "answer": "D",
+  "evidence": "The な appears only before a noun."
+ },
+ {
+  "sub": "m3-adj-pairs",
+  "level": "Remember",
+  "q": "What is the opposite of おもい (heavy)?",
+  "options": [
+   "ながい",
+   "ひろい",
+   "かるい",
+   "くらい"
+  ],
+  "answer": "C",
+  "evidence": "おもい | omoi | heavy | かるい"
+ },
+ {
+  "sub": "m3-adj-pairs",
+  "level": "Understand",
+  "q": "Why might a speaker say おいしくないです instead of まずい?",
+  "options": [
+   "まずい is not a real word",
+   "おいしくないです is the true opposite of おいしい",
+   "まずい can only describe weather",
+   "It is the softer and more polite way to say it was not good"
+  ],
+  "answer": "D",
+  "evidence": "おいしくないです is the softer and more polite way to say it was not good."
+ },
+ {
+  "sub": "m3-adj-pairs",
+  "level": "Apply",
+  "q": "Which means \"It is cheap and delicious\"?",
+  "options": [
+   "やすかった おいしいです。",
+   "やすくて おいしいです。",
+   "やすくない おいしいです。",
+   "やすいで おいしいです。"
+  ],
+  "answer": "B",
+  "evidence": "やすい → やすくて, then おいしい."
+ },
+ {
+  "sub": "m3-adj-pairs",
+  "level": "Analyze",
+  "q": "How do you tell that たかい in たかい ビル means \"tall\" and not \"expensive\"?",
+  "options": [
+   "たかい always means expensive",
+   "The い changes to く before a building",
+   "たかい is a な-adjective before this noun",
+   "Context, here the noun ビル, tells you"
+  ],
+  "answer": "D",
+  "evidence": "Context tells you: たかい ビル (tall building) vs たかい ランチ (expensive lunch)."
+ },
+ {
+  "sub": "m3-adj-pairs",
+  "level": "Create",
+  "q": "Describe a restaurant that is quiet, cheap and has delicious food. Which is correct?",
+  "options": [
+   "しずかな レストランです。やすくて おいしいです。",
+   "しずか レストランです。やすくて おいしいです。",
+   "しずかな レストランです。やすいで おいしいです。",
+   "しずかい レストランです。やすくて おいしいです。"
+  ],
+  "answer": "A",
+  "evidence": "しずかな レストランです。やすくて おいしいです。"
+ },
+ {
+  "sub": "m3-color-words",
+  "level": "Remember",
+  "q": "Which of these colour words also has an い-adjective form?",
+  "options": [
+   "みどり",
+   "ピンク",
+   "むらさき",
+   "ちゃいろ"
+  ],
+  "answer": "D",
+  "evidence": "Six of them (あか, あお, きいろ, しろ, くろ, ちゃいろ) also have an い-adjective form"
+ },
+ {
+  "sub": "m3-color-words",
+  "level": "Understand",
+  "q": "Why might a Japanese speaker call a green traffic light あお?",
+  "options": [
+   "みどり is only used for loanwords",
+   "あお covers blue and some green",
+   "Traffic lights are always blue",
+   "あお and みどり mean exactly the same thing"
+  ],
+  "answer": "B",
+  "evidence": "Japanese あお covers blue and some green"
+ },
+ {
+  "sub": "m3-color-words",
+  "level": "Apply",
+  "q": "How do you say \"a green pepper\" with the colour before the noun?",
+  "options": [
+   "みどりい ピーマン",
+   "みどりな ピーマン",
+   "みどりいの ピーマン",
+   "みどりの ピーマン"
+  ],
+  "answer": "D",
+  "evidence": "have no い-form and must take の before a noun"
+ },
+ {
+  "sub": "m3-color-words",
+  "level": "Analyze",
+  "q": "Why do we say あかい りんご but ピンクの はな?",
+  "options": [
+   "あか has an い-form while the loanword ピンク does not",
+   "ピンク is a verb and あか is a noun",
+   "あか is a loanword and ピンク is native",
+   "Both colours have an い-form, but ピンク is rare"
+  ],
+  "answer": "A",
+  "evidence": "native basic colours (and ちゃいろ) have い-forms; loanwords and みどり, むらさき do not."
+ },
+ {
+  "sub": "m3-color-words",
+  "level": "Evaluate",
+  "q": "Which statement about ちゃいろ is correct?",
+  "options": [
+   "It is only a noun and has no い-form",
+   "It has only an い-form and never takes の",
+   "It has both an い-form and a の-form, and the の-form is more common for brown",
+   "It has no い-form because it is a loanword"
+  ],
+  "answer": "C",
+  "evidence": "It has an い-form (ちゃいろい) and a の-form (ちゃいろの), though the form with の is more common for brown."
+ },
+ {
+  "sub": "m3-color-use",
+  "level": "Remember",
+  "q": "Which question asks for the kind of colour something is?",
+  "options": [
+   "なにいろですか。",
+   "どんな いろですか。",
+   "いくらですか。",
+   "なんめいさま ですか。"
+  ],
+  "answer": "B",
+  "evidence": "To ask for the kind, use どんな いろ."
+ },
+ {
+  "sub": "m3-color-use",
+  "level": "Understand",
+  "q": "What does the の do in あおいのを ください?",
+  "options": [
+   "It links a colour to the noun that follows",
+   "It marks the sentence as a question",
+   "It makes the colour past tense",
+   "It turns the い-colour into a pronoun, \"the blue one\""
+  ],
+  "answer": "D",
+  "evidence": "turns it into a pronoun"
+ },
+ {
+  "sub": "m3-color-use",
+  "level": "Apply",
+  "q": "Which describes a red tomato, green broccoli and a white egg correctly?",
+  "options": [
+   "あかい トマトと みどりの ブロッコリーと しろい たまごです。",
+   "あかい トマトと みどり ブロッコリーと しろい たまごです。",
+   "あかい トマトと みどりい ブロッコリーと しろい たまごです。",
+   "あかいの トマトと みどりの ブロッコリーと しろいの たまごです。"
+  ],
+  "answer": "A",
+  "evidence": "あかい トマトと みどりの ブロッコリーと しろい たまごです。"
+ },
+ {
+  "sub": "m3-color-use",
+  "level": "Analyze",
+  "q": "Which answer best fits the question どんな いろですか?",
+  "options": [
+   "A colour picked from a list, such as red or blue",
+   "A price ending in えん",
+   "A quality of the colour, such as bright or dark, usually an adjective",
+   "A number of people"
+  ],
+  "answer": "C",
+  "evidence": "どんな いろ asks about the kind or quality (bright? dark?)"
+ },
+ {
+  "sub": "m3-color-use",
+  "level": "Create",
+  "q": "You want to ask what colour a banana is and give the answer. Which pair is correct?",
+  "options": [
+   "バナナは いくらですか。きいろです。",
+   "バナナは なにいろですか。みどりです。",
+   "バナナは なにいろですか。ひとつです。",
+   "バナナは なにいろですか。きいろです。"
+  ],
+  "answer": "D",
+  "evidence": "バナナは なにいろですか。"
+ },
+ {
+  "sub": "m3-food-dishes",
+  "level": "Remember",
+  "q": "What is the general word for noodles?",
+  "options": [
+   "そば",
+   "うどん",
+   "ラーメン",
+   "めん"
+  ],
+  "answer": "D",
+  "evidence": "The general word for noodles is めん."
+ },
+ {
+  "sub": "m3-food-dishes",
+  "level": "Understand",
+  "q": "Why can you work out what ぎゅうどん and やきそば are from their names?",
+  "options": [
+   "Most dish names tell you what they are made of",
+   "Dish names are always random loanwords",
+   "Every dish name ends in the animal",
+   "Menus never name ingredients"
+  ],
+  "answer": "A",
+  "evidence": "the first two names tell you what they are made of, which is how most dish names work."
+ },
+ {
+  "sub": "m3-food-dishes",
+  "level": "Apply",
+  "q": "A menu lists ぎゅうどん. What will you get?",
+  "options": [
+   "A pork bowl",
+   "Thick wheat noodles",
+   "A beef bowl",
+   "Fried noodles"
+  ],
+  "answer": "C",
+  "evidence": "ぎゅうどん = ぎゅう (beef) + どん (rice bowl): a beef bowl."
+ },
+ {
+  "sub": "m3-food-dishes",
+  "level": "Analyze",
+  "q": "A customer does not want ラーメン and asks for thick wheat noodles instead. Which should they order?",
+  "options": [
+   "そば",
+   "やきそば",
+   "ごはん",
+   "うどん"
+  ],
+  "answer": "D",
+  "evidence": "ラーメン (Chinese-style wheat, in broth), うどん (thick wheat), そば (thin buckwheat)"
+ },
+ {
+  "sub": "m3-food-dishes",
+  "level": "Evaluate",
+  "q": "Someone says ラーメン, うどん and そば are interchangeable noodles. How should you judge that?",
+  "options": [
+   "Correct, because all three are thin buckwheat",
+   "Wrong, they are different noodles",
+   "Correct, because all three are served in broth",
+   "Wrong, because only ラーメン is a noodle"
+  ],
+  "answer": "B",
+  "evidence": "They are different noodles"
+ },
+ {
+  "sub": "m3-food-drinks",
+  "level": "Remember",
+  "q": "Which word means black tea?",
+  "options": [
+   "こうちゃ",
+   "おちゃ",
+   "おゆ",
+   "ミルク"
+  ],
+  "answer": "A",
+  "evidence": "こうちゃkōchablack tea"
+ },
+ {
+  "sub": "m3-food-drinks",
+  "level": "Understand",
+  "q": "Why are ミルク and ぎゅうにゅう not interchangeable?",
+  "options": [
+   "ミルク is milk as a drink and ぎゅうにゅう is for coffee",
+   "ぎゅうにゅう means black tea",
+   "ぎゅうにゅう is milk as a drink or food, while ミルク is milk added to coffee or tea",
+   "ミルク means hot water"
+  ],
+  "answer": "C",
+  "evidence": "ぎゅうにゅう is milk as a drink or food; ミルク is the milk you add to coffee or tea."
+ },
+ {
+  "sub": "m3-food-drinks",
+  "level": "Apply",
+  "q": "Staff ask ホットですか、アイスですか。 You want one iced coffee. Which is correct?",
+  "options": [
+   "ひとつ コーヒーを、アイスで おねがいします。",
+   "コーヒーを ひとつ、ホットで おねがいします。",
+   "コーヒーを おねがいします ひとつ、アイスで。",
+   "コーヒーを ひとつ、アイスで おねがいします。"
+  ],
+  "answer": "D",
+  "evidence": "コーヒーを ひとつ、アイスで おねがいします。"
+ },
+ {
+  "sub": "m3-food-drinks",
+  "level": "Analyze",
+  "q": "You want English-style tea. Why should you say こうちゃ rather than おちゃ?",
+  "options": [
+   "おちゃ is black tea",
+   "おちゃ is green tea or tea in general, while こうちゃ is black tea",
+   "こうちゃ is hot water",
+   "おちゃ and こうちゃ are the same tea"
+  ],
+  "answer": "B",
+  "evidence": "Say こうちゃ if you want English-style tea."
+ },
+ {
+  "sub": "m3-food-drinks",
+  "level": "Evaluate",
+  "q": "Which statement about おみず and おちゃ is best supported?",
+  "options": [
+   "They never take お and must be paid for",
+   "They are said with お only by staff",
+   "They are served free only for iced orders",
+   "They usually carry the polite お and are often served free in restaurants in Japan"
+  ],
+  "answer": "D",
+  "evidence": "おみず (water) and おちゃ (tea) carry the polite お and are usually said with it; in Japan restaurants often serve both free."
+ },
+ {
+  "sub": "m3-food-meals",
+  "level": "Remember",
+  "q": "Which word means lunch?",
+  "options": [
+   "あさごはん",
+   "ばんごはん",
+   "ひるごはん",
+   "おやつ"
+  ],
+  "answer": "C",
+  "evidence": "ひるごはんhirugohanlunch"
+ },
+ {
+  "sub": "m3-food-meals",
+  "level": "Understand",
+  "q": "Why do the three meals all use the word ごはん?",
+  "options": [
+   "Every meal in Japan must contain bread",
+   "ごはん means only dinner",
+   "The ご is an honorific added by staff",
+   "Rice has traditionally been the centre of every meal"
+  ],
+  "answer": "D",
+  "evidence": "because rice has traditionally been the centre of every meal."
+ },
+ {
+  "sub": "m3-food-meals",
+  "level": "Apply",
+  "q": "Which sentence says \"Breakfast is bread and eggs\"?",
+  "options": [
+   "ひるごはんは パンと たまごです。",
+   "あさごはんは パンと たまごです。",
+   "あさごはんは ごはんと さかなです。",
+   "あさごはんを パンと たまごです。"
+  ],
+  "answer": "B",
+  "evidence": "あさごはんは パンと たまごです。"
+ },
+ {
+  "sub": "m3-food-meals",
+  "level": "Analyze",
+  "q": "A learner says あさごはんを たべます must mean \"I eat rice\". What is the best correction?",
+  "options": [
+   "ごはん can only mean rice",
+   "あさごはん means rice for dinner",
+   "The ご is the same honorific as in ごかぞく",
+   "ごはん means both cooked rice and a meal, so here it just means breakfast"
+  ],
+  "answer": "D",
+  "evidence": "It means both cooked rice and a meal; the context decides."
+ },
+ {
+  "sub": "m3-food-meals",
+  "level": "Evaluate",
+  "q": "Which is the best word for lunch as a heading on a hotel menu or in writing?",
+  "options": [
+   "ちゅうしょく",
+   "ひるごはん",
+   "おべんとう",
+   "おやつ"
+  ],
+  "answer": "A",
+  "evidence": "ちゅうしょくchūshokulunch (formal)"
+ },
+ {
+  "sub": "m3-food-taste",
+  "level": "Remember",
+  "q": "Which adjective means lukewarm?",
+  "options": [
+   "あたたかい",
+   "つめたい",
+   "あつい",
+   "ぬるい"
+  ],
+  "answer": "D",
+  "evidence": "ぬるい | nurui | lukewarm"
+ },
+ {
+  "sub": "m3-food-taste",
+  "level": "Understand",
+  "q": "What does からい mean in からい みそしる?",
+  "options": [
+   "Bitter",
+   "Salty",
+   "Sour",
+   "Lukewarm"
+  ],
+  "answer": "B",
+  "evidence": "からい covers spicy-hot (カレー, とうがらし) and also salty (からい みそしる)."
+ },
+ {
+  "sub": "m3-food-taste",
+  "level": "Apply",
+  "q": "Which says \"The juice was not cold\"?",
+  "options": [
+   "ジュースは つめたいじゃ ありませんでした。",
+   "ジュースは つめたくないでした。",
+   "ジュースは つめたかったです。",
+   "ジュースは つめたく なかったです。"
+  ],
+  "answer": "D",
+  "evidence": "ジュースは つめたく なかったです。"
+ },
+ {
+  "sub": "m3-food-taste",
+  "level": "Analyze",
+  "q": "Why does あつい スープ mean hot soup while あつい ひ means a hot day?",
+  "options": [
+   "They are different words (熱い and 暑い) with the same sound",
+   "あつい changes its meaning when the noun is short",
+   "One is an い-adjective and the other is a な-adjective",
+   "あつい always means hot weather"
+  ],
+  "answer": "A",
+  "evidence": "あつい スープ is hot soup; あつい ひ is a hot day."
+ },
+ {
+  "sub": "m3-food-taste",
+  "level": "Create",
+  "q": "Review a meal: the ramen was delicious and a bit salty. Which is correct?",
+  "options": [
+   "おいしいて ちょっと しょっぱいです。",
+   "おいしくて ちょっと しょっぱいでした。",
+   "おいしくて ちょっと しょっぱかったです。",
+   "おいしくて ちょっと しょっぱくないです。"
+  ],
+  "answer": "C",
+  "evidence": "Join with くて: おいしくて ちょっと しょっぱかったです。"
+ },
+ {
+  "sub": "m3-food-verbs",
+  "level": "Remember",
+  "q": "Which particle marks the thing eaten or drunk?",
+  "options": [
+   "が",
+   "を",
+   "は",
+   "と"
+  ],
+  "answer": "B",
+  "evidence": "The thing eaten or drunk takes the particle を"
+ },
+ {
+  "sub": "m3-food-verbs",
+  "level": "Understand",
+  "q": "What time does the ます-form cover?",
+  "options": [
+   "Only the far future",
+   "An action happening right now",
+   "Only the past",
+   "The habitual present and the near future"
+  ],
+  "answer": "D",
+  "evidence": "The ます-form covers the habitual present and the near future."
+ },
+ {
+  "sub": "m3-food-verbs",
+  "level": "Apply",
+  "q": "Which says \"I didn't eat lunch\"?",
+  "options": [
+   "ひるごはんを たべませんでした。",
+   "ひるごはんを たべません。",
+   "ひるごはんが たべませんでした。",
+   "ひるごはんを たべました。"
+  ],
+  "answer": "A",
+  "evidence": "ひるごはんを たべませんでした。"
+ },
+ {
+  "sub": "m3-food-verbs",
+  "level": "Analyze",
+  "q": "Why is パンが たべます wrong?",
+  "options": [
+   "が can only be used with drinks",
+   "パン cannot be eaten",
+   "Eating verbs take を, while が is for すき and あります / います",
+   "たべます is only for the past"
+  ],
+  "answer": "C",
+  "evidence": "The verbs take を. が is for すき and for あります / います."
+ },
+ {
+  "sub": "m3-food-verbs",
+  "level": "Evaluate",
+  "q": "You skipped breakfast this morning. Which verdict on how to report it is best?",
+  "options": [
+   "Use たべません, because it is the only negative",
+   "Use たべました, because ます is the negative",
+   "Use いただきます before the verb",
+   "Use the past negative たべませんでした, since たべません is the present habit"
+  ],
+  "answer": "D",
+  "evidence": "Breakfast, negative: あさごはんを たべません (present habit). For this morning, past negative: たべませんでした."
+ },
+ {
+  "sub": "m3-order-dialogue",
+  "level": "Remember",
+  "q": "Which phrase is said before eating?",
+  "options": [
+   "ごちそうさまでした",
+   "すみません",
+   "おかいけいを おねがいします",
+   "いただきます"
+  ],
+  "answer": "D",
+  "evidence": "It is said before eating; ごちそうさまでした is the thanks after eating."
+ },
+ {
+  "sub": "m3-order-dialogue",
+  "level": "Understand",
+  "q": "What does すみません mean when you say it in the restaurant to get attention?",
+  "options": [
+   "It is the standard way to call staff over, not an apology",
+   "It means sorry for being late",
+   "It means thank you for the meal",
+   "It means the bill, please"
+  ],
+  "answer": "A",
+  "evidence": "すみません is also the standard way to call staff over. It is not an apology here."
+ },
+ {
+  "sub": "m3-order-dialogue",
+  "level": "Apply",
+  "q": "Your order is うどん (600 yen) and コーヒー (400 yen). How does staff say the total?",
+  "options": [
+   "いちせんえんです。",
+   "せんよんひゃくえんです。",
+   "せんえんです。",
+   "ろっぴゃくえんです。"
+  ],
+  "answer": "C",
+  "evidence": "Total: 1,000 yen → せんえん."
+ },
+ {
+  "sub": "m3-order-dialogue",
+  "level": "Analyze",
+  "q": "Which sequence matches the six steps of a restaurant visit?",
+  "options": [
+   "enter, order, be seated, eat, pay, ask for the bill",
+   "be seated, enter, order, ask for the bill, eat, pay",
+   "enter, be seated, eat, order, pay, ask for the bill",
+   "enter, be seated, order, eat, ask for the bill, pay"
+  ],
+  "answer": "D",
+  "evidence": "enter → be seated → order → eat → ask for the bill → pay"
+ },
+ {
+  "sub": "m3-order-dialogue",
+  "level": "Evaluate",
+  "q": "You are in a casual place and want to pay. Which advice is best supported?",
+  "options": [
+   "Always wait at the table and add a tip",
+   "Take the bill to the register by the door and pay there",
+   "Say いただきます to ask for the bill",
+   "Say すみません as an apology to the waiter"
+  ],
+  "answer": "B",
+  "evidence": "In many casual places you take the bill to the register by the door and pay there"
+ },
+ {
+  "sub": "m3-order-enter",
+  "level": "Remember",
+  "q": "Which word says \"one person\" when you enter?",
+  "options": [
+   "ひとり",
+   "いちにん",
+   "ふたり",
+   "ひとつ"
+  ],
+  "answer": "A",
+  "evidence": "The counter for one is ひとり, for two ふたり."
+ },
+ {
+  "sub": "m3-order-enter",
+  "level": "Understand",
+  "q": "Why do you not need to answer いらっしゃいませ?",
+  "options": [
+   "It is a question about the menu",
+   "It is an insult to be ignored",
+   "It is a greeting to all customers, so most people nod or say nothing",
+   "It must be answered only by staff"
+  ],
+  "answer": "C",
+  "evidence": "It is a greeting directed at all customers; most people nod or say nothing."
+ },
+ {
+  "sub": "m3-order-enter",
+  "level": "Apply",
+  "q": "You come in alone and staff ask なんめいさま ですか。 What do you say?",
+  "options": [
+   "いちにん です。",
+   "なんめいさま です。",
+   "いらっしゃいませ。",
+   "ひとり です。"
+  ],
+  "answer": "D",
+  "evidence": "ひとり です。 (one person; not いちにん)"
+ },
+ {
+  "sub": "m3-order-enter",
+  "level": "Analyze",
+  "q": "A customer answers さんめいです to the headcount question. What is the problem?",
+  "options": [
+   "めい is only used for one person",
+   "The polite めい is for staff to say, not you",
+   "さん cannot be used for three",
+   "めい is the casual counter"
+  ],
+  "answer": "B",
+  "evidence": "the polite めい is for staff to say, not you."
+ },
+ {
+  "sub": "m3-order-enter",
+  "level": "Create",
+  "q": "You enter alone and want the menu. Which sequence of your own lines is correct?",
+  "options": [
+   "メニューを おねがいします。ひとりです。すみません。",
+   "いちにんです。すみません。メニューを おねがいします。",
+   "ひとりです。いらっしゃいませ。メニューを どうぞ。",
+   "ひとりです。すみません。メニューを おねがいします。"
+  ],
+  "answer": "D",
+  "evidence": "You call them: すみません。メニューを おねがいします。"
+ },
+ {
+  "sub": "m3-order-place",
+  "level": "Remember",
+  "q": "Which phrase is a politer alternative to ください when ordering?",
+  "options": [
+   "いじょうです",
+   "かしこまりました",
+   "おねがいします",
+   "おまたせしました"
+  ],
+  "answer": "C",
+  "evidence": "おねがいします is a politer alternative"
+ },
+ {
+  "sub": "m3-order-place",
+  "level": "Understand",
+  "q": "Why is ください not rude even though it looks like a command?",
+  "options": [
+   "It is only used with friends",
+   "It is only said by staff",
+   "It is rude unless you drop the item",
+   "It is the standard polite request for things"
+  ],
+  "answer": "D",
+  "evidence": "It is the standard polite request for things."
+ },
+ {
+  "sub": "m3-order-place",
+  "level": "Apply",
+  "q": "Which orders two ramen?",
+  "options": [
+   "ふたつ ラーメンを おねがいします。",
+   "ラーメンを ふたつ おねがいします。",
+   "ラーメンを ふたにん おねがいします。",
+   "ラーメンが ふたつ おねがいします。"
+  ],
+  "answer": "B",
+  "evidence": "ラーメンを ふたつ おねがいします。"
+ },
+ {
+  "sub": "m3-order-place",
+  "level": "Analyze",
+  "q": "Why is ふたにん wrong when ordering two dishes?",
+  "options": [
+   "にん is only used for drinks",
+   "ふたにん is a rude form",
+   "Food must be counted with めい",
+   "にん is for people only, and food uses ひとつ, ふたつ"
+  ],
+  "answer": "D",
+  "evidence": "Food, drinks and objects use ひとつ, ふたつ; にん is for people only."
+ },
+ {
+  "sub": "m3-order-place",
+  "level": "Create",
+  "q": "You want one curry and two coffees. Which order is correct?",
+  "options": [
+   "カレーを ひとつ、コーヒーを ふたつ おねがいします。",
+   "カレーを コーヒーを ひとつ ふたつ おねがいします。",
+   "ひとつ カレーを、ふたつ コーヒーを おねがいします。",
+   "カレーと ひとつ、コーヒーと ふたつ おねがいします。"
+  ],
+  "answer": "A",
+  "evidence": "カレーを ひとつ、コーヒーを ふたつ おねがいします。"
+ },
+ {
+  "sub": "m3-order-price",
+  "level": "Remember",
+  "q": "Which question asks how much it is altogether?",
+  "options": [
+   "おすすめは なんですか。",
+   "ぜんぶで なんめいさま ですか。",
+   "カードは つかえますか。",
+   "ぜんぶで いくらですか。"
+  ],
+  "answer": "D",
+  "evidence": "ぜんぶで いくらですか。"
+ },
+ {
+  "sub": "m3-order-price",
+  "level": "Understand",
+  "q": "How is 1,000 yen read, compared with 10,000 yen?",
+  "options": [
+   "いちせんえん, while 10,000 is まんえん",
+   "せんえん, while 10,000 is いちまんえん",
+   "いちせんえん, while 10,000 is いちまんえん",
+   "せんえん, while 10,000 is まんえん"
+  ],
+  "answer": "B",
+  "evidence": "One thousand is just せん, not いちせん: せんえん. But 10,000 is いちまんえん, with いち."
+ },
+ {
+  "sub": "m3-order-price",
+  "level": "Apply",
+  "q": "One ramen (800 yen) and one curry (900 yen) are ordered. How is the total said?",
+  "options": [
+   "ぜんぶで いちせんななひゃくえんです。",
+   "ぜんぶで せんしちひゃくえんです。",
+   "ぜんぶで せんはっぴゃくえんです。",
+   "ぜんぶで せんななひゃくえんです。"
+  ],
+  "answer": "D",
+  "evidence": "ぜんぶで せんななひゃくえんです。"
+ },
+ {
+  "sub": "m3-order-price",
+  "level": "Analyze",
+  "q": "Why is ひとつ えん not a price?",
+  "options": [
+   "Prices use plain numbers plus えん, while ひとつ is for counting items",
+   "ひとつ is only used for people",
+   "えん must follow a verb",
+   "Prices use the same counters as items"
+  ],
+  "answer": "A",
+  "evidence": "Prices use the plain numbers + えん (にひゃくえん). Items use ひとつ, ふたつ."
+ },
+ {
+  "sub": "m3-order-price",
+  "level": "Evaluate",
+  "q": "A learner says 4 yen is よんえん and 400 yen is よんひゃく. Which verdict is correct?",
+  "options": [
+   "Both are correct",
+   "Both are wrong",
+   "4 yen is よえん, but 400 is よんひゃく and regular",
+   "4 yen is よんえん, but 400 is よひゃく"
+  ],
+  "answer": "C",
+  "evidence": "It is よえん, with the same special 4 as よじ"
+ }
+]

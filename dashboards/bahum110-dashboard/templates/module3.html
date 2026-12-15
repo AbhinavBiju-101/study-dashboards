@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% from "_m.html" import flow %}
+{% block body %}<header><div><h1>Module 3: Discrimination and Sustainability</h1>9 hours</div></header><main>{% set p=m.topics %}
+<p>Why is this in a sustainability course? A society that excludes people wastes talent, breeds conflict and leaves some unable to cope with shocks. The SDGs promise to leave no one behind.</p>
+<details class="box" open><summary><b>Contents</b></summary>{% for t in p %}<div><a href="#{{t.id}}">{{t.title}}</a>{% for u in t.subtopics %}<br>&nbsp;&nbsp;<a href="#{{u.id}}">{{u.title}}</a>{% endfor %}</div>{% endfor %}</details>
+
+<h2 id="m3-1">1. Human rights</h2>
+<h3 id="m3-1-1">1.1 Foundations <small class="tag">extra</small></h3>
+<div class="box"><b>Definition.</b> Rights every person holds by being human: universal, inalienable, indivisible and interdependent. The Universal Declaration (1948) was followed by two 1966 covenants: civil and political; economic, social and cultural.</div>
+<p>States must <b>respect</b> (not violate), <b>protect</b> (stop others violating) and <b>fulfil</b> (make rights real). In India see Articles 14 (equality), 15 (non-discrimination), 17 (untouchability abolished), 19 (freedoms), 21 (life and liberty), 21A (education), 23 (no trafficking or forced labour) and 24 (no child labour in factories, mines or hazardous work).</p>
+<div class="box ex"><b>Worked example: water.</b> Respect: do not cut supply arbitrarily. Protect: stop a firm polluting wells. Fulfil: extend safe supply to unserved homes.</div>
+<h3 id="m3-1-2">1.2 Migrants and refugees</h3>
+<div class="scroll"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Migrant</td><td>A person who moves residence, for work, study, family and more (no single legal definition)</td></tr><tr><td>Refugee</td><td>Outside their country with a well-founded fear of persecution for race, religion, nationality, social group or political opinion (1951 Convention); regional instruments are broader</td></tr><tr><td>Asylum seeker</td><td>Has asked for protection; decision pending</td></tr><tr><td>Internally displaced</td><td>Forced to move but still within the country</td></tr></table></div>
+<p><b>Non-refoulement:</b> no one should be returned to a place of serious threat. India is not a party to the 1951 Convention or its 1967 Protocol, and handles cases through general law on foreigners (the Immigration and Foreigners Act, 2025) and executive decisions.</p>
+{{ flow(["Push: conflict, drought, no work","Barriers: cost, borders, documents","Pull: safety, wages, family","Arrival: access to work, school, health"],"Push and pull model") }}
+<div class="box ex"><b>Worked example (UNHCR, end-2025).</b> 68.7 million of 117.8 million forcibly displaced people were internally displaced: 68.7 ÷ 117.8 ≈ 58%. Most never crossed a border.</div>
+<p><b>Internal migrants</b> in India may lose access to rations, voting or schooling when they move. Portability, such as One Nation One Ration Card, reduces this gap.</p>
+<div class="box mis"><b>Misconception.</b> “Climate migrants are legally refugees.” Environmental causes alone generally do not meet the 1951 definition.</div>
+<h3 id="m3-1-3">1.3 Human trafficking</h3>
+<div class="box"><b>Definition (UN Palermo Protocol, 2000).</b> Three parts: an <b>act</b> (such as recruiting or transporting), a <b>means</b> (such as force, fraud or abuse of vulnerability) and a <b>purpose</b> of exploitation. For a child, act and purpose are enough.</div>
+<svg viewBox="0 0 360 100" role="img" aria-label="Act plus means plus purpose">{% for a in ["Act","Means","Purpose"] %}<rect x="{{10+loop.index0*125}}" y="25" width="90" height="50" rx="8" fill="#f3dcc4" stroke="#26231e"/><text x="{{55+loop.index0*125}}" y="55" text-anchor="middle">{{a}}</text>{% endfor %}<text x="117" y="56" text-anchor="middle">+</text><text x="242" y="56" text-anchor="middle">+</text></svg>
+<p>Indian law: Article 23, the Bharatiya Nyaya Sanhita, the Immoral Traffic (Prevention) Act and bonded labour law. Response follows the <b>4 Ps</b>: prevention, protection, prosecution, partnership.</p>
+<div class="box ex"><b>Worked example.</b> A worker is recruited with a false wage promise, then held by debt and confiscated documents. Act: recruitment. Means: deception and coercion. Purpose: forced labour. Report to police on 112; protect the person and do not blame them.</div>
+<div class="box mis"><b>Misconception.</b> “Trafficking means crossing a border” or “is only sex work.” It can happen within one district and includes forced labour.</div>
+
+<h2 id="m3-2">2. Children's rights</h2>
+<h3 id="m3-2-1">2.1 Rights, prevention and protection</h3>
+<p>The UN Convention on the Rights of the Child (1989; India joined in 1992) defines a child as under 18. Its guiding principles: non-discrimination, best interests, life and development, and being heard.</p>
+<svg viewBox="0 0 360 110" role="img" aria-label="Four groups of child rights">{% for a in ["Survival","Development","Protection","Participation"] %}<rect x="{{(loop.index0%2)*180+10}}" y="{{(loop.index0//2)*50+5}}" width="160" height="40" rx="6" fill="#d3e5f2" stroke="#26231e"/><text x="{{(loop.index0%2)*180+90}}" y="{{(loop.index0//2)*50+30}}" text-anchor="middle">{{a}}</text>{% endfor %}</svg>
+<div class="scroll"><table><tr><th>Law</th><th>Protects against or provides</th></tr><tr><td>RTE Act 2009</td><td>Free, compulsory schooling, ages 6–14</td></tr><tr><td>POCSO Act 2012</td><td>Sexual offences against children</td></tr><tr><td>Juvenile Justice Act 2015</td><td>Care, protection and rehabilitation</td></tr><tr><td>Child Labour law (amended 2016)</td><td>Bans employment under 14, with limited family and artist exceptions; bars hazardous work for 14–18</td></tr><tr><td>Child Marriage Act 2006</td><td>Marriage below 18 (women) or 21 (men)</td></tr></table></div>
+{{ flow(["Prevent: schooling, family support, awareness","Identify: trusted adults notice warning signs","Report: Childline 1098 or police","Protect: safety, care, legal aid","Rehabilitate and follow up"],"Child protection chain") }}
+<div class="box ex"><b>Worked example.</b> A 12-year-old stops attending and is seen working at a stall. A teacher informs Childline; the response should address safety, re-enrolment and the family’s income problem, or the child may return to work.</div>
+<p>ILO and UNICEF estimated 138 million children in child labour worldwide in 2024.</p>
+
+<h2 id="m3-3">3. Gender and discrimination</h2>
+<h3 id="m3-3-1">3.1 Gender equality and inequality</h3>
+<div class="box"><b>Definitions.</b> <i>Sex</i>: biological characteristics. <i>Gender</i>: social roles and expectations. <i>Equality</i>: same rights and opportunities. <i>Equity</i>: fair support according to different starting points.</div>
+<p><b>Patriarchy</b> is a system that gives men more power. It works through inheritance, unpaid care work, safety and who makes decisions. SDG 5 targets these.</p>
+<div class="box ex"><b>Worked example.</b> Male wage ₹500, female ₹400 for comparable work: gap = (500 − 400) ÷ 500 = 20%. Gender parity index: if 45% of eligible women and 50% of eligible men enrol, GPI = 45 ÷ 50 = 0.90; 1.0 means parity.</div>
+<p>Indian safeguards include the Domestic Violence Act (2005), the workplace sexual harassment law (2013), equal pay under the Code on Wages and one-third reservation in Panchayats.</p>
+<p><b>Legislatures:</b> the 106th Amendment (2023) provided one-third reservation in the Lok Sabha and Assemblies. In December 2026 the 107th Amendment removed the wait for a new census; seats still depend on delimitation. Opposition parties objected to linking the two.</p>
+<div class="box mis"><b>Misconception.</b> “Gender equality concerns only women.” Rigid roles also restrict men and gender-diverse people.</div>
+<h3 id="m3-3-2">3.2 Forms of discrimination and suppression</h3>
+<div class="scroll"><table><tr><th>Form</th><th>Meaning</th><th>Example</th></tr><tr><td>Direct</td><td>Treated worse for who you are</td><td>Refusing a tenant for caste</td></tr><tr><td>Indirect</td><td>A neutral rule burdens one group</td><td>Online-only forms with no accessible option</td></tr><tr><td>Systemic</td><td>Built into institutions over time</td><td>Unequal land ownership</td></tr><tr><td>Harassment</td><td>Hostile, degrading conduct</td><td>Slurs at work</td></tr></table></div>
+<p>Grounds include caste, gender, religion, race or region, disability, age and sexuality. <b>Suppression</b> goes further by silencing: blocking voice, assembly or access. India’s laws include the SC and ST (Prevention of Atrocities) Act, 1989 and the Rights of Persons with Disabilities Act, 2016.</p>
+<p><b>Intersectionality</b> (Kimberlé Crenshaw): overlapping identities can create a distinct disadvantage.</p>
+<svg viewBox="0 0 360 160" role="img" aria-label="Overlap of gender, caste and disability"><g fill-opacity=".3" stroke="#26231e"><circle cx="140" cy="65" r="60" fill="#8a4b8f"/><circle cx="220" cy="65" r="60" fill="#a5652a"/><circle cx="180" cy="100" r="58" fill="#2b6c99"/></g><g text-anchor="middle"><text x="105" y="55">Gender</text><text x="255" y="55">Caste</text><text x="180" y="145">Disability</text></g></svg>
+<div class="box why"><b>Why it matters.</b> A policy for “women” and one for “disabled people” can both miss a disabled woman who cannot reach the service at all. Collect data by combined groups.</div>
+<h3 id="m3-3-3">3.3 LGBTQ+ and sustainable development</h3>
+<div class="box"><b>Terms.</b> Lesbian, gay, bisexual, transgender, queer and others (+). <i>Sexual orientation</i> concerns attraction; <i>gender identity</i> concerns one’s sense of gender. Intersex concerns sex characteristics.</div>
+<p>The SDGs do not name LGBTQ+ people, but “leave no one behind” supports their inclusion in health (3), education (4), work (8), reduced inequality (10) and justice (16).</p>
+{{ flow(["2014 NALSA: third gender and self-identification","2017 Puttaswamy: privacy is a fundamental right","2018 Navtej Johar: consenting adult same-sex acts decriminalised","2019: Transgender Persons Act","2023 Supriyo: no constitutional right to marry","2026: amendment narrows the definition"],"Indian legal timeline") }}
+<p><b>The 2026 amendment</b> removed the self-perceived identity provision, narrowed who counts as transgender and added medical board scrutiny. The government’s concern is misuse and targeting of benefits; critics say it conflicts with NALSA and dignity. A Supreme Court challenge is pending, so check for later developments.</p>
+<div class="box ex"><b>Worked example.</b> An inclusive campus: confidential complaints, anti-bullying rules, respectful records and accessible toilets. Check whether people actually use them safely.</div>
+
+<h2>Exam practice</h2>
+{% for q,a in [("Why does discrimination undermine sustainability?","Lost capability, conflict, unequal exposure to shocks; link SDGs 5, 10, 16."),("Distinguish migrants, refugees and IDPs.","Define each; protection differs; India’s position."),("Propose child protection measures.","Prevent, identify, report, protect, rehabilitate; name laws."),("Has legal change secured gender equality?","Laws and representation; enforcement, norms, unpaid work; qualified judgement.")] %}<details class="box"><summary>{{q}}</summary>Answer outline: {{a}}</details>{% endfor %}
+<h2>Self-test</h2>
+{% for q in ["State respect, protect, fulfil","Give the three parts of trafficking and the child rule","Name four groups of child rights","Separate equality and equity","Explain indirect discrimination and intersectionality","Trace the Indian LGBTQ+ legal timeline"] %}<label style="display:block"><input type="checkbox"> {{q}}</label>{% endfor %}
+<p><a href="{{url_for('module',n=2)}}">← Module 2</a> · <a href="{{url_for('index')}}">Dashboard</a></p></main>{% endblock %}

@@ -1,0 +1,61 @@
+<h2 id="m5-lsd">3. Latin Square Design</h2>
+<p><b>Naming reminder:</b> in this syllabus <b>LSD means Latin Square Design</b>. It has nothing to do with Fisher's least significant difference of Section 1.5, which these notes always write out in full.</p>
+
+<h3 id="m5-lsd-layout">3.1 Layout and model of the Latin square</h3>
+<p><b>Intuition.</b> A block design removes <i>one</i> source of variation. What if there are <b>two</b>? A field may slope north-south (fertility changes along rows) and be shaded east-west (changes along columns). We want every treatment to appear once in every row <i>and</i> once in every column, so that neither the row effect nor the column effect favours any treatment. An arrangement of \(t\) letters in a \(t\times t\) grid where each letter appears exactly once in each row and each column is a <b>Latin square</b>.</p>
+<figure id="fig-latin">{% include 'm5/fig/latin_layout.svg' %}
+<figcaption><b>Figure 3.1.</b> A 4 \(\times\) 4 Latin square for treatments A, B, C, D with (made-up) responses written under each letter. Reading along any row or any column, each letter appears once.</figcaption></figure>
+<div class="box def"><b class="t">Definition: the Latin square model</b>
+<p>With \(t\) treatments, \(t\) rows and \(t\) columns (so \(t^2\) units in total):
+\[y_{ijk}=\mu+\rho_i+\gamma_j+\tau_k+\varepsilon_{ijk},\]
+where \(\rho_i\) is the row effect, \(\gamma_j\) the column effect, \(\tau_k\) the treatment effect and \(\varepsilon_{ijk}\sim N(0,\sigma^2)\). Here \(i,j\) give the cell and the letter \(k\) is determined by the layout, \(k=k(i,j)\), so only \(t^2\) of the \(t^3\) possible \((i,j,k)\) triples are observed. The model is <b>additive</b>: the design assumes no interaction among rows, columns and treatments.</p>
+<p>The hypothesis of interest is \(H_0:\tau_1=\dots=\tau_t=0\). To randomise: start with any Latin square of the right size, then randomly permute its rows, its columns and the assignment of letters to treatments. (For \(t=4\) there are 576 different Latin squares, a count checked by brute-force enumeration, so there is plenty to choose from.)</p></div>
+<div class="box why"><b class="t">Why this is a good trade</b>
+<p>A full factorial of three factors with 4 levels each would need \(4^3=64\) runs. The Latin square uses a <b>fraction</b> of 16 (one in four) and still estimates the three main effects, because each pair of factors is balanced: every row-column, row-letter and column-letter combination appears the right number of times. The price is the assumption of no interaction, and the fact that the three factors must have the same number of levels \(t\).</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "Any grid with no repeated letter in rows is a Latin square." Both rows <i>and</i> columns must contain each letter once.<br>
+&bull; "The Latin square tests row-by-column interactions." It cannot; it assumes there are none. If you suspect interaction, use another design.<br>
+&bull; "You can use a Latin square with 4 treatments and 3 rows." No: rows, columns and treatments all have the same number \(t\) of levels.</p></div>
+
+<h3 id="m5-lsd-lan">3.2 ANOVA for the Latin square and choosing among designs</h3>
+<div class="box def"><b class="t">Partition and tests</b>
+<p>\[\text{SST}=\text{SSRow}+\text{SSCol}+\text{SSTr}+\text{SSE},\]
+with degrees of freedom \(t-1,\;t-1,\;t-1,\;(t-1)(t-2)\) and total \(t^2-1\). Each sum of squares has the familiar form \(t\sum(\text{mean}-\text{grand mean})^2\), and
+\[F_{\text{treat}}=\frac{\text{MSTr}}{\text{MSE}}\sim F_{t-1,\,(t-1)(t-2)}.\]
+Row and column \(F\)-ratios are computed the same way, and show whether the two blocking factors earned their keep.</p></div>
+<div class="box why"><b class="t">Where the degrees of freedom go</b>
+<p>There are \(t^2-1\) total df. Three effects use \(3(t-1)\), leaving \((t^2-1)-3(t-1)=(t-1)(t+1-3)=(t-1)(t-2)\) for error. For \(t=3\) that is only 2 error df, so small squares are weak: tests have little power. For \(t=4\) it is 6, which is acceptable for a large effect but still modest (Figure 3.2).</p></div>
+<div class="box ex"><b class="t">Worked example: the 4 \(\times\) 4 Latin square</b>
+<p>Using the data of Figure 3.1 (made-up). Means: rows 26.25, 31.00, 34.50, 38.75; columns 31.00, 32.00, 36.00, 31.50; treatments A 28.25, B 31.25, C 33.50, D 37.50; grand mean 32.625.</p>
+<div class="scroll"><table class="t"><tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th><th>p</th></tr>
+<tr><td>Treatments</td><td>182.25</td><td>3</td><td>60.75</td><td>48.60</td><td>0.00013</td></tr>
+<tr><td>Rows</td><td>337.25</td><td>3</td><td>112.42</td><td>89.93</td><td>0.00002</td></tr>
+<tr><td>Columns</td><td>62.75</td><td>3</td><td>20.92</td><td>16.73</td><td>0.0026</td></tr>
+<tr><td>Error</td><td>7.50</td><td>6</td><td>1.25</td><td></td><td></td></tr>
+<tr><td>Total</td><td>589.75</td><td>15</td><td></td><td></td><td></td></tr></table></div>
+<p>\(F_{0.05;3,6}=4.757\), and \(48.6\) is far beyond it: <b>the treatments differ</b>, and both blocking factors were worth including. With 6 error df, the 5% Fisher least significant difference is \(t_{0.025,6}\sqrt{2(1.25)/4}=2.447\times0.791=1.93\), and all six pairwise differences (largest D-A = 9.25, smallest B-C = 2.25) exceed it.</p>
+<p><b>Independent checks:</b> (1) a dummy-variable regression with row, column and treatment terms (10 parameters) has residual sum of squares 7.50; (2) a simulation of 20,000 Latin squares under \(H_0\), with real row and column effects, rejected in 5.15% of runs.</p></div>
+<figure id="fig-designdf">{% include 'm5/fig/design_df.svg' %}
+<figcaption><b>Figure 3.2.</b> With 16 runs and 4 treatments, each extra blocking factor moves degrees of freedom out of error.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: what if we had ignored one or both blocking factors?</b>
+<div class="scroll"><table class="t"><tr><th>Analysis of the same 16 numbers</th><th>Error df</th><th>MSE</th><th>\(F\) for treatments</th><th>p</th></tr>
+<tr><td>CRD (ignore rows and columns)</td><td>12</td><td>33.96</td><td>1.79</td><td>0.203</td></tr>
+<tr><td>RBD with columns as blocks</td><td>9</td><td>38.31</td><td>1.59</td><td></td></tr>
+<tr><td>RBD with rows as blocks</td><td>9</td><td>7.81</td><td>7.78</td><td>0.0072</td></tr>
+<tr><td>Latin square (both)</td><td>6</td><td>1.25</td><td>48.60</td><td>0.00013</td></tr></table></div>
+<p>Rows were the important blocking factor (blocking on rows alone already rescues significance); adding columns shrinks the error further. The ignored-blocking CRD would have <b>missed the treatment effect entirely</b> (p = 0.20). The efficiency of the Latin square relative to an RBD with rows as blocks is \(\text{MSE}_{\text{RBD}}/\text{MSE}_{\text{LS}}=7.81/1.25=6.24\), exactly equal to \(\big[\text{MSCol}+(t-2)\text{MSE}\big]/\big[(t-1)\text{MSE}\big]=(20.92+2\times1.25)/(3\times1.25)=6.24\) (checked in code: the two agree to 9 decimals, because with these data the identity is algebraic). Whether adding the second blocking factor is worth it always depends on whether it explains variation: the columns here explain much less than rows (compare 20.9 with 112.4).</p></div>
+<div class="box def"><b class="t">Choosing among CRD, RBD and Latin square</b>
+<div class="scroll"><table class="t"><tr><th></th><th>CRD</th><th>RBD</th><th>Latin square</th></tr>
+<tr><td>Use when</td><td>units are alike</td><td>one known source of variation</td><td>two known sources of variation</td></tr>
+<tr><td>Randomisation</td><td>over all units</td><td>within each block</td><td>permute rows, columns, letters</td></tr>
+<tr><td>Units for \(t\) treatments</td><td>\(tr\) (any \(r\))</td><td>\(tb\)</td><td>\(t^2\)</td></tr>
+<tr><td>Error df</td><td>\(t(r-1)\)</td><td>\((t-1)(b-1)\)</td><td>\((t-1)(t-2)\)</td></tr>
+<tr><td>Model</td><td>one-way</td><td>two-way, additive</td><td>three-way, additive, fractional</td></tr>
+<tr><td>Main limitation</td><td>noise from any known variation stays in error</td><td>assumes no treatment-by-block interaction</td><td>needs \(t\times t\) layout; no interaction; few error df for small \(t\)</td></tr></table></div></div>
+<figure id="fig-chooser">{% include 'm5/fig/chooser.svg' %}
+<figcaption><b>Figure 3.3.</b> A rule of thumb for the choice (the units are alike, or one or two sources of variation to remove). Real studies also weigh cost, number of units available and how many levels each factor has.</figcaption></figure>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "More blocking is always better." Every blocking factor costs error df and is only worth it if it explains variation (Figure 3.2, table above).<br>
+&bull; "Rows and columns are treatments." They are nuisance factors; the test of interest is the treatment \(F\).<br>
+&bull; "A Latin square lets me compare treatment-by-row effects." It does not; interactions are assumed to be zero.</p></div>
+<p class="fwd">That completes the syllabus topics of Module 5: one-way ANOVA with CRD, two-way ANOVA with RBD (and with interaction), and the Latin square design. The self-test checklist below lets you check yourself.</p>

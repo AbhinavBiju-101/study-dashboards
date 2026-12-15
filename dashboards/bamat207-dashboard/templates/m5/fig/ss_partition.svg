@@ -1,0 +1,23 @@
+<svg class="fig" viewBox="0 0 780 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Total sum of squares split into between and within, for the real data and for a shuffled version" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="ss_partition-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="ss_partition-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="780" height="280" fill="#fbf8f1"/>
+<text x="190.00" y="38.00" font-size="13" text-anchor="middle" fill="#1d2433" font-weight="bold">fertiliser data</text>
+<rect x="40.00" y="60.00" width="166.00" height="56.00" rx="0" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<rect x="206.00" y="60.00" width="134.00" height="56.00" rx="0" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="123.00" y="84.00" font-size="12.5" text-anchor="middle" fill="#1f6f8b" font-weight="bold">between</text>
+<text x="123.00" y="102.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal">89.2</text>
+<text x="273.00" y="84.00" font-size="12.5" text-anchor="middle" fill="#c2410c" font-weight="bold">within</text>
+<text x="273.00" y="102.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal">72.0</text>
+<text x="190.00" y="142.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal">total = 161.2   F = 6.61   p = 0.004</text>
+<text x="570.00" y="38.00" font-size="13" text-anchor="middle" fill="#1d2433" font-weight="bold">same 20 yields, shuffled across groups</text>
+<rect x="420.00" y="60.00" width="96.77" height="56.00" rx="0" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<rect x="516.77" y="60.00" width="203.23" height="56.00" rx="0" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="468.39" y="84.00" font-size="12.5" text-anchor="middle" fill="#1f6f8b" font-weight="bold">between</text>
+<text x="468.39" y="102.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal">52.0</text>
+<text x="618.39" y="84.00" font-size="12.5" text-anchor="middle" fill="#c2410c" font-weight="bold">within</text>
+<text x="618.39" y="102.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal">109.2</text>
+<text x="570.00" y="142.00" font-size="12.5" text-anchor="middle" fill="#1d2433" font-weight="normal">total = 161.2   F = 2.54   p = 0.093</text>
+<text x="390.00" y="200.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal">The total never changes (the 20 numbers are the same); only how it is shared between groups and within groups.</text>
+<text x="390.00" y="224.00" font-size="12" text-anchor="middle" fill="#1d2433" font-weight="normal">A big 'between' share gives a big F. Shuffling the labels breaks the real structure and gives a much smaller F.</text>
+<text x="390.00" y="262.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">SST = SSB + SSW holds exactly in both panels.</text>
+</svg>

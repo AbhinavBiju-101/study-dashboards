@@ -1,0 +1,576 @@
+{
+ "digits": [
+  {
+   "n": 0,
+   "kanji": "〇",
+   "kana": "ゼロ",
+   "romaji": "zero",
+   "alt": "れい",
+   "alt_romaji": "rei"
+  },
+  {
+   "n": 1,
+   "kanji": "一",
+   "kana": "いち",
+   "romaji": "ichi",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 2,
+   "kanji": "二",
+   "kana": "に",
+   "romaji": "ni",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 3,
+   "kanji": "三",
+   "kana": "さん",
+   "romaji": "san",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 4,
+   "kanji": "四",
+   "kana": "よん",
+   "romaji": "yon",
+   "alt": "し",
+   "alt_romaji": "shi"
+  },
+  {
+   "n": 5,
+   "kanji": "五",
+   "kana": "ご",
+   "romaji": "go",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 6,
+   "kanji": "六",
+   "kana": "ろく",
+   "romaji": "roku",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 7,
+   "kanji": "七",
+   "kana": "なな",
+   "romaji": "nana",
+   "alt": "しち",
+   "alt_romaji": "shichi"
+  },
+  {
+   "n": 8,
+   "kanji": "八",
+   "kana": "はち",
+   "romaji": "hachi",
+   "alt": "",
+   "alt_romaji": ""
+  },
+  {
+   "n": 9,
+   "kanji": "九",
+   "kana": "きゅう",
+   "romaji": "kyū",
+   "alt": "く",
+   "alt_romaji": "ku"
+  },
+  {
+   "n": 10,
+   "kanji": "十",
+   "kana": "じゅう",
+   "romaji": "jū",
+   "alt": "",
+   "alt_romaji": ""
+  }
+ ],
+ "tens": [
+  {
+   "n": 10,
+   "kanji": "十",
+   "kana": "じゅう",
+   "romaji": "jū"
+  },
+  {
+   "n": 20,
+   "kanji": "二十",
+   "kana": "にじゅう",
+   "romaji": "nijū"
+  },
+  {
+   "n": 30,
+   "kanji": "三十",
+   "kana": "さんじゅう",
+   "romaji": "sanjū"
+  },
+  {
+   "n": 40,
+   "kanji": "四十",
+   "kana": "よんじゅう",
+   "romaji": "yonjū"
+  },
+  {
+   "n": 50,
+   "kanji": "五十",
+   "kana": "ごじゅう",
+   "romaji": "gojū"
+  },
+  {
+   "n": 60,
+   "kanji": "六十",
+   "kana": "ろくじゅう",
+   "romaji": "rokujū"
+  },
+  {
+   "n": 70,
+   "kanji": "七十",
+   "kana": "ななじゅう",
+   "romaji": "nanajū"
+  },
+  {
+   "n": 80,
+   "kanji": "八十",
+   "kana": "はちじゅう",
+   "romaji": "hachijū"
+  },
+  {
+   "n": 90,
+   "kanji": "九十",
+   "kana": "きゅうじゅう",
+   "romaji": "kyūjū"
+  }
+ ],
+ "examples_11_99": [
+  {
+   "n": 11,
+   "kanji": "十一",
+   "kana": "じゅういち",
+   "romaji": "jūichi"
+  },
+  {
+   "n": 12,
+   "kanji": "十二",
+   "kana": "じゅうに",
+   "romaji": "jūni"
+  },
+  {
+   "n": 14,
+   "kanji": "十四",
+   "kana": "じゅうよん",
+   "romaji": "jūyon"
+  },
+  {
+   "n": 17,
+   "kanji": "十七",
+   "kana": "じゅうなな",
+   "romaji": "jūnana"
+  },
+  {
+   "n": 19,
+   "kanji": "十九",
+   "kana": "じゅうきゅう",
+   "romaji": "jūkyū"
+  },
+  {
+   "n": 21,
+   "kanji": "二十一",
+   "kana": "にじゅういち",
+   "romaji": "nijūichi"
+  },
+  {
+   "n": 35,
+   "kanji": "三十五",
+   "kana": "さんじゅうご",
+   "romaji": "sanjūgo"
+  },
+  {
+   "n": 47,
+   "kanji": "四十七",
+   "kana": "よんじゅうなな",
+   "romaji": "yonjūnana"
+  },
+  {
+   "n": 58,
+   "kanji": "五十八",
+   "kana": "ごじゅうはち",
+   "romaji": "gojūhachi"
+  },
+  {
+   "n": 63,
+   "kanji": "六十三",
+   "kana": "ろくじゅうさん",
+   "romaji": "rokujūsan"
+  },
+  {
+   "n": 74,
+   "kanji": "七十四",
+   "kana": "ななじゅうよん",
+   "romaji": "nanajūyon"
+  },
+  {
+   "n": 86,
+   "kanji": "八十六",
+   "kana": "はちじゅうろく",
+   "romaji": "hachijūroku"
+  },
+  {
+   "n": 90,
+   "kanji": "九十",
+   "kana": "きゅうじゅう",
+   "romaji": "kyūjū"
+  },
+  {
+   "n": 99,
+   "kanji": "九十九",
+   "kana": "きゅうじゅうきゅう",
+   "romaji": "kyūjūkyū"
+  }
+ ],
+ "hundreds": [
+  {
+   "n": 100,
+   "kanji": "百",
+   "kana": "ひゃく",
+   "romaji": "hyaku"
+  },
+  {
+   "n": 200,
+   "kanji": "二百",
+   "kana": "にひゃく",
+   "romaji": "nihyaku"
+  },
+  {
+   "n": 300,
+   "kanji": "三百",
+   "kana": "さんびゃく",
+   "romaji": "sanbyaku"
+  },
+  {
+   "n": 400,
+   "kanji": "四百",
+   "kana": "よんひゃく",
+   "romaji": "yonhyaku"
+  },
+  {
+   "n": 500,
+   "kanji": "五百",
+   "kana": "ごひゃく",
+   "romaji": "gohyaku"
+  },
+  {
+   "n": 600,
+   "kanji": "六百",
+   "kana": "ろっぴゃく",
+   "romaji": "roppyaku"
+  },
+  {
+   "n": 700,
+   "kanji": "七百",
+   "kana": "ななひゃく",
+   "romaji": "nanahyaku"
+  },
+  {
+   "n": 800,
+   "kanji": "八百",
+   "kana": "はっぴゃく",
+   "romaji": "happyaku"
+  },
+  {
+   "n": 900,
+   "kanji": "九百",
+   "kana": "きゅうひゃく",
+   "romaji": "kyūhyaku"
+  }
+ ],
+ "thousands": [
+  {
+   "n": 1000,
+   "kanji": "千",
+   "kana": "せん",
+   "romaji": "sen"
+  },
+  {
+   "n": 2000,
+   "kanji": "二千",
+   "kana": "にせん",
+   "romaji": "nisen"
+  },
+  {
+   "n": 3000,
+   "kanji": "三千",
+   "kana": "さんぜん",
+   "romaji": "sanzen"
+  },
+  {
+   "n": 4000,
+   "kanji": "四千",
+   "kana": "よんせん",
+   "romaji": "yonsen"
+  },
+  {
+   "n": 5000,
+   "kanji": "五千",
+   "kana": "ごせん",
+   "romaji": "gosen"
+  },
+  {
+   "n": 6000,
+   "kanji": "六千",
+   "kana": "ろくせん",
+   "romaji": "rokusen"
+  },
+  {
+   "n": 7000,
+   "kanji": "七千",
+   "kana": "ななせん",
+   "romaji": "nanasen"
+  },
+  {
+   "n": 8000,
+   "kanji": "八千",
+   "kana": "はっせん",
+   "romaji": "hassen"
+  },
+  {
+   "n": 9000,
+   "kanji": "九千",
+   "kana": "きゅうせん",
+   "romaji": "kyūsen"
+  }
+ ],
+ "mixed": [
+  {
+   "n": 101,
+   "kanji": "百一",
+   "kana": "ひゃくいち",
+   "romaji": "hyaku-ichi"
+  },
+  {
+   "n": 250,
+   "kanji": "二百五十",
+   "kana": "にひゃくごじゅう",
+   "romaji": "nihyaku-gojū"
+  },
+  {
+   "n": 999,
+   "kanji": "九百九十九",
+   "kana": "きゅうひゃくきゅうじゅうきゅう",
+   "romaji": "kyūhyaku-kyūjūkyū"
+  },
+  {
+   "n": 1500,
+   "kanji": "千五百",
+   "kana": "せんごひゃく",
+   "romaji": "sen-gohyaku"
+  },
+  {
+   "n": 2026,
+   "kanji": "二千二十六",
+   "kana": "にせんにじゅうろく",
+   "romaji": "nisen-nijūroku"
+  },
+  {
+   "n": 4700,
+   "kanji": "四千七百",
+   "kana": "よんせんななひゃく",
+   "romaji": "yonsen-nanahyaku"
+  },
+  {
+   "n": 9999,
+   "kanji": "九千九百九十九",
+   "kana": "きゅうせんきゅうひゃくきゅうじゅうきゅう",
+   "romaji": "kyūsen-kyūhyaku-kyūjūkyū"
+  }
+ ],
+ "myriad": [
+  {
+   "n": 10000,
+   "kanji": "一万",
+   "kana": "いちまん",
+   "romaji": "ichiman"
+  },
+  {
+   "n": 20000,
+   "kanji": "二万",
+   "kana": "にまん",
+   "romaji": "niman"
+  },
+  {
+   "n": 50000,
+   "kanji": "五万",
+   "kana": "ごまん",
+   "romaji": "goman"
+  },
+  {
+   "n": 100000,
+   "kanji": "十万",
+   "kana": "じゅうまん",
+   "romaji": "jūman"
+  },
+  {
+   "n": 12345,
+   "kanji": "一万二千三百四十五",
+   "kana": "いちまんにせんさんびゃくよんじゅうご",
+   "romaji": "ichiman-nisen-sanbyaku-yonjūgo"
+  },
+  {
+   "n": 12345678,
+   "kanji": "千二百三十四万五千六百七十八",
+   "kana": "せんにひゃくさんじゅうよんまんごせんろっぴゃくななじゅうはち",
+   "romaji": "sen-nihyaku-sanjūyonman-gosen-roppyaku-nanajūhachi"
+  }
+ ],
+ "prices": [
+  {
+   "n": 100,
+   "yen": "100円",
+   "kana": "ひゃくえん",
+   "romaji": "hyaku en"
+  },
+  {
+   "n": 300,
+   "yen": "300円",
+   "kana": "さんびゃくえん",
+   "romaji": "sanbyaku en"
+  },
+  {
+   "n": 500,
+   "yen": "500円",
+   "kana": "ごひゃくえん",
+   "romaji": "gohyaku en"
+  },
+  {
+   "n": 800,
+   "yen": "800円",
+   "kana": "はっぴゃくえん",
+   "romaji": "happyaku en"
+  },
+  {
+   "n": 1000,
+   "yen": "1,000円",
+   "kana": "せんえん",
+   "romaji": "sen en"
+  },
+  {
+   "n": 3000,
+   "yen": "3,000円",
+   "kana": "さんぜんえん",
+   "romaji": "sanzen en"
+  },
+  {
+   "n": 10000,
+   "yen": "10,000円",
+   "kana": "いちまんえん",
+   "romaji": "ichiman en"
+  }
+ ],
+ "ages": [
+  {
+   "n": 1,
+   "kana": "いっさい",
+   "romaji": "issai"
+  },
+  {
+   "n": 2,
+   "kana": "にさい",
+   "romaji": "nisai"
+  },
+  {
+   "n": 4,
+   "kana": "よんさい",
+   "romaji": "yonsai"
+  },
+  {
+   "n": 8,
+   "kana": "はっさい",
+   "romaji": "hassai"
+  },
+  {
+   "n": 10,
+   "kana": "じゅっさい",
+   "romaji": "jussai"
+  },
+  {
+   "n": 18,
+   "kana": "じゅうはっさい",
+   "romaji": "jūhassai"
+  },
+  {
+   "n": 19,
+   "kana": "じゅうきゅうさい",
+   "romaji": "jūkyūsai"
+  },
+  {
+   "n": 20,
+   "kana": "はたち",
+   "romaji": "hatachi"
+  },
+  {
+   "n": 21,
+   "kana": "にじゅういっさい",
+   "romaji": "nijūissai"
+  }
+ ],
+ "phone": {
+  "digits": "090-1234-5678",
+  "kana": "ゼロ きゅう ゼロ の いち に さん よん の ご ろく なな はち",
+  "romaji": "zero kyū zero no ichi ni san yon no go roku nana hachi"
+ },
+ "native": [
+  {
+   "n": 1,
+   "kana": "ひとつ",
+   "romaji": "hitotsu"
+  },
+  {
+   "n": 2,
+   "kana": "ふたつ",
+   "romaji": "futatsu"
+  },
+  {
+   "n": 3,
+   "kana": "みっつ",
+   "romaji": "mittsu"
+  },
+  {
+   "n": 4,
+   "kana": "よっつ",
+   "romaji": "yottsu"
+  },
+  {
+   "n": 5,
+   "kana": "いつつ",
+   "romaji": "itsutsu"
+  },
+  {
+   "n": 6,
+   "kana": "むっつ",
+   "romaji": "muttsu"
+  },
+  {
+   "n": 7,
+   "kana": "ななつ",
+   "romaji": "nanatsu"
+  },
+  {
+   "n": 8,
+   "kana": "やっつ",
+   "romaji": "yattsu"
+  },
+  {
+   "n": 9,
+   "kana": "ここのつ",
+   "romaji": "kokonotsu"
+  },
+  {
+   "n": 10,
+   "kana": "とお",
+   "romaji": "tō"
+  }
+ ]
+}

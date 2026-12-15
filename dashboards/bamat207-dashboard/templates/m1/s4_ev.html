@@ -1,0 +1,106 @@
+<h2 id="m1-ev">4. Expectation and Variance</h2>
+<p>A whole distribution is a lot to carry around. Engineers summarise it with a few numbers: where it is centred (<b>expectation</b>), how far it spreads (<b>variance</b>), what shape it has (<b>higher moments</b>), and, for two variables, how they move together (<b>covariance</b>, <b>correlation</b>). We reuse the PMF \(p(x)=x/10\), the density \(x^2/9\) from Section 2, and the defect/rework table from Section 3.</p>
+
+<h3 id="m1-ev-exp">4.1 Expectation</h3>
+<h4>Intuition</h4>
+<p>Put the PMF on a beam as weights. The expectation is the <b>balance point</b>: the position where the beam would not tip. It is the long-run average of many repetitions, not necessarily a value the variable can actually take.</p>
+<div class="box def"><b class="t">Definition: expectation (mean)</b>
+<p>\[E[X]=\mu=\sum_x x\,p(x)\quad\text{(discrete)},\qquad E[X]=\int_{-\infty}^{\infty}x\,f(x)\,dx\quad\text{(continuous)}.\]
+It is a probability-weighted average of the values.</p></div>
+<figure id="fig-bal">{% include 'm1/fig/balance.svg' %}
+<figcaption><b>Figure 4.1.</b> The PMF \(p(x)=x/10\) as weights on a beam. The heaviest weights are at 3 and 4, so the balance point sits at 3.0, not at the plain average 2.5 of the four values.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example</b>
+<p><b>Discrete:</b> \(E[X]=1(0.1)+2(0.2)+3(0.3)+4(0.4)=0.1+0.4+0.9+1.6=3.0\).</p>
+<p><b>Continuous:</b> for \(f(x)=x^2/9\) on \([0,3]\), \(E[X]=\displaystyle\int_0^3x\cdot\frac{x^2}{9}dx=\frac{x^4}{36}\Big|_0^3=\frac{81}{36}=2.25\). The density rises towards 3, so the mean is above the midpoint 1.5.</p>
+<p><b>From a joint table:</b> use the marginals. \(E[X]=0(0.2)+1(0.5)+2(0.3)=1.1\) defects and \(E[Y]=0(0.25)+1(0.5)+2(0.25)=1.0\) reworks. (1.1 defects is impossible on one part, yet it is the right long-run average.)</p></div>
+<div class="box why"><b class="t">Linearity: the most useful property</b>
+<p>For constants \(a,b\): \(E[aX+b]=aE[X]+b\), because \(\sum(ax+b)p(x)=a\sum xp(x)+b\sum p(x)=a\,E[X]+b\cdot1\). Even better,
+\[E[X+Y]=E[X]+E[Y]\quad\text{always},\]
+<b>with no independence needed</b>: write \(E[X+Y]=\sum\sum(x+y)p(x,y)\) and split it into two double sums; summing out \(y\) in the first leaves \(\sum xp_X(x)\), and summing out \(x\) in the second leaves \(\sum yp_Y(y)\). For the table, \(E[X+Y]=1.1+1.0=2.1\) (verified directly in 4.4).</p></div>
+<div class="box mis"><b class="t">Misconception</b>
+<p><i>"\(E[g(X)]=g(E[X])\)."</i> False in general. With \(p(x)=x/10\): \(E[X]=3\) so \(g(E[X])=9\) for \(g(x)=x^2\), but \(E[X^2]=1(0.1)+4(0.2)+9(0.3)+16(0.4)=10\). The correct recipe is in Section 5.4. Linearity (\(g\) a straight line) is the one case where moving \(E\) inside is allowed.</p></div>
+
+<h3 id="m1-ev-mom">4.2 Moments</h3>
+<div class="box def"><b class="t">Definition: raw and central moments</b>
+<p>The \(k\)-th <b>raw moment</b> is \(\mu'_k=E[X^k]\). The \(k\)-th <b>central moment</b> is \(\mu_k=E[(X-\mu)^k]\), measured around the mean.</p></div>
+<table class="t"><tr><th>Moment</th><th>Name</th><th>What it tells you</th></tr>
+<tr><td>\(E[X]\)</td><td>1st raw = mean</td><td>location / centre</td></tr>
+<tr><td>\(E[(X-\mu)^2]\)</td><td>2nd central = variance</td><td>spread (Section 4.3)</td></tr>
+<tr><td>\(E[(X-\mu)^3]/\sigma^3\)</td><td>skewness</td><td>asymmetry: \(>0\) long right tail, \( \lt 0\) long left tail, \(=0\) for symmetric</td></tr>
+<tr><td>\(E[(X-\mu)^4]/\sigma^4\)</td><td>kurtosis</td><td>peakedness and tail weight (computed in the R lab, Experiment 3)</td></tr></table>
+<figure id="fig-skew">{% include 'm1/fig/skew.svg' %}
+<figcaption><b>Figure 4.2.</b> Odd central moments detect asymmetry. For the symmetric curve every positive deviation is cancelled by a negative one, so the third central moment is 0. For the right-skewed curve the few large positive deviations, cubed, outweigh the many small negative ones.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: raw moments of \(f(x)=x^2/9\)</b>
+<p>For any \(k\), \(E[X^k]=\displaystyle\int_0^3\frac{x^{k+2}}{9}dx=\frac{3^{k+3}}{9(k+3)}=\frac{3^{k+1}}{k+3}\). So \(E[X]=\tfrac94=2.25\), \(E[X^2]=\tfrac{27}{5}=5.4\), \(E[X^3]=\tfrac{81}{6}=13.5\).</p>
+<p><b>Check</b> \(k=1\) against 4.1: \(3^2/4=2.25\). \(\checkmark\)</p>
+<p>Central moments come from raw ones by expanding: \(E[(X-\mu)^2]=E[X^2]-2\mu E[X]+\mu^2=E[X^2]-\mu^2=5.4-2.25^2=0.3375\), the variance of the next section.</p></div>
+<p class="fwd">Moments are also the key to "moment generating functions" (not in this syllabus); in Module 2 the parameters of each named distribution are simply chosen to match its mean and variance.</p>
+
+<h3 id="m1-ev-var">4.3 Variance and standard deviation</h3>
+<div class="box def"><b class="t">Definition: variance and standard deviation</b>
+<p>\[\operatorname{Var}(X)=\sigma^2=E\big[(X-\mu)^2\big]=E[X^2]-\mu^2,\qquad \sigma=\sqrt{\operatorname{Var}(X)}.\]
+Variance is the average <i>squared</i> distance from the mean; the standard deviation \(\sigma\) has the same units as \(X\).</p></div>
+<div class="box why"><b class="t">Why the shortcut formula holds</b>
+<p>Expand the square and use linearity: \(E[(X-\mu)^2]=E[X^2-2\mu X+\mu^2]=E[X^2]-2\mu\,E[X]+\mu^2=E[X^2]-2\mu^2+\mu^2=E[X^2]-\mu^2.\) Compute \(E[X^2]\) once and subtract: far easier than computing every deviation.</p>
+<p><b>Scaling.</b> \(\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)\): shifting by \(b\) moves the whole picture without changing its width, and stretching by \(a\) multiplies every deviation by \(a\), hence the squared deviations by \(a^2\). So \(\sigma_{aX+b}=|a|\sigma\).</p></div>
+<figure id="fig-spread">{% include 'm1/fig/spread.svg' %}
+<figcaption><b>Figure 4.3.</b> Same mean, different variance. The wide curve is not "more likely" overall (both areas are 1); its probability is simply spread over a larger range, so its peak is lower.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example</b>
+<p><b>Discrete</b> \(p(x)=x/10\): \(E[X^2]=1(0.1)+4(0.2)+9(0.3)+16(0.4)=10\), and \(\mu=3\), so \(\operatorname{Var}(X)=10-3^2=1\), \(\sigma=1\). Check with the definition: \(\sum(x-3)^2p(x)=4(0.1)+1(0.2)+0+1(0.4)=1.0\). \(\checkmark\)</p>
+<p><b>Continuous</b> \(f=x^2/9\): \(E[X^2]=5.4\), \(\mu=2.25\), so \(\operatorname{Var}=5.4-5.0625=0.3375\), \(\sigma\approx0.581\).</p>
+<p><b>Scaling:</b> if \(Y=2X+1\) with the discrete \(X\), then \(\operatorname{Var}(Y)=4\cdot1=4\) and \(E[Y]=2(3)+1=7\).</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p><i>"\(\operatorname{Var}(aX)=a\operatorname{Var}(X)\)"</i>: it is \(a^2\) (and \(\operatorname{Var}(-X)=\operatorname{Var}(X)\)). <i>"\(\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)\)"</i>: only when the covariance term in 4.4 vanishes. Also, variance is in squared units, so quote \(\sigma\) when you need a physical size.</p></div>
+
+<h3 id="m1-ev-cov">4.4 Covariance</h3>
+<h4>Intuition</h4>
+<p>Variance asks how far \(X\) strays from its mean. Covariance asks whether \(X\) and \(Y\) stray <b>together</b>. Multiply the two deviations: positive if both are above or both below their means, negative if one is above and the other below. Average that product.</p>
+<div class="box def"><b class="t">Definition: covariance</b>
+<p>\[\operatorname{Cov}(X,Y)=E\big[(X-\mu_X)(Y-\mu_Y)\big]=E[XY]-E[X]\,E[Y].\]</p></div>
+<figure id="fig-cq">{% include 'm1/fig/cov_quadrants.svg' %}
+<figcaption><b>Figure 4.4.</b> The dashed lines are the means. Points in the green quadrants contribute a positive product, points in the orange quadrants a negative one. Covariance is the average of these contributions.</figcaption></figure>
+<div class="box why"><b class="t">Properties, and the variance of a sum</b>
+<p>Same expansion as for variance gives the shortcut. Further: \(\operatorname{Cov}(X,X)=\operatorname{Var}(X)\); \(\operatorname{Cov}(X,Y)=\operatorname{Cov}(Y,X)\); \(\operatorname{Cov}(aX+b,\,cY+d)=ac\operatorname{Cov}(X,Y)\). And
+\[\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y),\]
+because \((X+Y-\mu_X-\mu_Y)^2=(X-\mu_X)^2+(Y-\mu_Y)^2+2(X-\mu_X)(Y-\mu_Y)\), and we take the expectation of each term. If \(X,Y\) move together, their sum fluctuates <i>more</i> than the independent case; if they oppose, they cancel and the sum fluctuates less. (Think of two sensors that share the same noise.)</p></div>
+<div class="box ex"><b class="t">Worked example: the defects and reworks table</b>
+<p>From 3.2: \(E[X]=1.1,\ E[Y]=1.0\). \(E[XY]\) only needs the cells where both are non-zero: \(1\cdot1(0.30)+1\cdot2(0.10)+2\cdot1(0.12)+2\cdot2(0.15)=0.30+0.20+0.24+0.60=1.34\).</p>
+<p>\(\operatorname{Cov}(X,Y)=1.34-1.1(1.0)=0.24>0\): more defects go with more rework.</p>
+<p>Variances: \(E[X^2]=0.5+4(0.3)=1.7\), so \(\operatorname{Var}(X)=1.7-1.21=0.49\); \(E[Y^2]=0.5+4(0.25)=1.5\), so \(\operatorname{Var}(Y)=1.5-1=0.50\).</p>
+<p>\(\operatorname{Var}(X+Y)=0.49+0.50+2(0.24)=1.47\).</p>
+<p><b>Independent check:</b> build the distribution of \(S=X+Y\) straight from the table. \(P(S=0)=0.12\); \(P(S=1)=0.08+0.10=0.18\); \(P(S=2)=0+0.30+0.03=0.33\); \(P(S=3)=0.10+0.12=0.22\); \(P(S=4)=0.15\) (sum \(=1.00\)). Then \(E[S]=0.18+0.66+0.66+0.60=2.10\) (matches \(1.1+1.0\)), \(E[S^2]=0.18+1.32+1.98+2.40=5.88\), and \(\operatorname{Var}(S)=5.88-2.10^2=1.47\). The two routes agree.</p></div>
+<div class="box ex"><b class="t">Worked example: the continuous case \(f=x+y\)</b>
+<p>\(E[X]=\int_0^1x(x+\tfrac12)dx=\tfrac13+\tfrac14=\tfrac7{12}=E[Y]\). \(E[XY]=\int_0^1\!\!\int_0^1(x^2y+xy^2)\,dy\,dx=\tfrac13\cdot\tfrac12+\tfrac12\cdot\tfrac13=\tfrac13\). So
+\[\operatorname{Cov}=\tfrac13-\Big(\tfrac7{12}\Big)^2=\tfrac{48}{144}-\tfrac{49}{144}=-\tfrac1{144}\approx-0.0069.\]
+Slightly <b>negative</b>, which surprises people because \(f\) is biggest at \((1,1)\). The conditional distributions explain it: \(E[Y\mid X=0]=\tfrac23\) but \(E[Y\mid X=1]=\tfrac59\). A larger \(x\) makes the conditional density of \(Y\) flatter, which lowers its mean. Do the arithmetic, do not trust the picture.</p></div>
+
+<h3 id="m1-ev-corr">4.5 Correlation and independence</h3>
+<p>Covariance has awkward units (defects \(\times\) reworks) and depends on scale. Dividing by the standard deviations gives a pure number.</p>
+<div class="box def"><b class="t">Definition: correlation coefficient</b>
+<p>\[\rho_{XY}=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\,\sigma_Y}.\]
+It has the same sign as the covariance, is unchanged by rescaling either variable (for positive scale factors), and always satisfies \(-1\le\rho\le1\).</p></div>
+<div class="box why"><b class="t">Why \(|\rho|\le1\)</b>
+<p>Standardise: \(Z_X=(X-\mu_X)/\sigma_X\) and \(Z_Y\) likewise; each has mean 0 and variance 1, and \(\operatorname{Cov}(Z_X,Z_Y)=\rho\). A variance is never negative, so
+\[0\le\operatorname{Var}(Z_X+Z_Y)=1+1+2\rho\ \Rightarrow\ \rho\ge-1,\qquad 0\le\operatorname{Var}(Z_X-Z_Y)=2-2\rho\ \Rightarrow\ \rho\le1.\]
+Equality \(\rho=\pm1\) means a variance is 0, i.e. \(Z_Y=\pm Z_X\) always: \(Y\) is an exact straight-line function of \(X\).</p></div>
+<div class="box ex"><b class="t">Worked example</b>
+<p><b>Table:</b> \(\rho=\dfrac{0.24}{\sqrt{0.49\times0.50}}=\dfrac{0.24}{0.495}\approx0.485\): a moderate positive relationship.</p>
+<p><b>Density \(f=x+y\):</b> \(E[X^2]=\int_0^1x^2(x+\tfrac12)dx=\tfrac14+\tfrac16=\tfrac5{12}\), so \(\operatorname{Var}(X)=\tfrac{60}{144}-\tfrac{49}{144}=\tfrac{11}{144}=\operatorname{Var}(Y)\), and \(\rho=\dfrac{-1/144}{11/144}=-\tfrac1{11}\approx-0.091\): almost no linear relationship although \(X\) and \(Y\) are dependent.</p></div>
+<figure id="fig-corr">{% include 'm1/fig/corr_gallery.svg' %}
+<figcaption><b>Figure 4.5.</b> Samples of 60 points; each \(r\) is the correlation computed from the plotted points. Panel 2 (no relationship) and panel 4 (\(y=x^2\) exactly) both have \(r\approx0\), but only the first is independent.</figcaption></figure>
+
+<h4>Independence and correlation</h4>
+<div class="box why"><b class="t">Independent \(\Rightarrow\) uncorrelated</b>
+<p>If \(X,Y\) are independent then \(p(x,y)=p_X(x)p_Y(y)\), so \(E[XY]=\sum\sum xy\,p_X(x)p_Y(y)=\big(\sum xp_X\big)\big(\sum yp_Y\big)=E[X]E[Y]\). Hence \(\operatorname{Cov}=0\) and \(\rho=0\). Consequently, for independent variables \(\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)\).</p></div>
+<div class="box mis"><b class="t">Misconception: \(\rho=0\) means independent</b>
+<p>The converse is <b>false</b>. Let \(X\) take the values \(-1,0,1\) with probability \(\tfrac13\) each and \(Y=X^2\). Then \(Y\) is completely determined by \(X\). But \(E[X]=0\) and \(E[XY]=E[X^3]=\tfrac13(-1+0+1)=0\), so \(\operatorname{Cov}(X,Y)=0-0\cdot E[Y]=0\). Correlation only detects <b>linear</b> association; the parabola in Figure 4.5 is invisible to it. (In Module 2 you will meet the normal distribution, the special case in which uncorrelated does imply independent.)</p></div>
+<div class="box try"><b class="t">Try it</b>
+<p>Using the table's \(\operatorname{Var}(X)=0.49\) and \(\operatorname{Cov}=0.24\), what is \(\operatorname{Cov}(3X+2,\,Y)\) and \(\rho\) between \(3X+2\) and \(Y\)? <i>Answer:</i> \(\operatorname{Cov}=3(0.24)=0.72\); \(\sigma_{3X+2}=3(0.7)=2.1\), \(\sigma_Y=\sqrt{0.5}\), so \(\rho=0.72/(2.1\times0.7071)=0.485\): unchanged by rescaling.</p></div>
+
+<h4>Section 4 summary</h4>
+<table class="t"><tr><th>Quantity</th><th>Formula</th><th>Key facts</th></tr>
+<tr><td>Mean</td><td>\(\sum xp(x)\) or \(\int xf\,dx\)</td><td>\(E[aX+b]=aE[X]+b\); \(E[X+Y]=E[X]+E[Y]\) always</td></tr>
+<tr><td>Variance</td><td>\(E[X^2]-\mu^2\)</td><td>\(\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)\)</td></tr>
+<tr><td>Covariance</td><td>\(E[XY]-E[X]E[Y]\)</td><td>\(\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y+2\operatorname{Cov}\)</td></tr>
+<tr><td>Correlation</td><td>\(\operatorname{Cov}/(\sigma_X\sigma_Y)\)</td><td>in \([-1,1]\); \(\pm1\) iff exact line; measures linear association only</td></tr>
+<tr><td>Independence</td><td>\(p=p_Xp_Y\)</td><td>\(\Rightarrow\) \(\rho=0\), but \(\rho=0\not\Rightarrow\) independent</td></tr></table>

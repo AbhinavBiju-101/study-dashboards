@@ -1,0 +1,803 @@
+{
+ "course": {
+  "code": "BACSE104",
+  "title": "Structured and Object-Oriented Programming",
+  "ltpc": "2-0-4-4",
+  "version": "1.0"
+ },
+ "modules": [
+  {
+   "n": 1,
+   "key": "m1",
+   "title": "Fundamentals of C Programming",
+   "short": "C Fundamentals",
+   "hours": 6,
+   "color": "#b4532a",
+   "available": true,
+   "scope": "Whole module as per syllabus.",
+   "syllabus": "Structure of C Program, Compiler Vs Interpreter, Variables, Reserved words, Data types, Operators - precedence and associativity, Type conversions, I/O statements, control structures - conditional and looping statements, 1-D and 2-D Arrays, String operations, Functions - user defined functions - call by value and call by reference - recursion, storage classes - scope- visibility - lifetime of variables.",
+   "topics": [
+    {
+     "id": "m1-structure",
+     "title": "Structure of a C program & translation",
+     "summary": "How a C source file is organised, and how it becomes something the machine runs.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-structure-layout",
+       "title": "Structure of a C program",
+       "summary": "The sections of a C file: preprocessor, globals, main(), declarations, statements, return; plus comments and tokens."
+      },
+      {
+       "id": "m1-structure-compinterp",
+       "title": "Compiler vs interpreter",
+       "summary": "Translate-all-then-run versus translate-and-run line by line; the C build pipeline (preprocess, compile, assemble, link)."
+      }
+     ]
+    },
+    {
+     "id": "m1-basics",
+     "title": "Variables, reserved words & data types",
+     "summary": "Names for memory, the words C reserves, and the types that decide size and meaning.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-basics-variables",
+       "title": "Variables",
+       "summary": "A variable as a named, typed box in memory; declaration, definition, initialisation, naming rules, constants."
+      },
+      {
+       "id": "m1-basics-reserved",
+       "title": "Reserved words (keywords)",
+       "summary": "The 32 C keywords, why they cannot be identifiers, and how they group by job."
+      },
+      {
+       "id": "m1-basics-datatypes",
+       "title": "Data types",
+       "summary": "int, char, float, double, void; modifiers short/long/signed/unsigned; sizes, ranges and overflow."
+      }
+     ]
+    },
+    {
+     "id": "m1-operators",
+     "title": "Operators & expressions",
+     "summary": "How C combines values: the operator families, who goes first, and silent type changes.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-operators-families",
+       "title": "Operators",
+       "summary": "Arithmetic, relational, logical, assignment, increment/decrement, bitwise, conditional, sizeof and comma operators."
+      },
+      {
+       "id": "m1-operators-precedence",
+       "title": "Precedence and associativity",
+       "summary": "The ranking and tie-break rules that decide how an expression is grouped; expression trees; short-circuiting."
+      },
+      {
+       "id": "m1-operators-typeconv",
+       "title": "Type conversions",
+       "summary": "Implicit promotion (usual arithmetic conversions) and explicit casts; why 7/2 is 3."
+      }
+     ]
+    },
+    {
+     "id": "m1-io",
+     "title": "Input / output statements",
+     "summary": "Talking to the console with printf, scanf and the character/line functions.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-io-formatted",
+       "title": "Formatted I/O: printf and scanf",
+       "summary": "Format specifiers, width/precision/flags, the & in scanf, return values, the leftover-newline trap."
+      },
+      {
+       "id": "m1-io-char",
+       "title": "Character and line I/O",
+       "summary": "getchar, putchar, fgets, puts: reading single characters and whole lines safely."
+      }
+     ]
+    },
+    {
+     "id": "m1-control",
+     "title": "Control structures",
+     "summary": "Choosing between paths and repeating work: conditional and looping statements.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-control-cond",
+       "title": "Conditional statements: if family",
+       "summary": "if, if-else, else-if ladder, nested if, the conditional operator; truth in C; the dangling else."
+      },
+      {
+       "id": "m1-control-switch",
+       "title": "The switch statement",
+       "summary": "Multi-way branching on an integer constant; case, default, break and fall-through."
+      },
+      {
+       "id": "m1-control-loops",
+       "title": "Looping statements: while, do-while, for",
+       "summary": "Entry-controlled vs exit-controlled loops, loop anatomy, nested loops, infinite loops and off-by-one errors."
+      },
+      {
+       "id": "m1-control-jump",
+       "title": "break, continue and goto",
+       "summary": "Jumping out of or skipping within loops; what each one does to the control flow."
+      }
+     ]
+    },
+    {
+     "id": "m1-arrays",
+     "title": "Arrays (1-D and 2-D)",
+     "summary": "Many same-typed values in one contiguous block, indexed from zero.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-arrays-1d",
+       "title": "One-dimensional arrays",
+       "summary": "Declaration, initialisation, indexing, memory layout, traversal patterns, no bounds checking."
+      },
+      {
+       "id": "m1-arrays-2d",
+       "title": "Two-dimensional arrays",
+       "summary": "Rows and columns as an array of arrays; row-major layout; matrix input, sum and transpose."
+      }
+     ]
+    },
+    {
+     "id": "m1-strings",
+     "title": "Strings and string operations",
+     "summary": "Text in C is just a char array that ends with a null character.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-strings-basics",
+       "title": "Strings as null-terminated char arrays",
+       "summary": "Declaring and initialising strings, the '\\0' terminator, reading and printing strings."
+      },
+      {
+       "id": "m1-strings-ops",
+       "title": "String operations",
+       "summary": "strlen, strcpy, strcat, strcmp from <string.h> and how to write them by hand; reversing and palindromes."
+      }
+     ]
+    },
+    {
+     "id": "m1-functions",
+     "title": "Functions",
+     "summary": "Breaking a program into named, reusable pieces.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-functions-udf",
+       "title": "User-defined functions",
+       "summary": "Declaration (prototype), definition and call; parameters, return values, void functions."
+      },
+      {
+       "id": "m1-functions-cbv",
+       "title": "Call by value",
+       "summary": "C copies arguments into parameters; why a swap function fails; passing arrays."
+      },
+      {
+       "id": "m1-functions-cbr",
+       "title": "Call by reference",
+       "summary": "Passing addresses with & and * so a function can change the caller's variable; a first look at pointers."
+      },
+      {
+       "id": "m1-functions-recursion",
+       "title": "Recursion",
+       "summary": "A function that calls itself: base case, recursive case, the call stack; factorial, Fibonacci, GCD."
+      }
+     ]
+    },
+    {
+     "id": "m1-storage",
+     "title": "Storage classes, scope, visibility & lifetime",
+     "summary": "Where a variable lives, who can see it and how long it lasts.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-storage-scope",
+       "title": "Scope, visibility and lifetime",
+       "summary": "Block, function, file and global scope; shadowing; the difference between being alive and being visible."
+      },
+      {
+       "id": "m1-storage-classes",
+       "title": "Storage classes: auto, register, static, extern",
+       "summary": "Default value, storage place, scope and lifetime of each class; the static counter and extern across files."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "key": "m2",
+   "title": "Pointers, Structures and File Handling in C",
+   "short": "Pointers, Structures, Files",
+   "hours": 7,
+   "color": "#2f6f8f",
+   "available": true,
+   "scope": "Whole module as per syllabus.",
+   "syllabus": "Pointers - pointer arithmetic, Pointers with Arrays and functions, function pointers, Dynamic Memory Allocation, Structures- array of structures - nested structures - structures with functions - self-referential structures - bit fields - pointers to structures, Unions- comparison with structures, File operations- handling text and binary files - read - write - seek, command-line arguments.",
+   "topics": [
+    {
+     "id": "m2-pointers",
+     "title": "Pointers",
+     "summary": "Variables that hold addresses: the tool behind dynamic memory, arrays, strings, callbacks and data structures.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-pointers-basics",
+       "title": "Pointer basics: declaration, & and *",
+       "summary": "What a pointer is, declaring and initialising one, address-of and dereference, NULL, void pointers, pointer to pointer."
+      },
+      {
+       "id": "m2-pointers-arith",
+       "title": "Pointer arithmetic",
+       "summary": "Adding and subtracting integers, subtracting two pointers, comparing pointers; why p+1 moves by sizeof(*p)."
+      },
+      {
+       "id": "m2-pointers-arrays",
+       "title": "Pointers with arrays",
+       "summary": "Array name as the address of element 0, a[i] equal to *(a+i), walking arrays with pointers, strings through char pointers."
+      },
+      {
+       "id": "m2-pointers-functions",
+       "title": "Pointers with functions",
+       "summary": "Passing pointers and arrays to functions, returning pointers, the dangling-pointer trap, const pointers."
+      },
+      {
+       "id": "m2-pointers-funcptr",
+       "title": "Function pointers",
+       "summary": "Declaring, assigning and calling through a function pointer; arrays of function pointers and callbacks."
+      }
+     ]
+    },
+    {
+     "id": "m2-dma",
+     "title": "Dynamic memory allocation",
+     "summary": "Asking for memory at run time from the heap and giving it back.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-dma-alloc",
+       "title": "malloc and calloc",
+       "summary": "Stack vs heap, allocating blocks, sizeof, checking for NULL, dynamic 1-D and 2-D arrays."
+      },
+      {
+       "id": "m2-dma-realloc",
+       "title": "realloc, free and common errors",
+       "summary": "Growing a block, releasing memory, memory leaks, dangling pointers, double free."
+      }
+     ]
+    },
+    {
+     "id": "m2-structs",
+     "title": "Structures",
+     "summary": "Grouping different types into one user-defined type.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-structs-basics",
+       "title": "Structure basics",
+       "summary": "Declaring, initialising, accessing members with the dot operator, typedef, structure assignment, sizeof and padding."
+      },
+      {
+       "id": "m2-structs-array",
+       "title": "Array of structures",
+       "summary": "A table of records: declaration, input, search and sort by a member."
+      },
+      {
+       "id": "m2-structs-nested",
+       "title": "Nested structures",
+       "summary": "A structure as a member of another structure; chained member access."
+      },
+      {
+       "id": "m2-structs-functions",
+       "title": "Structures with functions",
+       "summary": "Passing structures by value and by pointer, returning structures."
+      },
+      {
+       "id": "m2-structs-selfref",
+       "title": "Self-referential structures",
+       "summary": "A structure holding a pointer to its own type: the building block of linked lists."
+      },
+      {
+       "id": "m2-structs-bitfields",
+       "title": "Bit fields",
+       "summary": "Packing small values into a few bits of a structure; declaration, limits and use."
+      },
+      {
+       "id": "m2-structs-pointers",
+       "title": "Pointers to structures",
+       "summary": "The arrow operator, dynamically allocated records, arrays of structures through pointers."
+      }
+     ]
+    },
+    {
+     "id": "m2-unions",
+     "title": "Unions",
+     "summary": "Several members sharing one block of memory.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-unions-basics",
+       "title": "Unions",
+       "summary": "Declaring a union, one active member at a time, sizeof, the tagged-union pattern."
+      },
+      {
+       "id": "m2-unions-compare",
+       "title": "Unions compared with structures",
+       "summary": "Memory, access, initialisation and use cases side by side."
+      }
+     ]
+    },
+    {
+     "id": "m2-files",
+     "title": "File operations",
+     "summary": "Making data outlive the program: reading and writing text and binary files.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-files-text",
+       "title": "Text files",
+       "summary": "FILE pointers, fopen modes, fclose, fprintf/fscanf, fgets/fputs, fgetc/fputc, end-of-file."
+      },
+      {
+       "id": "m2-files-binary",
+       "title": "Binary files",
+       "summary": "fwrite and fread of whole records, text vs binary storage, reading structures back."
+      },
+      {
+       "id": "m2-files-seek",
+       "title": "Random access: fseek, ftell, rewind",
+       "summary": "Moving the file position, SEEK_SET/CUR/END, jumping straight to record n, updating a record in place."
+      }
+     ]
+    },
+    {
+     "id": "m2-cmdline",
+     "title": "Command-line arguments",
+     "summary": "Passing input to a program when you start it.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-cmdline-args",
+       "title": "argc and argv",
+       "summary": "main(int argc, char *argv[]), reading arguments, converting them with atoi/atof/strtol, validating."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "key": "m3",
+   "title": "Introduction to Object Oriented Programming",
+   "short": "Intro to OOP",
+   "hours": 5,
+   "color": "#6a4c93",
+   "available": true,
+   "scope": "Whole module as per syllabus.",
+   "syllabus": "Features of object-oriented programming, classes and objects, access specifiers, constructors and destructors, this pointer, Static: data members - member functions - objects, constant member functions, inline member functions, friend functions and friend classes, scope resolution operator, lambda expression.",
+   "topics": [
+    {
+     "id": "m3-oop",
+     "title": "Features of object-oriented programming",
+     "summary": "Why programs are organised around objects, and the C++ basics the rest of the module relies on.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-oop-paradigm",
+       "title": "Features of object-oriented programming",
+       "summary": "Procedural vs object-oriented thinking; objects and classes, encapsulation, abstraction, inheritance and polymorphism."
+      },
+      {
+       "id": "m3-oop-cpp-basics",
+       "title": "From C to C++: the minimum you need",
+       "summary": "cout and cin, string, references, new and delete, bool: just enough C++ to write classes (not in the syllabus wording)."
+      }
+     ]
+    },
+    {
+     "id": "m3-classes",
+     "title": "Classes and objects",
+     "summary": "Defining a new type that bundles data with the functions that work on it.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-classes-basics",
+       "title": "Classes and objects",
+       "summary": "Class vs object, data members and member functions, defining functions inside and outside the class, objects and pointers to objects."
+      },
+      {
+       "id": "m3-classes-access",
+       "title": "Access specifiers",
+       "summary": "public, private and protected; encapsulation, getters and setters, access is per class not per object."
+      }
+     ]
+    },
+    {
+     "id": "m3-ctor",
+     "title": "Constructors and destructors",
+     "summary": "Code that runs automatically when an object is born and when it dies.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-ctor-constructors",
+       "title": "Constructors",
+       "summary": "Default, parameterised and overloaded constructors; member initialiser lists; when each one runs."
+      },
+      {
+       "id": "m3-ctor-copy",
+       "title": "Copy constructors",
+       "summary": "Copy construction, shallow vs deep copy, why classes that own memory need their own."
+      },
+      {
+       "id": "m3-dtor",
+       "title": "Destructors",
+       "summary": "Destructor syntax, calling order (reverse of construction), releasing resources automatically."
+      }
+     ]
+    },
+    {
+     "id": "m3-this",
+     "title": "The this pointer",
+     "summary": "The hidden pointer that tells a member function which object it is working on.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-this-pointer",
+       "title": "The this pointer",
+       "summary": "What this is, resolving name clashes, returning *this for chaining, comparing objects."
+      }
+     ]
+    },
+    {
+     "id": "m3-static",
+     "title": "Static members and objects",
+     "summary": "Things that belong to the class as a whole, or that live for the whole program.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-static-data",
+       "title": "Static data members",
+       "summary": "One shared copy for all objects; defining it outside the class; counters and serial numbers."
+      },
+      {
+       "id": "m3-static-func",
+       "title": "Static member functions",
+       "summary": "Functions with no this pointer; calling through the class name; what they can and cannot touch."
+      },
+      {
+       "id": "m3-static-objects",
+       "title": "Static objects",
+       "summary": "Global and static local objects: when they are constructed and destroyed."
+      }
+     ]
+    },
+    {
+     "id": "m3-constinline",
+     "title": "Constant and inline member functions",
+     "summary": "Promising not to change an object, and asking the compiler to paste a function in place.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-constfn",
+       "title": "Constant member functions",
+       "summary": "const after the parameter list, const objects, mutable members."
+      },
+      {
+       "id": "m3-inline",
+       "title": "Inline member functions",
+       "summary": "Implicitly and explicitly inline functions; trade-offs; inline vs macros."
+      }
+     ]
+    },
+    {
+     "id": "m3-friend",
+     "title": "Friend functions and friend classes",
+     "summary": "Letting selected outsiders see private members.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-friend-func",
+       "title": "Friend functions",
+       "summary": "Declaring and defining a friend; functions that need two classes; friends are not members."
+      },
+      {
+       "id": "m3-friend-class",
+       "title": "Friend classes",
+       "summary": "Granting a whole class access; one-way, non-inherited, non-transitive friendship."
+      }
+     ]
+    },
+    {
+     "id": "m3-scope",
+     "title": "Scope resolution operator",
+     "summary": "The :: operator and the four jobs it does.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-scope-op",
+       "title": "The scope resolution operator ::",
+       "summary": "Global vs local names, defining members outside the class, class and namespace members."
+      }
+     ]
+    },
+    {
+     "id": "m3-lambda",
+     "title": "Lambda expressions",
+     "summary": "Small anonymous functions written exactly where they are used.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-lambda-basics",
+       "title": "Lambda expression basics",
+       "summary": "Syntax, parameters and return types, immediate calls, passing lambdas to algorithms."
+      },
+      {
+       "id": "m3-lambda-capture",
+       "title": "Capture lists",
+       "summary": "Capturing by value and by reference, mutable lambdas, the dangling-reference trap."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "key": "m4",
+   "title": "Inheritance and Polymorphism in C++",
+   "short": "Inheritance & Polymorphism",
+   "hours": 6,
+   "color": "#2e7d5b",
+   "available": true,
+   "scope": "Whole module as per syllabus.",
+   "syllabus": "Types of inheritance - single, multiple, multilevel, hierarchical, multipath inheritance, ambiguity in multipath inheritance, Constructors under inheritance, Function overloading, Operator overloading, Function overriding in Dynamic Polymorphism, Virtual functions, Virtual destructors, Pure virtual functions - Abstract classes.",
+   "topics": [
+    {
+     "id": "m4-inherit",
+     "title": "Inheritance and its types",
+     "summary": "Building new classes from existing ones: the five inheritance patterns and the diamond problem.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-inherit-single",
+       "title": "Single inheritance and access modes",
+       "summary": "Base and derived classes, what is inherited, public/protected/private inheritance, the is-a relationship."
+      },
+      {
+       "id": "m4-inherit-multiple",
+       "title": "Multiple inheritance",
+       "summary": "A class with two or more base classes; combining behaviour; name clashes and their resolution."
+      },
+      {
+       "id": "m4-inherit-multilevel",
+       "title": "Multilevel inheritance",
+       "summary": "A chain of derived classes; members accumulating down the chain."
+      },
+      {
+       "id": "m4-inherit-hierarchical",
+       "title": "Hierarchical inheritance",
+       "summary": "One base class with several derived classes."
+      },
+      {
+       "id": "m4-inherit-multipath",
+       "title": "Multipath (hybrid) inheritance",
+       "summary": "The diamond shape and why the bottom class gets two copies of the top class."
+      },
+      {
+       "id": "m4-inherit-ambiguity",
+       "title": "Ambiguity in multipath inheritance",
+       "summary": "Resolving ambiguity with the scope resolution operator and with virtual base classes."
+      }
+     ]
+    },
+    {
+     "id": "m4-ctorinh",
+     "title": "Constructors under inheritance",
+     "summary": "How objects of derived classes are built and torn down.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-ctorinh-order",
+       "title": "Order of construction and destruction",
+       "summary": "Base before derived, members before the constructor body, destruction in reverse."
+      },
+      {
+       "id": "m4-ctorinh-args",
+       "title": "Passing arguments to base constructors",
+       "summary": "Initialiser lists for base classes, multiple bases, virtual base classes."
+      }
+     ]
+    },
+    {
+     "id": "m4-overload",
+     "title": "Function overloading",
+     "summary": "One name, several functions: compile-time polymorphism.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-overload-func",
+       "title": "Function overloading",
+       "summary": "Overloading rules, how the compiler picks a function, ambiguity, overloading vs overriding."
+      }
+     ]
+    },
+    {
+     "id": "m4-opover",
+     "title": "Operator overloading",
+     "summary": "Making +, ==, <<, [] and friends work on your own classes.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-opover-basics",
+       "title": "Operator overloading basics",
+       "summary": "Operator functions, member operators, unary and binary, prefix and postfix increment."
+      },
+      {
+       "id": "m4-opover-friend",
+       "title": "Non-member and friend operators",
+       "summary": "Operators whose left operand is not your class: 2*v, cout << v, cin >> v."
+      },
+      {
+       "id": "m4-opover-rules",
+       "title": "Rules, assignment, subscript and call operators",
+       "summary": "Which operators can be overloaded, copy assignment and the rule of three, operator[] and operator()."
+      }
+     ]
+    },
+    {
+     "id": "m4-poly",
+     "title": "Dynamic polymorphism",
+     "summary": "Calling the right function for the real type of an object at run time.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-poly-override",
+       "title": "Function overriding and static binding",
+       "summary": "Overriding vs overloading vs hiding; why a base pointer calls the base version without virtual."
+      },
+      {
+       "id": "m4-poly-virtual",
+       "title": "Virtual functions",
+       "summary": "Run-time binding, the vtable, override, calling through pointers and references, object slicing."
+      },
+      {
+       "id": "m4-poly-vdtor",
+       "title": "Virtual destructors",
+       "summary": "Why deleting through a base pointer needs a virtual destructor."
+      },
+      {
+       "id": "m4-poly-abstract",
+       "title": "Pure virtual functions and abstract classes",
+       "summary": "= 0, abstract classes as interfaces, concrete derived classes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "key": "m5",
+   "title": "Exceptions, Templates and STL in C++",
+   "short": "Exceptions, Templates, STL",
+   "hours": 4,
+   "color": "#a67c00",
+   "available": true,
+   "scope": "Whole module as per syllabus.",
+   "syllabus": "Exception handling - try, catch, throw constructs, handling runtime errors, custom exception, re-throwing exceptions for hierarchical error management, Function templates and Class templates, Introduction to type parameters and basic template specialization, Standard Template Library (STL) containers - vector, list, set, and map. Iterators for traversing containers - application of standard STL algorithms.",
+   "topics": [
+    {
+     "id": "m5-exc",
+     "title": "Exception handling",
+     "summary": "Reporting and handling run-time errors with try, throw and catch instead of error codes.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-exc-basics",
+       "title": "try, catch and throw",
+       "summary": "The three keywords, how control flows, stack unwinding, catch-all handlers."
+      },
+      {
+       "id": "m5-exc-runtime",
+       "title": "Handling runtime errors",
+       "summary": "Standard exception classes, errors raised by the library, validating input with exceptions."
+      },
+      {
+       "id": "m5-exc-custom",
+       "title": "Custom exceptions",
+       "summary": "Writing your own exception classes (the loan-eligibility pattern), carrying data, catch order."
+      },
+      {
+       "id": "m5-exc-rethrow",
+       "title": "Re-throwing and hierarchical error management",
+       "summary": "throw; inside a catch, layered handling, why throw e; slices."
+      }
+     ]
+    },
+    {
+     "id": "m5-tmpl",
+     "title": "Templates",
+     "summary": "Writing code once for many types.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-tmpl-function",
+       "title": "Function templates",
+       "summary": "template <typename T>, type deduction, explicit arguments, several type parameters."
+      },
+      {
+       "id": "m5-tmpl-class",
+       "title": "Class templates",
+       "summary": "A generic Stack<T>, member functions outside the class, instantiation."
+      },
+      {
+       "id": "m5-tmpl-typeparams",
+       "title": "Type parameters",
+       "summary": "typename vs class, non-type parameters, default arguments, what T must support."
+      },
+      {
+       "id": "m5-tmpl-special",
+       "title": "Basic template specialization",
+       "summary": "Full specialization of function and class templates; a first look at partial specialization."
+      }
+     ]
+    },
+    {
+     "id": "m5-stl",
+     "title": "Standard Template Library",
+     "summary": "Ready-made, tested containers, iterators and algorithms built with templates.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-stl-vector",
+       "title": "vector",
+       "summary": "The dynamic array: size and capacity, insertion, erasure, two-dimensional vectors."
+      },
+      {
+       "id": "m5-stl-list",
+       "title": "list",
+       "summary": "The doubly linked list: constant-time insertion, sort, splice, vector vs list."
+      },
+      {
+       "id": "m5-stl-set",
+       "title": "set",
+       "summary": "Sorted unique elements: insert, find, erase, lower_bound, custom ordering."
+      },
+      {
+       "id": "m5-stl-map",
+       "title": "map",
+       "summary": "Sorted key-value pairs: operator[], find, at, counting words."
+      },
+      {
+       "id": "m5-stl-iterators",
+       "title": "Iterators for traversing containers",
+       "summary": "begin and end, const and reverse iterators, categories, invalidation."
+      },
+      {
+       "id": "m5-stl-algorithms",
+       "title": "Applying standard STL algorithms",
+       "summary": "sort, find, count_if, accumulate, transform, erase-remove with lambdas; the certificate-verification pattern."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "key": "m6",
+   "title": "Contemporary Issues",
+   "short": "Contemporary Issues",
+   "hours": 2,
+   "color": "#6b6b6b",
+   "available": false,
+   "scope": "No topics listed in the syllabus.",
+   "syllabus": "(No topics listed in the syllabus.)",
+   "topics": []
+  }
+ ]
+}

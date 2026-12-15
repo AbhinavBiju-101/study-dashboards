@@ -1,0 +1,62 @@
+<h2 id="m3-chi">3. Chi-square Tests</h2>
+<p>The tests so far handle measurements. Here the data are <b>counts</b> in categories, and the question is about how those counts are spread. The idea is the same as before: compute a statistic that measures how far the data are from what \(H_0\) predicts, and see whether that distance is surprising.</p>
+<div class="box def"><b class="t">The chi-square statistic</b>
+<p>For \(k\) categories with <b>observed</b> counts \(O_i\) and <b>expected</b> counts \(E_i\) (computed assuming \(H_0\)):
+\[\chi^2=\sum_{i=1}^{k}\frac{(O_i-E_i)^2}{E_i}.\]
+If \(H_0\) is true and the expected counts are not too small (all \(E_i\ge5\) is the usual rule), \(\chi^2\) is approximately \(\chi^2_\nu\) (Module 2, 4.1). Reject \(H_0\) for <b>large</b> values: the test is always right-tailed, since any mismatch, in either direction, increases the statistic.</p></div>
+<div class="box why"><b class="t">Why this formula</b>
+<p>A cell's count \(O_i\) is roughly Poisson or binomial with variance close to \(E_i\) when \(H_0\) holds. So \((O_i-E_i)/\sqrt{E_i}\) is about a standardised normal, and its square is about \(\chi^2_1\). A sum of squared standard normals is chi-square. Dividing by \(E_i\) is what makes a miss of 5 counts matter more in a cell expecting 10 than in one expecting 1,000. The counts must add to a fixed total \(n\), which ties the cells together and costs degrees of freedom, as the two tests below count.</p></div>
+<figure id="fig-dfrules">{% include 'm3/fig/df_rules.svg' %}
+<figcaption><b>Figure 3.1.</b> Counting degrees of freedom. Each constraint (a fixed total, or a parameter estimated from the data) removes one.</figcaption></figure>
+
+<h3 id="m3-chi-gof">3.1 Chi-square test for goodness of fit</h3>
+<div class="box def"><b class="t">Setting</b>
+<p>\(H_0\): the population follows a specified distribution (fair die, Poisson, a given set of proportions). \(H_1\): it does not. Expected counts \(E_i=n\,p_i\), with \(p_i\) the probability of category \(i\) under \(H_0\). Degrees of freedom \(\nu=k-1-m\), where \(m\) is the number of parameters estimated from the data. Rule: merge categories until every \(E_i\ge5\).</p></div>
+<figure id="fig-gof">{% include 'm3/fig/gof_bars.svg' %}
+<figcaption><b>Figure 3.2.</b> Observed counts from 120 die rolls against the 20 each that a fair die predicts. The gaps look noticeable by eye; the test decides whether chance alone would produce gaps this large.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example 1: is the die fair?</b>
+<p>120 rolls give counts 25, 17, 15, 23, 24, 16 for faces 1 to 6. \(H_0\): all faces have probability \(1/6\). \(E_i=20\) each, \(\alpha=0.05\).</p>
+<p>\(\chi^2=\dfrac{5^2+3^2+5^2+3^2+4^2+4^2}{20}=\dfrac{100}{20}=5.0\). \(\nu=6-1=5\). Cut-off \(\chi^2_{0.05,5}=11.07\). Since \(5.0\lt11.07\): fail to reject; \(p=0.416\).</p>
+<p><b>Conclusion:</b> no significant evidence the die is unfair. Gaps of this size are typical of a fair die about 42% of the time.</p>
+<p><b>Independent check:</b> scipy's chi-square test on these counts returns the same statistic 5.0 and \(p=0.4159\).</p></div>
+<figure id="fig-chicurves">{% include 'm3/fig/chi_curves.svg' %}
+<figcaption><b>Figure 3.3.</b> Left: the die statistic 5.0 sits well inside the \(\chi^2_5\) curve. Right (used in 3.2): the independence statistic 7.26 lands in the shaded 5% tail of \(\chi^2_2\).</figcaption></figure>
+<div class="box ex"><b class="t">Worked example 2: does a Poisson model fit? (parameter estimated)</b>
+<p>The number of calls arriving per minute was recorded over 200 minutes: 0 calls in 85 minutes, 1 call in 80, 2 calls in 26, and 3 or more in 9 (eight minutes with 3 and one with 4). Total calls \(=80+52+24+4=160\), so \(\hat\lambda=160/200=0.8\). \(H_0\): counts are Poisson. \(\alpha=0.05\).</p>
+<p>Poisson(0.8) probabilities: \(P(0)=0.4493\), \(P(1)=0.3595\), \(P(2)=0.1438\), \(P(\ge3)=0.0474\). Expected counts (\(\times200\)): 89.87, 71.89, 28.76, 9.48 (all \(\ge5\), good).</p>
+<p>\(\chi^2=\dfrac{(85-89.87)^2}{89.87}+\dfrac{(80-71.89)^2}{71.89}+\dfrac{(26-28.76)^2}{28.76}+\dfrac{(9-9.48)^2}{9.48}=0.263+0.914+0.264+0.025=1.467\).</p>
+<p>Degrees of freedom: \(k=4\) categories, one parameter (\(\lambda\)) estimated, so \(\nu=4-1-1=2\). Cut-off \(\chi^2_{0.05,2}=5.991\). \(1.467\lt5.991\): fail to reject; \(p=0.480\). The Poisson model is consistent with the data.</p>
+<p><b>What goes wrong with the wrong df:</b> using \(\nu=3\) (forgetting the estimated \(\lambda\)) gives \(p=0.690\): the test would look more convincing than it is, because the cut-off is too generous.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; "A non-significant result proves the model is right." It only fails to find a misfit (compare with Section 1.1).<br>
+&bull; Using percentages instead of counts: \(\chi^2\) must use the raw counts; the formula depends on \(n\).<br>
+&bull; Forgetting to merge cells with \(E_i\lt5\), or forgetting to subtract the estimated parameters from the df.</p></div>
+
+<h3 id="m3-chi-ind">3.2 Chi-square test for independence of attributes</h3>
+<div class="box def"><b class="t">Setting</b>
+<p>Each item is classified by <b>two attributes</b> (rows and columns of a contingency table). \(H_0\): the attributes are independent. \(H_1\): they are associated. With row totals \(R_i\), column totals \(C_j\) and grand total \(n\), the expected count in cell \((i,j)\) is
+\[E_{ij}=\frac{R_i\,C_j}{n},\qquad \chi^2=\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}},\qquad \nu=(r-1)(c-1).\]</p></div>
+<div class="box why"><b class="t">Why the expected count is row total times column total over \(n\)</b>
+<p>Independence (Module 1) says \(P(\text{row }i\text{ and column }j)=P(\text{row }i)\,P(\text{column }j)\). Estimate those from the margins: \(R_i/n\) and \(C_j/n\). Then the expected number of items in the cell is \(n\cdot\frac{R_i}{n}\cdot\frac{C_j}{n}=\frac{R_iC_j}{n}\). Degrees of freedom: the table has \(rc\) cells, but the \(r\) row totals and \(c\) column totals are fixed by the data, with one redundancy (they share the grand total), leaving \(rc-(r+c-1)=(r-1)(c-1)\) free cells.</p></div>
+<figure id="fig-cont">{% include 'm3/fig/contingency.svg' %}
+<figcaption><b>Figure 3.4.</b> Observed counts and the counts expected if group made no difference to the mix. Each expected cell comes from the margins alone.</figcaption></figure>
+<div class="box ex"><b class="t">Worked example: is rating level independent of group?</b>
+<p>260 customers from two groups give ratings Low, Medium, High:<br>Group A: 90, 30, 10 (row total 130). Group B: 70, 40, 20 (130). Column totals 160, 70, 30. \(H_0\): rating is independent of group. \(\alpha=0.05\).</p>
+<p>Expected: Low \(=130\times160/260=80\) in each group; Medium \(=130\times70/260=35\); High \(=130\times30/260=15\).</p>
+<p>\(\chi^2=\dfrac{(90-80)^2}{80}+\dfrac{(30-35)^2}{35}+\dfrac{(10-15)^2}{15}+\dfrac{(70-80)^2}{80}+\dfrac{(40-35)^2}{35}+\dfrac{(20-15)^2}{15}=2\left(1.25+0.714+1.667\right)=7.262\).</p>
+<p>\(\nu=(2-1)(3-1)=2\); cut-off 5.991. \(7.262>5.991\): reject \(H_0\); \(p=0.0265\). The mix of ratings differs between the groups.</p>
+<p><b>Where the difference is:</b> the standardised residuals \((O-E)/\sqrt E\) are \(+1.12\) (A, Low), \(-0.85\) (A, Medium), \(-1.29\) (A, High) and the reverse signs for group B: group A leans Low, group B leans High. No single cell is extreme alone; it is the pattern that is significant.</p>
+<p><b>Independent check:</b> scipy's contingency-table test gives \(\chi^2=7.262\), \(\nu=2\), \(p=0.0265\). <b>Special case check:</b> for a \(2\times2\) table the \(\chi^2\) equals \(z^2\) from the two-proportion z-test (data 30/100 vs 45/100: \(\chi^2=4.8\), \(z^2=4.8\)), so Sections 2 and 3 agree where they overlap.</p></div>
+<div class="box mis"><b class="t">Misconceptions</b>
+<p>&bull; A significant result shows <b>association, not causation</b>, and says nothing about how strong it is. Here the effect size is modest (Cramér's \(V=\sqrt{\chi^2/n}=0.17\) for a table with two rows).<br>
+&bull; A large \(n\) makes tiny associations significant: always look at the table, not only at \(p\).<br>
+&bull; The test of independence compares <b>one sample</b> classified two ways; the closely related test of homogeneity compares several groups sampled separately. The arithmetic is identical.</p></div>
+<p class="fwd">Next: instead of a yes/no decision, report an interval of plausible values. It carries the same information as a test, and more.</p>
+
+<h4>Section 3 summary</h4>
+<div class="scroll"><table class="t"><tr><th></th><th>Goodness of fit</th><th>Independence</th></tr>
+<tr><td>Question</td><td>does one categorical variable follow a stated distribution?</td><td>are two categorical variables related?</td></tr>
+<tr><td>Expected \(E\)</td><td>\(np_i\) from the claimed distribution</td><td>\(R_iC_j/n\) from the margins</td></tr>
+<tr><td>Statistic</td><td colspan="2">\(\sum(O-E)^2/E\), right-tailed \(\chi^2\)</td></tr>
+<tr><td>df</td><td>\(k-1-m\)</td><td>\((r-1)(c-1)\)</td></tr>
+<tr><td>Check first</td><td colspan="2">counts not percentages; every \(E\ge5\)</td></tr></table></div>

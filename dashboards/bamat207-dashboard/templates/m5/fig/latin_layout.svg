@@ -1,0 +1,66 @@
+<svg class="fig" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 4 by 4 Latin square: each treatment letter appears once in every row and every column" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="latin_layout-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="latin_layout-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="700" height="340" fill="#fbf8f1"/>
+<text x="181.00" y="46.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">column 1</text>
+<text x="243.00" y="46.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">column 2</text>
+<text x="305.00" y="46.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">column 3</text>
+<text x="367.00" y="46.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">column 4</text>
+<text x="140.00" y="91.00" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">row 1</text>
+<rect x="150.00" y="56.00" width="58.00" height="58.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="179.00" y="86.00" font-size="18" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<text x="179.00" y="104.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">21</text>
+<rect x="212.00" y="56.00" width="58.00" height="58.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="241.00" y="86.00" font-size="18" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<text x="241.00" y="104.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">25</text>
+<rect x="274.00" y="56.00" width="58.00" height="58.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="303.00" y="86.00" font-size="18" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<text x="303.00" y="104.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">30</text>
+<rect x="336.00" y="56.00" width="58.00" height="58.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.6" />
+<text x="365.00" y="86.00" font-size="18" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<text x="365.00" y="104.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">29</text>
+<text x="140.00" y="153.00" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">row 2</text>
+<rect x="150.00" y="118.00" width="58.00" height="58.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="179.00" y="148.00" font-size="18" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<text x="179.00" y="166.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">28</text>
+<rect x="212.00" y="118.00" width="58.00" height="58.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="241.00" y="148.00" font-size="18" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<text x="241.00" y="166.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">31</text>
+<rect x="274.00" y="118.00" width="58.00" height="58.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.6" />
+<text x="303.00" y="148.00" font-size="18" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<text x="303.00" y="166.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">40</text>
+<rect x="336.00" y="118.00" width="58.00" height="58.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="365.00" y="148.00" font-size="18" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<text x="365.00" y="166.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">25</text>
+<text x="140.00" y="215.00" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">row 3</text>
+<rect x="150.00" y="180.00" width="58.00" height="58.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="179.00" y="210.00" font-size="18" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<text x="179.00" y="228.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">33</text>
+<rect x="212.00" y="180.00" width="58.00" height="58.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.6" />
+<text x="241.00" y="210.00" font-size="18" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<text x="241.00" y="228.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">39</text>
+<rect x="274.00" y="180.00" width="58.00" height="58.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="303.00" y="210.00" font-size="18" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<text x="303.00" y="228.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">34</text>
+<rect x="336.00" y="180.00" width="58.00" height="58.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="365.00" y="210.00" font-size="18" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<text x="365.00" y="228.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">32</text>
+<text x="140.00" y="277.00" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">row 4</text>
+<rect x="150.00" y="242.00" width="58.00" height="58.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.6" />
+<text x="179.00" y="272.00" font-size="18" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<text x="179.00" y="290.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">42</text>
+<rect x="212.00" y="242.00" width="58.00" height="58.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.6" />
+<text x="241.00" y="272.00" font-size="18" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<text x="241.00" y="290.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">33</text>
+<rect x="274.00" y="242.00" width="58.00" height="58.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.6" />
+<text x="303.00" y="272.00" font-size="18" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<text x="303.00" y="290.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">40</text>
+<rect x="336.00" y="242.00" width="58.00" height="58.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.6" />
+<text x="365.00" y="272.00" font-size="18" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<text x="365.00" y="290.00" font-size="11" text-anchor="middle" fill="#1d2433" font-weight="normal">40</text>
+<text x="480.00" y="110.00" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">rows = one blocking factor</text>
+<text x="480.00" y="128.00" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">(e.g. soil strip)</text>
+<text x="480.00" y="168.00" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">columns = a second one</text>
+<text x="480.00" y="186.00" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">(e.g. irrigation channel)</text>
+<text x="480.00" y="226.00" font-size="12" text-anchor="start" fill="#6b7280" font-weight="normal">small numbers = response</text>
+<text x="350.00" y="330.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">Response under each letter. 16 plots test 4 treatments while blocking twice.</text>
+</svg>

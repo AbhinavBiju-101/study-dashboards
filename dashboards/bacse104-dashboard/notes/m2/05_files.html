@@ -1,0 +1,255 @@
+<h2 id="m2-files">5. File operations</h2>
+<p class="lead">Variables live in RAM and disappear when the program ends. A <b>file</b> is a named collection of bytes on disk. Reading and writing files lets programs save results, load data and exchange information with other programs.</p>
+
+<h3 id="m2-files-text">5.1 Text files</h3>
+<p class="lead">C talks to a file through a <b>stream</b>: a <c>FILE *</c> variable returned by <c>fopen</c>. You never touch the disk directly; the library keeps a buffer in memory and moves data to and from the disk for you.</p>
+<div class="box def">
+<p>The life of a file in C (declared in <c>&lt;stdio.h&gt;</c>):</p>
+<ol>
+<li><b>Open:</b> <c>FILE *fp = fopen("name", "mode");</c> returns <c>NULL</c> if the file cannot be opened.</li>
+<li><b>Check:</b> test <c>fp == NULL</c>; use <c>perror("fopen")</c> to print the reason.</li>
+<li><b>Use:</b> read or write with the functions below.</li>
+<li><b>Close:</b> <c>fclose(fp);</c> flushes buffered data and releases the file.</li>
+</ol>
+</div>
+<figure class="fig"><!--svg:file_flow--><figcaption><b>What to notice:</b> data passes through the buffer, so a file that is never closed (or a crash before <c>fclose</c>) can lose the last bytes written.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>Mode</th><th>Meaning</th><th>If the file exists</th><th>If it does not</th></tr>
+<tr><td><c>"r"</c></td><td>read</td><td>opens at the start</td><td>fails (NULL)</td></tr>
+<tr><td><c>"w"</c></td><td>write</td><td><b>erases</b> the contents</td><td>creates it</td></tr>
+<tr><td><c>"a"</c></td><td>append (write at the end)</td><td>keeps contents, adds at the end</td><td>creates it</td></tr>
+<tr><td><c>"r+"</c></td><td>read and write</td><td>opens at the start, keeps contents</td><td>fails</td></tr>
+<tr><td><c>"w+"</c></td><td>read and write</td><td>erases</td><td>creates it</td></tr>
+<tr><td><c>"a+"</c></td><td>read and append</td><td>keeps; writes go to the end</td><td>creates it</td></tr>
+</table></div>
+<p class="mini">Add <c>b</c> for binary mode: <c>"rb"</c>, <c>"wb"</c>, <c>"r+b"</c> (see 5.2).</p>
+<div class="tw"><table>
+<tr><th>Task</th><th>Write</th><th>Read</th></tr>
+<tr><td>Formatted text (like printf/scanf)</td><td><c>fprintf(fp, fmt, ...)</c></td><td><c>fscanf(fp, fmt, ...)</c> returns items read</td></tr>
+<tr><td>A line / string</td><td><c>fputs(s, fp)</c></td><td><c>fgets(buf, size, fp)</c> returns NULL at end</td></tr>
+<tr><td>One character</td><td><c>fputc(c, fp)</c></td><td><c>fgetc(fp)</c> returns <c>EOF</c> at end</td></tr>
+</table></div>
+<div class="box ex">
+<p>Write three records, read them back, append one, count lines, and see how a missing file is reported.</p>
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    FILE *fp = fopen("students.txt", "w");            /* create / truncate */
+    if (fp == NULL) { perror("fopen"); return 1; }
+    fprintf(fp, "%d %s %.1f\n", 101, "Asha", 88.5);
+    fprintf(fp, "%d %s %.1f\n", 102, "Ravi", 72.0);
+    fprintf(fp, "%d %s %.1f\n", 103, "Meena", 91.0);
+    fclose(fp);
+
+    fp = fopen("students.txt", "r");
+    if (fp == NULL) { perror("fopen"); return 1; }
+    int id, n = 0; char name[20]; float m; double sum = 0;
+    while (fscanf(fp, "%d %19s %f", &id, name, &m) == 3) {   /* stop when a record cannot be read */
+        printf("%d %s %.1f\n", id, name, m);
+        sum += m; n++;
+    }
+    fclose(fp);
+    printf("records=%d average=%.2f\n", n, sum / n);
+
+    fp = fopen("students.txt", "a");                  /* append: keeps old data */
+    fputs("104 Kiran 65.0\n", fp);
+    fclose(fp);
+
+    fp = fopen("students.txt", "r");
+    char line[80]; int lines = 0;
+    while (fgets(line, sizeof line, fp) != NULL) lines++;
+    fclose(fp);
+    printf("lines now: %d\n", lines);
+
+    fp = fopen("missing.txt", "r");
+    if (fp == NULL) printf("missing.txt could not be opened\n");
+    return 0;
+}
+</pre>
+<pre class="out">
+101 Asha 88.5
+102 Ravi 72.0
+103 Meena 91.0
+records=3 average=83.83
+lines now: 4
+missing.txt could not be opened
+</pre>
+<p><b>Check:</b> (88.5 + 72 + 91) / 3 = 83.83. The read loop ends when <c>fscanf</c> returns anything other than 3 (end of file). Mode <c>"a"</c> added a fourth line instead of erasing the three.</p>
+</div>
+<div class="box ex">
+<p>Character-level reading with <c>fgetc</c>, which returns an <c>int</c> so that <c>EOF</c> (&minus;1) can be told apart from every real character:</p>
+<pre class="code" data-run>
+#include <stdio.h>
+int main(void) {
+    FILE *fp = fopen("note.txt", "w");
+    fputs("C is fun\nFiles too\n", fp);
+    fclose(fp);
+
+    fp = fopen("note.txt", "r");
+    int ch, chars = 0, lines = 0;
+    while ((ch = fgetc(fp)) != EOF) {
+        chars++;
+        if (ch == '\n') lines++;
+    }
+    fclose(fp);
+    printf("chars=%d lines=%d\n", chars, lines);
+    return 0;
+}
+</pre>
+<pre class="out">
+chars=19 lines=2
+</pre>
+<p><b>Check:</b> "C is fun" is 8 characters plus a newline (9); "Files too" is 9 plus a newline (10); total 19.</p>
+</div>
+<div class="box mis">
+<p><b><c>while (!feof(fp))</c> is the right loop.</b> <c>feof</c> becomes true only <i>after</i> a read has already failed, so the loop body runs once too often (often repeating the last record). Test the return value of the read instead: <c>while (fscanf(...) == 3)</c> or <c>while (fgets(...) != NULL)</c>.</p>
+<p><b>Mode <c>"w"</c> just opens for writing.</b> It also <b>deletes</b> the existing contents immediately. Use <c>"a"</c> to add to a file.</p>
+<p><b>Skipping the NULL check or <c>fclose</c>.</b> A failed <c>fopen</c> followed by a read crashes; a missing <c>fclose</c> can lose buffered output.</p>
+</div>
+<p class="fwd">Next: text files convert everything to characters. For whole structures it is simpler and exact to store the raw bytes.</p>
+
+<h3 id="m2-files-binary">5.2 Binary files</h3>
+<div class="box def">
+<p>A <b>binary file</b> stores values exactly as they are in memory. Open with mode <c>"b"</c> and use:</p>
+<ul>
+<li><c>size_t fwrite(const void *ptr, size_t size, size_t count, FILE *fp)</c></li>
+<li><c>size_t fread(void *ptr, size_t size, size_t count, FILE *fp)</c></li>
+</ul>
+<p>Both transfer <c>count</c> items of <c>size</c> bytes starting at <c>ptr</c> and <b>return the number of items actually transferred</b>; a result smaller than <c>count</c> means end of file or an error.</p>
+</div>
+<figure class="fig"><!--svg:text_vs_binary--><figcaption><b>What to notice:</b> the same integer takes five bytes as text (one per digit) and four as binary. The binary copy needs no conversion on the way back in.</figcaption></figure>
+<div class="tw"><table>
+<tr><th></th><th>Text file</th><th>Binary file</th></tr>
+<tr><td>Content</td><td>characters (readable)</td><td>raw bytes</td></tr>
+<tr><td>Functions</td><td>fprintf, fscanf, fgets, fputs</td><td>fwrite, fread</td></tr>
+<tr><td>Numbers</td><td>converted to digits each time</td><td>stored as-is; fixed size</td></tr>
+<tr><td>Record size</td><td>varies</td><td>constant, so you can jump to record <i>n</i> (5.3)</td></tr>
+<tr><td>Portable across machines</td><td>yes</td><td>no (byte order, padding, sizes may differ)</td></tr>
+</table></div>
+<div class="box ex">
+<p>Save an array of structures with one <c>fwrite</c> and read them back one at a time:</p>
+<pre class="code" data-run>
+#include <stdio.h>
+typedef struct { int id; char name[20]; float marks; } Student;
+int main(void) {
+    Student out[3] = { {101, "Asha", 88.5f}, {102, "Ravi", 72.0f}, {103, "Meena", 91.0f} };
+    FILE *fp = fopen("students.dat", "wb");
+    if (fp == NULL) { perror("fopen"); return 1; }
+    size_t w = fwrite(out, sizeof(Student), 3, fp);       /* 3 records in one call */
+    fclose(fp);
+    printf("wrote %zu records of %zu bytes\n", w, sizeof(Student));
+
+    Student in;
+    fp = fopen("students.dat", "rb");
+    int n = 0;
+    while (fread(&in, sizeof in, 1, fp) == 1) {           /* one record per call */
+        printf("%d %s %.1f\n", in.id, in.name, in.marks);
+        n++;
+    }
+    fclose(fp);
+    printf("read %d records\n", n);
+    return 0;
+}
+</pre>
+<pre class="out">
+wrote 3 records of 28 bytes
+101 Asha 88.5
+102 Ravi 72.0
+103 Meena 91.0
+read 3 records
+</pre>
+</div>
+<div class="box ex">
+<p>Measuring the difference from the figure: the same <c>int</c> saved both ways. (The helper uses <c>fseek</c> and <c>ftell</c>, explained in 5.3.)</p>
+<pre class="code" data-run>
+#include <stdio.h>
+long file_size(const char *name) {
+    FILE *f = fopen(name, "rb");
+    fseek(f, 0, SEEK_END);              /* jump to the end ... */
+    long s = ftell(f);                  /* ... and ask where we are */
+    fclose(f);
+    return s;
+}
+int main(void) {
+    int n = 12345;
+    FILE *t = fopen("n.txt", "w");  fprintf(t, "%d", n);            fclose(t);
+    FILE *b = fopen("n.bin", "wb"); fwrite(&n, sizeof n, 1, b);     fclose(b);
+    printf("text file: %ld bytes\n", file_size("n.txt"));
+    printf("binary file: %ld bytes\n", file_size("n.bin"));
+    return 0;
+}
+</pre>
+<pre class="out">
+text file: 5 bytes
+binary file: 4 bytes
+</pre>
+</div>
+<div class="box mis">
+<p><b>Writing a structure that contains pointers.</b> <c>fwrite</c> saves the pointer's <i>address</i>, which means nothing in the next run. Save the data it points to instead.</p>
+<p><b>"A binary file written here can be read anywhere."</b> Only by a program with the same type sizes, byte order and structure padding. For portability use text or a defined format.</p>
+<p><b>Swapping the size and count arguments</b> still works but changes the return value's meaning: <c>fread(&amp;s, sizeof s, 1, fp)</c> returns 1 for one whole record, which is the easiest result to test.</p>
+</div>
+<p class="fwd">Next: reading from the start every time is wasteful; a file position lets us jump.</p>
+
+<h3 id="m2-files-seek">5.3 Random access: fseek, ftell, rewind</h3>
+<div class="box def">
+<p>Every open file has a <b>position indicator</b>: the byte where the next read or write happens. It advances as you read or write. You can move it:</p>
+<ul>
+<li><c>int fseek(FILE *fp, long offset, int origin)</c> moves the position <c>offset</c> bytes from <c>origin</c>: <c>SEEK_SET</c> (start of file), <c>SEEK_CUR</c> (current position), <c>SEEK_END</c> (end of file). Returns 0 on success.</li>
+<li><c>long ftell(FILE *fp)</c> returns the current byte offset.</li>
+<li><c>void rewind(FILE *fp)</c> returns to the start (same as <c>fseek(fp, 0, SEEK_SET)</c>).</li>
+</ul>
+</div>
+<figure class="fig"><!--svg:fseek_diagram--><figcaption><b>What to notice:</b> because every record has the same size, record <i>n</i> starts at byte <i>n</i> &times; <c>sizeof(rec)</c>. You can read or update it without touching the others.</figcaption></figure>
+<div class="box ex">
+<p>Jump straight to a record, update it in place, and measure the file:</p>
+<pre class="code" data-run>
+#include <stdio.h>
+typedef struct { int id; char name[20]; float marks; } Student;
+static void show(FILE *fp, int i) {
+    Student s;
+    fseek(fp, (long)i * sizeof(Student), SEEK_SET);        /* go to record i */
+    if (fread(&s, sizeof s, 1, fp) == 1)
+        printf("rec %d: %d %s %.1f\n", i, s.id, s.name, s.marks);
+}
+int main(void) {
+    Student recs[3] = { {101, "Asha", 88.5f}, {102, "Ravi", 72.0f}, {103, "Meena", 91.0f} };
+    FILE *fp = fopen("db.dat", "wb");
+    fwrite(recs, sizeof(Student), 3, fp);
+    fclose(fp);
+
+    fp = fopen("db.dat", "r+b");                           /* read AND write */
+    show(fp, 2);                                           /* direct access to record 2 */
+
+    Student s;
+    fseek(fp, 1 * sizeof(Student), SEEK_SET);              /* record 1 */
+    fread(&s, sizeof s, 1, fp);
+    s.marks = 80.0f;
+    fseek(fp, -(long)sizeof(Student), SEEK_CUR);           /* step back over it */
+    fwrite(&s, sizeof s, 1, fp);                           /* overwrite in place */
+    fflush(fp);
+    show(fp, 1);
+
+    fseek(fp, 0, SEEK_END);
+    long bytes = ftell(fp);
+    printf("file size %ld bytes = %ld records\n", bytes, bytes / (long)sizeof(Student));
+    rewind(fp);
+    printf("after rewind ftell = %ld\n", ftell(fp));
+    fclose(fp);
+    return 0;
+}
+</pre>
+<pre class="out">
+rec 2: 103 Meena 91.0
+rec 1: 102 Ravi 80.0
+file size 84 bytes = 3 records
+after rewind ftell = 0
+</pre>
+<p><b>Check:</b> 3 records &times; 28 bytes = 84. After <c>fread</c> the position is at the <i>end</i> of record 1, so seeking back by one record size (<c>-sizeof</c> from <c>SEEK_CUR</c>) lands on its start before <c>fwrite</c> overwrites it. Between a read and a write on the same stream you must call <c>fseek</c> (or <c>fflush</c>); that is required by the C standard.</p>
+</div>
+<div class="box mis">
+<p><b>Forgetting to scale by the record size.</b> <c>fseek(fp, 2, SEEK_SET)</c> moves 2 <i>bytes</i>, not 2 records. Use <c>n * sizeof(rec)</c>.</p>
+<p><b>Using arbitrary offsets in text files.</b> On some systems newline translation makes byte counts unreliable in text mode; stick to <c>0</c> or values returned by <c>ftell</c>, or use binary mode for random access.</p>
+<p><b>Switching between reading and writing without a seek.</b> The result is undefined. Always <c>fseek</c> or <c>fflush</c> in between.</p>
+</div>
+<p class="fwd">Next: a different way to feed a program: from the command line that starts it.</p>

@@ -1,0 +1,58 @@
+<svg class="fig" viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Randomised block layout: five blocks, each containing all four treatments in random order" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="rbd_layout-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker><marker id="rbd_layout-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<rect width="700" height="300" fill="#fbf8f1"/>
+<text x="48.00" y="66.00" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">block 1</text>
+<rect x="56.00" y="38.00" width="412.00" height="42.00" rx="6" fill="none" fill-opacity="1" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3" />
+<rect x="62.00" y="42.00" width="92.00" height="34.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.5" />
+<text x="108.00" y="65.00" font-size="15" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<rect x="162.00" y="42.00" width="92.00" height="34.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.5" />
+<text x="208.00" y="65.00" font-size="15" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<rect x="262.00" y="42.00" width="92.00" height="34.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.5" />
+<text x="308.00" y="65.00" font-size="15" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<rect x="362.00" y="42.00" width="92.00" height="34.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.5" />
+<text x="408.00" y="65.00" font-size="15" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<text x="48.00" y="110.00" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">block 2</text>
+<rect x="56.00" y="82.00" width="412.00" height="42.00" rx="6" fill="none" fill-opacity="1" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3" />
+<rect x="62.00" y="86.00" width="92.00" height="34.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.5" />
+<text x="108.00" y="109.00" font-size="15" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<rect x="162.00" y="86.00" width="92.00" height="34.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.5" />
+<text x="208.00" y="109.00" font-size="15" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<rect x="262.00" y="86.00" width="92.00" height="34.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.5" />
+<text x="308.00" y="109.00" font-size="15" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<rect x="362.00" y="86.00" width="92.00" height="34.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.5" />
+<text x="408.00" y="109.00" font-size="15" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<text x="48.00" y="154.00" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">block 3</text>
+<rect x="56.00" y="126.00" width="412.00" height="42.00" rx="6" fill="none" fill-opacity="1" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3" />
+<rect x="62.00" y="130.00" width="92.00" height="34.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.5" />
+<text x="108.00" y="153.00" font-size="15" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<rect x="162.00" y="130.00" width="92.00" height="34.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.5" />
+<text x="208.00" y="153.00" font-size="15" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<rect x="262.00" y="130.00" width="92.00" height="34.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.5" />
+<text x="308.00" y="153.00" font-size="15" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<rect x="362.00" y="130.00" width="92.00" height="34.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.5" />
+<text x="408.00" y="153.00" font-size="15" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<text x="48.00" y="198.00" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">block 4</text>
+<rect x="56.00" y="170.00" width="412.00" height="42.00" rx="6" fill="none" fill-opacity="1" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3" />
+<rect x="62.00" y="174.00" width="92.00" height="34.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.5" />
+<text x="108.00" y="197.00" font-size="15" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<rect x="162.00" y="174.00" width="92.00" height="34.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.5" />
+<text x="208.00" y="197.00" font-size="15" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<rect x="262.00" y="174.00" width="92.00" height="34.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.5" />
+<text x="308.00" y="197.00" font-size="15" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<rect x="362.00" y="174.00" width="92.00" height="34.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.5" />
+<text x="408.00" y="197.00" font-size="15" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<text x="48.00" y="242.00" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">block 5</text>
+<rect x="56.00" y="214.00" width="412.00" height="42.00" rx="6" fill="none" fill-opacity="1" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3" />
+<rect x="62.00" y="218.00" width="92.00" height="34.00" rx="5" fill="#cfe6ee" fill-opacity="1" stroke="#1f6f8b" stroke-width="1.5" />
+<text x="108.00" y="241.00" font-size="15" text-anchor="middle" fill="#1f6f8b" font-weight="bold">A</text>
+<rect x="162.00" y="218.00" width="92.00" height="34.00" rx="5" fill="#fde3d3" fill-opacity="1" stroke="#c2410c" stroke-width="1.5" />
+<text x="208.00" y="241.00" font-size="15" text-anchor="middle" fill="#c2410c" font-weight="bold">B</text>
+<rect x="262.00" y="218.00" width="92.00" height="34.00" rx="5" fill="#eadcf3" fill-opacity="1" stroke="#7a3e9d" stroke-width="1.5" />
+<text x="308.00" y="241.00" font-size="15" text-anchor="middle" fill="#7a3e9d" font-weight="bold">D</text>
+<rect x="362.00" y="218.00" width="92.00" height="34.00" rx="5" fill="#d6efe0" fill-opacity="1" stroke="#2e7d4f" stroke-width="1.5" />
+<text x="408.00" y="241.00" font-size="15" text-anchor="middle" fill="#2e7d4f" font-weight="bold">C</text>
+<text x="600.00" y="120.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">every treatment</text>
+<text x="600.00" y="136.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">appears once</text>
+<text x="600.00" y="152.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">in every block</text>
+<text x="350.00" y="290.00" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">Randomise within each block, not across the whole field; blocks are chosen so that units inside one are similar.</text>
+</svg>

@@ -1,0 +1,149 @@
+<h2 id="m3-electrical">1. Electrical materials</h2>
+<p class="lead">Copper carries current to your house, silicon switches it in a chip, glass stops it, and a cooled niobium alloy carries it with no loss at all. Same electrons, same charge, wildly different behaviour. The difference is entirely in how the electrons of the solid are arranged in energy.</p>
+
+<h3 id="m3-electrical-ohm">1.1 Ohm’s law, resistance, resistivity and conductivity</h3>
+<div class="box def"><p><strong>Ohm’s law:</strong> the current through a conductor is proportional to the voltage across it at constant temperature: <strong>V = IR</strong>. R is the <strong>resistance</strong> (ohm, Ω). Materials obeying it are called <em>ohmic</em>.</p></div>
+<p>R depends on the sample (length, area), not just the material. To compare materials we strip out the geometry:</p>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="A wire of length L and cross-sectional area A">
+<defs><marker id="o1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="o2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+<rect x="120" y="55" width="360" height="50" fill="#c8793f" stroke="#333" stroke-width="2"/><ellipse cx="480" cy="80" rx="12" ry="25" fill="#e3a46f" stroke="#333" stroke-width="2"/>
+<line x1="120" y1="132" x2="480" y2="132" stroke="#555" stroke-width="1.5" marker-start="url(#o1)" marker-end="url(#o1)"/><text x="300" y="152" text-anchor="middle" font-size="14" font-weight="700">length L</text>
+<text x="515" y="84" font-size="14" font-weight="700">area A</text>
+<path d="M60,80 H115" stroke="#b3261e" stroke-width="3" marker-end="url(#o2)"/><text x="60" y="68" font-size="12" fill="#b3261e">I (current)</text>
+<text x="300" y="86" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">R = ρ L / A</text>
+</svg>
+<figcaption>Longer wire: more resistance (more collisions along the path). Thicker wire: less resistance (more parallel paths).</figcaption></figure>
+<div class="eq">R = ρ L/A &nbsp;&nbsp; (ρ = resistivity, Ω m) &nbsp;&nbsp; σ = 1/ρ &nbsp;&nbsp; (σ = conductivity, S m⁻¹)</div>
+<p>ρ is a property of the <em>material</em> (at a given T). Microscopic form of Ohm’s law: J = σE (current density = conductivity × electric field).</p>
+<div class="tbl"><table><tr><th>Material</th><th>ρ at 20 °C (Ω m)</th><th>Class</th></tr>
+<tr><td>Silver</td><td>1.59 × 10⁻⁸</td><td>metal</td></tr>
+<tr><td>Copper</td><td>1.68 × 10⁻⁸</td><td>metal</td></tr>
+<tr><td>Aluminium</td><td>2.65 × 10⁻⁸</td><td>metal</td></tr>
+<tr><td>Intrinsic silicon</td><td>≈ 10³</td><td>semiconductor</td></tr>
+<tr><td>Glass</td><td>10¹⁰ – 10¹⁴</td><td>insulator</td></tr>
+<tr><td>PTFE (Teflon)</td><td>&gt; 10²³</td><td>insulator</td></tr></table></div>
+<p>Notice the range: about <strong>30 orders of magnitude</strong>, the widest spread of any common physical property. That is the thing band theory (1.2) has to explain.</p>
+<h4>Microscopic picture: drift and mobility</h4>
+<p>Free electrons in an applied field accelerate, scatter off lattice vibrations and impurities every ~10⁻¹⁴ s, and end up drifting at a slow average <strong>drift velocity</strong> v<sub>d</sub> = μE, where μ is the <strong>mobility</strong> (m² V⁻¹ s⁻¹). Then</p>
+<div class="eq">σ = n e μ &nbsp;&nbsp; (n = carrier density, e = 1.602 × 10⁻¹⁹ C) &nbsp;&nbsp; I = n e A v<sub>d</sub></div>
+<div class="box ex"><p><strong>A copper wire.</strong> L = 100 m, diameter 1.0 mm (A = π(0.5 × 10⁻³)² = 7.85 × 10⁻⁷ m²), ρ = 1.68 × 10⁻⁸ Ω m.</p>
+<p>R = ρL/A = 1.68 × 10⁻⁸ × 100/7.85 × 10⁻⁷ = <strong>2.14 Ω</strong>. At I = 2.0 A: V = IR = <strong>4.28 V</strong>, heating power P = I²R = <strong>8.56 W</strong>. Conductivity σ = 1/ρ = 5.95 × 10⁷ S m⁻¹.</p>
+<p><strong>Drift speed.</strong> Copper has n ≈ 8.5 × 10²⁸ m⁻³ (about one free electron per atom). v<sub>d</sub> = I/(neA) = 2.0/(8.5 × 10²⁸ × 1.602 × 10⁻¹⁹ × 7.85 × 10⁻⁷) = <strong>1.9 × 10⁻⁴ m s⁻¹ ≈ 0.19 mm s⁻¹</strong>. The electrons crawl; the <em>signal</em> (the field) travels at nearly light speed, which is why a lamp lights instantly. Mobility: μ = σ/(ne) = 5.95 × 10⁷/(8.5 × 10²⁸ × 1.602 × 10⁻¹⁹) = <strong>4.4 × 10⁻³ m² V⁻¹ s⁻¹</strong>.</p></div>
+<div class="box mis"><p><strong>“Electrons race along the wire at the speed of light.”</strong> They drift at fractions of a millimetre per second; it is the electric field that propagates quickly. <strong>“Resistivity depends on the wire’s size.”</strong> That is resistance. Resistivity belongs to the material (and temperature).</p></div>
+
+<h3 id="m3-electrical-bands">1.2 Classification: metals, semiconductors and insulators</h3>
+<p>Isolated atoms have sharp energy levels. In a solid of ~10²³ atoms the levels merge into <strong>bands</strong> (closely spaced, almost continuous), separated by <strong>band gaps</strong> where no electron states exist. Electrons fill from the bottom (Pauli exclusion). Only electrons that can move into <em>empty states nearby in energy</em> can respond to a field and carry current.</p>
+<figure>{% include "m3/fig_bands.svg" %}<figcaption>Metals: the top occupied band is only partly filled (or overlaps the next). Semiconductors and insulators: the valence band is full, and the conduction band empty, separated by a gap E<sub>g</sub>. The classification is just the size of that gap.</figcaption></figure>
+<div class="tbl"><table><tr><th>Class</th><th>Band picture</th><th>Typical ρ</th><th>ρ vs T</th><th>Examples</th></tr>
+<tr><td>Metal</td><td>partly filled band or overlap, no gap</td><td>10⁻⁸ Ω m</td><td>rises with T</td><td>Cu, Al, Ag, Fe</td></tr>
+<tr><td>Semiconductor</td><td>E<sub>g</sub> ≈ 0.1–3 eV</td><td>10⁻⁵ – 10⁶ Ω m (tunable)</td><td>falls with T</td><td>Si 1.12, Ge 0.67, GaAs 1.42 eV</td></tr>
+<tr><td>Insulator</td><td>E<sub>g</sub> ≳ 4 eV</td><td>&gt; 10¹⁰ Ω m</td><td>very large; breakdown at high T/field</td><td>diamond 5.5, SiO₂ ≈ 9 eV</td></tr>
+<tr><td>Superconductor</td><td>special paired state below T<sub>c</sub> (1.5)</td><td>0 (exactly)</td><td>drops to 0 at T<sub>c</sub></td><td>Nb, NbTi, YBCO</td></tr></table></div>
+<p><strong>Why the gap decides conduction.</strong> Thermal energy at 300 K is kT = 0.0257 eV. To carry current an electron must be lifted into the conduction band. For Si (1.12 eV) the Boltzmann-type factor e<sup>−E<sub>g</sub>/2kT</sup> = e<sup>−21.8</sup> ≈ 3 × 10⁻¹⁰ gives a few electrons in 10¹²; for diamond (5.5 eV), e<sup>−107</sup> ≈ 10⁻⁴⁷: effectively none.</p>
+<div class="box ex"><p><strong>Which wavelength of light can excite an electron across the gap?</strong> λ = 1240/E<sub>g</sub> (nm, eV): Si 1.12 eV → 1107 nm (infrared); GaAs 1.42 eV → 873 nm; diamond 5.5 eV → 225 nm (UV), which is why diamond is transparent to visible light. Insulators with E<sub>g</sub> &gt; 3.1 eV transmit all visible photons and look clear; metals reflect (many free electrons respond) and look shiny. This is the same relation used for solar cells in Module 2.</p></div>
+<div class="box mis"><p><strong>“Insulators have no electrons.”</strong> They have just as many; but all of them are tied up in a full band with no empty state close enough to move into. <strong>“A semiconductor is a poor metal.”</strong> It is a different state: its conductivity is <em>tunable</em> (by doping, light, T) over many orders of magnitude, which a metal’s is not, and that is the basis of all electronics.</p></div>
+
+<h3 id="m3-electrical-intrinsic">1.3 Intrinsic semiconductors (silicon)</h3>
+<div class="box def"><p>An <strong>intrinsic semiconductor</strong> is a pure, defect-free crystal. Each Si atom (4 valence electrons) bonds covalently to four neighbours. At 0 K the valence band is full, the conduction band empty: an insulator. Thermal energy breaks some bonds, lifting an electron to the conduction band and leaving a <strong>hole</strong> in the valence band. Electrons and holes are created <em>in pairs</em>, so n = p = n<sub>i</sub>.</p></div>
+<ul><li><strong>Electrons</strong> (n) carry negative charge in the conduction band; <strong>holes</strong> (p) behave as positive carriers in the valence band (neighbouring electrons hop into the vacancy, so the hole moves the other way).</li>
+<li><strong>Conductivity:</strong> σ = e(nμ<sub>e</sub> + pμ<sub>h</sub>) = n<sub>i</sub> e(μ<sub>e</sub> + μ<sub>h</sub>). For Si at 300 K: μ<sub>e</sub> ≈ 0.135, μ<sub>h</sub> ≈ 0.048 m² V⁻¹ s⁻¹ (electrons are more mobile).</li>
+<li><strong>Intrinsic carrier concentration:</strong> n<sub>i</sub> ∝ T<sup>3/2</sup> exp(−E<sub>g</sub>/2kT). For Si, n<sub>i</sub> ≈ 10¹⁶ m⁻³ (10¹⁰ cm⁻³) at 300 K, versus 5 × 10²⁸ atoms m⁻³, so roughly one broken bond per 10¹² atoms.</li>
+<li>The <strong>Fermi level</strong> E<sub>F</sub> (the energy at which an orbital is half-likely to be occupied) lies near the middle of the gap in an intrinsic semiconductor.</li></ul>
+<div class="box ex"><p><strong>Conductivity of intrinsic Si.</strong> σ = 10¹⁶ × 1.602 × 10⁻¹⁹ × (0.135 + 0.048) = <strong>2.9 × 10⁻⁴ S m⁻¹</strong>, ρ ≈ <strong>3.4 × 10³ Ω m</strong>, consistent with the table value in 1.1 (the textbook ρ = 2.3 × 10³ Ω m uses n<sub>i</sub> = 1.5 × 10¹⁶). Compare copper: σ = 6 × 10⁷, which is 2 × 10¹¹ times larger.</p>
+<p><strong>Heating the crystal.</strong> From 300 K to 350 K: n<sub>i</sub> rises by (350/300)<sup>3/2</sup> × exp[(E<sub>g</sub>/2k)(1/300 − 1/350)] = 1.26 × exp(6499 × 4.76 × 10⁻⁴) = 1.26 × 22.1 = <strong>≈ 28-fold</strong>. A 50 K rise multiplies conductivity by almost 30, the opposite of a metal, whose resistance <em>rises</em> (1.6).</p></div>
+<h4>Why silicon?</h4>
+<p>E<sub>g</sub> of 1.12 eV is large enough that devices work at room temperature and well above (Ge, 0.67 eV, leaks too much when warm), yet small enough to match sunlight (Module 2). Si is abundant (sand), forms a superb insulating oxide (SiO₂) that makes transistors possible, and can be refined to ppb purity (Module 2, 4.5).</p>
+<div class="box mis"><p><strong>“Holes are real particles, like positrons.”</strong> A hole is the <em>absence</em> of an electron in a nearly-full band; it behaves as a positive charge carrier with its own effective mass. The concept simplifies the maths of a vast number of electrons.</p></div>
+
+<h3 id="m3-electrical-extrinsic">1.4 Extrinsic semiconductors: n-type and p-type</h3>
+<p>Intrinsic Si is a poor conductor, and its conductivity is at the mercy of temperature. Adding a controlled trace of impurity (<strong>doping</strong>, about 1 atom in 10⁶–10⁹) fixes both.</p>
+<figure>{% include "m3/fig_doped.svg" %}<figcaption>Dopants add energy levels inside the gap, so close to a band edge (≈ 0.045 eV, vs kT = 0.026 eV) that nearly all are ionised at room temperature.</figcaption></figure>
+<div class="tbl"><table><tr><th></th><th>n-type</th><th>p-type</th></tr>
+<tr><td>Dopant (group)</td><td>P, As, Sb (group V, 5 valence e⁻): <strong>donors</strong></td><td>B, Al, Ga (group III, 3 valence e⁻): <strong>acceptors</strong></td></tr>
+<tr><td>What happens</td><td>the 5th electron is loosely bound, donated to the CB</td><td>one bond lacks an electron; takes one from the VB, creating a hole</td></tr>
+<tr><td>Majority / minority</td><td>electrons / holes</td><td>holes / electrons</td></tr>
+<tr><td>Fermi level</td><td>moves up, near the CB</td><td>moves down, near the VB</td></tr>
+<tr><td>Net charge</td><td colspan="2">neutral: carriers are balanced by the fixed ions (P⁺ or B⁻)</td></tr></table></div>
+<p><strong>Mass-action law:</strong> np = n<sub>i</sub>² in equilibrium. Adding electrons forces the hole count down.</p>
+<div class="box ex"><p><strong>Phosphorus-doped Si</strong> with N<sub>D</sub> = 10²² m⁻³ (10¹⁶ cm⁻³). Almost every donor is ionised, so n ≈ N<sub>D</sub> = 10²² m⁻³ and p = n<sub>i</sub>²/n = (10¹⁶)²/10²² = <strong>10¹⁰ m⁻³</strong> (a millionth of the intrinsic hole count).</p>
+<p>σ ≈ n e μ<sub>e</sub> = 10²² × 1.602 × 10⁻¹⁹ × 0.135 = <strong>216 S m⁻¹</strong> (ρ = 4.6 × 10⁻³ Ω m = 0.46 Ω cm). That is <strong>7.4 × 10⁵ times</strong> the intrinsic value, from one doping atom in 5 million Si atoms (10²²/5 × 10²⁸ = 2 × 10⁻⁷).</p></div>
+<h4>Why doping matters</h4>
+<ul><li>Conductivity becomes <em>designable</em> (choose N<sub>D</sub> or N<sub>A</sub>) and mostly temperature-independent over the working range.</li>
+<li>Choosing the <em>type</em> allows p–n junctions (1.8): diodes, solar cells (Module 2, 4.1), LEDs, transistors.</li>
+<li>Compound semiconductors dope similarly (GaAs: Si on Ga site → n; Zn → p).</li></ul>
+<div class="box mis"><p><strong>“n-type material is negatively charged.”</strong> It is neutral: the extra electrons come with an equal number of fixed P⁺ ions. <strong>“Doping adds charge carriers from outside.”</strong> The carriers come from the dopant atoms themselves, which sit in the lattice.</p></div>
+
+<h3 id="m3-electrical-super">1.5 Superconductors</h3>
+<div class="box def"><p>A <strong>superconductor</strong> is a material whose electrical resistance falls to <em>exactly zero</em> below a critical temperature T<sub>c</sub>. Discovered by Kamerlingh Onnes in 1911, when mercury lost all resistance at 4.2 K.</p></div>
+<h4>Two defining properties</h4>
+<ol><li><strong>Zero resistance.</strong> A current set up in a closed superconducting loop circulates with no measurable decay (estimates exceed 10⁵ years). This is more than “very low resistance”.</li>
+<li><strong>Meissner effect.</strong> A superconductor expels magnetic field from its interior (perfect diamagnetism, χ = −1). It is not just a perfect conductor: cooling it <em>in</em> a field still expels the field. That is why a magnet floats above a superconductor (levitation).</li></ol>
+<figure>
+<svg viewBox="0 0 680 230" role="img" aria-label="Meissner effect: magnetic field lines pass through a normal metal but are expelled by a superconductor">
+<text x="170" y="24" text-anchor="middle" font-size="14" font-weight="700">T &gt; T_c : normal</text><text x="510" y="24" text-anchor="middle" font-size="14" font-weight="700">T &lt; T_c : superconducting</text>
+<g stroke="#2a5fd0" stroke-width="2" fill="none"><path d="M40,70 H300"/><path d="M40,100 H300"/><path d="M40,130 H300"/><path d="M40,160 H300"/><path d="M40,190 H300"/></g>
+<rect x="110" y="75" width="120" height="115" rx="14" fill="#e6e6e6" stroke="#555" stroke-width="2.5"/>
+<text x="170" y="138" text-anchor="middle" font-size="12">field penetrates</text>
+<g stroke="#2a5fd0" stroke-width="2" fill="none"><path d="M380,70 H430 C455,70 455,60 470,60 C560,60 560,70 590,70 H640"/><path d="M380,100 C440,100 440,78 470,78 H560 C590,78 590,100 640,100"/><path d="M380,130 C420,130 420,78 440,78"/><path d="M380,160 C420,160 420,190 440,190"/><path d="M380,190 H430 C455,190 455,202 470,202 H560 C590,202 590,190 640,190"/><path d="M380,160 H640" opacity="0"/></g>
+<rect x="450" y="90" width="120" height="100" rx="14" fill="#cfe0f0" stroke="#2a5fd0" stroke-width="2.5"/>
+<text x="510" y="132" text-anchor="middle" font-size="12">B = 0 inside</text><text x="510" y="148" text-anchor="middle" font-size="12">(field expelled)</text>
+<text x="340" y="222" text-anchor="middle" font-size="12" fill="#555">Field lines bend around the superconducting block.</text>
+</svg>
+<figcaption>Surface screening currents flow in a thin layer (the penetration depth, tens of nm) and exactly cancel the applied field inside.</figcaption></figure>
+<h4>Critical limits</h4>
+<p>Superconductivity is destroyed if T &gt; T<sub>c</sub>, or the magnetic field exceeds a <strong>critical field</strong> H<sub>c</sub>, or the current density exceeds a <strong>critical current</strong> J<sub>c</sub> (the current’s own magnetic field is enough to quench it). A useful material needs all three to be high.</p>
+<h4>Type I and Type II</h4>
+<div class="tbl"><table><tr><th></th><th>Type I</th><th>Type II</th></tr>
+<tr><td>Transition in field</td><td>abrupt at one H<sub>c</sub> (low)</td><td>gradual between H<sub>c1</sub> and H<sub>c2</sub> (H<sub>c2</sub> very high)</td></tr>
+<tr><td>Between</td><td>—</td><td><em>mixed (vortex) state</em>: flux enters as quantised tubes, material still has zero resistance</td></tr>
+<tr><td>Materials</td><td>pure elements: Hg, Pb, Sn, Al</td><td>alloys and compounds: Nb, NbTi, Nb₃Sn, all high-T<sub>c</sub> ceramics</td></tr>
+<tr><td>Use</td><td>mostly scientific</td><td>all practical magnets and cables</td></tr></table></div>
+<h4>Theory in brief (BCS)</h4>
+<p>In 1957 Bardeen, Cooper and Schrieffer explained conventional superconductors: an electron distorts the lattice, which attracts a second electron (through a phonon). The two form a <strong>Cooper pair</strong> (opposite spin and momentum). Pairs behave as bosons and condense into one coherent quantum state that cannot scatter one pair at a time without paying an energy gap Δ: below T<sub>c</sub> there is not enough thermal energy to break pairs, so there is no resistance. The gap is E<sub>g</sub> ≈ 3.5 k<sub>B</sub>T<sub>c</sub>.</p>
+<div class="box ex"><p><strong>Niobium</strong> (T<sub>c</sub> = 9.2 K): E<sub>g</sub> ≈ 3.5 × 8.617 × 10⁻⁵ eV K⁻¹ × 9.2 K = <strong>2.8 meV</strong>, about 400 times smaller than silicon’s 1.12 eV gap; that’s why it vanishes so easily with heat. Flux is quantised in units of Φ₀ = h/2e = <strong>2.07 × 10⁻¹⁵ Wb</strong> (the “2e” is evidence that charge carriers are pairs).</p></div>
+<div class="tbl"><table><tr><th>Material</th><th>T<sub>c</sub> (K)</th><th>Notes</th></tr>
+<tr><td>Hg</td><td>4.2</td><td>first superconductor (1911)</td></tr>
+<tr><td>Nb</td><td>9.2</td><td>element with highest T<sub>c</sub> at ambient pressure</td></tr>
+<tr><td>NbTi</td><td>≈ 9–10</td><td>ductile wire: MRI, accelerators; cooled by liquid helium (4.2 K)</td></tr>
+<tr><td>Nb₃Sn</td><td>18</td><td>stronger fields, brittle</td></tr>
+<tr><td>MgB₂</td><td>39</td><td>simple, cheap compound</td></tr>
+<tr><td>YBa₂Cu₃O₇ (YBCO)</td><td>≈ 92</td><td>cuprate (1987): first above liquid-nitrogen 77 K</td></tr>
+<tr><td>Hg-cuprates</td><td>≈ 133–138</td><td>highest at ambient pressure</td></tr>
+<tr><td>H₃S (high pressure)</td><td>≈ 200</td><td>needs ~150 GPa, i.e. extreme pressure</td></tr></table></div>
+<h4>Applications</h4>
+<ul><li><strong>MRI scanners</strong>: NbTi coils at 4.2 K make 1.5–3 T fields continuously; the current is never refreshed.</li>
+<li><strong>Particle accelerators</strong> (the LHC dipoles are NbTi at 1.9 K, about 8 T) and fusion magnets.</li>
+<li><strong>Maglev trains</strong>: levitation and propulsion with superconducting magnets.</li>
+<li><strong>SQUIDs</strong>: detect fields as small as 10⁻¹⁵ T (brain imaging, geology).</li>
+<li><strong>Power cables and fault-current limiters</strong>: no I²R loss in the conductor, but you pay for cooling.</li></ul>
+<div class="box mis"><p><strong>“A superconductor is a very good conductor like silver.”</strong> Silver at 4 K still has some resistance and its field is not expelled; a superconductor has <em>zero</em> resistance and is perfectly diamagnetic. In fact, good normal conductors (Cu, Ag, Au) are <em>not</em> superconductors: strong electron–phonon coupling, the cause of ordinary resistance, is what makes the pairing work.</p></div>
+
+<h3 id="m3-electrical-temp">1.6 Temperature dependence of resistivity <span class="pill">extra</span></h3>
+<figure>{% include "m3/fig_rhoT.svg" %}<figcaption>Three opposite behaviours, one thing in common: the answer comes from the number of carriers and how often they scatter.</figcaption></figure>
+<ul><li><strong>Metals:</strong> carrier density n is fixed; heating increases lattice vibrations, which scatter electrons more, so μ falls and ρ rises roughly linearly: <strong>ρ(T) = ρ₀[1 + α(T − T₀)]</strong> (α ≈ 0.0039 K⁻¹ for Cu). Even at 0 K, impurities leave a residual resistivity (Matthiessen’s rule: ρ = ρ<sub>thermal</sub> + ρ<sub>impurity</sub>).</li>
+<li><strong>Semiconductors:</strong> heating creates carriers exponentially (n<sub>i</sub> ∝ e<sup>−E<sub>g</sub>/2kT</sup>); this outweighs the small mobility loss, so ρ <em>falls</em>. Used in <strong>thermistors</strong> (NTC) as temperature sensors. Doped Si shows a flat region where all dopants are ionised, and mobility falls with T, so resistance rises slightly; at very high T intrinsic carriers take over.</li>
+<li><strong>Superconductors:</strong> ρ = 0 below T<sub>c</sub>.</li></ul>
+<div class="box ex"><p><strong>Cu wire at 100 °C.</strong> R(100 °C)/R(25 °C) = 1 + 0.0039 × 75 = <strong>1.29</strong>: the 2.14 Ω wire of 1.1 becomes 2.76 Ω, and its power loss at fixed current rises 29 %. This is why electrical cables are derated at high ambient temperature, and why a toaster’s nichrome (α ≈ 0.0004, tiny) keeps a stable power.</p></div>
+<div class="box mis"><p><strong>“All materials get more resistive when heated.”</strong> Only metals. Semiconductors and insulators become <em>less</em> resistive, and this is also why thermal runaway is a danger in semiconductor devices.</p></div>
+
+<h3 id="m3-electrical-hall">1.7 Hall effect and carrier type <span class="pill">extra</span></h3>
+<p>How do we know whether a semiconductor is n-type or p-type, and how many carriers it has? Pass a current I along a slab (thickness t) in a magnetic field B perpendicular to it. The magnetic force deflects the moving carriers sideways, and charge builds up on one edge until the electric force balances it: a transverse <strong>Hall voltage</strong>.</p>
+<div class="eq">V<sub>H</sub> = IB/(n e t) &nbsp;&nbsp; R<sub>H</sub> = 1/(n e) (for electrons: R<sub>H</sub> = −1/(ne)) &nbsp;&nbsp; μ = |R<sub>H</sub>| σ</div>
+<ul><li>The <strong>sign</strong> of V<sub>H</sub> tells the carrier type (reverses for holes); the magnitude gives n; combined with σ it gives the mobility.</li></ul>
+<div class="box ex"><p>n-Si slab with n = 10²² m⁻³, t = 0.50 mm, I = 1.0 mA, B = 0.50 T: V<sub>H</sub> = (1.0 × 10⁻³)(0.50)/(10²² × 1.602 × 10⁻¹⁹ × 5.0 × 10⁻⁴) = 5.0 × 10⁻⁴/0.801 = <strong>0.62 mV</strong>. Measurable. In copper (n = 8.5 × 10²⁸) the same set-up gives under 1 nV; this is why Hall sensors use semiconductors.</p>
+<p><strong>Hall sensors</strong> in phones (compass), motors (position) and brake systems measure B this way.</p></div>
+
+<h3 id="m3-electrical-pn">1.8 The p–n junction and semiconductor devices <span class="pill">extra</span></h3>
+<p>Join p-type and n-type material. Electrons diffuse from n to p, holes the other way, leaving fixed ions that create a built-in field across a thin <strong>depletion region</strong> (this is the same junction used for the silicon solar cell in Module 2, 4.1).</p>
+<div class="tbl"><table><tr><th>Bias</th><th>What happens</th><th>Current</th></tr>
+<tr><td>Forward (p to +)</td><td>external field reduces the barrier; carriers cross</td><td>grows exponentially above ≈ 0.6–0.7 V (Si)</td></tr>
+<tr><td>Reverse</td><td>barrier grows; depletion region widens</td><td>tiny leakage (I₀, the same I₀ as in the solar-cell diode equation)</td></tr></table></div>
+<div class="eq">I = I₀ [exp(eV/kT) − 1] &nbsp;&nbsp; (ideal diode)</div>
+<ul><li><strong>Rectifier diode:</strong> conducts one way (AC → DC).</li>
+<li><strong>LED:</strong> forward bias injects electrons and holes into the junction, where they recombine and emit a photon of energy ≈ E<sub>g</sub> (the reverse of a solar cell). Colour is chosen by E<sub>g</sub>: GaAs (infrared), GaP (green), GaN (blue, 3.4 eV, Nobel Prize in Physics 2014).</li>
+<li><strong>Solar cell:</strong> light in, current out (Module 2).</li>
+<li><strong>Transistor (MOSFET, BJT):</strong> a small voltage on a gate or base controls a large current; the switch of all digital electronics. Modern chips hold ~10¹⁰–10¹¹ of them.</li></ul>
+<div class="box ex"><p><strong>LED colour from the gap.</strong> E<sub>g</sub> = 3.4 eV (GaN) → λ = 1240/3.4 = <strong>365 nm</strong> (near-UV); adding In (InGaN) narrows the gap to ≈ 2.7 eV → <strong>460 nm</strong> (blue). A white LED is a blue chip plus a yellow phosphor that converts part of the blue.</p></div>
+<div class="box mis"><p><strong>“A diode blocks current completely in reverse.”</strong> It passes a tiny leakage current I₀, which grows rapidly with temperature, and eventually breaks down at a large enough reverse voltage (Zener / avalanche; deliberately used in voltage regulators).</p></div>
+<p class="fwd">Electrons carry charge <em>and</em> spin. The next section is about the second property.</p>

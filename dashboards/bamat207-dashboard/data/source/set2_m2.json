@@ -1,0 +1,1540 @@
+{
+ "questions": [
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-bern",
+   "bloom": "Remember",
+   "question": "What role does the Bernoulli trial play in the other standard discrete models of this module?",
+   "options": [
+    "It is the limit of the Poisson distribution as λ grows without bound",
+    "It is the special case of the negative binomial with r = 0",
+    "Each of them is built by repeating, adding or waiting on independent Bernoulli trials",
+    "It is the continuous counterpart of the uniform distribution"
+   ],
+   "answer": 2,
+   "explanation": "Binomial, geometric and negative binomial are all built from Bernoulli trials (added or waited on).",
+   "source": "1.1 Intuition: every other discrete model is built by repeating or waiting on Bernoulli trials"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-bern",
+   "bloom": "Understand",
+   "question": "Why does the compact formula p(x) = pˣ(1−p)¹⁻ˣ describe a Bernoulli variable for x = 0 and x = 1?",
+   "options": [
+    "At x = 0 it reduces to p and at x = 1 it reduces to 1−p",
+    "It equals p for both values, so the two outcomes are equally likely",
+    "At x = 1 it reduces to p and at x = 0 it reduces to 1−p",
+    "It is the binomial PMF with n = 2, which has only the values 0 and 1"
+   ],
+   "answer": 2,
+   "explanation": "Substituting x = 1 leaves p¹(1−p)⁰ = p; x = 0 leaves p⁰(1−p)¹ = 1−p.",
+   "source": "1.1 Definition: equivalent form p(x)=p^x(1−p)^(1−x)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-bern",
+   "bloom": "Apply",
+   "question": "A link delivers a packet with probability 0.3 and X = 1 when the packet is delivered. What are E[X] and Var(X)?",
+   "options": [
+    "E[X] = 0.3 and Var(X) = 0.7",
+    "E[X] = 0.21 and Var(X) = 0.3",
+    "E[X] = 0.3 and Var(X) = 0.21",
+    "E[X] = 0.3 and Var(X) = 0.09"
+   ],
+   "answer": 2,
+   "explanation": "E[X] = p = 0.3 and Var(X) = p(1−p) = 0.3×0.7 = 0.21.",
+   "source": "1.1 Why box: E[X]=p, Var=p(1−p); new p=0.3 (packet arrives/lost context)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-bern",
+   "bloom": "Analyze",
+   "question": "Switch A is on with probability 0.2 and switch B is on with probability 0.8 (X = 1 when on). How do the two Bernoulli variances compare?",
+   "options": [
+    "B has the larger variance because its success probability is larger",
+    "A has variance 0.04 and B has 0.64, because the variance is p²",
+    "A has the larger variance because rarer events are always more spread out",
+    "They are equal, both 0.16, because p(1−p) is the same for p = 0.2 and p = 0.8"
+   ],
+   "answer": 3,
+   "explanation": "0.2×0.8 = 0.8×0.2 = 0.16; the formula p(1−p) is symmetric in p and 1−p.",
+   "source": "1.1 Why box: Var = p(1−p) symmetric about p=1/2"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-bern",
+   "bloom": "Evaluate",
+   "question": "A student says: 'If the success probability of a Bernoulli variable doubles from 0.2 to 0.4, its variance also doubles.' Evaluate this claim.",
+   "options": [
+    "False: the variance quadruples from 0.04 to 0.16 because it equals p²",
+    "False: the variance rises from 0.16 to 0.24, a factor of 1.5, because p(1−p) is not proportional to p",
+    "True: the variance is proportional to p, so doubling p doubles it",
+    "False: the variance falls, because the factor 1−p shrinks when p grows"
+   ],
+   "answer": 1,
+   "explanation": "0.2×0.8 = 0.16 and 0.4×0.6 = 0.24; the ratio is 1.5.",
+   "source": "1.1 Why box: variance p(1−p), shrinking factor 1−p"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-bern",
+   "bloom": "Create",
+   "question": "You need a Bernoulli indicator whose variance is exactly 0.21. Which design meets the requirement?",
+   "options": [
+    "Choose the outcome labelled 1 to have probability 0.3 (or equivalently 0.7)",
+    "Choose the outcome labelled 1 to have probability 0.45",
+    "Choose the outcome labelled 1 to have probability 0.5, where the variance is largest",
+    "Choose the outcome labelled 1 to have probability 0.21"
+   ],
+   "answer": 0,
+   "explanation": "p(1−p) = 0.21 gives p = 0.3 or 0.7; 0.5 gives 0.25 and 0.45 gives 0.2475.",
+   "source": "1.1 Why box: Var=p(1−p), either label allowed"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-binom",
+   "bloom": "Remember",
+   "question": "Why do the binomial probabilities P(X = k), k = 0,…,n, add up to exactly 1?",
+   "options": [
+    "Because every sequence of outcomes has the same probability",
+    "Because the mean np always equals 1 when summed over k",
+    "Because each term is less than 1, so the total cannot exceed 1",
+    "By the binomial theorem, Σ C(n,k)pᵏqⁿ⁻ᵏ = (p+q)ⁿ = 1ⁿ = 1"
+   ],
+   "answer": 3,
+   "explanation": "The terms are the expansion of (p+q)ⁿ with p+q = 1.",
+   "source": "1.2 Why box: the PMF adds to 1 by the binomial theorem"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-binom",
+   "bloom": "Understand",
+   "question": "Writing X = I₁ + … + Iₙ with independent Bernoulli(p) indicators, how does this explain Var(X) = np(1−p)?",
+   "options": [
+    "The n variances multiply, giving [p(1−p)]ⁿ",
+    "Independence makes the covariances vanish, so the n identical variances p(1−p) add",
+    "Variances add only when p = ½, which is why np(1−p) peaks there",
+    "X is itself Bernoulli, so its variance stays p(1−p)"
+   ],
+   "answer": 1,
+   "explanation": "For independent terms the variance of a sum is the sum of variances: n·p(1−p).",
+   "source": "1.2 Why box: mean and variance without any sums"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-binom",
+   "bloom": "Apply",
+   "question": "Four independent trials each succeed with probability 0.3. What is the probability of exactly 2 successes?",
+   "options": [
+    "0.2646",
+    "0.0441",
+    "0.378",
+    "0.18"
+   ],
+   "answer": 0,
+   "explanation": "C(4,2)(0.3)²(0.7)² = 6×0.09×0.49 = 0.2646. (0.0441 forgets the 6 paths; 0.378 uses 0.7 once.)",
+   "source": "1.2 Figure 1.2: 6 paths for 2 successes in 4 trials, 6p²q²"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-binom",
+   "bloom": "Apply",
+   "question": "In 50 independent trials each with success probability 0.2, what are the mean and variance of the number of successes?",
+   "options": [
+    "Mean 8 and variance 10",
+    "Mean 10 and variance 2.83",
+    "Mean 10 and variance 10",
+    "Mean 10 and variance 8"
+   ],
+   "answer": 3,
+   "explanation": "np = 50×0.2 = 10 and np(1−p) = 50×0.2×0.8 = 8 (2.83 is the standard deviation).",
+   "source": "1.2 Definition: E[X]=np, Var=np(1−p)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-binom",
+   "bloom": "Analyze",
+   "question": "In deriving E[X] = np and Var(X) = np(1−p) from X = I₁ + … + Iₙ, which statement about the assumptions is correct?",
+   "options": [
+    "Neither result needs any assumption about the indicators",
+    "Independence is needed for the mean but not for adding the variances",
+    "Linearity gives the mean without independence, but adding the variances needs the indicators to be independent",
+    "Both results need independence in exactly the same way"
+   ],
+   "answer": 2,
+   "explanation": "Expectation is linear always; variances add only when covariances vanish, which independence guarantees.",
+   "source": "1.2 Why box: linearity for mean; independent so covariances vanish"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-binom",
+   "bloom": "Evaluate",
+   "question": "A coin's bias is adjusted after every toss (the head probability differs from toss to toss) though tosses stay independent. A student says the number of heads in 20 tosses is Binomial(20, average p). Evaluate.",
+   "options": [
+    "Not justified: a binomial needs the same success probability on every trial, and that condition fails",
+    "Justified: the mean np is still correct, so the model is binomial",
+    "Justified: a fixed n and independence are all that is required",
+    "Not justified only because 20 is too small a number of trials"
+   ],
+   "answer": 0,
+   "explanation": "Condition (iv) of the definition requires the same p on every trial.",
+   "source": "1.2 Definition: condition (iv) same success probability"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-geom",
+   "bloom": "Remember",
+   "question": "Some books define the geometric variable as the number of failures before the first success. How does that differ from counting trials including the success?",
+   "options": [
+    "The failures-only version is continuous",
+    "The failures-only version starts at 2, because two trials are needed",
+    "The failures-only version starts at 0, whereas the trials version starts at 1",
+    "The two versions have identical values and differ only in notation"
+   ],
+   "answer": 2,
+   "explanation": "A first-trial success gives 1 trial but 0 failures.",
+   "source": "1.3 Intuition: some books count only the failures, starting at 0"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-geom",
+   "bloom": "Understand",
+   "question": "Why does E[X] = Σ k·q^(k−1)·p equal 1/p for the geometric distribution?",
+   "options": [
+    "Because Σ k·q^(k−1) = 1/(1−q)², obtained by differentiating the geometric series, so the mean is p/p² = 1/p",
+    "Because the geometric mean equals the Bernoulli mean p inverted by symmetry",
+    "Because Σ qᵏ = 1/(1−q) directly gives the mean without any further step",
+    "Because the probabilities sum to 1, so the mean must be the reciprocal of p"
+   ],
+   "answer": 0,
+   "explanation": "Differentiating Σ qᵏ = 1/(1−q) gives Σ k q^(k−1) = 1/(1−q)².",
+   "source": "1.3 Why box: mean derivation via the differentiated series"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-geom",
+   "bloom": "Apply",
+   "question": "Each trial succeeds with probability 0.25, independently. If X is the trial of the first success, what is P(X ≤ 3)?",
+   "options": [
+    "0.5781",
+    "0.1406",
+    "0.75",
+    "0.4219"
+   ],
+   "answer": 0,
+   "explanation": "P(X ≤ 3) = 1 − 0.75³ = 0.5781 (0.4219 is P(X > 3); 0.1406 is P(X = 3)).",
+   "source": "1.3 Definition: CDF P(X≤k)=1−q^k (new p=0.25)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-geom",
+   "bloom": "Analyze",
+   "question": "The memoryless proof writes P(X>m+n | X>m) = P(X>m+n)/P(X>m). Why is the numerator simply P(X>m+n)?",
+   "options": [
+    "Because the events X > m and X > m+n are independent",
+    "Because X > m+n already implies X > m, so the intersection of the two events is just X > m+n",
+    "Because the geometric distribution is symmetric about its mean",
+    "Because P(X > m) equals 1 for every geometric variable"
+   ],
+   "answer": 1,
+   "explanation": "When one event contains the other, the intersection is the smaller event.",
+   "source": "1.3 Memoryless proof: numerator is just P(X>m+n)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-geom",
+   "bloom": "Evaluate",
+   "question": "Trials succeed with probability 0.25. A student claims P(X>7 | X>4) = P(X>7) ≈ 0.1335 because 'the first four failures do not matter'. Evaluate.",
+   "options": [
+    "Wrong: the answer is 0.75¹¹ ≈ 0.0422, adding the two counts",
+    "Correct: the earlier failures are irrelevant, so the answer is 0.75⁷",
+    "Wrong: memorylessness gives P(X>7 | X>4) = P(X>3) = 0.75³ ≈ 0.4219, since only the remaining 3 trials matter",
+    "Wrong: the answer is 0.75⁴ ≈ 0.3164, the probability of the 4 failures"
+   ],
+   "answer": 2,
+   "explanation": "P(X>m+n | X>m) = P(X>n), here m = 4, n = 3.",
+   "source": "1.3 Memoryless property with new numbers (p=0.25)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-geom",
+   "bloom": "Create",
+   "question": "Which procedure produces a variable X that is Geometric(0.25) in the convention where X is the trial number of the first success?",
+   "options": [
+    "Repeat trials until the first success and record only the number of failures before it",
+    "Repeat independent trials, each succeeding with probability 0.25, and record the number of the first trial that succeeds",
+    "Repeat trials until the 4th success and record the trial number",
+    "Run exactly 4 independent trials and count the successes"
+   ],
+   "answer": 1,
+   "explanation": "The first is the definition; the others give a binomial, a negative binomial and the failures-only convention.",
+   "source": "1.3 Definition and convention note"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-nbin",
+   "bloom": "Remember",
+   "question": "For a negative binomial variable (trial number of the r-th success), which values can X take?",
+   "options": [
+    "0, 1, 2, …",
+    "r, r+1, r+2, …",
+    "0, 1, …, r",
+    "1, 2, 3, … regardless of r"
+   ],
+   "answer": 1,
+   "explanation": "The r-th success cannot happen before trial r.",
+   "source": "1.4 Definition: X = r, r+1, r+2, …"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-nbin",
+   "bloom": "Understand",
+   "question": "In P(X=x) = C(x−1, r−1) pʳ q^(x−r), why is the coefficient C(x−1, r−1) and not C(x, r)?",
+   "options": [
+    "Because C(x, r) counts sequences in which the last trial is a failure",
+    "Because the probabilities would otherwise add to more than 1",
+    "The last trial must be a success, so the free arrangement is only of r−1 successes among the first x−1 trials",
+    "Trial 1 must be a failure, which removes one position"
+   ],
+   "answer": 2,
+   "explanation": "The final trial is fixed as the r-th success.",
+   "source": "1.4 Why box: previous x−1 trials contain exactly r−1 successes"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-nbin",
+   "bloom": "Apply",
+   "question": "Trials succeed with probability 0.5, independently. What is the probability that the 2nd success occurs on trial 4?",
+   "options": [
+    "0.375",
+    "0.125",
+    "0.1875",
+    "0.0625"
+   ],
+   "answer": 2,
+   "explanation": "C(3,1)(0.5)²(0.5)² = 3/16 = 0.1875 (0.375 wrongly uses C(4,2)).",
+   "source": "1.4 Definition PMF with r=2, p=0.5"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-nbin",
+   "bloom": "Analyze",
+   "question": "For a negative binomial with r = 3, what is P(X = 2) and why?",
+   "options": [
+    "p², because two trials can both succeed",
+    "Positive but very small, in the lower tail of the hump",
+    "The same as the geometric P(X = 2), because it is the 2nd trial",
+    "Zero, because three successes cannot occur within two trials"
+   ],
+   "answer": 3,
+   "explanation": "The support starts at r = 3, so X = 2 is impossible.",
+   "source": "1.4 Figure 1.4: cannot start before trial r"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-nbin",
+   "bloom": "Evaluate",
+   "question": "A student computes the variance of a negative binomial with r = 2 and p = 0.5 as r(1−p)/p = 2. Evaluate.",
+   "options": [
+    "Incorrect: the divisor is p², so the variance is 2×0.5/0.25 = 4",
+    "Correct: that is the standard formula r(1−p)/p",
+    "Incorrect: the variance should be 8, using p³",
+    "Incorrect: the variance should be 1, the same as the mean r/p minus 3"
+   ],
+   "answer": 0,
+   "explanation": "Var = r(1−p)/p² = 4; r(1−p)/p is the mean of the failures-only version.",
+   "source": "1.4 Definition: Var = r(1−p)/p²"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-nbin",
+   "bloom": "Create",
+   "question": "Trials succeed with probability 0.3. Which expression gives the probability that the 2nd success occurs on trial 5?",
+   "options": [
+    "C(4,2)(0.3)²(0.7)²",
+    "C(4,1)(0.3)²(0.7)³",
+    "C(4,1)(0.3)(0.7)⁴",
+    "C(5,2)(0.3)²(0.7)³"
+   ],
+   "answer": 1,
+   "explanation": "x = 5, r = 2: C(x−1,r−1) pʳ q^(x−r) = C(4,1)(0.3)²(0.7)³ ≈ 0.1235.",
+   "source": "1.4 Definition PMF"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-pois",
+   "bloom": "Remember",
+   "question": "What common guideline lets you replace a Binomial(n, p) by a Poisson(np)?",
+   "options": [
+    "n ≥ 30 and p ≥ 0.5",
+    "n ≤ 20 and p ≥ 0.05",
+    "n ≥ 20 and p ≤ 0.05",
+    "np ≥ 5 and n(1−p) ≥ 5"
+   ],
+   "answer": 2,
+   "explanation": "The binomial-to-Poisson guideline needs large n and small p.",
+   "source": "1.5 Using the Poisson to approximate the binomial: n≥20 and p≤0.05"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-pois",
+   "bloom": "Understand",
+   "question": "With p = λ/n, why does the binomial variance np(1−p) approach the Poisson variance λ as n grows?",
+   "options": [
+    "Because the binomial variance is exactly np = λ for every n",
+    "Because n → ∞ makes the variance infinite and λ is the cap",
+    "Because np(1−p) = λ(1−λ/n), and the factor 1−λ/n tends to 1",
+    "Because 1−p tends to 0, so the variance tends to 0"
+   ],
+   "answer": 2,
+   "explanation": "λ(1−λ/n) → λ as n → ∞.",
+   "source": "1.5 Why box: np(1−p)=λ(1−λ/n)→λ"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-pois",
+   "bloom": "Apply",
+   "question": "Each of 100 solder joints is faulty with probability 0.04. What does the Poisson approximation give for P(X = 3)?",
+   "options": [
+    "About 0.2381",
+    "About 0.1973",
+    "About 0.1465",
+    "About 0.1954"
+   ],
+   "answer": 3,
+   "explanation": "Poisson(4): e⁻⁴·4³/3! = 0.1954. (0.1973 is the exact binomial value; 0.2381 is P(X ≤ 2).)",
+   "source": "1.5 Worked example: solder joints, Poisson(4)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-pois",
+   "bloom": "Apply",
+   "question": "Using Poisson(4) as the model for the number of faulty solder joints, what is P(X ≤ 2)?",
+   "options": [
+    "About 0.2381",
+    "About 0.4335",
+    "About 0.0733",
+    "About 0.1465"
+   ],
+   "answer": 0,
+   "explanation": "e⁻⁴(1 + 4 + 8) = 13e⁻⁴ = 0.2381 (0.1465 is only X = 2; 0.4335 is P(X ≤ 3)).",
+   "source": "1.5 Worked example: tail P(X≤2) 0.2381 from Poisson"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-pois",
+   "bloom": "Analyze",
+   "question": "With np fixed at 4, the binomial value of P(X=2) is 0.1209 for n = 10, 0.1450 for n = 100 and 0.1464 for n = 1000, while Poisson(4) gives 0.1465. What do these numbers show?",
+   "options": [
+    "The binomial probability grows without bound as n increases",
+    "The Poisson approximation is best for small n and worsens as n grows",
+    "With np held fixed, the binomial probabilities close in on the Poisson value as n increases",
+    "The approximation is exact once n reaches 100"
+   ],
+   "answer": 2,
+   "explanation": "The gap shrinks from 0.0256 to 0.0015 to 0.0001.",
+   "source": "1.5 Worked example: n=10, 100, 1000 convergence"
+  },
+  {
+   "module": 2,
+   "topic": "m2-disc",
+   "subtopic": "m2-disc-pois",
+   "bloom": "Evaluate",
+   "question": "An engineer approximates Binomial(30, 0.4) by Poisson(12), reasoning that 'the mean np = 12 is matched'. Evaluate.",
+   "options": [
+    "Good choice: n ≥ 20 and matching the mean is all that is required",
+    "Poor choice: p = 0.4 is far above 0.05, and the true variance 7.2 is far from the Poisson variance 12",
+    "Poor choice only because n = 30 is below the required 100",
+    "Good choice: the Poisson and binomial always agree when means agree"
+   ],
+   "answer": 1,
+   "explanation": "The guideline needs p ≤ 0.05; here np(1−p) = 7.2 ≠ 12.",
+   "source": "1.5 Guideline n≥20, p≤0.05; mean=variance property"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-unif",
+   "bloom": "Remember",
+   "question": "What is the CDF of Uniform(a, b) for a ≤ x ≤ b?",
+   "options": [
+    "F(x) = (x−a)/b",
+    "F(x) = (x−a)/(b−a)",
+    "F(x) = (x−a)²/(b−a)²",
+    "F(x) = 1/(b−a)"
+   ],
+   "answer": 1,
+   "explanation": "The CDF is a straight ramp from 0 at a to 1 at b.",
+   "source": "2.1 Definition: F(x)=(x-a)/(b-a)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-unif",
+   "bloom": "Understand",
+   "question": "Why is the height of the Uniform(a, b) density equal to 1/(b−a)?",
+   "options": [
+    "Each individual value in [a, b] has probability 1/(b−a)",
+    "It makes the variance equal to (b−a)²/12",
+    "It makes the mean equal to (a+b)/2",
+    "The rectangle has width b−a and its area must be 1"
+   ],
+   "answer": 3,
+   "explanation": "Total area = width × height = 1.",
+   "source": "2.1 Why box: rectangle of area 1"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-unif",
+   "bloom": "Apply",
+   "question": "A bus arrives at a random moment in a 10-minute window, so the arrival time X is Uniform(0, 10). What is P(2 < X < 7.5)?",
+   "options": [
+    "0.45",
+    "0.55",
+    "0.75",
+    "0.055"
+   ],
+   "answer": 1,
+   "explanation": "(7.5−2)/10 = 0.55.",
+   "source": "2.1 Intuition: bus at a random moment in a 10-minute window; probability proportional to length"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-unif",
+   "bloom": "Analyze",
+   "question": "Compare Uniform(0,10) and Uniform(0,20). How do their variances relate?",
+   "options": [
+    "The second is √2 times the first",
+    "They are equal, because both have mean at the middle",
+    "The second is twice the first, because the width doubles",
+    "The second is 4 times the first (33.3 versus 8.33), because variance grows with the square of the width"
+   ],
+   "answer": 3,
+   "explanation": "(20)²/12 = 33.3 and (10)²/12 = 8.33.",
+   "source": "2.1 Definition: Var=(b−a)²/12"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-unif",
+   "bloom": "Evaluate",
+   "question": "A student says: 'Uniform(0,10) and Uniform(5,15) have the same variance, since the variance depends only on the width.' Evaluate.",
+   "options": [
+    "Incorrect: the second has the larger variance because its values are larger",
+    "Correct: both widths are 10, so both variances equal 100/12 ≈ 8.33, even though the means differ",
+    "Incorrect: the densities differ, so the variances must differ",
+    "Incorrect: the means differ, so the variances must differ"
+   ],
+   "answer": 1,
+   "explanation": "Var = (b−a)²/12 contains no location term.",
+   "source": "2.1 Definition: Var=(b-a)^2/12"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-unif",
+   "bloom": "Understand",
+   "question": "For Uniform(4, 16), why do the mean and the median coincide at 10?",
+   "options": [
+    "Every continuous distribution has its mean equal to its median",
+    "The density is a symmetric flat block, so the CDF is a straight ramp that reaches 0.5 at the midpoint",
+    "Because the variance 12 equals the width divided by 1",
+    "Because the value 10 is the single most probable outcome"
+   ],
+   "answer": 1,
+   "explanation": "A symmetric density balances at its midpoint, which splits the area in half.",
+   "source": "2.1 Figure 2.1: ramp CDF, mean and median coincide"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-norm",
+   "bloom": "Remember",
+   "question": "What does σ measure geometrically on the normal curve?",
+   "options": [
+    "The distance from the centre μ to the inflection points",
+    "Half the width of the interval holding 99.7% of the area",
+    "The distance from the centre to where the curve reaches zero",
+    "The height of the curve at its peak"
+   ],
+   "answer": 0,
+   "explanation": "σ is the distance from μ to the points where the curve changes from bending down to bending up.",
+   "source": "2.2 Definition: σ is the distance from centre to inflection points"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-norm",
+   "bloom": "Understand",
+   "question": "Which z-value leaves 0.5% in each tail, as used for a 99% interval?",
+   "options": [
+    "2.576",
+    "1.960",
+    "1.645",
+    "2.326"
+   ],
+   "answer": 0,
+   "explanation": "Φ(2.576) = 0.9950; 2.326 leaves 1% in one tail only.",
+   "source": "2.2 table: 2.576 leaves 0.5% in each tail of a 99% interval"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-norm",
+   "bloom": "Apply",
+   "question": "X ~ N(50, 4²). Using Φ(1.5) = 0.9332, what is P(44 < X < 56)?",
+   "options": [
+    "0.8664",
+    "0.1336",
+    "0.6827",
+    "0.9332"
+   ],
+   "answer": 0,
+   "explanation": "z limits are ±1.5, so the area is 2(0.9332) − 1 = 0.8664.",
+   "source": "2.2 Worked example style: band probability via Φ(b)−Φ(a) with new parameters"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-norm",
+   "bloom": "Analyze",
+   "question": "N(10, 2²) and N(10, 4²) are drawn on the same axes. Which description is correct?",
+   "options": [
+    "The σ = 4 curve is centred further to the right",
+    "The σ = 4 curve has the larger total area",
+    "The σ = 4 curve is taller and narrower",
+    "They share the same centre and both have area 1; the σ = 4 curve is lower and wider"
+   ],
+   "answer": 3,
+   "explanation": "σ stretches the bell while the total area is always 1.",
+   "source": "2.2 Figure 2.2 right: μ slides, σ stretches, area always 1"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-norm",
+   "bloom": "Evaluate",
+   "question": "A student says: 'By symmetry Φ(−1.645) = Φ(1.645) = 0.9500.' Evaluate.",
+   "options": [
+    "Wrong: Φ(−1.645) = 0.9750",
+    "Wrong: symmetry gives Φ(−z) = 1 − Φ(z), so Φ(−1.645) = 0.0500",
+    "Correct: the curve is symmetric, so both are 0.9500",
+    "Wrong: Φ(−1.645) = −0.9500"
+   ],
+   "answer": 1,
+   "explanation": "Φ(−z) = 1 − Φ(z).",
+   "source": "2.2 Why box: symmetry Φ(-z)=1-Φ(z)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-norm",
+   "bloom": "Create",
+   "question": "X ~ N(40, 5²). Which linear transformation Y = aX + b produces Y ~ N(0, 1)?",
+   "options": [
+    "a = 1/5 and b = 8",
+    "a = 1/25 and b = −1.6",
+    "a = 5 and b = −40",
+    "a = 1/5 and b = −8"
+   ],
+   "answer": 3,
+   "explanation": "Y = (X−40)/5 has mean (40−40)/5 = 0 and variance 25/25 = 1.",
+   "source": "2.2 Standardising Z=(X-mu)/sigma; closure aX+b ~ N(a mu+b, a^2 sigma^2)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-exp",
+   "bloom": "Remember",
+   "question": "What is the height of the Exponential(λ) density at x = 0?",
+   "options": [
+    "1/λ",
+    "1",
+    "0",
+    "λ"
+   ],
+   "answer": 3,
+   "explanation": "f(0) = λe⁰ = λ.",
+   "source": "2.3 Figure 2.4: densities start at height λ"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-exp",
+   "bloom": "Understand",
+   "question": "For a rate of 0.5 per hour, the median wait is 1.39 h while the mean is 2 h. Why is the median below the mean?",
+   "options": [
+    "The memoryless property forces the median to be 0.7 times the mean for every rate",
+    "The long right tail contains rare very large waits that pull the mean up",
+    "The mean is computed from the rate and ignores the tail",
+    "The density is symmetric, so the two are equal and the gap is rounding"
+   ],
+   "answer": 1,
+   "explanation": "A skewed density has mean to the right of the median.",
+   "source": "2.3 Figure 2.4: median 2ln2=1.39 h below mean 2 h"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-exp",
+   "bloom": "Apply",
+   "question": "Events occur at rate 2 per hour, so the time to the next event is Exponential(2). What is P(X ≤ 0.5)?",
+   "options": [
+    "0.8647",
+    "0.3679",
+    "0.6321",
+    "0.2212"
+   ],
+   "answer": 2,
+   "explanation": "F(0.5) = 1 − e⁻¹ = 0.6321 (0.3679 is the survival probability).",
+   "source": "2.3 Definition: F(x)=1-e^(-lambda x); new rate 2"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-exp",
+   "bloom": "Analyze",
+   "question": "A handbook says 'exponential with parameter 4', defined as the mean θ = 4 hours. An analyst uses 4 as a rate and computes P(X > 2) = e⁻⁸. What is the correct value and what went wrong?",
+   "options": [
+    "The correct value is e⁻⁰·⁵ = 0.6065, because the rate is 1/4; the analyst treated a mean as a rate",
+    "The correct value is 1 − e⁻⁰·⁵ = 0.3935, because P(X > 2) is the CDF",
+    "The analyst is right: parameters are always rates, so e⁻⁸ ≈ 0.0003",
+    "The correct value is e⁻² = 0.1353, because the mean is the exponent"
+   ],
+   "answer": 0,
+   "explanation": "With θ = 4, λ = 1/4 and P(X>2) = e^(−2/4).",
+   "source": "2.3 Misconceptions: λ vs 1/λ, books parametrise by mean θ"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-exp",
+   "bloom": "Evaluate",
+   "question": "For rate λ = 3 per hour the density at 0 is f(0) = 3. A student says this is impossible because a probability cannot exceed 1. Evaluate.",
+   "options": [
+    "Not an error: a density value is not a probability; only areas under the curve are probabilities",
+    "Not an error because 3 is the mean waiting time",
+    "Correct: exponential rates must not exceed 1",
+    "Correct: f(0) = P(X = 0), so it must be at most 1"
+   ],
+   "answer": 0,
+   "explanation": "The area under λe^(−λx) from 0 to ∞ is 1 even if the starting height is 3.",
+   "source": "2.3 Figure 2.4 height λ; 2.2 note density not a probability"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-exp",
+   "bloom": "Create",
+   "question": "You want an exponential waiting-time model in which half of all waits exceed 3 hours. Which rate should you choose?",
+   "options": [
+    "λ = 0.5 per hour",
+    "λ = 3 ln 2 ≈ 2.08 per hour",
+    "λ = 1/3 ≈ 0.333 per hour",
+    "λ = ln 2 / 3 ≈ 0.231 per hour"
+   ],
+   "answer": 3,
+   "explanation": "Set e^(−3λ) = 0.5. A mean of 3 (λ = 1/3) gives P(X>3) = e⁻¹ ≈ 0.37.",
+   "source": "2.3 Definition: P(X>x)=e^(-lambda x); median idea from Figure 2.4"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-gamma",
+   "bloom": "Remember",
+   "question": "Using Γ(n) = (n−1)! for integers, what is Γ(5)?",
+   "options": [
+    "24",
+    "120",
+    "5",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "Γ(5) = 4! = 24 (120 is 5!).",
+   "source": "2.4 Definition: Γ(n)=(n-1)!"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-gamma",
+   "bloom": "Understand",
+   "question": "Why does the constant λᵅ/Γ(α) make the gamma density integrate to 1?",
+   "options": [
+    "Substituting u = λx shows ∫ xᵅ⁻¹e^(−λx)dx = Γ(α)/λᵅ, so the constant is exactly its reciprocal",
+    "Because the constant equals the mean α/λ",
+    "Because e^(−λx) alone already integrates to 1",
+    "Because Γ(α+1) = αΓ(α) forces the area to equal α"
+   ],
+   "answer": 0,
+   "explanation": "The normalising constant is the reciprocal of the integral.",
+   "source": "2.4 Why box: density integrates to 1 via u=λx"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-gamma",
+   "bloom": "Apply",
+   "question": "Using Γ(1/2) = √π and Γ(α+1) = αΓ(α), what is Γ(5/2)?",
+   "options": [
+    "(3/2)√π ≈ 2.659",
+    "√π ≈ 1.772",
+    "(3/2)(1/2)√π ≈ 1.329",
+    "(5/2)(3/2)(1/2)√π ≈ 3.323"
+   ],
+   "answer": 2,
+   "explanation": "Γ(5/2) = (3/2)Γ(3/2) = (3/2)(1/2)Γ(1/2).",
+   "source": "2.4 Definition: recurrence and Γ(1/2)=√π"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-gamma",
+   "bloom": "Apply",
+   "question": "For a Gamma distribution with shape 4 and rate 2, near which value does the density hump sit?",
+   "options": [
+    "About 6",
+    "About 2, the mean α/λ",
+    "About 0.5",
+    "About 1.5, since the hump lies near (α−1)/λ"
+   ],
+   "answer": 3,
+   "explanation": "(4−1)/2 = 1.5; the mean 2 is further right because of the skew.",
+   "source": "2.4 Figure 2.6: hump near (alpha-1)/lambda"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-gamma",
+   "bloom": "Analyze",
+   "question": "Compare Gamma(4, 1) and Gamma(16, 1). Which statement is correct?",
+   "options": [
+    "Gamma(16,1) has a standard deviation four times larger, matching the ratio of the shapes",
+    "Gamma(4,1) has the larger standard deviation",
+    "They have the same standard deviation because the rate is the same",
+    "Gamma(16,1) has the larger standard deviation (4 versus 2) but the smaller spread relative to its mean (0.25 versus 0.5)"
+   ],
+   "answer": 3,
+   "explanation": "σ = √α/λ gives 2 and 4; mean 4 and 16.",
+   "source": "2.4 Definition: mean alpha/lambda, variance alpha/lambda^2"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-gamma",
+   "bloom": "Evaluate",
+   "question": "A student writes: 'Γ(4) is the density of the gamma distribution, with mean 6.' Evaluate.",
+   "options": [
+    "Wrong: Γ(4) = 3! = 6 is just a number (the gamma function), used as a constant in the density",
+    "Correct: Γ(4) = 6 is the gamma distribution's mean",
+    "Wrong: Γ(4) is a distribution but its variance is 6",
+    "Wrong: Γ(4) = 24, which is the density's height"
+   ],
+   "answer": 0,
+   "explanation": "The gamma function and the gamma distribution are different objects.",
+   "source": "2.4 Misconception: do not confuse gamma function with gamma distribution"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-weib",
+   "bloom": "Remember",
+   "question": "How is the hazard rate of a lifetime X defined?",
+   "options": [
+    "h(x) = f(x) / F(x)",
+    "h(x) = f(x) × P(X > x)",
+    "h(x) = P(X > x) / f(x)",
+    "h(x) = f(x) / P(X > x)"
+   ],
+   "answer": 3,
+   "explanation": "It is the density divided by the survival probability.",
+   "source": "2.5 Definition: hazard rate h(x)=f(x)/P(X>x)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-weib",
+   "bloom": "Understand",
+   "question": "Why does the Weibull hazard reduce to the simple power (k/s)(x/s)^(k−1)?",
+   "options": [
+    "Dividing f by the survival probability e^(−(x/s)^k) cancels the exponential factor",
+    "Because the hazard is the derivative of the density",
+    "Because F(x) equals (x/s)^k",
+    "Because the Weibull is memoryless"
+   ],
+   "answer": 0,
+   "explanation": "f/P(X>x) leaves (k/s)(x/s)^(k−1).",
+   "source": "2.5 Why box: cancelling the exponential"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-weib",
+   "bloom": "Apply",
+   "question": "A Weibull lifetime has k = 3 and s = 200 h. Using median = s(ln 2)^(1/k), what is its median?",
+   "options": [
+    "About 66.6 h",
+    "About 138.6 h",
+    "200 h, the scale",
+    "About 177 h"
+   ],
+   "answer": 3,
+   "explanation": "200 × 0.6931^(1/3) = 177.0; the median is not s, nor s ln 2.",
+   "source": "2.5 Definition: median = s(ln2)^(1/k)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-weib",
+   "bloom": "Analyze",
+   "question": "A Weibull has shape k = 0.5. How does its hazard at x = 4s compare with its hazard at x = s?",
+   "options": [
+    "It doubles, because later times are riskier",
+    "It is unchanged, because the hazard is constant",
+    "It is halved, because the hazard is proportional to x^(−0.5)",
+    "It falls to a quarter"
+   ],
+   "answer": 2,
+   "explanation": "h ∝ x^(k−1) = x^(−0.5); 4^(−0.5) = 0.5.",
+   "source": "2.5 Why box: hazard is a power of x; k<1 falls"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-weib",
+   "bloom": "Evaluate",
+   "question": "A manager says: 'A constant hazard rate is always a bad sign, so we should abandon the exponential model.' Evaluate.",
+   "options": [
+    "Not necessarily: a constant hazard means no ageing, which is the right assumption for things like random shocks",
+    "Incorrect: a constant hazard means k > 1",
+    "Correct: a constant hazard means failure is certain",
+    "Correct: only a rising hazard is realistic for real components"
+   ],
+   "answer": 0,
+   "explanation": "A constant hazard corresponds to k = 1, the memoryless exponential.",
+   "source": "2.5 Misconceptions: constant hazard not always bad"
+  },
+  {
+   "module": 2,
+   "topic": "m2-cont",
+   "subtopic": "m2-cont-weib",
+   "bloom": "Create",
+   "question": "You need a Weibull model whose hazard is constant at 0.04 per hour. Which parameters should you choose?",
+   "options": [
+    "k = 2 and s = 25 h",
+    "k = 1 and s = 25 h",
+    "k = 1 and s = 0.04 h",
+    "k = 0.5 and s = 25 h"
+   ],
+   "answer": 1,
+   "explanation": "With k = 1 the hazard is 1/s, so s = 25.",
+   "source": "2.5 Why box: k=1 gives constant hazard 1/s"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-mean",
+   "bloom": "Remember",
+   "question": "For an iid sample with mean μ, what is E[X̄] and which property of expectation gives it?",
+   "options": [
+    "μ, but only when the population is normal",
+    "nμ, because the observations are added",
+    "μ, by linearity of expectation",
+    "μ/n, because the sum is divided by n"
+   ],
+   "answer": 2,
+   "explanation": "E[X̄] = (1/n)ΣE[Xᵢ] = (1/n)(nμ) = μ.",
+   "source": "3.1 Why box: E[X̄]=μ by linearity"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-mean",
+   "bloom": "Understand",
+   "question": "In Var(X̄) = (1/n²)ΣVar(Xᵢ), why does the factor appear as 1/n² rather than 1/n?",
+   "options": [
+    "Because the standard error is σ/n",
+    "Because n observations each contribute 1/n of the variance",
+    "A constant factor c comes out of a variance squared, and here c = 1/n",
+    "Because independence squares every term in the sum"
+   ],
+   "answer": 2,
+   "explanation": "Var(cY) = c²Var(Y).",
+   "source": "3.1 Why box: factor 1/n comes out squared"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-mean",
+   "bloom": "Apply",
+   "question": "Part measurements are N(50, 4²). For the mean of n = 4 parts, using Φ(1.5) = 0.9332, what is P(X̄ > 53)?",
+   "options": [
+    "0.9332",
+    "0.2266",
+    "0.0668",
+    "0.0013"
+   ],
+   "answer": 2,
+   "explanation": "SE = 4/2 = 2, z = 3/2 = 1.5, so the tail is 1 − 0.9332 = 0.0668.",
+   "source": "3.1 Worked example method with new data: SE=σ/√n, standardise"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-mean",
+   "bloom": "Analyze",
+   "question": "Experiment A averages n = 9 observations with σ = 6; experiment B averages n = 16 observations with σ = 8. Which has the smaller standard error?",
+   "options": [
+    "B, because it uses more observations",
+    "Neither: both equal 2 (6/3 and 8/4)",
+    "A, because its σ is smaller",
+    "B, because 8/16 = 0.5 is smaller than 6/9"
+   ],
+   "answer": 1,
+   "explanation": "SE = σ/√n gives 6/3 = 2 and 8/4 = 2.",
+   "source": "3.1 Definition: standard error σ/√n"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-mean",
+   "bloom": "Evaluate",
+   "question": "The population variance is σ² = 100 and n = 25. A student says the standard error of X̄ is 4. Evaluate.",
+   "options": [
+    "Correct: 100/25 = 4 is the standard error",
+    "Incorrect: Var(X̄) = 100/25 = 4, so the standard error is √4 = 2",
+    "Incorrect: the standard error is 100/√25 = 20",
+    "Incorrect: the standard error is 10/25 = 0.4"
+   ],
+   "answer": 1,
+   "explanation": "The student reported a variance as a standard deviation.",
+   "source": "3.1 Why box: Var(X̄)=σ²/n, SE is its square root"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-mean",
+   "bloom": "Create",
+   "question": "The population has σ = 6 and you want the standard error of X̄ to be at most 1.5. What is the smallest sample size you should plan?",
+   "options": [
+    "n = 4",
+    "n = 16",
+    "n = 8",
+    "n = 36"
+   ],
+   "answer": 1,
+   "explanation": "6/√n ≤ 1.5 gives √n ≥ 4, so n ≥ 16.",
+   "source": "3.1 Definition: SE=σ/√n"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-clt",
+   "bloom": "Remember",
+   "question": "What precisely does the Central Limit Theorem say about Zₙ = (X̄−μ)/(σ/√n)?",
+   "options": [
+    "Zₙ is exactly N(0,1) for any n ≥ 30",
+    "Zₙ has exactly the same distribution as the data",
+    "Zₙ converges to the single value μ",
+    "P(Zₙ ≤ z) → Φ(z) as n → ∞ for every z"
+   ],
+   "answer": 3,
+   "explanation": "The theorem is a statement about the limit of the distribution function.",
+   "source": "3.2 Definition: P(Z_n<=z)->Phi(z)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-clt",
+   "bloom": "Understand",
+   "question": "For an exponential population the skewness of X̄ is 2/√n. What happens to it when n rises from 5 to 20?",
+   "options": [
+    "It rises, because larger samples include more extreme values",
+    "It stays at 2 because the population is unchanged",
+    "It quarters, from 0.89 to 0.22",
+    "It halves, from about 0.89 to about 0.45"
+   ],
+   "answer": 3,
+   "explanation": "Quadrupling n halves 2/√n.",
+   "source": "3.2 Why box: skewness 2/sqrt(n)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-clt",
+   "bloom": "Apply",
+   "question": "Fifty iid observations each have mean 4 and variance 9. By the CLT, what are the mean and standard deviation of their sum S?",
+   "options": [
+    "Mean 4 and standard deviation about 0.42",
+    "Mean 200 and standard deviation about 21.2",
+    "Mean 200 and standard deviation 150",
+    "Mean 200 and standard deviation 450"
+   ],
+   "answer": 1,
+   "explanation": "S ≈ N(50×4, 50×9) = N(200, 450); √450 = 21.2.",
+   "source": "3.2 Definition: S_n≈N(n mu, n sigma^2)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-clt",
+   "bloom": "Apply",
+   "question": "Observations have mean 100 and standard deviation 12. For n = 36 and the CLT, using Φ(1.5) = 0.9332, what is P(X̄ > 103)?",
+   "options": [
+    "0.9332",
+    "0.0668",
+    "0.4013",
+    "0.1587"
+   ],
+   "answer": 1,
+   "explanation": "SE = 12/6 = 2, z = 1.5, tail = 0.0668 (0.4013 uses σ instead of SE).",
+   "source": "3.2 Definition: standardise X̄ with σ/√n"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-clt",
+   "bloom": "Analyze",
+   "question": "An analyst uses n = 30 for three populations: a fair die, a uniform distribution and a heavily skewed lifetime distribution. For which is the normal approximation to X̄ least reliable?",
+   "options": [
+    "The heavily skewed lifetime, because skewness fades slowly and more data are needed",
+    "All three equally, because the guide n ≥ 30 treats them alike",
+    "The uniform, because it has finite endpoints",
+    "The fair die, because it is discrete"
+   ],
+   "answer": 0,
+   "explanation": "Symmetric populations need far fewer observations; skewed ones need more.",
+   "source": "3.2 How large must n be?"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-clt",
+   "bloom": "Evaluate",
+   "question": "A student says: 'With n = 30 the sample mean is exactly normal, whatever the population.' Evaluate.",
+   "options": [
+    "Correct for symmetric populations only, where it is then exact",
+    "Correct: the CLT guarantees exact normality from n = 30",
+    "Incorrect: it needs n ≥ 100 to be exact",
+    "Incorrect: n ≥ 30 is only a guide and the CLT gives an approximation whose quality depends on n and the original shape"
+   ],
+   "answer": 3,
+   "explanation": "The CLT is a limit statement, not an exactness guarantee.",
+   "source": "3.2 Misconceptions: approximation depends on n and shape"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-approx",
+   "bloom": "Remember",
+   "question": "If X ~ Poisson(30) is approximated by a normal, which distribution is used?",
+   "options": [
+    "N(30, 30), mean 30 and variance 30",
+    "N(√30, 30)",
+    "N(30, 30²), standard deviation 30",
+    "N(30, √30), variance √30"
+   ],
+   "answer": 0,
+   "explanation": "For Poisson(λ) the normal approximation is N(λ, λ).",
+   "source": "3.3 Rule: Poisson large lambda ≈ N(lambda, lambda)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-approx",
+   "bloom": "Understand",
+   "question": "Why does the binomial count become approximately normal as n grows?",
+   "options": [
+    "It turns into a Poisson variable, which is always normal",
+    "It is a sum of n independent Bernoulli trials, so the Central Limit Theorem applies",
+    "Its PMF is symmetric for every n",
+    "The success probability tends to ½ as n grows"
+   ],
+   "answer": 1,
+   "explanation": "A sum of many iid terms is approximately normal.",
+   "source": "3.2 forward note: binomial is a sum of Bernoulli trials"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-approx",
+   "bloom": "Apply",
+   "question": "X ~ Binomial(100, 0.5), so μ = 50 and σ = 5. With the continuity correction and Φ(1.5) = 0.9332, what is the approximate P(X ≤ 57)?",
+   "options": [
+    "0.6179",
+    "0.9032",
+    "0.9332",
+    "0.9192"
+   ],
+   "answer": 2,
+   "explanation": "z = (57.5−50)/5 = 1.5. Without correction z = 1.4 gives 0.9192; 56.5 gives 0.9032; using σ² = 25 as σ gives 0.6179.",
+   "source": "3.3 Continuity correction P(X<=k)≈Φ((k+0.5−μ)/σ)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-approx",
+   "bloom": "Analyze",
+   "question": "Three cases: (A) n = 1000, p = 0.002; (B) n = 80, p = 0.5; (C) n = 30, p = 0.9. Which assignment of approximations is right?",
+   "options": [
+    "A: normal; B: Poisson(40); C: normal N(27, 2.7)",
+    "A: normal N(2, 2); B: normal N(40, 20); C: Poisson(27)",
+    "A: Poisson(2); B: normal N(40, 20); C: neither rule is met, since n(1−p) = 3 < 5",
+    "A: Poisson(2); B: Poisson(40); C: normal N(27, 2.7)"
+   ],
+   "answer": 2,
+   "explanation": "A has np = 2 (small) with large n; B has np = n(1−p) = 40; C has n(1−p) = 3.",
+   "source": "3.3 Rule and Misconceptions: Poisson vs normal conditions"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-approx",
+   "bloom": "Evaluate",
+   "question": "For X ~ Binomial(100, 0.5), a colleague approximates P(X ≥ 45) by 1 − Φ((45 + 0.5 − 50)/5). Evaluate.",
+   "options": [
+    "Wrong: the cut should be at 46, one unit above",
+    "Wrong: for 'X ≥ 45' the cut is at 44.5, so the argument should be (44.5 − 50)/5",
+    "Wrong: no correction should be applied to a discrete variable",
+    "Correct: the correction always adds 0.5"
+   ],
+   "answer": 1,
+   "explanation": "P(X ≥ k) ≈ 1 − Φ((k − 0.5 − μ)/σ).",
+   "source": "3.3 Rule: P(X>=k)≈1-Phi((k-0.5-mu)/sigma)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-clt",
+   "subtopic": "m2-clt-approx",
+   "bloom": "Create",
+   "question": "X ~ Binomial(64, 0.5), so X ≈ N(32, 16). Which expression approximates P(X = 32)?",
+   "options": [
+    "Φ((32.5−32)/16) − Φ((31.5−32)/16)",
+    "Φ((33−32)/4) − Φ((31−32)/4)",
+    "Φ((32.5−32)/4) − Φ((31.5−32)/4)",
+    "Φ((32−32)/4) − Φ((31−32)/4)"
+   ],
+   "answer": 2,
+   "explanation": "P(X=k) ≈ Φ((k+0.5−μ)/σ) − Φ((k−0.5−μ)/σ) with σ = 4 (16 is the variance).",
+   "source": "3.3 Rule: P(X=k) via k±0.5"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-chi",
+   "bloom": "Remember",
+   "question": "If Z₁, Z₂, Z₃ are independent N(0,1), what is the distribution of Z₁² + Z₂² + Z₃²?",
+   "options": [
+    "Chi-square with 3 degrees of freedom, with mean 3 and variance 6",
+    "t distribution with 3 degrees of freedom",
+    "Chi-square with 2 degrees of freedom",
+    "Normal with mean 0 and variance 3"
+   ],
+   "answer": 0,
+   "explanation": "A sum of ν squared standard normals is χ²_ν with mean ν and variance 2ν.",
+   "source": "4.1 Definition: V=Z1^2+...+Z_nu^2"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-chi",
+   "bloom": "Understand",
+   "question": "Why is Var(Z²) = 2 for a standard normal Z?",
+   "options": [
+    "Because Z² has mean 2",
+    "Because E[Z⁴] = 3 and E[Z²] = 1, so Var(Z²) = 3 − 1 = 2",
+    "Because E[Z⁴] = 1 and E[Z²] = 3",
+    "Because Var(Z) = 1, so Var(Z²) = 1"
+   ],
+   "answer": 1,
+   "explanation": "Var(Z²) = E[Z⁴] − (E[Z²])².",
+   "source": "4.1 Why box: E[Z^4]=3"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-chi",
+   "bloom": "Understand",
+   "question": "Chi-square with ν df is Gamma(ν/2, rate ½). Which calculation reproduces E = ν and Var = 2ν from the gamma formulas?",
+   "options": [
+    "ν/2 for the mean and ν/2 for the variance",
+    "(ν/2)/(½)² = 2ν for the mean and (ν/2)/(½) = ν for the variance",
+    "(ν/2)(½) = ν/4 and (ν/2)(½)² = ν/8",
+    "(ν/2)/(½) = ν and (ν/2)/(½)² = 2ν"
+   ],
+   "answer": 3,
+   "explanation": "Gamma mean α/λ and variance α/λ² with α = ν/2 and λ = ½.",
+   "source": "4.1 Definition: chi-square is Gamma(nu/2, 1/2); 2.4 formulas"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-chi",
+   "bloom": "Apply",
+   "question": "A normal sample of n = 6 gives 5S²/σ² ~ χ²₅, whose upper 5% point is 11.07. S² exceeds what multiple of σ² with probability 0.05?",
+   "options": [
+    "55.35, since 5 × 11.07",
+    "1.845, since 11.07/6",
+    "11.07",
+    "2.214, since 11.07/5"
+   ],
+   "answer": 3,
+   "explanation": "5S²/σ² > 11.07 means S² > 11.07σ²/5.",
+   "source": "4.1 Worked example: reading table nu=5 11.07; statistic (n-1)S²/σ²"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-chi",
+   "bloom": "Analyze",
+   "question": "How does the chi-square density change as the degrees of freedom increase from 5 to 30?",
+   "options": [
+    "The hump moves right and the right skew fades",
+    "The curve stays unchanged, since only the sample size matters",
+    "The hump moves left toward 0 and sharpens",
+    "The curve becomes symmetric about 0 and takes negative values"
+   ],
+   "answer": 0,
+   "explanation": "Chi-square lives on v > 0, is right-skewed, and its mean ν grows.",
+   "source": "4.1 Figure 4.3: skew fades and hump moves right with df"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-chi",
+   "bloom": "Evaluate",
+   "question": "A simulation of 200,000 normal samples of size 10 gave a mean of 8.98 and a variance of 17.95 for (n−1)S²/σ². An analyst says this shows 10 degrees of freedom. Evaluate.",
+   "options": [
+    "Incorrect: 8.98 and 17.95 match 8 df, since 8.98 ≈ 9 − 1",
+    "Correct: the sample size is 10, so the df must be 10",
+    "Correct: the two values average to about 13, close to 10",
+    "Incorrect: a mean near 9 and variance near 18 match χ² with 9 df (ν and 2ν); 10 df would give 10 and 20"
+   ],
+   "answer": 3,
+   "explanation": "ν = 9 gives mean 9 and variance 18.",
+   "source": "4.1 Why box: simulation mean 8.98 variance 17.95 vs 9 and 18"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-t",
+   "bloom": "Remember",
+   "question": "What is the mean of a t distribution with ν > 1 degrees of freedom?",
+   "options": [
+    "0, since it is symmetric about 0",
+    "ν",
+    "1",
+    "ν/(ν−2)"
+   ],
+   "answer": 0,
+   "explanation": "The t is symmetric about 0; ν/(ν−2) is its variance.",
+   "source": "4.2 Definition: symmetric about 0, mean 0 for nu>1"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-t",
+   "bloom": "Understand",
+   "question": "For a normal sample of n = 16 with σ unknown, (X̄−μ)/(S/√n) follows which distribution, and where does its df come from?",
+   "options": [
+    "N(0,1), because dividing by S/√n standardises it",
+    "t with 16 df, because there are 16 observations",
+    "t with 14 df, because two parameters are estimated",
+    "t with 15 df, because the denominator contains the χ²₁₅ from (n−1)S²/σ²"
+   ],
+   "answer": 3,
+   "explanation": "The chi-square in the construction has n−1 = 15 df.",
+   "source": "4.2 Why box: T~t_{n-1}"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-t",
+   "bloom": "Apply",
+   "question": "For a sample of n = 11 from a normal population with σ unknown, what is the two-sided 95% critical value, given t₀.₀₂₅,₉ = 2.262, t₀.₀₂₅,₁₀ = 2.228 and 1.960 for the normal?",
+   "options": [
+    "1.960",
+    "2.262",
+    "2.228",
+    "12.706"
+   ],
+   "answer": 2,
+   "explanation": "n = 11 gives ν = 10.",
+   "source": "4.2 Worked example: critical values table nu=10: 2.228"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-t",
+   "bloom": "Analyze",
+   "question": "With n = 2 (ν = 1), the 95% critical value is 12.706 versus 1.960 for the normal. About how much wider is the correct interval than one built with 1.96 and the same S?",
+   "options": [
+    "About 12.7 times wider",
+    "About 1.04 times wider",
+    "About 6.5 times wider",
+    "About 2 times wider"
+   ],
+   "answer": 2,
+   "explanation": "12.706/1.960 ≈ 6.5.",
+   "source": "4.2 Worked example: critical values nu=1 12.706 vs 1.960"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-t",
+   "bloom": "Analyze",
+   "question": "A normal sample of size 8 is used for inference about μ, and σ is unknown. Which statistic and reference distribution are appropriate?",
+   "options": [
+    "(X̄−μ)/(S/√8) with a t distribution on 7 df",
+    "(7S²/σ²) with a t distribution on 7 df",
+    "(X̄−μ)/(S/√8) with N(0,1)",
+    "(X̄−μ)/(S/√8) with a t distribution on 8 df"
+   ],
+   "answer": 0,
+   "explanation": "Replacing σ by S gives T ~ t_{n−1}.",
+   "source": "4.2 Why box: T=(Xbar-mu)/(S/sqrt n)~t_{n-1}"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-t",
+   "bloom": "Evaluate",
+   "question": "At ν = 30 the 95% critical value is 2.04 compared with 1.96 for the normal. A colleague concludes that large-sample methods can reasonably use the normal. Evaluate.",
+   "options": [
+    "Reasonable: the t approaches the normal as ν grows, and the difference is already small (about 4%) at ν = 30",
+    "Unreasonable: the t never approaches the normal",
+    "Reasonable only for ν = 1, where the two agree",
+    "Unreasonable: any gap at all makes the normal invalid"
+   ],
+   "answer": 0,
+   "explanation": "t_ν → N(0,1) as ν → ∞.",
+   "source": "4.2 Misconception: difference fades; at nu=30 critical value 2.04"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-f",
+   "bloom": "Remember",
+   "question": "Besides comparing two variances, the ratio structure of the F distribution drives which Module 5 technique?",
+   "options": [
+    "Confidence intervals for a mean from a normal sample",
+    "ANOVA, which compares between-group to within-group variability",
+    "Goodness-of-fit using a sum of squared deviations only",
+    "The z test for a single proportion"
+   ],
+   "answer": 1,
+   "explanation": "The same ratio of between to within variability drives ANOVA.",
+   "source": "4.3 Why box: same ratio drives ANOVA (Module 5)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-f",
+   "bloom": "Understand",
+   "question": "Why does the square of a t variable with ν df follow an F distribution with (1, ν) df?",
+   "options": [
+    "Squaring a t variable makes it standard normal",
+    "Because F is just a rescaled t with the same df",
+    "T² = Z²/(V/ν), and Z² is χ²₁ (over 1 df), so it is a ratio of independent chi-squares divided by their df",
+    "Because V is always equal to ν, which fixes the ratio"
+   ],
+   "answer": 2,
+   "explanation": "(χ²₁/1)/(χ²_ν/ν) is the F definition.",
+   "source": "4.3 Why box: t_nu² ~ F_{1,nu}"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-f",
+   "bloom": "Apply",
+   "question": "For an F distribution with ν₂ = 6 denominator df, what is E[F]?",
+   "options": [
+    "1.2",
+    "1.0",
+    "0.75",
+    "1.5"
+   ],
+   "answer": 3,
+   "explanation": "E[F] = ν₂/(ν₂−2) = 6/4.",
+   "source": "4.3 Definition: E[F]=nu2/(nu2-2)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-f",
+   "bloom": "Apply",
+   "question": "Given t₀.₀₂₅,₁₀ = 2.2281, what is the matching F table value F₀.₀₅(1, 10) using t_ν² ~ F₁,ν?",
+   "options": [
+    "About 1.114",
+    "About 2.228",
+    "About 4.965",
+    "About 4.456"
+   ],
+   "answer": 2,
+   "explanation": "2.2281² = 4.965.",
+   "source": "4.3 Identity check: t²=F(1,nu)"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-f",
+   "bloom": "Analyze",
+   "question": "A test needs F₀.₀₅(5,10) = 3.326, but a student uses F₀.₀₅(10,5) = 4.735 by listing the df in the wrong order. What is the effect?",
+   "options": [
+    "There is no effect, because the two values are always equal",
+    "The effect is unpredictable, since the order of df is arbitrary",
+    "The critical value is too small, so the test rejects more often",
+    "The critical value is too large, so the test rejects less often than it should"
+   ],
+   "answer": 3,
+   "explanation": "4.735 > 3.326: a higher cut-off is harder to exceed.",
+   "source": "4.3 Worked example and misconceptions: order of df matters"
+  },
+  {
+   "module": 2,
+   "topic": "m2-samp",
+   "subtopic": "m2-samp-f",
+   "bloom": "Evaluate",
+   "question": "A student claims an F ratio cannot fall below 1 because 'the larger variance always goes on top'. Evaluate.",
+   "options": [
+    "Incorrect: F can be negative when S₁² < S₂²",
+    "Incorrect: F lives on x > 0 and is right-skewed, so values below 1 occur, and it is never negative",
+    "Correct for large df only",
+    "Correct: F ratios are always at least 1"
+   ],
+   "answer": 1,
+   "explanation": "F is a ratio of chi-squares, positive but with mass below 1.",
+   "source": "4.3 Misconceptions: never negative, not symmetric about 1"
+  }
+ ]
+}

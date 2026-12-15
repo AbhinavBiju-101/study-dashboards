@@ -1,0 +1,938 @@
+[
+ {
+  "sub": "m4-date-day",
+  "level": "Remember",
+  "q": "How is the 1st of the month read?",
+  "options": [
+   "いちにち",
+   "ひとつ",
+   "いちか",
+   "ついたち"
+  ],
+  "answer": "D",
+  "evidence": "The 1st is ついたち."
+ },
+ {
+  "sub": "m4-date-day",
+  "level": "Understand",
+  "q": "Why are the 14th and 24th read じゅうよっか and にじゅうよっか instead of using よんにち?",
+  "options": [
+   "Because 4 has the irregular reading よっか, and the 14th and 24th share the 4th's pattern",
+   "Because every day ending in 4 uses the number plus にち",
+   "Because only the 20th and 24th are irregular",
+   "Because 4 is always read し in dates"
+  ],
+  "answer": "A",
+  "evidence": "They are irregular: じゅうよっか and にじゅうよっか."
+ },
+ {
+  "sub": "m4-date-day",
+  "level": "Apply",
+  "q": "How do you say 'March 3'?",
+  "options": [
+   "さんがつ さんにち",
+   "さんがつ みっか",
+   "さんがつ みつか",
+   "さんがつ ついたち"
+  ],
+  "answer": "B",
+  "evidence": "さんがつ みっか"
+ },
+ {
+  "sub": "m4-date-day",
+  "level": "Analyze",
+  "q": "A learner reads the 20th as にじゅうにち. What is the correct analysis?",
+  "options": [
+   "It is correct, because 20 follows number + にち",
+   "The 20th is read じゅうふつか",
+   "The 20th is irregular (はつか), and the regular pattern gives じゅうににち only for the 12th",
+   "The 20th is ふつかじゅう because 2 is ふつか"
+  ],
+  "answer": "C",
+  "evidence": "The 20th is はつか, not にじゅうにち."
+ },
+ {
+  "sub": "m4-date-day",
+  "level": "Create",
+  "q": "Today is September 20. Which reply to きょうは なんがつ なんにちですか builds the date correctly?",
+  "options": [
+   "きゅうがつ にじゅうにちです。",
+   "くがつ ふつかです。",
+   "はつか くがつです。",
+   "くがつ はつかです。"
+  ],
+  "answer": "D",
+  "evidence": "くがつ はつか"
+ },
+ {
+  "sub": "m4-date-month",
+  "level": "Remember",
+  "q": "Which three months have special readings?",
+  "options": [
+   "April, July and September",
+   "February, May and August",
+   "January, March and December",
+   "June, July and October"
+  ],
+  "answer": "A",
+  "evidence": "The odd three are しがつ (4, not よんがつ), しちがつ (7, not ななかつ) and くがつ (9, not きゅうがつ)."
+ },
+ {
+  "sub": "m4-date-month",
+  "level": "Understand",
+  "q": "Why do Japanese months not need names like English months?",
+  "options": [
+   "They are named after elements",
+   "They are simply the number plus がつ",
+   "Each month has an old poetic name used every day",
+   "They use the counter にち"
+  ],
+  "answer": "B",
+  "evidence": "Months need no names: they are simply the number + がつ."
+ },
+ {
+  "sub": "m4-date-month",
+  "level": "Apply",
+  "q": "How do you read 'April, July and September' in order?",
+  "options": [
+   "よんがつ、ななかつ、きゅうがつ",
+   "しがつ、ななかつ、くがつ",
+   "しがつ、しちがつ、くがつ",
+   "よんがつ、しちがつ、きゅうがつ"
+  ],
+  "answer": "C",
+  "evidence": "しがつ、しちがつ、くがつ"
+ },
+ {
+  "sub": "m4-date-month",
+  "level": "Analyze",
+  "q": "A learner says しちがつ can be ななかつ. What is wrong with this?",
+  "options": [
+   "Nothing; both readings are accepted",
+   "Only the counter is wrong, since 7 is なな",
+   "Only the 7 is wrong, since the counter is かつ",
+   "The counter is がつ not かつ, and 7 is しち in this word"
+  ],
+  "answer": "D",
+  "evidence": "The counter is がつ, not かつ, and the 7 is しち here"
+ },
+ {
+  "sub": "m4-date-month",
+  "level": "Evaluate",
+  "q": "Someone says spring and the school year start in March for everyone. Which assessment fits the notes?",
+  "options": [
+   "Spring is usually grouped as months 3-5, but school years start on April 1",
+   "It is right: school years start on March 1",
+   "It is wrong: spring is months 6-8",
+   "It is right: spring begins in December"
+  ],
+  "answer": "A",
+  "evidence": "Japanese weather and school years start on April 1"
+ },
+ {
+  "sub": "m4-date-week",
+  "level": "Remember",
+  "q": "Which element belongs to かようび (Tuesday)?",
+  "options": [
+   "Gold",
+   "Water",
+   "Fire",
+   "Tree"
+  ],
+  "answer": "C",
+  "evidence": "かようび (fire) has the short か"
+ },
+ {
+  "sub": "m4-date-week",
+  "level": "Understand",
+  "q": "Why are the day names easy to remember if you know the kanji?",
+  "options": [
+   "They come from the months",
+   "They are numbered one to seven",
+   "They come from old poetic names",
+   "They come from the sun, the moon and five elements"
+  ],
+  "answer": "D",
+  "evidence": "The names of the days of the week come straight from the sun, the moon and five elements"
+ },
+ {
+  "sub": "m4-date-week",
+  "level": "Apply",
+  "q": "Starting from Wednesday, which sequence of days is correct?",
+  "options": [
+   "すいようび、もくようび、きんようび、どようび、にちようび、げつようび、かようび",
+   "すいようび、きんようび、もくようび、どようび、にちようび、げつようび、かようび",
+   "すいようび、もくようび、きんようび、どようび、かようび、げつようび、にちようび",
+   "すいようび、もくようび、どようび、きんようび、にちようび、げつようび、かようび"
+  ],
+  "answer": "A",
+  "evidence": "すいようび、もくようび、きんようび、どようび、にちようび、げつようび、かようび"
+ },
+ {
+  "sub": "m4-date-week",
+  "level": "Analyze",
+  "q": "What sound difference separates かようび from きんようび?",
+  "options": [
+   "かようび has the nasal か; きんようび has the short き",
+   "かようび has the short か; きんようび has the nasal きん",
+   "They are identical in sound",
+   "きんようび drops the ん before よう"
+  ],
+  "answer": "B",
+  "evidence": "かようび (fire) has the short か; きんようび (gold) has the nasal きん."
+ },
+ {
+  "sub": "m4-date-week",
+  "level": "Evaluate",
+  "q": "A friend says planners must start on Monday because it is the first day of the Japanese week. Which response fits the notes?",
+  "options": [
+   "Correct: Japanese calendars never start on Sunday",
+   "Wrong: the week always starts on Saturday",
+   "Not necessarily: Japanese calendars often start on Sunday, and many modern planners start on Monday",
+   "Wrong: only the sun and moon days start the week"
+  ],
+  "answer": "C",
+  "evidence": "In Japanese calendars the week often starts on Sunday"
+ },
+ {
+  "sub": "m4-date-year",
+  "level": "Remember",
+  "q": "What is the word for 'last year'?",
+  "options": [
+   "せんねん",
+   "きょねん",
+   "さくねん",
+   "ぜんとし"
+  ],
+  "answer": "B",
+  "evidence": "Last year is きょねん, this year ことし."
+ },
+ {
+  "sub": "m4-date-year",
+  "level": "Understand",
+  "q": "Why is 2024 read にせんにじゅうよねん and not にじゅうよんねん?",
+  "options": [
+   "In years, 4 is read し",
+   "Because ねん always drops ん",
+   "In years, 4 is read よ",
+   "Because 24 is irregular in all counters"
+  ],
+  "answer": "C",
+  "evidence": "In years, 4 is よ (よねん), 7 is なな (ななねん), 9 is きゅう (きゅうねん)."
+ },
+ {
+  "sub": "m4-date-year",
+  "level": "Apply",
+  "q": "How do you say 'next Friday'?",
+  "options": [
+   "こんしゅうの きんようび",
+   "せんしゅうの きんようび",
+   "らいねんの きんようび",
+   "らいしゅうの きんようび"
+  ],
+  "answer": "D",
+  "evidence": "らいしゅうの きんようび"
+ },
+ {
+  "sub": "m4-date-year",
+  "level": "Analyze",
+  "q": "A learner extends the せん-こん-らい pattern to make せんねん for 'last year'. Where does this go wrong?",
+  "options": [
+   "The pattern works for week and month only; year has its own words",
+   "The pattern works only for days",
+   "せん means 'next', so せんねん means next year",
+   "The pattern works for year but needs に"
+  ],
+  "answer": "A",
+  "evidence": "The せん-こん-らい pattern applies to week and month only"
+ },
+ {
+  "sub": "m4-date-year",
+  "level": "Create",
+  "q": "Your birthday is March 2. Which reply to たんじょうびは いつですか is correct?",
+  "options": [
+   "さんがつ ににちです。",
+   "さんがつ ふつかです。",
+   "さんがつ ついたちです。",
+   "みっか さんがつです。"
+  ],
+  "answer": "B",
+  "evidence": "さんがつ ふつかです。"
+ },
+ {
+  "sub": "m4-plans-dialogue",
+  "level": "Remember",
+  "q": "What is the standard polite decline of an invitation?",
+  "options": [
+   "いいえ、ぜんぜん",
+   "ちょっと…",
+   "いいですね",
+   "はい、ぜひ"
+  ],
+  "answer": "B",
+  "evidence": "is the standard polite decline"
+ },
+ {
+  "sub": "m4-plans-dialogue",
+  "level": "Understand",
+  "q": "Why is a flat 'no' rarely needed when declining an invitation?",
+  "options": [
+   "Japanese has no word for no",
+   "The listener always asks for a reason",
+   "The speaker stops before the verb and the listener understands",
+   "Declining is never allowed"
+  ],
+  "answer": "C",
+  "evidence": "the speaker stops before the verb, and the listener understands"
+ },
+ {
+  "sub": "m4-plans-dialogue",
+  "level": "Apply",
+  "q": "Sunday is free but Saturday is not. How do you decline Saturday and offer another day?",
+  "options": [
+   "すみません、どようびは ひまです。にちようびは いいえ。",
+   "いいえ、どようびは ちょっと。",
+   "どようびは どうですか。すみません。",
+   "すみません、どようびは ちょっと…。にちようびは どうですか。"
+  ],
+  "answer": "D",
+  "evidence": "すみません、どようびは ちょっと…。にちようびは どうですか。"
+ },
+ {
+  "sub": "m4-plans-dialogue",
+  "level": "Analyze",
+  "q": "When B answers にちようびは ちょっと…, why does A offer Saturday instead of asking again?",
+  "options": [
+   "After a day name, ちょっと means it is difficult, so the listener hears no and should not be pushed",
+   "ちょっと means B is only a little busy and will come later",
+   "ちょっと is an acceptance",
+   "A cannot ask about Sunday twice because of the grammar"
+  ],
+  "answer": "A",
+  "evidence": "Do not push; offer another day instead."
+ },
+ {
+  "sub": "m4-plans-dialogue",
+  "level": "Evaluate",
+  "q": "Which decline best matches the model?",
+  "options": [
+   "A bare いいえ",
+   "An apology, one short reason and an alternative day",
+   "A long list of detailed reasons with no alternative",
+   "ちょっと repeated until the other person gives up"
+  ],
+  "answer": "B",
+  "evidence": "A polite no always has three parts: apology, reason, alternative."
+ },
+ {
+  "sub": "m4-plans-invite",
+  "level": "Remember",
+  "q": "What does 〜ましょう express?",
+  "options": [
+   "A negative question",
+   "A past action",
+   "A suggestion: let's do something",
+   "A request to stop"
+  ],
+  "answer": "C",
+  "evidence": "and proposes an action"
+ },
+ {
+  "sub": "m4-plans-invite",
+  "level": "Understand",
+  "q": "What does たべませんか mean when used with いっしょに?",
+  "options": [
+   "It asks whether you never eat",
+   "It means you did not eat",
+   "It is a refusal",
+   "It is an invitation: would you like to eat with me"
+  ],
+  "answer": "D",
+  "evidence": "Used with いっしょに or a plan it is an invitation"
+ },
+ {
+  "sub": "m4-plans-invite",
+  "level": "Apply",
+  "q": "You want to invite a classmate to lunch together. What do you say?",
+  "options": [
+   "いっしょに ひるごはんを たべませんか。",
+   "ひるごはんを たべましたか。",
+   "いっしょに ひるごはんを たべません。",
+   "いっしょに ひるごはんは ひまですか。"
+  ],
+  "answer": "A",
+  "evidence": "いっしょに ひるごはんを たべませんか。"
+ },
+ {
+  "sub": "m4-plans-invite",
+  "level": "Analyze",
+  "q": "How do たべませんか and たべましょう differ in force?",
+  "options": [
+   "たべませんか is firmer than たべましょう",
+   "たべませんか is a softer question that leaves room to say no; たべましょう is a firmer suggestion",
+   "They are identical",
+   "たべましょう is a question and たべませんか is a statement"
+  ],
+  "answer": "B",
+  "evidence": "Two ways to propose: ask (softer) or suggest (firmer)."
+ },
+ {
+  "sub": "m4-plans-invite",
+  "level": "Create",
+  "q": "Which sequence builds a full lunch invitation for Friday and the acceptance?",
+  "options": [
+   "いっしょに ひるごはんを たべませんか。→ きんようびは ひまですか。→ いいえ。",
+   "たべましょう。→ きんようびは ひまですか。→ いっしょに たべませんか。",
+   "きんようびは ひまですか。→ いっしょに ひるごはんを たべませんか。→ はい、たべましょう。",
+   "きんようびは ひまですか。→ いいえ。→ たべましょう。"
+  ],
+  "answer": "C",
+  "evidence": "Check first: きんようびは ひまですか。"
+ },
+ {
+  "sub": "m4-plans-schedule",
+  "level": "Remember",
+  "q": "What does やすみ mean?",
+  "options": [
+   "Free time with nothing to do",
+   "A lesson",
+   "A meeting",
+   "A day off or rest"
+  ],
+  "answer": "D",
+  "evidence": "やすみ is a holiday or rest"
+ },
+ {
+  "sub": "m4-plans-schedule",
+  "level": "Understand",
+  "q": "Why is は natural for the day when reading a schedule aloud?",
+  "options": [
+   "The day is the topic and the plan follows",
+   "The day answers the question when to a verb",
+   "は is required with あります",
+   "は marks the object"
+  ],
+  "answer": "A",
+  "evidence": "when you read a schedule, the day is the topic, so は is the natural choice"
+ },
+ {
+  "sub": "m4-plans-schedule",
+  "level": "Apply",
+  "q": "How do you say 'On Tuesday there is a part-time job'?",
+  "options": [
+   "かようびは アルバイトが います。",
+   "かようびは アルバイトが あります。",
+   "もくようびは アルバイトが あります。",
+   "かようびは アルバイトを あります。"
+  ],
+  "answer": "B",
+  "evidence": "かようびは アルバイトが あります。"
+ },
+ {
+  "sub": "m4-plans-schedule",
+  "level": "Analyze",
+  "q": "What does the contrast between やすみ and ひま show?",
+  "options": [
+   "They are identical in meaning",
+   "ひま only means a holiday",
+   "A person can be ひま (have free time) on a working day, so the two are not the same",
+   "やすみ means bored"
+  ],
+  "answer": "C",
+  "evidence": "A person can be ひま on a working day."
+ },
+ {
+  "sub": "m4-plans-schedule",
+  "level": "Evaluate",
+  "q": "A learner writes かようびに アルバイトが あります. How should it be judged?",
+  "options": [
+   "Wrong: に can never follow a day",
+   "Wrong: it needs います",
+   "Correct only with relative words",
+   "Acceptable, but は is more natural when reading a schedule; に fits when the day answers when to a verb"
+  ],
+  "answer": "D",
+  "evidence": "That is also correct, but when you read a schedule"
+ },
+ {
+  "sub": "m4-routine-day",
+  "level": "Remember",
+  "q": "What is the skeleton of one line in a routine description?",
+  "options": [
+   "verb + time + に",
+   "what + verb + まいにち",
+   "place + time + verb + を",
+   "time + に + (what) + verb"
+  ],
+  "answer": "D",
+  "evidence": "time + に + (what) + verb"
+ },
+ {
+  "sub": "m4-routine-day",
+  "level": "Understand",
+  "q": "Why can まいにち be said just once at the start of a routine list?",
+  "options": [
+   "It is understood to cover the whole list",
+   "It must be repeated each line",
+   "It replaces the verbs",
+   "It changes the verbs to past"
+  ],
+  "answer": "A",
+  "evidence": "Say it once at the start (まいにち, ろくじに おきます…) and the whole list is understood."
+ },
+ {
+  "sub": "m4-routine-day",
+  "level": "Apply",
+  "q": "How do you say 'I go to school by bus at 8'?",
+  "options": [
+   "はちじで バスに がっこうを いきます。",
+   "はちじに バスで がっこうへ いきます。",
+   "はちじに バスを がっこうで いきます。",
+   "はちじから バスへ がっこうに いきます。"
+  ],
+  "answer": "B",
+  "evidence": "バスで がっこうへ いきます"
+ },
+ {
+  "sub": "m4-routine-day",
+  "level": "Analyze",
+  "q": "What is the difference between くじに and くじから?",
+  "options": [
+   "くじに means until nine",
+   "They are identical",
+   "くじに says it happens at nine; くじから says it starts at nine and continues",
+   "くじから is a single moment and くじに is a range"
+  ],
+  "answer": "C",
+  "evidence": "くじに says an event happens at nine; くじから says it starts at nine and goes on."
+ },
+ {
+  "sub": "m4-routine-day",
+  "level": "Create",
+  "q": "Which sentence says you study from 9 to 5?",
+  "options": [
+   "くじまで ごじから べんきょうします。",
+   "くじに ごじに べんきょうします。",
+   "くじから ごじから べんきょうします。",
+   "くじから ごじまで べんきょうします。"
+  ],
+  "answer": "D",
+  "evidence": "くじから ごじまで べんきょうします"
+ },
+ {
+  "sub": "m4-routine-freq",
+  "level": "Remember",
+  "q": "Which frequency words require a negative verb?",
+  "options": [
+   "いつも and よく",
+   "ときどき and たまに",
+   "まいにち and まいばん",
+   "あまり and ぜんぜん"
+  ],
+  "answer": "D",
+  "evidence": "あまり and ぜんぜん need a negative verb"
+ },
+ {
+  "sub": "m4-routine-freq",
+  "level": "Understand",
+  "q": "Why does まいにち take no に and a positive verb?",
+  "options": [
+   "It is a time word, not a degree",
+   "It is a degree adverb like あまり",
+   "It is a particle",
+   "It means never"
+  ],
+  "answer": "A",
+  "evidence": "まいにち (every day) is a time word, not a degree: no に, positive verb."
+ },
+ {
+  "sub": "m4-routine-freq",
+  "level": "Apply",
+  "q": "How do you say 'I never drink alcohol'?",
+  "options": [
+   "ぜんぜん おさけを のみます。",
+   "ぜんぜん おさけを のみません。",
+   "いつも おさけを のみません。",
+   "たまに おさけを のみません。"
+  ],
+  "answer": "B",
+  "evidence": "ぜんぜん おさけを のみません。"
+ },
+ {
+  "sub": "m4-routine-freq",
+  "level": "Analyze",
+  "q": "How do you tell whether よく means 'often' or 'well'?",
+  "options": [
+   "The particle tells you which",
+   "It always means often",
+   "The verb tells you which",
+   "It is marked by に"
+  ],
+  "answer": "C",
+  "evidence": "The verb tells you which."
+ },
+ {
+  "sub": "m4-routine-freq",
+  "level": "Evaluate",
+  "q": "A learner says あまり means 'not much' so the negative can be dropped. Judge this claim.",
+  "options": [
+   "Correct: あまり takes positive verbs",
+   "Correct: only ぜんぜん needs a negative",
+   "Wrong: あまり needs the particle に",
+   "Wrong: the negative is required, as in あまり テレビを みません"
+  ],
+  "answer": "D",
+  "evidence": "The negative is required: あまり テレビを みません."
+ },
+ {
+  "sub": "m4-routine-particles",
+  "level": "Remember",
+  "q": "Which particle marks the place where an action happens?",
+  "options": [
+   "を",
+   "から",
+   "と",
+   "で"
+  ],
+  "answer": "D",
+  "evidence": "で place of action or means"
+ },
+ {
+  "sub": "m4-routine-particles",
+  "level": "Understand",
+  "q": "Why is としょかんで べんきょうします correct but としょかんに べんきょうします not?",
+  "options": [
+   "で marks where an action happens, while に marks existence or a destination",
+   "に is used with every verb of place",
+   "で marks the object",
+   "に marks a vehicle"
+  ],
+  "answer": "A",
+  "evidence": "で marks where an action happens (としょかんで べんきょうします)"
+ },
+ {
+  "sub": "m4-routine-particles",
+  "level": "Apply",
+  "q": "How do you say 'On Saturday I will watch a film with a friend at the cinema'?",
+  "options": [
+   "どようびで ともだちを えいがかんに えいがと みます。",
+   "どようびに ともだちと えいがかんで えいがを みます。",
+   "どようびに ともだちで えいがかんと えいがを みます。",
+   "どようびを ともだちに えいがかんで えいがは みます。"
+  ],
+  "answer": "B",
+  "evidence": "どようびに ともだちと えいがかんで えいがを みます。"
+ },
+ {
+  "sub": "m4-routine-particles",
+  "level": "Analyze",
+  "q": "How do バスで いきます and あるいて いきます differ in particles?",
+  "options": [
+   "Both use で",
+   "あるいて uses で and バス takes no particle",
+   "バスで uses で for the vehicle; あるいて takes no particle",
+   "Both use を"
+  ],
+  "answer": "C",
+  "evidence": "あるいて (on foot) takes no particle."
+ },
+ {
+  "sub": "m4-routine-particles",
+  "level": "Evaluate",
+  "q": "A learner says へ and に differ for destinations with いきます. Judge this claim.",
+  "options": [
+   "Correct: へ is required for schools",
+   "Correct: に is wrong with いきます",
+   "Wrong: they are never interchangeable",
+   "Wrong: with いきます, きます and かえります they are interchangeable"
+  ],
+  "answer": "D",
+  "evidence": "With いきます / きます / かえります they are interchangeable"
+ },
+ {
+  "sub": "m4-routine-verbs",
+  "level": "Remember",
+  "q": "What does the polite verb end in?",
+  "options": [
+   "です",
+   "ている",
+   "ます",
+   "ない"
+  ],
+  "answer": "C",
+  "evidence": "The polite verb ends in ます."
+ },
+ {
+  "sub": "m4-routine-verbs",
+  "level": "Understand",
+  "q": "How do みます and ききます differ?",
+  "options": [
+   "みます is to listen; ききます is to watch",
+   "They are interchangeable",
+   "Both mean to meet",
+   "みます is to look at or watch; ききます is to listen"
+  ],
+  "answer": "D",
+  "evidence": "みます is to look at or watch (テレビを みます); ききます is to listen (おんがくを ききます)."
+ },
+ {
+  "sub": "m4-routine-verbs",
+  "level": "Apply",
+  "q": "How do you say 'I did not study yesterday'?",
+  "options": [
+   "きのうは べんきょうしませんでした。",
+   "きのうは べんきょうしません。",
+   "きのうは べんきょうしました。",
+   "きのうは べんきょうします。"
+  ],
+  "answer": "A",
+  "evidence": "きのうは べんきょうしませんでした。"
+ },
+ {
+  "sub": "m4-routine-verbs",
+  "level": "Analyze",
+  "q": "A student standing at home speaks of going to school. Which verb fits and why?",
+  "options": [
+   "きます, because it moves away from the speaker",
+   "いきます, because it moves away from the speaker",
+   "きます, because school is always the speaker's place",
+   "いきます, because it is the past form"
+  ],
+  "answer": "B",
+  "evidence": "いきます moves away from the speaker; きます moves towards the speaker’s place."
+ },
+ {
+  "sub": "m4-routine-verbs",
+  "level": "Evaluate",
+  "q": "A learner says ます means will only. Judge this claim.",
+  "options": [
+   "Correct: ます is future only",
+   "Wrong: ます is past only",
+   "Wrong: it covers habits and near-future plans, and ました is the past",
+   "Correct: ます is habit only"
+  ],
+  "answer": "C",
+  "evidence": "The ます-form covers habits and near-future plans"
+ },
+ {
+  "sub": "m4-routine-verbs",
+  "level": "Create",
+  "q": "Which sentence says 'I won't go to school tomorrow'?",
+  "options": [
+   "あしたは がっこうへ いきました。",
+   "あしたは がっこうへ いきます。",
+   "きのうは がっこうへ いきません。",
+   "あしたは がっこうへ いきません。"
+  ],
+  "answer": "D",
+  "evidence": "あしたは がっこうへ いきません。"
+ },
+ {
+  "sub": "m4-time-ampm",
+  "level": "Remember",
+  "q": "What does ごご mean?",
+  "options": [
+   "p.m.",
+   "a.m.",
+   "noon",
+   "about"
+  ],
+  "answer": "A",
+  "evidence": "ごぜん (午前) = a.m., ごご (午後) = p.m."
+ },
+ {
+  "sub": "m4-time-ampm",
+  "level": "Understand",
+  "q": "Where does ごぜん or ごご go relative to the hour?",
+  "options": [
+   "After it: くじ ごぜん",
+   "In front of it: ごぜん くじ",
+   "In the middle of the hour",
+   "It is dropped"
+  ],
+  "answer": "B",
+  "evidence": "They go before the time: ごぜん くじ, ごご さんじ."
+ },
+ {
+  "sub": "m4-time-ampm",
+  "level": "Apply",
+  "q": "Your watch says 3:05 p.m. What do you say?",
+  "options": [
+   "ごご さんじ ごぷんです。",
+   "さんじ ごご ごふんです。",
+   "ごご さんじ ごふんです。",
+   "ごぜん さんじ ごふんです。"
+  ],
+  "answer": "C",
+  "evidence": "ごご さんじ ごふんです。"
+ },
+ {
+  "sub": "m4-time-ampm",
+  "level": "Analyze",
+  "q": "Which phrase correctly means 'about three hours', and why?",
+  "options": [
+   "さんじかんごろ, because ごろ is for a quantity",
+   "さんじごろ, because ごろ is for a quantity",
+   "さんじぐらい, because ぐらい is for a point in time",
+   "さんじかんぐらい, because ぐらい is for a quantity"
+  ],
+  "answer": "D",
+  "evidence": "ぐらい is for a quantity"
+ },
+ {
+  "sub": "m4-time-ampm",
+  "level": "Create",
+  "q": "Which sentence says 'I go to bed around 10'?",
+  "options": [
+   "じゅうじごろ ねます。",
+   "じゅうじかんぐらい ねます。",
+   "ごぜん じゅうじ ねません。",
+   "じゅうじまえ ねます。"
+  ],
+  "answer": "A",
+  "evidence": "じゅうじごろ ねます。"
+ },
+ {
+  "sub": "m4-time-hours",
+  "level": "Remember",
+  "q": "How are the hours 4, 7 and 9 read?",
+  "options": [
+   "よじ, しちじ, くじ",
+   "よんじ, ななじ, きゅうじ",
+   "しじ, しちじ, きゅうじ",
+   "よじ, ななじ, くじ"
+  ],
+  "answer": "A",
+  "evidence": "The hours 4, 7 and 9 are よじ, しちじ and くじ."
+ },
+ {
+  "sub": "m4-time-hours",
+  "level": "Understand",
+  "q": "Why does 1 minute become いっぷん rather than いちふん?",
+  "options": [
+   "Because 1 is an irregular hour",
+   "A number ending in a closed, stopped sound turns ふん into a doubled ぷ",
+   "Because ふん is always ぷん",
+   "Because いち is dropped"
+  ],
+  "answer": "B",
+  "evidence": "a number ending in a closed, stopped sound (いち, ろく, はち, じゅう) turns ふん into a doubled ぷ (いっぷん)"
+ },
+ {
+  "sub": "m4-time-hours",
+  "level": "Apply",
+  "q": "How do you read 8:15?",
+  "options": [
+   "はちじ じゅうごぷん",
+   "よじ じゅうごふん",
+   "はちじ じゅうごふん",
+   "はちじ じゅういっぷん"
+  ],
+  "answer": "C",
+  "evidence": "はちじ じゅうごふん"
+ },
+ {
+  "sub": "m4-time-hours",
+  "level": "Analyze",
+  "q": "Which reading is correct for 4:04?",
+  "options": [
+   "よんじ よんぷん",
+   "よじ よふん",
+   "よんじ よふん",
+   "よじ よんぷん"
+  ],
+  "answer": "D",
+  "evidence": "In minutes 4 stays よん: よんぷん."
+ },
+ {
+  "sub": "m4-time-hours",
+  "level": "Evaluate",
+  "q": "A learner says 3:30 should be さんじ さんじゅっぷん. Judge this.",
+  "options": [
+   "Understandable but not everyday: はん replaces it, giving さんじはん",
+   "Correct: はん is only for 4:30",
+   "Wrong: 3:30 is さんじ はんぷん",
+   "Correct: はん is never used with 3"
+  ],
+  "answer": "A",
+  "evidence": "it replaces さんじゅっぷん in everyday speech"
+ },
+ {
+  "sub": "m4-time-hours",
+  "level": "Create",
+  "q": "Extending the pattern, how is 21 minutes read?",
+  "options": [
+   "にじゅういちふん",
+   "にじゅういっぷん",
+   "にじゅうひとふん",
+   "にじゅっいちぷん"
+  ],
+  "answer": "B",
+  "evidence": "21 = にじゅういっぷん"
+ },
+ {
+  "sub": "m4-time-words",
+  "level": "Remember",
+  "q": "With which word is に NOT added?",
+  "options": [
+   "にちようび",
+   "しちじ",
+   "あした",
+   "しがつ"
+  ],
+  "answer": "C",
+  "evidence": "It is not used with relative words such as きょう, あした, きのう, まいにち, いま"
+ },
+ {
+  "sub": "m4-time-words",
+  "level": "Understand",
+  "q": "What does に mark?",
+  "options": [
+   "Any relative time word",
+   "The object of the verb",
+   "The duration of an action",
+   "A specific point in time when an action happens"
+  ],
+  "answer": "D",
+  "evidence": "に marks a specific point in time when an action happens"
+ },
+ {
+  "sub": "m4-time-words",
+  "level": "Apply",
+  "q": "How do you say 'I meet at 3 p.m.'?",
+  "options": [
+   "ごご さんじに あいます。",
+   "ごご さんじ あいます に。",
+   "あしたに あいます。",
+   "ごご さんじを あいます。"
+  ],
+  "answer": "A",
+  "evidence": "ごご さんじに あいます"
+ },
+ {
+  "sub": "m4-time-words",
+  "level": "Analyze",
+  "q": "Which pair of sentences is acceptable with ごろ?",
+  "options": [
+   "Only しちじごろ おきます",
+   "しちじごろ おきます and しちじごろに おきます",
+   "Only しちじごろに おきます",
+   "Neither, because ごろ cannot take a verb"
+  ],
+  "answer": "B",
+  "evidence": "You can say しちじごろ おきます (without に) or しちじごろに おきます."
+ },
+ {
+  "sub": "m4-time-words",
+  "level": "Evaluate",
+  "q": "A learner says ばん and よる are exactly the same. Judge this.",
+  "options": [
+   "Correct: they are interchangeable in every word",
+   "Wrong: ばん means morning",
+   "Wrong: よる is night as a time of day, and ばん also appears in ばんごはん and こんばんは",
+   "Correct: よる appears in ばんごはん"
+  ],
+  "answer": "C",
+  "evidence": "よる is night as a time of day"
+ }
+]
