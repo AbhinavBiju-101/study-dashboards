@@ -13,6 +13,7 @@
   </section>
 
   <section class="section"><div id="xp-card" class="card" hidden></div></section>
+  <section class="section"><div id="wk-banner" class="card wk-banner" role="status" hidden></div></section>
   <section class="section"><div id="quest-card" class="card quest-card" hidden></div></section>
 
   <section class="section" aria-label="Your numbers">
@@ -89,9 +90,32 @@
   $('greeting').textContent = (hr < 5 ? 'Up late?' : hr < 12 ? 'Good morning.' : hr < 18 ? 'Good afternoon.' : 'Good evening.');
   $('today').textContent = now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
 
+
+  /* weekend double XP: announcement with a live countdown to Monday 00:00 (the end of the event, in your local time) */
+  (function () {
+    var el = $('wk-banner'), t = null;
+    function endMs() { var d = new Date(); d.setHours(0, 0, 0, 0); var add = d.getDay() === 6 ? 2 : 1; d.setDate(d.getDate() + add); return d.getTime(); }
+    function fmt(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (d ? d + 'd ' : '') + (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+    function startMs() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); return d.getTime(); }
+    function paint() {
+      var day = new Date().getDay(), on = day === 6 || day === 0;
+      if (on) { var left = endMs() - Date.now(); if (left <= 0) { el.hidden = true; return; }
+        el.className = 'card wk-banner on'; el.innerHTML = '<span class="wk-ic" aria-hidden="true">⚡</span><div><b>Double XP weekend is on!</b><div class="muted small">Every quiz, duel and chest pays 2× until Monday 00:00 · <span class="wk-t">' + fmt(left) + '</span> left</div></div>'; }
+      else { var to = startMs() - Date.now(); el.className = 'card wk-banner soon'; el.innerHTML = '<span class="wk-ic" aria-hidden="true">🗓️</span><div><b>Double XP weekend</b><div class="muted small">Starts Saturday 00:00 · in <span class="wk-t">' + fmt(to) + '</span></div></div>'; }
+      el.hidden = false;
+    }
+    paint(); t = setInterval(function () { var e = el.querySelector('.wk-t'); if (!e) return paint(); var day = new Date().getDay(), on = day === 6 || day === 0; var v = on ? endMs() - Date.now() : startMs() - Date.now(); if (v <= 0 || (on !== el.classList.contains('on'))) paint(); else e.textContent = fmt(v); }, 1000);
+  })();
+
   $('t-streak').textContent = S.streak;
   $('t-streak-s').textContent = S.streak ? (S.byDay[HubStore.dayKey(Date.now())] ? 'Studied today. Nice.' : 'Take a quiz today to keep it going') : 'Take a quiz today to start one';
   $('t-quizzes').textContent = S.attempts;
+  /* signed in: the account's streak (all devices, rebuilt from every active day) wins over this browser's own history */
+  if (window.HubSocial) HubSocial.me().then(function (m) {
+    if (!m || !m.streak) return; var td = HubStore.dayKey(Date.now()), y = HubStore.dayKey(Date.now() - 864e5);
+    if ((m.last_day === td || m.last_day === y) && m.streak > S.streak) { $('t-streak').textContent = m.streak; $('t-streak-s').textContent = m.last_day === td ? 'Studied today. Nice.' : 'Take a quiz today to keep it going'; }
+  }, function () {});
+
   $('t-quizzes-s').textContent = S.attempts ? 'Last ' + H.ago(S.last.ts) : 'None yet';
   $('t-answered').textContent = S.answered.toLocaleString();
   $('t-answered-s').textContent = S.answered ? S.correct.toLocaleString() + ' correct' : 'None yet';

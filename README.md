@@ -210,3 +210,15 @@ The chat widget lists groups together with friends ("＋ New group" at the top).
 - **Phones in landscape** automatically switch to the *arena* layout: a full-viewport battle where the two fighters stand at the sides with compact player cards above them, and the question and answers sit in the middle between them. Everything is sized in `vh`/`clamp()`, so it scales down with the screen height (a 360 px high phone fits question, four answers and both HP bars).
 - **Desktop** gets the same arena with the **Full screen** button (uses the browser Fullscreen API where available; Esc or "Exit" returns). Outside full screen, on screens at least 1180 px wide, both duellers' **full profile cards** (the same card as the hover card: class, tier, level and XP bar, stats, leagues, titles) are shown at the sides with a live HP bar under each; narrower screens keep the compact cards.
 - Switching layout mid-duel keeps the battle state (HP, question, timers). Portrait phones keep the stacked layout.
+
+## Polish wave 2 (branch `feat/polish-wave2`)
+Re-run `supabase/social.sql` (idempotent). It adds `streak_sync`, the Mythic league constraint, `profiles.card_stats`, the new duel columns/functions and drops the old 3-argument `duel_answer`.
+
+- **Day streak** is now rebuilt server-side by `streak_sync(user)` from real active days (quiz answers, duels, 60 s+ of reading); freeze-covered days bridge the run without adding to it. A one-off catch-up at the end of social.sql repairs existing accounts. Home and Progress show the larger of the server and local streak.
+- **Mythic league**: a 7th tier above Obsidian (cuts extended for day/week/month; new `mythic` title).
+- **Announcements** (`static/hub-celebrate.js`): tier-ups, league promotions and new titles pop up with the gear, patterns and titles they unlock. The first visit in a browser only stores a baseline, so nothing is announced retroactively.
+- **Card stats**: Friends → Profile → "Stats on your card" lets you pick up to 8 of 25 stats (duel win rate, duels played/won, unique questions, longest reading, perfect quizzes, …).
+- **Weekend banner**: home page shows the Double XP card with a live countdown (to the end of the event on weekends, to the start on weekdays).
+- **Duel netcode**: both clients build the arena, send `duel_ready`, then a 3-2-1-FIGHT countdown starts on the server clock. Each client times its own reaction and sends `p_ms`; the server clamps it against its own measurement, waits a short grace (≤ 3 s, scaled by RTT difference) for the other player, then the lower reaction time wins. Heartbeat `duel_ping` every 3 s; 15 s of silence shows a disconnect overlay, a claim-win button appears after 30 s, and a player gone 60 s is auto-forfeited.
+- **Duel visuals**: five richer animated arenas, characters with tier-specific gear (wings, horns, halos, jetpacks, antlers, crowns…), tap/click a compact player card in the arena layout to expand the full profile card.
+- **Mobile selection**: on touch devices the highlight bar docks at the bottom (or top if the selection is low), clear of Android's own copy menu.

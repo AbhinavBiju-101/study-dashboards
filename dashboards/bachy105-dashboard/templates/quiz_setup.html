@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Quiz setup · BACHY105{% endblock %}
+{% block body %}
+<header class="hero"><div style="max-width:900px;margin:0 auto"><h1>Quiz</h1>
+<p>{{ total }} multiple-choice questions mapped to the syllabus. Choose the scope, Bloom levels and size; options are reshuffled in every attempt.</p></div></header>
+<main class="wrap">
+<div class="howto"><strong>Note:</strong> these banks were drafted from the dashboard notes (no external question source). Check anything doubtful against your lecture material before relying on it.</div>
+<form method="post" action="{{ url_for('quiz_start') }}" id="qform">
+<div class="card"><h3 style="margin-top:0">1. Scope</h3>
+<div class="tools"><button type="button" class="btn" id="selAll">Select all</button><button type="button" class="btn" id="selNone">Clear</button></div>
+<div class="qtree">
+{% for m in tree %}
+<details open><summary><input type="checkbox" class="cm" data-m="{{ m.n }}" aria-label="Module {{ m.n }}"><strong>Module {{ m.n }} · {{ m.title }}</strong></summary>
+ {% for t in m.topics %}
+ <div class="lvl2"><details><summary><input type="checkbox" class="ct" data-m="{{ m.n }}" data-t="{{ t.id }}"><span>{{ t.title }}</span></summary>
+  {% for s in t.subs %}
+  <label class="lvl3"><input type="checkbox" class="cs" name="sub" value="{{ s.id }}" data-m="{{ m.n }}" data-t="{{ t.id }}"><span>{{ s.title }}<span class="cnt" data-c="{{ s.id }}"></span></span></label>
+  {% endfor %}
+ </details></div>
+ {% endfor %}
+</details>
+{% endfor %}
+</div></div>
+<div class="card"><h3 style="margin-top:0">2. Filters</h3>
+<div class="filters"><strong>Bloom:</strong>{% for b in blooms %}<label><input type="checkbox" name="bloom" value="{{ b }}" checked class="fb"> {{ b }}</label>{% endfor %}</div>
+<div class="filters"><strong>Question set:</strong>{% for s in sets %}<label><input type="checkbox" name="qset" value="{{ s }}" checked class="fs"> {{ s }}</label>{% endfor %}</div>
+<div class="filters"><label>Number of questions: <input type="number" name="n" id="nq" min="1" value="20" style="width:80px"></label>
+<label><input type="checkbox" name="back" checked> Allow going back to earlier questions</label></div>
+<p>Available with this selection: <span class="bigstat" id="avail">0</span></p>
+<button class="btn primary" id="go" type="submit" disabled>Start quiz</button></div>
+</form>
+</main>
+<script>
+const COUNTS = {{ counts|tojson }};
+const form=document.getElementById('qform');
+const $$=(s)=>Array.from(document.querySelectorAll(s));
+function avail(sub){const bl=$$('.fb:checked').map(x=>x.value),st=$$('.fs:checked').map(x=>x.value);let n=0;const c=COUNTS[sub]||{};bl.forEach(b=>st.forEach(s=>{n+=((c[b]||{})[s])||0}));return n}
+function refresh(){
+  let total=0;$$('.cs').forEach(cb=>{const n=avail(cb.value);const el=document.querySelector('[data-c="'+cb.value+'"]');if(el)el.textContent=' ('+n+')';if(cb.checked)total+=n});
+  $$('.ct').forEach(t=>{const kids=$$('.cs[data-t="'+t.dataset.t+'"]');const k=kids.filter(x=>x.checked).length;t.checked=k===kids.length;t.indeterminate=k>0&&k<kids.length});
+  $$('.cm').forEach(m=>{const kids=$$('.cs[data-m="'+m.dataset.m+'"]');const k=kids.filter(x=>x.checked).length;m.checked=k===kids.length;m.indeterminate=k>0&&k<kids.length});
+  document.getElementById('avail').textContent=total;
+  const nq=document.getElementById('nq');nq.max=Math.max(total,1);if(+nq.value>total&&total>0)nq.value=total;
+  document.getElementById('go').disabled=total===0;
+}
+$$('.cs').forEach(x=>x.addEventListener('change',refresh));
+$$('.fb,.fs').forEach(x=>x.addEventListener('change',refresh));
+$$('.ct').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();$$('.cs[data-t="'+t.dataset.t+'"]').forEach(x=>x.checked=t.checked);refresh()}));
+$$('.cm').forEach(m=>m.addEventListener('click',e=>{e.stopPropagation();$$('.cs[data-m="'+m.dataset.m+'"]').forEach(x=>x.checked=m.checked);refresh()}));
+document.getElementById('selAll').onclick=()=>{$$('.cs').forEach(x=>x.checked=true);refresh()};
+document.getElementById('selNone').onclick=()=>{$$('.cs').forEach(x=>x.checked=false);refresh()};
+// preselect from ?module=&topic=&subtopic=
+const P=new URLSearchParams(location.search);
+if(P.get('subtopic')){ $$('.cs').forEach(x=>x.checked=(x.value===P.get('subtopic'))); }
+else if(P.get('topic')){ $$('.cs').forEach(x=>x.checked=(x.dataset.t===P.get('topic'))); }
+else if(P.get('module')){ $$('.cs').forEach(x=>x.checked=(x.dataset.m===P.get('module'))); }
+else { $$('.cs').forEach(x=>x.checked=true); }
+if(P.get('subtopic')||P.get('topic')){$$('.qtree details').forEach(d=>d.open=true)}
+refresh();
+</script>
+{% endblock %}

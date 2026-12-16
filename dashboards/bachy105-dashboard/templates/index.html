@@ -7,6 +7,7 @@
 </div></header>
 <main class="wrap">
   <div class="howto"><strong>How to use:</strong> open a module card, then a topic, to see its subtopics with a one-line “what to expect”. Click a <em>title</em> to jump straight to that part of the notes; use the ▸ arrow to just expand. No quiz bank has been supplied yet, so the Quiz page is a placeholder.</div>
+  {% if has_quiz %}<div class="howto" style="margin-top:10px"><a class="btn primary" href="{{ url_for('quiz') }}">Take a quiz</a> <span id="qsum" style="margin-left:8px"></span></div>{% endif %}
   <div class="tools"><button class="btn" id="expAll">Expand all</button><button class="btn" id="colAll">Collapse all</button></div>
   {% for m in modules %}
   <details class="card {{ '' if m.built else 'off' }}" style="border-top-color:{{ m.color }}" {% if m.built %}open{% endif %}>
@@ -15,14 +16,14 @@
       {% if m.built %}<span class="pill ok">notes ready</span>{% else %}<span class="pill">notes not built yet</span>{% endif %}</summary>
     <p class="t-sum" style="margin-left:0">{{ m.syllabus }}</p>
     {% if m.built %}
-      <p><a class="btn" href="{{ url_for('module', n=m.n) }}">Open full Module {{ m.n }} notes</a></p>
+      <p><a class="btn" href="{{ url_for('module', n=m.n) }}">Open full Module {{ m.n }} notes</a>{% if qm.get(m.n) %}<a class="btn small" href="{{ url_for('quiz') }}?module={{ m.n }}">Quiz this module ({{ qm.get(m.n) }})</a>{% endif %}</p>
       {% for t in m.topics %}
       <details class="topic">
         <summary><span class="chev">▸</span><span><a class="t-title" href="{{ url_for('module', n=m.n) }}#{{ t.id }}">{{ t.title }}</a>
-          <span class="chip" data-prog="{{ t.id }}"></span></span></summary>
+          {% if qt.get(t.id) %}<a class="btn small" href="{{ url_for('quiz') }}?module={{ m.n }}&topic={{ t.id }}">Quiz ({{ qt.get(t.id) }})</a>{% endif %}</span></summary>
         <div class="t-sum">{{ t.summary }}</div>
         {% for s in t.subtopics %}
-        <div class="sub"><a href="{{ url_for('module', n=m.n) }}#{{ s.id }}"><strong>{{ s.title }}</strong></a>{% if s.extra %}<span class="chip">extra</span>{% endif %}
+        <div class="sub"><a href="{{ url_for('module', n=m.n) }}#{{ s.id }}"><strong>{{ s.title }}</strong></a>{% if s.extra %}<span class="chip">extra</span>{% endif %}{% if qs.get(s.id) %}<a class="btn small" href="{{ url_for('quiz') }}?module={{ m.n }}&topic={{ t.id }}&subtopic={{ s.id }}">Quiz ({{ qs.get(s.id) }})</a><span class="chipq" data-sub="{{ s.id }}"></span>{% endif %}
           <div class="s-sum">{{ s.summary }}</div></div>
         {% endfor %}
       </details>
@@ -36,5 +37,6 @@
 <script>
 document.getElementById('expAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);
 document.getElementById('colAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);
+try{const pr=JSON.parse(localStorage.getItem('bachy105-quiz-progress')||'{}');let c=0,t=0;document.querySelectorAll('[data-sub]').forEach(e=>{const x=pr[e.dataset.sub];if(x&&x.t){e.textContent=Math.round(100*x.c/x.t)+'% ('+x.c+'/'+x.t+')'}});Object.values(pr).forEach(x=>{c+=x.c;t+=x.t});const q=document.getElementById('qsum');if(q&&t)q.textContent='Your quiz record so far: '+c+'/'+t+' correct ('+Math.round(100*c/t)+'%)'}catch(e){}
 </script>
 {% endblock %}

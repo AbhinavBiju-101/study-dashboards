@@ -106,3 +106,26 @@ html.dl-lock,html.dl-lock body{overflow:hidden}
 @media(max-height:340px){.dl-arena .dl-pn span:nth-child(3){display:none}}
 @media(min-height:600px){.dl-arena .dl-pn span:nth-child(2){display:block}}
 .dl-arena .dl-pc[data-side=guest] .dl-pi{flex-direction:row-reverse}
+
+/* countdown + connection overlays */
+.dl-cd{font-weight:900;text-shadow:0 4px 18px rgba(0,0,0,.5);color:#fff;letter-spacing:.04em}.dl-cd.pop{animation:dlpop .75s ease-out}.dl-cd.num{font-size:6rem}.dl-cd.go{font-size:4.6rem;color:#ffd54a;animation:dlgo .9s ease-out}.dl-cd.wait{font-size:1.5rem;animation:dlpulse 1.2s infinite}.dl-cd.next{font-size:2rem}
+@keyframes dlpop{0%{transform:scale(2.4);opacity:0}30%{opacity:1}100%{transform:scale(1)}}@keyframes dlgo{0%{transform:scale(.4) rotate(-6deg);opacity:0}25%{transform:scale(1.25) rotate(2deg);opacity:1}100%{transform:scale(1)}}@keyframes dlpulse{50%{opacity:.45}}
+.dl-off{position:fixed;inset:0;z-index:2147483000;background:rgba(10,14,20,.78);display:flex;align-items:center;justify-content:center;padding:14px}.dl-offc{background:#fff;color:#1d2420;border-radius:16px;padding:18px 22px;max-width:380px;text-align:center}.dl-offc h3{margin:6px 0}.dl-offi{font-size:2.4rem}
+.dl-arena .dl-cd.num{font-size:clamp(3.4rem,26vh,6rem)}.dl-arena .dl-cd.go{font-size:clamp(2.4rem,18vh,4.6rem)}
+@media(prefers-reduced-motion:reduce){.dl-cd.pop,.dl-cd.go,.dl-cd.wait{animation:none}}
+
+/* expanded player card in arena */
+.dl-arena .dl-pc{cursor:pointer}
+.dl-xp{position:absolute;z-index:40;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,86%);max-height:92%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5));animation:dlxin .18s ease-out}
+.dl-xp .dl-cardsvg{width:100%;height:auto;max-height:86vh;display:block;border-radius:14px}
+.dl-xc{position:absolute;top:-10px;right:-10px;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#222;font-size:1.2rem;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer;z-index:2}
+@keyframes dlxin{from{opacity:0;transform:translate(-50%,-46%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+.dl-cl{animation:dlcl 60s linear infinite alternate}.dl-cl2{animation-duration:90s}
+@keyframes dlcl{from{transform:translateX(0)}to{transform:translateX(40px)}}
+.dl-tw{animation:dltw 2.4s ease-in-out infinite}@keyframes dltw{50%{opacity:.15}}
+.dl-ff{animation:dlff 3s ease-in-out infinite}@keyframes dlff{50%{opacity:.2;transform:translateY(-8px)}}
+.dl-sn{animation:dlsn 6s linear infinite}@keyframes dlsn{from{transform:translateY(-20px)}to{transform:translateY(40px)}}
+.dl-em{animation:dlem 2.6s ease-out infinite}@keyframes dlem{from{opacity:.9;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
+.dl-bd{animation:dlbd 5s ease-in-out infinite alternate}@keyframes dlbd{to{transform:translateX(60px)}}.dl-bd2{animation-duration:7s}
+@media (prefers-reduced-motion:reduce){.dl-cl,.dl-tw,.dl-ff,.dl-sn,.dl-em,.dl-bd{animation:none}}

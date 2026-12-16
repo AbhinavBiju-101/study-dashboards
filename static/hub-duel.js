@@ -3,22 +3,99 @@
   var S = w.HubSocial, I = w.HubIcons, C = w.HubChars, root = document.getElementById('arena'), code = root.dataset.code;
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var LAND = [['meadow', 'Meadow'], ['desert', 'Desert'], ['night', 'Night forest'], ['snow', 'Snowfield'], ['volcano', 'Volcano']];
-  var st = null, id = null, lastEv = 0, timer = null, chan = null, busy = false, view = null, viewRes = null, picked = null, notice = '', saveT = null, lastStatus = '', fxBusy = {}, deadQ = 0, deadT = 0, deadS = 0, stageBuilt = false, pose = { host: 'idle', guest: 'idle' }, big = false, curMode = null, mqL = w.matchMedia ? w.matchMedia('(orientation: landscape) and (max-height: 520px)') : { matches: false }, cardCache = {};
+  var st = null, id = null, lastEv = 0, timer = null, chan = null, busy = false, view = null, viewRes = null, picked = null, notice = '', saveT = null, lastStatus = '', fxBusy = {}, deadQ = 0, deadT = 0, deadS = 0, stageBuilt = false, pose = { host: 'idle', guest: 'idle' }, big = false, curMode = null, mqL = w.matchMedia ? w.matchMedia('(orientation: landscape) and (max-height: 520px)') : { matches: false }, cardCache = {}, shownAt = 0, revealIdx = -1, revealT = null, readied = false, lastOk = Date.now(), rtt = 150, flashUntil = 0, offEl = null;
 
   /* ---------- landscapes ---------- */
   function scene(k) {
-    var g = 'x' + k, sky = {
-      meadow: ['#8fd3f4', '#e7f6ff'], desert: ['#f6c177', '#fde9c4'], night: ['#0f1b3d', '#33436e'], snow: ['#b9d4ea', '#f1f7fc'], volcano: ['#3a1a1a', '#b0432b']
-    }[k], ground = { meadow: ['#6bb85a', '#4a9440'], desert: ['#e0b46a', '#c99645'], night: ['#2c5a46', '#1f4132'], snow: ['#eef4f9', '#cddae6'], volcano: ['#4a3a38', '#2d2321'] }[k], o = '';
-    o += '<defs><linearGradient id="' + g + 's" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient></defs><rect width="1000" height="400" fill="url(#' + g + 's)"/>';
-    if (k === 'meadow') o += '<circle cx="820" cy="80" r="42" fill="#fff6bf"/><g fill="#fff" opacity=".9"><ellipse cx="200" cy="80" rx="70" ry="22"/><ellipse cx="250" cy="68" rx="46" ry="20"/><ellipse cx="620" cy="60" rx="60" ry="18"/></g><path d="M0 250Q160 170 330 240T640 215T1000 245V400H0Z" fill="#7cc46a"/><path d="M0 285Q200 225 420 280T1000 270V400H0Z" fill="#5fae4f"/>';
-    if (k === 'desert') o += '<circle cx="180" cy="90" r="50" fill="#fff3c9"/><path d="M0 270Q180 200 360 262T720 240T1000 270V400H0Z" fill="#edc57e"/><path d="M0 300Q240 250 520 300T1000 290V400H0Z" fill="#dfae5f"/><g fill="#5f8f4a"><rect x="780" y="200" width="16" height="80" rx="8"/><rect x="760" y="226" width="12" height="34" rx="6"/><rect x="804" y="214" width="12" height="40" rx="6"/></g>';
-    if (k === 'night') { o += '<circle cx="800" cy="80" r="36" fill="#f4f1d8"/><circle cx="814" cy="72" r="30" fill="#0f1b3d" opacity=".25"/><g fill="#fff">'; for (var i = 0; i < 28; i++) o += '<circle cx="' + ((i * 137) % 1000) + '" cy="' + ((i * 53) % 190 + 10) + '" r="' + (i % 3 ? 1.2 : 2) + '" opacity=".8"/>'; o += '</g><g fill="#183326"><path d="M60 270 100 140 140 270ZM130 280 175 170 220 280ZM820 275 870 130 920 275ZM900 280 940 180 985 280Z"/></g><path d="M0 285Q300 240 600 285T1000 270V400H0Z" fill="#2c5a46"/>'; }
-    if (k === 'snow') o += '<path d="M0 230 140 110 260 210 380 130 520 240 700 100 860 220 1000 150V400H0Z" fill="#c8dbea"/><path d="M140 110 100 150 140 140 170 160ZM700 100 660 150 700 140 740 160Z" fill="#fff"/><path d="M0 285Q250 240 520 285T1000 275V400H0Z" fill="#eef4f9"/><g fill="#fff" opacity=".9">' + [60, 160, 270, 380, 470, 590, 690, 790, 880, 950].map(function (x, j) { return '<circle cx="' + x + '" cy="' + (30 + (j * 37) % 200) + '" r="3"/>'; }).join('') + '</g>';
-    if (k === 'volcano') o += '<path d="M300 300 470 90H540L720 300Z" fill="#2a1a1a"/><path d="M470 90Q505 120 540 90 520 60 505 30 490 60 470 90Z" fill="#ff8a3d"/><g fill="#ff9a4d" opacity=".8"><circle cx="500" cy="40" r="7"/><circle cx="470" cy="60" r="4"/><circle cx="540" cy="52" r="5"/></g><path d="M0 285Q300 260 600 290T1000 270V400H0Z" fill="#3b2c2a"/><path d="M60 330Q200 315 330 340M600 345Q760 320 940 340" stroke="#ff7a2f" stroke-width="4" fill="none" opacity=".8"/>';
-    o += '<rect y="300" width="1000" height="100" fill="' + ground[0] + '"/><rect y="352" width="1000" height="48" fill="' + ground[1] + '"/>';
+    var g = 'x' + k, o = '', i, j;
+    var SKY = { meadow: ['#6ec3f0', '#e9f7ff'], desert: ['#f2a65a', '#fde9c4'], night: ['#0a1233', '#35477a'], snow: ['#9cc3e0', '#f4f9fd'], volcano: ['#1f0c10', '#c24a2a'] }[k];
+    var GR = { meadow: ['#6bb85a', '#47903d'], desert: ['#e0b46a', '#c28f3f'], night: ['#2c5a46', '#1b3a2c'], snow: ['#f1f6fa', '#c3d3e2'], volcano: ['#4a3a38', '#241b1a'] }[k];
+    function cloud(x, y, s, c, op, cls) { return '<g class="' + (cls || 'dl-cl') + '" opacity="' + op + '" fill="' + c + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="0" cy="0" rx="62" ry="18"/><ellipse cx="34" cy="-12" rx="36" ry="18"/><ellipse cx="-30" cy="-9" rx="30" ry="14"/></g>'; }
+    function pine(x, y, s, c1, c2) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-4" y="-6" width="8" height="22" fill="#5a3a22"/><path d="M0-96-26-46H-12L-34-8H34L12-46H26Z" fill="' + c1 + '"/><path d="M0-96 26-46H12L34-8H8Z" fill="' + c2 + '" opacity=".55"/></g>'; }
+    function oak(x, y, s, c1, c2) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-6 20-4-30H4L6 20Z" fill="#6b4423"/><circle cx="0" cy="-52" r="34" fill="' + c1 + '"/><circle cx="-26" cy="-34" r="22" fill="' + c1 + '"/><circle cx="26" cy="-34" r="22" fill="' + c1 + '"/><circle cx="12" cy="-62" r="18" fill="' + c2 + '" opacity=".6"/></g>'; }
+    function mount(pts, c, snow) { var d = 'M' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join('L') + 'V400H' + pts[0][0] + 'Z'; return '<path d="' + d + '" fill="' + c + '"/>' + (snow || ''); }
+    o += '<defs><linearGradient id="' + g + 's" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + SKY[0] + '"/><stop offset="1" stop-color="' + SKY[1] + '"/></linearGradient><linearGradient id="' + g + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + GR[0] + '"/><stop offset="1" stop-color="' + GR[1] + '"/></linearGradient><radialGradient id="' + g + 'v" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs><rect width="1000" height="400" fill="url(#' + g + 's)"/>';
+    if (k === 'meadow') {
+      o += '<circle cx="820" cy="84" r="70" fill="#fff6bf" opacity=".35"/><circle cx="820" cy="84" r="44" fill="#fff6bf"/><g stroke="#fff6bf" stroke-width="3" opacity=".5">'; for (i = 0; i < 12; i++) o += '<path d="M820 84l' + Math.round(Math.cos(i / 6 * Math.PI) * 90) + ' ' + Math.round(Math.sin(i / 6 * Math.PI) * 90) + '"/>'; o += '</g>';
+      o += cloud(180, 80, 1.1, '#fff', .95) + cloud(560, 56, .8, '#fff', .85, 'dl-cl dl-cl2') + cloud(900, 150, .6, '#fff', .7);
+      o += mount([[0, 250], [120, 170], [220, 230], [360, 150], [500, 240], [660, 180], [800, 245], [1000, 190]], '#a9c8dd', '<path d="M360 150l-26 34 16-6 10 12 10-12 18 8z" fill="#fff" opacity=".9"/>');
+      o += '<path d="M0 262Q160 190 330 250T640 225T1000 255V400H0Z" fill="#8bd078"/>';
+      for (i = 0; i < 9; i++) o += oak(30 + i * 118 + (i % 2) * 20, 262 + (i % 3) * 6, .5 + (i % 3) * .08, '#4f9a45', '#7cc46a');
+      o += '<path d="M0 290Q200 240 420 288T1000 276V400H0Z" fill="#5fae4f"/>';
+      o += '<g transform="translate(850 250)"><rect x="-26" y="-20" width="52" height="34" fill="#d9b88a"/><path d="M-34-20 0-52 34-20Z" fill="#b5523a"/><rect x="-6" y="-4" width="12" height="18" fill="#6b4423"/><rect x="10" y="-14" width="10" height="10" fill="#9fd3ec"/></g>';
+      o += '<path d="M0 316Q300 304 500 322T1000 312" stroke="#c8ad7c" stroke-width="10" fill="none" opacity=".55"/>';
+      for (i = 0; i < 26; i++) { var fx = (i * 197) % 980 + 10, fy = 318 + (i * 41) % 70; o += '<g transform="translate(' + fx + ' ' + fy + ')"><path d="M0 0v-8" stroke="#3f7d37" stroke-width="2"/><circle cy="-10" r="3.2" fill="' + ['#ffd23f', '#ff7aa8', '#fff', '#ff9a4d'][i % 4] + '"/></g>'; }
+      o += '<g fill="#fff"><path class="dl-bd" d="M300 110q8-8 16 0q8-8 16 0" stroke="#fff" stroke-width="2.4" fill="none"/><path class="dl-bd dl-bd2" d="M380 90q6-6 12 0q6-6 12 0" stroke="#fff" stroke-width="2" fill="none"/></g>';
+    }
+    if (k === 'desert') {
+      o += '<circle cx="180" cy="96" r="80" fill="#fff3c9" opacity=".35"/><circle cx="180" cy="96" r="50" fill="#fff3c9"/>';
+      o += cloud(560, 70, .9, '#fff2dc', .6) + cloud(860, 120, .6, '#fff2dc', .5, 'dl-cl dl-cl2');
+      o += mount([[0, 250], [150, 190], [260, 250], [430, 170], [560, 250], [760, 200], [900, 250], [1000, 215]], '#d99c6a', '<path d="M430 170l60 80H380Z" fill="#c4834f" opacity=".5"/>');
+      o += '<path d="M0 270Q180 210 360 262T720 242T1000 270V400H0Z" fill="#edc57e"/><path d="M0 285Q240 250 520 290T1000 280V400H0Z" fill="#dfae5f"/>';
+      o += '<g fill="#5f8f4a" stroke="#4a7a38"><g transform="translate(790 280)"><rect x="-8" y="-86" width="16" height="86" rx="8"/><path d="M-8-40H-26Q-34-40-34-52V-62" stroke-width="12" stroke-linecap="round" fill="none" stroke="#5f8f4a"/><path d="M8-30H24Q32-30 32-42V-54" stroke-width="12" stroke-linecap="round" fill="none" stroke="#5f8f4a"/></g><g transform="translate(120 300) scale(.7)"><rect x="-8" y="-86" width="16" height="86" rx="8"/><path d="M8-34H24Q32-34 32-46V-58" stroke-width="12" stroke-linecap="round" fill="none" stroke="#5f8f4a"/></g></g>';
+      o += '<g transform="translate(560 236)"><path d="M-70 14 0-60 70 14Z" fill="#d9b178"/><path d="M0-60 70 14H20Z" fill="#c29559"/><path d="M-70 14H70" stroke="#a97a3d" stroke-width="2"/></g><g transform="translate(300 268)"><path d="M-44 10 0-34 44 10Z" fill="#d9b178"/><path d="M0-34 44 10H14Z" fill="#c29559"/></g>';
+      o += '<path d="M0 330Q120 312 240 332T480 330T760 334T1000 322" stroke="#c8943f" stroke-width="3" fill="none" opacity=".6"/>';
+      o += '<g fill="#7a6a4a"><ellipse cx="200" cy="350" rx="14" ry="7"/><ellipse cx="880" cy="342" rx="10" ry="5"/></g><g transform="translate(920 320)" fill="none" stroke="#8a6a3a" stroke-width="3" stroke-linecap="round"><path d="M0 0Q-10-20-20-14M0 0Q6-24 16-20M0 0Q0-26 -4-30"/></g>';
+      o += '<g class="dl-bd" fill="#6a5a44"><path d="M420 90q10-8 20 0q10-8 20 0" stroke="#6a5a44" stroke-width="2.4" fill="none"/></g>';
+    }
+    if (k === 'night') {
+      o += '<g fill="#fff">'; for (i = 0; i < 70; i++) o += '<circle class="' + (i % 5 === 0 ? 'dl-tw' : '') + '" cx="' + ((i * 137) % 1000) + '" cy="' + ((i * 53) % 220 + 6) + '" r="' + (i % 4 ? 1 : 1.8) + '" opacity="' + (.45 + (i % 5) * .12) + '"/>'; o += '</g>';
+      o += '<circle cx="800" cy="84" r="70" fill="#f4f1d8" opacity=".12"/><circle cx="800" cy="84" r="38" fill="#f4f1d8"/><g fill="#dcd8b8" opacity=".6"><circle cx="790" cy="76" r="7"/><circle cx="812" cy="96" r="5"/><circle cx="800" cy="66" r="3"/></g>';
+      o += '<path d="M120 60Q300 20 480 70" stroke="#6ea0ff" stroke-width="30" fill="none" opacity=".08"/><path d="M200 90Q420 60 640 100" stroke="#b69cff" stroke-width="22" fill="none" opacity=".07"/>';
+      o += mount([[0, 260], [140, 190], [300, 250], [460, 180], [620, 250], [780, 200], [1000, 250]], '#1a2a4d');
+      for (i = 0; i < 16; i++) o += pine(20 + i * 64 + (i % 3) * 12, 276 + (i % 2) * 6, .55 + (i % 3) * .1, '#17402f', '#2c6a50');
+      o += '<path d="M0 292Q300 255 600 292T1000 280V400H0Z" fill="#245242"/>';
+      for (i = 0; i < 6; i++) o += pine(40 + i * 190 + (i % 2) * 40, 330, 1.05 + (i % 2) * .15, '#112e22', '#1d4a38');
+      o += '<g transform="translate(500 312)"><path d="M-22 6-6-12 0-4 8-14 22 6Z" fill="#4a2a1a"/><path d="M0 4C-12-6-4-22 0-34 8-20 14-8 0 4Z" fill="#ff8a3d"/><path d="M0 4C-5-2-2-12 0-18 4-10 6-4 0 4Z" fill="#ffd23f"/><circle cx="0" cy="-10" r="46" fill="#ff8a3d" opacity=".12"/></g>';
+      o += '<g fill="#ffe27a">'; for (i = 0; i < 9; i++) o += '<circle class="dl-ff" cx="' + (60 + i * 110) + '" cy="' + (300 + (i * 29) % 70) + '" r="2.2" style="animation-delay:' + (i * .4) + 's"/>'; o += '</g>';
+      o += '<g fill="#c9b8ff"><circle cx="150" cy="340" r="9"/><rect x="146" y="340" width="8" height="14"/></g><g fill="#e87a8a"><circle cx="880" cy="346" r="8"/><rect x="876" y="346" width="8" height="12"/></g>';
+    }
+    if (k === 'snow') {
+      o += '<circle cx="860" cy="80" r="36" fill="#fff" opacity=".55"/>';
+      o += cloud(220, 70, 1, '#fff', .8) + cloud(640, 50, .8, '#fff', .7, 'dl-cl dl-cl2');
+      o += mount([[0, 240], [140, 100], [270, 220], [390, 130], [520, 240], [700, 90], [870, 230], [1000, 150]], '#b6cfe3', '<path d="M140 100 108 148 138 138 160 156 174 138 196 148Z" fill="#fff"/><path d="M700 90 662 146 692 134 716 154 734 134 760 146Z" fill="#fff"/><path d="M390 130 366 166 388 158 404 170 418 158Z" fill="#fff"/>');
+      o += '<path d="M0 270Q250 226 520 270T1000 262V400H0Z" fill="#e6eff6"/>';
+      for (i = 0; i < 10; i++) o += pine(50 + i * 100 + (i % 2) * 24, 290 + (i % 3) * 6, .6 + (i % 3) * .1, '#2f6a58', '#4f9a82').replace('</g>', '<path d="M-26-46-12-52 0-46 12-52 26-46 20-40H-20Z" fill="#fff" opacity=".9"/></g>');
+      o += '<path d="M0 300Q300 280 500 304T1000 292V400H0Z" fill="#f4f9fc"/>';
+      o += '<g transform="translate(150 322)"><circle r="20" fill="#fff" stroke="#cddae6" stroke-width="2"/><circle cy="-30" r="14" fill="#fff" stroke="#cddae6" stroke-width="2"/><circle cx="-5" cy="-33" r="1.6" fill="#222"/><circle cx="5" cy="-33" r="1.6" fill="#222"/><path d="M0-30l10 3-10 1z" fill="#ff8a3d"/><path d="M-16-44h32v-4h-24l-4-14h-8z" fill="#c23a30" opacity="0"/><rect x="-12" y="-46" width="24" height="3" fill="#c23a30"/><rect x="-8" y="-58" width="16" height="12" fill="#3a3a44"/></g>';
+      o += '<g fill="#8ac7e8" opacity=".85"><path d="M820 330l8-22 8 22zM845 334l6-16 6 16zM800 336l5-12 5 12z"/></g>';
+      o += '<g fill="#fff">'; for (i = 0; i < 50; i++) o += '<circle class="dl-sn" cx="' + ((i * 83) % 1000) + '" cy="' + ((i * 47) % 380) + '" r="' + (i % 3 ? 2 : 3) + '" opacity=".85" style="animation-delay:' + ((i % 8) * .5) + 's"/>'; o += '</g>';
+    }
+    if (k === 'volcano') {
+      o += '<g fill="#ff6a2a" opacity=".16"><ellipse cx="500" cy="60" rx="300" ry="60"/></g>';
+      o += '<g fill="#2b1a1a" opacity=".8"><ellipse cx="420" cy="50" rx="90" ry="26"/><ellipse cx="540" cy="36" rx="110" ry="30"/><ellipse cx="680" cy="64" rx="80" ry="22"/></g>';
+      o += mount([[0, 250], [120, 190], [240, 250], [760, 240], [880, 180], [1000, 245]], '#2b1c1e');
+      o += '<path d="M280 300 450 96H550L730 300Z" fill="#26171a"/><path d="M450 96Q500 126 550 96 520 66 500 34 480 66 450 96Z" fill="#ff8a3d"/><path d="M470 96 450 160 480 220 460 300M530 96 556 170 520 240 560 300" stroke="#ff6a2a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/><path d="M470 96 450 160 480 220 460 300M530 96 556 170 520 240 560 300" stroke="#ffd23f" stroke-width="1.6" fill="none" opacity=".8"/>';
+      o += '<g fill="#ff9a4d">'; for (i = 0; i < 12; i++) o += '<circle class="dl-em" cx="' + (440 + (i * 23) % 130) + '" cy="' + (30 + (i * 31) % 60) + '" r="' + (2 + i % 3) + '" style="animation-delay:' + (i * .25) + 's"/>'; o += '</g>';
+      o += '<path d="M0 290Q300 262 600 292T1000 272V400H0Z" fill="#3b2a28"/>';
+      o += '<path d="M40 336Q200 314 340 342T620 336T960 344" stroke="#ff7a2f" stroke-width="7" fill="none" opacity=".9"/><path d="M40 336Q200 314 340 342T620 336T960 344" stroke="#ffd23f" stroke-width="2.4" fill="none"/>';
+      o += '<g fill="#1c1213"><path d="M110 330l16-34 14 34zM850 332l18-40 16 40zM640 326l10-22 10 22z"/></g>';
+      o += '<g transform="translate(300 330)" fill="#e8dcc0"><circle r="9"/><rect x="-6" y="6" width="12" height="4"/><circle cx="-3" cy="-1" r="2" fill="#222"/><circle cx="3" cy="-1" r="2" fill="#222"/></g>';
+    }
+    o += '<rect y="300" width="1000" height="100" fill="url(#' + g + 'g)"/>';
+    if (k === 'meadow') o += '<g stroke="#3f7d37" stroke-width="2" fill="none">'; else o += '<g stroke="' + GR[1] + '" stroke-width="2" fill="none" opacity=".6">';
+    for (j = 0; j < 40; j++) { var gx = (j * 151) % 1000, gy = 352 + (j * 29) % 44; o += '<path d="M' + gx + ' ' + gy + 'l-3-8M' + gx + ' ' + gy + 'l1-9M' + gx + ' ' + gy + 'l4-7"/>'; }
+    o += '</g><rect y="352" width="1000" height="48" fill="#000" opacity=".08"/><rect width="1000" height="400" fill="url(#' + g + 'v)"/>';
     return '<svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" class="dl-bg" aria-hidden="true">' + o + '</svg>';
   }
+
+
+
+  /* tap / hover a compact player card in the arena to see the full profile card */
+  function expandCard(el) {
+    var old = document.getElementById('dlx'); if (old) { old.remove(); if (old.dataset.side === el.dataset.side) return; }
+    var p = st && (el.dataset.side === 'host' ? st.host : st.guest); if (!p) return;
+    var box = document.createElement('div'); box.id = 'dlx'; box.className = 'dl-xp'; box.dataset.side = el.dataset.side;
+    var put = function (d) { box.innerHTML = '<button type="button" class="dl-xc" aria-label="Close">×</button>' + S.cardSVG(d, '').replace('<svg ', '<svg class="dl-cardsvg" '); };
+    put({ username: p.username, display_name: p.display_name, cls: p.cls, level: p.level, tier: p.tier, title_key: p.title_key, card_pattern: p.card_pattern });
+    var host = document.getElementById('dstage') || document.body; host.appendChild(box);
+    var done = function (d) { if (document.getElementById('dlx') === box) put(d); };
+    if (cardCache[p.username]) done(cardCache[p.username]); else S.rpc('social_card', { p_username: p.username }).then(function (d) { if (d) { cardCache[p.username] = d; done(d); } }, function () {});
+  }
+  document.addEventListener('click', function (e) {
+    var x = e.target.closest && e.target.closest('.dl-xp'); if (x) { if (e.target.closest('.dl-xc') || true) x.remove(); return; }
+    var c = e.target.closest && e.target.closest('.dl-arena .dl-pc[data-side]:not(.dl-wait)'); if (c) expandCard(c); else { var o = document.getElementById('dlx'); if (o) o.remove(); }
+  });
 
   /* ---------- small pieces ---------- */
   function msg(t) { notice = t || ''; var el = document.getElementById('dlmsg'); if (el) el.textContent = notice; }
@@ -136,7 +213,7 @@
         } else if (e.kind === 'heal') { setPose(A, 'win'); float(A, (e.crit ? 'CRIT +' : '+') + e.amount, 'heal'); setTimeout(function () { setPose(A, 'idle'); }, 900); }
         else float('host', 'Nobody got it', 'miss');
         hpBars(e.hp_host, e.hp_guest);
-        if (viewRes != null && view && e.idx === view.idx) { viewRes = { ans: e.ans, kind: e.kind, side: e.side }; paintQ(); }
+        if (view && e.idx === view.idx) { viewRes = { ans: e.ans, kind: e.kind, side: e.side, ms: e.ms }; paintQ(); }
       }, n * 700);
     });
   }
@@ -155,38 +232,64 @@
       '<div class="dl-opts">' + q.options.map(function (o, i) {
         var c = ''; if (done && viewRes.ans === i) c = ' right'; else if (picked && picked.idx === q.idx && picked.c === i && picked.wrong) c = ' bad';
         return '<button class="dl-opt' + c + '" data-o="' + i + '"' + (done || locked || (picked && picked.idx === q.idx && !picked.wrong) ? ' disabled' : '') + '><kbd>' + 'ABCDEF'[i] + '</kbd><span>' + E(o) + '</span></button>';
-      }).join('') + '</div><div class="dl-note">' + (done ? (viewRes.kind === 'miss' ? 'Nobody got it right in time.' : (viewRes.side === st.side ? 'You were first! ' : 'Your opponent was first. ')) : locked ? 'Wrong answer. You are locked out of this one' + (q.other_locked ? ', and so is your opponent.' : '. Your opponent can still answer.') : (q.other_locked ? 'Your opponent got it wrong. Answer now!' : 'Be fast and be right.')) + '</div>';
+      }).join('') + '</div><div class="dl-note">' + (done ? (viewRes.kind === 'miss' ? 'Nobody got it right in time.' : (viewRes.side === st.side ? 'You were first! ' : 'Your opponent was first. ') + (viewRes.ms != null ? '(' + (viewRes.ms / 1000).toFixed(2) + ' s)' : '')) : picked && picked.idx === q.idx && !picked.wrong ? 'Locked in! Checking who was first…' : locked ? 'Wrong answer. You are locked out of this one' + (q.other_locked ? ', and so is your opponent.' : '. Your opponent can still answer.') : (q.other_locked ? 'Your opponent got it wrong. Answer now!' : 'Be fast and be right.')) + '</div>';
     [].forEach.call(el.querySelectorAll('[data-o]'), function (b) { b.onclick = function () { answer(+b.dataset.o); }; });
   }
   function answer(c) {
     if (!view || viewRes != null || busy) return; busy = true; var idx = view.idx;
     picked = { idx: idx, c: c, wrong: false }; paintQ();
-    S.rpc('duel_answer', { p_id: id, p_idx: idx, p_choice: c }).then(function (r) {
+    var ms = Math.max(0, Math.round(performance.now() - shownAt));      /* our own stopwatch: from the moment the question appeared on this screen */
+    S.rpc('duel_answer', { p_id: id, p_idx: idx, p_choice: c, p_ms: ms }).then(function (r) {
       busy = false;
       if (r && r.accepted && r.correct === false) { picked.wrong = true; view.locked = true; }
       else if (r && !r.accepted) { picked = null; if (r.why === 'late') msg('Too slow. That question is over.'); }
       paintQ(); poll(); ping();
     }, function (e) { busy = false; picked = null; fail(e); paintQ(); });
   }
+  function showQ(q) { view = q; viewRes = null; picked = null; msg(''); shownAt = performance.now(); if (q.idx === 0) flashUntil = Date.now() + 900; paintQ(); }
   function applyQ() {
     var q = st.q, cd = document.getElementById('dcd'); if (!cd) return;
-    deadS = q ? Date.now() + q.starts_in : 0; deadQ = q ? Date.now() + q.left : 0; deadT = Date.now() + (st.time_left || 0);
-    if (q && q.text != null && (!view || view.idx !== q.idx)) { view = q; viewRes = null; picked = null; msg(''); paintQ(); }
-    else if (q && view && q.idx === view.idx) { view.locked = q.locked; view.other_locked = q.other_locked; if (q.locked) paintQ(); }
+    deadS = q && !q.waiting ? Date.now() + q.starts_in : 0; deadQ = q ? Date.now() + q.left : 0; deadT = Date.now() + (st.time_left || 0);
+    if (q && q.text != null && (!view || view.idx !== q.idx)) {
+      /* the text arrives slightly before the start; show it exactly on the dot, and start our own stopwatch then */
+      if (q.starts_in > 30) { if (revealIdx !== q.idx) { revealIdx = q.idx; clearTimeout(revealT); revealT = setTimeout(function () { var n = st && st.q && st.q.idx === q.idx && st.q.text != null ? st.q : q; if (!view || view.idx !== n.idx) showQ(n); }, q.starts_in); } }
+      else showQ(q);
+    }
+    else if (q && view && q.idx === view.idx) { view.locked = q.locked; view.other_locked = q.other_locked; view.mine_pending = q.mine_pending; if (q.locked) paintQ(); }
     document.getElementById('dqn').textContent = 'Question ' + Math.min(st.cur + 1, st.total) + ' of ' + st.total;
   }
   function tick() {
     var cd = document.getElementById('dcd'), clock = document.getElementById('dclock'); if (!clock || st.status !== 'active') return;
     clock.textContent = fmt(deadT - Date.now()); clock.classList.toggle('low', deadT - Date.now() < 30000);
-    var s = deadS - Date.now(); cd.hidden = !(s > 0 && st.q);
-    if (!cd.hidden) cd.textContent = st.cur === 0 && st.q && !view ? Math.ceil(s / 1000) : 'Next…';
+    var s = deadS - Date.now(), wait = st.q && st.q.waiting, flash = Date.now() < flashUntil;
+    cd.hidden = !(wait || (s > 0 && st.q) || flash);
+    if (!cd.hidden) {
+      var t = wait ? 'Waiting for both players…' : flash && s <= 0 ? 'FIGHT!' : st.cur === 0 && st.q && !view ? String(Math.min(3, Math.ceil(s / 1000))) : 'Next…';
+      if (cd.dataset.t !== t) { cd.dataset.t = t; cd.textContent = t; cd.className = 'dl-cd ' + (wait ? 'wait' : t === 'FIGHT!' ? 'go' : /^\d$/.test(t) ? 'num' : 'next'); void cd.offsetWidth; cd.classList.add('pop'); }
+    }
     var bar = document.getElementById('dbar'); if (bar && view) bar.style.width = Math.max(0, Math.min(100, (deadQ - Date.now()) / (st.settings.q_time * 1000) * 100)) + '%';
+    connection();
+  }
+  /* connection watchdog: our own poll failing for 15 s, or the opponent silent for 15 s */
+  function overlay(html) {
+    if (!html) { if (offEl) { offEl.remove(); offEl = null; } return; }
+    if (!offEl) { offEl = document.createElement('div'); offEl.className = 'dl-off'; offEl.setAttribute('role', 'alertdialog'); document.body.appendChild(offEl); offEl.onclick = function (e) { var b = e.target.closest('[data-claim]'); if (b) { b.disabled = true; S.rpc('duel_claim_timeout', { p_id: id }).then(poll, fail); } }; }
+    if (offEl.dataset.h !== html) { offEl.dataset.h = html; offEl.innerHTML = html; }
+  }
+  function connection() {
+    if (!st || st.status !== 'active') return overlay(null);
+    var me = Date.now() - lastOk;
+    if (me > 15000) return overlay('<div class="dl-offc"><div class="dl-offi">📡</div><h3>You are disconnected</h3><p>We cannot reach the server. Check your connection; the duel carries on as soon as it is back.</p><p class="small">Last contact ' + Math.round(me / 1000) + ' s ago</p></div>');
+    var gone = (st.opp_ago || 0) + me;
+    if (gone > 15000) { var left = Math.max(0, 30 - Math.round(gone / 1000));
+      return overlay('<div class="dl-offc"><div class="dl-offi">🔌</div><h3>Your opponent disconnected</h3><p>' + (st.q && st.q.waiting ? 'They have not finished loading the arena.' : 'They stopped responding.') + ' The duel waits for them to come back.</p>' + (left ? '<p class="small">You can claim the win in ' + left + ' s.</p>' : '<button class="btn primary" data-claim>Claim the win</button><p class="small">Otherwise the duel ends by itself after a minute.</p>') + '</div>'); }
+    overlay(null);
   }
 
   /* ---------- result ---------- */
   function result() {
     var me = st.side, w2 = st.winner, win = w2 === me, draw = w2 === 'draw', why = { ko: 'Knockout!', time: 'Time ran out: higher HP wins.', questions: 'Out of questions: higher HP wins.', forfeit: 'A player left the duel.' }[st.result] || '';
-    if (!document.getElementById('fhost')) { build(); applyQ(); }
+    overlay(null); if (!document.getElementById('fhost')) { build(); applyQ(); }
     setPose('host', w2 === 'host' ? 'win' : draw ? 'idle' : 'lose'); setPose('guest', w2 === 'guest' ? 'win' : draw ? 'idle' : 'lose'); hpBars(st.hp_host, st.hp_guest);
     var st2 = document.getElementById('dstage'); if (st2 && !document.getElementById('dres')) {
       var d = document.createElement('div'); d.id = 'dres'; d.className = 'dl-res ' + (draw ? 'draw' : win ? 'win' : 'lose');
@@ -200,20 +303,23 @@
   function ping() { try { if (chan) chan.send({ type: 'broadcast', event: 'p', payload: {} }); } catch (e) {} }
   function poll() {
     if (!id) return Promise.resolve();
+    var t0 = performance.now();
     return S.rpc('duel_state', { p_id: id, p_after: lastEv }).then(function (s) {
+      lastOk = Date.now(); rtt = Math.round(rtt * .7 + (performance.now() - t0) * .3);
       var prev = st; st = s; var evs = s.events || []; if (evs.length) lastEv = evs[evs.length - 1].id;
       if (s.status === 'lobby') { var sig = JSON.stringify([s.settings, s.guest && s.guest.username, s.total]); if (lastStatus !== 'lobby' || sig !== (poll.sig || '')) { poll.sig = sig; lobby(); } lastStatus = 'lobby'; return; }
-      if (s.status === 'cancelled') { document.documentElement.classList.remove('dl-lock'); root.innerHTML = '<div class="card"><h2>Duel cancelled</h2><p class="muted">The host closed this lobby.</p><a class="btn primary" href="/duel">Start a new duel</a></div>'; stop(); return; }
+      if (s.status === 'cancelled') { overlay(null); document.documentElement.classList.remove('dl-lock'); root.innerHTML = '<div class="card"><h2>Duel cancelled</h2><p class="muted">The host closed this lobby.</p><a class="btn primary" href="/duel">Start a new duel</a></div>'; stop(); return; }
       if (lastStatus !== 'active' && lastStatus !== 'done') { stageBuilt = false; }
       if (!stageBuilt) { build(); lastEv = 0; evs = s.events; }
       lastStatus = s.status; applyQ();
+      if (s.status === 'active' && !readied) { readied = true; S.rpc('duel_ready', { p_id: id }).then(function () { poll(); ping(); }, function () { readied = false; }); }
       if (s.status === 'active') { if (evs.length) playEvents(evs); }
       else if (s.status === 'done') { var fin = function () { result(); stop(true); }; if (evs.length) { playEvents(evs); setTimeout(fin, evs.length * 700 + 900); } else fin(); }
     }, function (e) { if (/duel_not_found/.test(e.message || '')) { root.innerHTML = '<div class="card"><h2>Duel not found</h2><p class="muted">' + E(S.friendly(e)) + '</p><a class="btn primary" href="/duel">Back</a></div>'; stop(); } });
   }
   function stop(keepTick) { clearInterval(timer); timer = null; if (!keepTick) clearInterval(stop.tk); }
   function loop() {
-    clearInterval(timer); timer = setInterval(function () { if (!document.hidden || st) poll(); }, st && st.status === 'active' ? 1000 : 2000);
+    clearInterval(timer); timer = setInterval(function () { if (!document.hidden || st) poll(); }, st && st.status === 'active' ? 700 : 2000);
   }
   function realtime() {
     w.HubAuth.getClient().then(function (c) { if (!c || !c.sb.channel) return; chan = c.sb.channel('duel:' + id, { config: { broadcast: { self: false } } }); chan.on('broadcast', { event: 'p' }, function () { poll(); }); chan.subscribe(); }).catch(function () {});
@@ -222,7 +328,7 @@
     S.me().then(function (m) {
       if (m === undefined) { root.innerHTML = '<div class="card"><h2>Sign in to duel</h2><p class="muted" style="margin:8px 0 14px">Duels need an account so XP and results can be tracked.</p><button class="btn primary" id="si">Sign in with Google</button></div>'; document.getElementById('si').onclick = function () { HubAuth.signIn(); return false; }; return; }
       if (m === null) { root.innerHTML = '<div class="card"><h2>Create your profile first</h2><p class="muted" style="margin:8px 0 14px">Pick a username on the Friends page, then come back to this link.</p><a class="btn primary" href="/social">Open Friends</a></div>'; return; }
-      S.rpc('duel_join', { p_code: code }).then(function (r) { id = r.id || r; realtime(); poll().then(function () { loop(); }); ping(); setInterval(function () { if (st && st.status === 'active') { loop(); } }, 5000); stop.tk = setInterval(tick, 100); }, function (e) { root.innerHTML = '<div class="card"><h2>Cannot join</h2><p class="muted">' + E(S.friendly(e)) + '</p><a class="btn primary" href="/duel">Back</a></div>'; });
+      S.rpc('duel_join', { p_code: code }).then(function (r) { id = r.id || r; realtime(); poll().then(function () { loop(); }); ping(); setInterval(function () { if (st && st.status === 'active') { loop(); } }, 5000); setInterval(function () { if (st && st.status === 'active') S.rpc('duel_ping', { p_id: id, p_rtt: rtt }).catch(function () {}); }, 3000); stop.tk = setInterval(tick, 100); }, function (e) { root.innerHTML = '<div class="card"><h2>Cannot join</h2><p class="muted">' + E(S.friendly(e)) + '</p><a class="btn primary" href="/duel">Back</a></div>'; });
     });
   }
   document.addEventListener('keydown', function (e) { if (st && st.status === 'active' && view && !/input|select|textarea/i.test(e.target.tagName)) { var k = (e.key || '').toUpperCase(), i = '1234'.indexOf(k); if (i < 0) i = 'ABCD'.indexOf(k); if (i >= 0 && i < view.options.length) answer(i); } });

@@ -121,17 +121,87 @@
     }
   };
 
+  /* ---------- per-tier detail layers: distinct silhouettes so each rank looks different ---------- */
+  function wing(sx, y, s, col, side, n2, op) {
+    var o = '';
+    for (var i = 0; i < n2; i++) { var a = i / (n2 - 1), x2 = sx + side * (30 + a * 46 * s), y2 = y - 34 * s + a * 70 * s; o += '<path d="M' + (sx + side * 12) + ' ' + y + 'Q' + (sx + side * (24 + a * 20)) + ' ' + n(y - 26 * s + a * 20) + ' ' + n(x2) + ' ' + n(y2) + 'Q' + (sx + side * (24 + a * 10)) + ' ' + n(y + 6 + a * 12) + ' ' + (sx + side * 12) + ' ' + (y + 10) + 'Z" fill="' + shade(col, -a * .25) + '" opacity="' + (op || .92) + '"/>'; }
+    return o;
+  }
+  var DET = {
+    warrior: function (c) {
+      var t = c.t, hx = c.hx, hy = c.hy, sx = c.sx, g = GOLD[t], r = { back: '', front: '', head: '' };
+      if (t >= 7) r.back += wing(sx, 112, 1.15, '#ffe9a0', -1, 5) + wing(sx, 112, 1.15, '#ffe9a0', 1, 5);
+      else if (t >= 5) r.back += wing(sx, 114, .8, '#e8f4ff', -1, 4) + wing(sx, 114, .8, '#e8f4ff', 1, 4);
+      if (t >= 1) r.front += '<path d="M' + (sx - 16) + ' 150L' + (sx - 20) + ' ' + (178 + t * 2) + 'L' + (sx - 6) + ' ' + (172 + t * 2) + 'L' + sx + ' ' + (180 + t * 2) + 'L' + (sx + 6) + ' ' + (172 + t * 2) + 'L' + (sx + 20) + ' ' + (178 + t * 2) + 'L' + (sx + 16) + ' 150Z" fill="' + (t >= 3 ? shade(c.m, -.1) : c.d) + '"/>';
+      if (t >= 2) r.front += '<path d="M' + (sx - 22) + ' 104Q' + sx + ' 98 ' + (sx + 22) + ' 104L' + (sx + 18) + ' 114H' + (sx - 18) + 'Z" fill="#aab2ba"/><path d="M' + (sx - 14) + ' 108v4M' + (sx - 7) + ' 108v4M' + sx + ' 108v4M' + (sx + 7) + ' 108v4M' + (sx + 14) + ' 108v4" stroke="#7c848c" stroke-width="1.6"/>';
+      if (t >= 3) r.front += '<path d="M' + (sx - 30) + ' 104l-6-14 12 8zM' + (sx + 30) + ' 104l6-14-12 8z" fill="' + g + '"/>';
+      if (t >= 6) r.front += '<path d="M' + (sx - 36) + ' 106l-4-22 14 14zM' + (sx + 36) + ' 106l4-22-14 14z" fill="' + shade(g, -.1) + '"/><circle cx="' + sx + '" cy="128" r="9" fill="#e8f4ff" stroke="' + g + '" stroke-width="2.4"/><path d="M' + sx + ' 121v14M' + (sx - 7) + ' 128h14" stroke="' + g + '" stroke-width="2.4"/>';
+      if (t === 1) r.head += '<path d="M' + (hx - 26) + ' ' + (hy - 4) + 'H' + (hx + 26) + '" stroke="#c23a30" stroke-width="5"/><path d="M' + (hx + 24) + ' ' + (hy - 4) + 'l14 6-4-10zM' + (hx + 24) + ' ' + (hy - 4) + 'l12 12-2-14z" fill="#c23a30"/>';
+      if (t >= 4) r.head += '<path d="M' + (hx - 24) + ' ' + (hy - 14) + 'Q' + (hx - 50) + ' ' + (hy - 20) + ' ' + (hx - 44) + ' ' + (hy - 50) + 'Q' + (hx - 36) + ' ' + (hy - 30) + ' ' + (hx - 20) + ' ' + (hy - 26) + 'Z" fill="#f1ead3" stroke="' + INK + '"/><path d="M' + (hx + 24) + ' ' + (hy - 14) + 'Q' + (hx + 50) + ' ' + (hy - 20) + ' ' + (hx + 44) + ' ' + (hy - 50) + 'Q' + (hx + 36) + ' ' + (hy - 30) + ' ' + (hx + 20) + ' ' + (hy - 26) + 'Z" fill="#f1ead3" stroke="' + INK + '"/>';
+      if (t >= 5) r.head += '<ellipse cx="' + hx + '" cy="' + (hy - 48) + '" rx="26" ry="6" fill="none" stroke="#fff3c4" stroke-width="4"/><ellipse cx="' + hx + '" cy="' + (hy - 48) + '" rx="26" ry="6" fill="none" stroke="#ffd86b" stroke-width="1.6"/>';
+      if (t >= 7) r.head += '<path d="M' + (hx - 20) + ' ' + (hy - 28) + 'l5-14 6 9 5-12 5 12 6-9 5 14z" fill="#ffd86b" stroke="#b8860b"/>';
+      return r;
+    },
+    archer: function (c) {
+      var t = c.t, hx = c.hx, hy = c.hy, sx = c.sx, g = GOLD[t], r = { back: '', front: '', head: '' };
+      if (t >= 7) r.back += wing(sx, 118, 1, '#bfe8d0', -1, 4, .45) + wing(sx, 118, 1, '#bfe8d0', 1, 4, .45);
+      if (t >= 4) r.back += '<path d="M' + (sx - 18) + ' 112Q' + (sx - 60) + ' 108 ' + (sx - 84) + ' 132Q' + (sx - 56) + ' 124 ' + (sx - 80) + ' 150Q' + (sx - 48) + ' 138 ' + (sx - 66) + ' 168Q' + (sx - 30) + ' 140 ' + (sx - 16) + ' 140Z" fill="' + (t >= 7 ? '#cfeee0' : '#e8e0c0') + '" opacity=".75"/>';
+      if (t >= 2) r.front += '<path d="M' + (sx - 24) + ' 104Q' + sx + ' 94 ' + (sx + 24) + ' 104L' + (sx + 20) + ' 120Q' + sx + ' 112 ' + (sx - 20) + ' 120Z" fill="' + (t >= 5 ? '#f1ead3' : '#8a6a3c') + '"/>' + (t >= 5 ? '' : '<path d="M' + (sx - 18) + ' 106l2 8M' + (sx - 10) + ' 104l1 9M' + (sx - 2) + ' 103v10M' + (sx + 6) + ' 104l-1 9M' + (sx + 14) + ' 106l-2 8" stroke="#5a4020" stroke-width="1.5"/>');
+      if (t >= 3) r.front += '<path d="M' + (sx - 21) + ' 134H' + (sx + 21) + 'M' + (sx - 21) + ' 140H' + (sx + 21) + '" stroke="#5a4020" stroke-width="1.6"/><rect x="' + (sx + 10) + '" y="150" width="9" height="16" rx="3" fill="#6b4423"/><path d="M' + (sx + 12) + ' 150v-8M' + (sx + 16) + ' 150v-10" stroke="#d8d2c0" stroke-width="2"/>';
+      if (t >= 1) r.head += '<path d="M' + (hx + 16) + ' ' + (hy - 24) + 'Q' + (hx + 46) + ' ' + (hy - 50 - t * 2) + ' ' + (hx + 40) + ' ' + (hy - 14) + 'Q' + (hx + 32) + ' ' + (hy - 30) + ' ' + (hx + 16) + ' ' + (hy - 24) + 'Z" fill="' + (t >= 4 ? '#7be0a8' : '#d8d2c0') + '"/>';
+      if (t >= 5) r.head += '<path d="M' + (hx - 18) + ' ' + (hy - 24) + 'L' + (hx - 30) + ' ' + (hy - 52) + 'M' + (hx - 26) + ' ' + (hy - 40) + 'L' + (hx - 40) + ' ' + (hy - 44) + 'M' + (hx + 18) + ' ' + (hy - 24) + 'L' + (hx + 30) + ' ' + (hy - 52) + 'M' + (hx + 26) + ' ' + (hy - 40) + 'L' + (hx + 40) + ' ' + (hy - 44) + '" stroke="#e8e0c0" stroke-width="4" stroke-linecap="round"/>';
+      if (t >= 6) r.head += '<circle cx="' + (hx + 11) + '" cy="' + (hy + 2) + '" r="10" fill="#9fe6ff" opacity=".35" stroke="' + g + '" stroke-width="2.4"/><path d="M' + (hx + 21) + ' ' + (hy + 2) + 'L' + (hx + 30) + ' ' + (hy - 6) + '" stroke="' + g + '" stroke-width="2.4"/>';
+      if (t >= 7) r.head += '<path d="M' + (hx - 28) + ' ' + (hy - 30) + 'Q' + hx + ' ' + (hy - 52) + ' ' + (hx + 28) + ' ' + (hy - 30) + '" fill="none" stroke="#bfe8d0" stroke-width="3" opacity=".9"/><circle cx="' + hx + '" cy="' + (hy - 44) + '" r="3.4" fill="#fff"/>';
+      return r;
+    },
+    wizard: function (c) {
+      var t = c.t, hx = c.hx, hy = c.hy, sx = c.sx, g = GOLD[t], M = c.m, r = { back: '', front: '', head: '' };
+      if (t >= 7) r.back += '<g fill="#fff" opacity=".9"><circle cx="' + (sx - 44) + '" cy="150" r="2"/><circle cx="' + (sx + 46) + '" cy="132" r="2.4"/><circle cx="' + (sx - 30) + '" cy="196" r="1.8"/><circle cx="' + (sx + 36) + '" cy="206" r="2"/></g>';
+      if (t >= 4) r.back += '<ellipse cx="' + sx + '" cy="150" rx="58" ry="14" fill="none" stroke="' + g + '" stroke-width="2" stroke-dasharray="3 7" opacity=".8" transform="rotate(-12 ' + sx + ' 150)"/><g fill="' + g + '" opacity=".9"><circle cx="' + (sx - 56) + '" cy="162" r="3"/><circle cx="' + (sx + 54) + '" cy="136" r="3"/><circle cx="' + sx + '" cy="164" r="2.4"/></g>';
+      if (t >= 2) r.front += '<path d="M' + (sx - 24) + ' 104Q' + sx + ' 134 ' + (sx + 24) + ' 104L' + (sx + 30) + ' 112Q' + sx + ' 148 ' + (sx - 30) + ' 112Z" fill="' + shade(M, .2) + '" stroke="' + g + '"/>';
+      if (t >= 3) r.front += '<path d="M' + (sx - 30) + ' 190q8-8 16 0t16 0t16 0t16 0" fill="none" stroke="' + g + '" stroke-width="2.4"/><path d="M' + (sx - 18) + ' 160l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="' + g + '" opacity=".8"/>';
+      if (t >= 6) r.front += '<g transform="translate(' + (sx + 44) + ' 98)"><rect x="-10" y="-8" width="20" height="16" rx="2" fill="#7a2a4a" stroke="' + g + '" stroke-width="1.8"/><path d="M0 -8V8" stroke="' + g + '" stroke-width="1.4"/><circle cx="0" cy="-14" r="3" fill="#fff" opacity=".8"/></g>';
+      if (t >= 5) r.head += '<g fill="' + g + '"><path d="M' + (hx - 24) + ' ' + (hy - 12) + 'q-16-8-14-26 8 10 18 14z"/><path d="M' + (hx + 24) + ' ' + (hy - 12) + 'q16-8 14-26-8 10-18 14z"/></g>';
+      if (t >= 7) r.head += '<g fill="#e9dcff" stroke="' + g + '"><path d="M' + (hx - 30) + ' ' + (hy - 64) + 'l5 8-5 8-5-8z"/><path d="M' + hx + ' ' + (hy - 80) + 'l6 10-6 10-6-10z"/><path d="M' + (hx + 30) + ' ' + (hy - 64) + 'l5 8-5 8-5-8z"/></g>';
+      return r;
+    },
+    engineer: function (c) {
+      var t = c.t, hx = c.hx, hy = c.hy, sx = c.sx, g = GOLD[t], r = { back: '', front: '', head: '' };
+      if (t >= 4) r.back += '<rect x="' + (sx - 16) + '" y="118" width="12" height="34" rx="4" fill="#55616b"/><rect x="' + (sx + 4) + '" y="118" width="12" height="34" rx="4" fill="#55616b"/><path d="M' + (sx - 10) + ' 152l-4 ' + (18 + t * 3) + ' 8-6zM' + (sx + 10) + ' 152l-4 ' + (18 + t * 3) + ' 8-6z" fill="#ffb347" opacity=".9"/>';
+      if (t >= 7) r.back += '<path d="M' + (sx - 16) + ' 112L' + (sx - 70) + ' 84 ' + (sx - 52) + ' 120 ' + (sx - 74) + ' 138 ' + (sx - 24) + ' 138ZM' + (sx + 16) + ' 112L' + (sx + 70) + ' 84 ' + (sx + 52) + ' 120 ' + (sx + 74) + ' 138 ' + (sx + 24) + ' 138Z" fill="#cfd8de" stroke="' + g + '" stroke-width="2"/>';
+      if (t >= 1) r.front += '<path d="M' + (sx - 23) + ' 148H' + (sx + 23) + '" stroke="#55616b" stroke-width="3"/><rect x="' + (sx - 20) + '" y="150" width="8" height="14" rx="2" fill="#6b4423"/><path d="M' + (sx + 12) + ' 150l8 10-4 4-8-10z" fill="#9aa7b2"/>';
+      if (t >= 2) r.front += '<path d="M' + (sx - 22) + ' 110l-10 20M' + (sx + 22) + ' 110l10 20" stroke="' + g + '" stroke-width="3"/><circle cx="' + (sx - 30) + '" cy="134" r="5" fill="#55616b" stroke="' + g + '" stroke-width="2"/>';
+      if (t >= 6) r.front += '<rect x="' + (sx - 46) + '" y="96" width="22" height="16" rx="5" fill="#9aa7b2" stroke="' + g + '" stroke-width="2"/><rect x="' + (sx - 62) + '" y="100" width="18" height="7" rx="3" fill="#55616b"/><rect x="' + (sx + 24) + '" y="96" width="22" height="16" rx="5" fill="#9aa7b2" stroke="' + g + '" stroke-width="2"/>';
+      if (t >= 3) r.head += '<path d="M' + (hx + 20) + ' ' + (hy - 24) + 'L' + (hx + 28) + ' ' + (hy - 52) + '" stroke="#9aa7b2" stroke-width="3"/><circle cx="' + (hx + 28) + '" cy="' + (hy - 54) + '" r="' + (t >= 5 ? 5 : 3.4) + '" fill="' + (t >= 5 ? '#ff6b6b' : '#9fe6ff') + '"/>';
+      if (t >= 7) r.head += '<ellipse cx="' + hx + '" cy="' + (hy - 40) + '" rx="34" ry="8" fill="none" stroke="#9fe6ff" stroke-width="3" opacity=".9"/><ellipse cx="' + hx + '" cy="' + (hy - 40) + '" rx="34" ry="8" fill="none" stroke="#fff" stroke-width="1" opacity=".9"/>';
+      return r;
+    },
+    striker: function (c) {
+      var t = c.t, hx = c.hx, hy = c.hy, sx = c.sx, g = GOLD[t], M = c.m, r = { back: '', front: '', head: '' };
+      if (t >= 7) r.back += '<path d="M' + (sx - 20) + ' 230Q' + (sx - 80) + ' 190 ' + (sx - 40) + ' 150Q' + (sx - 10) + ' 120 ' + (sx - 50) + ' 84Q' + (sx - 12) + ' 100 ' + (sx + 14) + ' 128Q' + (sx + 40) + ' 160 ' + (sx + 70) + ' 130Q' + (sx + 60) + ' 190 ' + (sx + 30) + ' 230Z" fill="#ffd86b" opacity=".4"/><circle cx="' + (sx - 50) + '" cy="82" r="8" fill="#ffd86b" opacity=".75"/>';
+      else if (t >= 5) r.back += '<path d="M' + (sx - 30) + ' 210Q' + (sx - 60) + ' 150 ' + (sx - 30) + ' 100M' + (sx + 36) + ' 210Q' + (sx + 66) + ' 150 ' + (sx + 36) + ' 100" fill="none" stroke="' + M + '" stroke-width="5" stroke-linecap="round" opacity=".45"/>';
+      if (t >= 2) r.front += '<path d="M' + (sx - 22) + ' 110H' + (sx + 22) + '" stroke="' + M + '" stroke-width="4"/>';
+      if (t >= 3) r.front += '<path d="M' + (sx - 22) + ' 106L' + (sx + 20) + ' 150" stroke="' + BELT[t] + '" stroke-width="6" opacity=".95"/>';
+      if (t >= 4) r.front += '<path d="M' + (sx + 14) + ' 148Q' + (sx + 34) + ' 170 ' + (sx + 26) + ' 190M' + (sx + 20) + ' 148Q' + (sx + 44) + ' 164 ' + (sx + 42) + ' 184" stroke="' + BELT[t] + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      if (t >= 6) r.front += '<path d="M' + (sx - 22) + ' 112Q' + (sx - 40) + ' 134 ' + (sx - 28) + ' 156" fill="none" stroke="#ffb347" stroke-width="3" opacity=".8"/><path d="M' + (sx + 22) + ' 112Q' + (sx + 40) + ' 134 ' + (sx + 28) + ' 156" fill="none" stroke="#ffb347" stroke-width="3" opacity=".8"/>';
+      if (t >= 1) r.head += '<path d="M' + (hx - 30) + ' ' + (hy - 6) + 'l-18 ' + (6 + t) + 'M' + (hx - 30) + ' ' + (hy - 6) + 'l-14 ' + (16 + t) + '" stroke="' + (t >= 5 ? g : M) + '" stroke-width="5" stroke-linecap="round"/>';
+      if (t >= 3) r.head += '<path d="M' + (hx - 6) + ' ' + (hy - 28) + 'l-4-12 8 6 4-14 4 14 8-6-4 12z" fill="#3a2a22"/>';
+      if (t >= 5) r.head += '<circle cx="' + hx + '" cy="' + (hy - 16) + '" r="3.6" fill="' + g + '"/>';
+      return r;
+    }
+  };
+
   function svg(cls, tier, pose, o) {
     o = o || {}; cls = KITS[cls] ? cls : 'warrior'; tier = Math.max(0, Math.min(7, tier | 0)); pose = POSE[pose] ? pose : 'idle';
     var C = I.CLASSES[cls], P = POSE[pose], t = tier, skin = o.skin || SKIN, sx = 100 + P.lean * .6, hx = 100 + P.lean, hy = 76 + (pose === 'lose' ? 26 : 0) + (pose === 'hit' ? -2 : 0);
-    var ctx = { t: t, m: C.c, d: C.d, sx: sx, hx: hx, hy: hy, eyes: P.eyes, bx: P.B[0], by: P.B[1] }, K = KITS[cls](ctx), id = 'hc' + (o.id || cls + t + pose), out = '';
+    var ctx = { t: t, m: C.c, d: C.d, sx: sx, hx: hx, hy: hy, eyes: P.eyes, bx: P.B[0], by: P.B[1] }, K = KITS[cls](ctx), DT = DET[cls](ctx), id = 'hc' + (o.id || cls + t + pose), out = '';
     var gnd = 238, shY = pose === 'lose' ? 232 : 238;
     var CL = (o.cos && w.HubCos) ? w.HubCos.layers(cls, o.cos, { hx: hx, hy: hy, sx: sx, gx: 100 + P.lean * .5, fx: P.F[0], fy: P.F[1], wa: K.wAng[pose], atk: pose === 'attack' }) : { aura: '', back: '', chest: '', head: '', weapon: '' };
     // aura
     if (t >= 5) out += '<defs><radialGradient id="' + id + 'a"><stop offset="0" stop-color="' + C.c + '" stop-opacity=".5"/><stop offset="1" stop-color="' + C.c + '" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="140" r="' + (t >= 7 ? 112 : 96) + '" fill="url(#' + id + 'a)"/>';
     out += '<ellipse cx="' + (100 + P.lean * .5) + '" cy="' + shY + '" rx="46" ry="8" fill="#000" opacity=".22"/>';
     out += CL.aura;
-    out += K.back || '';
+    out += (K.back || '') + DT.back;
     out += CL.back;
     // legs
     var legC = shade(C.d, -.15), boot = '#4a3a30', lx = 90 + P.lean * .3, rx = 110 + P.lean * .3;
@@ -144,11 +214,11 @@
     var shB = [sx - 22, 112], shF = [sx + 22, 112], armC = (cls === 'engineer' && K.metalBack) ? '#9aa7b2' : (cls === 'striker' ? skin : shade(C.c, -.1));
     var B = P.B, F = P.F;
     out += limb(shB[0], shB[1], B[0], B[1], 12, armC, 6);
-    out += K.torso;
+    out += K.torso + DT.front;
     // head
     out += '<rect x="' + (hx - 8) + '" y="' + (hy + 18) + '" width="16" height="14" fill="' + skin + '"/><circle cx="' + hx + '" cy="' + hy + '" r="26" fill="' + skin + '"/>';
     if (!K.hideEyes) out += face(hx, hy, P.eyes); else out += '<path d="M' + (hx - 5) + ' ' + (hy + 12) + 'Q' + hx + ' ' + (P.eyes === 'happy' ? hy + 18 : hy + 15) + ' ' + (hx + 5) + ' ' + (hy + 12) + '" stroke="#5a3a28" stroke-width="2" fill="none" stroke-linecap="round"/>';
-    out += K.head;
+    out += K.head + DT.head;
     out += CL.chest + CL.head;
     if (pose === 'hit') out += '<path d="M' + (hx - 18) + ' ' + (hy - 30) + 'l4 9M' + (hx + 4) + ' ' + (hy - 34) + 'l1 9M' + (hx + 24) + ' ' + (hy - 28) + 'l-4 8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
     if (pose === 'lose') out += '<g fill="#f1c65a"><path d="M' + (hx - 20) + ' ' + (hy - 34) + 'l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/><path d="M' + (hx + 16) + ' ' + (hy - 42) + 'l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/></g>';

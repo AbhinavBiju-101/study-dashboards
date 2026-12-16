@@ -30,5 +30,17 @@ for a, b in re.findall(r'<svg[^>]*>', html) and [(0, 0)]:
     pass
 n_svg = len(re.findall(r'<svg ', html)); n_vb = len(re.findall(r'<svg [^>]*viewBox', html))
 if n_svg != n_vb: fail("svg without viewBox")
+# --- quiz checks ---
+bank = json.load(open(pathlib.Path(__file__).parent.parent / "data/quiz_bank.json"))["questions"]
+subs = {x["id"] for m in syl["modules"] for t in m["topics"] for x in t["subtopics"]}
+for q in bank:
+    if q["subtopic"] not in subs or len(q["options"]) != 4 or not (0 <= q["answer"] <= 3): fail(f"bad bank item {q.get('id')}")
+cnt = collections.Counter(q["subtopic"] for q in bank)
+thin = [k for k, v in cnt.items() if v < 5]
+if thin: fail(f"subtopics with fewer than 5 questions: {thin}")
+r = c.post("/quiz/start", data={"sub": list(cnt)[:3], "bloom": ["Remember","Apply"], "qset": sorted({q["source"] for q in bank}), "n": "5"})
+if r.status_code != 200 or "const Q" not in r.get_data(as_text=True): fail("quiz start failed")
+if c.get("/quiz").status_code != 200: fail("quiz setup")
+print("quiz bank:", len(bank), "questions over", len(cnt), "subtopics")
 print("anchors", len(anchors), "svgs", n_svg, "ids", len(ids))
 print("ALL OK" if ok else "PROBLEMS")

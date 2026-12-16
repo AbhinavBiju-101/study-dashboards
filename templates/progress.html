@@ -77,6 +77,12 @@
     $('s-streak').textContent = S.streak;
     $('s-days').textContent = Object.keys(S.byDay).length + ' active day' + (Object.keys(S.byDay).length > 1 ? 's' : '') + ' in total';
     $('s-quizzes').textContent = S.attempts;
+  /* signed in: the account's streak (all devices, rebuilt from every active day) wins over this browser's own history */
+  if (window.HubSocial) HubSocial.me().then(function (m) {
+    if (!m || !m.streak) return; var td = HubStore.dayKey(Date.now()), y = HubStore.dayKey(Date.now() - 864e5);
+    if ((m.last_day === td || m.last_day === y) && m.streak > S.streak) { $('s-streak').textContent = m.streak; }
+  }, function () {});
+
     $('s-time').textContent = H.fmtTime(A.reduce(function (t, a) { return t + (a.secs || 0); }, 0)) + ' of quizzing';
     $('s-answered').textContent = S.answered.toLocaleString();
     $('s-correct').textContent = S.correct.toLocaleString() + ' correct';

@@ -242,3 +242,6 @@ html[data-cls=striker]{--brand:#c4571a;--bg:#fcf8f4;--soft:#faebe0;--line:#efdcc
 .qrow.claimed .q-tx b{text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25);color:#6b7a70}
 .qrow.qall{background:#f3f7f4;border-radius:12px;padding:10px 12px;margin-top:6px;border-top:0}
 .qrow.qbonus.ready{background:#fff8e4;border-radius:12px;padding:10px 12px;border-top:0;margin-bottom:4px}
+.wk-banner{display:flex;gap:12px;align-items:center;padding:12px 16px}.wk-banner.on{background:linear-gradient(135deg,#fff3c4,#ffd9a0);border-color:#e6b24a}.wk-banner.soon{background:#f3f7f4}
+.wk-ic{font-size:1.8rem}.wk-banner.on .wk-ic{animation:wkp 1.4s infinite}.wk-t{font-variant-numeric:tabular-nums;font-weight:700}@keyframes wkp{50%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.wk-banner.on .wk-ic{animation:none}}

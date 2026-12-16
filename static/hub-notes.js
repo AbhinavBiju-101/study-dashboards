@@ -82,6 +82,7 @@
       '.hl-ui{position:fixed;z-index:2147483200;font:14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c2420}' +
       '#hl-bar{display:none;gap:6px;align-items:center;padding:6px 8px;background:#1c2420;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.3)}' +
       '#hl-bar button{width:24px;height:24px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0}' +
+      '@media (pointer:coarse){#hl-bar{gap:9px;padding:8px 12px;border-radius:14px}#hl-bar button{width:34px;height:34px}#hl-bar .note{height:34px;font-size:14px;padding:0 14px}}' +
       '#hl-bar .note{width:auto;height:24px;border-radius:7px;border:0;background:#fff;color:#1c2420;font:600 12px system-ui;padding:0 9px}' +
       '#hl-pop{display:none;width:min(320px,calc(100vw - 20px));background:#fffdf7;border:1px solid #d9d3c2;border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.28);padding:10px}' +
       '#hl-pop .q{font-size:12px;color:#6b756f;border-left:3px solid var(--hc,#ffe58a);padding-left:8px;max-height:3.9em;overflow:hidden;margin-bottom:8px}' +
@@ -233,8 +234,14 @@
     w.addEventListener('resize', function () { hideBar(); closePop(); });
   }
 
+  function coarse() { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } }
   function place(el, rect, gap) {
     el.style.display = el.id === 'hl-bar' ? 'flex' : 'block';
+    if (el.id === 'hl-bar' && coarse()) {        /* touch: Android's own Copy / Share toolbar floats right above the selection, so dock ours to the screen edge instead */
+      var lowSel = rect.bottom > innerHeight - 170;
+      el.style.left = '50%'; el.style.transform = 'translateX(-50%)'; el.style.top = lowSel ? 'calc(10px + env(safe-area-inset-top))' : 'auto'; el.style.bottom = lowSel ? 'auto' : 'calc(78px + env(safe-area-inset-bottom))'; return;
+    }
+    if (el.id === 'hl-bar') { el.style.transform = ''; el.style.bottom = 'auto'; }
     var bw = el.offsetWidth, bh = el.offsetHeight, vw = document.documentElement.clientWidth;
     var left = Math.min(Math.max(8, rect.left + rect.width / 2 - bw / 2), vw - bw - 8);
     var top = rect.top - bh - gap; if (top < 8) top = rect.bottom + gap;

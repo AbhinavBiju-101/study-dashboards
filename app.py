@@ -100,7 +100,7 @@ def load_subapp(slug):
             if "hub-icons.js" not in tail:
                 tail += '<script src="/static/hub-icons.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-cos.js"></script>'
             if "hub-social.js" not in tail:
-                tail += '<script src="/static/hub-social.js"></script>'
+                tail += '<script src="/static/hub-social.js"></script><script src="/static/hub-celebrate.js"></script>'
             tail += '<link rel="stylesheet" href="/static/hub-chat.css"><script src="/static/hub-chat.js"></script>'
         resp.set_data(_BODY_END.sub(lambda m: tail + m.group(0), page, count=1))
         return resp

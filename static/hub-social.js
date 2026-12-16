@@ -19,7 +19,7 @@
     streak_30: ['Unbreakable', 'Reach a 30-day streak', '🛡️'], flawless: ['Flawless', 'Score 100% on a quiz of 10+ new questions', '💎'], q_100: ['Centurion', 'Earn XP from 100 different questions', '💯'],
     q_1000: ['Thousand Club', 'Earn XP from 1,000 questions', '🏛️'], lv_10: ['Veteran', 'Reach level 10', '🎖️'], lv_20: ['Elder', 'Reach level 20', '🏅'], lv_30: ['Ascended', 'Reach level 30', '👑'],
     polymath: ['Polymath', 'Take quizzes in 5 different subjects', '🧭'], social: ['Social Butterfly', 'Have 3 friends', '🦋'], gold: ['Gold Standard', 'Reach Gold in any league', '🥇'],
-    obsidian: ['Obsidian Ascendant', 'Reach Obsidian in any league', '🌑'], chosen: ['Chosen Path', 'Pick a class', '🧙'],
+    obsidian: ['Obsidian Ascendant', 'Reach Obsidian in any league', '🌑'], mythic: ['Mythic', 'Reach the Mythic league, the highest of all', '🌟'], chosen: ['Chosen Path', 'Pick a class', '🧙'],
     secret_engineer: ['Blueprint', 'A hidden quest: discover the secret class', '⚙️', 1], secret_striker: ['Iron Fist', 'A hidden quest: discover the secret class', '🥊', 1] };
   [['streak_100', 'Hundred Flames', 'Reach a 100-day streak', '🔥'], ['perfectionist', 'Perfectionist', 'Score 100% on 10 quizzes of 10+ new questions', '🎯'], ['q_5000', 'Five Thousand', 'Earn XP from 5,000 questions', '🏰'],
    ['omnivore', 'Omnivore', 'Take quizzes in all 10 subjects', '🌍'], ['inner_circle', 'Inner Circle', 'Have 10 friends', '🫂'], ['night_owl', 'Night Owl', 'Earn XP from a quiz between midnight and 5 am', '🦉'],
@@ -78,6 +78,36 @@
     if (cur) lines.push(cur);
     return lines.length ? lines : [''];
   }
+  /* stats a player can put on the card: key -> [picker label, fn(card data, user stats, earned titles) -> [value, caption]] */
+  var DEFAULT_STATS = ['streak', 'best_streak', 'quizzes', 'answered', 'time', 'accuracy', 'subjects', 'titles'];
+  var N = function (v) { return v == null ? '–' : Number(v).toLocaleString(); }, PC = function (a, b) { return b ? Math.round(100 * a / b) + '%' : '–'; };
+  var STATS = {
+    streak: ['Day streak', function (m) { return [m.streak == null ? '–' : m.streak + (m.streak === 1 ? ' day' : ' days'), 'streak']; }],
+    best_streak: ['Best streak', function (m) { return [m.best_streak == null ? '–' : m.best_streak + 'd', 'best streak']; }],
+    level: ['Level', function (m) { return [String(m.level || level(m.xp || 0, m.cls).level), 'level']; }],
+    xp: ['Total XP', function (m) { return [m.xp == null ? '–' : N(m.xp), 'total XP']; }],
+    quizzes: ['Quizzes taken', function (m, s) { return [s ? N(s.quizzes) : '–', 'quizzes']; }],
+    answered: ['Questions answered', function (m, s) { return [s ? N(s.answered) : '–', 'questions']; }],
+    correct: ['Correct answers', function (m, s) { return [s ? N(s.correct) : '–', 'correct']; }],
+    time: ['Quiz time', function (m, s) { return [s ? dur(s.secs) : '–', 'quiz time']; }],
+    accuracy: ['Accuracy', function (m, s) { return [s && s.answered ? PC(s.correct, s.answered) : '–', 'accuracy']; }],
+    subjects: ['Subjects tried', function (m, s) { return [s ? String(s.subjects) : '–', 'subjects']; }],
+    titles: ['Titles earned', function (m, s, t) { return [String(t.length), 'of ' + ACH_ORDER.length + ' titles']; }],
+    uniq: ['Different questions met', function (m, s) { return [s && s.uniq != null ? N(s.uniq) : '–', 'unique questions']; }],
+    active_days: ['Days studied', function (m, s) { return [s && s.active_days != null ? N(s.active_days) : '–', 'days studied']; }],
+    best_day: ['Best day (XP)', function (m, s) { return [s && s.best_day != null ? N(s.best_day) : '–', 'best day XP']; }],
+    perfect: ['Flawless quizzes', function (m, s) { return [s && s.perfect != null ? N(s.perfect) : '–', 'flawless']; }],
+    chests: ['Chests opened', function (m, s) { return [s && s.chests != null ? N(s.chests) : '–', 'chests']; }],
+    friends: ['Friends', function (m, s) { return [s && s.friends != null ? N(s.friends) : '–', 'friends']; }],
+    duels: ['Duels played', function (m, s) { return [s && s.duels != null ? N(s.duels) : '–', 'duels played']; }],
+    duel_wins: ['Duel wins', function (m, s) { return [s && s.duel_wins != null ? N(s.duel_wins) : '–', 'duel wins']; }],
+    duel_rate: ['Duel win rate', function (m, s) { return [s && s.duels ? PC(s.duel_wins, s.duels) : '–', 'duel win rate']; }],
+    duel_streak: ['Best duel streak', function (m, s) { return [s && s.duel_streak != null ? N(s.duel_streak) : '–', 'duel streak']; }],
+    duel_kos: ['Knockouts', function (m, s) { return [s && s.duel_kos != null ? N(s.duel_kos) : '–', 'knockouts']; }],
+    duel_crits: ['Critical hits', function (m, s) { return [s && s.duel_crits != null ? N(s.duel_crits) : '–', 'crits']; }],
+    read_total: ['Time reading', function (m, s) { return [s && s.read_secs != null ? dur(s.read_secs) : '–', 'reading time']; }],
+    read_best: ['Longest reading day', function (m, s) { return [s && s.read_best != null ? dur(s.read_best) : '–', 'longest reading day']; }]
+  };
   function cardSVG(m, invite) {
     var cls = I.key(m.cls), C = I.CLASSES[cls], lvN = m.level || level(m.xp || 0, cls).level, L = level(m.xp == null ? 50 * lvN * (lvN - 1) : m.xp, cls), T = m.tiers || {}, st = m.stats, W = 1200, X0 = 380, CW = 750;
     var titles = (m.titles || []).map(function (t) { return t.k; }).filter(function (k) { return ACH[k]; }), shown = (m.showcase || []).filter(function (k) { return titles.indexOf(k) >= 0; }).slice(0, 5); if (!shown.length) shown = titles.slice(-5); var worn = m.title_key && ACH[m.title_key] ? ACH[m.title_key][0] : null;
@@ -101,10 +131,9 @@
     } else { o += '<text x="' + X0 + '" y="' + (y + 22) + '" font-size="30" font-weight="800" fill="#fff" ' + F + '>Level ' + L.level + '</text>'; y += 56; }
     /* stats */
     var dash = function (v) { return v == null ? '–' : v; }, acc = st && st.answered ? Math.round(100 * st.correct / st.answered) + '%' : '–';
-    var chips = [[dash(m.streak == null ? null : m.streak + (m.streak === 1 ? ' day' : ' days')), 'streak'], [dash(m.best_streak == null ? null : m.best_streak + 'd'), 'best streak'], [st ? String(st.quizzes) : '–', 'quizzes'], [st ? st.answered.toLocaleString() : '–', 'questions'],
-      [st ? dur(st.secs) : '–', 'quiz time'], [acc, 'accuracy'], [st ? String(st.subjects) : '–', 'subjects'], [String(titles.length), 'of ' + ACH_ORDER.length + ' titles']];
+    var keys = (m.card_stats && m.card_stats.length ? m.card_stats : DEFAULT_STATS).filter(function (k) { return STATS[k]; }).slice(0, 8), chips = keys.map(function (k) { return STATS[k][1](m, st, titles); });
     chips.forEach(function (c, i) { o += chip(X0 + (i % 4) * 193, y + Math.floor(i / 4) * 108, c[0], c[1]); });
-    y += 108 * 2 + 14;
+    y += 108 * Math.max(1, Math.ceil(chips.length / 4)) + 14;
     /* titles with labels */
     o += '<text x="' + X0 + '" y="' + y + '" font-size="15" font-weight="700" fill="#fff" fill-opacity=".7" ' + F + ' letter-spacing="2">TITLES</text>'; y += 14;
     if (!titles.length) { o += '<text x="' + X0 + '" y="' + (y + 40) + '" font-size="22" fill="#fff" fill-opacity=".7" ' + F + '>None yet</text>'; y += 64; }
@@ -183,7 +212,7 @@
   function setMe(m) {
     memo = m; memoSet = true; memoT = Date.now();
     try { if (m) localStorage.setItem(CK, JSON.stringify(m)); else localStorage.removeItem(CK); } catch (e) {}
-    applyTheme(m && m.username ? m.cls : (m === undefined ? 'none' : 'none')); paint(); emit();
+    applyTheme(m && m.username ? m.cls : (m === undefined ? 'none' : 'none')); paint(); emit(); if (w.HubCelebrate && m) { try { w.HubCelebrate.check(m); } catch (e) {} }
   }
   function cached() { try { return JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) { return null; } }
 
@@ -198,8 +227,8 @@
   }
 
   var api = {
-    rpc: rpc, me: me, level: level, avatar: avatar, esc: esc, friendly: friendly, tz: tz, ACH: ACH, ACH_ORDER: ACH_ORDER, applyTheme: applyTheme, themeOn: themeOn, setThemeOn: setThemeOn, cardSVG: cardSVG, cardPNG: cardPNG,
-    onchange: function (f) { listeners.push(f); },
+    rpc: rpc, me: me, level: level, avatar: avatar, esc: esc, friendly: friendly, tz: tz, ACH: ACH, ACH_ORDER: ACH_ORDER, applyTheme: applyTheme, themeOn: themeOn, setThemeOn: setThemeOn, cardSVG: cardSVG, STATS: STATS, DEFAULT_STATS: DEFAULT_STATS, cardPNG: cardPNG,
+    onchange: function (f) { listeners.push(f); }, cached: cached,
     createProfile: function (o) { return rpc('social_create_profile', { p_username: o.username, p_display: o.display, p_avatar: o.avatar || '', p_tz: tz(), p_share: o.share || 'basic' }).then(function (m) { setMe(m); return rpc('social_backfill').then(function (b) { return me(true).then(function (m2) { return { me: m2, awarded: (b && b.awarded) || 0 }; }); }); }); },
     updateProfile: function (o) { return rpc('social_update_profile', { p_username: o.username, p_display: o.display, p_avatar: o.avatar || '', p_discoverable: !!o.discoverable, p_share: o.share }).then(function (m) { setMe(m); return m; }); },
     friends: function () { return rpc('social_friends'); },
@@ -210,6 +239,7 @@
     card: function (u) { return rpc('social_card', { p_username: u }); },
     leagues: function () { return rpc('social_leagues', { p_tz: tz() }); },
     setClass: function (c) { return rpc('social_set_class', { p_class: c || null }).then(function () { return me(true); }); },
+    setCardStats: function (ks) { return rpc('social_set_card_stats', { p_keys: ks || [] }).then(function () { return me(true); }); },
     setCard: function (p, sc) { return rpc('social_set_card', { p_pattern: p || 'plain', p_showcase: sc || [] }).then(function () { return me(true); }); },
     setTitle: function (k) { return rpc('social_set_title', { p_key: k || null }).then(function () { return me(true); }); },
     leaderboard: function (period) { return rpc('social_leaderboard', { p_period: period, p_tz: tz() }); },
