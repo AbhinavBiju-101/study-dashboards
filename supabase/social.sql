@@ -189,12 +189,12 @@ $$;
 -- below the demotion cut-off you go down one, in between you stay.  Bronze cannot be demoted, Mythic (tier 6, above Obsidian) cannot be promoted.
 -- ---------------------------------------------------------------------------------------------------------------
 create or replace function public.league_cut(p_kind text, p_tier int, out promote int, out demote int) language sql immutable as $$
-  select case p_kind when 'day'  then (array[80, 200, 400, 700, 1100, 1700, null])[p_tier + 1]
-                     when 'week' then (array[400, 1000, 2200, 4200, 7000, 10500, null])[p_tier + 1]
-                     else             (array[1500, 4000, 9000, 17000, 29000, 45000, null])[p_tier + 1] end,
-         case p_kind when 'day'  then (array[null, 40, 100, 200, 350, 550, 850])[p_tier + 1]
-                     when 'week' then (array[null, 200, 500, 1100, 2100, 3500, 5200])[p_tier + 1]
-                     else             (array[null, 750, 2000, 4500, 8500, 14500, 22000])[p_tier + 1] end
+  select case p_kind when 'day'  then (array[80, 200, 400, 700, 1100, 3200, null])[p_tier + 1]
+                     when 'week' then (array[400, 1000, 2200, 4200, 7000, 20000, null])[p_tier + 1]
+                     else             (array[1500, 4000, 9000, 17000, 29000, 80000, null])[p_tier + 1] end,
+         case p_kind when 'day'  then (array[null, 40, 100, 200, 350, 550, 1700])[p_tier + 1]
+                     when 'week' then (array[null, 200, 500, 1100, 2100, 3500, 10500])[p_tier + 1]
+                     else             (array[null, 750, 2000, 4500, 8500, 14500, 45000])[p_tier + 1] end
 $$;
 create or replace function public.local_today(p_tz int) returns date language sql stable as $$ select ((now() at time zone 'UTC') + make_interval(mins => p_tz))::date $$;
 create or replace function public.period_floor(p_kind text, p_d date) returns date language sql immutable as $$
@@ -293,7 +293,7 @@ revoke all on function public.duel_stats(uuid) from public, anon, authenticated;
 
 create or replace function public.grant_titles(p_user uuid) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare pr profiles%rowtype; qn bigint; subj int; fr int; mt int; chests int; cheers int; secs numeric; newk text[]; ds jsonb;
+declare pr profiles%rowtype; qn bigint; subj int; fr int; mt int; chests int; cheers int; secs numeric; newk text[]; ds jsonb; mt_d int; mt_w int; mt_m int; mt_min int;
 begin
   perform grant_hidden(p_user);
   select * into pr from profiles where user_id = p_user; if not found then return; end if;
@@ -301,6 +301,7 @@ begin
   select count(distinct subject) into subj from attempts where user_id = p_user and subject <> 'mixed';
   select count(*) into fr from friendships where status = 'accepted' and p_user in (requester, addressee);
   select coalesce(max(tier), 0) into mt from league_state where user_id = p_user;
+  select coalesce(max(tier) filter (where kind = 'day'), 0), coalesce(max(tier) filter (where kind = 'week'), 0), coalesce(max(tier) filter (where kind = 'month'), 0), coalesce(min(tier), 0) into mt_d, mt_w, mt_m, mt_min from league_state where user_id = p_user;
   select count(*) into chests from chest_log where user_id = p_user;
   select count(*) into cheers from messages where sender = p_user and kind = 'cheer';
   secs := coalesce((user_stats(p_user) ->> 'secs')::numeric, 0);
@@ -315,7 +316,7 @@ begin
       ('q_100', qn >= 100), ('q_1000', qn >= 1000), ('q_5000', qn >= 5000),
       ('lv_10', level_of(pr.xp) >= 10), ('lv_20', level_of(pr.xp) >= 20), ('lv_30', level_of(pr.xp) >= 30),
       ('polymath', subj >= 5), ('omnivore', subj >= 10), ('social', fr >= 3), ('inner_circle', fr >= 10),
-      ('gold', mt >= 2), ('obsidian', mt >= 5), ('mythic', mt >= 6),
+      ('gold', mt >= 2), ('obsidian', mt >= 5), ('mythic', mt >= 6), ('mythic_day', mt_d >= 6), ('mythic_week', mt_w >= 6), ('mythic_month', mt_m >= 6), ('mythic_triple', mt_min >= 6 and (select count(*) from league_state where user_id = p_user) = 3), ('crystal_sovereign', mt >= 6 and level_of(pr.xp) >= 30),
       ('night_owl', exists (select 1 from xp_events where user_id = p_user and xp > 0 and extract(hour from (ts at time zone 'UTC') + make_interval(mins => pr.tz_min)) < 5)),
       ('early_bird', exists (select 1 from xp_events where user_id = p_user and xp > 0 and extract(hour from (ts at time zone 'UTC') + make_interval(mins => pr.tz_min)) between 5 and 6)),
       ('marathon', exists (select 1 from xp_events where user_id = p_user group by day having sum(fresh) >= 100)),
@@ -329,6 +330,10 @@ begin
       ('chosen', pr.cls is not null), ('secret_engineer', 'engineer' = any (pr.hidden_unlocked)), ('secret_striker', 'striker' = any (pr.hidden_unlocked))) t(k, ok) where ok
     on conflict do nothing returning key)
   select array_agg(key) into newk from ins;
+  -- Mythic rewards: a card pattern, a chat background and a chat colour (found nowhere else)
+  if exists (select 1 from user_titles where user_id = p_user and key = 'mythic') then
+    update profiles set owned = owned || array(select x from unnest(array['pat:crystal', 'bg:mythic', 'theme:mythic']) x where not (x = any (owned))) where user_id = p_user and not (owned @> array['pat:crystal', 'bg:mythic', 'theme:mythic']);
+  end if;
   if newk is not null and pr.share_activity <> 'off' and coalesce(current_setting('hub.quiet', true), '') <> '1' then
     insert into activity (user_id, kind, data) select p_user, 'title', jsonb_build_object('k', k) from unnest(newk) k where k not like 'secret_%';
   end if;
@@ -1201,6 +1206,7 @@ begin
   delete from activity where user_id = me;
   delete from xp_events where user_id = me;
   delete from xp_questions where user_id = me;
+  delete from page_reads where user_id = me;
   delete from league_state where user_id = me;
   delete from user_titles where user_id = me;
   delete from messages where sender = me or recipient = me;
@@ -1703,36 +1709,46 @@ create table if not exists public.quest_events (
 alter table public.quest_events enable row level security;
 
 drop function if exists public.quest_pool();
-create or replace function public.quest_pool() returns table (id text, title text, target int, xp int, client boolean, needs_friend boolean, needs_weak boolean) language sql immutable as $$
+-- fam: at most one quest per family is dealt each day, so the board of 7 is always varied
+create or replace function public.quest_pool() returns table (id text, title text, target int, xp int, client boolean, needs_friend boolean, needs_weak boolean, fam text, needs_group boolean) language sql immutable as $$
   select * from (values
-    ('answer20', 'Answer 20 questions', 20, 40, false, false, false),
-    ('answer50', 'Answer 50 questions', 50, 90, false, false, false),
-    ('mixed',    'Finish a mixed quiz', 1, 35, false, false, false),
-    ('subject',  'Finish a quiz inside one subject', 1, 30, false, false, false),
-    ('subjects2','Take quizzes in 2 different subjects', 2, 50, false, false, false),
-    ('weak',     'Take a weak-topics quiz', 1, 50, false, false, false),
-    ('acc80',    'Score 80% or more on a quiz of 10+ questions', 1, 50, false, false, false),
-    ('perfect',  'Get a perfect score on a quiz of 8+ questions', 1, 60, false, false, false),
-    ('read_weak','Open a weak topic to study its notes', 1, 30, true, false, false),
-    ('read10',   'Read your notes actively for 10 minutes', 10, 50, false, false, false),
-    ('read25',   'Read your notes actively for 25 minutes', 25, 110, false, false, false),
-    ('share',    'Share your invite link', 1, 30, true, false, false),
-    ('weakfix',  'Get 8 answers right in your weak topics', 8, 70, false, false, true),
-    ('weak3',    'Practise 3 different weak topics', 3, 60, false, false, true),
-    ('duel',     'Play a duel with a friend', 1, 50, false, true, false),
-    ('duel3',    'Play 3 duels', 3, 120, false, true, false),
-    ('duelwin',  'Win a duel', 1, 70, false, true, false),
-    ('duelwin2', 'Win 2 duels', 2, 140, false, true, false),
-    ('chat',     'Send a message to a friend', 1, 25, false, true, false)
-  ) v(id, title, target, xp, client, needs_friend, needs_weak)
+    ('answer20', 'Answer 20 questions', 20, 40, false, false, false, 'ans', false),
+    ('answer50', 'Answer 50 questions', 50, 90, false, false, false, 'ans', false),
+    ('mixed',    'Finish a mixed quiz', 1, 35, false, false, false, 'quiz', false),
+    ('quizzes3', 'Finish 3 quizzes', 3, 45, false, false, false, 'quiz', false),
+    ('acc80',    'Score 80% or more on a quiz of 10+ questions', 1, 50, false, false, false, 'quiz', false),
+    ('perfect',  'Get a perfect score on a quiz of 8+ questions', 1, 60, false, false, false, 'quiz', false),
+    ('subject',  'Finish a quiz inside one subject', 1, 30, false, false, false, 'subj', false),
+    ('subjects2','Take quizzes in 2 different subjects', 2, 50, false, false, false, 'subj', false),
+    ('subjects3','Take quizzes in 3 different subjects', 3, 85, false, false, false, 'subj', false),
+    ('weak',     'Take a weak-topics quiz', 1, 50, false, false, false, 'weak', false),
+    ('read_weak','Open a weak topic to study its notes', 1, 30, true, false, false, 'weak', false),
+    ('weakfix',  'Get 8 answers right in your weak topics', 8, 70, false, false, true, 'weak', false),
+    ('weak3',    'Practise 3 different weak topics', 3, 60, false, false, true, 'weak', false),
+    ('read10',   'Read your notes actively for 10 minutes', 10, 50, false, false, false, 'read', false),
+    ('read25',   'Read your notes actively for 25 minutes', 25, 110, false, false, false, 'read', false),
+    ('uniq15',   'Meet 15 questions you have never answered before', 15, 60, false, false, false, 'explore', false),
+    ('newtopic', 'Quiz a topic you have never quizzed before', 1, 50, false, false, false, 'explore', false),
+    ('review',   'Open your review log and look at what you missed', 1, 25, true, false, false, 'explore', false),
+    ('insights', 'Check your Insights page', 1, 20, true, false, false, 'explore', false),
+    ('share',    'Share your invite link', 1, 30, true, false, false, 'social', false),
+    ('chat',     'Send a message to a friend', 1, 25, false, true, false, 'social', false),
+    ('cheer',    'Cheer or nudge a friend', 1, 30, false, true, false, 'social', false),
+    ('gchat',    'Say something in a group chat', 1, 30, false, false, false, 'social', true),
+    ('duel',     'Play a duel with a friend', 1, 50, false, true, false, 'duelp', false),
+    ('duel3',    'Play 3 duels', 3, 120, false, true, false, 'duelp', false),
+    ('duelwin',  'Win a duel', 1, 70, false, true, false, 'duelw', false),
+    ('duelwin2', 'Win 2 duels', 2, 140, false, true, false, 'duelw', false),
+    ('duelcrit', 'Land a critical hit in a duel', 1, 60, false, true, false, 'duelw', false)
+  ) v(id, title, target, xp, client, needs_friend, needs_weak, fam, needs_group)
 $$;
 
 -- bonus for clearing the whole quest board
-create or replace function public.quest_all_xp() returns int language sql immutable as $$ select 150 $$;
+create or replace function public.quest_all_xp() returns int language sql immutable as $$ select 200 $$;
 
 create or replace function public.quest_state(p_user uuid) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare pr profiles%rowtype; d date; s timestamptz; ms bigint; e bigint; fr boolean; q record; prog int; list jsonb := '[]'::jsonb; alldone boolean := true; cl boolean; n int := 0; weak_keys text[]; has_weak boolean;
+declare pr profiles%rowtype; d date; s timestamptz; ms bigint; e bigint; fr boolean; q record; prog int; list jsonb := '[]'::jsonb; alldone boolean := true; cl boolean; n int := 0; weak_keys text[]; has_weak boolean; old_keys text[]; has_group boolean;
 begin
   select * into pr from profiles where user_id = p_user; if not found then return null; end if;
   d := local_today(pr.tz_min); s := period_start('day', pr.tz_min); ms := (extract(epoch from s) * 1000)::bigint; e := ms + 86400000;
@@ -1743,7 +1759,13 @@ begin
      where a.user_id = p_user and a.ts < ms and jsonb_typeof(a.data -> 'rows') = 'array' and r ->> 3 in ('0', '1')
      group by 1 having count(*) >= 5 and sum((r ->> 3)::int)::numeric / count(*) < 0.7) w;
   has_weak := coalesce(array_length(weak_keys, 1), 0) > 0;
-  for q in select * from quest_pool() qp where (fr or not qp.needs_friend) and (has_weak or not qp.needs_weak) order by md5(p_user::text || d::text || qp.id) limit 5 loop
+  select coalesce(array_agg(distinct (r ->> 0) || '|' || (r ->> 1)), '{}') into old_keys from attempts a, jsonb_array_elements(a.data -> 'rows') r
+   where a.user_id = p_user and a.ts < ms and jsonb_typeof(a.data -> 'rows') = 'array';
+  has_group := exists (select 1 from chat_group_members where user_id = p_user);
+  for q in select * from (
+      select qp.*, row_number() over (partition by qp.fam order by md5(p_user::text || d::text || qp.id)) fr_n
+        from quest_pool() qp where (fr or not qp.needs_friend) and (has_weak or not qp.needs_weak) and (has_group or not qp.needs_group)) z
+     where z.fr_n = 1 order by md5(p_user::text || d::text || 'x' || z.fam) limit 7 loop
     prog := case q.id
       when 'answer20' then (select coalesce(sum((data ->> 'answered')::int), 0) from attempts where user_id = p_user and ts >= ms and ts < e)
       when 'answer50' then (select coalesce(sum((data ->> 'answered')::int), 0) from attempts where user_id = p_user and ts >= ms and ts < e)
@@ -1761,7 +1783,14 @@ begin
       when 'duel3'    then (select count(*) from duels where status = 'done' and ended_at >= s and p_user in (host, guest))
       when 'duelwin'  then (select count(*) from duels where status = 'done' and ended_at >= s and winner = p_user)
       when 'duelwin2' then (select count(*) from duels where status = 'done' and ended_at >= s and winner = p_user)
-      when 'chat'     then (select count(*) from messages where sender = p_user and created_at >= s)
+      when 'chat'     then (select count(*) from messages where sender = p_user and created_at >= s and kind = 'msg')
+      when 'cheer'    then (select count(*) from messages where sender = p_user and created_at >= s and kind = 'cheer')
+      when 'gchat'    then (select count(*) from group_messages where sender = p_user and created_at >= s)
+      when 'quizzes3' then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and coalesce((data ->> 'answered')::int, 0) > 0)
+      when 'subjects3' then (select count(distinct subject) from attempts where user_id = p_user and ts >= ms and ts < e and subject <> 'mixed' and coalesce((data ->> 'answered')::int, 0) > 0)
+      when 'uniq15'   then (select count(*) from xp_questions x where x.user_id = p_user and x.day = d and not exists (select 1 from xp_questions o where o.user_id = p_user and o.qid = x.qid and o.day < d))
+      when 'newtopic' then (select count(distinct (r ->> 0) || '|' || (r ->> 1)) from attempts a, jsonb_array_elements(a.data -> 'rows') r where a.user_id = p_user and a.ts >= ms and a.ts < e and jsonb_typeof(a.data -> 'rows') = 'array' and r ->> 3 in ('0', '1') and not ((r ->> 0) || '|' || (r ->> 1) = any (old_keys)))
+      when 'duelcrit' then (select count(*) from duel_events ev join duels dd on dd.id = ev.duel_id where ev.actor = p_user and ev.crit and ev.at >= s)
       else (select count(*) from quest_events where user_id = p_user and day = d and kind = q.id) end;
     prog := least(coalesce(prog, 0), q.target);
     cl := exists (select 1 from xp_events where user_id = p_user and attempt_id = 'quest:' || d || ':' || q.id);
@@ -1785,7 +1814,21 @@ create table if not exists public.read_log (
 alter table public.read_log enable row level security;
 
 
-create or replace function public.social_read_ping(p_secs int, p_slug text default null) returns jsonb
+-- per notes page: active seconds, how far down you scrolled, and whether you finished it (feeds the quiz "read / not read" filter)
+create table if not exists public.page_reads (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  page    text not null,                       -- "<slug>:<unit number>", e.g. evs:3 or bajap101:2
+  secs    int  not null default 0,
+  max_pct real not null default 0,
+  first_at timestamptz not null default now(),
+  last_at timestamptz not null default now(),
+  finished_at timestamptz,
+  primary key (user_id, page)
+);
+alter table public.page_reads enable row level security;
+revoke all on public.page_reads from anon, authenticated;
+drop function if exists public.social_read_ping(int, text);
+create or replace function public.social_read_ping(p_secs int, p_slug text default null, p_page text default null, p_pct real default null) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare me uuid := auth.uid(); pr profiles%rowtype; d date; rl read_log%rowtype; credit int; elapsed numeric; newxp int; delta int;
 begin
@@ -1799,6 +1842,11 @@ begin
   newxp := (rl.secs + credit) / 60;      -- 1 XP per full active minute, no daily limit
   delta := newxp - rl.xp;
   update read_log set secs = secs + credit, xp = newxp, last_at = now() where user_id = me and day = d;
+  if p_page is not null and p_page ~ '^[a-z0-9]{2,20}:[0-9]{1,3}$' then
+    insert into page_reads (user_id, page, secs, max_pct) values (me, p_page, credit, least(1, greatest(0, coalesce(p_pct, 0))))
+      on conflict (user_id, page) do update set secs = page_reads.secs + credit, max_pct = greatest(page_reads.max_pct, excluded.max_pct), last_at = now();
+    update page_reads set finished_at = now() where user_id = me and page = p_page and finished_at is null and secs >= 120 and max_pct >= 0.8;
+  end if;
   if rl.secs < 60 and rl.secs + credit >= 60 then perform streak_sync(me); end if;
   if delta > 0 then
     insert into xp_events (user_id, attempt_id, ts, day, kind, xp, meta) values (me, 'read:' || d, now(), d, 'read', newxp, jsonb_build_object('secs', rl.secs + credit))
@@ -1808,6 +1856,13 @@ begin
     update xp_events set meta = jsonb_build_object('secs', rl.secs + credit) where user_id = me and attempt_id = 'read:' || d;
   end if;
   return jsonb_build_object('secs', rl.secs + credit, 'xp', newxp);
+end $$;
+
+create or replace function public.social_page_reads() returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+begin
+  if auth.uid() is null then raise exception 'not_signed_in'; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('page', page, 'secs', secs, 'pct', round(max_pct::numeric, 2), 'done', finished_at is not null, 'at', last_at)) from page_reads where user_id = auth.uid()), '[]'::jsonb);
 end $$;
 
 -- check-in bonus: 50 XP you claim once every 5 hours
@@ -1887,7 +1942,7 @@ end $$;
 do $$
 declare f text;
 begin
-  foreach f in array array['social_read_ping(int, text)', 'social_bonus_claim()', 'social_chest_log(bigint, int)', 'social_set_global(boolean)', 'social_global(text, int, text)', 'social_quests(int)', 'social_quest_event(text)', 'social_quest_claim(text)'] loop
+  foreach f in array array['social_read_ping(int, text, text, real)', 'social_page_reads()', 'social_bonus_claim()', 'social_chest_log(bigint, int)', 'social_set_global(boolean)', 'social_global(text, int, text)', 'social_quests(int)', 'social_quest_event(text)', 'social_quest_claim(text)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
@@ -1940,34 +1995,68 @@ create table if not exists public.duel_queue (
 alter table public.duel_queue enable row level security;
 revoke all on public.duel_queue from anon, authenticated;
 
+alter table public.duel_queue add column if not exists summary jsonb not null default '{}'::jsonb;
+alter table public.duel_queue add column if not exists pair uuid;
+alter table public.duel_queue add column if not exists pair_at timestamptz;
+alter table public.duel_queue add column if not exists vote uuid;            -- whose question format this player picked
+alter table public.duel_queue add column if not exists skip uuid[] not null default '{}';
+
+-- Two searching players are PAIRED first (not matched): each sees both proposals and has 5 s to pick one.
+-- Same pick from both -> the duel starts with that player's questions. Otherwise both go back to searching.
 create or replace function public.duel_mm_try(p_me uuid) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare a duel_queue%rowtype; b duel_queue%rowtype; d duels%rowtype; st jsonb := duel_clean('{}'::jsonb); cd text; i int; q jsonb; n int; host duel_queue%rowtype; guest duel_queue%rowtype;
+declare a duel_queue%rowtype; b duel_queue%rowtype;
 begin
   select * into a from duel_queue where user_id = p_me for update;
   if not found or a.duel_id is not null then return; end if;
+  if a.pair is not null then perform duel_mm_resolve(p_me); select * into a from duel_queue where user_id = p_me; if not found or a.pair is not null or a.duel_id is not null then return; end if; end if;
   select * into b from duel_queue o
-   where o.user_id <> p_me and o.duel_id is null and o.beat > now() - interval '15 seconds'
+   where o.user_id <> p_me and o.duel_id is null and o.pair is null and o.beat > now() - interval '15 seconds'
+     and not (o.user_id = any (a.skip)) and not (p_me = any (o.skip))
      and abs(o.level - a.level) <= 4 + floor(greatest(extract(epoch from (now() - a.since)), extract(epoch from (now() - o.since))) / 4)
    order by abs(o.level - a.level), o.since limit 1 for update skip locked;
   if not found then return; end if;
-  if a.since <= b.since then host := a; guest := b; else host := b; guest := a; end if;
-  n := least(12, jsonb_array_length(host.qs));
-  cd := upper(substr(md5(random()::text || clock_timestamp()::text), 1, 8));
-  insert into duels (code, host, guest, status, settings, hp_host, hp_guest) values (cd, host.user_id, guest.user_id, 'lobby', st, (st ->> 'hp')::int, (st ->> 'hp')::int) returning * into d;
-  for i in 0 .. n - 1 loop
-    q := host.qs -> i;
-    insert into duel_questions (duel_id, idx, kind, body, answer) values (d.id, i, case when i > 0 and random() < 0.25 then 'heal' else 'attack' end,
-      jsonb_build_object('q', left(q ->> 'q', 800), 'o', q -> 'o', 's', left(coalesce(q ->> 's', ''), 40), 'c', left(coalesce(q ->> 'c', ''), 80), 'l', left(coalesce(q ->> 'l', ''), 30)), (q ->> 'a')::int);
-  end loop;
-  perform duel_arm(d.id);
-  update duel_queue set duel_id = d.id, code = d.code where user_id in (a.user_id, b.user_id);
+  update duel_queue set pair = case user_id when a.user_id then b.user_id else a.user_id end, pair_at = now(), vote = null where user_id in (a.user_id, b.user_id);
 end $$;
 revoke all on function public.duel_mm_try(uuid) from public, anon, authenticated;
 
-create or replace function public.duel_mm_join(p_questions jsonb) returns jsonb
+-- settles a pair: both agree -> create the duel; disagree / out of time / partner gone -> un-pair and keep searching
+create or replace function public.duel_mm_resolve(p_me uuid) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare me uuid := auth.uid(); n int; i int; q jsonb; o jsonb; lv int;
+declare a duel_queue%rowtype; b duel_queue%rowtype; d duels%rowtype; st jsonb := duel_clean('{}'::jsonb); cd text; i int; q jsonb; n int; src duel_queue%rowtype; host duel_queue%rowtype; guest duel_queue%rowtype;
+begin
+  select * into a from duel_queue where user_id = p_me for update;
+  if not found or a.pair is null or a.duel_id is not null then return; end if;
+  select * into b from duel_queue where user_id = a.pair for update;
+  if not found or b.pair is distinct from a.user_id or b.beat < now() - interval '15 seconds' then
+    update duel_queue set pair = null, pair_at = null, vote = null where user_id = p_me; return;
+  end if;
+  if a.vote is not null and b.vote is not null and a.vote = b.vote then
+    if a.vote = a.user_id then src := a; else src := b; end if;
+    if a.since <= b.since then host := a; guest := b; else host := b; guest := a; end if;
+    n := least(12, jsonb_array_length(src.qs));
+    cd := upper(substr(md5(random()::text || clock_timestamp()::text), 1, 8));
+    insert into duels (code, host, guest, status, settings, hp_host, hp_guest) values (cd, host.user_id, guest.user_id, 'lobby', st, (st ->> 'hp')::int, (st ->> 'hp')::int) returning * into d;
+    for i in 0 .. n - 1 loop
+      q := src.qs -> i;
+      insert into duel_questions (duel_id, idx, kind, body, answer) values (d.id, i, case when i > 0 and random() < 0.25 then 'heal' else 'attack' end,
+        jsonb_build_object('q', left(q ->> 'q', 800), 'o', q -> 'o', 's', left(coalesce(q ->> 's', ''), 40), 'c', left(coalesce(q ->> 'c', ''), 80), 'l', left(coalesce(q ->> 'l', ''), 30)), (q ->> 'a')::int);
+    end loop;
+    perform duel_arm(d.id);
+    update duel_queue set duel_id = d.id, code = d.code where user_id in (a.user_id, b.user_id);
+    return;
+  end if;
+  -- both have voted differently, or the 5 s (+1 s grace) ran out
+  if (a.vote is not null and b.vote is not null) or now() > a.pair_at + interval '6 seconds' then
+    update duel_queue set pair = null, pair_at = null, vote = null, skip = (select array(select distinct x from unnest(skip || case user_id when a.user_id then b.user_id else a.user_id end) x)) where user_id in (a.user_id, b.user_id);
+  end if;
+end $$;
+revoke all on function public.duel_mm_resolve(uuid) from public, anon, authenticated;
+
+drop function if exists public.duel_mm_join(jsonb);
+create or replace function public.duel_mm_join(p_questions jsonb, p_summary jsonb default '{}'::jsonb) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); n int; i int; q jsonb; o jsonb; lv int; sm jsonb;
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
@@ -1979,18 +2068,41 @@ begin
     if exists (select 1 from jsonb_array_elements(o) e where jsonb_typeof(e) <> 'string' or char_length(e #>> '{}') > 400) then raise exception 'bad_questions'; end if;
   end loop;
   if exists (select 1 from duels where status in ('lobby', 'active') and me in (host, coalesce(guest, host)) and created_at > now() - interval '3 hours') then raise exception 'already_in_duel'; end if;
+  -- what the other player sees when you are paired: subjects, topics, levels, question count (sanitised)
+  sm := jsonb_build_object(
+    'subjects', coalesce((select jsonb_agg(left(x, 40)) from (select jsonb_array_elements_text(case when jsonb_typeof(p_summary -> 'subjects') = 'array' then p_summary -> 'subjects' else '[]'::jsonb end) x limit 8) z), '[]'::jsonb),
+    'topics', coalesce((select jsonb_agg(left(x, 60)) from (select jsonb_array_elements_text(case when jsonb_typeof(p_summary -> 'topics') = 'array' then p_summary -> 'topics' else '[]'::jsonb end) x limit 6) z), '[]'::jsonb),
+    'levels', coalesce((select jsonb_agg(left(x, 20)) from (select jsonb_array_elements_text(case when jsonb_typeof(p_summary -> 'levels') = 'array' then p_summary -> 'levels' else '[]'::jsonb end) x limit 8) z), '[]'::jsonb),
+    'count', least(12, n));
+  -- the question pool shown is the one that would actually be played
   delete from duel_queue where beat < now() - interval '2 minutes';
+  update duel_queue set pair = null, pair_at = null, vote = null where pair = me;
   select level_of(xp) into lv from profiles where user_id = me;
-  insert into duel_queue (user_id, since, beat, level, qs) values (me, now(), now(), lv, p_questions)
-    on conflict (user_id) do update set since = now(), beat = now(), level = excluded.level, qs = excluded.qs, duel_id = null, code = null;
+  insert into duel_queue (user_id, since, beat, level, qs, summary) values (me, now(), now(), lv, p_questions, sm)
+    on conflict (user_id) do update set since = now(), beat = now(), level = excluded.level, qs = excluded.qs, summary = excluded.summary, duel_id = null, code = null, pair = null, pair_at = null, vote = null, skip = '{}';
   perform duel_mm_try(me);
   return duel_mm_status();
 end $$;
 
--- polled every ~2 s: keeps you in the queue, tries to pair you, and tells you when a duel is ready
+-- you click one of the two proposals: p_for = 'me' or 'them'
+create or replace function public.duel_mm_vote(p_for text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); a duel_queue%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if p_for not in ('me', 'them') then raise exception 'bad_vote'; end if;
+  select * into a from duel_queue where user_id = me for update;
+  if found and a.pair is not null and a.duel_id is null then
+    update duel_queue set vote = case p_for when 'me' then me else a.pair end where user_id = me;
+    perform duel_mm_resolve(me);
+  end if;
+  return duel_mm_status();
+end $$;
+
+-- polled every ~1-2 s: keeps you in the queue, tries to pair you, shows the proposals, and tells you when a duel is ready
 create or replace function public.duel_mm_status() returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare me uuid := auth.uid(); r duel_queue%rowtype; waiting int;
+declare me uuid := auth.uid(); r duel_queue%rowtype; o duel_queue%rowtype; waiting int; op profiles%rowtype;
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into r from duel_queue where user_id = me for update;
@@ -2003,6 +2115,16 @@ begin
   perform duel_mm_try(me);
   select * into r from duel_queue where user_id = me;
   if r.duel_id is not null then delete from duel_queue where user_id = me; return jsonb_build_object('state', 'matched', 'code', r.code); end if;
+  if r.pair is not null then
+    select * into o from duel_queue where user_id = r.pair;
+    select * into op from profiles where user_id = r.pair;
+    return jsonb_build_object('state', 'proposal',
+      'opp', jsonb_build_object('username', op.username, 'display_name', op.display_name, 'level', level_of(op.xp), 'cls', op.cls),
+      'mine', r.summary, 'theirs', o.summary,
+      'my_vote', case when r.vote is null then null when r.vote = me then 'me' else 'them' end,
+      'their_vote', case when o.vote is null then null when o.vote = r.pair then 'them' else 'me' end,
+      'left_ms', greatest(0, round(extract(epoch from (r.pair_at + interval '5 seconds' - now())) * 1000)));
+  end if;
   select count(*) into waiting from duel_queue where beat > now() - interval '15 seconds';
   return jsonb_build_object('state', 'searching', 'waited', round(extract(epoch from (now() - r.since))), 'searching', waiting);
 end $$;
@@ -2012,13 +2134,14 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 declare me uuid := auth.uid();
 begin
   if me is null then raise exception 'not_signed_in'; end if;
+  update duel_queue set pair = null, pair_at = null, vote = null where pair = me;
   delete from duel_queue where user_id = me and duel_id is null;
 end $$;
 
 do $$
 declare f text;
 begin
-  foreach f in array array['duel_mm_join(jsonb)', 'duel_mm_status()', 'duel_mm_leave()'] loop
+  foreach f in array array['duel_mm_join(jsonb, jsonb)', 'duel_mm_vote(text)', 'duel_mm_status()', 'duel_mm_leave()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;

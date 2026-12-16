@@ -113,6 +113,93 @@ def _jap():
     return list(secs.values()), questions
 
 
+
+def _pick(d, *names, default=None):
+    for n in names:
+        if n in d and d[n] is not None:
+            return d[n]
+    return default
+
+
+def _auto(slug):
+    """Loader for a dashboard that has no hand-written loader: look at its data files and pick the matching layout.
+    Supported: syllabus.json + quiz_bank.json {questions:[...]} (flat), questions.json {structure, questions} (jap-style),
+    quiz_bank.json {unit:{sid:{label,questions}}} (EVS/BE style) and {sid:{module,label,questions}} (BAENG style).
+    Question keys are matched loosely (question|q, options|o, answer|a, bloom|level|lv)."""
+    base = ROOT / "dashboards" / f"{slug}-dashboard" / "data"
+    if (base / "questions.json").exists() and not (base / "quiz_bank.json").exists():
+        data = _read(slug, "questions.json")
+        if isinstance(data, dict) and "structure" in data:
+            return _jap_generic(slug, data)
+    bank = _read(slug, "quiz_bank.json")
+    if isinstance(bank, dict) and isinstance(bank.get("questions"), list):
+        return _flat_generic(slug, bank["questions"])
+    if isinstance(bank, list):
+        return _flat_generic(slug, bank)
+    if isinstance(bank, dict):
+        first = next(iter(bank.values()), None)
+        if isinstance(first, dict) and "questions" in first:      # {sid: {module, label, questions}}
+            sections, questions = [], []
+            for sid, sec in bank.items():
+                sections.append({"id": f"{slug}:{sid}", "group": str(_pick(sec, "module", "group", default="")), "label": _pick(sec, "label", "title", default=sid), "n": len(sec["questions"])})
+                for q in sec["questions"]:
+                    questions.append((f"{slug}:{sid}", _pick(q, "level", "bloom", "lv", default=""), _pick(q, "q", "question"), _pick(q, "options", "o"), _pick(q, "answer", "a")))
+            return sections, questions
+        if isinstance(first, dict):                              # {unit: {sid: {label, questions}}}
+            return _by_unit_bank(slug, "U", "Unit", {})
+    raise ValueError("unrecognised quiz bank layout")
+
+
+def _flat_generic(slug, items):
+    try:
+        syl = _read(slug, "syllabus.json")
+        syl = syl["modules"] if isinstance(syl, dict) else syl
+    except (OSError, KeyError, ValueError):
+        syl = []
+    mod_title = {m.get("n"): m.get("title", "") for m in syl}
+    sub_title, top_title = {}, {}
+    for m in syl:
+        for t in m.get("topics", []):
+            top_title[t.get("id")] = t.get("title")
+            for sb in t.get("subtopics", []):
+                sub_title[sb.get("id")] = sb.get("title")
+    secs, questions = {}, []
+    for q in items:
+        topic = _pick(q, "topic", "t"); sid = _pick(q, "subtopic", "s") or topic
+        mod = _pick(q, "module", "m", default="")
+        title = sub_title.get(sid) or top_title.get(topic) or str(sid)
+        key = f"{slug}:{sid}"
+        if key not in secs:
+            try:
+                mt = mod_title.get(int(mod), "")
+            except (TypeError, ValueError):
+                mt = ""
+            secs[key] = {"id": key, "group": f"Module {mod} · {mt}".strip(" ·"), "label": title, "n": 0}
+        secs[key]["n"] += 1
+        questions.append((key, _pick(q, "bloom", "level", "lv", default=""), _pick(q, "question", "q"), _pick(q, "options", "o"), _pick(q, "answer", "a")))
+    return list(secs.values()), questions
+
+
+def _jap_generic(slug, data):
+    mod_title, top = {}, {}
+    for m in data["structure"]:
+        mod_title[m["n"]] = m["title"]
+        for t in m["topics"]:
+            top[t["id"]] = (m["n"], t["title"])
+    secs, questions = {}, []
+    for q in data["questions"]:
+        mod, title = top.get(q["t"], (q.get("m"), q["t"]))
+        key = f"{slug}:{q['t']}"
+        if key not in secs:
+            secs[key] = {"id": key, "group": f"Module {mod} · {mod_title.get(mod, '')}".strip(" ·"), "label": f"M{mod} · {title}", "n": 0}
+        secs[key]["n"] += 1
+        questions.append((key, q.get("lv", ""), q["q"], q["o"], q["a"]))
+    return list(secs.values()), questions
+
+
+SELF_GRADED_SLUGS = {"bamat101"}
+
+
 def build_bank(subjects):
     """Return the JSON-serialisable payload for /api/bank."""
     evs = sys.modules.get("dash_evs")
@@ -128,18 +215,25 @@ def build_bank(subjects):
         "bamat207": lambda: _flat("bamat207"),
         "bajap101": _jap,
     }
-    out_subjects, out_questions = [], []
+    out_subjects, out_questions, skipped = [], [], {}
     for s in subjects:
-        if s["slug"] not in loaders:  # self-graded problem banks (e.g. bamat101) are not MCQ: kept out of the mixed quiz
+        if s["slug"] in SELF_GRADED_SLUGS:  # self-graded problem banks (e.g. bamat101) are not MCQ: kept out of the mixed quiz
             continue
         try:
-            secs, qs = loaders[s["slug"]]()
-        except (OSError, KeyError, ValueError) as exc:     # an older / partial dashboard copy: leave it out of the mixed quiz instead of breaking the hub
+            secs, qs = loaders.get(s["slug"], lambda slug=s["slug"]: _auto(slug))()
+        except (OSError, KeyError, ValueError, TypeError) as exc:     # an older / partial dashboard copy: leave it out of the mixed quiz instead of breaking the hub
             print(f"[banks] {s['slug']}: quiz bank not loaded ({exc!r})", file=sys.stderr)
+            skipped[s['slug']] = repr(exc)
             continue
         if not qs:  # bank file exists but holds no questions yet
+            skipped[s['slug']] = 'no questions in bank'
             continue
-        out_subjects.append({"slug": s["slug"], "code": s["code"], "title": s["title"], "accent": s["accent"], "sections": secs})
+        unit = "week" if "week" in s.get("note_pattern", "") else "module"
+        for sec in secs:                       # which notes page covers this topic: "<slug>:<unit number>" (matches page_reads.page)
+            m = re.search(r"(\d+)", str(sec.get("group", "")))
+            if m and "page" not in sec:
+                sec["page"] = f"{s['slug']}:{int(m.group(1))}"
+        out_subjects.append({"slug": s["slug"], "code": s["code"], "title": s["title"], "accent": s["accent"], "unit": unit, "sections": secs})
         for sec_id, level, q, options, answer in qs:
             out_questions.append({"id": qid(s["slug"], q, options), "s": s["slug"], "c": sec_id, "l": level, "q": q, "o": options, "a": answer})
-    return {"subjects": out_subjects, "questions": out_questions}
+    return {"subjects": out_subjects, "questions": out_questions, "skipped": skipped}

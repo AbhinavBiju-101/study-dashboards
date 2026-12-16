@@ -80,9 +80,9 @@
       'mark.hl.has-note{box-shadow:inset 0 -2px 0 rgba(60,50,20,.45)}' +
       'mark.hl.hl-pulse{animation:hlp 1.2s ease 2}@keyframes hlp{50%{outline:3px solid rgba(214,150,30,.75);outline-offset:2px}}' +
       '.hl-ui{position:fixed;z-index:2147483200;font:14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c2420}' +
-      '#hl-bar{display:none;gap:6px;align-items:center;padding:6px 8px;background:#1c2420;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.3)}' +
+      '#hl-bar{-webkit-user-select:none;user-select:none;-webkit-touch-action:manipulation;touch-action:manipulation;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;display:none;gap:6px;align-items:center;padding:6px 8px;background:#1c2420;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.3)}' +
       '#hl-bar button{width:24px;height:24px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0}' +
-      '@media (pointer:coarse){#hl-bar{gap:9px;padding:8px 12px;border-radius:14px}#hl-bar button{width:34px;height:34px}#hl-bar .note{height:34px;font-size:14px;padding:0 14px}}' +
+      '@media (pointer:coarse){#hl-bar{gap:9px;padding:8px 12px;border-radius:14px}#hl-bar button{width:40px;height:40px}#hl-bar .note{height:40px;font-size:14px;padding:0 14px}}' +
       '#hl-bar .note{width:auto;height:24px;border-radius:7px;border:0;background:#fff;color:#1c2420;font:600 12px system-ui;padding:0 9px}' +
       '#hl-pop{display:none;width:min(320px,calc(100vw - 20px));background:#fffdf7;border:1px solid #d9d3c2;border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.28);padding:10px}' +
       '#hl-pop .q{font-size:12px;color:#6b756f;border-left:3px solid var(--hc,#ffe58a);padding-left:8px;max-height:3.9em;overflow:hidden;margin-bottom:8px}' +
@@ -205,12 +205,18 @@
     badge = document.createElement('a'); badge.id = 'hl-badge'; badge.className = 'hl-ui'; badge.href = '/notes?page=' + encodeURIComponent(PAGE);
     document.body.appendChild(bar); document.body.appendChild(pop); document.body.appendChild(badge);
 
-    bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
-    bar.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
-    bar.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
+    /* Android: preventDefault on touchstart swallows the click, and the native selection toolbar can collapse the selection
+       before a click lands. So act on pointerup, keep the range we captured, and ignore the selection collapsing while a tap is in flight. */
+    var tapUntil = 0, fired = 0;
+    function fire(b) {
+      if (Date.now() - fired < 400) return; fired = Date.now();
       if (b.dataset.note) create('y', true); else create(b.dataset.c, false);
-    });
+    }
+    bar.addEventListener('pointerdown', function (e) { tapUntil = Date.now() + 1200; if (e.pointerType !== 'touch') e.preventDefault(); });
+    bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    bar.addEventListener('pointerup', function (e) { var b = e.target.closest('button'); if (b) { e.preventDefault(); fire(b); } });
+    bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) fire(b); });
+    bar.hold = function () { return Date.now() < tapUntil; };
     var ta = pop.querySelector('textarea'), saveT = null;
     function saveNote() { clearTimeout(saveT); var it = curId && get(curId); if (it && it.note !== ta.value) { it.note = ta.value; upsert(it); render(); } }
     ta.addEventListener('input', function () { clearTimeout(saveT); saveT = setTimeout(saveNote, 700); });
@@ -250,7 +256,7 @@
   }
   function check() {
     var s = w.getSelection();
-    if (!s || s.isCollapsed || !s.rangeCount) return hideBar();
+    if (!s || s.isCollapsed || !s.rangeCount) { if (bar && bar.hold && bar.hold() && pendingRange) return; return hideBar(); }
     var r = s.getRangeAt(0), anc = r.commonAncestorContainer; anc = anc.nodeType === 1 ? anc : anc.parentNode;
     if (!root.contains(anc) || anc.closest('.hl-ui') || anc.closest('input,textarea')) return hideBar();
     if (!/\S/.test(r.toString())) return hideBar();

@@ -4,7 +4,7 @@
   var weakRun = false, H = Hub, esc = H.esc, app = document.getElementById('app'), DUEL = window.HUB_DUEL || null;   /* duel mode: same picker, but it hands the chosen questions to the duel page */
   var LV = ['Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate', 'Create'], LETTERS = 'ABCDEFGH';
 
-  var BANK, SECS = {}, CELL = {}, SUBJ_TOTAL = {}, LEVELS = [];
+  var RD = null, BANK, SECS = {}, CELL = {}, SUBJ_TOTAL = {}, LEVELS = [];
   var sel = {}, lvlOn = {}, opts = { count: 10, balance: true, back: true }, notice = '';
   var run = null, tick = null, keyHandler = null;
 
@@ -23,7 +23,8 @@
       b.questions.forEach(function (q) { CELL[q.c][q.l] = (CELL[q.c][q.l] || 0) + 1; seen[q.l] = 1; });
       LEVELS = Object.keys(seen).sort(function (a, c) { return (LV.indexOf(a) + 99) % 99 - (LV.indexOf(c) + 99) % 99 || (a < c ? -1 : 1); });
       LEVELS.forEach(function (l) { lvlOn[l] = true; });
-      applyUrl();
+      var go = function () { applyUrl(); };
+      (window.HubReadiness ? HubReadiness.compute(BANK).then(function (r) { RD = r; }, function () {}) : Promise.resolve()).then(go, go);
     }).catch(function () {
       app.innerHTML = '<div class="page-head"><h1>Couldn\'t load the questions.</h1><p class="lede">Check your connection and <a href="/quiz">try again</a>.</p></div>';
     });
@@ -67,10 +68,11 @@
         '<div class="preset-row"><button class="chip" data-act="quick">⚡ Quick 10 from everything</button>' +
         (DUEL ? '' : '<button class="chip" data-act="weak"' + (weakN ? '' : ' disabled style="opacity:.5;cursor:not-allowed"') + '>🎯 Weak areas' + (weakN ? ' (' + weakN + ')' : '') + '</button>') +
         '<button class="chip" data-act="all">Select everything</button><button class="chip" data-act="none">Clear</button></div>' +
+        readyHtml() +
         BANK.subjects.map(subjectHtml).join('') +
       '</section>' +
       '<aside class="card sticky" aria-label="Quiz options"><div class="muted small" style="font-weight:700;text-transform:uppercase;letter-spacing:.07em">Available</div>' +
-        '<div class="avail" id="avail">0</div><div class="muted small" id="avail-s"></div>' +
+        '<div class="avail" id="avail">0</div><div class="muted small" id="avail-s"></div><div class="rd-warn small" id="rd-warn" hidden></div>' +
         '<div class="field"><label for="count">Number of questions</label><input id="count" type="number" min="1" value="' + opts.count + '"> ' +
           '<div class="chips" style="margin-top:8px">' + [10, 20, 30, 50].map(function (n) { return '<button class="chip" data-n="' + n + '">' + n + '</button>'; }).join('') + '<button class="chip" data-n="all">All</button></div></div>' +
         '<div class="field"><span class="lbl">Bloom\'s levels</span><div class="chips" id="lvls">' + LEVELS.map(function (l) { return '<button class="chip" data-l="' + esc(l) + '" aria-pressed="' + !!lvlOn[l] + '">' + esc(l) + '</button>'; }).join('') + '</div></div>' +
@@ -81,6 +83,38 @@
     if (window.HubMarking && !DUEL) HubMarking.panel(document.getElementById('hm-slot'));
     notice = '';
     sync();
+  }
+
+
+  /* ---------- reading readiness (see hub-readiness.js) ---------- */
+  var RDI = { read: '✅', reading: '📖', unstudied: '🧠', knows: '📝', unread: '⚪' };
+  function rdBadge(id) {
+    var r = RD && RD.sec[id]; if (!r || !RD.signed) return '';
+    return ' <span class="rd rd-' + r.st + '" title="' + esc(HubReadiness.NAME[r.st]) + (r.answered ? ' · ' + Math.round(100 * r.acc) + '% over ' + r.answered + ' answers' : '') + '">' + RDI[r.st] + (r.st === 'read' ? '' : ' ' + esc(HubReadiness.NAME[r.st])) + '</span>';
+  }
+  function rdIds(st) { return !RD ? [] : Object.keys(RD.sec).filter(function (id) { return st.indexOf(RD.sec[id].st) >= 0; }); }
+  function readyHtml() {
+    if (!RD || DUEL && false) return '';
+    if (!RD.signed) return '<div class="rd-card muted small">Sign in to see which topics you have finished reading, and to filter the quiz by what you have read.</div>';
+    var c = RD.counts, un = rdIds(['unstudied']).sort(function (a, b) { return RD.sec[a].acc - RD.sec[b].acc; }).slice(0, 3), kn = rdIds(['knows']).slice(0, 3);
+    function sug(ids, why) {
+      return ids.map(function (id) { var r = RD.sec[id]; return '<div class="rd-s"><div><b>' + esc(r.label) + '</b><div class="muted small">' + esc(r.subject) + ' · ' + Math.round(100 * r.acc) + '% over ' + r.answered + ' answers. ' + why + '</div></div>' + (r.url ? '<a class="btn sm" href="' + r.url + '">Open the notes</a>' : '') + '</div>'; }).join('');
+    }
+    return '<div class="rd-card"><div class="rd-h"><b>Filter by reading</b><span class="muted small">Based on the notes pages you finished (2+ active minutes and scrolled to the end).</span></div>' +
+      '<div class="preset-row" style="margin:8px 0 0"><button class="chip" data-rd="read"' + (c.read ? '' : ' disabled style="opacity:.5"') + '>✅ Topics I have read (' + c.read + ')</button>' +
+      '<button class="chip" data-rd="unread">⚪ Not read yet (' + (c.unread + c.reading + c.unstudied + c.knows) + ')</button>' +
+      '<button class="chip" data-rd="unstudied"' + (c.unstudied ? '' : ' disabled style="opacity:.5"') + '>🧠 Not studied yet (' + c.unstudied + ')</button>' +
+      '<button class="chip" data-rd="knows"' + (c.knows ? '' : ' disabled style="opacity:.5"') + '>📝 Scores well, notes unread (' + c.knows + ')</button></div>' +
+      (un.length ? '<div class="rd-sg"><b class="small">🧠 You probably have not studied these yet</b>' + sug(un, 'Low scores on unread notes usually mean the material is new. Read it first, then quiz.') + '</div>' : '') +
+      (kn.length ? '<div class="rd-sg"><b class="small">📝 You do well here without the notes</b>' + sug(kn, 'You may know this already. A quick read of the notes can lock it in.') + '</div>' : '') +
+      '</div>';
+  }
+  function rdWarn() {
+    var el = document.getElementById('rd-warn'); if (!el) return;
+    if (!RD || !RD.signed) { el.hidden = true; return; }
+    var ids = Object.keys(sel), un = ids.filter(function (id) { return RD.sec[id] && RD.sec[id].st !== 'read' && RD.sec[id].st !== 'knows'; });
+    if (!ids.length || un.length * 2 < ids.length) { el.hidden = true; return; }
+    el.hidden = false; el.innerHTML = '⚠️ ' + un.length + ' of ' + ids.length + ' picked topics have not been read yet. <button class="chip" data-rd="read-only">Keep only what I have read</button>';
   }
 
   function subjectHtml(s) {
@@ -94,7 +128,7 @@
         groups.map(function (g) {
           return '<div class="grp"><span style="flex:1">' + esc(g) + '</span><button class="btn sm" data-grp="' + esc(g) + '" data-s="' + s.slug + '">toggle</button></div>' +
             map[g].map(function (sec) {
-              return '<label class="row"><input type="checkbox" data-sec="' + esc(sec.id) + '"><span>' + esc(sec.label) + '</span><span class="n">' + sec.n + '</span></label>';
+              return '<label class="row"><input type="checkbox" data-sec="' + esc(sec.id) + '"><span>' + esc(sec.label) + rdBadge(sec.id) + '</span><span class="n">' + sec.n + '</span></label>';
             }).join('');
         }).join('') + '</div></div>';
   }
@@ -113,11 +147,17 @@
     c.max = n || 1;
     if (n && opts.count > n) { opts.count = n; c.value = n; }
     document.getElementById('go').disabled = !n;
+    rdWarn();
   }
 
   function onSetupClick(e) {
     var t = e.target.closest('button,input'); if (!t) return;
     var d = t.dataset;
+    if (d.rd) {
+      if (d.rd === 'read-only') { Object.keys(sel).forEach(function (id) { if (!(RD.sec[id] && RD.sec[id].st === 'read')) delete sel[id]; }); return sync(); }
+      sel = {}; var want = d.rd === 'unread' ? ['unread', 'reading', 'unstudied', 'knows'] : [d.rd];
+      rdIds(want).forEach(function (id) { sel[id] = 1; }); return sync();
+    }
     if (d.act) {
       if (d.act === 'quick') { selectAll(true); opts.count = 10; return start(); }
       if (d.act === 'weak') { sel = {}; HubStore.weakSections(HubStore.summarize()).slice(0, 6).forEach(function (w) { Object.keys(SECS).forEach(function (id) { if (SECS[id].slug === w.subject && SECS[id].label === w.section) sel[id] = 1; }); }); opts.count = 15; return start(); }

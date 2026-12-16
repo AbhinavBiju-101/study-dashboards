@@ -104,5 +104,6 @@
   init();
   if (window.HubAuth) HubAuth.init().then(function () { return HubAuth.allAttempts(); }).then(function (all) { ALL = all; var n = collect(); if (n.length !== items.length) { $('empty').hidden = true; init_(); } });
 })();
+window.addEventListener('load', function () { try { if (window.HubSocial && HubSocial.questEvent) HubSocial.questEvent('review'); } catch (e) {} });
 </script>
 {% endblock %}

@@ -60,10 +60,12 @@
   }
   /* ---- active reading time: counts only while the tab is visible and focused, you interacted in the last 90 s,
    *      and the page has been scrolled (or navigated by keyboard) in the last 3 minutes. Signed-in users earn 1 XP per active minute. ---- */
-  var act = { last: 0, moved: 0, secs: 0, sent: 0, busy: false, pill: null, fade: 0 };
+  var act = { last: 0, moved: 0, secs: 0, sent: 0, busy: false, pill: null, fade: 0, pct: 0 };
+  function pageKey() { var m = location.pathname.match(/^\/c\/([a-z0-9]+)\/(\d+)/) || location.pathname.match(/^\/([a-z0-9]+)\/(?:week|module)\/(\d+)/); return m ? m[1] + ':' + m[2] : null; }
   function mark(e) {
     var t = Date.now(); act.last = t;
     var k = e && e.type === 'keydown' ? e.key : '';
+    if (e && e.type === 'scroll') { var sp = scrollPct(); if (sp > act.pct) act.pct = sp; }
     if (!e || e.type === 'scroll' || e.type === 'wheel' || e.type === 'touchmove' || (k && /^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| )$/.test(k))) act.moved = t;
   }
   function pill(r) {
@@ -83,7 +85,7 @@
     act.busy = true; var send = Math.min(delta, 120);
     w.HubAuth.getClient().then(function (c) {
       if (!c) { act.sent = act.secs; return; }                         // not signed in: nothing to claim
-      return c.sb.rpc('social_read_ping', { p_secs: send, p_slug: D.slug || null }).then(function (r) { if (!r.error) { act.sent += send; pill(r.data); } });
+      return c.sb.rpc('social_read_ping', { p_secs: send, p_slug: D.slug || null, p_page: pageKey(), p_pct: Math.max(act.pct, scrollPct()) }).then(function (r) { if (!r.error) { act.sent += send; pill(r.data); } });
     }).catch(function () {}).then(function () { act.busy = false; });
   }
   function trackActive() {

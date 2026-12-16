@@ -16,7 +16,7 @@
   var TIER_C = ['#9a9486', '#b0763f', '#8a96a6', '#d0a232', '#2f9fb0', '#4a78d6', '#9a5cc8', '#e8742c'];
   var TIER_SPAN = 5, TIERS = 8;
   var LEAGUES = [{ n: 'Bronze', c: '#b0763f', d: '#7a4b22' }, { n: 'Silver', c: '#9aa5b3', d: '#66717f' }, { n: 'Gold', c: '#d4a62f', d: '#98700f' },
-                 { n: 'Platinum', c: '#35a3b3', d: '#1d6f7c' }, { n: 'Diamond', c: '#4f7fe0', d: '#2a4fa6' }, { n: 'Obsidian', c: '#4a3a6e', d: '#1d1530' }, { n: 'Mythic', c: '#d9467a', d: '#6e1038' }];
+                 { n: 'Platinum', c: '#35a3b3', d: '#1d6f7c' }, { n: 'Diamond', c: '#4f7fe0', d: '#2a4fa6' }, { n: 'Obsidian', c: '#4a3a6e', d: '#1d1530' }, { n: 'Mythic', c: '#9b5cf0', d: '#2a1250' }];
 
   function key(c) { return CLASSES[c] ? c : 'none'; }
   function tierIndex(level) { return Math.min(TIERS - 1, Math.floor((Math.max(1, level) - 1) / TIER_SPAN)); }
@@ -152,7 +152,12 @@
     social: ['#d1618a', '<circle cx="24" cy="25" r="7" fill="#fff"/><circle cx="41" cy="27" r="6" fill="#fff"/><path d="M10 50C10 40 17 36 24 36S38 40 38 50ZM36 50C36 43 40 39 44 39 51 39 54 44 54 50Z" fill="#fff"/>'],
     gold: ['#d4a62f', '<path d="M32 8 37.5 24H54L40.5 34 46 50 32 40 18 50 23.5 34 10 24H26.5Z" fill="#fff"/>'],
     obsidian: ['#2b2145', '<path d="M32 8 47 22 44 46 32 56 20 46 17 22Z" fill="#9b7fe0"/><path d="M32 8V56M17 22 44 46M47 22 20 46" stroke="#2b2145" stroke-opacity=".5" stroke-width="1.6"/>'],
-    mythic: ['#a3195a', '<path d="M32 6 39 20 55 22 43 33 46 50 32 42 18 50 21 33 9 22 25 20Z" fill="#ffd35a" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/><circle cx="32" cy="29" r="6" fill="#ff5c9a"/>'],
+    mythic: ['#2a1250', '<path d="M32 8 42 19 40 42 32 55 24 42 22 19Z" fill="#7d5cff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M32 8 42 19 32 25Z" fill="#ff5fb0"/><path d="M22 19 32 25 28 40 24 42Z" fill="#2fd0e8"/><path d="M42 19 32 25 36 40 40 42Z" fill="#b040e8"/><path d="M14 24Q9 30 12 38 17 34 21 33M50 24Q55 30 52 38 47 34 43 33" fill="#e9dcff" opacity=".85"/>'],
+    mythic_day: ['#2a1250', '<path d="M36 8 20 34h10l-4 22 18-28H34Z" fill="#ffd35a" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>'],
+    mythic_week: ['#2a1250', '<path d="M40 12A20 20 0 1 0 44 44 16 16 0 0 1 40 12Z" fill="#e9dcff"/><circle cx="46" cy="18" r="3" fill="#ff5fb0"/>'],
+    mythic_month: ['#2a1250', '<path d="M32 32C32 22 18 20 18 32S32 42 32 32 46 22 46 32 32 42 32 32Z" fill="none" stroke="#2fd0e8" stroke-width="5" stroke-linejoin="round"/>'],
+    mythic_triple: ['#2a1250', '<path d="M12 46 14 22 24 32 32 14 40 32 50 22 52 46Z" fill="#ffd35a" stroke="#fff" stroke-width="1.4"/><circle cx="14" cy="21" r="3" fill="#ff5fb0"/><circle cx="32" cy="13" r="3" fill="#2fd0e8"/><circle cx="50" cy="21" r="3" fill="#b040e8"/>'],
+    crystal_sovereign: ['#2a1250', '<path d="M32 6 46 22 32 58 18 22Z" fill="#9b5cf0" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M18 22H46M32 6V58" stroke="#fff" stroke-opacity=".5"/><path d="M22 12 26 8 30 12 26 16Z" fill="#ffd35a"/>'],
     secret_engineer: ['#2a6f97', gear(24, 8, 8, '#fff').replace(/"K"/g, '"#2a6f97"')],
     secret_striker: ['#c4571a', '<g transform="translate(32 33) scale(.9) translate(-32 -32)">' + fist('#fff', '#c4571a') + '</g>'],
     chosen: ['#5b47b8', '<path d="M20 50 40 26" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M44 10 46.2 16 52 18 46.2 20 44 26 41.8 20 36 18 41.8 16Z" fill="#fff"/>']
@@ -160,7 +165,7 @@
   function title(k, size) { var g = TG[k] || TG.gold; return svg(size || 40, '<circle cx="32" cy="32" r="29" fill="' + g[0] + '" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>' + g[1], k); }
 
   /* ---------- card background patterns (new ones unlock with each tier) ---------- */
-  var PATTERNS = [['plain', 'Plain', 0], ['dots', 'Dots', 0], ['grid', 'Grid', 0], ['diagonal', 'Stripes', 0], ['waves', 'Waves', 0], ['honeycomb', 'Honeycomb', 1], ['chevrons', 'Chevrons', 2], ['scales', 'Scales', 3], ['stars', 'Stars', 4], ['circuit', 'Circuit', 5], ['rays', 'Rays', 6], ['aurora', 'Aurora', 7], ['topo', 'Contours', 99], ['bubbles', 'Bubbles', 99], ['pixels', 'Pixels', 99], ['lightning', 'Storm', 99], ['galaxy', 'Galaxy', 99], ['blades', 'Crossed blades', 99], ['shields', 'Shields', 99], ['arenaring', 'Arena', 99], ['flames', 'Flames', 99], ['crowns', 'Crowns', 99]];
+  var PATTERNS = [['plain', 'Plain', 0], ['dots', 'Dots', 0], ['grid', 'Grid', 0], ['diagonal', 'Stripes', 0], ['waves', 'Waves', 0], ['honeycomb', 'Honeycomb', 1], ['chevrons', 'Chevrons', 2], ['scales', 'Scales', 3], ['stars', 'Stars', 4], ['circuit', 'Circuit', 5], ['rays', 'Rays', 6], ['aurora', 'Aurora', 7], ['topo', 'Contours', 99], ['bubbles', 'Bubbles', 99], ['pixels', 'Pixels', 99], ['lightning', 'Storm', 99], ['galaxy', 'Galaxy', 99], ['blades', 'Crossed blades', 99], ['shields', 'Shields', 99], ['arenaring', 'Arena', 99], ['flames', 'Flames', 99], ['crowns', 'Crowns', 99], ['crystal', 'Crystal', 99]];
   function hexP(cx, cy, r) { var p = [], k; for (k = 0; k < 6; k++) p.push((cx + r * Math.cos(k * Math.PI / 3)).toFixed(1) + ' ' + (cy + r * Math.sin(k * Math.PI / 3)).toFixed(1)); return 'M' + p.join('L') + 'Z'; }
   function pattern(id, w, h, uid) {
     var u = 'pt' + (uid || ''), L = 'fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="1.6"', LW = function (sw) { return 'fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="' + sw + '"'; }, tile = function (tw, th, inner) { return '<defs><pattern id="' + u + '" width="' + tw + '" height="' + th + '" patternUnits="userSpaceOnUse">' + inner + '</pattern></defs><rect width="' + w + '" height="' + h + '" fill="url(#' + u + ')"/>'; }, k, o;
@@ -186,6 +191,7 @@
       case 'shields': return tile(70, 84, '<path d="M35 8 62 18V42C62 58 48 68 35 74 22 68 8 58 8 42V18Z" ' + LW(2.4) + '/><path d="M35 22V60M20 38H50" ' + LW(1.6) + '/>');
       case 'arenaring': o = ''; for (k = 1; k <= 6; k++) o += '<circle cx="' + w * .5 + '" cy="' + h * 1.1 + '" r="' + (k * Math.max(w, h) * .13) + '" ' + LW(k % 2 ? 2.4 : 1.4) + '/>'; return o;
       case 'flames': return tile(80, 80, '<path d="M40 8C46 22 62 28 62 46 62 58 52 68 40 70 28 68 18 58 18 46 18 38 24 32 28 26 30 32 34 34 36 30 40 24 40 8 40 8Z" fill="#fff" fill-opacity=".09"/><path d="M40 40C43 46 50 48 50 56 50 62 45 66 40 66 35 66 30 62 30 56 30 50 37 46 40 40Z" fill="#fff" fill-opacity=".1"/>');
+      case 'crystal': return tile(70, 80, '<path d="M35 4 50 22 46 58 35 76 24 58 20 22Z" '+L+'/><path d="M20 22H50M35 4V76M24 58 35 22 46 58" '+LW(1.2)+'/><path d="M8 40Q2 46 6 54M62 40Q68 46 64 54" '+LW(2)+'/>');
       case 'crowns': return tile(84, 64, '<path d="M14 46 18 20 32 34 42 14 52 34 66 20 70 46Z" fill="#fff" fill-opacity=".1"/><path d="M14 52H70" ' + LW(2.6) + '/>');
       default: return '';
     }
@@ -204,7 +210,13 @@
     } else if (i === 4) {
       body = '<path d="M17 8H47L60 24 32 60 4 24Z" fill="' + c + '" stroke="' + d + '" stroke-width="3" stroke-linejoin="round"/><path d="M4 24H60M17 8 24 24 32 60 40 24 47 8M24 24 32 8 40 24" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M12 22 22 10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".8"/>';
     } else if (i === 6) {
-      body = '<defs><radialGradient id="myg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#ffd3e6"/><stop offset=".55" stop-color="' + c + '"/><stop offset="1" stop-color="' + d + '"/></radialGradient></defs><path d="M32 1 36 12 47 6 46 18 58 18 52 28 62 34 51 38 55 50 43 48 40 60 32 52 24 60 21 48 9 50 13 38 2 34 12 28 6 18 18 18 17 6 28 12Z" fill="#ffd35a" stroke="#a86b00" stroke-width="1.6" stroke-linejoin="round"/><path d="M32 9 48 22 44 46 32 57 20 46 16 22Z" fill="url(#myg)" stroke="#ffe9a8" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 9V57M16 22 44 46M48 22 20 46" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/><path d="M32 18 38 28 32 46 26 28Z" fill="#fff" fill-opacity=".55"/><circle cx="32" cy="31" r="3" fill="#fff"/>';
+      body = '<defs><linearGradient id="mwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b2fb0"/><stop offset="1" stop-color="#150a30"/></linearGradient><linearGradient id="mwg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b2fb0"/><stop offset="1" stop-color="#150a30"/></linearGradient></defs>' +
+        '<path d="M26 30C18 22 9 18 1 20 5 24 5 28 3 31 8 31 11 33 12 36 12 40 16 42 19 42 19 46 24 48 28 46Z" fill="url(#mwg)" stroke="#9b7fe0" stroke-width="1.4" stroke-linejoin="round"/><path d="M24 36C18 32 11 31 6 32M25 41C20 39 15 39 12 40" stroke="#c4a8ff" stroke-opacity=".6" stroke-width="1" fill="none"/>' +
+        '<path d="M38 30C46 22 55 18 63 20 59 24 59 28 61 31 56 31 53 33 52 36 52 40 48 42 45 42 45 46 40 48 36 46Z" fill="url(#mwg2)" stroke="#9b7fe0" stroke-width="1.4" stroke-linejoin="round"/><path d="M40 36C46 32 53 31 58 32M39 41C44 39 49 39 52 40" stroke="#c4a8ff" stroke-opacity=".6" stroke-width="1" fill="none"/>' +
+        '<path d="M32 3 43 15 41 44 32 60 23 44 21 15Z" fill="#241046" stroke="#e9dcff" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<path d="M32 3 43 15 32 22Z" fill="#ff5fb0"/><path d="M32 3 21 15 32 22Z" fill="#7d5cff"/><path d="M21 15 32 22 28 38 23 44Z" fill="#2fd0e8"/><path d="M43 15 32 22 36 38 41 44Z" fill="#b040e8"/><path d="M32 22 36 38 32 60 28 38Z" fill="#3a1a78"/><path d="M28 38 32 60 23 44Z" fill="#1a8fc0"/><path d="M36 38 41 44 32 60Z" fill="#e04a9a"/>' +
+        '<path d="M32 3V60M21 15 41 44M43 15 23 44" stroke="#fff" stroke-opacity=".28" stroke-width="1"/><path d="M27 12 30 8 31 16Z" fill="#fff" opacity=".85"/>' +
+        '<g fill="#fff"><path d="M8 10 9.2 13 12 14 9.2 15 8 18 6.8 15 4 14 6.8 13Z" opacity=".9"/><path d="M57 8 58 10.4 60.4 11.4 58 12.4 57 15 56 12.4 53.6 11.4 56 10.4Z" opacity=".8"/><circle cx="52" cy="54" r="1.4" opacity=".7"/><circle cx="12" cy="52" r="1.2" opacity=".7"/></g>';
     } else {
       body = '<path d="M32 2 49 18 46 46 32 62 18 46 15 18Z" fill="' + c + '" stroke="#9b7fe0" stroke-width="3" stroke-linejoin="round"/><path d="M32 2V62M15 18 46 46M49 18 18 46M15 18H49" stroke="#9b7fe0" stroke-opacity=".6" stroke-width="1.5"/><path d="M32 14 40 24 32 50 24 24Z" fill="#9b7fe0" fill-opacity=".45"/><path d="M22 14 26 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".7"/>';
     }

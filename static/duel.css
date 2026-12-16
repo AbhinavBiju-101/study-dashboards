@@ -129,3 +129,9 @@ html.dl-lock,html.dl-lock body{overflow:hidden}
 .dl-em{animation:dlem 2.6s ease-out infinite}@keyframes dlem{from{opacity:.9;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
 .dl-bd{animation:dlbd 5s ease-in-out infinite alternate}@keyframes dlbd{to{transform:translateX(60px)}}.dl-bd2{animation-duration:7s}
 @media (prefers-reduced-motion:reduce){.dl-cl,.dl-tw,.dl-ff,.dl-sn,.dl-em,.dl-bd{animation:none}}
+
+.qm-props{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.qm-prop{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:2px solid var(--line,#ddd);border-radius:12px;background:#fff;cursor:pointer;font:inherit}
+.qm-prop:hover{border-color:var(--accent,#2f6b4f)}.qm-prop.on{border-color:var(--accent,#2f6b4f);background:#f0f8f3}
+.qm-prop i{font-style:normal;color:#777;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;margin-right:6px}.qm-prop em{color:#2f6b4f;font-style:normal;font-weight:700}
+@media(max-width:560px){.qm-props{grid-template-columns:1fr}}

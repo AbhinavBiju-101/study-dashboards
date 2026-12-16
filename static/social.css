@@ -115,3 +115,5 @@
 .bt.ready{border-style:solid;border-color:#d4a62f;background:#fff8e4}
 .cs-grid{display:flex;flex-wrap:wrap;gap:6px}.cs{border:1px solid #d9d4c4;background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.82rem;cursor:pointer;color:inherit;display:inline-flex;gap:6px;align-items:center}
 .cs.on{background:var(--brand,#2f6b4f);color:#fff;border-color:transparent}.cs b{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#fff;color:#222;font-size:.7rem}
+
+.lg-mys{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:radial-gradient(#3a1a78,#12081f);color:#c4a8ff;font:800 24px/1 Georgia,serif;box-shadow:0 0 14px rgba(155,92,240,.5)}

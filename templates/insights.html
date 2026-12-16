@@ -97,5 +97,6 @@
       $('ins').hidden = false; render(HubMastery.build(attempts, r[0]), attempts);
     }).catch(function () { $('loading').textContent = 'Could not load your history. Try again in a moment.'; });
 })();
+window.addEventListener('load', function () { try { if (window.HubSocial && HubSocial.questEvent) HubSocial.questEvent('insights'); } catch (e) {} });
 </script>
 {% endblock %}

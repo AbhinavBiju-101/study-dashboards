@@ -49,11 +49,11 @@
       title = 'Tier up!'; sub = 'You reached <b>' + E(T.name) + '</b> (Tier ' + (p.tier + 1) + ', level ' + p.level + ')';
       art = '<div class="cel-art">' + I.tier(p.cls, p.tier, 96) + (w.HubChars ? '<div class="cel-char">' + w.HubChars.svg(p.cls, p.tier, 'win', { size: 150, id: 'celc' + n }) + '</div>' : '') + '</div>';
       if (p.gear.length || p.pats.length) extra = '<h4>Unlocked</h4><div class="cel-grid">' + p.gear.map(function (c) { return gearCard(c, p.cls, p.tier, n); }).join('') +
-        p.pats.map(function (x) { return '<div class="cel-gear"><div class="cel-gp">' + I.patternSwatch('cel' + n + x[0], p.cls, 84) + '</div><b>' + E(x[1]) + '</b><span>Profile card pattern</span></div>'; }).join('') + '</div><p class="cel-tip">Equip gear on the Friends page → Profile → Gear.</p>';
+        p.pats.map(function (x) { return '<div class="cel-gear"><div class="cel-gp">' + I.patternSwatch(x[0], p.cls, 84) + '</div><b>' + E(x[1]) + '</b><span>Profile card pattern</span></div>'; }).join('') + '</div><p class="cel-tip">Equip gear on the Friends page → Profile → Gear.</p>';
     } else if (p.t === 'league') {
       var L = I.LEAGUES[p.tier]; bg = L.c; title = 'Promoted!'; sub = 'You moved up to <b>' + E(L.n) + '</b> in the ' + LG[p.k] + ' league';
       art = '<div class="cel-art">' + I.league(p.tier, 110) + '</div>';
-      if (p.tier === 6) extra = '<p class="cel-tip">Mythic is the highest league there is.</p>';
+      if (p.tier === 6) extra = '<p class="cel-tip">You found the hidden league. Unlocked: the <b>Crystal</b> card pattern, the <b>Mythic crystal</b> chat background and the <b>Mythic</b> chat colour (Friends → Settings).</p>';
     } else {
       var A = S.ACH[p.k]; bg = '#7a4fc0'; title = 'Title unlocked!'; sub = '<b>' + E(A[0]) + '</b><br><span class="muted">' + E(A[1]) + '</span>';
       art = '<div class="cel-art">' + I.title(p.k, 96) + '</div>';

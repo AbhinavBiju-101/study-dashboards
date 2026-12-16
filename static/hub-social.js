@@ -19,7 +19,7 @@
     streak_30: ['Unbreakable', 'Reach a 30-day streak', '🛡️'], flawless: ['Flawless', 'Score 100% on a quiz of 10+ new questions', '💎'], q_100: ['Centurion', 'Earn XP from 100 different questions', '💯'],
     q_1000: ['Thousand Club', 'Earn XP from 1,000 questions', '🏛️'], lv_10: ['Veteran', 'Reach level 10', '🎖️'], lv_20: ['Elder', 'Reach level 20', '🏅'], lv_30: ['Ascended', 'Reach level 30', '👑'],
     polymath: ['Polymath', 'Take quizzes in 5 different subjects', '🧭'], social: ['Social Butterfly', 'Have 3 friends', '🦋'], gold: ['Gold Standard', 'Reach Gold in any league', '🥇'],
-    obsidian: ['Obsidian Ascendant', 'Reach Obsidian in any league', '🌑'], mythic: ['Mythic', 'Reach the Mythic league, the highest of all', '🌟'], chosen: ['Chosen Path', 'Pick a class', '🧙'],
+    obsidian: ['Obsidian Ascendant', 'Reach Obsidian in any league', '🌑'], mythic: ['Mythic', 'A hidden league above Obsidian. Few ever find the way in.', '🔮', 1], mythic_day: ['Mythic Sprinter', 'Hold a place in the hidden league on the daily ladder', '⚡', 1], mythic_week: ['Mythic Contender', 'Hold a place in the hidden league on the weekly ladder', '🌙', 1], mythic_month: ['Mythic Eternal', 'Hold a place in the hidden league on the monthly ladder', '♾️', 1], mythic_triple: ['Triple Crown', 'Be Mythic on the daily, weekly and monthly ladders at once', '👑', 1], crystal_sovereign: ['Crystal Sovereign', 'Reach the hidden league and level 30', '💎', 1], chosen: ['Chosen Path', 'Pick a class', '🧙'],
     secret_engineer: ['Blueprint', 'A hidden quest: discover the secret class', '⚙️', 1], secret_striker: ['Iron Fist', 'A hidden quest: discover the secret class', '🥊', 1] };
   [['streak_100', 'Hundred Flames', 'Reach a 100-day streak', '🔥'], ['perfectionist', 'Perfectionist', 'Score 100% on 10 quizzes of 10+ new questions', '🎯'], ['q_5000', 'Five Thousand', 'Earn XP from 5,000 questions', '🏰'],
    ['omnivore', 'Omnivore', 'Take quizzes in all 10 subjects', '🌍'], ['inner_circle', 'Inner Circle', 'Have 10 friends', '🫂'], ['night_owl', 'Night Owl', 'Earn XP from a quiz between midnight and 5 am', '🦉'],
@@ -49,6 +49,8 @@
     var n = Math.max(1, Math.floor((1 + Math.sqrt(1 + xp / 12.5)) / 2)), lo = 50 * n * (n - 1), hi = 50 * (n + 1) * n, ti = I.tierIndex(n), t = I.tierInfo(cls, ti), nx = ti < I.TIERS - 1 ? I.tierInfo(cls, ti + 1) : null;
     return { level: n, title: t.name, tier: ti, tierInfo: t, nextTier: nx, toNextTier: nx ? nx.xp - xp : 0, lo: lo, hi: hi, into: xp - lo, span: hi - lo, need: hi - xp, pct: Math.round(100 * (xp - lo) / (hi - lo)) };
   }
+  function chatUi() { try { return localStorage.getItem('hub.chatui') === 'class' ? 'class' : 'chat'; } catch (e) { return 'chat'; } }
+  function setChatUi(v) { try { localStorage.setItem('hub.chatui', v); } catch (e) {} var m = cached(); if (w.HubChat && w.HubChat.restyle) w.HubChat.restyle(m); }
   function themeOn() { try { return localStorage.getItem('hub.theme') !== 'off'; } catch (e) { return true; } }
   function setThemeOn(on) { try { if (on) localStorage.removeItem('hub.theme'); else localStorage.setItem('hub.theme', 'off'); } catch (e) {} var m = cached(); applyTheme(m && m.cls ? m.cls : 'none'); }
   function applyTheme(cls) {
@@ -227,7 +229,7 @@
   }
 
   var api = {
-    rpc: rpc, me: me, level: level, avatar: avatar, esc: esc, friendly: friendly, tz: tz, ACH: ACH, ACH_ORDER: ACH_ORDER, applyTheme: applyTheme, themeOn: themeOn, setThemeOn: setThemeOn, cardSVG: cardSVG, STATS: STATS, DEFAULT_STATS: DEFAULT_STATS, cardPNG: cardPNG,
+    rpc: rpc, me: me, level: level, avatar: avatar, esc: esc, friendly: friendly, tz: tz, ACH: ACH, ACH_ORDER: ACH_ORDER, applyTheme: applyTheme, chatUi: chatUi, setChatUi: setChatUi, themeOn: themeOn, setThemeOn: setThemeOn, cardSVG: cardSVG, STATS: STATS, DEFAULT_STATS: DEFAULT_STATS, cardPNG: cardPNG,
     onchange: function (f) { listeners.push(f); }, cached: cached,
     createProfile: function (o) { return rpc('social_create_profile', { p_username: o.username, p_display: o.display, p_avatar: o.avatar || '', p_tz: tz(), p_share: o.share || 'basic' }).then(function (m) { setMe(m); return rpc('social_backfill').then(function (b) { return me(true).then(function (m2) { return { me: m2, awarded: (b && b.awarded) || 0 }; }); }); }); },
     updateProfile: function (o) { return rpc('social_update_profile', { p_username: o.username, p_display: o.display, p_avatar: o.avatar || '', p_discoverable: !!o.discoverable, p_share: o.share }).then(function (m) { setMe(m); return m; }); },
@@ -265,8 +267,8 @@
   /* ---------- daily chest: cosmetics found in chests ---------- */
   var THEMES = { ocean: ['Ocean', '#1f6fb2', 'common'], forest: ['Forest', '#2f7d4f', 'common'], berry: ['Berry', '#a23b72', 'common'], sunset: ['Sunset', 'linear-gradient(135deg,#f2994a,#d6336c)', 'rare'],
     midnight: ['Midnight', '#1d2a55', 'rare'], mono: ['Graphite', '#3a3a3a', 'rare'], aurora: ['Aurora', 'linear-gradient(135deg,#17a589,#6c5ce7)', 'epic'], gold: ['Royal Gold', 'linear-gradient(135deg,#d4a017,#8a6508)', 'legendary'],
-    steel: ['Steel', '#51607a', 'common'], crimson: ['Crimson', '#a8242f', 'rare'], ember: ['Ember', 'linear-gradient(135deg,#f2812b,#b3261e)', 'rare'], venom: ['Venom', 'linear-gradient(135deg,#2fb84a,#6b2fa8)', 'epic'], champion: ['Champion', 'linear-gradient(135deg,#ffd54a,#d4371e)', 'legendary'] };
-  var BGS = { dots: ['Dots', 'common'], paper: ['Notebook', 'common'], grid: ['Graph paper', 'common'], waves: ['Waves', 'rare'], stars: ['Stardust', 'rare'], blueprint: ['Blueprint', 'rare'], night: ['Night sky', 'epic'], shields: ['Shield wall', 'rare'], arena: ['Arena sand', 'rare'], blades: ['Crossed blades', 'epic'], colosseum: ['Colosseum', 'epic'], lava: ['Lava flow', 'legendary'] };
+    steel: ['Steel', '#51607a', 'common'], crimson: ['Crimson', '#a8242f', 'rare'], ember: ['Ember', 'linear-gradient(135deg,#f2812b,#b3261e)', 'rare'], venom: ['Venom', 'linear-gradient(135deg,#2fb84a,#6b2fa8)', 'epic'], champion: ['Champion', 'linear-gradient(135deg,#ffd54a,#d4371e)', 'legendary'], mythic: ['Mythic', 'linear-gradient(135deg,#1a0d33,#6a2fc0 45%,#e04a9a 75%,#2fd0e8)', 'legendary'] };
+  var BGS = { dots: ['Dots', 'common'], paper: ['Notebook', 'common'], grid: ['Graph paper', 'common'], waves: ['Waves', 'rare'], stars: ['Stardust', 'rare'], blueprint: ['Blueprint', 'rare'], night: ['Night sky', 'epic'], shields: ['Shield wall', 'rare'], arena: ['Arena sand', 'rare'], blades: ['Crossed blades', 'epic'], colosseum: ['Colosseum', 'epic'], lava: ['Lava flow', 'legendary'], mythic: ['Mythic crystal', 'legendary'] };
   var RARITY = { common: ['Common', '#6b7a70'], rare: ['Rare', '#3b7dd8'], epic: ['Epic', '#8e4fd0'], legendary: ['Legendary', '#e0a21b'] };
   var PATNAME = {}; (I.PATTERNS || []).forEach(function (p) { PATNAME[p[0]] = p[1]; });
   function chestSVG(sz, st, tier) {
@@ -326,7 +328,7 @@
 
   /* ---------- daily quests + check-in bonus (home page) ---------- */
   var QT = { answer20: 'Answer 20 questions', answer50: 'Answer 50 questions', mixed: 'Finish a mixed quiz', subject: 'Finish a subject quiz', subjects2: 'Quizzes in 2 subjects', weak: 'Weak-topics quiz', acc80: 'Score 80%+', perfect: 'Perfect score', read_weak: 'Open a weak topic', read10: 'Read 10 minutes', read25: 'Read 25 minutes', share: 'Share your invite link', weakfix: 'Fix your weak topics', weak3: 'Practise 3 weak topics', duel: 'Play a duel', duel3: 'Play 3 duels', duelwin: 'Win a duel', duelwin2: 'Win 2 duels', chat: 'Message a friend', all: 'Whole quest board cleared' };
-  var QIC = { answer20: '✏️', answer50: '📚', mixed: '🔀', subject: '📘', subjects2: '🧭', weak: '🎯', acc80: '🏅', perfect: '💯', read_weak: '📖', read10: '⏱️', read25: '⏱️', share: '🔗', weakfix: '🩹', weak3: '🩹', duel: '⚔️', duel3: '⚔️', duelwin: '🏆', duelwin2: '🏆', chat: '💬' };
+  var QIC = { answer20: '✏️', answer50: '📚', mixed: '🔀', subject: '📘', subjects2: '🧭', weak: '🎯', acc80: '🏅', perfect: '💯', read_weak: '📖', read10: '⏱️', read25: '⏱️', share: '🔗', weakfix: '🩹', weak3: '🩹', duel: '⚔️', duel3: '⚔️', duelwin: '🏆', duelwin2: '🏆', chat: '💬', quizzes3: '📝', subjects3: '🌍', uniq15: '🆕', newtopic: '🧪', review: '🔎', insights: '📊', cheer: '🎉', gchat: '👥', duelcrit: '💥' };
   function timeLeft(ms) {
     var m = Math.max(0, Math.round((ms - Date.now()) / 60000)), h = Math.floor(m / 60);
     return h ? h + 'h ' + (m % 60) + 'm' : (m % 60) + 'm';

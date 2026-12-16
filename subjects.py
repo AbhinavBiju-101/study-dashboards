@@ -3,7 +3,8 @@
 To add a new subject:
   1. Drop its Flask project in dashboards/<slug>-dashboard/ (it must expose `app` in app.py).
   2. Add one entry below.  It is then mounted at /<slug>/ and gets a card and search coverage.
-  3. For the mixed quiz, add a loader for its quiz bank in banks.py.
+  3. Nothing else: the mixed quiz and Insights auto-detect the quiz bank layout (banks._auto). Only a brand-new,
+     unusual layout needs a loader in banks.py.
 
 note_pattern: regex (full match) for the dashboard's notes-page links, used to build the search index.
 """

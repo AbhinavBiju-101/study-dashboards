@@ -151,13 +151,39 @@
     return '<div class="hc-r ' + (m.mine ? 'mine' : 'theirs') + (st.shown === m.id ? ' show' : '') + '" data-id="' + m.id + '">' + (m.from && !m.mine ? '<div class="hc-from">' + E(m.from.display_name || m.from.username) + '</div>' : '') + '<div class="hc-m ' + (m.mine ? 'mine' : 'theirs') + '">' + h + '</div>' + (rx ? '<div class="hc-rx">' + rx + '</div>' : '') +
       '<div class="hc-t">' + (m.deleted ? '' : '') + when(m.at) + (m.edited && !m.deleted ? ' · edited' : '') + (m.mine && !m.deleted && m.read && !gid() ? ' · seen' : '') + '</div></div>';
   }
+
+  /* a run of 3+ friend moments in a row (a busy day) collapses into one scrollable frame with cheer-all / nudge-all */
+  function digest(items) {
+    var out = [], run = [];
+    function flush() {
+      if (run.length >= 3) {
+        var todoC = run.filter(function (x) { return !x[2].cheered; }).length, todoN = run.filter(function (x) { return !x[2].nudged; }).length;
+        out.push([run[0][0], '<div class="hc-dg" data-n="' + run.length + '"><div class="hc-dgh"><b>' + run.length + ' friend moments</b><span class="hc-dgb">' +
+          '<button type="button" data-all="cheer"' + (todoC ? '' : ' disabled') + '>' + (todoC ? '🎉 Cheer all' : '🎉 All cheered') + '</button><button type="button" data-all="nudge"' + (todoN ? '' : ' disabled') + '>' + (todoN ? '👊 Nudge all' : '👊 All nudged') + '</button></span></div>' +
+          '<div class="hc-dgl">' + run.map(function (x) { return x[1]; }).join('') + '</div></div>']);
+      } else run.forEach(function (x) { out.push(x); });
+      run = [];
+    }
+    items.forEach(function (x) { if (x[2]) run.push(x); else { flush(); out.push(x); } });
+    flush(); return out;
+  }
+  function cheerAll(kind, btn) {
+    var todo = (st.moments || []).filter(function (m) { return !(kind === 'nudge' ? m.nudged : m.cheered); }), u = st.cur;
+    var n = 0; btn.disabled = true;
+    (function next() {
+      var m = todo.shift(); if (!m || st.cur !== u) { btn.textContent = (n ? (kind === 'nudge' ? '👊 Nudged ' : '🎉 Cheered ') + n : btn.textContent); renderMsgs(true); refreshInbox(); return; }
+      S.cheer(u, m.id, kind).then(function (msg) { st.msgs.push(msg); st.lastId = Math.max(st.lastId, msg.id); m[kind === 'nudge' ? 'nudged' : 'cheered'] = true; n++; btn.textContent = '… ' + n; next(); },
+        function (er) { err(S.friendly(er)); if (/already_sent/.test(String(er && er.message || er))) { m[kind === 'nudge' ? 'nudged' : 'cheered'] = true; next(); } else { btn.disabled = false; renderMsgs(true); } });
+    })();
+  }
   function renderMsgs(scroll) {
     var box = $('.hc-msgs'); if (!box) return;
     if (st.editing) return;
     var near = box.scrollHeight - box.scrollTop - box.clientHeight < 80 || scroll;
     var first = st.msgs.length >= 60 ? new Date(st.msgs[0].at).getTime() : 0, items = st.msgs.map(function (m) { return [new Date(m.at).getTime(), msgHTML(m)]; })
-      .concat((st.moments || []).filter(function (mo) { return new Date(mo.ts).getTime() >= first; }).map(function (mo) { return [new Date(mo.ts).getTime(), moment(mo)]; }));
+      .concat((st.moments || []).filter(function (mo) { return new Date(mo.ts).getTime() >= first; }).map(function (mo) { return [new Date(mo.ts).getTime(), moment(mo), mo]; }));
     items.sort(function (a, b) { return a[0] - b[0]; });
+    items = digest(items);
     box.dataset.hcbg = st.look.b === 'none' ? '' : st.look.b;
     box.innerHTML = items.length ? items.map(function (x) { return x[1]; }).join('') : '<p class="hc-empty">No messages yet. Say hi 👋</p>';
     [].forEach.call(box.querySelectorAll('.hc-img'), function (a) {
@@ -239,6 +265,7 @@
     ['touchend', 'touchcancel'].forEach(function (n) { body.addEventListener(n, function () { clearTimeout(lp); }, { passive: true }); });
     body.addEventListener('click', function (e) {
       if (Date.now() - suppress < 700) { e.preventDefault(); return; }
+      var all = e.target.closest('.hc-dgb button'); if (all && !all.disabled) { cheerAll(all.dataset.all, all); return; }
       var cb = e.target.closest('.hc-mo button');
       if (cb && !cb.disabled) { var mo = cb.closest('.hc-mo'), act = +mo.dataset.act, k = cb.dataset.k; cb.disabled = true;
         S.cheer(st.cur, act, k).then(function (msg) { st.msgs.push(msg); st.lastId = Math.max(st.lastId, msg.id); var x = st.moments.filter(function (y) { return y.id === act; })[0]; if (x) x[k === 'nudge' ? 'nudged' : 'cheered'] = true; renderMsgs(true); refreshInbox(); }, function (er) { cb.disabled = false; err(S.friendly(er)); });
@@ -358,9 +385,18 @@
     if (on) { if (!st.cur) refreshInbox().then(renderAll); else { renderAll(); } }
   }
   function open(u) { mount(); root.hidden = false; toggle(true); if (u) { var go = function () { openThread(u); }; if (st.inbox.length) go(); else refreshInbox().then(go); } }
+  function mixLight(hex) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = function (c) { return Math.round(c + (255 - c) * 0.78); }; return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')'; }
   function look(m) {
     var T = S.THEMES[m && m.chat_theme];
     if (root) root.style.setProperty('--hcmine', T ? T[1] : ''); if (!T && root) root.style.removeProperty('--hcmine');
+    /* the whole chat chrome (button, header, send, outlines) follows the chosen chat colour unless the player prefers the class colour */
+    var useChat = !!T && S.chatUi && S.chatUi() === 'chat';
+    if (root) {
+      if (useChat) {
+        var solid = (T[1].match(/#[0-9a-f]{6}/i) || ['#2f6b4f'])[0];
+        root.style.setProperty('--hcbg', T[1]); root.style.setProperty('--hcb', solid); root.style.setProperty('--hcline2', mixLight(solid));
+      } else { root.style.removeProperty('--hcbg'); root.style.removeProperty('--hcb'); root.style.removeProperty('--hcline2'); }
+    }
     var nb = (m && m.chat_bg && S.BGS[m.chat_bg]) ? m.chat_bg : 'none';
     if (nb !== st.look.b) { st.look.b = nb; if (root && st.cur) renderMsgs(false); }
   }
@@ -370,7 +406,7 @@
     mount(); root.hidden = false; look(m);
     if (!st.timer) { refreshInbox(); st.timer = setInterval(poll, 4000); }
   }
-  w.HubChat = { open: open, md: md };
+  w.HubChat = { open: open, md: md, restyle: function (m) { if (m) look(m); } };
   d.addEventListener('hubsocial', function (e) { sync(e.detail); });
   d.addEventListener('visibilitychange', function () { if (!d.hidden && root && !root.hidden) poll(); });
   var c0 = null; try { c0 = JSON.parse(localStorage.getItem('hub.social.me') || 'null'); } catch (e) {}
