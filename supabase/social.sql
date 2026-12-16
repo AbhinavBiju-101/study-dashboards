@@ -1336,6 +1336,8 @@ begin
 end $$;
 
 -- netcode: both players must load the arena before the 3-2-1 starts; each answer carries the player's own reaction time; heartbeats detect disconnects
+alter table public.duels add column if not exists rematch text;               -- code of the "play again" duel, once someone asked for it
+alter table public.duels add column if not exists rematch_by uuid;
 alter table public.duels add column if not exists armed_at   timestamptz;
 alter table public.duels add column if not exists ready_host boolean not null default false;
 alter table public.duels add column if not exists ready_guest boolean not null default false;
@@ -1586,7 +1588,8 @@ begin
     'hp_host', d.hp_host, 'hp_guest', d.hp_guest, 'hp_max', (d.settings ->> 'hp')::int, 'q', qj, 'time_left', tl,
     'opp_ago', case when d.status <> 'active' then 0 when oseen is null then 0 else round(extract(epoch from (now() - oseen)) * 1000) end,
     'ready', jsonb_build_object('host', d.ready_host, 'guest', d.ready_guest),
-    'winner', case when d.status <> 'done' then null when d.winner is null then 'draw' when d.winner = d.host then 'host' else 'guest' end, 'result', d.result, 'events', ev);
+    'winner', case when d.status <> 'done' then null when d.winner is null then 'draw' when d.winner = d.host then 'host' else 'guest' end, 'result', d.result, 'events', ev,
+    'rematch', case when d.rematch is null then null else jsonb_build_object('code', d.rematch, 'mine', d.rematch_by = me) end);
 end $$;
 
 -- the duel you are in right now (lobby or running), if any
@@ -2000,8 +2003,9 @@ alter table public.duel_queue add column if not exists pair uuid;
 alter table public.duel_queue add column if not exists pair_at timestamptz;
 alter table public.duel_queue add column if not exists vote uuid;            -- whose question format this player picked
 alter table public.duel_queue add column if not exists skip uuid[] not null default '{}';
+alter table public.duel_queue add column if not exists lobby_id uuid;         -- set when the search was started from an open lobby
 
--- Two searching players are PAIRED first (not matched): each sees both proposals and has 5 s to pick one.
+-- Two searching players are PAIRED first (not matched): each sees both proposals and has 10 s to pick one.
 -- Same pick from both -> the duel starts with that player's questions. Otherwise both go back to searching.
 create or replace function public.duel_mm_try(p_me uuid) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
@@ -2013,6 +2017,7 @@ begin
   select * into b from duel_queue o
    where o.user_id <> p_me and o.duel_id is null and o.pair is null and o.beat > now() - interval '15 seconds'
      and not (o.user_id = any (a.skip)) and not (p_me = any (o.skip))
+     and (o.lobby_id is null or exists (select 1 from duels l where l.id = o.lobby_id and l.status = 'lobby' and l.guest is null))
      and abs(o.level - a.level) <= 4 + floor(greatest(extract(epoch from (now() - a.since)), extract(epoch from (now() - o.since))) / 4)
    order by abs(o.level - a.level), o.since limit 1 for update skip locked;
   if not found then return; end if;
@@ -2043,11 +2048,12 @@ begin
         jsonb_build_object('q', left(q ->> 'q', 800), 'o', q -> 'o', 's', left(coalesce(q ->> 's', ''), 40), 'c', left(coalesce(q ->> 'c', ''), 80), 'l', left(coalesce(q ->> 'l', ''), 30)), (q ->> 'a')::int);
     end loop;
     perform duel_arm(d.id);
+    update duels dd set status = 'cancelled' where dd.status = 'lobby' and dd.guest is null and dd.id in (a.lobby_id, b.lobby_id);
     update duel_queue set duel_id = d.id, code = d.code where user_id in (a.user_id, b.user_id);
     return;
   end if;
-  -- both have voted differently, or the 5 s (+1 s grace) ran out
-  if (a.vote is not null and b.vote is not null) or now() > a.pair_at + interval '6 seconds' then
+  -- both have voted differently, or the 10 s (+1 s grace) ran out
+  if (a.vote is not null and b.vote is not null) or now() > a.pair_at + interval '11 seconds' then
     update duel_queue set pair = null, pair_at = null, vote = null, skip = (select array(select distinct x from unnest(skip || case user_id when a.user_id then b.user_id else a.user_id end) x)) where user_id in (a.user_id, b.user_id);
   end if;
 end $$;
@@ -2111,6 +2117,9 @@ begin
     delete from duel_queue where user_id = me;
     return jsonb_build_object('state', 'matched', 'code', r.code);
   end if;
+  if r.lobby_id is not null and r.pair is null and not exists (select 1 from duels l where l.id = r.lobby_id and l.status = 'lobby' and l.guest is null) then
+    delete from duel_queue where user_id = me; return jsonb_build_object('state', 'idle');      -- a friend joined (or the lobby closed): stop searching
+  end if;
   update duel_queue set beat = now() where user_id = me;
   perform duel_mm_try(me);
   select * into r from duel_queue where user_id = me;
@@ -2123,7 +2132,7 @@ begin
       'mine', r.summary, 'theirs', o.summary,
       'my_vote', case when r.vote is null then null when r.vote = me then 'me' else 'them' end,
       'their_vote', case when o.vote is null then null when o.vote = r.pair then 'them' else 'me' end,
-      'left_ms', greatest(0, round(extract(epoch from (r.pair_at + interval '5 seconds' - now())) * 1000)));
+      'left_ms', greatest(0, round(extract(epoch from (r.pair_at + interval '10 seconds' - now())) * 1000)));
   end if;
   select count(*) into waiting from duel_queue where beat > now() - interval '15 seconds';
   return jsonb_build_object('state', 'searching', 'waited', round(extract(epoch from (now() - r.since))), 'searching', waiting);
@@ -2138,10 +2147,77 @@ begin
   delete from duel_queue where user_id = me and duel_id is null;
 end $$;
 
+-- search for a stranger using the questions of the lobby you already created (you can stop and go back to waiting for friends)
+create or replace function public.duel_mm_join_lobby(p_id uuid) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); d duels%rowtype; lv int; qs jsonb; sm jsonb; n int;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into d from duels where id = p_id for update;
+  if not found or d.host <> me or d.status <> 'lobby' or d.guest is not null then raise exception 'duel_not_found'; end if;
+  select coalesce(jsonb_agg(jsonb_build_object('q', body ->> 'q', 'o', body -> 'o', 's', body ->> 's', 'c', body ->> 'c', 'l', body ->> 'l', 'a', answer) order by idx), '[]'::jsonb), count(*)
+    into qs, n from duel_questions where duel_id = d.id;
+  if n < 3 then raise exception 'bad_questions'; end if;
+  sm := jsonb_build_object(
+    'subjects', coalesce((select jsonb_agg(x) from (select distinct body ->> 's' x from duel_questions where duel_id = d.id and coalesce(body ->> 's', '') <> '' limit 8) z), '[]'::jsonb),
+    'topics', coalesce((select jsonb_agg(x) from (select distinct body ->> 'c' x from duel_questions where duel_id = d.id and coalesce(body ->> 'c', '') <> '' limit 6) z), '[]'::jsonb),
+    'levels', coalesce((select jsonb_agg(x) from (select distinct body ->> 'l' x from duel_questions where duel_id = d.id and coalesce(body ->> 'l', '') <> '' limit 8) z), '[]'::jsonb),
+    'count', least(12, n));
+  delete from duel_queue where beat < now() - interval '2 minutes';
+  update duel_queue set pair = null, pair_at = null, vote = null where pair = me;
+  select level_of(xp) into lv from profiles where user_id = me;
+  insert into duel_queue (user_id, since, beat, level, qs, summary, lobby_id) values (me, now(), now(), lv, qs, sm, d.id)
+    on conflict (user_id) do update set since = now(), beat = now(), level = excluded.level, qs = excluded.qs, summary = excluded.summary, lobby_id = excluded.lobby_id,
+      duel_id = null, code = null, pair = null, pair_at = null, vote = null, skip = '{}';
+  perform duel_mm_try(me);
+  return duel_mm_status();
+end $$;
+
+-- "skip opponent": drop the current pairing right away; both of you keep searching, but not for each other
+create or replace function public.duel_mm_skip() returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); a duel_queue%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into a from duel_queue where user_id = me for update;
+  if found and a.pair is not null and a.duel_id is null then
+    update duel_queue set pair = null, pair_at = null, vote = null, skip = (select array(select distinct x from unnest(skip || a.pair) x)) where user_id = me;
+    update duel_queue set pair = null, pair_at = null, vote = null, skip = (select array(select distinct x from unnest(skip || me) x)) where user_id = a.pair and pair = me;
+  end if;
+  return duel_mm_status();
+end $$;
+
+-- "play again": the first to ask creates a fresh lobby with the same settings and questions; the other one joins it
+create or replace function public.duel_rematch(p_id uuid) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); d duels%rowtype; nd duels%rowtype; cd text; opp uuid;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into d from duels where id = p_id for update;
+  if not found or me not in (d.host, coalesce(d.guest, d.host)) or d.status <> 'done' then raise exception 'duel_not_found'; end if;
+  opp := case when me = d.host then d.guest else d.host end;
+  if d.rematch is not null then
+    select * into nd from duels where code = d.rematch for update;
+    if found and nd.status = 'lobby' and nd.host <> me and nd.guest is null then update duels set guest = me where id = nd.id; end if;
+    return jsonb_build_object('code', d.rematch);
+  end if;
+  if exists (select 1 from duels where status in ('lobby', 'active') and me in (host, coalesce(guest, host)) and created_at > now() - interval '3 hours') then raise exception 'already_in_duel'; end if;
+  loop
+    cd := upper(substr(md5(random()::text || clock_timestamp()::text), 1, 8));
+    begin
+      insert into duels (code, host, settings, hp_host, hp_guest) values (cd, me, d.settings, (d.settings ->> 'hp')::int, (d.settings ->> 'hp')::int) returning * into nd; exit;
+    exception when unique_violation then null; end;
+  end loop;
+  insert into duel_questions (duel_id, idx, kind, body, answer)
+    select nd.id, idx, case when idx > 0 and random() < 0.25 then 'heal' else 'attack' end, body, answer from duel_questions where duel_id = d.id order by idx;
+  update duels set rematch = nd.code, rematch_by = me where id = d.id;
+  return jsonb_build_object('code', nd.code);
+end $$;
+
 do $$
 declare f text;
 begin
-  foreach f in array array['duel_mm_join(jsonb, jsonb)', 'duel_mm_vote(text)', 'duel_mm_status()', 'duel_mm_leave()'] loop
+  foreach f in array array['duel_mm_join_lobby(uuid)', 'duel_mm_skip()', 'duel_rematch(uuid)', 'duel_mm_join(jsonb, jsonb)', 'duel_mm_vote(text)', 'duel_mm_status()', 'duel_mm_leave()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;

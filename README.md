@@ -236,3 +236,10 @@ Re-run `supabase/social.sql` (adds `page_reads`, `social_page_reads`, new `socia
 
 ## Character animation
 `HubChars.svg` now groups each character into animated layers (`.ca-up` body, `.ca-hd` head, `.ca-fa` weapon arm, `.ca-back` cape/wings, `.ca-face` eyes, `.ca-aura`, `.ca-spark`) driven by CSS keyframes (injected once by hub-chars.js). Idle runs several out-of-phase loops (breathing, head look-around, weapon sway, weight shift, blinking) so it never repeats visibly, each fighter with its own offset. Attack has wind-up / strike / impact / recover frames with class-specific arms (swing, shoot, cast, punch); hit recoils and squeezes the eyes shut; win hops twice with the weapon pumped; lose slumps and wobbles. Sizes under 140 px stay still (pass `anim: true/false` to override); `prefers-reduced-motion` turns it all off.
+
+## Polish wave 4
+
+- **Animated cosmetics** (`static/hub-cosfx.js`, loaded after `hub-cos.js`): wings flap, capes/banners sway, familiars hover, flames flicker, aura particles rise/fall/twinkle, lightning flashes, glints on blades; effect intensity rises during attacks; epic/legendary items get rarity sparkles. Only on animated characters (size ≥140 or `anim:true`); respects reduced motion. Add an entry to `MOTION` / `FX` to animate a new cosmetic.
+- **Quick match lives in the duel lobby**: create a lobby, press *Find a stranger* (uses the lobby's questions; the invite link keeps working; a friend joining or *Stop searching* ends the search). Pairing shows both formats with a **10 s** vote; **Skip opponent** (`duel_mm_skip`) drops the pairing at once. RPCs: `duel_mm_join_lobby(uuid)`, `duel_mm_skip()`.
+- **Play again**: result screen button → `duel_rematch(uuid)` creates a fresh lobby with the same settings/questions; the other player sees "wants to play again" and joins.
+- **Mythic stays hidden**: the Obsidian row shows `▲ ???` as its promotion cut, there is no Mythic row, and the Crystal pattern / Mythic chat colour / background are not listed until the `mythic` title is earned.

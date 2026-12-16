@@ -196,8 +196,8 @@
     var C = I.CLASSES[cls], P = POSE[pose], t = tier, skin = o.skin || SKIN, sx = 100 + P.lean * .6, hx = 100 + P.lean, hy = 76 + (pose === 'lose' ? 26 : 0) + (pose === 'hit' ? -2 : 0);
     var ctx = { t: t, m: C.c, d: C.d, sx: sx, hx: hx, hy: hy, eyes: P.eyes, bx: P.B[0], by: P.B[1] }, K = KITS[cls](ctx), DT = DET[cls](ctx), id = 'hc' + (o.id || cls + t + pose), out = '';
     var gnd = 238, shY = pose === 'lose' ? 232 : 238;
-    var CL = (o.cos && w.HubCos) ? w.HubCos.layers(cls, o.cos, { hx: hx, hy: hy, sx: sx, gx: 100 + P.lean * .5, fx: P.F[0], fy: P.F[1], wa: K.wAng[pose], atk: pose === 'attack' }) : { aura: '', back: '', chest: '', head: '', weapon: '' };
     var anim = (o.anim === undefined ? (o.size || 200) >= 140 : !!o.anim), seed = Math.abs(((id + '').split('').reduce(function (h, c2) { return h * 31 + c2.charCodeAt(0) | 0; }, 7))) % 100;
+    var CL = (o.cos && w.HubCos) ? w.HubCos.layers(cls, o.cos, { hx: hx, hy: hy, sx: sx, gx: 100 + P.lean * .5, fx: P.F[0], fy: P.F[1], wa: K.wAng[pose], atk: pose === 'attack', anim: anim }) : { aura: '', back: '', chest: '', head: '', weapon: '' };
     // aura
     if (t >= 5) out += '<defs><radialGradient id="' + id + 'a"><stop offset="0" stop-color="' + C.c + '" stop-opacity=".5"/><stop offset="1" stop-color="' + C.c + '" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="140" r="' + (t >= 7 ? 112 : 96) + '" fill="url(#' + id + 'a)"/>';
     out += '<ellipse cx="' + (100 + P.lean * .5) + '" cy="' + shY + '" rx="46" ry="8" fill="#000" opacity=".22"/>';

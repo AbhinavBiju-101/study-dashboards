@@ -117,7 +117,7 @@
     function sel(key, vals, lab) { return '<label class="dl-fld">' + lab + '<select data-set="' + key + '"' + (host ? '' : ' disabled') + '>' + vals.map(function (v) { return '<option value="' + v[0] + '"' + (+s[key] === v[0] ? ' selected' : '') + '>' + v[1] + '</option>'; }).join('') + '</select></label>'; }
     root.innerHTML = '<div class="page-head"><p class="eyebrow">Duel lobby</p><h1>' + (host ? 'Invite your opponent.' : 'Waiting for the host.') + '</h1><p class="lede">' + st.total + ' questions. Answer first and correctly to strike (or heal). Lowest HP loses.</p></div>' +
       '<div class="dl-row">' + pcard(st.host, 'host') + '<div class="dl-vs">VS</div>' + pcard(st.guest, 'guest') + '</div>' +
-      '<div class="card dl-box"><h3>Invite link</h3><div class="dl-link"><input readonly id="dlink" value="' + E(link) + '"><button class="btn" id="dcopy">Copy</button><button class="btn" id="dshare">Share</button></div><div class="muted small">Code <b>' + E(st.code) + '</b>. Your friend needs to be signed in. You can also send it to a friend in chat below.</div><div id="dfr" class="dl-fr"></div></div>' +
+      '<div class="card dl-box"><h3>Invite link</h3><div class="dl-link"><input readonly id="dlink" value="' + E(link) + '"><button class="btn" id="dcopy">Copy</button><button class="btn" id="dshare">Share</button></div><div class="muted small">Code <b>' + E(st.code) + '</b>. Your friend needs to be signed in. You can also send it to a friend in chat below.</div><div id="dfr" class="dl-fr"></div></div>' + (host && !st.guest ? '<div class="card dl-box" id="dqm"></div>' : '') +
       '<div class="card dl-box"><h3>Arena' + (host ? '' : ' <span class="muted small">(set by the host)</span>') + '</h3><div class="dl-lands">' + land + '</div><div class="dl-sets">' +
       sel('q_time', [[10, '10 s'], [15, '15 s'], [20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s']], 'Time per question') +
       sel('total_time', [[120, '2 min'], [180, '3 min'], [300, '5 min'], [600, '10 min'], [900, '15 min']], 'Total timer') +
@@ -132,8 +132,54 @@
       [].forEach.call(root.querySelectorAll('[data-land]'), function (b) { b.onclick = function () { save({ landscape: b.dataset.land }); }; });
       [].forEach.call(root.querySelectorAll('[data-set]'), function (x) { x.onchange = function () { var o = {}; o[x.dataset.set] = +x.value; save(o); }; });
     }
-    if (host && !st.guest) friendsBox();
+    if (host && !st.guest) { friendsBox(); qmPaint(true); if (!qmChecked) { qmChecked = true; S.rpc('duel_mm_status').then(function (r) { if (r && r.state !== 'idle') qmApply(r); }, function () {}); } }
   }
+
+  /* ---------- quick match from the lobby: look for a stranger with this lobby's questions, or go back to waiting for friends ---------- */
+  var qmOn = false, qmLast = null, qmT = null, qmTk = null, qmLeft = 0, qmAt = 0, qmSig = '', qmChecked = false;
+  function propHtml(t, sm, who, key, picked) {
+    sm = sm || {};
+    return '<button type="button" class="qm-prop' + (picked ? ' on' : '') + '" data-vote="' + key + '"><b>' + E(t) + '</b><span class="muted small">' + E(who) + '</span>' +
+      '<span><i>Subjects</i> ' + E((sm.subjects || []).join(', ') || 'mixed') + '</span><span><i>Topics</i> ' + E((sm.topics || []).join(', ') || 'various') + (((sm.topics || []).length >= 6) ? ' …' : '') + '</span>' +
+      '<span><i>Levels</i> ' + E((sm.levels || []).join(', ') || 'all') + '</span><span><i>Questions</i> ' + (sm.count || 12) + '</span>' + (picked ? '<em>Your pick ✓</em>' : '') + '</button>';
+  }
+  function qmPaint(force) {
+    var el = document.getElementById('dqm'); if (!el) return; var r = qmOn ? qmLast : null;
+    var sig = r ? JSON.stringify([r.state, r.my_vote, r.their_vote, r.opp && r.opp.username]) : 'idle';
+    if (!force && sig === qmSig && el.firstChild) return; qmSig = sig;
+    if (!r || r.state === 'idle') {
+      el.innerHTML = '<h3>⚡ Quick match</h3><div class="muted small">Do not want to wait? Look for a stranger who is also searching, using this lobby’s questions. If you both agree on a format the duel starts. You can stop any time and go back to waiting for your friends.</div><div style="margin-top:10px"><button class="btn primary" id="qmgo">Find a stranger</button></div>';
+      document.getElementById('qmgo').onclick = qmStart;
+    } else if (r.state === 'proposal') {
+      var o = r.opp || {}, nm = o.display_name || o.username;
+      qmLeft = r.left_ms || 0; qmAt = Date.now();
+      el.innerHTML = '<h3>🤝 Opponent found: ' + E(nm) + ' <span class="muted small">level ' + (o.level || 1) + '</span></h3><div class="muted small">Pick whose duel format to use. If you both pick the same one, the fight starts; otherwise we keep searching. <b id="qmt"></b></div>' +
+        '<div class="qm-props">' + propHtml('Your format', r.mine, 'what you proposed', 'me', r.my_vote === 'me') + propHtml(nm + '’s format', r.theirs, 'what they proposed', 'them', r.my_vote === 'them') + '</div>' +
+        '<div class="muted small">' + (r.their_vote ? 'They picked ' + (r.their_vote === 'me' ? 'your' : 'their own') + ' format.' : 'They have not picked yet.') + '</div><div style="margin-top:8px"><button class="btn" id="qmskip">Skip opponent</button> <button class="btn" id="qmstop">Stop searching</button></div>';
+      [].forEach.call(el.querySelectorAll('[data-vote]'), function (b) { b.onclick = function () { S.rpc('duel_mm_vote', { p_for: b.dataset.vote }).then(qmApply, fail); }; });
+      document.getElementById('qmskip').onclick = function () { S.rpc('duel_mm_skip').then(qmApply, fail); };
+      document.getElementById('qmstop').onclick = qmStop;
+    } else {
+      el.innerHTML = '<h3>🔍 Looking for an opponent…</h3><div class="muted small" id="qmw"></div><div style="margin-top:10px"><button class="btn" id="qmstop">Stop searching, wait for friends</button></div>';
+      document.getElementById('qmstop').onclick = qmStop;
+    }
+    qmText();
+  }
+  function qmText() {
+    var r = qmLast, t = document.getElementById('qmt'), w2 = document.getElementById('qmw');
+    if (t && r) t.textContent = Math.ceil(Math.max(0, qmLeft - (Date.now() - qmAt)) / 1000) + ' s';
+    if (w2 && r) w2.textContent = 'Waiting ' + (r.waited || 0) + ' s · ' + (r.searching || 1) + ' searching now. Your invite link still works: if a friend joins, the search stops.';
+  }
+  function qmApply(r) {
+    clearTimeout(qmT); clearInterval(qmTk);
+    if (r && r.state === 'matched') { qmOn = false; root.innerHTML = '<div class="card"><h2>Opponent found! ⚔️</h2></div>'; location.href = '/duel/' + r.code; return; }
+    if (!r || r.state === 'idle') { qmOn = false; qmLast = null; qmPaint(); return; }
+    qmOn = true; qmLast = r; qmPaint();
+    qmTk = setInterval(qmText, 250);
+    qmT = setTimeout(function () { S.rpc('duel_mm_status').then(qmApply, function () { qmT = setTimeout(function () { S.rpc('duel_mm_status').then(qmApply, function () {}); }, 3000); }); }, r.state === 'proposal' ? 700 : 2000);
+  }
+  function qmStart() { var b = document.getElementById('qmgo'); if (b) b.disabled = true; S.rpc('duel_mm_join_lobby', { p_id: id }).then(qmApply, function (e) { if (b) b.disabled = false; fail(e); }); }
+  function qmStop() { clearTimeout(qmT); clearInterval(qmTk); qmOn = false; qmLast = null; S.rpc('duel_mm_leave').then(function () { qmPaint(true); }, function () { qmPaint(true); }); }
   function save(o) {
     var s = Object.assign({}, st.settings, o); st.settings = s;
     [].forEach.call(root.querySelectorAll('[data-land]'), function (b) { b.classList.toggle('on', b.dataset.land === s.landscape); });
@@ -293,10 +339,23 @@
     setPose('host', w2 === 'host' ? 'win' : draw ? 'idle' : 'lose'); setPose('guest', w2 === 'guest' ? 'win' : draw ? 'idle' : 'lose'); hpBars(st.hp_host, st.hp_guest);
     var st2 = document.getElementById('dstage'); if (st2 && !document.getElementById('dres')) {
       var d = document.createElement('div'); d.id = 'dres'; d.className = 'dl-res ' + (draw ? 'draw' : win ? 'win' : 'lose');
-      d.innerHTML = '<h2>' + (draw ? 'Draw' : win ? 'Victory!' : 'Defeat') + '</h2><p>' + E(why) + '</p><p class="small">' + (st.result === 'forfeit' ? 'No XP for forfeited duels.' : draw ? '+25 XP' : win ? '+40 XP' : '+15 XP') + ' (up to 5 duels a day)</p><div><a class="btn primary" href="/duel">New duel</a> <a class="btn" href="/social">Back to friends</a></div>';
-      st2.appendChild(d);
+      d.innerHTML = '<h2>' + (draw ? 'Draw' : win ? 'Victory!' : 'Defeat') + '</h2><p>' + E(why) + '</p><p class="small">' + (st.result === 'forfeit' ? 'No XP for forfeited duels.' : draw ? '+25 XP' : win ? '+40 XP' : '+15 XP') + ' (up to 5 duels a day)</p><div><button class="btn primary" id="dagain">Play again</button> <a class="btn" href="/duel">New duel</a> <a class="btn" href="/social">Back to friends</a></div><p class="small" id="dagm"></p>';
+      st2.appendChild(d); again();
     }
     msg(''); var dq = document.getElementById('dq'); if (dq) dq.hidden = true; var ff = document.getElementById('dff'); if (ff) ff.hidden = true; var fb = document.getElementById('dfs'); if (fb && curMode === 'classic') fb.hidden = true;
+  }
+
+  function again() {
+    var b = document.getElementById('dagain'); if (!b) return;
+    b.onclick = function () { b.disabled = true; S.rpc('duel_rematch', { p_id: id }).then(function (r) { location.href = '/duel/' + r.code; }, function (e) { b.disabled = false; var m = document.getElementById('dagm'); if (m) m.textContent = S.friendly(e); }); };
+    clearInterval(again.t); again.t = setInterval(function () {
+      S.rpc('duel_state', { p_id: id, p_after: 9e15 }).then(function (s) {
+        var m = document.getElementById('dagm'), bb = document.getElementById('dagain'); if (!m || !bb) return;
+        var op = st[st.side === 'host' ? 'guest' : 'host'] || {}, nm = op.display_name || op.username || 'Your opponent';
+        if (s.rematch && !s.rematch.mine) { bb.textContent = 'Accept rematch ⚔️'; m.textContent = nm + ' wants to play again.'; }
+        else if (s.rematch) { bb.textContent = 'Open rematch lobby'; m.textContent = 'Waiting for ' + nm + ' to join the rematch…'; }
+      }, function () {});
+    }, 2500);
   }
 
   /* ---------- loop ---------- */
@@ -307,7 +366,8 @@
     return S.rpc('duel_state', { p_id: id, p_after: lastEv }).then(function (s) {
       lastOk = Date.now(); rtt = Math.round(rtt * .7 + (performance.now() - t0) * .3);
       var prev = st; st = s; var evs = s.events || []; if (evs.length) lastEv = evs[evs.length - 1].id;
-      if (s.status === 'lobby') { var sig = JSON.stringify([s.settings, s.guest && s.guest.username, s.total]); if (lastStatus !== 'lobby' || sig !== (poll.sig || '')) { poll.sig = sig; lobby(); } lastStatus = 'lobby'; return; }
+      if (s.status === 'lobby') { if (qmOn && s.guest) qmStop(); var sig = JSON.stringify([s.settings, s.guest && s.guest.username, s.total]); if (lastStatus !== 'lobby' || sig !== (poll.sig || '')) { poll.sig = sig; lobby(); } lastStatus = 'lobby'; return; }
+      if (s.status === 'cancelled' && qmOn) { S.rpc('duel_mm_status').then(function (r) { if (r && r.state === 'matched') qmApply(r); else { qmOn = false; st.status = 'cancelled'; poll(); } }, function () { qmOn = false; }); stop(); return; }
       if (s.status === 'cancelled') { overlay(null); document.documentElement.classList.remove('dl-lock'); root.innerHTML = '<div class="card"><h2>Duel cancelled</h2><p class="muted">The host closed this lobby.</p><a class="btn primary" href="/duel">Start a new duel</a></div>'; stop(); return; }
       if (lastStatus !== 'active' && lastStatus !== 'done') { stageBuilt = false; }
       if (!stageBuilt) { build(); lastEv = 0; evs = s.events; }
