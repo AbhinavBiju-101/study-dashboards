@@ -6,6 +6,12 @@
 
   H.subjects = S;
   H.esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  /* render a list with a "Semester N" divider wherever the semester changes (only when more than one semester exists) */
+  H.withSem = function (items, semOf, render) {
+    var seen = {}, n = 0; items.forEach(function (x) { var k = semOf(x) || 1; if (!seen[k]) { seen[k] = 1; n++; } });
+    var cur = 0; return items.map(function (x) { var k = semOf(x) || 1, h = ''; if (n > 1 && k !== cur) { cur = k; h = '<div class="sem-sep sem-in"><span>Semester ' + k + '</span></div>'; } return h + render(x); }).join('');
+  };
+  H.semOfSlug = function (slug) { return S[slug] && S[slug].sem || 1; };
   H.pct = function (c, n) { return n ? Math.round(100 * c / n) : 0; };
   H.cls = function (p) { return p >= 75 ? '' : p >= 50 ? 'warn' : 'bad'; };
   H.name = function (slug) { return slug === 'mixed' ? 'Mixed quiz' : (S[slug] ? S[slug].title : slug); };

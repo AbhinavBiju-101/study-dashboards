@@ -110,6 +110,10 @@ alter table public.profiles add column if not exists boost_mult  int not null de
 alter table public.profiles add column if not exists boost_from  timestamptz;
 alter table public.profiles add column if not exists boost_until timestamptz;
 alter table public.profiles add column if not exists cos        text[] not null default '{}';   -- equipped class cosmetics (max 5, one per slot)
+alter table public.profiles add column if not exists cos_by_cls jsonb not null default '{}';    -- what you wore in each class, restored when you switch back
+alter table public.profiles add column if not exists loadouts   jsonb not null default '{}';    -- {class: [ {name, ids} | null  x5 ]}
+alter table public.profiles add column if not exists duel_extra int  not null default 0;        -- extra XP-earning duels from arena tickets
+alter table public.profiles add column if not exists duel_extra_day date;                        -- ...valid for this local day only
 create table if not exists public.chest_log (
   user_id uuid not null references auth.users(id) on delete cascade,
   day     date not null,
@@ -460,7 +464,7 @@ begin
       'opened', false, 'step', 50,
       'reward', (select jsonb_build_object('kind', kind, 'key', key, 'rarity', rarity, 'xp', xp) from chest_log where user_id = me and day = local_today(tz) and chest_log.tier like 'daily%' order by at desc limit 1),
       'total', (select count(*) from chest_log where user_id = me)),
-    'inv', pr.inv, 'boost', case when pr.boost_until > now() then jsonb_build_object('mult', pr.boost_mult, 'until', (extract(epoch from pr.boost_until) * 1000)::bigint) end,
+    'inv', pr.inv, 'loadouts', pr.loadouts, 'duels_cap', duel_cap(me, local_today(tz)), 'duels_used', (select count(*) from xp_events x where x.user_id = me and x.kind = 'duel' and x.day = local_today(tz)), 'boost', case when pr.boost_until > now() then jsonb_build_object('mult', pr.boost_mult, 'until', (extract(epoch from pr.boost_until) * 1000)::bigint) end,
     'silver', jsonb_build_object('goal', (sn + 1) * (450 + 25 * sn), 'n', least(sn + 1, 3), 'done', sn, 'max', 3, 'xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and day = local_today(tz) and kind <> 'chest'),
       'opened', sn >= 3,
       'reward', (select jsonb_build_object('kind', kind, 'key', key, 'rarity', rarity, 'xp', xp) from chest_log where user_id = me and day = local_today(tz) and chest_log.tier like 'silver%' order by at desc limit 1)),
@@ -657,7 +661,12 @@ begin
   if p_class is not null and p_class not in ('warrior', 'archer', 'wizard', 'engineer', 'striker') then raise exception 'bad_class'; end if;
   if p_class is not null and level_of(pr.xp) < 2 then raise exception 'class_locked'; end if;
   if p_class in ('engineer', 'striker') and not (p_class = any (pr.hidden_unlocked)) then raise exception 'class_secret'; end if;
-  update profiles set cls = p_class where user_id = me;
+  if pr.cls is not null and pr.cls is distinct from p_class then      -- remember what you wore, bring back what you wore in the new class
+    update profiles set cos_by_cls = jsonb_set(cos_by_cls, array[pr.cls], to_jsonb(pr.cos), true) where user_id = me;
+  end if;
+  update profiles set cls = p_class,
+         cos = case when p_class is null then '{}' else coalesce((select array_agg(x) from jsonb_array_elements_text(cos_by_cls -> p_class) x where x = any (cos_have(me))), '{}') end
+   where user_id = me;
   if p_class is not null and pr.cls is null and pr.share_activity <> 'off' then
     insert into activity (user_id, kind, data) values (me, 'class', jsonb_build_object('cls', p_class));
   end if;
@@ -895,6 +904,11 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('warrior_critsparks','warrior','aura','rare','title:duel_crit_10'),
     ('warrior_longsword','warrior','weapon','common','tier:3'),
     ('warrior_battleaxe','warrior','weapon','epic','title:duel_regular'),
+    ('warrior_frosthelm','warrior','head','rare','tier:5'),
+    ('warrior_frostmantle','warrior','back','epic','chest'),
+    ('warrior_rimeplate','warrior','chest','rare','title:streak_7'),
+    ('warrior_blizzard','warrior','aura','epic','tier:6'),
+    ('warrior_glacier','warrior','weapon','legendary','chest'),
     ('archer_feather','archer','head','common','tier:1'),
     ('archer_leafcrown','archer','head','rare','title:early_bird'),
     ('archer_falcon','archer','head','epic','chest'),
@@ -918,6 +932,11 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('archer_arrowfield','archer','aura','rare','title:streak_3'),
     ('archer_shortbow','archer','weapon','common','tier:3'),
     ('archer_thornbow','archer','weapon','epic','title:q_100'),
+    ('archer_duskhood','archer','head','rare','tier:5'),
+    ('archer_ravencloak','archer','back','epic','chest'),
+    ('archer_moonsash','archer','chest','rare','title:q_1000'),
+    ('archer_fireflies','archer','aura','epic','tier:6'),
+    ('archer_moonbow','archer','weapon','legendary','chest'),
     ('wizard_crescent','wizard','head','common','tier:1'),
     ('wizard_starhalo','wizard','head','rare','title:night_owl'),
     ('wizard_owl','wizard','head','epic','chest'),
@@ -941,6 +960,11 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('wizard_manamist','wizard','aura','rare','title:streak_3'),
     ('wizard_apprentice','wizard','weapon','common','tier:3'),
     ('wizard_dragonstaff','wizard','weapon','epic','title:chest_30'),
+    ('wizard_voidcrown','wizard','head','rare','tier:5'),
+    ('wizard_voidrift','wizard','back','epic','chest'),
+    ('wizard_voidheart','wizard','chest','rare','title:lv_20'),
+    ('wizard_horizon','wizard','aura','epic','tier:6'),
+    ('wizard_singularity','wizard','weapon','legendary','chest'),
     ('engineer_goggles','engineer','head','common','tier:1'),
     ('engineer_propeller','engineer','head','rare','title:marathon'),
     ('engineer_antenna','engineer','head','epic','chest'),
@@ -964,6 +988,11 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('engineer_steam','engineer','aura','rare','title:streak_3'),
     ('engineer_steelwrench','engineer','weapon','common','tier:3'),
     ('engineer_lasertorch','engineer','weapon','epic','title:q_100'),
+    ('engineer_tophat','engineer','head','rare','tier:5'),
+    ('engineer_steampack','engineer','back','epic','chest'),
+    ('engineer_gaugevest','engineer','chest','rare','title:hours_10'),
+    ('engineer_steamvents','engineer','aura','epic','tier:6'),
+    ('engineer_teslawrench','engineer','weapon','legendary','chest'),
     ('striker_headband','striker','head','common','tier:1'),
     ('striker_mohawk','striker','head','rare','title:duel_streak_3'),
     ('striker_flamecrest','striker','head','epic','chest'),
@@ -986,12 +1015,17 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('striker_chirings','striker','aura','epic','chest'),
     ('striker_mats','striker','aura','rare','title:streak_3'),
     ('striker_blueglove','striker','weapon','common','tier:3'),
-    ('striker_flamefists','striker','weapon','epic','title:duel_phoenix')) v (id, cls, slot, rarity, req) $$;
+    ('striker_flamefists','striker','weapon','epic','title:duel_phoenix'),
+    ('striker_neonvisor','striker','head','rare','tier:5'),
+    ('striker_neonstream','striker','back','epic','chest'),
+    ('striker_arcreactor','striker','chest','rare','title:duel_win_50'),
+    ('striker_neongrid','striker','aura','epic','tier:6'),
+    ('striker_plasmafists','striker','weapon','legendary','chest')) v (id, cls, slot, rarity, req) $$;
 -- COSMETICS-END
 
 -- consumables (only the daily chest gives them)
 create or replace function public.item_catalog() returns table (key text, rarity text) language sql immutable as $$
-  select * from (values ('freeze','common'), ('xp2_30','common'), ('freeze2','rare'), ('xp2_90','rare'), ('lucky','rare'), ('xp3_60','epic'), ('xp3_180','legendary')) v (key, rarity) $$;
+  select * from (values ('freeze','common'), ('xp2_30','common'), ('freeze2','rare'), ('xp2_90','rare'), ('lucky','rare'), ('xp3_60','epic'), ('xp3_180','legendary'), ('arena','rare')) v (key, rarity) $$;
 
 create or replace function public.chest_items() returns table (item text, rarity text) language sql immutable as $$
   select * from (values
@@ -1076,6 +1110,12 @@ declare me uuid := auth.uid(); pr profiles%rowtype; mult int; mins int; active b
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into pr from profiles where user_id = me for update; if not found then raise exception 'no_profile'; end if;
+  if p_item = 'arena' then      -- arena ticket: ten more duels today can earn XP
+    if coalesce((pr.inv ->> 'arena')::int, 0) < 1 then raise exception 'no_item'; end if;
+    update profiles set inv = jsonb_set(inv, '{arena}', to_jsonb((inv ->> 'arena')::int - 1)),
+           duel_extra = case when duel_extra_day = local_today(tz_min) then duel_extra else 0 end + 10, duel_extra_day = local_today(tz_min) where user_id = me;
+    return jsonb_build_object('arena', 10);
+  end if;
   select m, t into mult, mins from (values ('xp2_30', 2, 30), ('xp2_90', 2, 90), ('xp3_60', 3, 60), ('xp3_180', 3, 180)) v (k, m, t) where k = p_item;
   if mult is null then raise exception 'bad_item'; end if;
   if coalesce((pr.inv ->> p_item)::int, 0) < 1 then raise exception 'no_item'; end if;
@@ -1140,7 +1180,35 @@ begin
     if sl = any (slots) then raise exception 'bad_cosmetics'; end if;
     slots := array_append(slots, sl);
   end loop;
-  update profiles set cos = ids where user_id = me;
+  update profiles set cos = ids, cos_by_cls = jsonb_set(cos_by_cls, array[pr.cls], to_jsonb(ids), true) where user_id = me;
+end $$;
+
+-- loadouts: five named outfits per class
+create or replace function public.social_save_loadout(p_slot int, p_name text, p_ids text[]) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); pr profiles%rowtype; ids text[] := coalesce(p_ids, '{}'); have text[]; x text; slots text[] := '{}'; sl text; arr jsonb; nm text := left(btrim(coalesce(p_name, '')), 24); i int;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into pr from profiles where user_id = me for update; if not found or pr.cls is null then raise exception 'no_profile'; end if;
+  if p_slot is null or p_slot < 0 or p_slot > 4 then raise exception 'bad_slot'; end if;
+  arr := coalesce(pr.loadouts -> pr.cls, '[]'::jsonb);
+  while jsonb_array_length(arr) < 5 loop arr := arr || 'null'::jsonb; end loop;
+  if p_ids is null then
+    arr := jsonb_set(arr, array[p_slot::text], 'null'::jsonb);
+  else
+    if cardinality(ids) > 5 or (select count(distinct v) from unnest(ids) v) <> cardinality(ids) then raise exception 'bad_cosmetics'; end if;
+    have := cos_have(me);
+    foreach x in array ids loop
+      select slot into sl from cos_catalog() where id = x and cls = pr.cls;
+      if sl is null or sl = any (slots) then raise exception 'bad_cosmetics'; end if;
+      if not (x = any (have)) then raise exception 'item_locked'; end if;
+      slots := array_append(slots, sl);
+    end loop;
+    if nm = '' then nm := 'Loadout ' || (p_slot + 1); end if;
+    arr := jsonb_set(arr, array[p_slot::text], jsonb_build_object('name', nm, 'ids', to_jsonb(ids)));
+  end if;
+  update profiles set loadouts = jsonb_set(loadouts, array[pr.cls], arr, true) where user_id = me;
+  return arr;
 end $$;
 
 -- ---------------------------------------------------------------------------------------------------------------
@@ -1303,7 +1371,7 @@ begin
   for i in 0 .. n - 1 loop
     q := p_questions -> i; kd := case when i > 0 and random() < 0.25 then 'heal' else 'attack' end;
     insert into duel_questions (duel_id, idx, kind, body, answer) values (d.id, i, kd,
-      jsonb_build_object('q', left(q ->> 'q', 800), 'o', q -> 'o', 's', left(coalesce(q ->> 's', ''), 40), 'c', left(coalesce(q ->> 'c', ''), 80), 'l', left(coalesce(q ->> 'l', ''), 30)), (q ->> 'a')::int);
+      jsonb_build_object('q', left(q ->> 'q', 800), 'o', q -> 'o', 's', left(coalesce(q ->> 's', ''), 40), 'c', left(coalesce(q ->> 'c', ''), 80), 'g', left(coalesce(q ->> 'g', ''), 80), 'l', left(coalesce(q ->> 'l', ''), 30)), (q ->> 'a')::int);
   end loop;
   return jsonb_build_object('id', d.id, 'code', d.code);
 end $$;
@@ -1368,6 +1436,11 @@ begin
   perform duel_arm(d.id);
 end $$;
 
+-- XP-earning duels per day: 5, plus 10 for each arena ticket used that day
+create or replace function public.duel_cap(p_user uuid, p_day date) returns int
+language sql stable security definer set search_path = public, pg_temp as $$
+  select 5 + coalesce((select case when duel_extra_day = p_day then duel_extra else 0 end from profiles where user_id = p_user), 0) $$;
+
 -- ends a duel: decides the winner (or draw), pays a little XP (max 5 duels a day, none for forfeits), tells friends about wins
 create or replace function public.duel_finish(p_id uuid, p_result text, p_forced uuid default null) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
@@ -1388,7 +1461,7 @@ begin
       continue when u is null;
       xpv := case when w is null then 25 when w = u then 40 else 15 end;
       select tz_min into tzm from profiles where user_id = u; dday := local_today(coalesce(tzm, 0));
-      if (select count(*) from xp_events x where x.user_id = u and x.kind = 'duel' and x.day = dday) < 5 then
+      if (select count(*) from xp_events x where x.user_id = u and x.kind = 'duel' and x.day = dday) < duel_cap(u, dday) then
         insert into xp_events (user_id, attempt_id, ts, day, kind, xp) values (u, 'duel:' || d.id, now(), dday, 'duel', xpv) on conflict do nothing;
         update profiles set xp = xp + xpv where user_id = u;
         perform streak_sync(u);
@@ -1589,7 +1662,11 @@ begin
     'opp_ago', case when d.status <> 'active' then 0 when oseen is null then 0 else round(extract(epoch from (now() - oseen)) * 1000) end,
     'ready', jsonb_build_object('host', d.ready_host, 'guest', d.ready_guest),
     'winner', case when d.status <> 'done' then null when d.winner is null then 'draw' when d.winner = d.host then 'host' else 'guest' end, 'result', d.result, 'events', ev,
-    'rematch', case when d.rematch is null then null else jsonb_build_object('code', d.rematch, 'mine', d.rematch_by = me) end);
+    'rematch', case when d.rematch is null then null else jsonb_build_object('code', d.rematch, 'mine', d.rematch_by = me) end,
+    'duel_xp', case when d.status <> 'done' then null else (select jsonb_build_object('earned', (select x.xp from xp_events x where x.user_id = me and x.attempt_id = 'duel:' || d.id),
+       'used', u.n, 'cap', c.cap, 'left', greatest(0, c.cap - u.n))
+       from profiles pf cross join lateral (select duel_cap(me, local_today(pf.tz_min)) cap) c
+       cross join lateral (select count(*)::int n from xp_events x where x.user_id = me and x.kind = 'duel' and x.day = local_today(pf.tz_min)) u where pf.user_id = me) end);
 end $$;
 
 -- the duel you are in right now (lobby or running), if any
@@ -1609,7 +1686,7 @@ declare f text;
 begin
   foreach f in array array['social_me(int)', 'social_create_profile(text,text,text,int,text)', 'social_update_profile(text,text,text,boolean,text)', 'social_backfill()',
     'social_friends()', 'social_find(text)', 'social_request(text)', 'social_respond(text,boolean)', 'social_remove(text)', 'social_leaderboard(text,int)',
-    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_set_cos(text[])', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_edit_msg(bigint, text)', 'social_react(bigint, text)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'duel_create(jsonb, jsonb)', 'duel_join(text)', 'duel_set(uuid, jsonb)', 'duel_start(uuid)', 'duel_answer(uuid, int, int, int)', 'duel_leave(uuid)', 'duel_state(uuid, bigint)', 'duel_current()', 'social_open_chest(text)', 'social_use_item(text)', 'social_xp_log(bigint, int)', 'social_set_chat(text, text)', 'social_moments(text)', 'social_cheer(text, bigint, text)', 'social_last_award(text)', 'social_delete_me()'] loop
+    'social_feed(int)', 'social_leagues(int)', 'social_card(text)', 'social_set_cos(text[])', 'social_save_loadout(int, text, text[])', 'social_send(text, text, jsonb)', 'social_inbox()', 'social_thread(text, bigint, int)', 'social_mark_read(text)', 'social_unread()', 'social_delete_msg(bigint)', 'social_edit_msg(bigint, text)', 'social_react(bigint, text)', 'social_set_class(text)', 'social_set_card(text, text[])', 'social_set_title(text)', 'duel_create(jsonb, jsonb)', 'duel_join(text)', 'duel_set(uuid, jsonb)', 'duel_start(uuid)', 'duel_answer(uuid, int, int, int)', 'duel_leave(uuid)', 'duel_state(uuid, bigint)', 'duel_current()', 'social_open_chest(text)', 'social_use_item(text)', 'social_xp_log(bigint, int)', 'social_set_chat(text, text)', 'social_moments(text)', 'social_cheer(text, bigint, text)', 'social_last_award(text)', 'social_delete_me()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
@@ -2045,15 +2122,15 @@ begin
     for i in 0 .. n - 1 loop
       q := src.qs -> i;
       insert into duel_questions (duel_id, idx, kind, body, answer) values (d.id, i, case when i > 0 and random() < 0.25 then 'heal' else 'attack' end,
-        jsonb_build_object('q', left(q ->> 'q', 800), 'o', q -> 'o', 's', left(coalesce(q ->> 's', ''), 40), 'c', left(coalesce(q ->> 'c', ''), 80), 'l', left(coalesce(q ->> 'l', ''), 30)), (q ->> 'a')::int);
+        jsonb_build_object('q', left(q ->> 'q', 800), 'o', q -> 'o', 's', left(coalesce(q ->> 's', ''), 40), 'c', left(coalesce(q ->> 'c', ''), 80), 'g', left(coalesce(q ->> 'g', ''), 80), 'l', left(coalesce(q ->> 'l', ''), 30)), (q ->> 'a')::int);
     end loop;
     perform duel_arm(d.id);
     update duels dd set status = 'cancelled' where dd.status = 'lobby' and dd.guest is null and dd.id in (a.lobby_id, b.lobby_id);
     update duel_queue set duel_id = d.id, code = d.code where user_id in (a.user_id, b.user_id);
     return;
   end if;
-  -- both have voted differently, or the 10 s (+1 s grace) ran out
-  if (a.vote is not null and b.vote is not null) or now() > a.pair_at + interval '11 seconds' then
+  -- both have voted differently, or the 20 s (+1 s grace) ran out
+  if (a.vote is not null and b.vote is not null) or now() > a.pair_at + interval '21 seconds' then
     update duel_queue set pair = null, pair_at = null, vote = null, skip = (select array(select distinct x from unnest(skip || case user_id when a.user_id then b.user_id else a.user_id end) x)) where user_id in (a.user_id, b.user_id);
   end if;
 end $$;
@@ -2132,7 +2209,7 @@ begin
       'mine', r.summary, 'theirs', o.summary,
       'my_vote', case when r.vote is null then null when r.vote = me then 'me' else 'them' end,
       'their_vote', case when o.vote is null then null when o.vote = r.pair then 'them' else 'me' end,
-      'left_ms', greatest(0, round(extract(epoch from (r.pair_at + interval '10 seconds' - now())) * 1000)));
+      'left_ms', greatest(0, round(extract(epoch from (r.pair_at + interval '20 seconds' - now())) * 1000)));
   end if;
   select count(*) into waiting from duel_queue where beat > now() - interval '15 seconds';
   return jsonb_build_object('state', 'searching', 'waited', round(extract(epoch from (now() - r.since))), 'searching', waiting);
@@ -2155,13 +2232,18 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into d from duels where id = p_id for update;
   if not found or d.host <> me or d.status <> 'lobby' or d.guest is not null then raise exception 'duel_not_found'; end if;
-  select coalesce(jsonb_agg(jsonb_build_object('q', body ->> 'q', 'o', body -> 'o', 's', body ->> 's', 'c', body ->> 'c', 'l', body ->> 'l', 'a', answer) order by idx), '[]'::jsonb), count(*)
+  select coalesce(jsonb_agg(jsonb_build_object('q', body ->> 'q', 'o', body -> 'o', 's', body ->> 's', 'c', body ->> 'c', 'g', body ->> 'g', 'l', body ->> 'l', 'a', answer) order by idx), '[]'::jsonb), count(*)
     into qs, n from duel_questions where duel_id = d.id;
   if n < 3 then raise exception 'bad_questions'; end if;
   sm := jsonb_build_object(
     'subjects', coalesce((select jsonb_agg(x) from (select distinct body ->> 's' x from duel_questions where duel_id = d.id and coalesce(body ->> 's', '') <> '' limit 8) z), '[]'::jsonb),
     'topics', coalesce((select jsonb_agg(x) from (select distinct body ->> 'c' x from duel_questions where duel_id = d.id and coalesce(body ->> 'c', '') <> '' limit 6) z), '[]'::jsonb),
     'levels', coalesce((select jsonb_agg(x) from (select distinct body ->> 'l' x from duel_questions where duel_id = d.id and coalesce(body ->> 'l', '') <> '' limit 8) z), '[]'::jsonb),
+    'tree', (select coalesce(jsonb_object_agg(s, grp), '{}'::jsonb) from (
+        select s, jsonb_object_agg(g, labs) grp from (
+          select s, g, jsonb_agg(c || ' · ' || cnt order by c) labs from (
+            select coalesce(nullif(body ->> 's', ''), 'mixed') s, coalesce(body ->> 'g', '') g, coalesce(nullif(body ->> 'c', ''), 'various') c, count(*) cnt
+              from duel_questions where duel_id = d.id group by 1, 2, 3) t group by s, g) u group by s) v),
     'count', least(12, n));
   delete from duel_queue where beat < now() - interval '2 minutes';
   update duel_queue set pair = null, pair_at = null, vote = null where pair = me;

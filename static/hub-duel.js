@@ -138,11 +138,17 @@
 
   /* ---------- quick match from the lobby: look for a stranger with this lobby's questions, or go back to waiting for friends ---------- */
   var qmOn = false, qmLast = null, qmT = null, qmTk = null, qmLeft = 0, qmAt = 0, qmSig = '', qmChecked = false;
+  function treeHtml(sm) {
+    var t = (sm && sm.tree) || {}, ks = Object.keys(t); if (!ks.length) return '<span class="muted small">No topic details</span>';
+    return ks.map(function (sj) {
+      return '<div class="qt-s"><b>' + E(String(sj).toUpperCase()) + '</b>' + Object.keys(t[sj]).map(function (g) {
+        return '<div class="qt-g">' + (g ? '<span>' + E(g) + '</span>' : '') + '<ul>' + t[sj][g].map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
+    }).join('');
+  }
   function propHtml(t, sm, who, key, picked) {
     sm = sm || {};
     return '<button type="button" class="qm-prop' + (picked ? ' on' : '') + '" data-vote="' + key + '"><b>' + E(t) + '</b><span class="muted small">' + E(who) + '</span>' +
-      '<span><i>Subjects</i> ' + E((sm.subjects || []).join(', ') || 'mixed') + '</span><span><i>Topics</i> ' + E((sm.topics || []).join(', ') || 'various') + (((sm.topics || []).length >= 6) ? ' …' : '') + '</span>' +
-      '<span><i>Levels</i> ' + E((sm.levels || []).join(', ') || 'all') + '</span><span><i>Questions</i> ' + (sm.count || 12) + '</span>' + (picked ? '<em>Your pick ✓</em>' : '') + '</button>';
+      '<span class="qm-tree">' + treeHtml(sm) + '</span><span><i>Levels</i> ' + E((sm.levels || []).join(', ') || 'all') + ' · <i>Questions</i> ' + (sm.count || 12) + '</span>' + (picked ? '<em>Your pick ✓</em>' : '') + '</button>';
   }
   function qmPaint(force) {
     var el = document.getElementById('dqm'); if (!el) return; var r = qmOn ? qmLast : null;
@@ -340,13 +346,22 @@
   }
 
   /* ---------- result ---------- */
+  function duelXp() {
+    var x = st.duel_xp;
+    if (st.result === 'forfeit') return 'No XP for forfeited duels.' + (x ? ' ' + left(x) : '');
+    if (!x) return draw0() + ' XP (up to 5 duels a day)';
+    if (x.earned != null) return '+' + x.earned + ' XP · ' + left(x);
+    return 'No XP this time: ' + (x.left <= 0 ? 'you have used all ' + x.cap + ' XP-earning duels today.' : 'the duel was too short.') + ' ' + left(x);
+  }
+  function left(x) { return x.left > 0 ? x.left + ' of ' + x.cap + ' XP duels left today.' : '0 of ' + x.cap + ' XP duels left today. You can keep playing for fun, or use an <a href="/social#items">arena ticket</a> for 10 more.'; }
+  function draw0() { return st.winner === 'draw' ? '+25' : st.winner === st.side ? '+40' : '+15'; }
   function result() {
     var me = st.side, w2 = st.winner, win = w2 === me, draw = w2 === 'draw', why = { ko: 'Knockout!', time: 'Time ran out: higher HP wins.', questions: 'Out of questions: higher HP wins.', forfeit: 'A player left the duel.' }[st.result] || '';
     overlay(null); if (!document.getElementById('fhost')) { build(); applyQ(); }
     setPose('host', w2 === 'host' ? 'win' : draw ? 'idle' : 'lose'); setPose('guest', w2 === 'guest' ? 'win' : draw ? 'idle' : 'lose'); hpBars(st.hp_host, st.hp_guest);
     var st2 = document.getElementById('dstage'); if (st2 && !document.getElementById('dres')) {
       var d = document.createElement('div'); d.id = 'dres'; d.className = 'dl-res ' + (draw ? 'draw' : win ? 'win' : 'lose');
-      d.innerHTML = '<h2>' + (draw ? 'Draw' : win ? 'Victory!' : 'Defeat') + '</h2><p>' + E(why) + '</p><p class="small">' + (st.result === 'forfeit' ? 'No XP for forfeited duels.' : draw ? '+25 XP' : win ? '+40 XP' : '+15 XP') + ' (up to 5 duels a day)</p><div><button class="btn primary" id="dagain">Play again</button> <a class="btn" href="/duel">New duel</a> <a class="btn" href="/social">Back to friends</a></div><p class="small" id="dagm"></p>';
+      d.innerHTML = '<h2>' + (draw ? 'Draw' : win ? 'Victory!' : 'Defeat') + '</h2><p>' + E(why) + '</p><p class="small">' + duelXp() + '</p><div><button class="btn primary" id="dagain">Play again</button> <a class="btn" href="/duel">New duel</a> <a class="btn" href="/social">Back to friends</a></div><p class="small" id="dagm"></p>';
       st2.appendChild(d); again();
     }
     msg(''); var dq = document.getElementById('dq'); if (dq) dq.hidden = true; var ff = document.getElementById('dff'); if (ff) ff.hidden = true; var fb = document.getElementById('dfs'); if (fb && curMode === 'classic') fb.hidden = true;

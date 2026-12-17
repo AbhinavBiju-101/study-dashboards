@@ -12,9 +12,11 @@
     </div>
   </div>
 
+  {% set ns = namespace(sem=0) %}{% set multi = (subjects|map(attribute='sem')|unique|list|length) > 1 %}
   <ul class="grid cols-2" id="grid" style="list-style:none;padding:0;margin:0">
   {% for s in subjects %}
-    <li class="card subject" style="--accent: {{ s.accent }}" data-text="{{ (s.code ~ ' ' ~ s.title ~ ' ' ~ s.blurb)|lower }}" data-subject="{{ s.slug }}">
+  {% if multi and ns.sem != s.sem %}{% set ns.sem = s.sem %}<li class="sem-sep" data-sem="{{ s.sem }}"><span>Semester {{ s.sem }}</span></li>{% endif %}
+    <li class="card subject" style="--accent: {{ s.accent }}" data-text="{{ (s.code ~ ' ' ~ s.title ~ ' ' ~ s.blurb)|lower }}" data-subject="{{ s.slug }}" data-sem="{{ s.sem }}">
       <a class="stretch" href="/{{ s.slug }}/" aria-label="Open {{ s.title }}"></a>
       <span class="code">{{ s.code }}</span>
       <h3>{{ s.title }}</h3>
@@ -24,6 +26,7 @@
         <div><b>{{ s.questions or "–" }}</b><span>{{ s.qlabel|capitalize }}</span></div>
         <div><b data-acc>&ndash;</b><span>Your accuracy</span></div>
       </div>
+      <div class="rp" data-rp data-slug="{{ s.slug }}" data-units="{{ s.units }}" data-word="{{ s.unit }}"></div>
       <a class="cr-link" href="/c/{{ s.slug }}">Common reader ⚗ <span>notes in one consistent layout</span></a>
       {% if s.pages %}
       <details class="jump"><summary>Jump to a {{ s.unit[:-1] }}</summary>
@@ -42,12 +45,14 @@
 </div>
 {% endblock %}
 {% block scripts %}
+<script src="{{ url_for('static', filename='hub-readprog.js') }}"></script>
 <script>
 (function () {
   var q = document.getElementById('f'), cards = [].slice.call(document.querySelectorAll('.card.subject')), empty = document.getElementById('empty');
   q.addEventListener('input', function () {
     var t = q.value.trim().toLowerCase(), shown = 0;
     cards.forEach(function (c) { var ok = !t || c.dataset.text.indexOf(t) > -1; c.hidden = !ok; if (ok) shown++; });
+    [].forEach.call(document.querySelectorAll('.sem-sep'), function (h) { var any = cards.some(function (c) { return c.dataset.sem === h.dataset.sem && !c.hidden; }); h.hidden = !any; });
     empty.hidden = shown > 0;
   });
   var S = HubStore.summarize();

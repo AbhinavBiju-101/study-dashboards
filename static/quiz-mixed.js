@@ -69,7 +69,7 @@
         (DUEL ? '' : '<button class="chip" data-act="weak"' + (weakN ? '' : ' disabled style="opacity:.5;cursor:not-allowed"') + '>🎯 Weak areas' + (weakN ? ' (' + weakN + ')' : '') + '</button>') +
         '<button class="chip" data-act="all">Select everything</button><button class="chip" data-act="none">Clear</button></div>' +
         readyHtml() +
-        BANK.subjects.map(subjectHtml).join('') +
+        H.withSem(BANK.subjects, function (s) { return s.sem; }, subjectHtml) +
       '</section>' +
       '<aside class="card sticky" aria-label="Quiz options"><div class="muted small" style="font-weight:700;text-transform:uppercase;letter-spacing:.07em">Available</div>' +
         '<div class="avail" id="avail">0</div><div class="muted small" id="avail-s"></div><div class="rd-warn small" id="rd-warn" hidden></div>' +
@@ -203,7 +203,7 @@
     if (DUEL) {
       if (Q.length < 3) { notice = 'A duel needs at least 3 questions. Tick more topics.'; return setup(); }
       app.querySelector('#go') && (app.querySelector('#go').disabled = true);
-      return DUEL.onPicked(Q.map(function (q) { return { q: q.q, o: q.o, a: q.a, s: q.s, c: SECS[q.c] ? SECS[q.c].label : '', l: q.l }; }), function (msg) { notice = msg; setup(); });
+      return DUEL.onPicked(Q.map(function (q) { return { q: q.q, o: q.o, a: q.a, s: q.s, c: SECS[q.c] ? SECS[q.c].label : '', g: SECS[q.c] ? (SECS[q.c].group || '') : '', l: q.l }; }), function (msg) { notice = msg; setup(); });
     }
     run = { Q: Q, i: 0, t0: Date.now(), ts: Date.now(), done: false, back: retry ? opts.back : opts.back };
     history.replaceState(null, '', '/quiz');

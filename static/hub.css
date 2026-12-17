@@ -254,3 +254,14 @@ html[data-cls=striker]{--brand:#c4571a;--bg:#fcf8f4;--soft:#faebe0;--line:#efdcc
 .rd{font-size:.72rem;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap;background:#eee;color:#555}
 .rd-read{background:#e1f3e6;color:#216b3a}.rd-reading{background:#e6eefb;color:#2c5aa0}.rd-unstudied{background:#fde8e4;color:#a23a2a}.rd-knows{background:#fff3d6;color:#8a6508}
 .rd-warn{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff6e0;border:1px solid #ecd9a2}
+
+/* semester separators + reading progress */
+.sem-sep{grid-column:1/-1;list-style:none;display:flex;align-items:center;gap:12px;margin:14px 0 2px;padding:6px 0;color:var(--muted,#5f6b63);font:700 .74rem/1 inherit;letter-spacing:.14em;text-transform:uppercase}
+.sem-sep::before,.sem-sep::after{content:"";height:1px;background:var(--line-2,#d9ded9);flex:1}.sem-sep::before{max-width:28px}
+.sem-sep span{padding:4px 12px;border:1px solid var(--line-2,#d9ded9);border-radius:999px;background:var(--bg,#fff)}
+.sem-sep[hidden]{display:none}
+.rp{margin-top:10px;position:relative;z-index:2}.rp:empty{display:none}
+.rp-t{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;margin-bottom:4px}.rp-t b{font-variant-numeric:tabular-nums}
+.rp-bar{display:flex;height:7px;border-radius:99px;background:var(--line,#e6e9e6);overflow:hidden}
+.rp-d{background:var(--accent,#2f7d4f);display:block;height:100%}.rp-s{background:color-mix(in srgb,var(--accent,#2f7d4f) 38%,transparent);display:block;height:100%}
+.sem-in{margin:10px 0 6px;padding:2px 0}

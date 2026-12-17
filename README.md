@@ -250,3 +250,16 @@ Re-run `supabase/social.sql` (adds `page_reads`, `social_page_reads`, new `socia
 
 ### Critical-hit cutscenes
 `static/hub-cutscene.js` (`HubCut.play`) plays a ~4.2 s letterboxed scene whenever a duel event is a crit: 5 class-specific **strike** scenes (warrior Cleaving Slash, archer Skyfall Volley, wizard Meteor Fall, engineer Overclocked Railgun, striker Hundred-Fist Barrage) and 5 **heal** scenes (Rallying Cry, Forest's Blessing, Radiant Mending, Nanite Swarm, Still Water Rising Qi). It is a non-blocking overlay (answering still works), skipped for reduced motion, for replayed history after a reconnect, and when switched off in the lobby (`hub.cuts` in localStorage). Add a scene by adding a builder to `ATK`/`HEAL`.
+
+## Polish wave 5
+- Equipped cosmetics are remembered per class (`profiles.cos_by_cls`); switching class restores that class's outfit.
+- Wardrobe → **Loadouts**: 5 nameable outfit slots per class (`social_save_loadout`).
+- **Arena ticket** (rare consumable): +10 XP-earning duels for the day; duel result screen shows how many XP duels are left.
+- Quick-match proposals show a scrollable subject → module → topic tree for both sides; pairing window is 20 s.
+- Subjects carry an optional `sem` in `subjects.py` (default 1); subjects, home, mixed quiz, progress and insights show "Semester N" separators.
+- Reading-progress bars (`hub-readprog.js`) on home, subjects and progress.
+- New subjects bahum110 and bahum101 (sem 2). A subject appears in mixed quiz/insights once its quiz bank has questions.
+
+## Share card GIF, mobile share fallback, cosmetics set 2
+- Profile card: **Download GIF** (`static/hub-gif.js`) steps the live card's CSS animations, bakes each frame to SVG and encodes a looping GIF in the browser (no server). On phones Share/Download use the system share sheet, else a full-screen press-and-hold viewer.
+- Cosmetics set 2 (`tools/cos_set2.py`, 5 pieces per class: Frostguard, Duskstalker, Void Sorcerer, Steamwright, Neon Fighter), animated via `static/hub-cosfx2.js`. Regenerate with `python3 tools/gen_cosmetics.py`; re-run `supabase/social.sql`.

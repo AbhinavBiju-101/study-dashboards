@@ -69,12 +69,12 @@
     var a = M.all, answered = 0; attempts.forEach(function (t) { (t.rows || []).forEach(function (r) { if (r[3] === 0 || r[3] === 1) answered++; }); });
     $('tiles').innerHTML = [[a.syllabus + '%', 'Syllabus mastery'], [a.seen.toLocaleString() + ' / ' + a.total.toLocaleString(), 'Questions met'], [a.band.mastered.toLocaleString(), 'Mastered'], [a.fading.toLocaleString(), 'Fading'], [a.band.weak.toLocaleString(), 'Weak'], [answered.toLocaleString(), 'Answers given']]
       .map(function (t) { return '<div class="ins-tile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('');
-    $('subjects').innerHTML = Object.keys(M.subjects).map(function (k) { return M.subjects[k]; }).filter(function (s) { return s.total; }).map(function (s) {
+    $('subjects').innerHTML = Hub.withSem(Object.keys(M.subjects).filter(function (k) { return M.subjects[k].total; }), Hub.semOfSlug, function (k) { var s = M.subjects[k];
       return '<details class="ins-sub"><summary><div class="ins-nm"><b>' + esc(s.title) + '</b><span>' + s.seen + ' of ' + s.total + ' met' + (s.fading ? ' · ' + s.fading + ' fading' : '') + '</span></div>' + stack(s) + '<div class="ins-pct" title="Syllabus mastery">' + s.syllabus + '%</div></summary>' +
         '<div class="ins-grid">' + s.sections.map(function (x) {
           return '<div class="ins-cell" style="background:' + tint(x.mastery) + '" title="' + esc(x.label) + '"><b>' + (x.mastery == null ? '·' : x.mastery + '%') + '</b>' + esc(x.label) + '<br><span class="muted">' + x.seen + '/' + x.total + ' met</span></div>';
         }).join('') + '</div></details>';
-    }).join('');
+    });
     var secOf = function (x) { var c = M.sections[x.q.c]; return c ? c.label : ''; };
     var f = HubMastery.fading(M, 10).map(function (x) { x.sec = secOf(x); return x; }), h = HubMastery.hardest(M, 10).map(function (x) { x.sec = secOf(x); return x; });
     qlist($('fading'), f, function (x) { return 'last seen ' + ago(x.last) + ' · recall about ' + Math.round(100 * x.recall) + '%'; }); practise($('prac-fade'), f);

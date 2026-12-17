@@ -6,6 +6,7 @@ To add a new subject:
   3. Nothing else: the mixed quiz and Insights auto-detect the quiz bank layout (banks._auto). Only a brand-new,
      unusual layout needs a loader in banks.py.
 
+sem (optional, default 1): semester number; the hub shows a "Semester N" separator between groups.
 note_pattern: regex (full match) for the dashboard's notes-page links, used to build the search index.
 """
 
@@ -113,5 +114,27 @@ SUBJECTS = [
         "unit": "modules",
         "accent": "#1f6f8b",
         "local_port": 4010,
+    },
+    {
+        "slug": "bahum110",
+        "note_pattern": r"/module/\d+",
+        "code": "BAHUM110",
+        "title": "Sustainability and Society",
+        "blurb": "Understanding sustainability, education and economy, discrimination, ecology and indigenous groups, and the global and Indian sustainability debates.",
+        "unit": "modules",
+        "accent": "#2f7d4f",
+        "local_port": 4011,
+        "sem": 2,
+    },
+    {
+        "slug": "bahum101",
+        "note_pattern": r"/module/\d+",
+        "code": "BAHUM101",
+        "title": "India Studies",
+        "blurb": "Traditional knowledge and civilization, science and technology traditions, the Indian Constitution, rights, duties and governance, and constitutional processes.",
+        "unit": "modules",
+        "accent": "#9a3412",
+        "local_port": 4012,
+        "sem": 2,
     },
 ]

@@ -36,13 +36,16 @@
 
   <section class="section">
     <div class="section-head"><h2>Your subjects</h2><a class="more" href="/subjects">All subjects →</a></div>
+    {% set ns = namespace(sem=0) %}{% set multi = (subjects|map(attribute='sem')|unique|list|length) > 1 %}
     <div class="grid cols-4">
       {% for s in subjects %}
+      {% if multi and ns.sem != s.sem %}{% set ns.sem = s.sem %}<div class="sem-sep"><span>Semester {{ s.sem }}</span></div>{% endif %}
       <a class="card mini" href="/{{ s.slug }}/" style="--accent: {{ s.accent }};border-top:4px solid {{ s.accent }}" data-subject="{{ s.slug }}">
         <div class="top"><span class="tag" style="--accent: {{ s.accent }}">{{ s.code }}</span><span class="small muted" data-last>Not started</span></div>
         <strong>{{ s.title }}</strong>
         <div class="bar-track"><div class="bar-fill" data-fill style="width:0;background:{{ s.accent }}"></div></div>
         <span class="small muted" data-acc>{{ s.questions }} {{ s.qlabel }} available</span>
+        <div class="rp" data-rp data-slug="{{ s.slug }}" data-units="{{ s.units }}" data-word="{{ s.unit }}"></div>
       </a>
       {% endfor %}
     </div>
@@ -56,6 +59,7 @@
 {% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='hub-reading.js') }}" data-mode="popup"></script>
+<script src="{{ url_for('static', filename='hub-readprog.js') }}"></script>
 <div class="si-back" id="si" hidden role="dialog" aria-modal="true" aria-labelledby="si-t">
   <div class="si-box">
     <h2 id="si-t">Keep your progress with you</h2>

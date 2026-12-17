@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Progress · Study Dashboards{% endblock %}
+{% block title %}Progress · Study Dashboards<script src="{{ url_for('static', filename='hub-readprog.js') }}"></script>
+{% endblock %}
 {% block content %}
 <div class="wrap">
   <div class="page-head">
@@ -19,6 +20,10 @@
       <div class="card tile"><dt>Questions answered</dt><dd id="s-answered">0</dd><small id="s-correct"></small></div>
       <div class="card tile"><dt>Overall accuracy</dt><dd id="s-acc">0%</dd><small id="s-trend"></small></div>
     </dl>
+
+    <div class="card section"><h2>Reading progress <span class="muted small" id="rp-total"></span></h2>
+      <div class="grid cols-3" id="rp-grid">{% for c in subjects %}<div><b class="small">{{ c.title }}</b><div class="rp" data-rp data-slug="{{ c.slug }}" data-units="{{ c.units }}" data-word="{{ c.unit }}"></div></div>{% endfor %}</div>
+    </div>
 
     <div class="grid cols-2 section">
       <div class="card"><h2>Accuracy by subject</h2><div id="by-subject"></div></div>
@@ -63,6 +68,7 @@
     <p class="small" id="data-msg" role="status" style="margin-top:12px"></p>
   </div>
 </div>
+<script src="{{ url_for('static', filename='hub-readprog.js') }}"></script>
 {% endblock %}
 {% block scripts %}
 <script>
@@ -93,13 +99,13 @@
     var a1 = ac(last), a0 = ac(prev);
     $('s-trend').textContent = a1 !== null && a0 !== null ? (a1 - a0 >= 2 ? '▲ up ' + Math.round(a1 - a0) + ' pts recently' : a0 - a1 >= 2 ? '▼ down ' + Math.round(a0 - a1) + ' pts recently' : 'Steady recently') : 'Last 5 quizzes: ' + (a1 === null ? '–' : Math.round(a1) + '%');
 
-    $('by-subject').innerHTML = Object.keys(H.subjects).map(function (k) {
+    $('by-subject').innerHTML = H.withSem(Object.keys(H.subjects), H.semOfSlug, function (k) {
       var ps = S.perSubject[k];
       if (!ps) return H.bar(H.esc(H.subjects[k].title), 'not started', 0, '');
       var p = H.pct(ps.correct, ps.answered);
       return H.bar(H.esc(H.subjects[k].title), p + '% · ' + ps.correct + '/' + ps.answered, p,
         '<a class="small" style="color:var(--brand);font-weight:600;text-decoration:none" href="/quiz?subjects=' + k + '">Practise →</a>');
-    }).join('');
+    });
 
     var LV = ['Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate', 'Create'];
     var levels = Object.keys(S.perLevel).sort(function (a, b) { return (LV.indexOf(a) + 99) % 99 - (LV.indexOf(b) + 99) % 99 || (a < b ? -1 : 1); });
@@ -178,4 +184,5 @@
   render();
 })();
 </script>
+<script src="{{ url_for('static', filename='hub-readprog.js') }}"></script>
 {% endblock %}

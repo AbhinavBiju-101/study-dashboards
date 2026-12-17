@@ -146,6 +146,9 @@ SPEC = {
  ('flamefists', 'Flame Fists', 'Gloves on fire. A strong brand statement.', 'w', 'epic', 'title:duel_phoenix', '<circle r="12.5" fill="#6a2a1a" stroke="#2a0e08" stroke-width="2"/><path d="M-10 -8Q-14 -22 -4 -28Q-4 -18 2 -18Q0 -30 10 -34Q10 -20 14 -14Q14 -6 8 -6Z" fill="#ff7a2f"/><path d="M-4 -8Q-6 -18 0 -22Q4 -16 4 -8Z" fill="#ffd54a"/>'),
 ],
 }
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cos_set2 import SET2
+for _c, _it in SET2.items(): SPEC[_c] += _it
 SLOTN = {'h': 'head', 'b': 'back', 'c': 'chest', 'a': 'aura', 'w': 'weapon'}
 
 def jsfn(svg):
@@ -158,7 +161,7 @@ def jsfn(svg):
 
 lines = []; sqlv = []
 for cls, items in SPEC.items():
-    assert len(items) == 23, cls
+    assert len(items) == 28, cls
     for (i, name, desc, slot, rar, req, svg) in items:
         cid = cls + '_' + i
         lines.append('    [%s, %s, %s, %s, %s, %s, %s, %s]' % (json.dumps(cid), json.dumps(cls), json.dumps(name), json.dumps(desc), json.dumps(SLOTN[slot]), json.dumps(rar), json.dumps(req), jsfn(svg)))

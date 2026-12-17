@@ -146,8 +146,28 @@ def _auto(slug):
                     questions.append((f"{slug}:{sid}", _pick(q, "level", "bloom", "lv", default=""), _pick(q, "q", "question"), _pick(q, "options", "o"), _pick(q, "answer", "a")))
             return sections, questions
         if isinstance(first, dict):                              # {unit: {sid: {label, questions}}}
-            return _by_unit_bank(slug, "U", "Unit", {})
+            word, pre = _unit_word(slug)
+            return _by_unit_bank(slug, pre, word, _module_titles(slug))
     raise ValueError("unrecognised quiz bank layout")
+
+
+def _unit_word(slug):
+    """'Week'/'W' for dashboards whose notes live under /week/N, otherwise 'Module'/'M'."""
+    try:
+        from subjects import SUBJECTS
+        pat = next((x.get("note_pattern", "") for x in SUBJECTS if x["slug"] == slug), "")
+    except Exception:
+        pat = ""
+    return ("Week", "W") if "week" in pat else ("Module", "M")
+
+
+def _module_titles(slug):
+    try:
+        syl = _read(slug, "syllabus.json")
+        syl = syl["modules"] if isinstance(syl, dict) else syl
+        return {int(m["n"]): m.get("title", "") for m in syl}
+    except (OSError, KeyError, ValueError, TypeError):
+        return {}
 
 
 def _flat_generic(slug, items):
@@ -233,7 +253,7 @@ def build_bank(subjects):
             m = re.search(r"(\d+)", str(sec.get("group", "")))
             if m and "page" not in sec:
                 sec["page"] = f"{s['slug']}:{int(m.group(1))}"
-        out_subjects.append({"slug": s["slug"], "code": s["code"], "title": s["title"], "accent": s["accent"], "unit": unit, "sections": secs})
+        out_subjects.append({"slug": s["slug"], "code": s["code"], "title": s["title"], "accent": s["accent"], "unit": unit, "sem": s.get("sem", 1), "sections": secs})
         for sec_id, level, q, options, answer in qs:
             out_questions.append({"id": qid(s["slug"], q, options), "s": s["slug"], "c": sec_id, "l": level, "q": q, "o": options, "a": answer})
     return {"subjects": out_subjects, "questions": out_questions, "skipped": skipped}

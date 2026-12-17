@@ -148,13 +148,14 @@ def subject_cards():
         c["qlabel"] = "problems" if s.get("practice") == "problems" else "questions"
         c["pages"] = INDEX.pages.get(s["slug"], [])
         c["units"] = len(c["pages"])
+        c["sem"] = s.get("sem", 1)
         cards.append(c)
     return cards
 
 
 @hub.context_processor
 def shared():
-    public = {s["slug"]: {"code": s["code"], "title": s["title"], "accent": s["accent"]} for s in SUBJECTS}
+    public = {s["slug"]: {"code": s["code"], "title": s["title"], "accent": s["accent"], "sem": s.get("sem", 1)} for s in SUBJECTS}
     return {"subjects_json": json.dumps(public), "nav": [
         ("home", "/", "Home"), ("subjects", "/subjects", "Subjects"), ("quiz", "/quiz", "Mixed quiz"),
         ("progress", "/progress", "Progress"), ("review", "/review", "Review"), ("insights", "/insights", "Insights"), ("social", "/social", "Friends"), ("duel", "/duel", "Duel"), ("notes", "/notes", "My notes"), ("account", "/account", "Account")]}
@@ -214,7 +215,7 @@ def quiz():
 
 @hub.route("/progress")
 def progress():
-    return page("progress.html", "progress")
+    return page("progress.html", "progress", subjects=subject_cards())
 
 
 @hub.route("/insights")

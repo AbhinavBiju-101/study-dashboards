@@ -40,8 +40,9 @@
   var ITEMS = { freeze: ['Streak freeze', '🧊', 'common', 'Saves your streak if you miss a day. Used automatically.'], freeze2: ['Double freeze', '🧊', 'rare', 'Two streak freezes in one.'],
     xp2_30: ['XP ×2 · 30 min', '⚡', 'common', 'Doubles the XP you earn for 30 minutes.'], xp2_90: ['XP ×2 · 90 min', '⚡', 'rare', 'Doubles the XP you earn for 90 minutes.'],
     xp3_60: ['XP ×3 · 1 hour', '🔥', 'epic', 'Triples the XP you earn for an hour.'], xp3_180: ['XP ×3 · 3 hours', '🔥', 'legendary', 'Triples the XP you earn for three hours.'],
-    lucky: ['Lucky Charm', '🍀', 'rare', 'Your next daily chest is one rarity better. Used automatically.'] };
-  var ITEM_ORDER = ['freeze', 'xp2_30', 'xp2_90', 'xp3_60', 'xp3_180', 'lucky'];
+    lucky: ['Lucky Charm', '🍀', 'rare', 'Your next daily chest is one rarity better. Used automatically.'],
+    arena: ['Arena ticket', '🎟️', 'rare', 'Ten more duels can earn XP today (you can always play, but only the first five pay). Lasts until midnight.'] };
+  var ITEM_ORDER = ['freeze', 'xp2_30', 'xp2_90', 'xp3_60', 'xp3_180', 'lucky', 'arena'];
 
   /* level + tier: tiers are bands of 5 levels; the class gives each tier its own name */
   function level(xp, cls) {
@@ -257,6 +258,7 @@
     global: function (period, scope) { return rpc('social_global', { p_period: period, p_tz: tz(), p_scope: scope || 'league' }); },
     setGlobal: function (on) { return rpc('social_set_global', { p_on: !!on }).then(function () { return me(true); }); },
     xpLog: function (before, n) { return rpc('social_xp_log', { p_before: before || null, p_limit: n || 40 }); },
+    saveLoadout: function (slot, name, ids) { return rpc('social_save_loadout', { p_slot: slot, p_name: name || null, p_ids: ids }).then(function () { return me(true); }); },
     setCos: function (ids) { return rpc('social_set_cos', { p_ids: ids || [] }).then(function () { return me(true); }); },
     setChat: function (t, b) { return rpc('social_set_chat', { p_theme: t || 'default', p_bg: b || 'none' }).then(function () { return me(true); }); },
     moments: function (u) { return rpc('social_moments', { p_with: u }); },

@@ -210,12 +210,30 @@
     var worn = m.cos || []; if (!tryOn || !window.HubCos || !HubCos.BY[tryOn]) return worn;
     return worn.filter(function (id) { return HubCos.BY[id] && HubCos.BY[id].slot !== HubCos.BY[tryOn].slot; }).concat([tryOn]);
   }
+  /* loadouts: five named outfits per class */
+  function sameSet(a, b) { return a.length === b.length && a.every(function (x) { return b.indexOf(x) >= 0; }); }
+  function loadoutsPanel(m, cls, L) {
+    var arr = ((m.loadouts || {})[cls] || []).slice(), worn = (m.cos || []).filter(function (x) { return HubCos.BY[x] && HubCos.BY[x].cls === cls; }), have = m.cos_have || [];
+    while (arr.length < 5) arr.push(null);
+    var rows = arr.slice(0, 5).map(function (lo, i) {
+      if (!lo) return '<div class="lo-card lo-empty"><div class="lo-tx"><b>Slot ' + (i + 1) + '</b><span class="muted small">Empty</span>' +
+        '<input class="lo-name" maxlength="24" placeholder="Name this outfit" data-lname="' + i + '"></div><div class="lo-btns"><button type="button" class="btn sm primary" data-lsave="' + i + '"' + (worn.length ? '' : ' disabled') + '>Save what I\'m wearing</button></div></div>';
+      var on = sameSet(lo.ids, worn), miss = lo.ids.filter(function (x) { return have.indexOf(x) < 0; }).length;
+      var chips = lo.ids.map(function (id) { var c = HubCos.BY[id]; return c ? '<span class="cos-chip" style="--rc:' + S.RARITY[c.rarity][1] + '">' + E(c.name) + '</span>' : ''; }).join('');
+      return '<div class="lo-card' + (on ? ' worn' : '') + '"><div class="lo-pv">' + HubChars.svg(cls, L.tier, 'idle', { size: 84, id: 'lo' + i, cos: lo.ids }) + '</div><div class="lo-tx"><input class="lo-name" maxlength="24" value="' + E(lo.name) + '" data-lname="' + i + '"><div class="lo-chips">' + (chips || '<span class="muted small">Nothing</span>') + '</div>' +
+        (miss ? '<span class="muted small">' + miss + ' item' + (miss > 1 ? 's' : '') + ' no longer available</span>' : '') + '</div><div class="lo-btns">' +
+        '<button type="button" class="btn sm ' + (on ? '' : 'primary') + '" data-lwear="' + i + '">' + (on ? 'Take off' : 'Wear') + '</button>' +
+        '<button type="button" class="btn sm" data-lsave="' + i + '"' + (worn.length ? '' : ' disabled') + ' title="Replace this loadout with what you are wearing now">Overwrite</button>' +
+        '<button type="button" class="btn sm" data-lren="' + i + '">Rename</button><button type="button" class="btn sm" data-ldel="' + i + '">Delete</button></div></div>';
+    }).join('');
+    return '<div class="lo-wrap"><p class="muted small" style="margin:0 0 8px">Five outfits for your ' + E(I.CLASSES[cls].n) + '. Dress your character in the other tabs, then save it into a slot. Every class remembers what you last wore.</p>' + rows + '</div>';
+  }
   function wardrobe(m, cls, C, L) {
     var all = HubCos.forClass(cls), have = m.cos_have || [], worn = m.cos || [];
     var list = all.filter(function (c) { return wardSlot === 'all' || c.slot === wardSlot; });
     var order = { common: 0, rare: 1, epic: 2, legendary: 3 };
     list.sort(function (a, b) { return (have.indexOf(b.id) >= 0) - (have.indexOf(a.id) >= 0) || order[a.rarity] - order[b.rarity]; });
-    var tabs = [['all', 'All']].concat(Object.keys(HubCos.SLOTS).map(function (k) { return [k, HubCos.SLOTS[k]]; })).map(function (t) { return '<button type="button" class="chip' + (wardSlot === t[0] ? ' on' : '') + '" data-ws="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+    var tabs = [['all', 'All']].concat(Object.keys(HubCos.SLOTS).map(function (k) { return [k, HubCos.SLOTS[k]]; })).concat([['loadouts', '💾 Loadouts']]).map(function (t) { return '<button type="button" class="chip' + (wardSlot === t[0] ? ' on' : '') + '" data-ws="' + t[0] + '">' + t[1] + '</button>'; }).join('');
     var cards = list.map(function (c) {
       var own = have.indexOf(c.id) >= 0, on = worn.indexOf(c.id) >= 0, R = S.RARITY[c.rarity];
       return '<div class="cosc' + (on ? ' worn' : '') + (own ? '' : ' lockd') + (tryOn === c.id ? ' try' : '') + '" style="--rc:' + R[1] + '"><div class="cosp">' + HubChars.svg(cls, L.tier, 'idle', { size: 78, id: 'w' + c.id, cos: [c.id] }) + '</div>' +
@@ -224,7 +242,8 @@
         (own ? '<button type="button" class="btn sm' + (on ? '' : ' primary') + '" data-cos="' + c.id + '">' + (on ? 'Take off' : 'Equip') + '</button>' : '<button type="button" class="btn sm" data-try="' + c.id + '">' + (tryOn === c.id ? 'Stop preview' : 'Preview') + '</button>') + '</div></div>';
     }).join('');
     var owned = all.filter(function (c) { return have.indexOf(c.id) >= 0; }).length;
-    return '<div class="ward"><div class="ward-h"><h3>Wardrobe <span class="muted small">' + owned + ' / ' + all.length + ' unlocked</span></h3><div class="ward-t">' + tabs + '</div></div><div class="ward-grid" id="wardgrid">' + cards + '</div></div>';
+    return '<div class="ward"><div class="ward-h"><h3>Wardrobe <span class="muted small">' + owned + ' / ' + all.length + ' unlocked</span></h3><div class="ward-t">' + tabs + '</div></div>' +
+      (wardSlot === 'loadouts' ? loadoutsPanel(m, cls, L) : '<div class="ward-grid" id="wardgrid">' + cards + '</div>') + '</div>';
   }
   function charCard(m) {
     if (!m.cls || !window.HubChars) return '';
@@ -261,7 +280,7 @@
     var m = state.me, invite = location.origin + '/social?add=' + encodeURIComponent(m.username) + '#friends', svg = S.cardSVG(m, invite), have = {};
     (m.titles || []).forEach(function (t) { have[t.k] = t.at; });
     $('pane').innerHTML = '<div class="card"><h2>Your card</h2><p class="muted small" style="margin:4px 0 12px">Share it so friends can find you. The invite link adds you as a friend.</p><div class="pcard" id="pcard">' + svg.replace('<svg ', '<svg class="pcard-svg" ') + '</div>' +
-      '<div class="preset-row" style="margin-top:12px;gap:8px"><button class="btn primary" id="dl">Download image</button><button class="btn" id="sh">Share</button><button class="btn" id="cl">Copy invite link</button><span class="so-msg ok" id="cm"></span></div></div>' +
+      '<div class="preset-row" style="margin-top:12px;gap:8px"><button class="btn primary" id="dl">Download image</button><button class="btn" id="sh">Share</button><button class="btn" id="gif" title="Animated card as a GIF">Download GIF</button><button class="btn" id="cl">Copy invite link</button><span class="so-msg ok" id="cm"></span></div></div>' +
       '<div class="card section" id="chestbox">' + S.chestCard(m) + '</div>' +
       itemsCard(m) +
       '<div class="card section"><h2>League standings</h2><div id="ranks" class="ranks muted">Loading…</div></div>' +
@@ -279,17 +298,41 @@
     function blob() { if (!pngP) pngP = S.cardPNG(svg).catch(function (e) { pngP = null; throw e; }); return pngP; }
     blob().catch(function () {});   /* build it ahead of time, so Share still has the tap behind it */
     function saveFile(b, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
-    $('dl').onclick = function () { blob().then(function (b) { saveFile(b, 'study-card-' + m.username + '.png'); }).catch(function () { msg('cm', 'Could not make the image in this browser.', 'err'); }); };
+    /* last resort on phones / in-app browsers: show the picture full screen so it can be pressed and held to save */
+    function viewer(b, name, note) {
+      var url = URL.createObjectURL(b), d = document.createElement('div');
+      d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;overflow:auto';
+      d.innerHTML = '<img alt="Your card" style="max-width:100%;max-height:72vh;border-radius:12px;-webkit-touch-callout:default;user-select:auto"><p style="color:#fff;text-align:center;margin:0;font:600 .95rem system-ui">' + note + '</p><div style="display:flex;gap:8px"><a class="btn primary" download="' + name + '" style="text-decoration:none">Save</a><button class="btn" type="button">Close</button></div>';
+      d.querySelector('img').src = url; d.querySelector('a').href = url;
+      function close() { d.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 2000); }
+      d.querySelector('button').onclick = close; d.addEventListener('click', function (e) { if (e.target === d) close(); });
+      document.body.appendChild(d);
+    }
+    var phone = function () { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (window.matchMedia && matchMedia('(pointer: coarse)').matches); };
+    function deliver(b, name, type, share) {
+      var f; try { f = new File([b], name, { type: type }); } catch (e) { f = null; }
+      var can = f && navigator.canShare && navigator.canShare({ files: [f] });
+      if (share && phone() && can) return navigator.share({ files: [f], title: 'Study with me' }).catch(function (e) { if (e && e.name === 'AbortError') return; viewer(b, name, 'Press and hold the picture, then choose Save or Share.'); });
+      if (phone()) { if (can && !share) { /* a plain download works in real browsers; in-app ones ignore it, so show the viewer too */ } viewer(b, name, 'Press and hold the picture to save or share it.'); return Promise.resolve(); }
+      saveFile(b, name); return Promise.resolve();
+    }
+    $('dl').onclick = function () { blob().then(function (b) { return deliver(b, 'study-card-' + m.username + '.png', 'image/png', false); }).catch(function () { msg('cm', 'Could not make the image in this browser.', 'err'); }); };
     $('sh').onclick = function () {
-      /* phones: open the system share sheet (any app); computers: copy the image to the clipboard */
-      var phone = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+      /* phones: system share sheet (or a press-and-hold viewer); computers: copy the image to the clipboard, else download it */
       blob().then(function (b) {
-        var f = new File([b], 'study-card-' + m.username + '.png', { type: 'image/png' }), canFile = navigator.canShare && navigator.canShare({ files: [f] });
-        function copy() { if (!(navigator.clipboard && window.ClipboardItem)) throw new Error('noclip'); return navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(function () { msg('cm', 'Card image copied. Paste it anywhere.', 'ok'); }); }
-        if (phone && canFile) return navigator.share({ files: [f], title: 'Study with me', text: 'Add me on Study Dashboards: ' + invite }).catch(function (e) { if (e && e.name === 'AbortError') return; return copy(); });
-        try { return copy().catch(function () { if (canFile) return navigator.share({ files: [f], title: 'Study with me' }); throw new Error('noshare'); }); }
-        catch (e) { if (canFile) return navigator.share({ files: [f], title: 'Study with me' }); throw e; }
-      }).catch(function (e) { if (e && e.name !== 'AbortError') msg('cm', 'Could not copy the image here. Use Download image instead.', 'err'); });
+        if (phone()) return deliver(b, 'study-card-' + m.username + '.png', 'image/png', true);
+        function dlfallback() { saveFile(b, 'study-card-' + m.username + '.png'); msg('cm', 'Could not copy here, so the image was downloaded.', 'ok'); }
+        if (!(navigator.clipboard && window.ClipboardItem)) return dlfallback();
+        return navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(function () { msg('cm', 'Card image copied. Paste it anywhere.', 'ok'); }, dlfallback);
+      }).catch(function () { msg('cm', 'Could not make the image in this browser.', 'err'); });
+    };
+    var gifBusy = false;
+    $('gif').onclick = function () {
+      if (gifBusy || !window.HubGif) return; gifBusy = true; var btn = $('gif'), old = btn.textContent;
+      HubGif.record(document.querySelector('#pcard svg'), { width: 600, fps: 14, secs: 3.6, progress: function (f) { btn.textContent = 'Making GIF… ' + Math.round(f * 100) + '%'; } })
+        .then(function (b) { return deliver(b, 'study-card-' + m.username + '.gif', 'image/gif', true); })
+        .catch(function () { msg('cm', 'Could not make a GIF in this browser. Use Download image instead.', 'err'); })
+        .then(function () { gifBusy = false; btn.textContent = old; });
     };
     $('sh').addEventListener('click', function () { S.questEvent('share'); }); $('cl').addEventListener('click', function () { S.questEvent('share'); });
     $('cl').onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(invite) : Promise.reject()).then(function () { msg('cm', 'Copied', 'ok'); }, function () { prompt('Copy your invite link:', invite); }); };
@@ -304,6 +347,16 @@
       var box = $('chbox'), L = S.level(m.xp, m.cls), cls = I.key(m.cls); clearTimeout(box._t);
       box.innerHTML = HubChars.svg(cls, L.tier, b.dataset.pose, { size: 190, id: 'main', cos: shownCos(m) });
       if (b.dataset.pose === 'attack' || b.dataset.pose === 'hit') box._t = setTimeout(function () { box.innerHTML = HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main', cos: shownCos(m) }); }, 900); }; });
+    function curWorn(m2) { return (m2.cos || []).filter(function (x) { return HubCos.BY[x] && HubCos.BY[x].cls === I.key(m2.cls); }); }
+    function lo(i) { return (((m.loadouts || {})[I.key(m.cls)]) || [])[i]; }
+    function lname(i) { var el = root.querySelector('[data-lname="' + i + '"]'); return el ? el.value : ''; }
+    function done(n) { state.me = n; render(); }
+    function fail(e) { msg('wdm', S.friendly(e), 'err'); }
+    [].forEach.call(root.querySelectorAll('[data-lsave]'), function (b) { b.onclick = function () { var i = +b.dataset.lsave; S.saveLoadout(i, lname(i) || (lo(i) && lo(i).name), curWorn(m)).then(done).catch(fail); }; });
+    [].forEach.call(root.querySelectorAll('[data-lren]'), function (b) { b.onclick = function () { var i = +b.dataset.lren; if (lo(i)) S.saveLoadout(i, lname(i), lo(i).ids).then(done).catch(fail); }; });
+    [].forEach.call(root.querySelectorAll('[data-ldel]'), function (b) { b.onclick = function () { var i = +b.dataset.ldel; if (confirm('Delete this loadout?')) S.saveLoadout(i, null, null).then(done).catch(fail); }; });
+    [].forEach.call(root.querySelectorAll('[data-lwear]'), function (b) { b.onclick = function () { var i = +b.dataset.lwear, l = lo(i); if (!l) return;
+      var on = sameSet(l.ids, curWorn(m)); S.setCos(on ? [] : l.ids.filter(function (x) { return (m.cos_have || []).indexOf(x) >= 0; })).then(done).catch(fail); }; });
     [].forEach.call(root.querySelectorAll('[data-ws]'), function (b) { b.onclick = function () { wardSlot = b.dataset.ws; render(); }; });
     [].forEach.call(root.querySelectorAll('[data-try]'), function (b) { b.onclick = function () { tryOn = tryOn === b.dataset.try ? null : b.dataset.try; render(); }; });
     [].forEach.call(root.querySelectorAll('[data-cos]'), function (b) { b.onclick = function () {
@@ -338,11 +391,11 @@
   function itemsCard(m) {
     var inv = m.inv || {}, keys = S.ITEM_ORDER.filter(function (k) { return inv[k] > 0; }), n = boostLeft(m);
     var rows = keys.map(function (k) {
-      var it = S.ITEMS[k], r = S.RARITY[it[2]], boost = /^xp/.test(k);
+      var it = S.ITEMS[k], r = S.RARITY[it[2]], boost = /^xp|^arena/.test(k);
       return '<div class="item-row"><span class="item-ic">' + it[1] + '</span><div class="item-tx"><b>' + E(it[0]) + '</b> <span class="rar-tag" style="background:' + r[1] + '">' + r[0] + '</span><span class="muted small">' + E(it[3]) + '</span></div><span class="item-n">×' + inv[k] + '</span>' +
         (boost ? '<button class="btn sm primary" data-use="' + k + '">Use</button>' : '<span class="muted small">auto</span>') + '</div>';
     }).join('');
-    return '<div class="card section"><h2>Items</h2><p class="muted small" style="margin:4px 0 8px">Boosters, streak freezes and charms drop from the <b>daily</b> chest. ' + (n ? 'A ×' + m.boost.mult + ' booster is running; using the same kind adds time.' : 'Boosters multiply every XP you earn while they run.') + '</p>' +
+    return '<div class="card section"><h2>Items</h2><p class="muted small" style="margin:4px 0 8px">Boosters, streak freezes, charms and arena tickets drop from the <b>daily</b> chest. Duels today: <b>' + (m.duels_used || 0) + ' / ' + (m.duels_cap || 5) + '</b> XP-earning. ' + (n ? 'A ×' + m.boost.mult + ' booster is running; using the same kind adds time.' : 'Boosters multiply every XP you earn while they run.') + '</p>' +
       (rows || '<p class="muted small">Nothing yet. Open daily chests to find some.</p>') + '<div class="so-msg" id="itm" role="status"></div></div>';
   }
   /* ---------- XP log ---------- */
