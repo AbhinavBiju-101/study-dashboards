@@ -1990,7 +1990,7 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 declare me uuid := auth.uid(); pr profiles%rowtype;
 begin
   if me is null then raise exception 'not_signed_in'; end if;
-  if p_kind not in ('read_weak', 'share') then raise exception 'bad_quest'; end if;
+  if p_kind not in ('read_weak', 'share', 'review', 'insights') then raise exception 'bad_quest'; end if;
   select * into pr from profiles where user_id = me; if not found then return; end if;
   insert into quest_events (user_id, day, kind) values (me, local_today(pr.tz_min), p_kind) on conflict do nothing;
 end $$;
