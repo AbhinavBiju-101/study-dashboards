@@ -1,0 +1,80 @@
+<svg viewBox="0 0 840 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where traditional knowledge shows up" font-family="Georgia, serif">
+<rect width="840" height="640" fill="#fffdf8"/>
+<text x="420.0" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2118">Where traditional knowledge shows up</text>
+<line x1="420.0" y1="328.0" x2="420.0" y2="93.0" stroke="#cdbf9f" stroke-width="2"/>
+<line x1="420.0" y1="328.0" x2="585.0" y2="124.5" stroke="#cdbf9f" stroke-width="2"/>
+<line x1="420.0" y1="328.0" x2="705.8" y2="210.5" stroke="#cdbf9f" stroke-width="2"/>
+<line x1="420.0" y1="328.0" x2="750.0" y2="328.0" stroke="#cdbf9f" stroke-width="2"/>
+<line x1="420.0" y1="328.0" x2="705.8" y2="445.5" stroke="#cdbf9f" stroke-width="2"/>
+<line x1="420.0" y1="328.0" x2="585.0" y2="531.5" stroke="#cdbf9f" stroke-width="2"/>
+<line x1="420.0" y1="328.0" x2="420.0" y2="563.0" stroke="#cdbf9f" stroke-width="2"/>
+<line x1="420.0" y1="328.0" x2="255.0" y2="531.5" stroke="#cdbf9f" stroke-width="2"/>
+<line x1="420.0" y1="328.0" x2="134.2" y2="445.5" stroke="#cdbf9f" stroke-width="2"/>
+<line x1="420.0" y1="328.0" x2="90.0" y2="328.0" stroke="#cdbf9f" stroke-width="2"/>
+<line x1="420.0" y1="328.0" x2="134.2" y2="210.5" stroke="#cdbf9f" stroke-width="2"/>
+<line x1="420.0" y1="328.0" x2="255.0" y2="124.5" stroke="#cdbf9f" stroke-width="2"/>
+<ellipse cx="420.0" cy="328.0" rx="92" ry="52" fill="#9a3412" stroke="#7c2a0e" stroke-width="2"/>
+<text x="420.0" y="315.0" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Scope of</text>
+<text x="420.0" y="333.0" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Traditional</text>
+<text x="420.0" y="351.0" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Knowledge</text>
+<rect x="335.0" y="64.0" width="170" height="58" rx="9" fill="#ffffff" stroke="#9a3412" stroke-width="2.4"/>
+<rect x="335.0" y="64.0" width="8" height="58" rx="3" fill="#9a3412"/>
+<text x="424.0" y="82.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Agriculture</text>
+<text x="424.0" y="98.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">&amp; food</text>
+<text x="424.0" y="114.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">seeds, millets, rotation</text>
+<rect x="500.0" y="95.5" width="170" height="58" rx="9" fill="#ffffff" stroke="#1d4e89" stroke-width="2.4"/>
+<rect x="500.0" y="95.5" width="8" height="58" rx="3" fill="#1d4e89"/>
+<text x="589.0" y="113.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Medicine</text>
+<text x="589.0" y="129.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">&amp; health</text>
+<text x="589.0" y="145.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Ayurveda, Siddha, Yoga</text>
+<rect x="620.8" y="181.5" width="170" height="58" rx="9" fill="#ffffff" stroke="#1f6b45" stroke-width="2.4"/>
+<rect x="620.8" y="181.5" width="8" height="58" rx="3" fill="#1f6b45"/>
+<text x="709.8" y="199.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Water</text>
+<text x="709.8" y="215.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">management</text>
+<text x="709.8" y="231.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">eri, johad, stepwells</text>
+<rect x="665.0" y="299.0" width="170" height="58" rx="9" fill="#ffffff" stroke="#5b3a8c" stroke-width="2.4"/>
+<rect x="665.0" y="299.0" width="8" height="58" rx="3" fill="#5b3a8c"/>
+<text x="754.0" y="317.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Architecture</text>
+<text x="754.0" y="333.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">&amp; planning</text>
+<text x="754.0" y="349.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Vastu, temple, vernacular</text>
+<rect x="620.8" y="416.5" width="170" height="58" rx="9" fill="#ffffff" stroke="#a16207" stroke-width="2.4"/>
+<rect x="620.8" y="416.5" width="8" height="58" rx="3" fill="#a16207"/>
+<text x="709.8" y="434.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Metals</text>
+<text x="709.8" y="450.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">&amp; materials</text>
+<text x="709.8" y="466.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">iron pillar, wootz, bronze</text>
+<rect x="500.0" y="502.5" width="170" height="58" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="2.4"/>
+<rect x="500.0" y="502.5" width="8" height="58" rx="3" fill="#0f766e"/>
+<text x="589.0" y="520.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Textiles</text>
+<text x="589.0" y="536.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">&amp; crafts</text>
+<text x="589.0" y="552.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">weaving, dyeing, pottery</text>
+<rect x="335.0" y="534.0" width="170" height="58" rx="9" fill="#ffffff" stroke="#b4235a" stroke-width="2.4"/>
+<rect x="335.0" y="534.0" width="8" height="58" rx="3" fill="#b4235a"/>
+<text x="424.0" y="552.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Maths &amp;</text>
+<text x="424.0" y="568.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">astronomy</text>
+<text x="424.0" y="584.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">zero, calendars, Jyotisha</text>
+<rect x="170.0" y="502.5" width="170" height="58" rx="9" fill="#ffffff" stroke="#4d5b1a" stroke-width="2.4"/>
+<rect x="170.0" y="502.5" width="8" height="58" rx="3" fill="#4d5b1a"/>
+<text x="259.0" y="520.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Performing</text>
+<text x="259.0" y="536.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">arts</text>
+<text x="259.0" y="552.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">dance, music, theatre</text>
+<rect x="49.2" y="416.5" width="170" height="58" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="2.4"/>
+<rect x="49.2" y="416.5" width="8" height="58" rx="3" fill="#7c3aed"/>
+<text x="138.2" y="434.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Ecology &amp;</text>
+<text x="138.2" y="450.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">conservation</text>
+<text x="138.2" y="466.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">sacred groves, commons</text>
+<rect x="5.0" y="299.0" width="170" height="58" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.4"/>
+<rect x="5.0" y="299.0" width="8" height="58" rx="3" fill="#b45309"/>
+<text x="94.0" y="317.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Governance</text>
+<text x="94.0" y="333.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">&amp; law</text>
+<text x="94.0" y="349.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Dharmashastra, Arthashastra</text>
+<rect x="49.2" y="181.5" width="170" height="58" rx="9" fill="#ffffff" stroke="#0369a1" stroke-width="2.4"/>
+<rect x="49.2" y="181.5" width="8" height="58" rx="3" fill="#0369a1"/>
+<text x="138.2" y="199.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Language &amp;</text>
+<text x="138.2" y="215.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">literature</text>
+<text x="138.2" y="231.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">grammar, epics, folk song</text>
+<rect x="170.0" y="95.5" width="170" height="58" rx="9" fill="#ffffff" stroke="#6b4423" stroke-width="2.4"/>
+<rect x="170.0" y="95.5" width="8" height="58" rx="3" fill="#6b4423"/>
+<text x="259.0" y="113.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Philosophy &amp;</text>
+<text x="259.0" y="129.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">spirituality</text>
+<text x="259.0" y="145.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">darshanas, yoga, ethics</text>
+</svg>

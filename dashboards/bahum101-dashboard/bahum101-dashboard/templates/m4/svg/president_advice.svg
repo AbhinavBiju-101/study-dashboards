@@ -1,0 +1,22 @@
+<svg viewBox="0 0 780 129.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Advice and the President" font-family="Georgia, serif">
+<defs><marker id="ah-president-advice" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3a"/></marker></defs>
+<rect width="780" height="129.0" fill="#fffdf8"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2b2118">Advice and the President</text>
+<rect x="20.0" y="46.0" width="224.0" height="65.0" rx="9" fill="#ffffff" stroke="#9a3412" stroke-width="2.2"/>
+<rect x="20.0" y="46.0" width="7" height="65.0" rx="3" fill="#9a3412"/>
+<text x="135.5" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Article 74(1)</text>
+<text x="135.5" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Council of Ministers aids and</text>
+<text x="135.5" y="100.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">advises</text>
+<line x1="247.0" y1="78.5" x2="275.0" y2="78.5" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-president-advice)"/>
+<rect x="278.0" y="46.0" width="224.0" height="65.0" rx="9" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+<rect x="278.0" y="46.0" width="7" height="65.0" rx="3" fill="#1e3a8a"/>
+<text x="393.5" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">42nd Amendment, 1976</text>
+<text x="393.5" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">President 'shall' act on that</text>
+<text x="393.5" y="100.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">advice</text>
+<line x1="505.0" y1="78.5" x2="533.0" y2="78.5" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-president-advice)"/>
+<rect x="536.0" y="46.0" width="224.0" height="65.0" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+<rect x="536.0" y="46.0" width="7" height="65.0" rx="3" fill="#0f766e"/>
+<text x="651.5" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">44th Amendment, 1978</text>
+<text x="651.5" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">May send it back once; must</text>
+<text x="651.5" y="100.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">follow the second advice</text>
+</svg>

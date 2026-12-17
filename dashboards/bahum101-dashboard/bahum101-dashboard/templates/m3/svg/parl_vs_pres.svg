@@ -1,0 +1,41 @@
+<svg viewBox="0 0 780 223" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two models of government" font-family="Georgia, serif">
+<defs><marker id="ah-parl-vs-pres" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3a"/></marker></defs>
+<rect width="780" height="223" fill="#fffdf8"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2b2118">Two models of government</text>
+<rect x="20" y="44" width="170" height="30" fill="#1e3a8a"/>
+<text x="105.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Feature</text>
+<rect x="190" y="44" width="290" height="30" fill="#1e3a8a"/>
+<text x="335.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Parliamentary (India)</text>
+<rect x="480" y="44" width="280" height="30" fill="#1e3a8a"/>
+<text x="620.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Presidential (USA)</text>
+<rect x="20" y="74" width="170" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="93.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">Head of state</text>
+<rect x="190" y="74" width="290" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="198.0" y="93.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">President, largely formal</text>
+<rect x="480" y="74" width="280" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="488.0" y="93.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">President, also head of government</text>
+<rect x="20" y="101" width="170" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="28.0" y="120.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">Real executive</text>
+<rect x="190" y="101" width="290" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="198.0" y="120.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Prime Minister and Council of Ministers</text>
+<rect x="480" y="101" width="280" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="488.0" y="120.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">President</text>
+<rect x="20" y="128" width="170" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="147.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">Executive and legislature</text>
+<rect x="190" y="128" width="290" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="198.0" y="147.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Ministers are members of Parliament</text>
+<rect x="480" y="128" width="280" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="488.0" y="147.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Separate; executive not in Congress</text>
+<rect x="20" y="155" width="170" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="28.0" y="174.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">Accountability</text>
+<rect x="190" y="155" width="290" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="198.0" y="174.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Collective responsibility to Lok Sabha</text>
+<rect x="480" y="155" width="280" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="488.0" y="174.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Fixed term; impeachment only</text>
+<rect x="20" y="182" width="170" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="201.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">Government can fall?</text>
+<rect x="190" y="182" width="290" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="198.0" y="201.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Yes, by losing a vote of confidence</text>
+<rect x="480" y="182" width="280" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="488.0" y="201.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">No, not by a vote of no confidence</text>
+</svg>

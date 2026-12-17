@@ -1,0 +1,30 @@
+<svg viewBox="0 0 780 186.5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Federal features of the Constitution" font-family="Georgia, serif">
+<defs><marker id="ah-fed-features" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3a"/></marker></defs>
+<rect width="780" height="186.5" fill="#fffdf8"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2b2118">Federal features of the Constitution</text>
+<rect x="20.0" y="44.0" width="237.3" height="49.5" rx="9" fill="#ffffff" stroke="#9a3412" stroke-width="2.2"/>
+<rect x="20.0" y="44.0" width="7" height="49.5" rx="3" fill="#9a3412"/>
+<text x="142.2" y="65.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Two levels</text>
+<text x="142.2" y="83.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Union and State governments</text>
+<rect x="271.3" y="44.0" width="237.3" height="49.5" rx="9" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+<rect x="271.3" y="44.0" width="7" height="49.5" rx="3" fill="#1e3a8a"/>
+<text x="393.5" y="65.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Written constitution</text>
+<text x="393.5" y="83.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Powers set out in the text</text>
+<rect x="522.7" y="44.0" width="237.3" height="49.5" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+<rect x="522.7" y="44.0" width="7" height="49.5" rx="3" fill="#0f766e"/>
+<text x="644.8" y="65.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Division of powers</text>
+<text x="644.8" y="83.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Seventh Schedule</text>
+<rect x="20.0" y="107.5" width="237.3" height="65.0" rx="9" fill="#ffffff" stroke="#5b3a8c" stroke-width="2.2"/>
+<rect x="20.0" y="107.5" width="7" height="65.0" rx="3" fill="#5b3a8c"/>
+<text x="142.2" y="128.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Independent judiciary</text>
+<text x="142.2" y="146.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Umpire in disputes</text>
+<rect x="271.3" y="107.5" width="237.3" height="65.0" rx="9" fill="#ffffff" stroke="#a16207" stroke-width="2.2"/>
+<rect x="271.3" y="107.5" width="7" height="65.0" rx="3" fill="#a16207"/>
+<text x="393.5" y="128.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Rigid on federal matters</text>
+<text x="393.5" y="146.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Some amendments need State</text>
+<text x="393.5" y="162.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">ratification</text>
+<rect x="522.7" y="107.5" width="237.3" height="65.0" rx="9" fill="#ffffff" stroke="#b4235a" stroke-width="2.2"/>
+<rect x="522.7" y="107.5" width="7" height="65.0" rx="3" fill="#b4235a"/>
+<text x="644.8" y="128.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Bicameral Parliament</text>
+<text x="644.8" y="146.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Rajya Sabha represents States</text>
+</svg>

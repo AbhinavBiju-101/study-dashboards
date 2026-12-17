@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ course.code }} {{ course.title }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="topnav" aria-label="Main">
+  <a class="brand" href="{{ url_for('index') }}">{{ course.code }} &middot; {{ course.title }}</a>
+  <a class="nl {% if request.endpoint == 'index' %}on{% endif %}" href="{{ url_for('index') }}">Dashboard</a>
+  {% for m in avail_modules %}
+  <a class="nl {% if request.view_args and request.view_args.get('n') == m.n %}on{% endif %}" href="{{ url_for('module', n=m.n) }}">Module {{ m.n }}</a>
+  {% endfor %}
+  <a class="nl {% if request.endpoint == 'recap' %}on{% endif %}" href="{{ url_for('recap') }}">Recap</a>
+  <a class="nl {% if request.endpoint and request.endpoint.startswith('quiz') %}on{% endif %}" href="{{ url_for('quiz_setup') }}">Quiz</a>
+  <span class="sp"></span>
+</nav>
+{% block body %}{% endblock %}
+<footer class="site">
+  {{ course.code }} {{ course.title }} &middot; study notes drafted for revision, not an official text. Verify exam-critical facts against your textbooks.
+</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

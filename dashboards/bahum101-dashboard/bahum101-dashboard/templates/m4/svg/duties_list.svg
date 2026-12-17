@@ -1,0 +1,53 @@
+<svg viewBox="0 0 780 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The eleven Fundamental Duties" font-family="Georgia, serif">
+<defs><marker id="ah-duties-list" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3a"/></marker></defs>
+<rect width="780" height="385" fill="#fffdf8"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2b2118">The eleven Fundamental Duties</text>
+<rect x="20" y="44" width="70" height="30" fill="#9a3412"/>
+<text x="55.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">51A</text>
+<rect x="90" y="44" width="670" height="30" fill="#9a3412"/>
+<text x="425.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Duty (short form)</text>
+<rect x="20" y="74" width="70" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="93.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">(a)</text>
+<rect x="90" y="74" width="670" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="98.0" y="93.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Respect the Constitution, the national flag and the national anthem</text>
+<rect x="20" y="101" width="70" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="28.0" y="120.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">(b)</text>
+<rect x="90" y="101" width="670" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="98.0" y="120.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Cherish the ideals of the freedom struggle</text>
+<rect x="20" y="128" width="70" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="147.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">(c)</text>
+<rect x="90" y="128" width="670" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="98.0" y="147.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Uphold sovereignty, unity and integrity of India</text>
+<rect x="20" y="155" width="70" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="28.0" y="174.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">(d)</text>
+<rect x="90" y="155" width="670" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="98.0" y="174.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Defend the country and render national service when called</text>
+<rect x="20" y="182" width="70" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="201.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">(e)</text>
+<rect x="90" y="182" width="670" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="98.0" y="201.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Promote harmony; renounce practices demeaning to women</text>
+<rect x="20" y="209" width="70" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="28.0" y="228.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">(f)</text>
+<rect x="90" y="209" width="670" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="98.0" y="228.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Value and preserve the composite culture</text>
+<rect x="20" y="236" width="70" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="255.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">(g)</text>
+<rect x="90" y="236" width="670" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="98.0" y="255.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Protect and improve the natural environment</text>
+<rect x="20" y="263" width="70" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="28.0" y="282.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">(h)</text>
+<rect x="90" y="263" width="670" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="98.0" y="282.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Develop scientific temper, humanism and inquiry</text>
+<rect x="20" y="290" width="70" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="309.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">(i)</text>
+<rect x="90" y="290" width="670" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="98.0" y="309.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Safeguard public property; abjure violence</text>
+<rect x="20" y="317" width="70" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="28.0" y="336.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">(j)</text>
+<rect x="90" y="317" width="670" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="98.0" y="336.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Strive towards excellence</text>
+<rect x="20" y="344" width="70" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="363.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">(k)</text>
+<rect x="90" y="344" width="670" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="98.0" y="363.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Parent or guardian to provide education to child aged 6-14</text>
+</svg>

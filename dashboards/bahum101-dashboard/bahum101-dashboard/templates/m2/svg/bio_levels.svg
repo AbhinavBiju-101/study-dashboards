@@ -1,0 +1,24 @@
+<svg viewBox="0 0 780 230.5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three levels of biodiversity" font-family="Georgia, serif">
+<defs><marker id="ah-bio-levels" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3a"/></marker></defs>
+<rect width="780" height="230.5" fill="#fffdf8"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2b2118">Three levels of biodiversity</text>
+<rect x="20.0" y="46.0" width="470.0" height="49.5" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+<rect x="20.0" y="46.0" width="7" height="49.5" rx="3" fill="#0f766e"/>
+<text x="258.5" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Genetic diversity</text>
+<text x="258.5" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Differences within one species, e.g. thousands of rice landraces</text>
+<rect x="20.0" y="105.5" width="470.0" height="49.5" rx="9" fill="#ffffff" stroke="#1d4e89" stroke-width="2.2"/>
+<rect x="20.0" y="105.5" width="7" height="49.5" rx="3" fill="#1d4e89"/>
+<text x="258.5" y="126.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Species diversity</text>
+<text x="258.5" y="144.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">How many species, and how evenly spread, in an area</text>
+<rect x="20.0" y="165.0" width="470.0" height="49.5" rx="9" fill="#ffffff" stroke="#9a3412" stroke-width="2.2"/>
+<rect x="20.0" y="165.0" width="7" height="49.5" rx="3" fill="#9a3412"/>
+<text x="258.5" y="186.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Ecosystem diversity</text>
+<text x="258.5" y="204.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Forests, wetlands, grasslands, deserts, coasts and their communities</text>
+<rect x="510" y="46" width="250" height="174.5" rx="10" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="522.0" y="68.0" text-anchor="start" font-size="13" font-weight="700" fill="#2b2118">Why three levels?</text>
+<text x="522.0" y="89.0" text-anchor="start" font-size="12" font-weight="400" fill="#2b2118">Protecting species alone is not</text>
+<text x="522.0" y="106.0" text-anchor="start" font-size="12" font-weight="400" fill="#2b2118">enough.</text>
+<text x="522.0" y="127.0" text-anchor="start" font-size="12" font-weight="400" fill="#2b2118">A species with little genetic</text>
+<text x="522.0" y="144.0" text-anchor="start" font-size="12" font-weight="400" fill="#2b2118">variety, or a habitat that is gone,</text>
+<text x="522.0" y="161.0" text-anchor="start" font-size="12" font-weight="400" fill="#2b2118">is already at risk.</text>
+</svg>

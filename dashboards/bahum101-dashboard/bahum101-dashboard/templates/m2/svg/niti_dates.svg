@@ -1,0 +1,42 @@
+<svg viewBox="0 0 780 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three texts, three dating problems (circle = traditional date, bar = scholarly estimates)" font-family="Georgia, serif">
+<defs><marker id="ah-niti-dates" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3a"/></marker></defs>
+<rect width="780" height="216" fill="#fffdf8"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2b2118">Three texts, three dating problems (circle = traditional date, bar = scholarly estimates)</text>
+<line x1="230.0" y1="44" x2="230.0" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="230.0" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">-400</text>
+<line x1="275.2" y1="44" x2="275.2" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="275.2" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">-200</text>
+<line x1="320.4" y1="44" x2="320.4" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="320.4" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">0</text>
+<line x1="365.7" y1="44" x2="365.7" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="365.7" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">200</text>
+<line x1="410.9" y1="44" x2="410.9" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="410.9" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">400</text>
+<line x1="456.1" y1="44" x2="456.1" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="456.1" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">600</text>
+<line x1="501.3" y1="44" x2="501.3" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="501.3" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">800</text>
+<line x1="546.5" y1="44" x2="546.5" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="546.5" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">1000</text>
+<line x1="591.7" y1="44" x2="591.7" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="591.7" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">1200</text>
+<line x1="637.0" y1="44" x2="637.0" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="637.0" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">1400</text>
+<line x1="682.2" y1="44" x2="682.2" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="682.2" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">1600</text>
+<line x1="727.4" y1="44" x2="727.4" y2="152" stroke="#e8dfc9" stroke-width="1"/>
+<text x="727.4" y="168.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">1800</text>
+<text x="490.0" y="185.0" text-anchor="middle" font-size="11" font-weight="400" fill="#2b2118">year (negative = BCE)</text>
+<text x="220.0" y="70.0" text-anchor="end" font-size="12" font-weight="700" fill="#2b2118">Arthashastra (scholarly range)</text>
+<rect x="286.5" y="57" width="101.7" height="20" rx="4" fill="#0f766e" opacity="0.85"/>
+<circle cx="252.6" cy="67" r="5.5" fill="#ffffff" stroke="#2b2118" stroke-width="2"/>
+<text x="394.3" y="71.0" text-anchor="start" font-size="10.5" font-weight="400" fill="#2b2118">traditional date: 3rd c. BCE</text>
+<text x="220.0" y="104.0" text-anchor="end" font-size="12" font-weight="700" fill="#2b2118">Kamandaka Niti (scholarly range)</text>
+<rect x="388.3" y="91" width="90.4" height="20" rx="4" fill="#1d4e89" opacity="0.85"/>
+<circle cx="252.6" cy="101" r="5.5" fill="#ffffff" stroke="#2b2118" stroke-width="2"/>
+<text x="484.7" y="105.0" text-anchor="start" font-size="10.5" font-weight="400" fill="#2b2118">tradition: 4th-3rd c. BCE</text>
+<text x="220.0" y="138.0" text-anchor="end" font-size="12" font-weight="700" fill="#2b2118">Sukraniti (proposals)</text>
+<rect x="388.3" y="125" width="361.7" height="20" rx="4" fill="#9a3412" opacity="0.85"/>
+<text x="382.3" y="139.0" text-anchor="end" font-size="10.5" font-weight="400" fill="#2b2118">4th to 19th c. proposed</text>
+<text x="390.0" y="210.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Only the broad shape is agreed: Arthashastra first, Kamandaka built on it.</text>
+</svg>

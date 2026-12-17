@@ -1,0 +1,1479 @@
+{
+  "course": {
+    "code": "BAHUM101",
+    "title": "India Studies",
+    "ltpc": "1 0 0 1",
+    "evaluation": "Quiz and FAT",
+    "syllabus_version": "1.0"
+  },
+  "modules": [
+    {
+      "n": 1,
+      "key": "m1",
+      "title": "Traditional Knowledge, Culture & Civilization",
+      "short": "Traditional Knowledge",
+      "hours": 3,
+      "color": "#9a3412",
+      "scope": "full",
+      "syllabus": "Traditional Knowledge: definition, nature, characteristics, scope and importance - Kinds of traditional knowledge: Vedas, Upanishads, Sastras - Traditional knowledge vs. Indigenous knowledge vs. Western knowledge - Introduction to culture and civilization - Features of Indian culture.",
+      "topics": [
+        {
+          "id": "m1-tk",
+          "title": "Traditional Knowledge: Definition, Nature, Characteristics, Scope and Importance",
+          "summary": "What traditional knowledge (TK) is, how it is passed on, what it covers and why it still matters.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m1-tk-what-is-knowledge",
+              "title": "What is knowledge? Data, information, knowledge, wisdom",
+              "summary": "The ladder from raw data to wisdom, and the Indian idea of pramanas (valid means of knowing).",
+              "extra": true
+            },
+            {
+              "id": "m1-tk-definition",
+              "title": "Defining traditional knowledge",
+              "summary": "Working definitions from WIPO, CBD and Indian usage; the key words inside any definition.",
+              "extra": false
+            },
+            {
+              "id": "m1-tk-nature",
+              "title": "Nature of traditional knowledge",
+              "summary": "Oral and written, collective, holistic, experiential, dynamic and tied to place and community.",
+              "extra": false
+            },
+            {
+              "id": "m1-tk-characteristics",
+              "title": "Characteristics of traditional knowledge",
+              "summary": "The defining features, each with an example, plus the common wrong beliefs about them.",
+              "extra": false
+            },
+            {
+              "id": "m1-tk-scope",
+              "title": "Scope of traditional knowledge",
+              "summary": "The fields it spans: agriculture, medicine, water, architecture, crafts, arts, ecology, governance.",
+              "extra": false
+            },
+            {
+              "id": "m1-tk-importance",
+              "title": "Importance of traditional knowledge",
+              "summary": "Cultural, economic, ecological, health and sustainability reasons it matters today.",
+              "extra": false
+            },
+            {
+              "id": "m1-tk-protection",
+              "title": "Protecting traditional knowledge: biopiracy, TKDL, GI and Nagoya",
+              "summary": "Turmeric, neem and basmati disputes; India's TKDL, the Biological Diversity Act and benefit sharing.",
+              "extra": true
+            }
+          ],
+          "n_extra": 2
+        },
+        {
+          "id": "m1-kinds",
+          "title": "Kinds of Traditional Knowledge: Vedas, Upanishads, Sastras",
+          "summary": "The major textual streams of Indian traditional knowledge and how they relate to each other.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m1-kinds-classification",
+              "title": "A map of the kinds: Shruti, Smriti and living traditions",
+              "summary": "One overview tree that places every text family covered in this topic.",
+              "extra": true
+            },
+            {
+              "id": "m1-kinds-vedas",
+              "title": "The four Vedas",
+              "summary": "Rig, Yajur, Sama and Atharva: contents, character and what each is used for.",
+              "extra": false
+            },
+            {
+              "id": "m1-kinds-veda-structure",
+              "title": "Inside a Veda: Samhita, Brahmana, Aranyaka, Upanishad",
+              "summary": "The four layers of each Veda, from hymns to ritual manuals to philosophy.",
+              "extra": true
+            },
+            {
+              "id": "m1-kinds-vedangas",
+              "title": "The Vedangas: six limbs for understanding the Vedas",
+              "summary": "Phonetics, ritual, grammar, etymology, metre and astronomy as support sciences.",
+              "extra": true
+            },
+            {
+              "id": "m1-kinds-upanishads",
+              "title": "The Upanishads",
+              "summary": "What the word means, the principal Upanishads, and the shift from ritual to inquiry.",
+              "extra": false
+            },
+            {
+              "id": "m1-kinds-upanishad-ideas",
+              "title": "Central ideas of the Upanishads",
+              "summary": "Atman, Brahman, the mahavakyas, karma, samsara and moksha.",
+              "extra": true
+            },
+            {
+              "id": "m1-kinds-shastras",
+              "title": "Sastras: systematic treatises",
+              "summary": "What a sastra is, its major families, and how it differs from Shruti.",
+              "extra": false
+            },
+            {
+              "id": "m1-kinds-upavedas",
+              "title": "Upavedas and applied sciences",
+              "summary": "Ayurveda, Dhanurveda, Gandharvaveda and Sthapatyaveda as applied knowledge streams.",
+              "extra": true
+            },
+            {
+              "id": "m1-kinds-darshanas",
+              "title": "The six darshanas and other schools of thought",
+              "summary": "Nyaya, Vaisheshika, Samkhya, Yoga, Mimamsa, Vedanta, plus Charvaka, Jain and Buddhist schools.",
+              "extra": true
+            },
+            {
+              "id": "m1-kinds-itihasa-purana",
+              "title": "Itihasa and Purana: epics, Puranas and the Gita",
+              "summary": "Ramayana, Mahabharata, the Puranas and how stories carry knowledge to ordinary people.",
+              "extra": true
+            },
+            {
+              "id": "m1-kinds-living-traditions",
+              "title": "Living and oral traditions beyond the texts",
+              "summary": "Folk, tribal, artisan and household knowledge that never entered a manuscript.",
+              "extra": true
+            }
+          ],
+          "n_extra": 8
+        },
+        {
+          "id": "m1-compare",
+          "title": "Traditional vs. Indigenous vs. Western Knowledge",
+          "summary": "Three overlapping ways of knowing, compared on source, method, validation and use.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m1-compare-indigenous",
+              "title": "Indigenous knowledge",
+              "summary": "Place-based knowledge of a people living in close relation with their land.",
+              "extra": false
+            },
+            {
+              "id": "m1-compare-traditional",
+              "title": "Traditional knowledge and how it relates to indigenous knowledge",
+              "summary": "Why the two terms overlap, and where they differ.",
+              "extra": false
+            },
+            {
+              "id": "m1-compare-western",
+              "title": "Western (modern scientific) knowledge",
+              "summary": "Its method, institutions, strengths and limits.",
+              "extra": false
+            },
+            {
+              "id": "m1-compare-comparison",
+              "title": "Side-by-side comparison",
+              "summary": "A full table across source, transmission, validation, scale, worldview and use.",
+              "extra": false
+            },
+            {
+              "id": "m1-compare-case-studies",
+              "title": "Case studies: where the systems met",
+              "summary": "Willow and aspirin, artemisinin, the Kani tribe's Arogyapacha and Jeevani.",
+              "extra": true
+            },
+            {
+              "id": "m1-compare-integration",
+              "title": "Dialogue and integration: consent, credit and benefit sharing",
+              "summary": "How the three can be combined responsibly instead of one dismissing another.",
+              "extra": true
+            }
+          ],
+          "n_extra": 2
+        },
+        {
+          "id": "m1-culture",
+          "title": "Introduction to Culture and Civilization",
+          "summary": "The meaning of culture and civilization, how they differ, and how Indian civilization unfolded.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m1-culture-culture-meaning",
+              "title": "Meaning of culture",
+              "summary": "Culture as the shared way of life: ideas, values, customs and objects.",
+              "extra": false
+            },
+            {
+              "id": "m1-culture-civilization-meaning",
+              "title": "Meaning of civilization",
+              "summary": "Cities, writing, specialised work, trade and state organisation.",
+              "extra": false
+            },
+            {
+              "id": "m1-culture-difference",
+              "title": "Culture versus civilization",
+              "summary": "Inner and outer, how the two interact, and why the terms are not opposites.",
+              "extra": false
+            },
+            {
+              "id": "m1-culture-elements",
+              "title": "Elements of culture",
+              "summary": "Material and non-material culture; values, norms, beliefs, symbols, language.",
+              "extra": true
+            },
+            {
+              "id": "m1-culture-dynamics",
+              "title": "How cultures change: diffusion, acculturation, assimilation",
+              "summary": "Why no living culture is frozen, with Indian illustrations.",
+              "extra": true
+            },
+            {
+              "id": "m1-culture-timeline",
+              "title": "A timeline of Indian civilization",
+              "summary": "From the Indus cities to the modern Republic in one connected sweep.",
+              "extra": true
+            },
+            {
+              "id": "m1-culture-continuity",
+              "title": "Why Indian civilization is called continuous",
+              "summary": "What continuity does and does not mean, with the evidence usually cited.",
+              "extra": true
+            }
+          ],
+          "n_extra": 4
+        },
+        {
+          "id": "m1-features",
+          "title": "Features of Indian Culture",
+          "summary": "The recurring traits that give Indian culture its character, and honest critical perspectives on them.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m1-features-unity-diversity",
+              "title": "Unity in diversity",
+              "summary": "How many languages, faiths and regions sit inside one shared civilization.",
+              "extra": false
+            },
+            {
+              "id": "m1-features-spirituality-dharma",
+              "title": "Spirituality and the idea of Dharma",
+              "summary": "The spiritual outlook, dharma as duty and order, and the four goals of life.",
+              "extra": false
+            },
+            {
+              "id": "m1-features-pluralism",
+              "title": "Tolerance, pluralism and synthesis",
+              "summary": "Openness to many paths, and the long history of cultural blending.",
+              "extra": false
+            },
+            {
+              "id": "m1-features-continuity-adaptability",
+              "title": "Continuity and adaptability",
+              "summary": "Holding on to core ideas while absorbing change.",
+              "extra": false
+            },
+            {
+              "id": "m1-features-social-institutions",
+              "title": "Social institutions: family, ashramas and samskaras",
+              "summary": "The family, the four stages of life, life-cycle rites and the varna-jati debate.",
+              "extra": true
+            },
+            {
+              "id": "m1-features-arts-languages",
+              "title": "Languages, literature, arts and architecture",
+              "summary": "Classical languages, dance and music, and the major architectural styles.",
+              "extra": true
+            },
+            {
+              "id": "m1-features-festivals",
+              "title": "Festivals, customs and the cultural calendar",
+              "summary": "Why festivals are repeated lessons in values, seasons and community.",
+              "extra": true
+            },
+            {
+              "id": "m1-features-values",
+              "title": "Core values: Vasudhaiva Kutumbakam, Ahimsa, Seva",
+              "summary": "The value vocabulary that shows up across texts, laws and daily life.",
+              "extra": true
+            },
+            {
+              "id": "m1-features-critical",
+              "title": "Critical perspectives and contemporary challenges",
+              "summary": "Inequality, gender, change and the danger of romanticising any culture.",
+              "extra": true
+            }
+          ],
+          "n_extra": 5
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "key": "m2",
+      "title": "Science, Technology & Knowledge Traditions in India",
+      "short": "Science & Technology",
+      "hours": 3,
+      "color": "#0f766e",
+      "scope": "full",
+      "syllabus": "Scientific and technological developments in Ancient, Medieval, and Modern India - Importance of biodiversity in India - Arthashastra, Sukraniti, Kamandaka Niti - Contemporary need for incorporating Indian knowledge systems (IKS) - Indian Knowledge System in NEP 2020.",
+      "topics": [
+        {
+          "id": "m2-sci",
+          "title": "Scientific and Technological Developments in Ancient, Medieval and Modern India",
+          "summary": "A period-by-period tour of what Indians discovered, built and measured, with the evidence for each claim.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m2-sci-reading-history",
+              "title": "Reading the history of Indian science: sources, periods and cautions",
+              "summary": "What counts as evidence for an old discovery, how dates are fixed and why some dates stay uncertain.",
+              "extra": true
+            },
+            {
+              "id": "m2-sci-indus",
+              "title": "Ancient I: Indus Valley technology",
+              "summary": "Planned cities, drains, standard bricks and weights, bead and metal crafts, and early dentistry.",
+              "extra": false
+            },
+            {
+              "id": "m2-sci-maths",
+              "title": "Ancient II: Mathematics, numerals and zero",
+              "summary": "Place value, zero, the Sulba geometry, Pingala, Aryabhata, Brahmagupta and the road to the West.",
+              "extra": false
+            },
+            {
+              "id": "m2-sci-astronomy",
+              "title": "Ancient III: Astronomy and the calendar",
+              "summary": "Vedanga Jyotisha, the Siddhantas, Aryabhata's rotating Earth and how the panchang works.",
+              "extra": false
+            },
+            {
+              "id": "m2-sci-medicine",
+              "title": "Ancient IV: Medicine and surgery",
+              "summary": "Charaka, Sushruta, the eight branches of Ayurveda, nasal reconstruction and preventive care.",
+              "extra": false
+            },
+            {
+              "id": "m2-sci-metallurgy",
+              "title": "Ancient V: Metallurgy, materials and everyday technology",
+              "summary": "Iron pillar, wootz steel, zinc distillation, lost-wax bronze, cotton, dyes, sugar and chess.",
+              "extra": false
+            },
+            {
+              "id": "m2-sci-water-civil",
+              "title": "Ancient VI: Water, irrigation and civil engineering",
+              "summary": "Dholavira's reservoirs, the Grand Anicut, stepwells, rock-cut temples and living root bridges.",
+              "extra": false
+            },
+            {
+              "id": "m2-sci-language-logic",
+              "title": "Language and logic as sciences: Panini, Pingala and Nyaya",
+              "summary": "A generative grammar, binary patterns in poetry and a five-step form of inference.",
+              "extra": true
+            },
+            {
+              "id": "m2-sci-medieval",
+              "title": "Medieval India: exchange, instruments and the Kerala school",
+              "summary": "Persian and Arab contacts, astrolabes, seamless globes, Jantar Mantar and Madhava's infinite series.",
+              "extra": false
+            },
+            {
+              "id": "m2-sci-modern-colonial",
+              "title": "Modern India I: the colonial encounter and the pioneer scientists",
+              "summary": "Surveys, universities and institutes, and Bose, Ray, Ramanujan, Raman, Saha, S. N. Bose and Chandrasekhar.",
+              "extra": false
+            },
+            {
+              "id": "m2-sci-modern-independent",
+              "title": "Modern India II: institutions and milestones since 1947",
+              "summary": "CSIR, IITs, atomic energy, the Green Revolution, ISRO, vaccines and digital public systems.",
+              "extra": false
+            },
+            {
+              "id": "m2-sci-evidence",
+              "title": "Weighing claims: evidence, over-claiming and fair credit",
+              "summary": "A grading scheme for popular claims about ancient science, with worked verdicts.",
+              "extra": true
+            }
+          ],
+          "n_extra": 3
+        },
+        {
+          "id": "m2-bio",
+          "title": "Importance of Biodiversity in India",
+          "summary": "What biodiversity is, why India is megadiverse, what it does for people and how tradition and law protect it.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m2-bio-meaning",
+              "title": "What is biodiversity? Genes, species and ecosystems",
+              "summary": "The three levels of biodiversity and two simple ways to measure it, with a worked example.",
+              "extra": false
+            },
+            {
+              "id": "m2-bio-profile",
+              "title": "India's biodiversity profile: megadiversity, zones and hotspots",
+              "summary": "Where India stands globally, its biogeographic zones and its four biodiversity hotspots.",
+              "extra": false
+            },
+            {
+              "id": "m2-bio-importance",
+              "title": "Why biodiversity matters: ecosystem services and livelihoods",
+              "summary": "Provisioning, regulating, cultural and supporting services, with Indian examples.",
+              "extra": false
+            },
+            {
+              "id": "m2-bio-agro",
+              "title": "Agrobiodiversity: landraces, wild relatives and centres of origin",
+              "summary": "Why farmers' varieties and wild relatives of crops are a safety net, with the rice example.",
+              "extra": true
+            },
+            {
+              "id": "m2-bio-cultural",
+              "title": "Biodiversity and Indian tradition: sacred groves and community conservation",
+              "summary": "Sacred groves, Bishnoi and Chipko, and how taboos and customs worked as conservation rules.",
+              "extra": false
+            },
+            {
+              "id": "m2-bio-threats",
+              "title": "Threats: habitat loss, invasives, pollution and climate change",
+              "summary": "The main pressures on Indian biodiversity, with the vulture-diclofenac chain as a case.",
+              "extra": true
+            },
+            {
+              "id": "m2-bio-law",
+              "title": "Conservation law and institutions",
+              "summary": "Wildlife Protection Act, Biological Diversity Act, Forest Rights Act, protected-area categories.",
+              "extra": true
+            },
+            {
+              "id": "m2-bio-cases",
+              "title": "Case studies: tigers, Chipko and Bishnoi",
+              "summary": "Project Tiger numbers, a community-led movement and a 300-year-old sacrifice.",
+              "extra": true
+            },
+            {
+              "id": "m2-bio-global",
+              "title": "Global frameworks: CBD, the Kunming-Montreal framework and India's NBSAP",
+              "summary": "International agreements and how India's national plan connects to them.",
+              "extra": true
+            }
+          ],
+          "n_extra": 5
+        },
+        {
+          "id": "m2-niti",
+          "title": "Arthashastra, Sukraniti and Kamandaka Niti",
+          "summary": "Three classical Sanskrit treatises on statecraft, what each says and how scholars date and use them.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m2-niti-niti-tradition",
+              "title": "The Niti tradition: statecraft as a science",
+              "summary": "Dandaniti, rajadharma, the four sciences and why Indian thinkers wrote on politics.",
+              "extra": false
+            },
+            {
+              "id": "m2-niti-arthashastra-text",
+              "title": "The Arthashastra: author, date, structure and rediscovery",
+              "summary": "Fifteen books, a debated author and date, and the 1905-1909 publication from a Mysore manuscript.",
+              "extra": false
+            },
+            {
+              "id": "m2-niti-arthashastra-state",
+              "title": "The Arthashastra I: the seven limbs of the state",
+              "summary": "Swami, amatya, janapada, durga, kosha, danda and mitra, and the king's duty to the subjects.",
+              "extra": false
+            },
+            {
+              "id": "m2-niti-arthashastra-economy",
+              "title": "The Arthashastra II: economy, administration, law and spies",
+              "summary": "Superintendents, revenue, markets, welfare, courts and the intelligence service.",
+              "extra": false
+            },
+            {
+              "id": "m2-niti-foreign-policy",
+              "title": "The Arthashastra III: mandala theory, six measures and four upayas",
+              "summary": "The circle of states, when to make peace or war, and the four means of policy.",
+              "extra": false
+            },
+            {
+              "id": "m2-niti-sukraniti",
+              "title": "Sukraniti",
+              "summary": "A treatise attributed to Shukracharya: contents, ideas and the unsettled question of its date.",
+              "extra": false
+            },
+            {
+              "id": "m2-niti-kamandaka",
+              "title": "Kamandaka Niti (Nitisara)",
+              "summary": "A verse treatise built on Kautilya's ideas, with its own stress on the ruler's character.",
+              "extra": false
+            },
+            {
+              "id": "m2-niti-compare",
+              "title": "Comparing the three texts",
+              "summary": "A side-by-side table of author, date, form, themes and distinctive ideas.",
+              "extra": false
+            },
+            {
+              "id": "m2-niti-other-niti",
+              "title": "Other voices: Thirukkural, Shanti Parva, Panchatantra and Ashoka's dhamma",
+              "summary": "Ethical and fable-based political teaching that sits beside the three set texts.",
+              "extra": true
+            },
+            {
+              "id": "m2-niti-relevance",
+              "title": "Relevance and criticism: what to take and what to leave",
+              "summary": "What modern administration can still learn, and where the texts reflect their own times.",
+              "extra": true
+            }
+          ],
+          "n_extra": 2
+        },
+        {
+          "id": "m2-need",
+          "title": "Contemporary Need for Incorporating Indian Knowledge Systems",
+          "summary": "Why today's health, farming, water, craft and education questions send people back to older knowledge, and how to do it responsibly.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m2-need-meaning-iks",
+              "title": "What we mean by Indian Knowledge Systems",
+              "summary": "IKS defined, how it relates to traditional knowledge, and what is inside it.",
+              "extra": false
+            },
+            {
+              "id": "m2-need-reasons",
+              "title": "Why now: six reasons for incorporation",
+              "summary": "Health, sustainability, climate, livelihoods, education and identity, innovation.",
+              "extra": false
+            },
+            {
+              "id": "m2-need-health",
+              "title": "Domain I: health and well-being",
+              "summary": "AYUSH systems, Yoga, evidence and the 2022 WHO centre in Jamnagar.",
+              "extra": false
+            },
+            {
+              "id": "m2-need-environment",
+              "title": "Domain II: water, farming and climate",
+              "summary": "Johads, natural farming, millets and community water management.",
+              "extra": false
+            },
+            {
+              "id": "m2-need-craft-built",
+              "title": "Domain III: crafts, architecture and the heritage economy",
+              "summary": "GI-tagged crafts, One District One Product, climate-responsive building.",
+              "extra": true
+            },
+            {
+              "id": "m2-need-challenges",
+              "title": "Challenges: evidence, documentation, ownership and pseudoscience",
+              "summary": "What can go wrong when old knowledge is promoted without care.",
+              "extra": false
+            },
+            {
+              "id": "m2-need-scope-test",
+              "title": "A five-question SCOPE test for any IKS claim",
+              "summary": "A reusable checklist for judging an IKS claim fairly.",
+              "extra": true
+            },
+            {
+              "id": "m2-need-global-recognition",
+              "title": "Global recognition: Yoga Day, UNESCO and WHO",
+              "summary": "How international bodies have recognised Indian knowledge and practices.",
+              "extra": true
+            }
+          ],
+          "n_extra": 3
+        },
+        {
+          "id": "m2-nep",
+          "title": "Indian Knowledge System in NEP 2020",
+          "summary": "What National Education Policy 2020 says about Indian knowledge, languages and culture, how it is being implemented and how it is debated.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m2-nep-overview",
+              "title": "NEP 2020 at a glance",
+              "summary": "Date, purpose, the 5+3+3+4 structure and headline targets.",
+              "extra": false
+            },
+            {
+              "id": "m2-nep-vision",
+              "title": "The policy's vision for Indian knowledge, languages and culture",
+              "summary": "The ideas behind the IKS provisions and what the policy asks institutions to do.",
+              "extra": false
+            },
+            {
+              "id": "m2-nep-school",
+              "title": "IKS in school education",
+              "summary": "Mother-tongue learning, the three-language approach, curriculum and local arts.",
+              "extra": false
+            },
+            {
+              "id": "m2-nep-higher-ed",
+              "title": "IKS in higher education: credits, centres and courses",
+              "summary": "UGC's five percent credit norm, IKS centres, medical-education courses and the credit math.",
+              "extra": false
+            },
+            {
+              "id": "m2-nep-languages-translation",
+              "title": "Languages, classical languages and translation",
+              "summary": "Classical languages, Sanskrit and the proposed translation institute.",
+              "extra": true
+            },
+            {
+              "id": "m2-nep-implementation",
+              "title": "Implementation so far: the IKS Division and its numbers",
+              "summary": "What the Ministry reports on centres, courses, projects and training.",
+              "extra": false
+            },
+            {
+              "id": "m2-nep-debates",
+              "title": "Debates: what supporters and critics say",
+              "summary": "Federalism, language, evidence and funding, set out fairly on both sides.",
+              "extra": true
+            },
+            {
+              "id": "m2-nep-answering",
+              "title": "Answering questions on IKS and NEP: a model structure",
+              "summary": "A six-part answer frame with a worked mini-answer.",
+              "extra": true
+            }
+          ],
+          "n_extra": 3
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "key": "m3",
+      "title": "Introduction to the Indian Constitution",
+      "short": "Introduction to the Constitution",
+      "hours": 3,
+      "color": "#1e3a8a",
+      "scope": "full",
+      "syllabus": "Meaning, nature, and significance of the Constitution - Historical background: Colonial period, freedom struggle & Constituent Assembly - Salient features of the Indian Constitution - Preamble: Philosophy, ideals, and values - Sources of the Indian Constitution.",
+      "topics": [
+        {
+          "id": "m3-meaning",
+          "title": "Meaning, Nature and Significance of the Constitution",
+          "summary": "What a constitution is, how constitutions are classified, what kind India's is and why it matters.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m3-meaning-what",
+              "title": "What is a constitution?",
+              "summary": "Definition, the six jobs a constitution does, and why every state has one.",
+              "extra": false
+            },
+            {
+              "id": "m3-meaning-kinds",
+              "title": "Kinds of constitutions: written, rigid, federal, parliamentary",
+              "summary": "Five pairs used to classify constitutions, with where India falls.",
+              "extra": true
+            },
+            {
+              "id": "m3-meaning-nature",
+              "title": "Nature of the Indian Constitution",
+              "summary": "Written, supreme, partly rigid and flexible, federal in form, and a living document.",
+              "extra": false
+            },
+            {
+              "id": "m3-meaning-significance",
+              "title": "Significance: why the Constitution matters",
+              "summary": "Limits on power, guarantees of rights, identity and a shared set of rules.",
+              "extra": false
+            },
+            {
+              "id": "m3-meaning-constitutionalism",
+              "title": "Constitutionalism: rule of law, separation of powers, judicial review",
+              "summary": "The four ideas that make a written constitution work in practice.",
+              "extra": true
+            },
+            {
+              "id": "m3-meaning-structure",
+              "title": "How the Constitution is organised: parts, articles, schedules",
+              "summary": "A map of the main parts and how to cite an article.",
+              "extra": true
+            },
+            {
+              "id": "m3-meaning-reading",
+              "title": "How to read and cite the Constitution",
+              "summary": "Part, article, clause, sub-clause, with one worked citation.",
+              "extra": true
+            }
+          ],
+          "n_extra": 4
+        },
+        {
+          "id": "m3-history",
+          "title": "Historical Background: Colonial Period, Freedom Struggle and the Constituent Assembly",
+          "summary": "How colonial laws shaped India's institutions, how the demand for self-government grew, and how the Constituent Assembly framed the Constitution.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m3-history-company-rule",
+              "title": "Company rule, 1773 to 1853",
+              "summary": "The Regulating Act, Pitt's India Act and the Charter Acts, and what each added.",
+              "extra": false
+            },
+            {
+              "id": "m3-history-crown-rule",
+              "title": "Crown rule, 1858 to 1909",
+              "summary": "The 1858 Act, Councils Acts of 1861 and 1892, and the Morley-Minto reforms.",
+              "extra": false
+            },
+            {
+              "id": "m3-history-reforms-1919-1935",
+              "title": "The reforms of 1919 and 1935",
+              "summary": "Dyarchy, provincial autonomy and the federal scheme that the Constitution inherited.",
+              "extra": false
+            },
+            {
+              "id": "m3-history-freedom-struggle",
+              "title": "The freedom struggle and the idea of a constitution",
+              "summary": "From the Congress of 1885 to the Nehru Report, Karachi and Quit India.",
+              "extra": false
+            },
+            {
+              "id": "m3-history-road-to-assembly",
+              "title": "The road to the Constituent Assembly",
+              "summary": "From M. N. Roy's idea in 1934 to the Cabinet Mission plan of 1946.",
+              "extra": false
+            },
+            {
+              "id": "m3-history-assembly-composition",
+              "title": "Composition of the Constituent Assembly",
+              "summary": "How members were chosen, how many there were, and what changed with Partition.",
+              "extra": false
+            },
+            {
+              "id": "m3-history-drafting",
+              "title": "The Objectives Resolution and the Drafting Committee",
+              "summary": "The aims set in 1946-47, the seven-member committee and Ambedkar's role.",
+              "extra": false
+            },
+            {
+              "id": "m3-history-adoption",
+              "title": "Adoption and commencement",
+              "summary": "26 November 1949, 26 January 1950, and the numbers to remember.",
+              "extra": false
+            },
+            {
+              "id": "m3-history-debates",
+              "title": "Debates in the Assembly",
+              "summary": "Language, electorates, rights, federalism and property.",
+              "extra": true
+            },
+            {
+              "id": "m3-history-key-figures",
+              "title": "Key figures of the Assembly",
+              "summary": "Who did what: presidents, chairs, advisers and women members.",
+              "extra": true
+            }
+          ],
+          "n_extra": 2
+        },
+        {
+          "id": "m3-features",
+          "title": "Salient Features of the Indian Constitution",
+          "summary": "The twelve features that give the Indian Constitution its character, each with the article behind it and a limit.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m3-features-written-lengthy",
+              "title": "A written and detailed Constitution",
+              "summary": "Size then and now, and the reasons behind it.",
+              "extra": false
+            },
+            {
+              "id": "m3-features-parliamentary",
+              "title": "Parliamentary government",
+              "summary": "How the executive answers to the legislature, compared with a presidential model.",
+              "extra": false
+            },
+            {
+              "id": "m3-features-federal",
+              "title": "A Union of States: federal form with a strong centre",
+              "summary": "Federal features, central bias and the three legislative lists.",
+              "extra": false
+            },
+            {
+              "id": "m3-features-rights-dpsp-duties",
+              "title": "Fundamental Rights, Directive Principles and Fundamental Duties",
+              "summary": "A short map of Parts III, IV and IV-A before Module 4 takes each in depth.",
+              "extra": false
+            },
+            {
+              "id": "m3-features-judiciary",
+              "title": "Independent and integrated judiciary; judicial review",
+              "summary": "One hierarchy of courts, the guardian role of the Supreme Court.",
+              "extra": false
+            },
+            {
+              "id": "m3-features-secular",
+              "title": "A secular State",
+              "summary": "What secularism means in India, how it differs from strict separation and how courts treat it.",
+              "extra": false
+            },
+            {
+              "id": "m3-features-franchise-citizenship",
+              "title": "Universal adult franchise and single citizenship",
+              "summary": "One person, one vote, the voting age and citizenship in Part II.",
+              "extra": false
+            },
+            {
+              "id": "m3-features-emergency",
+              "title": "Emergency provisions",
+              "summary": "National, state and financial emergencies, and the safeguards added in 1978.",
+              "extra": false
+            },
+            {
+              "id": "m3-features-amendment-process",
+              "title": "Amending the Constitution: Article 368",
+              "summary": "Three methods of amendment and the President's assent.",
+              "extra": false
+            },
+            {
+              "id": "m3-features-basic-structure",
+              "title": "The basic structure doctrine",
+              "summary": "How the Supreme Court limited Parliament's amending power, case by case.",
+              "extra": true
+            },
+            {
+              "id": "m3-features-local-govt",
+              "title": "Local self-government: Panchayats and Municipalities",
+              "summary": "The 73rd and 74th Amendments, three tiers and what they changed.",
+              "extra": true
+            },
+            {
+              "id": "m3-features-living-document",
+              "title": "A living document: landmark amendments",
+              "summary": "A timeline of amendments and the most recent one reported in December 2026.",
+              "extra": true
+            }
+          ],
+          "n_extra": 3
+        },
+        {
+          "id": "m3-preamble",
+          "title": "Preamble: Philosophy, Ideals and Values",
+          "summary": "The Preamble word by word: its text, its key terms, its objectives, its origin and its legal status.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m3-preamble-text",
+              "title": "The text and four parts of the Preamble",
+              "summary": "The full Preamble, and how to read it as who, what, why and when.",
+              "extra": false
+            },
+            {
+              "id": "m3-preamble-words",
+              "title": "Key words: sovereign, socialist, secular, democratic, republic",
+              "summary": "What each word means and when it was added.",
+              "extra": false
+            },
+            {
+              "id": "m3-preamble-objectives",
+              "title": "The four objectives: justice, liberty, equality, fraternity",
+              "summary": "Each objective with its parts and the articles that carry it out.",
+              "extra": false
+            },
+            {
+              "id": "m3-preamble-origin",
+              "title": "The philosophy behind the Preamble: the Objectives Resolution",
+              "summary": "How the Preamble grew from Nehru's resolution and why it was drafted last.",
+              "extra": false
+            },
+            {
+              "id": "m3-preamble-status",
+              "title": "Is the Preamble part of the Constitution?",
+              "summary": "Berubari, Kesavananda Bharati, the 42nd Amendment and later cases.",
+              "extra": false
+            },
+            {
+              "id": "m3-preamble-values",
+              "title": "Constitutional values",
+              "summary": "Dignity, unity, pluralism, rule of law, social justice and democracy.",
+              "extra": true
+            },
+            {
+              "id": "m3-preamble-comparison",
+              "title": "The Preamble compared with others",
+              "summary": "India, the USA and Ireland side by side.",
+              "extra": true
+            },
+            {
+              "id": "m3-preamble-reading-practice",
+              "title": "Reading the Preamble: four questions",
+              "summary": "A repeatable method for explaining any clause of the Preamble.",
+              "extra": true
+            }
+          ],
+          "n_extra": 3
+        },
+        {
+          "id": "m3-sources",
+          "title": "Sources of the Indian Constitution",
+          "summary": "Where the ideas came from: the 1935 Act, other countries, and India's own tradition.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m3-sources-overview",
+              "title": "Overview: borrowing, adapting and making",
+              "summary": "Why 'borrowed' is only part of the story, and Ambedkar's reply to the charge.",
+              "extra": false
+            },
+            {
+              "id": "m3-sources-goi-1935",
+              "title": "The Government of India Act, 1935",
+              "summary": "The largest single source: federal scheme, offices and administrative detail.",
+              "extra": false
+            },
+            {
+              "id": "m3-sources-british",
+              "title": "Britain",
+              "summary": "Parliamentary government, rule of law and cabinet system.",
+              "extra": false
+            },
+            {
+              "id": "m3-sources-american",
+              "title": "The United States",
+              "summary": "Fundamental Rights, judicial review and judicial independence.",
+              "extra": false
+            },
+            {
+              "id": "m3-sources-ireland-canada-australia",
+              "title": "Ireland, Canada and Australia",
+              "summary": "Directive Principles, the strong centre and the Concurrent List.",
+              "extra": false
+            },
+            {
+              "id": "m3-sources-others",
+              "title": "Germany, USSR, France, South Africa and Japan",
+              "summary": "Five smaller borrowings, each with one feature.",
+              "extra": false
+            },
+            {
+              "id": "m3-sources-indian-origins",
+              "title": "Home-grown elements",
+              "summary": "What came from India's own freedom struggle and traditions.",
+              "extra": true
+            },
+            {
+              "id": "m3-sources-matching",
+              "title": "Practice: matching feature to source",
+              "summary": "A ten-line table for revision.",
+              "extra": true
+            }
+          ],
+          "n_extra": 2
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "key": "m4",
+      "title": "Rights, Duties & Governance Structure",
+      "short": "Rights, Duties & Governance",
+      "hours": 3,
+      "color": "#9a3412",
+      "scope": "full",
+      "syllabus": "Fundamental Rights - Directive Principles of State Policy - Fundamental Duties - Union Government: President, Prime Minister, Parliament - State Government: Governor, Chief Minister, State Legislature - Federalism.",
+      "topics": [
+        {
+          "id": "m4-rights",
+          "title": "Fundamental Rights",
+          "summary": "Part III of the Constitution: the six groups of rights, the writs that enforce them and their limits.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m4-rights-overview",
+              "title": "Fundamental Rights: meaning, Part III and Articles 12-13",
+              "summary": "What makes a right fundamental, who the 'State' is and why laws against rights are void.",
+              "extra": false
+            },
+            {
+              "id": "m4-rights-equality",
+              "title": "Right to Equality (Articles 14-18)",
+              "summary": "Equality before law, non-discrimination, equal opportunity, abolition of untouchability and titles.",
+              "extra": false
+            },
+            {
+              "id": "m4-rights-freedom",
+              "title": "Right to Freedom (Articles 19-22)",
+              "summary": "The six freedoms of Article 19 and their restrictions, protection in criminal trials and arrest safeguards.",
+              "extra": false
+            },
+            {
+              "id": "m4-rights-life-liberty",
+              "title": "Article 21: life, personal liberty and the right to education",
+              "summary": "How one article grew into the widest source of rights.",
+              "extra": false
+            },
+            {
+              "id": "m4-rights-exploitation-religion",
+              "title": "Rights against exploitation and to freedom of religion (Articles 23-28)",
+              "summary": "Forced labour, child labour, and the five religion articles.",
+              "extra": false
+            },
+            {
+              "id": "m4-rights-cultural-educational",
+              "title": "Cultural and educational rights (Articles 29-30)",
+              "summary": "Protecting minorities' language, culture and schools.",
+              "extra": false
+            },
+            {
+              "id": "m4-rights-remedies",
+              "title": "Right to Constitutional Remedies and the five writs (Articles 32, 226)",
+              "summary": "Going straight to the Supreme Court or High Court; habeas corpus, mandamus, prohibition, certiorari, quo warranto.",
+              "extra": false
+            },
+            {
+              "id": "m4-rights-limits",
+              "title": "Limits and suspension of rights (Articles 19(2)-(6), 33-35, 358-359)",
+              "summary": "Reasonable restrictions, armed forces, martial law and Emergency.",
+              "extra": false
+            },
+            {
+              "id": "m4-rights-landmark",
+              "title": "Landmark cases on rights",
+              "summary": "Gopalan, Maneka Gandhi, Shreya Singhal, Puttaswamy and others.",
+              "extra": true
+            }
+          ],
+          "n_extra": 1
+        },
+        {
+          "id": "m4-dpsp",
+          "title": "Directive Principles of State Policy",
+          "summary": "Part IV: goals the State must aim at, how they differ from rights and how they have been used.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m4-dpsp-nature",
+              "title": "Nature and Articles 36-37 of Part IV",
+              "summary": "Guidance for lawmakers, not enforceable in court, but 'fundamental in the governance of the country'.",
+              "extra": false
+            },
+            {
+              "id": "m4-dpsp-groups",
+              "title": "Three groups of directives: socialist, Gandhian, liberal-intellectual",
+              "summary": "Sorting the principles by their theme with article numbers.",
+              "extra": false
+            },
+            {
+              "id": "m4-dpsp-balance",
+              "title": "Fundamental Rights and Directive Principles: the balance",
+              "summary": "Champakam Dorairajan to Minerva Mills.",
+              "extra": false
+            },
+            {
+              "id": "m4-dpsp-laws-schemes",
+              "title": "Directives turned into laws and schemes",
+              "summary": "Examples where a directive became an Act or programme.",
+              "extra": true
+            }
+          ],
+          "n_extra": 1
+        },
+        {
+          "id": "m4-duties",
+          "title": "Fundamental Duties",
+          "summary": "Article 51A: the eleven duties, why they were added and how far they bind.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m4-duties-list",
+              "title": "Origin and the eleven duties (Article 51A)",
+              "summary": "Swaran Singh Committee, the 42nd Amendment and the 86th Amendment.",
+              "extra": false
+            },
+            {
+              "id": "m4-duties-status",
+              "title": "Status: are duties enforceable?",
+              "summary": "No direct enforcement, but courts and Parliament use them.",
+              "extra": false
+            },
+            {
+              "id": "m4-duties-rights-duties",
+              "title": "Rights and duties together",
+              "summary": "How the two sets support each other.",
+              "extra": true
+            }
+          ],
+          "n_extra": 1
+        },
+        {
+          "id": "m4-union",
+          "title": "Union Government: President, Prime Minister and Parliament",
+          "summary": "The head of State, the real executive and the legislature at the Centre.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m4-union-president-election",
+              "title": "The President: qualifications, election and removal",
+              "summary": "Articles 52-62, the electoral college and impeachment.",
+              "extra": false
+            },
+            {
+              "id": "m4-union-president-powers",
+              "title": "Powers of the President",
+              "summary": "Executive, legislative, military, diplomatic, judicial and emergency powers.",
+              "extra": false
+            },
+            {
+              "id": "m4-union-president-limits",
+              "title": "The President and ministerial advice",
+              "summary": "Article 74 after the 42nd and 44th Amendments, and the three kinds of veto.",
+              "extra": false
+            },
+            {
+              "id": "m4-union-vice-president",
+              "title": "The Vice-President",
+              "summary": "Election, role and the link with the Rajya Sabha.",
+              "extra": true
+            },
+            {
+              "id": "m4-union-pm-council",
+              "title": "Prime Minister and Council of Ministers",
+              "summary": "Appointment, size limit, ranks and collective responsibility.",
+              "extra": false
+            },
+            {
+              "id": "m4-union-parliament-structure",
+              "title": "Parliament: Lok Sabha, Rajya Sabha and the Speaker",
+              "summary": "Composition, terms, qualifications and presiding officers.",
+              "extra": false
+            },
+            {
+              "id": "m4-union-lawmaking",
+              "title": "How a bill becomes law",
+              "summary": "Ordinary, money and constitutional amendment bills; joint sitting.",
+              "extra": false
+            },
+            {
+              "id": "m4-union-control",
+              "title": "How Parliament controls the executive",
+              "summary": "Questions, motions, committees and the budget.",
+              "extra": false
+            },
+            {
+              "id": "m4-union-anti-defection",
+              "title": "Anti-defection law (Tenth Schedule)",
+              "summary": "Why it was passed, what it bans and what the courts said.",
+              "extra": true
+            }
+          ],
+          "n_extra": 2
+        },
+        {
+          "id": "m4-state",
+          "title": "State Government: Governor, Chief Minister and State Legislature",
+          "summary": "The state executive and legislature and the Governor's contested role.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m4-state-governor",
+              "title": "The Governor: appointment, term and powers",
+              "summary": "Articles 153-162 and the Governor's functions.",
+              "extra": false
+            },
+            {
+              "id": "m4-state-governor-discretion",
+              "title": "Governor's discretion and the assent debate",
+              "summary": "Article 163, Shamsher Singh and the 2025 Supreme Court opinion.",
+              "extra": true
+            },
+            {
+              "id": "m4-state-cm-council",
+              "title": "Chief Minister and Council of Ministers",
+              "summary": "Appointment, size limit and collective responsibility to the Assembly.",
+              "extra": false
+            },
+            {
+              "id": "m4-state-legislature",
+              "title": "State Legislature: Vidhan Sabha and Vidhan Parishad",
+              "summary": "Composition, bicameral states and how the two Houses differ in power.",
+              "extra": false
+            },
+            {
+              "id": "m4-state-presidents-rule",
+              "title": "President's Rule (Article 356) and Bommai",
+              "summary": "When a state government can be dismissed and the limits set in 1994.",
+              "extra": true
+            }
+          ],
+          "n_extra": 2
+        },
+        {
+          "id": "m4-federalism",
+          "title": "Federalism",
+          "summary": "How power and money are shared between the Union and the States.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m4-federalism-meaning",
+              "title": "Meaning and nature of Indian federalism",
+              "summary": "Features of a federation, 'Union of States' and why it is called quasi-federal.",
+              "extra": false
+            },
+            {
+              "id": "m4-federalism-lists",
+              "title": "Distribution of powers: the Seventh Schedule",
+              "summary": "Union, State and Concurrent Lists and the residuary power.",
+              "extra": false
+            },
+            {
+              "id": "m4-federalism-legislative",
+              "title": "Legislative relations (Articles 245-255)",
+              "summary": "When Parliament can legislate on State subjects, and repugnancy.",
+              "extra": false
+            },
+            {
+              "id": "m4-federalism-administrative",
+              "title": "Administrative relations (Articles 256-263)",
+              "summary": "Directions, All-India Services, inter-state disputes and councils.",
+              "extra": false
+            },
+            {
+              "id": "m4-federalism-financial",
+              "title": "Financial relations: taxes, Finance Commission and GST",
+              "summary": "Who taxes what, how revenue is shared and the 16th Finance Commission.",
+              "extra": false
+            },
+            {
+              "id": "m4-federalism-trends",
+              "title": "Centre-State tensions and cooperative federalism",
+              "summary": "Sarkaria, Punchhi, NITI Aayog and the GST Council.",
+              "extra": true
+            }
+          ],
+          "n_extra": 1
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "key": "m5",
+      "title": "Constitutional Processes",
+      "short": "Constitutional Processes",
+      "hours": 2,
+      "color": "#0f766e",
+      "scope": "full",
+      "syllabus": "Amendments to the Constitution - Judicial System - Constitutional bodies - Social justice provisions: Reservations, welfare policies.",
+      "topics": [
+        {
+          "id": "m5-amendments",
+          "title": "Amendments to the Constitution",
+          "summary": "Why the Constitution can be changed, the three procedures, the main amendments and the limit set by the basic structure.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m5-amendments-need",
+              "title": "Why a constitution needs an amendment process",
+              "summary": "Change with the times without losing stability.",
+              "extra": false
+            },
+            {
+              "id": "m5-amendments-procedure",
+              "title": "Article 368: the amendment procedure",
+              "summary": "Steps from bill to assent and who may start one.",
+              "extra": false
+            },
+            {
+              "id": "m5-amendments-majorities",
+              "title": "Three ways to amend: simple, special and special with States",
+              "summary": "Which parts need which majority, with the vote arithmetic.",
+              "extra": false
+            },
+            {
+              "id": "m5-amendments-major",
+              "title": "Major amendments at a glance",
+              "summary": "Sixteen amendments that changed rights, institutions or the federal balance.",
+              "extra": false
+            },
+            {
+              "id": "m5-amendments-basic-structure",
+              "title": "Limits on amending power: the basic structure",
+              "summary": "What Parliament cannot change and how the Court checks it.",
+              "extra": false
+            },
+            {
+              "id": "m5-amendments-ninth-schedule",
+              "title": "The Ninth Schedule and judicial review",
+              "summary": "A list of laws shielded from challenge, and why that shield was narrowed.",
+              "extra": true
+            },
+            {
+              "id": "m5-amendments-assessment",
+              "title": "How well has the amending power worked?",
+              "summary": "Arguments for and against frequent amendment.",
+              "extra": true
+            }
+          ],
+          "n_extra": 2
+        },
+        {
+          "id": "m5-judiciary",
+          "title": "The Judicial System",
+          "summary": "The integrated court hierarchy, how judges are appointed and removed, and what each court does.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m5-judiciary-structure",
+              "title": "One integrated hierarchy of courts",
+              "summary": "Supreme Court, High Courts, district and subordinate courts, and tribunals.",
+              "extra": false
+            },
+            {
+              "id": "m5-judiciary-supreme-court",
+              "title": "The Supreme Court: composition, qualifications, tenure and removal",
+              "summary": "Articles 124-147 in outline.",
+              "extra": false
+            },
+            {
+              "id": "m5-judiciary-appointment",
+              "title": "Appointment of judges: from the Judges Cases to the NJAC",
+              "summary": "The collegium system and the 2015 judgment.",
+              "extra": false
+            },
+            {
+              "id": "m5-judiciary-jurisdiction",
+              "title": "Jurisdiction of the Supreme Court",
+              "summary": "Original, appellate, advisory, writ and review powers.",
+              "extra": false
+            },
+            {
+              "id": "m5-judiciary-high-courts",
+              "title": "High Courts",
+              "summary": "Composition, jurisdiction and Articles 226-227.",
+              "extra": false
+            },
+            {
+              "id": "m5-judiciary-subordinate",
+              "title": "District and subordinate courts, and tribunals",
+              "summary": "Who appoints district judges; civil and criminal hierarchies; tribunals.",
+              "extra": false
+            },
+            {
+              "id": "m5-judiciary-independence",
+              "title": "Judicial independence and accountability",
+              "summary": "Safeguards for tenure and pay, and the limits on judges themselves.",
+              "extra": false
+            },
+            {
+              "id": "m5-judiciary-access",
+              "title": "Access to justice: PIL, legal aid and Lok Adalats",
+              "summary": "Ways ordinary people reach the courts.",
+              "extra": true
+            }
+          ],
+          "n_extra": 1
+        },
+        {
+          "id": "m5-bodies",
+          "title": "Constitutional Bodies",
+          "summary": "Independent bodies named in the Constitution, and a few important statutory ones.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m5-bodies-overview",
+              "title": "Constitutional and statutory bodies",
+              "summary": "What 'constitutional body' means, with a table of the main ones.",
+              "extra": false
+            },
+            {
+              "id": "m5-bodies-election-commission",
+              "title": "Election Commission of India",
+              "summary": "Article 324, composition, functions and the 2023 appointment law.",
+              "extra": false
+            },
+            {
+              "id": "m5-bodies-public-service",
+              "title": "Union and State Public Service Commissions",
+              "summary": "Articles 315-323.",
+              "extra": false
+            },
+            {
+              "id": "m5-bodies-cag-ag",
+              "title": "Comptroller and Auditor General and the Attorney General",
+              "summary": "Two officers who watch the accounts and advise on law.",
+              "extra": false
+            },
+            {
+              "id": "m5-bodies-commissions",
+              "title": "National Commissions for SC, ST and backward classes",
+              "summary": "Articles 338, 338A and 338B.",
+              "extra": false
+            },
+            {
+              "id": "m5-bodies-statutory",
+              "title": "Important statutory bodies: NHRC, CIC, CVC, Lokpal",
+              "summary": "Bodies created by law, not by the Constitution.",
+              "extra": true
+            }
+          ],
+          "n_extra": 1
+        },
+        {
+          "id": "m5-social",
+          "title": "Social Justice Provisions: Reservations and Welfare Policies",
+          "summary": "How the Constitution uses reservations and welfare schemes to reduce inequality, and the limits the courts have set.",
+          "excluded": false,
+          "subtopics": [
+            {
+              "id": "m5-social-basis",
+              "title": "The constitutional basis of social justice",
+              "summary": "Preamble, Articles 15, 16, 46 and 335 together.",
+              "extra": false
+            },
+            {
+              "id": "m5-social-sc-st",
+              "title": "Scheduled Castes and Scheduled Tribes",
+              "summary": "Articles 341-342, reserved seats, safeguards and special laws.",
+              "extra": false
+            },
+            {
+              "id": "m5-social-obc",
+              "title": "Other Backward Classes, Mandal and Indra Sawhney",
+              "summary": "The 27% reservation and the three rules the Court added.",
+              "extra": false
+            },
+            {
+              "id": "m5-social-ews-women",
+              "title": "Economically weaker sections and women",
+              "summary": "The 103rd Amendment and women's reservation in local bodies and legislatures.",
+              "extra": false
+            },
+            {
+              "id": "m5-social-limits",
+              "title": "Limits and debates on reservation",
+              "summary": "The 50% guideline, promotions and sub-classification.",
+              "extra": false
+            },
+            {
+              "id": "m5-social-welfare",
+              "title": "Welfare policies and schemes",
+              "summary": "How rights-based laws and schemes carry out the Directive Principles.",
+              "extra": false
+            },
+            {
+              "id": "m5-social-debate",
+              "title": "The debate on affirmative action",
+              "summary": "Poona Pact, arguments for and against, and a comparison with other countries.",
+              "extra": true
+            }
+          ],
+          "n_extra": 1
+        }
+      ]
+    }
+  ],
+  "upcoming": [
+    {
+      "n": 6,
+      "title": "Contemporary relevance",
+      "hours": 1
+    }
+  ]
+}

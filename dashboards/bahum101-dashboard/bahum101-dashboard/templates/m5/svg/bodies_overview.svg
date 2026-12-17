@@ -1,0 +1,69 @@
+<svg viewBox="0 0 780 277" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Constitutional bodies compared" font-family="Georgia, serif">
+<defs><marker id="ah-bodies-overview" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3a"/></marker></defs>
+<rect width="780" height="277" fill="#fffdf8"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2b2118">Constitutional bodies compared</text>
+<rect x="20" y="44" width="200" height="30" fill="#0f766e"/>
+<text x="120.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Body</text>
+<rect x="220" y="44" width="120" height="30" fill="#0f766e"/>
+<text x="280.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Article</text>
+<rect x="340" y="44" width="150" height="30" fill="#0f766e"/>
+<text x="415.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Appointed by</text>
+<rect x="490" y="44" width="270" height="30" fill="#0f766e"/>
+<text x="625.0" y="64.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Removal</text>
+<rect x="20" y="74" width="200" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="93.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">Election Commission</text>
+<rect x="220" y="74" width="120" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="228.0" y="93.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">324</text>
+<rect x="340" y="74" width="150" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="348.0" y="93.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">President</text>
+<rect x="490" y="74" width="270" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="498.0" y="93.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">CEC like an SC judge</text>
+<rect x="20" y="101" width="200" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="28.0" y="120.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">UPSC</text>
+<rect x="220" y="101" width="120" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="228.0" y="120.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">315-323</text>
+<rect x="340" y="101" width="150" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="348.0" y="120.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">President</text>
+<rect x="490" y="101" width="270" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="498.0" y="120.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">President, after Supreme Court inquiry</text>
+<rect x="20" y="128" width="200" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="147.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">State PSC</text>
+<rect x="220" y="128" width="120" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="228.0" y="147.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">315-323</text>
+<rect x="340" y="128" width="150" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="348.0" y="147.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Governor</text>
+<rect x="490" y="128" width="270" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="498.0" y="147.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">President, after Supreme Court inquiry</text>
+<rect x="20" y="155" width="200" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="28.0" y="174.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">Finance Commission</text>
+<rect x="220" y="155" width="120" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="228.0" y="174.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">280</text>
+<rect x="340" y="155" width="150" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="348.0" y="174.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">President</text>
+<rect x="490" y="155" width="270" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="498.0" y="174.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Appointed every five years</text>
+<rect x="20" y="182" width="200" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="201.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">CAG</text>
+<rect x="220" y="182" width="120" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="228.0" y="201.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">148</text>
+<rect x="340" y="182" width="150" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="348.0" y="201.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">President</text>
+<rect x="490" y="182" width="270" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="498.0" y="201.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Like an SC judge</text>
+<rect x="20" y="209" width="200" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="28.0" y="228.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">Attorney General</text>
+<rect x="220" y="209" width="120" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="228.0" y="228.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">76</text>
+<rect x="340" y="209" width="150" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="348.0" y="228.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">President</text>
+<rect x="490" y="209" width="270" height="27" fill="#f7efe0" stroke="#d9ccb4"/>
+<text x="498.0" y="228.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">At the President's pleasure</text>
+<rect x="20" y="236" width="200" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="28.0" y="255.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#2b2118">SC, ST, OBC Commissions</text>
+<rect x="220" y="236" width="120" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="228.0" y="255.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">338, 338A, 338B</text>
+<rect x="340" y="236" width="150" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="348.0" y="255.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">President</text>
+<rect x="490" y="236" width="270" height="27" fill="#ffffff" stroke="#d9ccb4"/>
+<text x="498.0" y="255.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#2b2118">Rules made under the Articles</text>
+</svg>

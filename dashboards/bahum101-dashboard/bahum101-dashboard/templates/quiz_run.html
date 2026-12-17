@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Quiz &middot; {{ course.code }}{% endblock %}
+{% block body %}
+<main class="wrap">
+  <div id="run" class="qrun">
+    <div class="qpanel" id="qpanel"></div>
+    <aside class="palette">
+      <div class="timer" id="timer">00:00</div>
+      <div class="pgrid" id="pgrid"></div>
+      <p style="font-size:12.5px;margin:10px 0 0">Green = answered, amber = flagged.</p>
+      <p><button class="primary" id="submit" style="width:100%">Submit</button></p>
+    </aside>
+  </div>
+  <div id="results" hidden></div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var QS = {{ qs|tojson }};
+  var CFG = {{ cfg|tojson }};
+  var ans = QS.map(function () { return null; });
+  var flag = QS.map(function () { return false; });
+  var secs = QS.map(function () { return 0; });
+  var cur = 0, t0 = Date.now(), lastTick = Date.now(), done = false;
+  var LET = "ABCDEFGH";
+  var panel = document.getElementById("qpanel"), grid = document.getElementById("pgrid");
+
+  function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+  function tickTime() { secs[cur] += (Date.now() - lastTick) / 1000; lastTick = Date.now(); }
+
+  function paintGrid() {
+    grid.innerHTML = "";
+    QS.forEach(function (q, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = i + 1;
+      b.className = "pbtn" + (ans[i] !== null ? " ans" : "") + (flag[i] ? " flag" : "") + (i === cur ? " cur" : "");
+      b.disabled = !CFG.back && i < cur;
+      b.onclick = function () { go(i); };
+      grid.appendChild(b);
+    });
+  }
+
+  function show() {
+    var q = QS[cur];
+    var h = '<div class="chip dark">Question ' + (cur + 1) + ' of ' + QS.length + (q.bloom ? ' &middot; ' + esc(q.bloom) : '') + '</div>';
+    h += '<p class="qq">' + esc(q.question) + '</p>';
+    q.options.forEach(function (o, i) {
+      h += '<button type="button" class="opt' + (ans[cur] === i ? ' sel' : '') + '" data-i="' + i + '"><b>' + LET[i] + '.</b> ' + esc(o) + '</button>';
+    });
+    h += '<div class="toolbar"><button type="button" id="prev"' + ((!CFG.back || cur === 0) ? ' disabled' : '') + '>&larr; Previous</button>' +
+         '<button type="button" id="flagb">' + (flag[cur] ? 'Unflag' : 'Flag for review') + '</button>' +
+         '<button type="button" id="next"' + (cur === QS.length - 1 ? ' disabled' : '') + '>Next &rarr;</button></div>' +
+         '<p style="font-size:13px;color:#5c4d3c">Click your chosen answer again to clear it.</p>';
+    panel.innerHTML = h;
+    panel.querySelectorAll(".opt").forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.dataset.i;
+        ans[cur] = (ans[cur] === i) ? null : i;   // clear answer
+        show();
+      };
+    });
+    document.getElementById("prev").onclick = function () { go(cur - 1); };
+    document.getElementById("next").onclick = function () { go(cur + 1); };
+    document.getElementById("flagb").onclick = function () { flag[cur] = !flag[cur]; show(); };
+    paintGrid();
+  }
+
+  function go(i) {
+    if (i < 0 || i >= QS.length) return;
+    if (!CFG.back && i < cur) return;
+    tickTime(); cur = i; show();
+  }
+
+  function fmt(s) { s = Math.round(s); return ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2); }
+  var timerEl = document.getElementById("timer");
+  var iv = setInterval(function () {
+    if (done) return;
+    var el = (Date.now() - t0) / 1000;
+    if (CFG.minutes > 0) {
+      var left = CFG.minutes * 60 - el;
+      timerEl.textContent = fmt(Math.max(0, left));
+      if (left <= 0) finish();
+    } else timerEl.textContent = fmt(el);
+  }, 500);
+
+  function bar(label, c, t) {
+    var pc = t ? Math.round(100 * c / t) : 0;
+    return '<div class="barrow"><span class="lbl">' + esc(label) + '</span><span class="bar"><i style="width:' + pc + '%"></i></span><span class="pc">' + pc + '% (' + c + '/' + t + ')</span></div>';
+  }
+
+  function finish() {
+    if (done) return; done = true; clearInterval(iv); tickTime();
+    var total = (Date.now() - t0) / 1000;
+    var ok = 0, wrong = 0, skip = 0, rows = [], bySec = {}, byMod = {}, byBloom = {};
+    QS.forEach(function (q, i) {
+      var st = ans[i] === null ? -1 : (ans[i] === q.answer ? 1 : 0);
+      if (st === 1) ok++; else if (st === 0) wrong++; else skip++;
+      rows.push([q.section, q.bloom, st]);
+      [[bySec, q.section], [byMod, "Module " + q.module], [byBloom, q.bloom || "n/a"]].forEach(function (p) {
+        var o = p[0][p[1]] = p[0][p[1]] || { c: 0, t: 0 }; o.t++; if (st === 1) o.c++;
+      });
+    });
+    // progress into localStorage (try/catch inside helper)
+    try {
+      var acc = window.bahumStore.get(window.bahumKeys.acc, {});
+      QS.forEach(function (q, i) {
+        if (!q.subtopic) return;
+        var a = acc[q.subtopic] = acc[q.subtopic] || { c: 0, t: 0 };
+        a.t++; if (ans[i] === q.answer) a.c++;
+      });
+      window.bahumStore.set(window.bahumKeys.acc, acc);
+    } catch (e) {}
+    if (window.hubRecord) { try { hubRecord({ secs: Math.round(total), rows: rows }); } catch (e) {} }
+
+    var h = '<div class="card"><h1>Results</h1><div class="stats">' +
+      '<div class="stat"><b>' + ok + '/' + QS.length + '</b><span>correct</span></div>' +
+      '<div class="stat"><b>' + Math.round(100 * ok / QS.length) + '%</b><span>accuracy</span></div>' +
+      '<div class="stat"><b>' + wrong + '</b><span>wrong</span></div>' +
+      '<div class="stat"><b>' + skip + '</b><span>skipped</span></div>' +
+      '<div class="stat"><b>' + fmt(total) + '</b><span>total time</span></div>' +
+      '<div class="stat"><b>' + fmt(total / QS.length) + '</b><span>average per question</span></div></div></div>';
+    function sect(title, obj) {
+      var s = '<div class="card"><h2>' + title + '</h2>';
+      Object.keys(obj).sort().forEach(function (k) { s += bar(k, obj[k].c, obj[k].t); });
+      return s + '</div>';
+    }
+    h += sect("Accuracy by topic", bySec) + sect("Accuracy by module (spot weak modules)", byMod) + sect("Accuracy by Bloom level", byBloom);
+    var slow = secs.map(function (s, i) { return [s, i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3);
+    h += '<div class="card"><h2>Slowest questions</h2><ul>' + slow.map(function (p) { return '<li>Q' + (p[1] + 1) + ': ' + fmt(p[0]) + '</li>'; }).join("") + '</ul></div>';
+    h += '<div class="card"><h2>Review</h2><div class="toolbar" id="filters">' +
+      ['all', 'correct', 'wrong', 'skipped', 'flagged'].map(function (f) { return '<button type="button" data-f="' + f + '">' + f + '</button>'; }).join("") + '</div><div id="rv"></div></div>';
+    h += '<p><a class="btn primary" href="{{ url_for("quiz_setup") }}">New quiz</a> <a class="btn" href="{{ url_for("index") }}">Dashboard</a></p>';
+    var R = document.getElementById("results"); R.innerHTML = h; R.hidden = false;
+    document.getElementById("run").hidden = true;
+    function renderRv(f) {
+      var out = "";
+      QS.forEach(function (q, i) {
+        var st = ans[i] === null ? "skipped" : (ans[i] === q.answer ? "correct" : "wrong");
+        if (f !== "all" && f !== st && !(f === "flagged" && flag[i])) return;
+        if (f === "flagged" && !flag[i]) return;
+        out += '<div class="rv ' + st + '"><b>Q' + (i + 1) + '.</b> ' + esc(q.question) + (flag[i] ? ' &#9873;' : '');
+        q.options.forEach(function (o, k) {
+          var c = k === q.answer ? "k" : (k === ans[i] ? "w" : "");
+          out += '<div class="o ' + c + '">' + LET[k] + '. ' + esc(o) + (k === q.answer ? ' &#10003;' : '') + '</div>';
+        });
+        if (q.explanation) out += '<div style="font-size:14px;margin-top:6px"><i>' + esc(q.explanation) + '</i></div>';
+        out += '</div>';
+      });
+      document.getElementById("rv").innerHTML = out || "<p>Nothing in this filter.</p>";
+    }
+    document.querySelectorAll("#filters button").forEach(function (b) { b.onclick = function () { renderRv(b.dataset.f); }; });
+    renderRv("all"); window.scrollTo(0, 0);
+  }
+
+  document.getElementById("submit").onclick = function () {
+    var un = ans.filter(function (a) { return a === null; }).length;
+    if (un && !confirm(un + " question(s) unanswered. Submit anyway?")) return;
+    finish();
+  };
+  show();
+})();
+</script>
+{% endblock %}

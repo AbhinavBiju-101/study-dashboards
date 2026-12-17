@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Module 1 &middot; {{ m.title }} &middot; {{ course.code }}{% endblock %}
+{% block body %}
+<main class="wrap narrow notes" style="--accent: {{ m.color }}">
+  <nav class="modbar" aria-label="Module navigation">
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <span class="sp"></span>
+    {% if prev_m %}<a href="{{ url_for('module', n=prev_m.n) }}">&larr; Module {{ prev_m.n }}</a>{% endif %}
+    {% if next_m %}<a href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} &rarr;</a>{% endif %}
+    {% if has_quiz %}<a href="{{ url_for('quiz_setup', module=m.n) }}">Quiz</a>{% endif %}
+  </nav>
+
+  <header>
+    <span class="chip dark">Module {{ m.n }} &middot; {{ m.hours }} lecture hours</span>
+    <h1>{{ m.title }}</h1>
+    <p class="lede">The foundation module. Before you study India's science, its Constitution or its governance, you need to know what "knowledge", "tradition", "culture" and "civilization" actually mean, how Indian traditions organised what they knew, and what makes Indian culture the way it is.</p>
+  </header>
+
+  <div class="box def">
+    <p class="bt">What the syllabus says</p>
+    <p>{{ m.syllabus }}</p>
+  </div>
+
+  <div class="box try">
+    <p class="bt">How these notes are organised</p>
+    <p>There are five topics, in syllabus order. Inside each subtopic you will find, in this order: an intuition, a boxed <b>definition</b>, a table or <b>diagram</b>, a <b>worked example</b> that you should be able to redo without looking, a <b>common misconception</b>, and a pointer to what comes next. Subtopics marked <span class="chip xtra">extra</span> are not named in the syllabus line. They are here because a textbook would include them and because they make the examinable parts easier to understand. Where a fact has a date or a number, that is a widely accepted figure and the notes say so when scholars disagree.</p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      {% for t in m.topics %}
+      <li class="tcl"><a href="#{{ t.id }}">{{ t.title }}</a>
+        <ul>
+          {% for s in t.subtopics %}
+          <li><a href="#{{ s.id }}">{{ loop.index }}. {{ s.title }}</a>{% if s.extra %} <span class="chip xtra">extra</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ol>
+  </nav>
+
+  {% include "m1/t1_tk.html" %}
+  {% include "m1/t2_kinds.html" %}
+  {% include "m1/t3_compare.html" %}
+  {% include "m1/t4_culture.html" %}
+  {% include "m1/t5_features.html" %}
+  {% include "m1/selftest.html" %}
+
+  <div class="pager">
+    <a class="btn" href="{{ url_for('index') }}">&larr; Dashboard</a>
+    {% if has_quiz %}<a class="btn primary" href="{{ url_for('quiz_setup', module=m.n) }}">Quiz this module</a>{% endif %}
+    {% if next_m %}<a class="btn" href="{{ url_for('module', n=next_m.n) }}">Module {{ next_m.n }} &rarr;</a>{% endif %}
+  </div>
+</main>
+{% endblock %}

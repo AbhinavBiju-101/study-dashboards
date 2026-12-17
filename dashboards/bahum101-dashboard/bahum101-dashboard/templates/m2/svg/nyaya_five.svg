@@ -1,0 +1,39 @@
+<svg viewBox="0 0 780 160.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five-step Nyaya argument (pancha-avayava)" font-family="Georgia, serif">
+<defs><marker id="ah-nyaya-five" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3a"/></marker></defs>
+<rect width="780" height="160.0" fill="#fffdf8"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2b2118">The five-step Nyaya argument (pancha-avayava)</text>
+<rect x="20.0" y="46.0" width="120.8" height="96.0" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+<rect x="20.0" y="46.0" width="7" height="96.0" rx="3" fill="#0f766e"/>
+<text x="83.9" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Pratijna</text>
+<text x="83.9" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Claim: the hill</text>
+<text x="83.9" y="100.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">has fire</text>
+<line x1="143.8" y1="94.0" x2="171.8" y2="94.0" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-nyaya-five)"/>
+<rect x="174.8" y="46.0" width="120.8" height="96.0" rx="9" fill="#ffffff" stroke="#1d4e89" stroke-width="2.2"/>
+<rect x="174.8" y="46.0" width="7" height="96.0" rx="3" fill="#1d4e89"/>
+<text x="238.7" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Hetu</text>
+<text x="238.7" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Reason: because</text>
+<text x="238.7" y="100.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">it has smoke</text>
+<line x1="298.6" y1="94.0" x2="326.6" y2="94.0" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-nyaya-five)"/>
+<rect x="329.6" y="46.0" width="120.8" height="96.0" rx="9" fill="#ffffff" stroke="#9a3412" stroke-width="2.2"/>
+<rect x="329.6" y="46.0" width="7" height="96.0" rx="3" fill="#9a3412"/>
+<text x="393.5" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Udaharana</text>
+<text x="393.5" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Example:</text>
+<text x="393.5" y="100.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">wherever smoke,</text>
+<text x="393.5" y="116.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">there is fire,</text>
+<text x="393.5" y="131.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">as a kitchen</text>
+<line x1="453.4" y1="94.0" x2="481.4" y2="94.0" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-nyaya-five)"/>
+<rect x="484.4" y="46.0" width="120.8" height="96.0" rx="9" fill="#ffffff" stroke="#5b3a8c" stroke-width="2.2"/>
+<rect x="484.4" y="46.0" width="7" height="96.0" rx="3" fill="#5b3a8c"/>
+<text x="548.3" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Upanaya</text>
+<text x="548.3" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Application:</text>
+<text x="548.3" y="100.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">this hill has</text>
+<text x="548.3" y="116.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">smoke of that</text>
+<text x="548.3" y="131.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">kind</text>
+<line x1="608.2" y1="94.0" x2="636.2" y2="94.0" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-nyaya-five)"/>
+<rect x="639.2" y="46.0" width="120.8" height="96.0" rx="9" fill="#ffffff" stroke="#a16207" stroke-width="2.2"/>
+<rect x="639.2" y="46.0" width="7" height="96.0" rx="3" fill="#a16207"/>
+<text x="703.1" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Nigamana</text>
+<text x="703.1" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Conclusion:</text>
+<text x="703.1" y="100.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">therefore it has</text>
+<text x="703.1" y="116.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">fire</text>
+</svg>

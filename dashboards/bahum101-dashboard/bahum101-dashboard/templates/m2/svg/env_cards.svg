@@ -1,0 +1,37 @@
+<svg viewBox="0 0 780 217.5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Water, farming and climate" font-family="Georgia, serif">
+<defs><marker id="ah-env-cards" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3a"/></marker></defs>
+<rect width="780" height="217.5" fill="#fffdf8"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2b2118">Water, farming and climate</text>
+<rect x="20.0" y="44.0" width="237.3" height="80.5" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+<rect x="20.0" y="44.0" width="7" height="80.5" rx="3" fill="#0f766e"/>
+<text x="142.2" y="65.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Johads</text>
+<text x="142.2" y="83.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Small earthen check-dams for rain,</text>
+<text x="142.2" y="98.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">revived in Rajasthan</text>
+<rect x="271.3" y="44.0" width="237.3" height="80.5" rx="9" fill="#ffffff" stroke="#1d4e89" stroke-width="2.2"/>
+<rect x="271.3" y="44.0" width="7" height="80.5" rx="3" fill="#1d4e89"/>
+<text x="393.5" y="65.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Natural farming</text>
+<text x="393.5" y="83.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Cow-dung and urine based inputs;</text>
+<text x="393.5" y="98.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">policy push, evidence still being</text>
+<text x="393.5" y="114.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">built</text>
+<rect x="522.7" y="44.0" width="237.3" height="80.5" rx="9" fill="#ffffff" stroke="#9a3412" stroke-width="2.2"/>
+<rect x="522.7" y="44.0" width="7" height="80.5" rx="3" fill="#9a3412"/>
+<text x="644.8" y="65.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Millets</text>
+<text x="644.8" y="83.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Hardy crops; 2023 was the UN</text>
+<text x="644.8" y="98.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">International Year of Millets,</text>
+<text x="644.8" y="114.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">proposed by India</text>
+<rect x="20.0" y="138.5" width="237.3" height="65.0" rx="9" fill="#ffffff" stroke="#5b3a8c" stroke-width="2.2"/>
+<rect x="20.0" y="138.5" width="7" height="65.0" rx="3" fill="#5b3a8c"/>
+<text x="142.2" y="159.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Organic Sikkim</text>
+<text x="142.2" y="177.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Declared India's first fully organic</text>
+<text x="142.2" y="193.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">state, 2016</text>
+<rect x="271.3" y="138.5" width="237.3" height="65.0" rx="9" fill="#ffffff" stroke="#a16207" stroke-width="2.2"/>
+<rect x="271.3" y="138.5" width="7" height="65.0" rx="3" fill="#a16207"/>
+<text x="393.5" y="159.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Eri tanks</text>
+<text x="393.5" y="177.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Chain of tanks, storing runoff for</text>
+<text x="393.5" y="193.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">rice</text>
+<rect x="522.7" y="138.5" width="237.3" height="65.0" rx="9" fill="#ffffff" stroke="#b4235a" stroke-width="2.2"/>
+<rect x="522.7" y="138.5" width="7" height="65.0" rx="3" fill="#b4235a"/>
+<text x="644.8" y="159.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Local building</text>
+<text x="644.8" y="177.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Thick walls, courtyards and shade</text>
+<text x="644.8" y="193.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">for heat</text>
+</svg>

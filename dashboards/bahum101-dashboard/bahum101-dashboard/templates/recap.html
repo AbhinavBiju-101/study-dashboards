@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Recap &middot; {{ course.code }}{% endblock %}
+{% block body %}
+<main class="wrap narrow notes">
+  <header>
+    <span class="chip dark">Recap</span>
+    <h1>Exam recap</h1>
+  </header>
+  <div class="empty">
+    <b>Placeholder, no recap supplied.</b> No exam recap or model paper was provided for {{ course.code }}, so this page does not state an exam format, marks scheme or model answers. Nothing here is invented.
+    The syllabus lists the evaluation as <b>{{ course.evaluation }}</b>.
+  </div>
+  <div class="card">
+    <h2>What you can use right now</h2>
+    <ul>
+      <li>The <a href="{{ url_for('module', n=1) }}#m1-selftest">self-test checklist</a> and the five essay prompts at the end of Module 1.</li>
+      <li>The comparison tables in Topics 2, 3 and 4, which are the most likely to be asked as "distinguish between" questions.</li>
+      <li>The <i>Misconception</i> boxes: each is a common way to lose marks.</li>
+    </ul>
+    <p>If you share a recap, a past paper or a model paper, this page can be rebuilt from it.</p>
+  </div>
+</main>
+{% endblock %}

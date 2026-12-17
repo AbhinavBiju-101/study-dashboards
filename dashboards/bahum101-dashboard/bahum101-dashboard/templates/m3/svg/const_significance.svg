@@ -1,0 +1,23 @@
+<svg viewBox="0 0 780 155.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Why a constitution matters" font-family="Georgia, serif">
+<defs><marker id="ah-const-significance" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3a"/></marker></defs>
+<rect width="780" height="155.0" fill="#fffdf8"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2b2118">Why a constitution matters</text>
+<rect x="20.0" y="46.0" width="224.0" height="65.0" rx="9" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+<rect x="20.0" y="46.0" width="7" height="65.0" rx="3" fill="#1e3a8a"/>
+<text x="135.5" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Before</text>
+<text x="135.5" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Rulers decide; subjects obey;</text>
+<text x="135.5" y="100.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">rules change with the ruler</text>
+<line x1="247.0" y1="78.5" x2="275.0" y2="78.5" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-const-significance)"/>
+<rect x="278.0" y="46.0" width="224.0" height="65.0" rx="9" fill="#ffffff" stroke="#9a3412" stroke-width="2.2"/>
+<rect x="278.0" y="46.0" width="7" height="65.0" rx="3" fill="#9a3412"/>
+<text x="393.5" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">Constitution adopted</text>
+<text x="393.5" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Rules are written and common to</text>
+<text x="393.5" y="100.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">all</text>
+<line x1="505.0" y1="78.5" x2="533.0" y2="78.5" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-const-significance)"/>
+<rect x="536.0" y="46.0" width="224.0" height="65.0" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+<rect x="536.0" y="46.0" width="7" height="65.0" rx="3" fill="#0f766e"/>
+<text x="651.5" y="67.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2118">After</text>
+<text x="651.5" y="85.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">Government must act within</text>
+<text x="651.5" y="100.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">limits; citizens can go to court</text>
+<text x="390.0" y="143.0" text-anchor="middle" font-size="12" font-weight="400" fill="#2b2118">The change is from rule by persons to rule by agreed rules.</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg viewBox="0 0 780 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mandala theory: circle of states" font-family="Georgia, serif">
+<defs><marker id="ah-mandala" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3a"/></marker></defs>
+<rect width="780" height="340" fill="#fffdf8"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2b2118">The mandala: states around the would-be conqueror</text>
+<text x="20.0" y="62.0" text-anchor="start" font-size="12" font-weight="700" fill="#2b2118">In front of the conqueror</text>
+<rect x="14" y="72" width="112" height="46" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+<text x="70.0" y="92.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b2118">Vijigishu</text>
+<text x="70.0" y="108.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">the would-be conqueror</text>
+<line x1="127" y1="95" x2="139" y2="95" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-mandala)"/>
+<rect x="140" y="72" width="112" height="46" rx="9" fill="#ffffff" stroke="#1d4e89" stroke-width="2.2"/>
+<text x="196.0" y="92.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b2118">Ari</text>
+<text x="196.0" y="108.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">neighbour: natural enemy</text>
+<line x1="253" y1="95" x2="265" y2="95" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-mandala)"/>
+<rect x="266" y="72" width="112" height="46" rx="9" fill="#ffffff" stroke="#9a3412" stroke-width="2.2"/>
+<text x="322.0" y="92.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b2118">Mitra</text>
+<text x="322.0" y="108.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">friend, beyond the enemy</text>
+<line x1="379" y1="95" x2="391" y2="95" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-mandala)"/>
+<rect x="392" y="72" width="112" height="46" rx="9" fill="#ffffff" stroke="#5b3a8c" stroke-width="2.2"/>
+<text x="448.0" y="92.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b2118">Arimitra</text>
+<text x="448.0" y="108.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">enemy's friend</text>
+<line x1="505" y1="95" x2="517" y2="95" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-mandala)"/>
+<rect x="518" y="72" width="112" height="46" rx="9" fill="#ffffff" stroke="#a16207" stroke-width="2.2"/>
+<text x="574.0" y="92.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b2118">Mitra-mitra</text>
+<text x="574.0" y="108.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">friend's friend</text>
+<line x1="631" y1="95" x2="643" y2="95" stroke="#5a4a3a" stroke-width="2" marker-end="url(#ah-mandala)"/>
+<rect x="644" y="72" width="112" height="46" rx="9" fill="#ffffff" stroke="#b4235a" stroke-width="2.2"/>
+<text x="700.0" y="92.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b2118">Arimitra-mitra</text>
+<text x="700.0" y="108.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">enemy's friend's friend</text>
+<text x="20.0" y="168.0" text-anchor="start" font-size="12" font-weight="700" fill="#2b2118">Behind the conqueror</text>
+<rect x="20" y="178" width="150" height="46" rx="9" fill="#ffffff" stroke="#5b3a8c" stroke-width="2.2"/>
+<text x="95.0" y="198.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b2118">Parshnigraha</text>
+<text x="95.0" y="214.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">rear enemy</text>
+<rect x="190" y="178" width="150" height="46" rx="9" fill="#ffffff" stroke="#a16207" stroke-width="2.2"/>
+<text x="265.0" y="198.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b2118">Akranda</text>
+<text x="265.0" y="214.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">rear friend</text>
+<rect x="360" y="178" width="150" height="46" rx="9" fill="#ffffff" stroke="#b4235a" stroke-width="2.2"/>
+<text x="435.0" y="198.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b2118">Parshnigrahasara</text>
+<text x="435.0" y="214.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">ally of rear enemy</text>
+<rect x="530" y="178" width="150" height="46" rx="9" fill="#ffffff" stroke="#1f6b45" stroke-width="2.2"/>
+<text x="605.0" y="198.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b2118">Akrandasara</text>
+<text x="605.0" y="214.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#2b2118">ally of rear friend</text>
+<text x="390.0" y="262.0" text-anchor="middle" font-size="12" font-weight="400" fill="#2b2118">Main idea: a state next to you tends to be a rival; a state beyond your rival tends to be a friend.</text>
+<text x="390.0" y="284.0" text-anchor="middle" font-size="12" font-weight="400" fill="#2b2118">Neutral and middle states (madhyama, udasina) can tip the balance.</text>
+<text x="390.0" y="316.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2b2118">The text is a map of likely interests, not a law of nature.</text>
+</svg>
