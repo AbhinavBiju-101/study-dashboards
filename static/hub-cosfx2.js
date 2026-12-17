@@ -257,5 +257,62 @@
   R.striker_neongrid = function () { return { back: glow(0, -60, 70, MG, .06, 2.4), front: rings(0, 2, 70, 13, CY, 3, 2.4, 2) + rings(0, 2, 46, 8, MG, 2, 2.4, 1.6) + emb(0, -4, 60, CY, 8, 2.2, -90) + emb(0, -4, 50, MG, 6, 2.6, -70) + ev(glow(0, -60, 80, '#fff', .12, .8) + rings(0, 2, 78, 15, '#fff', 2, 1.2, 3), 6, 1) }; };
   R.striker_plasmafists = function () { return { mot: ['beat'], back: glow(0, -10, 30, CY, .25, 1.4), front: fl(-12, -10, .9, '#7ad7ff', '#fff', 0) + fl(0, -12, 1.1, '#7ad7ff', '#fff', .2) + fl(12, -10, .9, '#7ad7ff', '#fff', .4) + orbit(0, 0, 22, 22, 2.4, 3, function (i) { return '<circle r="2.6" fill="' + (i ? MG : CY) + '"/>'; }) + emb(0, -20, 14, CY, 5, 1.6, -30) + glint(-14, -14, 14, 14, '#fff', .6, 2.2) + ev(rings(0, 0, 30, 30, CY, 2, 1.2, 3.4) + glow(0, 0, 38, '#fff', .55, .5), 7, 1) }; };
 
+  /* ---------- set 3: Crimson Samurai / Verdant Druid / Alchemist / Clockwork / Sunfist Monk ---------- */
+  var SAK = '#ffb3cc', LEAFG = '#6fbf5a', MINT = '#6adf8a', QI = '#ffe36a';
+  R.warrior_kabuto = function () { return { front: glint(-18, -44, 18, -60, '#fff6bf', 0, 3.4) + tw(0, -70, .6, GOLD, .5, 2.4) + glint(-30, 6, 30, 6, '#fff', 1.6, 4) }; };
+  R.warrior_sashimono = function () { return { mot: ['sway@0,60@3.4'], front: glint(8, 70, 40, 140, '#fff', 0, 4) + glow(24, 108, 16, '#ffd54a', .16, 2.4) + fall(24, 70, 14, SAK, 3, 3.4, 'star', 90) }; };
+  R.warrior_doarmor = function () { return { front: glint(-22, 120, 22, 150, '#fff6bf', 0, 3.6) + tw(-30, 112, .5, GOLD, 1, 2.4) + tw(30, 112, .5, GOLD, 2, 2.4) }; };
+  R.warrior_sakura = function () { return { back: glow(0, -80, 66, '#ffb3cc', .08, 3), front: fall(0, -170, 60, SAK, 12, 4.6, 'drop', 180) + rings(0, 2, 62, 11, SAK, 2, 3, 1.8) + emb(0, -4, 50, '#fff', 5, 3, -70) }; };
+  R.warrior_katana = function () { return { back: glow(0, -50, 22, '#e8f6ff', .2, 2.4), front: glint(0, -8, 2, -90, '#fff', 0, 2.2) + glint(-4, -60, 6, -30, '#fff', 1.2, 2.8) + tw(2, -94, .6, '#fff', .3, 1.8) + ev(rings(0, -50, 8, 44, '#e8f6ff', 2, 1, 2.4) + glow(0, -50, 34, '#fff', .45, .5), 6, 1) + ev('<path d="M-30 -80Q0 -10 40 -80" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>', 8, 2) + fall(0, -80, 10, SAK, 4, 3.2, 'drop', 70) }; };
+
+  R.archer_antlerwreath = function () { return { mot: ['breath'], front: tw(-18, -66, .5, '#fff6bf', 0, 2.6) + tw(18, -66, .5, '#fff6bf', 1.2, 2.6) + fall(0, -40, 24, LEAFG, 3, 3.6, 'drop', 60) }; };
+  R.archer_leafcape = function () { return { mot: ['flutter'], front: fall(0, 130, 40, LEAFG, 5, 3.4, 'drop', 80) + glint(-24, 140, 24, 190, '#e8ffd8', 0, 4) + emb(0, 200, 30, '#b8f08a', 4, 3, -30) }; };
+  R.archer_barkplate = function () { return { front: tw(-14, 120, .45, '#e8ffd8', 0, 2.6) + tw(14, 124, .45, '#e8ffd8', 1.2, 2.6) + glow(0, 150, 8, '#ff7a8a', .35, 2.4) }; };
+  R.archer_pollen = function () { return { back: glow(0, -80, 66, '#ffe36a', .06, 3), front: orbit(0, -80, 56, 30, 8, 5, function (i) { return glow(0, 0, 6, '#ffe36a', .5, 1.8, i * .3) + '<circle r="2.4" fill="#fff3a0"/>'; }, 10) + emb(0, 0, 50, '#ffe36a', 8, 3, -120) + rings(0, 2, 58, 10, '#ffe36a', 2, 3, 1.6) }; };
+  R.archer_vinebow = function () { return { back: glow(14, 0, 34, '#9be86a', .14, 3), front: glint(2, -58, 2, 58, '#fff', 0, 2.8) + fall(30, -40, 14, '#6fbf5a', 5, 3, 'drop', 90) + orbit(28, 0, 14, 48, 5.2, 3, function () { return '<circle r="2.4" fill="#ffd54a"/>'; }) + tw(38, -14, .6, '#ff7a8a', .5, 2.2) + tw(38, 16, .6, '#ffd54a', 1.4, 2.2) + ev(rings(2, 0, 14, 60, '#b8f08a', 2, 1.4, 2.4) + glow(2, 0, 50, '#fff', .3, .6), 7, 1) }; };
+
+  R.wizard_alchhat = function () { return { front: glint(-18, -26, -4, -12, '#fff', 0, 3) + glint(4, -26, 18, -12, '#fff', 1.4, 3) + smoke(0, -44, '#cfeaff', 2, 3.4, .35) }; };
+  R.wizard_cauldronpack = function () { return { mot: ['bob'], front: T(34, -26, 1, smoke(0, 104, '#b8ffd0', 4, 2.8, .55) + emb(0, 108, 16, MINT, 6, 2.2, -50) + glow(0, 110, 22, MINT, .22, 2) + ev(smoke(0, 104, '#fff', 6, 1.2, .8) + emb(0, 108, 20, '#b8ffd0', 8, 1.2, -70), 8, 1)) }; };
+  R.wizard_vialbelt = function () { return { front: glow(-14, 124, 6, '#ff6a8a', .4, 2, 0) + glow(-2, 136, 6, '#6ad7ff', .4, 2, .4) + glow(10, 148, 6, '#ffe36a', .4, 2, .8) + glow(20, 158, 6, '#9be86a', .4, 2, 1.2) + tw(-2, 130, .45, '#fff', .6, 2.4) }; };
+  R.wizard_alchemist = function () { return { back: glow(0, -70, 70, '#3fc8a0', .07, 3), front: rings(0, 2, 66, 12, '#3fc8a0', 2, 3, 2) + orbit(0, 2, 46, 8, 5, 3, function () { return '<path d="M0 -4 3.5 3H-3.5Z" fill="#ffe36a"/>'; }) + emb(0, -2, 50, MINT, 8, 2.6, -100) + ev(glow(0, -60, 76, '#fff', .18, .8) + rings(0, 2, 74, 14, '#ffe36a', 2, 1.2, 3), 7, 1) }; };
+  R.wizard_flaskstaff = function () { return { mot: [], back: glow(0, -62, 26, '#3fc8ff', .26, 2), front: emb(0, -72, 10, '#9be8ff', 7, 2, -34) + smoke(0, -88, '#cfeaff', 3, 2.6, .5) + tw(-18, -74, .6, '#fff', 0, 2) + tw(16, -80, .5, '#fff', 1, 2.2) + glow(0, -54, 12, '#3fc8ff', .6, 1.4) + ev(glow(0, -68, 44, '#fff', .55, .5) + emb(0, -80, 14, '#cfeaff', 10, 1, -60) + rings(0, -66, 22, 22, '#3fc8ff', 2, 1.2, 3), 7, 1) + orbit(0, -66, 24, 10, 4, 2, function () { return '<circle r="2.2" fill="#9be8ff"/>'; }, -20) }; };
+
+  R.engineer_gearcrown = function () { return { front: orbit(0, -40, 26, 26, 6, 2, function () { return glow(0, 0, 4, '#ffd54a', .5, 1.6) + '<circle r="1.8" fill="#fff6bf"/>'; }) + glint(-14, -54, 14, -26, '#fff6bf', 0, 3.2) + smoke(0, -66, '#e8e8e8', 2, 3, .35) }; };
+  R.engineer_clockwings = function () { return { mot: ['flapbig@0,112@3'], front: glint(-60, 130, -30, 170, '#fff6bf', 0, 3.4) + glint(60, 130, 30, 170, '#fff6bf', 1.4, 3.4) + glow(-38, 132, 7, '#ffe36a', .4, 1.6) + glow(38, 132, 7, '#ffe36a', .4, 1.6, .5) + emb(0, 180, 40, '#ffe9b0', 4, 2.6, -30) }; };
+  R.engineer_chronometer = function () { return { front: glow(0, 138, 17, '#ffe36a', .2, 1.8) + rings(0, 138, 15, 15, '#ffe9b0', 2, 2, 1.4) + tw(-8, 130, .45, '#fff', .3, 2.4) }; };
+  R.engineer_gearring = function () { return { front: rings(0, 2, 64, 11, '#ffd54a', 2, 3, 1.8) + orbit(0, -90, 56, 100, 10, 4, function (i) { return '<circle r="' + (5 + i % 2 * 2) + '" fill="#c98a2a" stroke="#6a4412" stroke-width="1.4"/><circle r="1.8" fill="#f4ead0"/>'; }, 6) + emb(0, 0, 50, '#ffe9b0', 5, 3, -80) }; };
+  R.engineer_pendulum = function () { return { mot: ['swing@0,20@4'], back: glow(0, -66, 30, '#ffe36a', .14, 2.4), front: rings(0, -66, 10, 10, '#ffe9b0', 2, 2, 1.6) + glint(-22, -80, 22, -52, '#fff', 0, 3) + tw(0, -92, .6, '#fff6bf', .5, 2) + orbit(0, -66, 30, 14, 4, 3, function () { return '<circle r="2.2" fill="#ffd54a"/>'; }) + ev(rings(0, -66, 34, 34, GOLD, 2, 1.2, 3.4) + glow(0, -66, 44, '#fff', .45, .5), 7, 1) + emb(0, -52, 20, '#ffe9b0', 5, 2, -30) }; };
+
+  R.striker_kasa = function () { return { mot: ['tilt'], front: glint(-36, -14, 36, -14, '#fff', 0, 4) + fall(0, -30, 34, '#e8c878', 2, 3.4, 'drop', 40) }; };
+  R.striker_windscarf = function () { return { mot: ['flap@0,110@1.8'], front: glint(-50, 130, -20, 190, '#fff', 0, 3) + emb(-50, 190, 10, '#ffb3a0', 4, 2, -30) }; };
+  R.striker_prayerbeads = function () { return { front: glow(0, 146, 8, QI, .5, 2.4) + tw(0, 146, .5, '#fff', 0, 2.2) + glint(-18, 116, 18, 116, '#fff', 1, 3.4) }; };
+  R.striker_qiaura = function () { return { back: glow(0, -90, 80, QI, .08, 2.6), front: rings(0, 2, 64, 11, QI, 3, 2.8, 2) + orbit(0, -90, 56, 100, 6, 4, function (i) { return glow(0, 0, 6, QI, .5, 1.6, i * .3) + '<circle r="2.4" fill="#fff6bf"/>'; }, 10) + emb(0, -2, 50, QI, 8, 2.4, -150) + ev(glow(0, -90, 90, '#fff', .16, .8) + rings(0, 2, 72, 13, '#fff', 2, 1.2, 3), 7, 1) }; };
+  R.striker_windstaff = function () { return { mot: ['swing@0,10@3.4'], back: glow(0, -30, 30, '#bfe6ff', .14, 2.4), front: rings(0, -30, 18, 50, '#bfe6ff', 2, 2.2, 1.6) + onpath('M-26 -60Q0 -80 26 -60', 3, '<circle r="2.6" fill="#fff"/>') + glint(-4, -84, 4, 20, '#fff', 0, 2.4) + emb(0, 22, 12, '#e8f6ff', 4, 2.2, -20) + ev('<path d="M-40 -70Q0 -20 40 -70M-40 -30Q0 20 40 -30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>' + glow(0, -30, 56, '#bfe6ff', .3, .5), 6, 1) }; };
+
+  /* ---------- loose cosmetics (no set): light motion for commons, one or two effects for rares, a few layers for epics ---------- */
+  var MO = Cos.MOTION || {};
+  MO.warrior_bandana = 'flutter'; MO.warrior_travelcloak = 'sway'; MO.warrior_club = 'swing@0,20@5.5';
+  MO.archer_beret = 'tilt'; MO.archer_satchel = 'bob'; MO.archer_huntermantle = 'sway';
+  MO.wizard_flowerpin = 'bob'; MO.wizard_quillpack = 'sway'; MO.wizard_wizscarf = 'flutter'; MO.wizard_runemantle = 'sway';
+  MO.engineer_minelamp = 'blink'; MO.engineer_cablepack = 'bob'; MO.engineer_mallet = 'swing@0,20@5';
+  MO.striker_towel = 'sway'; MO.striker_sash = 'flutter'; MO.striker_furcollar = 'breath'; MO.striker_nunchaku = 'swing@0,20@3.2';
+  R.warrior_greathelm = function () { return { front: glint(-22, -30, 22, -10, '#fff', 0, 3.8) + glow(0, -14, 6, '#ffb3a0', .12, 3) }; };
+  R.warrior_coif = function () { return { front: glint(-20, 114, 20, 130, '#fff', 0, 3.6) + tw(0, 124, .45, '#fff', 1.4, 2.8) }; };
+  R.warrior_spear = function () { return { mot: ['bob'], front: glint(0, -108, 0, -82, '#fff', 0, 2.6) + tw(0, -112, .6, '#fff', .6, 2.2) }; };
+  R.warrior_fervor = function () { return { back: glow(0, -50, 64, '#ff6a4a', .08, 1.8), front: rings(0, 2, 60, 10, '#ff6a4a', 3, 2.2, 2) + emb(0, -2, 52, '#ffb347', 9, 1.9, -90) + fall(0, -130, 56, '#ff6a4a', 5, 2.6, 'star', 130) + ev(glow(0, -40, 70, '#fff', .16, .7) + rings(0, 2, 66, 12, '#ffd9a0', 2, 1.2, 3), 8, 1) }; };
+  R.archer_scope = function () { return { front: glint(4, -20, 20, -2, '#fff', 0, 2.8) + tw(12, -10, .5, '#fff', 1, 2.2) }; };
+  R.archer_crossbow = function () { return { front: glint(-28, -34, 28, -34, '#fff', 0, 3.2) + ev(bolt(0, -64, 0, 14, '#fff', 0, 5, 2), 5, 2) }; };
+  R.archer_windstep = function () { return { front: rings(0, 2, 58, 9, '#bff4dc', 2, 2.6, 2) + fall(0, -180, 50, '#8fe8a8', 6, 3.6, 'drop', 190) + orbit(0, -60, 46, 16, 5, 3, function () { return '<circle r="2.2" fill="#e8fff4"/>'; }, 12) + emb(0, -4, 52, '#bff4dc', 6, 2.4, -80) }; };
+  R.wizard_spectacles = function () { return { front: glint(-14, -10, -6, 0, '#fff', 0, 3) + glint(6, -10, 14, 0, '#fff', 1.4, 3) }; };
+  R.wizard_crystalball = function () { return { mot: ['bob'], back: glow(0, -10, 24, '#9fd0ff', .3, 2.4), front: orbit(0, -10, 12, 6, 3.2, 3, function () { return '<circle r="1.8" fill="#fff"/>'; }) + tw(8, -22, .5, '#fff', .4, 2) + glow(0, -10, 8, '#c8a8ff', .4, 2, .6) }; };
+  R.wizard_sparkstorm = function () { return { back: glow(0, -80, 66, '#b98bff', .07, 2.6), front: rings(0, 2, 60, 10, '#b98bff', 2, 2.6, 2) + tw(-52, -30, .8, '#e8d8ff', 0, 1.8) + tw(46, -64, .8, '#e8d8ff', .6, 1.8) + tw(-34, -110, .8, '#e8d8ff', 1.2, 1.8) + tw(50, -150, .8, '#e8d8ff', .3, 1.8) + tw(-14, -180, .8, '#e8d8ff', .9, 1.8) + orbit(0, -90, 52, 90, 6, 3, function () { return '<circle r="2.2" fill="#fff"/>'; }, 8) + ev(glow(0, -80, 80, '#fff', .15, .7), 7, 1) }; };
+  R.engineer_headset = function () { return { front: glow(-2, 18, 4, '#ff8a3a', .7, 1.2) + glint(-28, -30, 28, -30, '#fff', 0, 3.4) }; };
+  R.engineer_solder = function () { return { front: smoke(0, -64, '#dfe6ee', 3, 2.4, .5) + glow(0, -60, 8, '#ffd54a', .5, 1.2) + emb(0, -60, 6, '#ffb347', 4, 1.4, -30) }; };
+  R.engineer_circuitvest = function () { return { front: glow(-4, 132, 6, '#5ae3ff', .5, 1.6) + glow(10, 146, 6, '#5ae3ff', .5, 1.6, .5) + glow(16, 130, 6, '#5ae3ff', .5, 1.6, 1) + glint(-16, 120, 10, 146, '#fff', .3, 2.6) }; };
+  R.engineer_staticfield = function () { return { back: glow(0, -70, 60, '#7ad7ff', .07, 1.4), front: bolt(-44, 0, 8, 34, '#9af0ff', 0, 1.7) + bolt(42, 0, -8, 38, '#9af0ff', .5, 2) + bolt(-4, -4, 0, 44, '#dffaff', 1, 2.3) + rings(0, 2, 60, 10, '#9af0ff', 2, 2.2, 2) + emb(0, -4, 50, '#9af0ff', 7, 1.6, -80) + ev(glow(0, -60, 80, '#fff', .2, .6), 6, 1) }; };
+  R.striker_shades = function () { return { front: glint(-24, -4, 24, -4, '#fff', 0, 3.2) }; };
+  R.striker_topknot = function () { return { mot: ['bob'], front: tw(0, -72, .5, '#fff', .4, 2.4) }; };
+  R.striker_impact = function () { return { back: glow(0, -30, 60, '#ffb347', .08, 1.6), front: rings(0, 2, 64, 11, '#ff8a3a', 3, 1.6, 3) + rings(0, 2, 40, 7, '#ffe36a', 2, 1.6, 2, .5) + emb(0, -4, 56, '#ffe36a', 8, 1.2, -50) + ev(glow(0, -20, 80, '#fff', .3, .5) + rings(0, 2, 80, 14, '#fff', 2, 1, 3.6), 6, 1) }; };
+
   Cos.R = R;
 })(window);

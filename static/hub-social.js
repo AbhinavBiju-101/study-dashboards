@@ -270,7 +270,25 @@
   var THEMES = { ocean: ['Ocean', '#1f6fb2', 'common'], forest: ['Forest', '#2f7d4f', 'common'], berry: ['Berry', '#a23b72', 'common'], sunset: ['Sunset', 'linear-gradient(135deg,#f2994a,#d6336c)', 'rare'],
     midnight: ['Midnight', '#1d2a55', 'rare'], mono: ['Graphite', '#3a3a3a', 'rare'], aurora: ['Aurora', 'linear-gradient(135deg,#17a589,#6c5ce7)', 'epic'], gold: ['Royal Gold', 'linear-gradient(135deg,#d4a017,#8a6508)', 'legendary'],
     steel: ['Steel', '#51607a', 'common'], crimson: ['Crimson', '#a8242f', 'rare'], ember: ['Ember', 'linear-gradient(135deg,#f2812b,#b3261e)', 'rare'], venom: ['Venom', 'linear-gradient(135deg,#2fb84a,#6b2fa8)', 'epic'], champion: ['Champion', 'linear-gradient(135deg,#ffd54a,#d4371e)', 'legendary'], mythic: ['Mythic', 'linear-gradient(135deg,#1a0d33,#6a2fc0 45%,#e04a9a 75%,#2fd0e8)', 'legendary'] };
-  var BGS = { dots: ['Dots', 'common'], paper: ['Notebook', 'common'], grid: ['Graph paper', 'common'], waves: ['Waves', 'rare'], stars: ['Stardust', 'rare'], blueprint: ['Blueprint', 'rare'], night: ['Night sky', 'epic'], shields: ['Shield wall', 'rare'], arena: ['Arena sand', 'rare'], blades: ['Crossed blades', 'epic'], colosseum: ['Colosseum', 'epic'], lava: ['Lava flow', 'legendary'], mythic: ['Mythic crystal', 'legendary'] };
+  /* animated chat colours: [name, background, rarity, kind] — flow = drifting gradient, shine = highlight sweeping over a base colour */
+  var SH = function (base) { return 'linear-gradient(105deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%),' + base; };
+  [['rainbow', 'Rainbow Flow', 'linear-gradient(90deg,#ff5a5f,#ffb400,#7ed957,#2fb8ac,#5a7bff,#c05cff,#ff5a5f)', 'legendary', 'flow'],
+   ['neon', 'Neon Pulse', 'linear-gradient(90deg,#00c6ff,#7a5cff,#ff2fb3,#7a5cff,#00c6ff)', 'epic', 'flow'],
+   ['magma', 'Magma', 'linear-gradient(90deg,#7a0f0f,#ff5a1f,#ffb347,#ff5a1f,#7a0f0f)', 'epic', 'flow'],
+   ['current', 'Deep Current', 'linear-gradient(90deg,#0a4a7a,#1f8fd8,#2fd0c8,#1f8fd8,#0a4a7a)', 'rare', 'flow'],
+   ['candy', 'Cotton Candy', 'linear-gradient(90deg,#ff7ab8,#b98bff,#6fd3ff,#b98bff,#ff7ab8)', 'rare', 'flow'],
+   ['toxic', 'Toxic Slime', 'linear-gradient(90deg,#2a7a1f,#7ed93a,#d4f23a,#7ed93a,#2a7a1f)', 'epic', 'flow'],
+   ['sunrise', 'Sunrise Glow', 'linear-gradient(90deg,#d6336c,#f2994a,#ffd54a,#f2994a,#d6336c)', 'rare', 'flow'],
+   ['nebula', 'Nebula', 'linear-gradient(90deg,#1a0d33,#5a2fc0,#e04a9a,#2fd0e8,#5a2fc0,#1a0d33)', 'legendary', 'flow'],
+   ['glacier', 'Glacier', 'linear-gradient(90deg,#3a7ab8,#8fd8f0,#e8f8ff,#8fd8f0,#3a7ab8)', 'epic', 'flow'],
+   ['gilded', 'Gilded Shimmer', SH('linear-gradient(135deg,#d4a017,#8a6508)'), 'legendary', 'shine'],
+   ['chrome', 'Chrome', SH('linear-gradient(135deg,#6a7280,#3a4250)'), 'epic', 'shine'],
+   ['rosegold', 'Rose Gold', SH('linear-gradient(135deg,#d98a8a,#a85a66)'), 'rare', 'shine'],
+   ['emeraldshine', 'Emerald Shimmer', SH('linear-gradient(135deg,#1f9e6a,#0b5a3a)'), 'epic', 'shine']
+  ].forEach(function (t) { THEMES[t[0]] = [t[1], t[2], t[3], t[4]]; });
+  var BGS = { dots: ['Dots', 'common'], paper: ['Notebook', 'common'], grid: ['Graph paper', 'common'], waves: ['Waves', 'rare'], stars: ['Stardust', 'rare'], blueprint: ['Blueprint', 'rare'], night: ['Night sky', 'epic'], shields: ['Shield wall', 'rare'], arena: ['Arena sand', 'rare'], blades: ['Crossed blades', 'epic'], colosseum: ['Colosseum', 'epic'], lava: ['Lava flow', 'legendary'], mythic: ['Mythic crystal', 'legendary'],
+    rain: ['Rainfall', 'rare', 1], snow: ['Snowfall', 'rare', 1], cloudsbg: ['Drifting clouds', 'rare', 1], petals: ['Sakura fall', 'rare', 1], starfield: ['Warp stars', 'epic', 1], bubblesbg: ['Deep sea', 'epic', 1], confettibg: ['Confetti', 'epic', 1],
+    fireflybg: ['Fireflies', 'epic', 1], sunsetwave: ['Sunset waves', 'epic', 1], aurorabg: ['Aurora curtain', 'legendary', 1], matrixbg: ['Code rain', 'legendary', 1], neongrid: ['Synthwave', 'legendary', 1], embersbg: ['Rising embers', 'legendary', 1] };
   var RARITY = { common: ['Common', '#6b7a70'], rare: ['Rare', '#3b7dd8'], epic: ['Epic', '#8e4fd0'], legendary: ['Legendary', '#e0a21b'] };
   var PATNAME = {}; (I.PATTERNS || []).forEach(function (p) { PATNAME[p[0]] = p[1]; });
   function chestSVG(sz, st, tier) {
@@ -282,7 +300,7 @@
   }
   function rewardInfo(r) {
     var rar = RARITY[r.rarity] || RARITY.common, k = r.key, name, kind, prev;
-    if (r.kind === 'theme') { name = (THEMES[k] || [k])[0]; kind = 'Chat colour'; prev = '<span class="rw-bub" style="background:' + (THEMES[k] || [0, '#2f6b4f'])[1] + '">Hello!</span>'; }
+    if (r.kind === 'theme') { name = (THEMES[k] || [k])[0]; kind = 'Chat colour'; prev = '<span class="rw-bub"' + ((THEMES[k] || [])[3] ? ' data-an="' + THEMES[k][3] + '"' : '') + ' style="background:' + (THEMES[k] || [0, '#2f6b4f'])[1] + '">Hello!</span>'; }
     else if (r.kind === 'bg') { name = (BGS[k] || [k])[0]; kind = 'Chat background'; prev = '<span class="bgp" data-hcbg="' + esc(k) + '"></span>'; }
     else if (r.kind === 'pat') { name = PATNAME[k] || k; kind = 'Card pattern'; prev = I.patternSwatch(k, 'archer', 150); }
     else if (r.kind === 'title') { name = (ACH[k] || [k])[0]; kind = 'Title'; prev = I.title(k, 84); }

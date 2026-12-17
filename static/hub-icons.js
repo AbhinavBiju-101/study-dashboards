@@ -193,9 +193,10 @@
       case 'flames': return tile(80, 80, '<path d="M40 8C46 22 62 28 62 46 62 58 52 68 40 70 28 68 18 58 18 46 18 38 24 32 28 26 30 32 34 34 36 30 40 24 40 8 40 8Z" fill="#fff" fill-opacity=".09"/><path d="M40 40C43 46 50 48 50 56 50 62 45 66 40 66 35 66 30 62 30 56 30 50 37 46 40 40Z" fill="#fff" fill-opacity=".1"/>');
       case 'crystal': return tile(70, 80, '<path d="M35 4 50 22 46 58 35 76 24 58 20 22Z" '+L+'/><path d="M20 22H50M35 4V76M24 58 35 22 46 58" '+LW(1.2)+'/><path d="M8 40Q2 46 6 54M62 40Q68 46 64 54" '+LW(2)+'/>');
       case 'crowns': return tile(84, 64, '<path d="M14 46 18 20 32 34 42 14 52 34 66 20 70 46Z" fill="#fff" fill-opacity=".1"/><path d="M14 52H70" ' + LW(2.6) + '/>');
-      default: return '';
+      default: return w_anim(id, w, h);
     }
   }
+  function w_anim(id, w, h) { var x = window.HubIcons; return x && x.animPattern ? x.animPattern(id, w, h) : ''; }
   function patternSwatch(id, cls, w) { var C = CLASSES[key(cls)]; return '<svg class="pt-sw" width="' + w + '" height="' + Math.round(w * .6) + '" viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + C.c + '"/><stop offset="1" stop-color="' + C.d + '"/></linearGradient></defs><rect width="1200" height="720" fill="url(#sg' + id + ')"/>' + pattern(id, 1200, 720, 's' + id) + '</svg>'; }
 
   /* leagues 0..6 */

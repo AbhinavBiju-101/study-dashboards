@@ -388,9 +388,11 @@
   function mixLight(hex) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = function (c) { return Math.round(c + (255 - c) * 0.78); }; return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')'; }
   function look(m) {
     var T = S.THEMES[m && m.chat_theme];
+    if (root) { if (T && T[3]) root.dataset.thanim = T[3]; else delete root.dataset.thanim; }
     if (root) root.style.setProperty('--hcmine', T ? T[1] : ''); if (!T && root) root.style.removeProperty('--hcmine');
     /* the whole chat chrome (button, header, send, outlines) follows the chosen chat colour unless the player prefers the class colour */
     var useChat = !!T && S.chatUi && S.chatUi() === 'chat';
+    if (root) { if (useChat) root.dataset.thui = '1'; else delete root.dataset.thui; }
     if (root) {
       if (useChat) {
         var solid = (T[1].match(/#[0-9a-f]{6}/i) || ['#2f6b4f'])[0];

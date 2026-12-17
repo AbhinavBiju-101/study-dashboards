@@ -263,3 +263,12 @@ Re-run `supabase/social.sql` (adds `page_reads`, `social_page_reads`, new `socia
 ## Share card GIF, mobile share fallback, cosmetics set 2
 - Profile card: **Download GIF** (`static/hub-gif.js`) steps the live card's CSS animations, bakes each frame to SVG and encodes a looping GIF in the browser (no server). On phones Share/Download use the system share sheet, else a full-screen press-and-hold viewer.
 - Cosmetics set 2 (`tools/cos_set2.py`, 5 pieces per class: Frostguard, Duskstalker, Void Sorcerer, Steamwright, Neon Fighter), animated via `static/hub-cosfx2.js`. Regenerate with `python3 tools/gen_cosmetics.py`; re-run `supabase/social.sql`.
+
+## Cosmetics set 3
+`tools/cos_set3.py`: Crimson Samurai, Verdant Druid, Alchemist, Clockwork, Sunfist Monk (5 pieces per class, animated in `hub-cosfx2.js`). Regenerate with `python3 tools/gen_cosmetics.py`, re-run `supabase/social.sql`.
+
+## Animated chat colours, chat backgrounds, card backgrounds
+- 13 animated chat colours (`THEMES[...][3]` = `flow` or `shine`), 13 animated chat backgrounds (generated CSS: `python3 tools/gen_anim.py` → `static/hub-anim.css`), 13 animated card backgrounds (`static/hub-animpat.js`, CSS-animated SVG, captured by the GIF export). All are chest finds; re-run `supabase/social.sql`. Wardrobe marks them with ✨.
+
+## Loose cosmetics
+`tools/cos_set4.py`: 8 standalone cosmetics per class (4 common, 3 rare, 1 epic), no set. Regenerate with `python3 tools/gen_cosmetics.py`; re-run `supabase/social.sql`.

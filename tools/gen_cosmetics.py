@@ -148,7 +148,11 @@ SPEC = {
 }
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cos_set2 import SET2
+from cos_set3 import SET3
+from cos_set4 import SET4
 for _c, _it in SET2.items(): SPEC[_c] += _it
+for _c, _it in SET3.items(): SPEC[_c] += _it
+for _c, _it in SET4.items(): SPEC[_c] += _it
 SLOTN = {'h': 'head', 'b': 'back', 'c': 'chest', 'a': 'aura', 'w': 'weapon'}
 
 def jsfn(svg):
@@ -161,7 +165,7 @@ def jsfn(svg):
 
 lines = []; sqlv = []
 for cls, items in SPEC.items():
-    assert len(items) == 28, cls
+    assert len(items) == 41, cls
     for (i, name, desc, slot, rar, req, svg) in items:
         cid = cls + '_' + i
         lines.append('    [%s, %s, %s, %s, %s, %s, %s, %s]' % (json.dumps(cid), json.dumps(cls), json.dumps(name), json.dumps(desc), json.dumps(SLOTN[slot]), json.dumps(rar), json.dumps(req), jsfn(svg)))
