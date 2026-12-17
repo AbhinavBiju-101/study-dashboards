@@ -1,0 +1,71 @@
+@m5-1-1
+*From Green Revolution to nutrition
+The Green Revolution from the 1960s raised wheat and rice output with high-yielding seeds, fertiliser and irrigation, ending dependence on food aid. Costs came later: groundwater decline, soil stress, loss of crop diversity and regional concentration. Output is only one side; the next challenge is diet quality.
+*The public system
+Food stocks are procured at minimum support prices and distributed through the Public Distribution System. Under the NFSA, eligible households receive subsidised grain, and the PMGKAY scheme has supplied free grain to about 81 crore people since 2024. Midday meals and Anganwadis target child nutrition. Leakage, exclusion and a cereal-heavy basket are the usual criticisms; diversification into pulses, millets and eggs or milk is the usual proposal.
+*The nutrition puzzle
+NFHS-5 (2019–21) reported about 35% of children under five stunted, along with high anaemia among women. Stunting reflects mother’s health, feeding practice, sanitation and income, so more grain alone does not close the gap.
+*Climate and food
+Heat reduces wheat yield at grain filling; erratic rain affects pulses; sea-level rise harms deltas. Adaptation includes heat-tolerant seeds, changed sowing dates, crop insurance and weather advisories.
+@m5-1-2
+*Structure of Indian agriculture
+About 46% of workers are in agriculture while its share of GDP is much smaller, so average farm income is low. Most holdings are tiny, so machinery and credit do not scale easily. Rain-fed areas rely on monsoon timing.
+*Why markets fail small farmers
+Price information is poor; storage and processing are scarce; traders buy at harvest when prices fall; MSP procurement is strong only for a few crops and regions.
+*Policy instruments and debate
+MSP gives a floor; PMFBY insures crops; PM-KISAN transfers cash; e-NAM links markets. The 2020 farm laws aimed to open markets and were repealed in 2021 after protests, illustrating the conflict between reform and income security. Options discussed include legal MSP, price deficiency payments, diversification incentives and farmer producer organisations.
+*Sustainable farming
+Natural farming, integrated pest management, drip irrigation, crop diversification and agroforestry cut input costs and risk. Evidence on yields varies; the transition needs training, markets and support, as Sri Lanka’s abrupt fertiliser ban showed.
+@m5-1-3
+*Counting water
+India’s annual per-person availability has fallen as population grew, and falls well below the stress line in some basins. The Central Ground Water Board classifies assessment units as safe, semi-critical, critical or over-exploited, and many in the north-west are over-exploited.
+*Causes
+Free or cheap farm power, water-intensive crops, leaky distribution, unregulated drilling, wetland loss and pollution. Climate change makes rain heavier and more irregular.
+*Governance
+Water is a State subject, which makes river-sharing tricky: the Cauvery dispute went to a tribunal (2007) and the Supreme Court (2018). Policy responses include Atal Bhujal Yojana for community groundwater management, the Jal Jeevan Mission for household taps, watershed work and urban wastewater reuse.
+*Solutions ladder
+Cut demand first (efficient irrigation, crop choice, fixing leaks), then raise supply (recharge, harvesting, reuse), then allocate fairly (pricing with protection for basic needs). Desalination is costly and energy-intensive, so it is a last resort.
+@m5-1-4
+*Global picture
+Fossil fuels still supply most of the world’s energy, yet solar and wind additions now lead new power capacity. Emissions per person differ greatly between countries.
+*India
+India is a large coal user with low per-person energy use, and demand will grow with income. Schemes: Saubhagya (connections), Ujjwala (clean cooking gas), the International Solar Alliance and a target of 500 GW non-fossil capacity by 2030. Challenges include grid flexibility, storage, distribution company finances, and heat-driven peak demand.
+*Just and secure
+Energy access is a precondition for education and health. Rooftop solar can empower households but needs finance for the poor. Critical minerals for batteries and panels create new security and ecological questions; India launched a National Critical Mineral Mission in 2025.
+<div class="scroll"><table><tr><th>Option</th><th>Strength</th><th>Concern</th></tr><tr><td>Solar and wind</td><td>Low-carbon, falling cost</td><td>Intermittent, land use</td></tr><tr><td>Hydro</td><td>Storage, firm power</td><td>Displacement, ecology</td></tr><tr><td>Nuclear</td><td>Firm, low-carbon</td><td>Cost, waste, safety concerns</td></tr><tr><td>Coal</td><td>Cheap, secure supply</td><td>Emissions, health, mining</td></tr></table></div>
+@m5-2-1
+*India after 1991
+Liberalisation, trade opening and foreign investment raised growth and created new service industries. It also deepened inequality between regions and sectors, and exposed small producers to global competition.
+*Environmental channels
+Scale effect: more output, more resource use. Composition effect: shift between sectors. Technique effect: cleaner technology spreads. The “pollution haven” hypothesis says dirty industries move to weak regulation; evidence is mixed, and many firms choose location for other reasons.
+*Climate and trade
+The EU’s Carbon Border Adjustment Mechanism entered its definitive phase in 2026, charging for the carbon in imports like steel and cement. Exporting countries, including India, object on fairness and the principle of common but differentiated responsibilities; supporters call it a way to stop carbon leakage.
+*Culture and knowledge
+Global media spread information and consumption styles; patents under TRIPS raise questions on traditional knowledge and access to medicines.
+@m5-2-2
+*Why cities grow
+Jobs, services and push from rural distress. Between 2001 and 2011 much of the urban increase came from natural growth and reclassification, not only from migration.
+*Urban problems
+Housing deficits, informal work, heat, flood, air pollution, solid waste and congested transport. Floods in Indian cities are often worsened by built-over lakes and drains. Local government has limited funds and power despite the 74th Amendment.
+*Slum policy
+Approaches: eviction and resettlement, in-situ upgrading, slum rehabilitation through private builders, and tenure security. Large redevelopment schemes such as Dharavi are debated: supporters cite better housing and amenities; critics cite loss of in-place small industries, eligibility cut-offs and consent. Judge each by who is covered, location, livelihood protection and consent.
+*Better cities
+Mixed land use, public transport, walkable streets, rental housing, green cover, drainage that works, decentralised waste systems and participatory budgeting. SDG 11 sets the target for adequate, safe and affordable housing.
+@m5-3-1
+*Frameworks
+Technology assessment asks what could go wrong, for whom and with what safeguards. The “precautionary” and “responsible innovation” approaches add anticipation and public engagement.
+*Fields and examples
+Precision agriculture, remote sensing for crop stress, satellite flood warning, battery storage, green hydrogen, circular materials, and mobile-based services. Frugal innovation: low-cost sensors, clay coolers and cookstoves.
+*The rebound and the divide
+Efficiency can rise use; digital tools can leave behind those without phones or literacy; automation can cut jobs. Pair technology with training, regulation and inclusion.
+*Evaluation grid
+Need met; evidence; cost to user; lifecycle impact; who benefits; who loses; reversibility; maintenance.
+@m5-3-3
+*Western and Indian sources
+Aldo Leopold’s land ethic enlarges the moral community to soils, waters and animals. Arne Naess’s deep ecology values nature intrinsically. Hans Jonas urged responsibility for future life. Indian traditions add aparigraha (non-possession), ahimsa, the idea of the world as a family (Vasudhaiva Kutumbakam) and Gandhi’s warning that the earth provides enough for everyone’s need but not everyone’s greed. The 1730 Khejarli sacrifice, commemorated in Bishnoi memory, is cited as a tree-protection tradition.
+*From values to rules
+Ethics informs law: equity, precaution, polluter pays, and rights of nature, as when some courts and countries have recognised rivers as legal persons (Indian High Court orders on the Ganga and Yamuna were later stayed by the Supreme Court).
+*Culture and consumption
+Festivals, weddings and food habits drive waste, but also reuse, repair and community sharing. Mission LiFE (2022) promotes mindful consumption. Social norms change fastest when leaders, institutions and peers visibly act.
+*Final reflection
+Which obligations to strangers, other species and future people do you accept, and how would you show it in a budget, a menu or a vote?

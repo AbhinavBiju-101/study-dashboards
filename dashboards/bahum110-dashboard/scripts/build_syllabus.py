@@ -27,4 +27,7 @@ M5=[("Resource challenges",[("Food security","Four dimensions, world and India."
 t5=[{"id":f"m5-{i}","title":t,"summary":", ".join(s[0] for s in ss),"excluded":False,"subtopics":[{"id":f"m5-{i}-{j}","title":a,"summary":b} for j,(a,b) in enumerate(ss,1)]} for i,(t,ss) in enumerate(M5,1)]
 names=["Understanding Sustainability","Education and Economy","Discrimination and Sustainability","Ecology and Indigenous Groups","Sustainability Debates: Global and Indian"]
 mods=[{"n":n,"key":f"m{n}","title":t,"short":t,"hours":h,"color":c,"scope":"ready" if n<6 else "later","syllabus":"","topics":{1:topics,2:t2,3:t3,4:t4,5:t5}.get(n,[])} for n,(t,h,c) in enumerate(zip(names,[8,9,9,8,9],["#2f7d4f","#2b6c99","#8a4b8f","#a5652a","#a83f45"]),1)]
+for m in mods:
+    n=m["n"]; C={1: ['Case: the shrinking Aral Sea', 'Case: Bhopal, 1984', 'Doughnut economics'], 2: ['Case: Vellore tanneries', 'Case: closing a coal town', 'Decoupling'], 3: ['Case: manual scavenging', 'Case: when the island goes under', 'The care economy'], 4: ['Case: Mendha Lekha', 'Case: tigers and people', 'Ecosystem services'], 5: ['Case: Punjab’s groundwater', 'Case: Cape Town’s Day Zero', 'Water–energy–food nexus']}
+    m["topics"].append({"id":f"m{n}-9","title":"Case files and debates","summary":"Extra: cases, arguments and discussion questions.","excluded":False,"subtopics":[{"id":f"m{n}-9-{j}","title":t,"summary":"Extra: beyond the syllabus wording."} for j,t in enumerate(C[n],1)]})
 pathlib.Path(__file__).parents[1].joinpath("data/syllabus.json").write_text(json.dumps({"modules":mods},indent=1))

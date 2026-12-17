@@ -18,17 +18,17 @@
     /* floating companions */
     wizard_tome: 'hover', wizard_ghost: 'hover', engineer_drone: 'hover', archer_falcon: 'bob', wizard_owl: 'bob', wizard_orbs: 'hover',
     /* head */
-    warrior_plume: 'flutter', archer_feather: 'flutter', archer_phoenixplume: 'flick', striker_flamecrest: 'flick', striker_dragonhair: 'flick',
+    warrior_plume: 'flutter', archer_feather: 'flutter', archer_phoenixplume: 'tilt', striker_flamecrest: 'tilt', striker_dragonhair: 'tilt',
     engineer_propeller: 'buzz', engineer_antenna: 'blink', wizard_starhalo: 'twinkle', wizard_astral: 'twinkle', wizard_hatband: 'twinkle',
     warrior_laurel: 'bob', archer_leafcrown: 'bob',
     /* chest */
-    warrior_phoenixmantle: 'flick', engineer_core: 'glow', wizard_amulet: 'glow', wizard_runecollar: 'glow', warrior_medal: 'glow', archer_brooch: 'glow', wizard_healsash: 'glow',
+    warrior_phoenixmantle: 'tilt', engineer_core: 'beat', wizard_amulet: 'beat', wizard_runecollar: 'beat', warrior_medal: 'beat', archer_brooch: 'beat', wizard_healsash: 'beat',
     /* auras */
     warrior_embers: 'pulse', warrior_bloodmoon: 'pulse', warrior_thunder: 'flash', warrior_critsparks: 'twinkle', archer_leaffall: 'pulse', archer_gale: 'spin',
     archer_glade: 'twinkle', wizard_runecircle: 'shimmer', wizard_starfall: 'pulse', wizard_manamist: 'drift', engineer_sparks: 'flash', engineer_hologram: 'shimmer',
     engineer_orbitgears: 'spin', engineer_steam: 'drift', striker_dust: 'drift', striker_lightning: 'flash', striker_chirings: 'ring', striker_mats: 'pulse',
     /* weapons with a living part */
-    wizard_crook: 'glow', wizard_moonstaff: 'glow', archer_vinebow: 'glow'
+    wizard_crook: 'beat', wizard_moonstaff: 'beat', archer_vinebow: 'beat'
   };
 
   /* ---------- effect overlay builders (coordinates are in the cosmetic's own space) ---------- */
@@ -108,25 +108,28 @@
   /* ---------- CSS ---------- */
   var CSS = [
     '.hchar.ca .cx{transform-box:view-box}',
+    '.hchar .cx[class*=" cm-"]{transform-box:view-box}',
     '.hchar .cx-flick,.hchar .cx-glow,.hchar .cx-tw,.hchar .cx-glint,.hchar .cx-flash,.hchar .cx-rise,.hchar .cx-fall,.hchar .cx-beam{transform-box:view-box}',
-    '.hchar.ca .cx-flap{transform-origin:0 112px;animation:cx-flap 1.7s ease-in-out infinite}',
-    '.hchar.ca .cx-sway{transform-origin:0 108px;animation:cx-sway 4.2s ease-in-out infinite}',
-    '.hchar.ca .cx-flutter{transform-origin:0 100px;animation:cx-flutter 2.3s ease-in-out infinite}',
-    '.hchar.ca .cx-wave{transform-origin:30px 90px;animation:cx-wave 2.6s ease-in-out infinite}',
-    '.hchar.ca .cx-coil{transform-origin:0 160px;animation:cx-coil 4.8s ease-in-out infinite}',
-    '.hchar.ca .cx-hover{animation:cx-hover 3.1s ease-in-out infinite}',
-    '.hchar.ca .cx-bob{animation:cx-bob 2.6s ease-in-out infinite}',
-    '.hchar.ca .cx-buzz{transform-origin:0 -34px;animation:cx-buzz .22s linear infinite}',
-    '.hchar.ca .cx-blink{animation:cx-blink 1.6s steps(1) infinite}',
-    '.hchar.ca .cx-twinkle,.hchar.ca .cx-glow{animation:cx-twinkle 2.4s ease-in-out infinite}',
+    '.hchar.ca .cm-flap{transform-origin:0 112px;animation:cx-flap 1.7s ease-in-out infinite}',
+    '.hchar.ca .cm-sway{transform-origin:0 108px;animation:cx-sway 4.2s ease-in-out infinite}',
+    '.hchar.ca .cm-flutter{transform-origin:0 100px;animation:cx-flutter 2.3s ease-in-out infinite}',
+    '.hchar.ca .cm-wave{transform-origin:30px 90px;animation:cx-wave 2.6s ease-in-out infinite}',
+    '.hchar.ca .cm-coil{transform-origin:0 160px;animation:cx-coil 4.8s ease-in-out infinite}',
+    '.hchar.ca .cm-hover{animation:cx-hover 3.1s ease-in-out infinite}',
+    '.hchar.ca .cm-bob{animation:cx-bob 2.6s ease-in-out infinite}',
+    '.hchar.ca .cm-buzz{transform-origin:0 -34px;animation:cx-buzz .22s linear infinite}',
+    '.hchar.ca .cm-blink{animation:cx-blink 1.6s steps(1) infinite}',
+    '.hchar.ca .cm-twinkle{animation:cx-twinkle 2.4s ease-in-out infinite}',
+    '.hchar.ca .cm-beat{animation:cm-beat 2.8s ease-in-out infinite}',
+    '.hchar.ca .cm-tilt{animation:cm-tilt 3.6s ease-in-out infinite}',
     '.hchar.ca .cx-flick{animation:cx-flick .5s ease-in-out infinite alternate}',
-    '.hchar.ca .cx-pulse{transform-origin:0 -50px;animation:cx-pulse 3.2s ease-in-out infinite}',
-    '.hchar.ca .cx-shimmer{transform-origin:0 0;animation:cx-shimmer 3s ease-in-out infinite}',
-    '.hchar.ca .cx-spin{transform-origin:0 -90px;animation:cx-spin 16s linear infinite}',
-    '.hchar.ca .cx-drift{animation:cx-drift 5s ease-in-out infinite}',
-    '.hchar.ca .cx-ring{transform-origin:0 0;animation:cx-ring 2.4s ease-out infinite}',
-    '.hchar.ca .cx-flash{animation:cx-flashall .9s steps(1) infinite}',
-    '.hchar.ca .cx-glowo{animation:cx-glowo 2.4s ease-in-out infinite}',
+    '.hchar.ca .cm-pulse{transform-origin:0 -50px;animation:cx-pulse 3.2s ease-in-out infinite}',
+    '.hchar.ca .cm-shimmer{transform-origin:0 0;animation:cx-shimmer 3s ease-in-out infinite}',
+    '.hchar.ca .cm-spin{transform-origin:0 -90px;animation:cx-spin 16s linear infinite}',
+    '.hchar.ca .cm-drift{animation:cx-drift 5s ease-in-out infinite}',
+    '.hchar.ca .cm-ring{transform-origin:0 0;animation:cx-ring 2.4s ease-out infinite}',
+    '.hchar.ca .cm-flash{animation:cx-flashall .9s steps(1) infinite}',
+    '.hchar.ca .cm-glowo{animation:cx-glowo 2.4s ease-in-out infinite}',
     /* overlay particles */
     '.hchar.ca .cx-glow{animation:cx-glowp 2.2s ease-in-out infinite}',
     '.hchar.ca .cx-flick{transform-origin:0 0}',
@@ -156,8 +159,10 @@
     '@keyframes cx-blink{0%,60%{opacity:1}70%{opacity:.25}100%{opacity:1}}',
     '@keyframes cx-twinkle{0%,100%{opacity:.55}50%{opacity:1}}',
     '@keyframes cx-flick{0%{transform:scale(1,1) skewX(0)}100%{transform:scale(.92,1.1) skewX(4deg)}}',
-    '@keyframes cx-pulse{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}',
-    '@keyframes cx-shimmer{0%,100%{opacity:.75;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.03)}}',
+    '@keyframes cx-pulse{0%,100%{opacity:.78}50%{opacity:1}}',
+    '@keyframes cm-beat{0%,100%{opacity:.88;filter:brightness(1)}50%{opacity:1;filter:brightness(1.22)}}',
+    '@keyframes cm-tilt{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}',
+    '@keyframes cx-shimmer{0%,100%{opacity:.78}50%{opacity:1}}',
     '@keyframes cx-spin{to{transform:rotate(360deg)}}',
     '@keyframes cx-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-6px)}}',
     '@keyframes cx-ring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.12);opacity:.35}}',
@@ -175,6 +180,7 @@
   try { var st = document.createElement('style'); st.id = 'hchar-cosfx'; st.textContent = CSS; document.head.appendChild(st); } catch (e) {}
 
   /* ---------- layers ---------- */
+  var uid = 1;
   function layers(cls, ids, a) {
     var L = { aura: '', back: '', chest: '', head: '', weapon: '' }, C = w.HubIcons.CLASSES[cls], seen = {};
     (ids || []).forEach(function (id) {
@@ -182,9 +188,13 @@
       var g = c.draw(C.c, C.d), t = c.slot === 'head' ? a.hx + ' ' + a.hy : c.slot === 'aura' ? a.gx + ' 238' : c.slot === 'weapon' ? a.fx + ' ' + a.fy + ') rotate(' + a.wa + (a.atk ? ') scale(.74' : '') : a.sx + ' 0';
       var inner = g;
       if (a.anim) {
-        var fx = FX[id] || [], k = MOTION[id];
-        inner = (fx[0] ? fx[0]() : '') + g + (fx[1] ? fx[1]() : '') + rarity(c);
-        if (k) inner = '<g class="cx cx-' + k + '">' + inner + '</g>';
+        var rc = Cos.R && Cos.R[id], mots;
+        if (rc) { var R = rc(C.c, C.d, uid++); inner = (R.back || '') + (R.replace ? '' : g) + (R.front || '') + rarity(c); mots = R.mot || []; }
+        else { var fx = FX[id] || [], k = MOTION[id]; inner = (fx[0] ? fx[0]() : '') + g + (fx[1] ? fx[1]() : '') + rarity(c); mots = k ? [k] : []; }
+        mots.slice().reverse().forEach(function (m) {
+          var q = m.split('@'), st = (q[1] ? 'transform-origin:' + q[1].replace(',', 'px ') + 'px;' : '') + (q[2] ? 'animation-duration:' + q[2] + 's;' : '');
+          inner = '<g class="cx cm-' + q[0] + '"' + (st ? ' style="' + st + '"' : '') + '>' + inner + '</g>';
+        });
       }
       L[c.slot] += '<g class="hcos" data-cosid="' + id + '" transform="translate(' + t + ')">' + inner + '</g>';
     });

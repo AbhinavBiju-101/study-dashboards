@@ -136,6 +136,29 @@
        "summary": "Extra: beyond the syllabus wording."
       }
      ]
+    },
+    {
+     "id": "m1-9",
+     "title": "Case files and debates",
+     "summary": "Extra: cases, arguments and discussion questions.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m1-9-1",
+       "title": "Case: the shrinking Aral Sea",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m1-9-2",
+       "title": "Case: Bhopal, 1984",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m1-9-3",
+       "title": "Doughnut economics",
+       "summary": "Extra: beyond the syllabus wording."
+      }
+     ]
     }
    ]
   },
@@ -235,6 +258,29 @@
        "summary": "Extra: beyond the syllabus wording."
       }
      ]
+    },
+    {
+     "id": "m2-9",
+     "title": "Case files and debates",
+     "summary": "Extra: cases, arguments and discussion questions.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m2-9-1",
+       "title": "Case: Vellore tanneries",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m2-9-2",
+       "title": "Case: closing a coal town",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m2-9-3",
+       "title": "Decoupling",
+       "summary": "Extra: beyond the syllabus wording."
+      }
+     ]
     }
    ]
   },
@@ -306,6 +352,29 @@
        "summary": "Terms, law and inclusion."
       }
      ]
+    },
+    {
+     "id": "m3-9",
+     "title": "Case files and debates",
+     "summary": "Extra: cases, arguments and discussion questions.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m3-9-1",
+       "title": "Case: manual scavenging",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m3-9-2",
+       "title": "Case: when the island goes under",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m3-9-3",
+       "title": "The care economy",
+       "summary": "Extra: beyond the syllabus wording."
+      }
+     ]
     }
    ]
   },
@@ -370,6 +439,29 @@
        "id": "m4-3-3",
        "title": "Challenges and opportunities for sustainability",
        "summary": "Pressures and ways forward."
+      }
+     ]
+    },
+    {
+     "id": "m4-9",
+     "title": "Case files and debates",
+     "summary": "Extra: cases, arguments and discussion questions.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m4-9-1",
+       "title": "Case: Mendha Lekha",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m4-9-2",
+       "title": "Case: tigers and people",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m4-9-3",
+       "title": "Ecosystem services",
+       "summary": "Extra: beyond the syllabus wording."
       }
      ]
     }
@@ -451,6 +543,29 @@
        "id": "m5-3-3",
        "title": "Ethics and culture for a sustainable future",
        "summary": "Justice, care and restraint."
+      }
+     ]
+    },
+    {
+     "id": "m5-9",
+     "title": "Case files and debates",
+     "summary": "Extra: cases, arguments and discussion questions.",
+     "excluded": false,
+     "subtopics": [
+      {
+       "id": "m5-9-1",
+       "title": "Case: Punjab\u2019s groundwater",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m5-9-2",
+       "title": "Case: Cape Town\u2019s Day Zero",
+       "summary": "Extra: beyond the syllabus wording."
+      },
+      {
+       "id": "m5-9-3",
+       "title": "Water\u2013energy\u2013food nexus",
+       "summary": "Extra: beyond the syllabus wording."
       }
      ]
     }

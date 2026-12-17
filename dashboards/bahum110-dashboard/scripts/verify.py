@@ -9,3 +9,7 @@ for n in (1,2,3,4,5):
     for t in S["modules"][n-1]["topics"]:
         for x in [t]+t["subtopics"]: assert x["id"] in ids,x["id"]
     print("OK module",n,len(ids))
+r=c.get("/quiz");assert r.status_code==200
+r=c.post("/quiz/start",data={"topics":["1:s1","5:s12"],"count":"8"});assert r.status_code==200 and "QUESTIONS" in r.text
+assert c.post("/quiz/start",data={}).status_code==302
+print("OK quiz")

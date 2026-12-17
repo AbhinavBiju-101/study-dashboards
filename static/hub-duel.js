@@ -121,11 +121,12 @@
       '<div class="card dl-box"><h3>Arena' + (host ? '' : ' <span class="muted small">(set by the host)</span>') + '</h3><div class="dl-lands">' + land + '</div><div class="dl-sets">' +
       sel('q_time', [[10, '10 s'], [15, '15 s'], [20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s']], 'Time per question') +
       sel('total_time', [[120, '2 min'], [180, '3 min'], [300, '5 min'], [600, '10 min'], [900, '15 min']], 'Total timer') +
-      sel('hp', [[60, '60 HP (quick)'], [100, '100 HP'], [150, '150 HP (long)']], 'Health') + '</div></div>' +
+      sel('hp', [[60, '60 HP (quick)'], [100, '100 HP'], [150, '150 HP (long)']], 'Health') + '</div><label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="dcutx"' + (w.HubCut && w.HubCut.on() ? ' checked' : '') + '> 🎬 Play critical-hit cutscenes <span class="muted">(this device only)</span></label></div>' +
       '<div class="dl-actions">' + (host ? '<button class="btn primary" id="dstart"' + (st.guest ? '' : ' disabled') + '>' + (st.guest ? 'Start duel ⚔️' : 'Waiting for opponent…') + '</button>' : '<span class="muted">The host starts the duel when ready.</span>') + '<button class="btn" id="dleave">Leave</button></div><div id="dlmsg" class="so-msg err">' + E(notice) + '</div>';
     var $ = function (x) { return document.getElementById(x); };
     $('dcopy').onclick = function () { var i = $('dlink'); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).catch(function () { document.execCommand('copy'); }); $('dcopy').textContent = 'Copied ✓'; };
     $('dshare').onclick = function () { if (navigator.share) navigator.share({ title: 'Duel me on Study Dashboards', url: link }).catch(function () {}); else $('dcopy').click(); };
+    $('dcutx').onchange = function () { try { localStorage.setItem('hub.cuts', this.checked ? '1' : '0'); } catch (e) {} };
     $('dleave').onclick = function () { S.rpc('duel_leave', { p_id: id }).then(function () { location.href = '/duel'; }, fail); };
     if (host) {
       var st0 = $('dstart'); st0.onclick = function () { st0.disabled = true; S.rpc('duel_start', { p_id: id }).then(function () { poll(); ping(); }, function (e) { fail(e); st0.disabled = false; }); };
@@ -245,7 +246,9 @@
   function float(side, text, cls) {
     var fx = document.getElementById('dfx'); if (!fx) return; var n = document.createElement('div'); n.className = 'dl-float ' + cls + ' ' + side; n.textContent = text; fx.appendChild(n); setTimeout(function () { n.remove(); }, 1400);
   }
+  var histBatch = false;
   function playEvents(evs) {
+    var hist = histBatch; histBatch = false;
     evs.forEach(function (e, n) {
       setTimeout(function () {
         if (st.status === 'done' && !document.getElementById('fhost')) return;
@@ -258,6 +261,10 @@
           setTimeout(function () { setPose(A, 'idle'); setPose(B, 'idle'); box && box.classList.remove('shake-' + B); }, 900);
         } else if (e.kind === 'heal') { setPose(A, 'win'); float(A, (e.crit ? 'CRIT +' : '+') + e.amount, 'heal'); setTimeout(function () { setPose(A, 'idle'); }, 900); }
         else float('host', 'Nobody got it', 'miss');
+        if (e.crit && !hist && (e.kind === 'strike' || e.kind === 'heal') && w.HubCut && st.status === 'active' && st[A] && st[B]) {
+          var who = function (sd) { var p = st[sd]; return { cls: p.cls, tier: p.tier || 0, cos: p.cos, name: p.display_name || p.username }; };
+          w.HubCut.play({ stage: box, side: A, A: who(A), B: who(B), kind: e.kind === 'heal' ? 'heal' : 'attack', amount: e.amount });
+        }
         hpBars(e.hp_host, e.hp_guest);
         if (view && e.idx === view.idx) { viewRes = { ans: e.ans, kind: e.kind, side: e.side, ms: e.ms }; paintQ(); }
       }, n * 700);
@@ -370,7 +377,7 @@
       if (s.status === 'cancelled' && qmOn) { S.rpc('duel_mm_status').then(function (r) { if (r && r.state === 'matched') qmApply(r); else { qmOn = false; st.status = 'cancelled'; poll(); } }, function () { qmOn = false; }); stop(); return; }
       if (s.status === 'cancelled') { overlay(null); document.documentElement.classList.remove('dl-lock'); root.innerHTML = '<div class="card"><h2>Duel cancelled</h2><p class="muted">The host closed this lobby.</p><a class="btn primary" href="/duel">Start a new duel</a></div>'; stop(); return; }
       if (lastStatus !== 'active' && lastStatus !== 'done') { stageBuilt = false; }
-      if (!stageBuilt) { build(); lastEv = 0; evs = s.events; }
+      if (!stageBuilt) { build(); lastEv = 0; evs = s.events; histBatch = !!(evs && evs.length); }
       lastStatus = s.status; applyQ();
       if (s.status === 'active' && !readied) { readied = true; S.rpc('duel_ready', { p_id: id }).then(function () { poll(); ping(); }, function () { readied = false; }); }
       if (s.status === 'active') { if (evs.length) playEvents(evs); }

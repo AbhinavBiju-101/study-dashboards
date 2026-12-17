@@ -1,9 +1,7 @@
 {% extends "base.html" %}{% block body %}
-<header><div><h1>BAHUM110 Sustainability and Society</h1>Illustrated study notes</div></header><main>
-<p>Open a topic to see its subtopics, or click a title to jump into the notes. No question bank yet, so there is no quiz.</p>
-<button onclick="t(true)">Expand all</button> <button onclick="t(false)">Collapse all</button>
-{% for m in mods %}<section class="card" style="--c:{{m.color}}"><h3>Module {{m.n}}: {{m.title}} ({{m.hours}} h)</h3>
-{% if not m.topics %}<i>Notes not added yet.</i>{% endif %}
-{% for p in m.topics %}<details><summary>Show subtopics: <a href="{{url_for('module',n=m.n)}}#{{p.id}}">{{p.title}}</a></summary>
-<ul>{% for s in p.subtopics %}<li><a href="{{url_for('module',n=m.n)}}#{{s.id}}">{{s.title}}</a><br><small>{{s.summary}}</small></li>{% endfor %}</ul></details>{% endfor %}</section>{% endfor %}
-</main><script>function t(o){document.querySelectorAll('details').forEach(d=>d.open=o)}</script>{% endblock %}
+<header class="hero"><h1>BAHUM110 Illustrated Notes — Sustainability and Society</h1><p>Five modules, illustrated for deep understanding rather than quick skimming. Expand a module to scope its topics, or jump straight to one you need.</p><a class="open-btn" style="display:inline-block;margin-top:14px" href="{{url_for('quiz_setup')}}">📝 Take a Quiz →</a></header>
+<main><p class="syllabus-note"><strong>How to use this:</strong> open a notebook to read a module start to finish, or expand “topics covered” and jump to one section. <a href="#" onclick="document.querySelectorAll('details').forEach(d=>d.open=true);return false">Expand all</a> · <a href="#" onclick="document.querySelectorAll('details').forEach(d=>d.open=false);return false">Collapse all</a></p>
+{% set dk=["#204a37","#1f4d70","#64346a","#774520","#7c2f33"] %}
+{% for m in mods %}<article class="card" style="--accent:{{m.color}};--accent-dk:{{dk[loop.index0]}}"><div class="row"><div><span class="tag">Module {{m.n}} of 5 · {{m.hours}} hours</span><h2><a href="{{url_for('module',n=m.n)}}">{{m.title}}</a></h2><p class="desc">{% for t in m.topics %}{{t.title}}{% if not loop.last %} · {% endif %}{% endfor %}</p></div><a class="open-btn" href="{{url_for('module',n=m.n)}}">Open notebook →</a></div>
+<details class="topics"><summary>{{m.topics|length}} topics covered — expand to scope</summary><div class="topic-tree">{% for t in m.topics %}<details class="topic-item"><summary><span class="t-label">{{t.title}}</span><span class="t-count">{{t.subtopics|length}} subtopics</span></summary><div class="topic-body"><p class="t-summary">{{t.summary}}</p><a class="t-jump" href="{{url_for('module',n=m.n)}}#{{t.id}}">Open this topic in the notebook →</a><ul class="subtopics">{% for s in t.subtopics %}<li><a href="{{url_for('module',n=m.n)}}#{{s.id}}"><span class="st-label">{{s.title}}</span><span class="st-summary">{{s.summary}}</span></a></li>{% endfor %}</ul></div></details>{% endfor %}</div></details></article>{% endfor %}
+</main>{% endblock %}

@@ -1,3 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAHUM110</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head><body>
-<nav><a href="{{url_for('index')}}">Dashboard</a><a href="{{url_for('module',n=1)}}">Module 1</a><a href="{{url_for('module',n=2)}}">Module 2</a><a href="{{url_for('module',n=3)}}">Module 3</a><a href="{{url_for('module',n=4)}}">Module 4</a><a href="{{url_for('module',n=5)}}">Module 5</a></nav>
-{% block body %}{% endblock %}</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAHUM110 Illustrated Notes</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head><body>
+{% set bar %}<a href="{{url_for('index')}}">☰ Dashboard</a>{% for i in range(1,6) %}<a {% if m and m.n==i %}class="on"{% endif %} href="{{url_for('module',n=i)}}">Module {{i}}</a>{% endfor %}<a href="{{url_for('quiz_setup')}}">📝 Quiz</a>{% endset %}
+<nav class="site-nav">{{bar}}</nav>
+{% block body %}{% endblock %}
+{% if m %}<nav class="site-nav bottom">{{bar}}</nav>{% endif %}</body></html>

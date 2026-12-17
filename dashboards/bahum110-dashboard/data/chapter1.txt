@@ -1,0 +1,52 @@
+@m1-1-1
+*Unpacking the definition
+The Brundtland definition has three working parts. “Needs” puts the essentials of the poor first: food, water, shelter, energy and work. “Limits” says the environment can supply resources and absorb waste only so fast, though technology and institutions can shift how much we get from them. “Future generations” gives a voice to people who cannot vote or bargain today.
+*Strengths and weaknesses
+Its strength is that it brought governments, business and environmentalists into one conversation. Its weakness is vagueness: it does not say which needs, how far into the future, or how much nature may be replaced by machines. This is why goals, targets and indicators followed. A related business idea is John Elkington’s triple bottom line: people, planet and profit.
+*From idea to test
+For any activity ask five questions. Is the resource used faster than it renews? Does waste accumulate? Who gains? Who bears the risk? Can the decision be reversed? A “no” to reversibility calls for extra caution.
+@m1-1-2
+*The turning points in detail
+The Limits to Growth (1972), by Donella Meadows and colleagues for the Club of Rome, used computer models to warn that continued growth in population and resource use could lead to overshoot. Critics said it underrated technology and prices; supporters say it rightly showed delay and feedback. At Stockholm the same year, Prime Minister Indira Gandhi stressed that poverty and environment must be tackled together, a theme developing countries still press. The conference led to UNEP.
+The World Commission on Environment and Development, set up in 1983 and chaired by Gro Harlem Brundtland, reported in 1987. Rio in 1992 adopted 27 principles, including precaution (Principle 15), polluter pays (16) and common but differentiated responsibilities (7).
+@m1-1-3
+*Two economies with the same growth
+Suppose two States both grow 7% a year. One creates factory and service jobs, funds clinics and cuts pollution. The other grows mainly through mining, with few jobs and damaged water. GDP treats them alike; their development differs.
+*What GDP leaves out
+It omits unpaid care, counts spending to repair damage as output, ignores distribution and does not subtract the loss of forests or groundwater. Alternatives include Mahbub ul Haq’s Human Development Index, natural capital accounting and multidimensional poverty measures, which count deprivations in health, education and living standards. Each adds information and none is complete.
+*Debate: green growth or degrowth?
+Green growth expects technology to separate output from harm. Degrowth argues rich economies should cut material use deliberately. A third view, agrowth, says to target well-being and treat GDP as a by-product.
+@m1-2-1
+*Each pillar, with indicators
+Economic: per capita income, employment, investment, public debt. It fails when growth is unstable or runs down capital. Environmental: emissions, air and water quality, forest cover, groundwater extraction. It fails when stocks fall or wastes build up. Social: poverty, health, schooling, equality, participation. It fails when people are excluded even as totals improve.
+*Daly’s three rules
+Harvest renewables no faster than they regrow; emit wastes no faster than they can be absorbed; use up non-renewables no faster than renewable substitutes are developed.
+<div class="scroll"><table><tr><th>Trade-off: expressway</th><th>Gain</th><th>Loss</th><th>Possible remedy</th></tr><tr><td>Economic</td><td>Faster freight</td><td>Bypassed traders</td><td>Access roads</td></tr><tr><td>Environment</td><td>Less idling</td><td>Habitat cut in two</td><td>Re-routing, wildlife crossings</td></tr><tr><td>Social</td><td>Access to hospitals</td><td>Displacement</td><td>Consultation, fair rehabilitation</td></tr></table></div>
+*Model ten-mark answer
+Define sustainable development; draw the three pillars; give an indicator for each; apply them to one project; compare the overlapping and nested models; conclude that trade-offs must be open and some limits non-negotiable.
+@m1-3-1
+*How the framework works
+Three levels matter: goals state the aim, targets say what to achieve, indicators (over 230) measure it. For goal 6, the aim is water and sanitation for all, a target is safe and affordable drinking water by 2030, and an indicator is the share of people using safely managed services.
+<svg viewBox="0 0 360 140" role="img" aria-label="Goal, target, indicator"><g fill="#e3efe5" stroke="#204a37"><rect x="90" y="5" width="180" height="32"/><rect x="60" y="55" width="240" height="32"/><rect x="30" y="105" width="300" height="32"/></g><g text-anchor="middle"><text x="180" y="26">17 goals: direction</text><text x="180" y="76">169 targets: what, by when</text><text x="180" y="126">indicators: how we know</text></g></svg>
+*The wedding cake view
+The Stockholm Resilience Centre stacks the goals: biosphere (6, 13, 14, 15) at the base, society above it, economy on top, and partnership (17) running through. It argues that the economy depends on the other layers.
+@m1-3-2
+*Reading the India index
+The 2023–24 edition used 113 indicators across 16 goals. Kerala and Uttarakhand led with 79, while Bihar had the lowest State score, 57. The spread shows that a national figure conceals very different conditions.
+*Linking problem, cause and remedy
+Undernutrition: diet quality, sanitation and women’s health; respond across all three. Gender gap: unpaid care, safety and norms; support childcare, transport and enforcement. Water stress: over-extraction; manage demand and recharge. Air pollution: transport, industry, dust and burning; act across a whole airshed, not one city.
+*Prospects
+Digital public infrastructure can improve delivery, renewable power can cut pollution, and a young workforce can gain green skills. Each needs finance, reliable data and local capacity.
+@m1-3-3
+*From theme to plan
+A Gram Panchayat picks priorities with the Gram Sabha, records a baseline, sets a target, matches funds, assigns responsibility and reports back. Example: baseline, 60 of 100 children in an age group are fully immunised; target, 90 within two years; action, outreach days; check, records and household visits.
+Good local planning includes women, Scheduled Caste and Tribe households and remote hamlets. A plan copied from a template may be complete on paper yet miss the village’s main problem.
+@m1-4-1
+*The architecture in detail
+The UNFCCC aims to stabilise greenhouse gas concentrations at a level that avoids dangerous human interference. It sets principles, while later agreements supply action. Kyoto’s first period (2008–2012) sought cuts of about 5% below 1990 levels by developed countries as a group. The United States never ratified it, which limited its reach.
+Paris, in force since 2016, trades legally fixed targets for wide participation: preparing and reporting NDCs is required, but meeting the target is not itself legally binding. The United States withdrew from Paris again in 2026. The first global stocktake (2023) found the world off track.
+<div class="scroll"><table><tr><th>Debate</th><th>Developing countries stress</th><th>Developed countries stress</th></tr><tr><td>Responsibility</td><td>Historical emissions</td><td>Current major emitters</td></tr><tr><td>Finance</td><td>Grants, scale, adaptation</td><td>Wider donor base, private money</td></tr></table></div>
+*India’s domestic response
+The National Action Plan on Climate Change (2008) has eight missions: solar, energy efficiency, sustainable habitat, water, Himalayan ecosystem, Green India, sustainable agriculture and strategic knowledge. States prepare their own action plans.
+*Model ten-mark answer
+Explain the collective-action problem; trace 1992, 1997 and 2015; compare Kyoto and Paris; discuss CBDR and finance; give India’s position; judge progress honestly.

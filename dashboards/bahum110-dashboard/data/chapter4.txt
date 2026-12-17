@@ -1,0 +1,44 @@
+@m4-1-1
+*Three historical phases (Gadgil and Guha)
+Before colonial rule, many communities regulated local resources through custom, though kings and elites also claimed shares. Under the British, forests became a source of timber for railways and ships. The Forest Acts of 1865, 1878 and 1927 let the State reserve forests and restrict customary use, and shifting cultivation was discouraged. After independence, large dams, mines and industry were treated as nation-building, with costs falling on forest and riverine communities.
+*Three kinds of people
+Ecosystem people depend on a small area for most needs. Omnivores draw resources from the whole biosphere through markets and the State. Ecological refugees are driven out when ecosystem people lose their resource base to the omnivores’ demands. The framework links ecology with equity: environmental problems are also questions of who gains and who loses.
+*Conservation models
+Fortress conservation excludes people; community-based conservation shares control. Project Tiger (1973) protected core areas and helped numbers recover in places, but relocation raised rights concerns. The 1988 Forest Policy gave first claim on forest produce to local needs, and Joint Forest Management (1990) invited village committees into protection.
+<div class="scroll"><table><tr><th>Law</th><th>Point</th></tr><tr><td>Wildlife Protection Act 1972</td><td>Protected areas, species schedules</td></tr><tr><td>Forest Conservation Act 1980 (renamed 2023)</td><td>Approval before diverting forest land; the 2023 changes are debated for exempting some categories of land</td></tr><tr><td>Forest Rights Act 2006</td><td>Recognises rights historically denied</td></tr></table></div>
+*Model answer plan
+Define habitat, control, conflict; give the three phases; use the three types of people; compare fortress and community models; one case; conclude on shared rules and rights.
+@m4-2-1
+*The idea of a “tribe”
+Anthropologists and policy makers have never agreed on one definition. V. K. Srivastava’s critique of the draft National Tribal Policy asks whether fixed criteria suit groups that vary widely in language, economy and contact with others. The legal reality in India is the list notified for each State, and that explains why a group can be Scheduled in one State but not another.
+*The Elwin–Ghurye debate
+Verrier Elwin argued for protecting tribal culture and land from exploitative contact. G. S. Ghurye called tribes “backward Hindus” in need of assimilation. Ramachandra Guha, in his study of Elwin, shows how both positions were argued in late colonial India. Nehru’s tribal principles (1952) chose a middle route: development along their own genius, protection of land and forest rights, minimal outside imposition, and trained local people.
+*Constitutional protection
+Fifth Schedule areas have a Tribes Advisory Council and Governor’s powers to regulate land transfer. The Sixth Schedule creates Autonomous District Councils in parts of Assam, Meghalaya, Tripura and Mizoram. PESA (1996) extends self-rule to Scheduled Areas, giving Gram Sabhas power over minor forest produce and local resources.
+*Development indicators
+Tribal households face lower literacy, higher child malnutrition and long distances to health care. The Xaxa Committee (2014) examined tribal status and urged attention to land, forests, displacement and education. Where tribal people are displaced, “development” may fall below the starting point.
+@m4-2-2
+*Types of knowledge
+Ecological knowledge covers species, soil, weather and fire. Technical knowledge covers tools, building and medicine. Social knowledge covers sharing rules and rituals. Spiritual beliefs often support restraint, as in sacred groves and totem species.
+*Examples with mechanisms
+Rotational harvesting of bamboo and honey spreads pressure. Mixed cropping spreads risk. Community fire management can create firebreaks and reduce hotter, late fires. Water-harvesting tanks and channels capture seasonal rain. Local seed varieties tolerate local stress.
+*Valuing and protecting it
+Document with consent and ownership by the community. The Biological Diversity Act sets up local Biodiversity Management Committees and People’s Biodiversity Registers, and access and benefit sharing aims at fair returns. UNDRIP (2007) asserts rights to culture, lands and consent; India voted for it, while stating that it does not apply the term “indigenous” to specific groups.
+*Limits and critique
+Traditions change, and some may harm particular members, for example restrictions on women. Respect does not mean freezing a community; the community should decide what to keep and change.
+@m4-3-1
+*Ostrom’s design principles
+Clear boundaries; rules fitted to local conditions; users take part in rule making; monitoring by users; graduated penalties; low-cost conflict resolution; recognition by outside authorities; and nested layers for larger systems.
+*Case sketches
+Van Panchayats in Uttarakhand (from 1931) let villages manage forest. Hiware Bazar in Maharashtra combined watershed work, grazing rules and village agreement to recover water and incomes. Rajasthan’s Alwar johad revival, led by Tarun Bharat Sangh, brought back seasonal streams.
+*How FRA changes the picture
+Rights include individual title (up to 4 hectares), community forest resource rights, minor forest produce, habitat rights for PVTGs, and protection from eviction before recognition. The Gram Sabha starts the process, followed by sub-divisional and district committees. Problems reported include rejection for lack of documents, weak recognition of community rights and post-title support.
+*Evaluating NRM
+Ask: Is the resource recovering? Do poorer and women users share benefits? Are rules enforced? Is the system financed over the long term? Are outsiders respecting local rules?
+@m4-3-3
+*Linked pressures
+Mining, dams and roads fragment forest. Climate change shifts rainfall and fire. Invasive plants, such as Lantana, reduce grazing and forest regeneration. Weak prices for forest produce push people toward wage migration.
+*What works
+Secure rights first. Add value locally through processing and branding. Pay fairly for ecosystem services such as watershed protection. Use participatory mapping. Include youth in documenting languages and practice. Use impact assessments that cover cultural and spiritual loss.
+*Dilemma exercise
+A road would cut travel to a hospital from five hours to one but passes through core forest. Assess benefits, harms, alternatives (alignment, tunnels, bridges, speed limits), and who decides. Evaluate it with the people affected, the forest department and independent experts.

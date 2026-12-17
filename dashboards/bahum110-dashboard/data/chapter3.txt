@@ -1,0 +1,56 @@
+@m3-1-2
+*Why people move
+Push factors include conflict, persecution, drought, flood and lack of work. Pull factors are safety, wages, schooling and family. Networks and costs decide who actually goes. Census 2011 counted about 45 crore internal migrants (roughly 37% of people), mostly short-distance and often women moving for marriage.
+*Rights and protection gaps
+Migrants can be shut out of ration cards, voting, tenancy and health schemes. Labour law covers them only if they can prove employment. India’s consolidated labour codes (in force from 2025) include provisions for inter-State migrant workers, but registration and portability remain practical challenges.
+*Refugees in India
+India is not party to the 1951 Convention and has no general refugee statute. Groups such as Tibetans and Sri Lankan Tamils have been assisted through executive decisions, while UNHCR registers some refugees from other countries. Policy on particular groups is politically disputed, so describe it factually and cite the document your question uses.
+<div class="scroll"><table><tr><th>Durable solution</th><th>Meaning</th></tr><tr><td>Voluntary return</td><td>Going home safely and by choice</td></tr><tr><td>Local integration</td><td>Rights and livelihood where they are</td></tr><tr><td>Resettlement</td><td>Move to a third country</td></tr></table></div>
+*Sustainability link
+Displacement strains water, land and housing in host areas, and war damages the environment. Giving migrants legal access to work and services usually lowers costs for everyone.
+@m3-1-3
+*Understanding the system
+Exploitation thrives where three conditions meet: vulnerability (debt, poverty, disaster), a means of control (deception, confiscated papers, threats) and weak oversight. Responses therefore work on all three.
+*Forms
+Forced labour in farms, kilns, factories and homes; sexual exploitation; forced marriage; forced begging; organ removal. Bonded labour has been banned since 1976 but persists in places.
+*The 4 Ps in practice
+Prevention: safe-migration information, school retention, disaster-time livelihoods. Protection: identification, shelter, health care, legal aid and rehabilitation. Prosecution: investigating the whole network, including financiers. Partnership: police, labour departments, NGOs, and employers’ supply-chain checks. India runs Anti-Human Trafficking Units and recognises trafficking in law, including Article 23 and the Bharatiya Nyaya Sanhita.
+*Business and consumers
+Supply chains with long subcontracting hide abuse. Due-diligence rules and worker voice help; buying only cheap goods can add pressure.
+@m3-2-1
+*Rights framework
+The UNCRC has 54 articles plus optional protocols on armed conflict and on sale of children. India reports to its committee. Domestic bodies include the National and State Commissions for Protection of Child Rights, Child Welfare Committees and, for protection schemes, Mission Vatsalya.
+*Risks in the digital age
+Cyber-bullying, exploitation and data misuse are growing risks. Protective steps: age-appropriate settings, open family conversation, school policies and reporting channels. Online and offline offences against children are covered by POCSO.
+*Prevention at three levels
+Primary: support families, schooling, awareness. Secondary: help children at risk, such as dropouts and street-connected children. Tertiary: treatment, rehabilitation and justice after harm.
+<div class="scroll"><table><tr><th>Warning sign</th><th>Possible response</th></tr><tr><td>Sudden school absence</td><td>Visit family, enrol, check for work</td></tr><tr><td>Fear or withdrawal</td><td>Listen, avoid blame, involve counsellor</td></tr></table></div>
+*Link to sustainability
+Children are most affected by pollution, heat and disrupted schooling, and are tomorrow’s decision makers. SDG 8.7 calls for ending child labour in all forms by 2025, a date now passed, which shows how slowly such targets move.
+@m3-3-1
+*Concepts and history
+Global milestones: CEDAW (1979; India ratified in 1993), the Beijing Declaration (1995) and SDG 5. Indian steps include the Vishaka guidelines (1997), the 2013 workplace harassment Act, the Hindu Succession amendment (2005) making daughters equal heirs, and the PCPNDT Act (1994) against sex selection.
+*Ecofeminism and resources
+Women often manage water, fuel and fodder, so degradation raises their workload. The Chipko story shows their role in conservation, yet they are underrepresented in forest and water committees. Giving title to land and a voice in committees improves both equity and outcomes.
+*Measuring inequality
+Indices combine health, schooling, work and political voice. Look at labour force participation, wage gaps, unpaid care hours and the share of women in decision-making. No single number is enough.
+*Debate: quotas
+For: they speed change where barriers are deep. Against: they may favour better-connected women or create proxy rule. Evidence from Panchayat reservation suggests it has changed what local governments prioritise, for example drinking water, though results vary.
+@m3-3-2
+*Constitutional framework
+Article 14 equality before law; 15 bars discrimination on grounds of religion, race, caste, sex or place of birth, while allowing special provisions; 16 equality in public employment, with reservations; 17 abolishes untouchability; 15(6) allows reservation for economically weaker sections. Statutes: Protection of Civil Rights Act 1955, SC/ST Atrocities Act 1989, RPwD Act 2016, which lists 21 disabilities.
+*Structural discrimination
+It acts through ownership, networks, residential segregation and who is believed. A rule can look neutral and still burden a group. It also shows in environmental harm: dumping grounds and polluting industry often sit next to poorer settlements, a pattern called environmental injustice.
+*Suppression
+Silencing happens through censorship, threats, shrinking civic space, language bans and denial of documents. Public participation is a sustainability requirement because affected people see what experts miss.
+*Remedies
+Law and enforcement, affirmative action, accessible design, disaggregated data, fair hiring and complaint systems, plus change in attitudes through education and media.
+@m3-3-3
+*Concepts
+Sexual orientation and gender identity are separate. Transgender people include those whose identity differs from the sex recorded at birth. Terms evolve and people choose their own, so use respectful language.
+*Law and its debate
+Navtej Johar (2018) read down Section 377 for consenting adults. NALSA (2014) recognised self-identified gender. The 2019 Act created identity certificates and anti-discrimination rules, and the 2026 amendment changed the definition and procedure. Supriyo (2023): the Court declined to recognise a right to marry and left the question to Parliament. In each, summarise the argument of both sides and avoid presenting a contested question as settled.
+*Sustainability connection
+Exclusion shows as bullying, school dropout, job refusal, homelessness and poor health access. Inclusion widens the talent pool and reduces public costs. SDG 10.2 calls for the inclusion of all irrespective of status.
+*Applying it
+Campus checklist: non-discrimination policy, safe complaint route, training for staff, gender-neutral facilities, privacy of records, and counselling that does not assume.

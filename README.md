@@ -243,3 +243,10 @@ Re-run `supabase/social.sql` (adds `page_reads`, `social_page_reads`, new `socia
 - **Quick match lives in the duel lobby**: create a lobby, press *Find a stranger* (uses the lobby's questions; the invite link keeps working; a friend joining or *Stop searching* ends the search). Pairing shows both formats with a **10 s** vote; **Skip opponent** (`duel_mm_skip`) drops the pairing at once. RPCs: `duel_mm_join_lobby(uuid)`, `duel_mm_skip()`.
 - **Play again**: result screen button → `duel_rematch(uuid)` creates a fresh lobby with the same settings/questions; the other player sees "wants to play again" and joins.
 - **Mythic stays hidden**: the Obsidian row shows `▲ ???` as its promotion cut, there is no Mythic row, and the Crystal pattern / Mythic chat colour / background are not listed until the `mythic` title is earned.
+
+### Cosmetic animation, round 2
+- Fixed the chest/head "zooming": item-level motions now use `cm-*` classes (rotate/translate/opacity only, never scale from a wrong origin); particles use `cz-*`.
+- `static/hub-cosfx2.js` holds hand-built recipes for every **epic** (1–3 effects) and **legendary** (3–6 layers: ambient loop, slow cycle, rare event every 6–12 s, plus attack/win reactions). Add a function to `HubCos.R[cosmeticId]` returning `{back, front, replace, mot}`.
+
+### Critical-hit cutscenes
+`static/hub-cutscene.js` (`HubCut.play`) plays a ~4.2 s letterboxed scene whenever a duel event is a crit: 5 class-specific **strike** scenes (warrior Cleaving Slash, archer Skyfall Volley, wizard Meteor Fall, engineer Overclocked Railgun, striker Hundred-Fist Barrage) and 5 **heal** scenes (Rallying Cry, Forest's Blessing, Radiant Mending, Nanite Swarm, Still Water Rising Qi). It is a non-blocking overlay (answering still works), skipped for reduced motion, for replayed history after a reconnect, and when switched off in the lobby (`hub.cuts` in localStorage). Add a scene by adding a builder to `ATK`/`HEAL`.

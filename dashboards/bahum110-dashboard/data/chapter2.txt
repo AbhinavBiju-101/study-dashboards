@@ -1,0 +1,57 @@
+@m2-1-1
+*Three ways to see the link
+As investment: schooling raises productivity, so both families and the State expect a return. As a right: Article 21A and the RTE Act make elementary education an entitlement, whatever it earns. As social reproduction: unequal schools can hand advantage down the generations.
+*Where contradictions come from
+Jobs and courses change at different speeds. Private costs can push families into debt. Ranking by marks rewards recall over judgement. When trained people migrate, the place that paid for schooling may lose the benefit, although remittances and returning skills can offset this.
+*Model answer plan
+Define nexus and contradiction; show the two-way cycle; give two clashes with Indian illustrations; compare human capital and capability views; propose apprenticeships, public funding and ecological literacy.
+@m2-2-1
+*Where ESD came from
+The 1977 Tbilisi conference set out principles for environmental education: lifelong, interdisciplinary and problem-solving. ESD widened this to poverty, peace, rights and consumption. The 2021 Berlin Declaration urged putting it at the core of curricula.
+*Three kinds of teaching
+Education about sustainability gives facts. Education for it builds commitment and action. Education as sustainability changes the institution itself, so that the canteen, buildings and decision-making teach the same lesson.
+<div class="scroll"><table><tr><th>Competency</th><th>A student can</th></tr><tr><td>Systems thinking</td><td>Trace how a fertiliser subsidy affects soil and water</td></tr><tr><td>Anticipation</td><td>Compare futures for a growing town</td></tr><tr><td>Normative</td><td>Say whose interests count and why</td></tr><tr><td>Collaboration</td><td>Negotiate a shared water rule</td></tr></table></div>
+@m2-2-2
+*Formal, non-formal and media learning
+Schools give structure; NGOs, museums and farmer field schools give practice; media give reach and speed. They work best together.
+*Judging an environmental story
+Check the source and its interest, the evidence, what is left out and whether affected people speak. Separate an event from a trend: one flood does not by itself establish long-term change, though studies can estimate how warming altered its likelihood.
+*Campaign design
+Choose an audience, one behaviour, a trusted messenger and a measure. Example: hostel residents; switching off idle equipment; student peers; monthly meter reading against a baseline.
+@m2-2-3
+*Levels of response
+Cognitive: understand causes. Emotional: face worry without despair. Behavioural: act. Collective: take part in decisions. A course that stops at the first level produces informed bystanders.
+*A semester project
+Audit campus energy, find the three largest uses, estimate savings and cost, present to the administration and measure again. This teaches science, finance and citizenship together.
+*Justice in the classroom
+Heat and floods hit outdoor workers, children, the old and poor households hardest, so adaptation lessons should ask who is exposed and who can cope.
+@m2-3-1
+*Families of green technology
+Prevention avoids waste at source; control treats pollution afterwards; restoration repairs damage. Prevention is usually preferable.
+*India examples
+PM Surya Ghar (2024) supports rooftop solar; the National Green Hydrogen Mission (2023) targets 5 million tonnes of annual production by 2030; Perform, Achieve and Trade rewards industrial energy efficiency.
+*Payback calculation
+A pump costing ₹30,000 more saves 2,000 kWh a year at ₹6 a unit, or ₹12,000. Simple payback = 30,000 ÷ 12,000 = 2.5 years. Subsidised or free power weakens this incentive, which is why tariff design matters.
+@m2-3-2
+*Jurisdiction in detail
+Under the NGT Act, section 14 covers civil cases raising a substantial environmental question, section 15 relief, compensation and restitution, section 16 appeals against specified orders, and section 20 the three principles. A section 14 application is generally due within six months of the cause arising, extendable by up to 60 days.
+*The legal background
+The Supreme Court had widened Article 21 to include a healthy environment and allowed public interest litigation. In the Oleum gas leak case it set out absolute liability for hazardous industry: no usual exceptions. The NGT adds a specialised forum.
+*Model answer plan
+Why set up; composition and benches; jurisdiction; principles; an illustration; strengths; limits; reforms such as filling vacancies, wider access and monitoring compliance.
+@m2-3-3
+*What makes an economy green
+It prices or regulates harm, invests in clean assets, protects natural capital and shares gains. Tools include standards, green public purchasing, sovereign green bonds and subsidy reform.
+*Just transition
+The ILO’s 2015 guidelines stress social dialogue, rights at work, skills and social protection. In coal districts, plan for direct workers, contract and informal workers, small traders and local public revenue.
+<div class="scroll"><table><tr><th>Risk</th><th>Protection</th></tr><tr><td>Job loss</td><td>Income support, retraining</td></tr><tr><td>Illness</td><td>Health insurance</td></tr><tr><td>Old age</td><td>Pension</td></tr><tr><td>Climate shock to farm work</td><td>Public works, crop insurance</td></tr></table></div>
+@m2-4-1
+*India’s pledges
+At Glasgow in 2021 India announced five aims: 500 GW of non-fossil capacity by 2030, half of energy from renewables, a billion tonnes off projected emissions, a 45% cut in emissions intensity and net zero by 2070. Formal NDC wording differs from the speech, so quote the document your question refers to.
+*Pathway by sector
+Power: renewables, storage and grids. Transport: public transit and electrification. Industry: efficiency and cleaner steel and cement processes. Land: protect and restore carbon sinks. Electrification helps most as the grid gets cleaner.
+@m2-4-2
+*Worked audit
+An event has 200 visitors travelling 20 km each at an assumed 0.1 kg per passenger-km: 400 kg. Power 300 kWh at 0.7: 210 kg. Meals 200 at an assumed 1.5 kg: 300 kg. Total 910 kg, or 4.55 kg per visitor. Travel is 44%, so shared buses are the first lever.
+*Limits of a footprint
+Carbon is one measure. A choice that lowers carbon can raise water use or land pressure. Individual calculators can also shift attention from systems, such as how electricity is generated, that no one person controls.
