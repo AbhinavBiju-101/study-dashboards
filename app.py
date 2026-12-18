@@ -93,15 +93,15 @@ def load_subapp(slug):
             tail += '<script src="/static/hub-marking.js" data-mode="setup"></script>'
         if request.path == "/quiz/start" or "hubRecord(" in page:  # quiz result screens call hubRecord() to save progress here
             tail += ('<script src="/static/hub-store.js"></script><script src="/static/hub-marking.js"></script><script src="/static/hub-auth.js"></script>'
-                     f'<script src="/static/hub-qid.js"></script><script src="/static/hub-record.js" data-slug="{slug}"></script><script src="/static/hub-icons.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-cos.js"></script><script src="/static/hub-cosfx.js"></script><script src="/static/hub-cosfx2.js"></script><script src="/static/hub-social.js"></script>')
+                     f'<script src="/static/hub-qid.js"></script><script src="/static/hub-record.js" data-slug="{slug}"></script><script src="/static/hub-icons.js"></script><script src="/static/hub-animpat.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-cos.js"></script><script src="/static/hub-cosfx.js"></script><script src="/static/hub-cosfx2.js"></script><script src="/static/hub-social.js"></script>')
         if not request.path.startswith("/quiz") and "hubRecord(" not in page:        # friend chat on dashboard pages, but never while taking a quiz
             if "hub-auth.js" not in tail:
                 tail += '<script src="/static/hub-auth.js"></script>'
             if "hub-icons.js" not in tail:
-                tail += '<script src="/static/hub-icons.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-cos.js"></script><script src="/static/hub-cosfx.js"></script><script src="/static/hub-cosfx2.js"></script>'
+                tail += '<script src="/static/hub-icons.js"></script><script src="/static/hub-animpat.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-cos.js"></script><script src="/static/hub-cosfx.js"></script><script src="/static/hub-cosfx2.js"></script>'
             if "hub-social.js" not in tail:
                 tail += '<script src="/static/hub-social.js"></script><script src="/static/hub-celebrate.js"></script>'
-            tail += '<link rel="stylesheet" href="/static/hub-chat.css"><script src="/static/hub-chat.js"></script>'
+            tail += '<link rel="stylesheet" href="/static/hub-chat.css"><link rel="stylesheet" href="/static/hub-anim.css"><script src="/static/hub-chat.js"></script>'
         resp.set_data(_BODY_END.sub(lambda m: tail + m.group(0), page, count=1))
         return resp
 

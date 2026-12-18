@@ -143,3 +143,12 @@ a[data-unread]{position:relative}a[data-unread]::after{content:attr(data-unread)
 .hc-pvdoc{background:#fff;color:#222;border-radius:12px;width:min(900px,100%);max-height:100%;overflow:auto;padding:22px 26px;align-self:flex-start;line-height:1.55;user-select:text}
 .hc-pvpre{margin:0;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
 .hc-pvdoc .hc-md{font-size:15px}.hc-pvdoc .hc-md h1,.hc-pvdoc .hc-md h2,.hc-pvdoc .hc-md h3{margin:.8em 0 .3em}.hc-pvdoc .hc-md pre{background:#f4f2e8;padding:10px;border-radius:8px;overflow:auto}
+
+/* wave 7: chest info, presence */
+.chest-card{position:relative}.chest-i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #8a8576;background:#fff;color:#6b665a;font:italic 700 13px/1 Georgia,serif;cursor:pointer;padding:0;align-self:flex-start}.chest-i:hover{background:#f3efe3}
+.pool-box{max-width:420px;width:92vw;text-align:left;max-height:86vh;overflow:auto;background:#fff;color:#222}.pool-r{display:flex;align-items:center;gap:8px;margin:5px 0}.pool-r .rar-tag{min-width:74px;text-align:center}.pool-r i{flex:1;height:8px;border-radius:4px;background:#eee;position:relative;overflow:hidden}.pool-r i:after{content:"";position:absolute;inset:0;width:var(--w);background:var(--c);border-radius:4px}.pool-r b{min-width:36px;text-align:right}
+.pool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.pool-c{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;border:2px solid;border-radius:10px;padding:8px 4px;font-size:12px;background:#fffdf8}
+.hc-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2fb66b;box-shadow:0 0 0 2px #fff;margin-left:4px;vertical-align:middle}.hc-avw{position:relative;display:inline-flex}.hc-avw .hc-dot{position:absolute;right:-1px;bottom:-1px;margin:0}
+
+.hc-tt{display:flex;flex-direction:column;min-width:0;line-height:1.15}.hc-sub{display:block;font-size:11px;font-weight:500;opacity:.85;line-height:1.2}.hc-on{color:#2fb66b}.hc-head .hc-on{color:#b8ffd6}.hc-onn{font-size:11px;font-weight:600;margin-left:4px}
+.hc-mrowi .hc-sub{display:block}

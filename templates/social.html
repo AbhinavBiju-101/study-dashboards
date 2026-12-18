@@ -96,7 +96,7 @@
       var zone = d.promote != null && d.xp >= d.promote ? ['up', 'Promotion zone', 'Keep this up until the ' + P[0] + ' ends and you move up to ' + nxt(d.tier) + '.']
         : d.demote != null && d.xp < d.demote ? ['down', 'Danger zone', 'Earn ' + (d.demote - d.xp) + ' more XP before it ends to stay in ' + I.LEAGUES[d.tier].n + ' (otherwise you drop to ' + I.LEAGUES[d.tier - 1].n + ').']
         : ['safe', 'Safe', d.promote != null ? (d.promote - d.xp) + ' more XP to reach ' + nxt(d.tier) + '.' : (hid ? 'Something lies beyond Obsidian. Nobody will say how far.' : 'You are at the top.') + ' Stay above ' + d.demote + ' XP to keep your place.'];
-      var last = d.last_result ? '<div class="muted small">Last ' + P[0] + ': ' + (d.last_result === 'promoted' ? '⬆ promoted' : d.last_result === 'demoted' ? '⬇ demoted' : 'stayed put') + ' (' + (d.last_xp || 0) + ' XP)</div>' : '';
+      var last = d.last_result ? '<div class="muted small">Last ' + P[0] + ': ' + (d.last_result === 'promoted' ? '⬆ promoted' : d.last_result === 'demoted' ? '⬇ demoted' : d.last_result === 'frozen' ? '🛡️ demotion frozen' : 'stayed put') + ' (' + (d.last_xp || 0) + ' XP)</div>' : '';
       $('lgcard').innerHTML = '<div class="lg-top"><span class="lg-icon">' + I.league(d.tier, 84, state.me.ranks && state.me.ranks[state.period]) + '</span><div style="flex:1;min-width:200px"><div class="muted small">' + P[1] + ' league</div><div class="lg-name" style="color:' + I.LEAGUES[d.tier].d + '">' + I.LEAGUES[d.tier].n + '</div>' +
         '<div><b>' + d.xp.toLocaleString() + ' XP</b> <span class="muted">' + P[2] + ' · ' + left(d.ends_at) + '</span></div>' + last + '</div></div>' +
         '<div class="zb" role="img" aria-label="' + d.xp + ' XP, ' + zone[1] + '"><div class="zb-bar">' + (d.demote != null ? '<i class="z-down" style="width:' + pct(d.demote) + '%"></i>' : '') +
@@ -105,6 +105,15 @@
         '<p class="zb-status ' + zone[0] + '"><b>' + zone[1] + '.</b> ' + E(zone[2]) + '</p>' +
         (d.break_at ? '<div class="bt' + (d.xp >= d.break_at ? ' ready' : '') + '"><div><b>⚡ League breakthrough</b><span class="muted small">' + (d.xp >= d.break_at ? 'You have double the promotion XP. Cash in ' + d.xp.toLocaleString() + ' XP to move up to ' + I.LEAGUES[d.tier + 1].n + ' right now (you start there at 0 XP and stay safe from demotion until the ' + P[0] + ' ends).' : 'Reach ' + d.break_at.toLocaleString() + ' XP (' + (d.break_at - d.xp).toLocaleString() + ' to go), double the promotion mark, to move up early.') + '</span></div>' +
           (d.xp >= d.break_at ? '<button class="btn primary" id="btn-bt">Break through</button>' : '') + '</div>' : '') + (d.cashed ? '<p class="muted small" style="margin-top:6px">You already broke through this ' + P[0] + ' (' + d.cashed.toLocaleString() + ' XP cashed in).</p>' : '');
+      var inv = (state.me.inv && state.me.inv.lfreeze) || 0, PN = { day: 'Daily', week: 'Weekly', month: 'Monthly' };
+      var rl = { promoted: ['⬆ Promoted', '#2c7d52'], demoted: ['⬇ Demoted', '#b23a30'], stayed: ['Stayed', '#6b665a'], frozen: ['🛡️ Frozen', '#2a6f97'] };
+      function hlab(h) { var t = new Date(h.period + 'T12:00:00'); return state.period === 'month' ? t.toLocaleDateString([], { month: 'long', year: 'numeric' }) : state.period === 'week' ? 'Week of ' + t.toLocaleDateString([], { day: 'numeric', month: 'short' }) : t.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }); }
+      $('lgcard').insertAdjacentHTML('beforeend', '<div class="lg-hist"><b>Last ' + (d.history && d.history.length > 1 ? d.history.length + ' ' : '') + P[0] + 's</b>' + (d.history && d.history.length ? d.history.map(function (h) {
+        var r = rl[h.result] || rl.stayed; return '<div class="lh-row"><span class="lh-d">' + E(hlab(h)) + '</span><span class="lh-chip" style="color:' + r[1] + '">' + r[0] + '</span><span class="lh-l">' + I.league(h.from, 22) + (h.to !== h.from ? ' → ' + I.league(h.to, 22) : '') + '</span><span class="lh-x">' + h.xp.toLocaleString() + ' XP</span></div>';
+      }).join('') : '<div class="muted small">Nothing yet. Finished ' + P[0] + 's will appear here.</div>') + '</div>' +
+        '<div class="lg-frz"><b>🛡️ League freeze</b> <span class="muted small">cancels one demotion, used automatically. You have <b>' + inv + '</b>.' + (inv ? ' Choose which league to protect:' : ' They drop from daily chests.') + '</span>' +
+        '<div class="lf-row">' + ['day', 'week', 'month'].map(function (k) { var n = (D[k] && D[k].freezes) || 0; return '<span class="lf-c' + (k === state.period ? ' cur' : '') + '"><b>' + PN[k] + '</b><span class="small muted">' + (n ? '🛡️ ×' + n + ' active' : 'none active') + '</span>' + (inv ? '<button class="btn sm" data-fz="' + k + '">Protect</button>' : '') + '</span>'; }).join('') + '</div><div class="so-msg" id="fzm" role="status"></div></div>');
+      [].forEach.call($('lgcard').querySelectorAll('[data-fz]'), function (b) { b.onclick = function () { b.disabled = true; S.allocateFreeze(b.dataset.fz).then(function (n) { return S.me(true); }).then(function (n) { state.me = n; state.lgData = null; leagues(); }).catch(function (e) { b.disabled = false; msg('fzm', S.friendly(e), 'err'); }); }; });
       var bt = $('btn-bt'); if (bt) bt.onclick = function () {
         if (!confirm('Break through to ' + I.LEAGUES[d.tier + 1].n + '? Your ' + d.xp.toLocaleString() + ' XP for this ' + P[0] + ' is spent and your spot in ' + I.LEAGUES[d.tier].n + ' is given up.')) return;
         bt.disabled = true; S.breakthrough(state.period).then(function (r) { return S.me(true); }).then(function (n) { state.me = n; state.lgData = null; leagues(); }).catch(function (e) { bt.disabled = false; bt.textContent = S.friendly(e); });
@@ -527,11 +536,45 @@
     }).catch(function (e) { $('found').innerHTML = '<p class="so-msg err">' + E(S.friendly(e)) + '</p>'; });
   }
 
+  /* ---------- profile picture ---------- */
+  var pf = { tab: 'chars', cls: null, col: 0, tier: null, open: false };
+  var POSES = [['idle', 'Standing'], ['attack', 'Attack'], ['win', 'Victory'], ['hit', 'Hit'], ['lose', 'Fallen']], VIEWS = [['head', 'Close-up'], ['bust', 'Portrait'], ['full', 'Full body']];
+  function gUrl() { try { var u = HubAuth.state().user, md = (u && u.user_metadata) || {}; return md.avatar_url || md.picture || ''; } catch (e) { return ''; } }
+  function pfpBlock(m) {
+    var h = '<div class="pf-top">' + S.avatar(m, 64) + '<div><b style="font-size:.92rem">Profile picture</b><div class="muted small">Use your Google photo, one of your class characters or an icon.</div><button type="button" class="btn sm" id="pf-t" style="margin-top:6px">' + (pf.open ? 'Close' : 'Change picture') + '</button></div></div>';
+    if (!pf.open) return h;
+    var L = S.level(m.xp, m.cls), maxT = Math.min(7, L.tier || 0), cl = visClasses(m).filter(function (c) { return c !== 'none'; }); if (!pf.cls) pf.cls = I.key(m.cls) !== 'none' ? I.key(m.cls) : cl[0]; if (pf.tier == null) pf.tier = maxT;
+    h += '<div class="so-seg pf-seg" role="group">' + [['chars', 'Characters'], ['icons', 'Icons'], ['google', 'Google photo']].map(function (t) { return '<button type="button" data-pt="' + t[0] + '" aria-pressed="' + (pf.tab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    if (pf.tab === 'chars') {
+      h += '<div class="pf-cls">' + cl.map(function (c) { return '<button type="button" class="pf-chip" data-pc="' + c + '" aria-pressed="' + (pf.cls === c) + '">' + E(I.CLASSES[c].n) + '</button>'; }).join('') + '</div>' +
+        '<label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0">Outfit tier <select id="pf-tier">' + Array.apply(null, Array(maxT + 1)).map(function (_, i) { return '<option value="' + i + '"' + (+pf.tier === i ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('') + '</select></label>' +
+        '<div class="pf-grid">' + VIEWS.map(function (v) { return POSES.map(function (po) { var val = 'pfp:' + pf.cls + ':' + po[0] + ':' + v[0] + ':' + pf.tier; return '<button type="button" class="pf-o' + (m.avatar === val ? ' on' : '') + '" data-pv="' + val + '" title="' + v[1] + ' · ' + po[1] + '" aria-label="' + v[1] + ', ' + po[1] + '">' + S.avatar({ avatar: val, username: 'x' }, 56) + '</button>'; }).join(''); }).join('') + '</div><p class="muted small">Rows: close-up, portrait, full body. Columns: standing, attack, victory, hit, fallen.</p>';
+    } else if (pf.tab === 'icons') {
+      h += '<div class="pf-cls">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (c) { return '<button type="button" class="pf-sw" data-pk="' + c + '" aria-pressed="' + (pf.col === c) + '" aria-label="Colour ' + (c + 1) + '" style="background:hsl(' + (c * 36 + 200) % 360 + ',55%,46%)"></button>'; }).join('') + '</div>' +
+        '<div class="pf-grid pf-ic">' + S.PF_NAMES.map(function (n) { var val = 'pfp:i:' + n + ':' + pf.col; return '<button type="button" class="pf-o' + (m.avatar === val ? ' on' : '') + '" data-pv="' + val + '" aria-label="' + n + ' icon">' + S.avatar({ avatar: val, username: 'x' }, 56) + '</button>'; }).join('') + '</div>';
+    } else {
+      var g = gUrl();
+      h += '<p class="muted small" style="margin:8px 0">' + (g ? 'Use the photo from your Google account.' : 'No Google photo found on this account; this will show your initial.') + '</p>' + (g ? '<div style="margin-bottom:8px"><img src="' + E(g) + '" alt="" referrerpolicy="no-referrer" width="64" height="64" style="border-radius:50%"></div>' : '') + '<button type="button" class="btn" data-pv="' + E(g) + '" id="pf-g">Use ' + (g ? 'my Google photo' : 'my initial') + '</button>';
+    }
+    return h + '<div class="so-msg" id="pfm" role="status"></div>';
+  }
+  function bindPfp() {
+    var box = $('pfpbox'); if (!box) return;
+    function redo() { box.innerHTML = pfpBlock(state.me); bindPfp(); }
+    var t = $('pf-t'); t.onclick = function () { pf.open = !pf.open; redo(); };
+    [].forEach.call(box.querySelectorAll('[data-pt]'), function (b) { b.onclick = function () { pf.tab = b.dataset.pt; redo(); }; });
+    [].forEach.call(box.querySelectorAll('[data-pc]'), function (b) { b.onclick = function () { pf.cls = b.dataset.pc; redo(); }; });
+    [].forEach.call(box.querySelectorAll('[data-pk]'), function (b) { b.onclick = function () { pf.col = +b.dataset.pk; redo(); }; });
+    var ts = $('pf-tier'); if (ts) ts.onchange = function () { pf.tier = +ts.value; redo(); };
+    [].forEach.call(box.querySelectorAll('[data-pv]'), function (b) { b.onclick = function () { S.setAvatar(b.dataset.pv).then(function (n) { state.me = n; redo(); msg('pfm', 'Picture updated.', 'ok'); }).catch(function (e) { msg('pfm', S.friendly(e), 'err'); }); }; });
+  }
+
   /* ---------- settings ---------- */
   function settings() {
     var m = state.me;
     $('pane').innerHTML = '<div class="card"><h2>Profile &amp; privacy</h2><form class="so-form" id="sf" style="margin-top:12px">' +
-      '<label>Username<input type="text" id="su" value="' + E(m.username) + '" maxlength="20"></label><label>Display name<input type="text" id="sd" value="' + E(m.display_name) + '" maxlength="40"></label>' +
+      '<div id="pfpbox">' + pfpBlock(m) + '</div><label>Username<input type="text" id="su" value="' + E(m.username) + '" maxlength="20"></label><label>Display name<input type="text" id="sd" value="' + E(m.display_name) + '" maxlength="40"></label>' +
+      '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="sonl"' + (m.show_online !== false ? ' checked' : '') + '><span>Show when I am online<small>Friends see a green dot and your “last seen” time in chat. Turn off to appear offline.</small></span></label>' +
       '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="sglob"' + (m.global_rank !== false ? ' checked' : '') + '><span>Show me on the global league boards<small>Others can see your display name, avatar, level and XP for the period. Needs “find me by username” on. Friends are unaffected.</small></span></label>' +
       '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="sdisc"' + (m.discoverable ? ' checked' : '') + '><span>Let people find me by username<small>Turn off to be invisible to strangers. Friends keep seeing you.</small></span></label>' +
       '<div><b style="font-size:.92rem">Activity feed sharing</b>' + opt('ss', 'basic', 'Basic', 'Level-ups, streaks and “finished a quiz”.', m.share_activity === 'basic') + opt('ss', 'full', 'Full', 'Also the subject and your score.', m.share_activity === 'full') + opt('ss', 'off', 'Nothing', 'Hidden from friends\' feeds.', m.share_activity === 'off') + '</div>' +
@@ -543,10 +586,12 @@
       '<div class="card section"><h2>Leave the social layer</h2><p class="muted" style="margin:6px 0 12px">Deletes your profile, XP, activity and friendships. Your quizzes and notes stay.</p><button class="btn danger" id="leave">Delete my social data</button></div>';
     bindClass($('clsbox2'), render);
     $('themeOn').onchange = function () { S.setThemeOn(this.checked); };
+    $('sonl').onchange = function () { S.setOnline(this.checked).then(function (n) { state.me = n; }); };
+    bindPfp();
     [].forEach.call(document.querySelectorAll('input[name=cui]'), function (r) { r.onchange = function () { if (r.checked) S.setChatUi(r.value); }; });
     $('sf').onsubmit = function (e) {
       e.preventDefault(); msg('sm', 'Saving…');
-      S.updateProfile({ username: $('su').value, display: $('sd').value, avatar: m.avatar, discoverable: $('sdisc').checked, share: root.querySelector('input[name=ss]:checked').value })
+      S.updateProfile({ username: $('su').value, display: $('sd').value, avatar: state.me.avatar, discoverable: $('sdisc').checked, share: root.querySelector('input[name=ss]:checked').value })
         .then(function () { return S.setGlobal($('sglob').checked); }).then(function (n) { state.me = n; msg('sm', 'Saved.', 'ok'); }).catch(function (err) { msg('sm', S.friendly(err), 'err'); });
     };
     $('leave').onclick = function () { if (confirm('Delete your profile, XP, activity and friendships? This cannot be undone.')) S.leave().then(function () { state.me = null; state.friends = []; render(); }); };

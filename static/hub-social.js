@@ -34,15 +34,16 @@
   [['rare_gauntlet', 'Iron Gauntlet', '🧤'], ['rare_ghost', 'Arena Ghost', '👻'], ['rare_warbanner', 'War Banner', '🚩']].forEach(function (a) { ACH[a[0]] = [a[1], 'Found in the daily chest', a[2], 0, 1]; });
   var ACH_ORDER = Object.keys(ACH);
   var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', chest_not_ready: 'Earn 150 XP today to unlock the chest.', chest_opened: 'You already opened today\'s chest. A new one arrives tomorrow.', item_locked: 'You have not found that yet.', bad_item: 'Unknown item.', already_sent: 'You already sent that.', bad_kind: 'Unknown reaction.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.', duel_not_found: 'That duel does not exist any more, or you are not in it.', duel_full: 'This duel already has two players.', duel_started: 'The duel has already started.', duel_not_ready: 'Wait for your opponent to join first.', bad_settings: 'Those duel settings are not allowed.', bad_cosmetics: 'That combination does not work. You can wear one cosmetic per slot (5 max) from your class.', bad_questions: 'The question set was not accepted. Pick between 3 and 60 questions.' };
-  MSG2.no_item = 'You do not have that item.'; MSG2.weekend_boost = 'Weekends already pay double XP, so boosters can only be used on weekdays.'; MSG2.boost_active = 'A different booster is already running. Let it finish first.'; MSG2.bad_item = 'Unknown item.'; MSG2.bonus_not_ready = 'The check-in bonus is not ready yet.'; MSG2.quest_not_done = 'That quest is not finished yet.'; MSG2.quest_claimed = 'You already claimed that reward.'; MSG2.bad_quest = 'Unknown quest.'; MSG2.breakthrough_not_ready = 'You need twice the promotion XP for a breakthrough.'; MSG2.league_top = 'You are already in the top league.'; MSG2.bad_league = 'Unknown league.';
+  MSG2.bad_avatar = 'That picture is not allowed.'; MSG2.no_item = 'You do not have that item.'; MSG2.weekend_boost = 'Weekends already pay double XP, so boosters can only be used on weekdays.'; MSG2.boost_active = 'A different booster is already running. Let it finish first.'; MSG2.bad_item = 'Unknown item.'; MSG2.bonus_not_ready = 'The check-in bonus is not ready yet.'; MSG2.quest_not_done = 'That quest is not finished yet.'; MSG2.quest_claimed = 'You already claimed that reward.'; MSG2.bad_quest = 'Unknown quest.'; MSG2.breakthrough_not_ready = 'You need twice the promotion XP for a breakthrough.'; MSG2.league_top = 'You are already in the top league.'; MSG2.bad_league = 'Unknown league.';
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
   /* consumables: only the daily chest drops them */
   var ITEMS = { freeze: ['Streak freeze', '🧊', 'common', 'Saves your streak if you miss a day. Used automatically.'], freeze2: ['Double freeze', '🧊', 'rare', 'Two streak freezes in one.'],
     xp2_30: ['XP ×2 · 30 min', '⚡', 'common', 'Doubles the XP you earn for 30 minutes.'], xp2_90: ['XP ×2 · 90 min', '⚡', 'rare', 'Doubles the XP you earn for 90 minutes.'],
     xp3_60: ['XP ×3 · 1 hour', '🔥', 'epic', 'Triples the XP you earn for an hour.'], xp3_180: ['XP ×3 · 3 hours', '🔥', 'legendary', 'Triples the XP you earn for three hours.'],
     lucky: ['Lucky Charm', '🍀', 'rare', 'Your next daily chest is one rarity better. Used automatically.'],
+    lfreeze: ['League freeze', '🛡️', 'rare', 'Cancels one demotion. Put it on the daily, weekly or monthly league and it is used automatically.'],
     arena: ['Arena ticket', '🎟️', 'rare', 'Ten more duels can earn XP today (you can always play, but only the first five pay). Lasts until midnight.'] };
-  var ITEM_ORDER = ['freeze', 'xp2_30', 'xp2_90', 'xp3_60', 'xp3_180', 'lucky', 'arena'];
+  var ITEM_ORDER = ['freeze', 'lfreeze', 'xp2_30', 'xp2_90', 'xp3_60', 'xp3_180', 'lucky', 'arena'];
 
   /* level + tier: tiers are bands of 5 levels; the class gives each tier its own name */
   function level(xp, cls) {
@@ -61,10 +62,32 @@
     var mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.setAttribute('content', shown === 'none' ? '#faf8f3' : c.tint);
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* generated profile pictures: pfp:<class>:<pose>:<view>:<tier>  or  pfp:i:<icon>:<colour 0-9> */
+  var PF_ICONS = { book: 'M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM8 17h11', flame: 'M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-4 3-7 1 1 2 2 3 0 0-2 0-3 0-5z', star: 'M12 2l3 7 7 .6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.6l1.7-7.3L2 9.6 9 9z',
+    bolt: 'M13 2L4 14h6l-1 8 9-12h-6z', shield: 'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z', crown: 'M3 8l4 4 5-7 5 7 4-4-2 11H5z', gem: 'M6 3h12l4 6-10 13L2 9z M2 9h20 M9 3l-2 6 5 13 5-13-2-6',
+    leaf: 'M20 3C9 3 4 9 4 15c0 2 1 4 2 5 1-5 4-8 9-10-4 3-6 6-7 11 8 0 14-5 12-18z', moon: 'M20 14A9 9 0 119 3a7 7 0 0011 11z', sun: 'M12 7a5 5 0 100 10 5 5 0 000-10z M12 1v3 M12 20v3 M1 12h3 M20 12h3 M4 4l2 2 M18 18l2 2 M4 20l2-2 M18 6l2-2',
+    rocket: 'M12 2c4 2 6 6 6 10l-3 3H9l-3-3c0-4 2-8 6-10z M9 15l-3 4 4-1 M15 15l3 4-4-1 M12 8a1.5 1.5 0 100 3 1.5 1.5 0 000-3z', atom: 'M12 10.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z M12 4c5 0 9 3.6 9 8s-4 8-9 8-9-3.6-9-8 4-8 9-8z M5 5c3-2 9 2 13 9 M19 5c-3-2-9 2-13 9' };
+  var PF_NAMES = Object.keys(PF_ICONS);
+  function pfpParse(a) {
+    var m = /^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):([0-7])$/.exec(a || '');
+    if (m) { var C = window.HubIcons && HubIcons.CLASSES && HubIcons.CLASSES[m[1]]; return { cls: m[1], pose: m[2], view: m[3], tier: +m[4], bg: 'linear-gradient(160deg,' + (C ? C.tint : '#e8eef5') + ',' + (C ? C.c + '66' : '#cdd8e4') + ')' }; }
+    m = /^pfp:i:([a-z]{2,12}):([0-9])$/.exec(a || '');
+    if (m && PF_ICONS[m[1]]) return { icon: m[1], col: +m[2], bg: 'hsl(' + (m[2] * 36 + 200) % 360 + ',55%,46%)' };
+    return null;
+  }
+  function pfp(pf, size) {
+    if (pf.icon) return '<svg viewBox="0 0 24 24" width="' + Math.round(size * .62) + '" height="' + Math.round(size * .62) + '" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + PF_ICONS[pf.icon] + '"/></svg>';
+    if (!window.HubChars) return '';
+    var V = { head: [100, 76, 112], bust: [100, 100, 190], full: [100, 120, 270] }[pf.view], u = size / V[2];
+    var svg = HubChars.svg(pf.cls, pf.tier, pf.pose, { size: 100, id: 'pf' + pf.cls + pf.pose + pf.tier });
+    return svg.replace('<svg ', '<svg style="position:absolute;max-width:none;width:' + (240 * u).toFixed(1) + 'px;height:' + (280 * u).toFixed(1) + 'px;left:' + (size / 2 - (V[0] + 20) * u).toFixed(1) + 'px;top:' + (size / 2 - (V[1] + 20) * u).toFixed(1) + 'px" ');
+  }
   function avatar(p, size) {
     size = size || 36; var name = p.display_name || p.username || '?', hue = 0;
     for (var i = 0; i < (p.username || '').length; i++) hue = (hue * 31 + p.username.charCodeAt(i)) % 360;
     var ini = esc(name.trim().charAt(0).toUpperCase()), st = 'width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .42) + 'px';
+    var pf = pfpParse(p.avatar);
+    if (pf) return '<span class="av pfp" style="' + st + ';background:' + pf.bg + ';display:inline-flex;position:relative;overflow:hidden;border-radius:50%;flex:none;vertical-align:middle">' + pfp(pf, size) + '</span>';
     if (/^https:\/\//.test(p.avatar || '')) return '<span class="av" style="' + st + ';background:hsl(' + hue + ',45%,45%)"><img src="' + esc(p.avatar) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' + ini + '</span>';
     return '<span class="av" style="' + st + ';background:hsl(' + hue + ',45%,45%)">' + ini + '</span>';
   }
@@ -240,6 +263,12 @@
     respond: function (u, yes) { return rpc('social_respond', { p_username: u, p_accept: !!yes }); },
     remove: function (u) { return rpc('social_remove', { p_username: u }); },
     card: function (u) { return rpc('social_card', { p_username: u }); },
+    allocateFreeze: function (k) { return rpc('social_allocate_freeze', { p_kind: k }).then(function (r) { return me(true).then(function () { return r; }); }); },
+    duelHistory: function () { return rpc('social_duel_history', { p_limit: 60 }); },
+    setAvatar: function (a) { return rpc('social_set_avatar', { p_avatar: a || '' }).then(function (m) { return me(true).then(function () { return m; }); }); },
+    setOnline: function (v) { return rpc('social_set_online', { p_show: !!v }).then(function () { return me(true); }); },
+    ping: function () { return rpc('social_ping'); },
+    PF_NAMES: PF_NAMES, pfpParse: pfpParse, poolInfo: poolInfo,
     leagues: function () { return rpc('social_leagues', { p_tz: tz() }); },
     setClass: function (c) { return rpc('social_set_class', { p_class: c || null }).then(function () { return me(true); }); },
     setCardStats: function (ks) { return rpc('social_set_card_stats', { p_keys: ks || [] }).then(function () { return me(true); }); },
@@ -314,7 +343,21 @@
     var all = silver && c.opened, nth = silver ? ' ' + Math.min(c.n || 1, 3) + ' of 3' : ' #' + (c.n || 1);
     return '<div class="chest-card' + (compact ? ' compact' : '') + (silver ? ' silver' : '') + '"><button type="button" class="hub-chest" data-chest="' + st + '" data-tier="' + tier + '" aria-label="' + (st === 'ready' ? 'Open your ' + nm.toLowerCase() : nm) + '"' + (st === 'ready' ? '' : ' tabindex="-1"') + '>' + chestSVG(compact ? 52 : 84, st, tier) + '</button>' +
       '<div class="chest-main"><div class="chest-top"><b>' + nm + nth + '</b><span class="muted small">' + (all ? 'all 3 opened' : Math.min(c.xp, c.goal) + ' / ' + c.goal + ' XP' + (st === 'ready' ? ' · tap to open' : '')) + '</span></div>' +
-      '<div class="xp-bar chest-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div></div></div>';
+      '<div class="xp-bar chest-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div></div>' +
+      '<button type="button" class="chest-i" data-pool="' + tier + '" aria-label="What can the ' + nm.toLowerCase() + ' contain?" title="What can it contain?">i</button></div>';
+  }
+  /* what a chest can hold: rarity odds, plus (daily only) a grid of the consumables */
+  function poolInfo(tier) {
+    var silver = tier === 'silver', odds = silver ? [['legendary', '12%'], ['epic', '30%'], ['rare', '58%'], ['common', '—']] : [['legendary', '2%'], ['epic', '8%'], ['rare', '28%'], ['common', '62%']];
+    var ov = document.createElement('div'); ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Chest contents');
+    var rows = odds.map(function (o) { var r = RARITY[o[0]]; return '<div class="pool-r"><span class="rar-tag" style="background:' + r[1] + '">' + r[0] + '</span><i style="--w:' + (parseFloat(o[1]) || 0) + '%;--c:' + r[1] + '"></i><b>' + o[1] + '</b></div>'; }).join('');
+    var grid = silver ? '' : '<h4 style="margin:12px 0 6px">Consumables <span class="muted small">(about 1 chest in 3 holds one)</span></h4><div class="pool-grid">' + ITEM_ORDER.filter(function (k) { return k !== 'freeze2'; }).concat(['freeze2']).map(function (k) { var it = ITEMS[k], r = RARITY[it[2]]; return '<div class="pool-c" style="border-color:' + r[1] + '" title="' + esc(it[3]) + '"><span style="font-size:26px">' + it[1] + '</span><b>' + esc(it[0]) + '</b><span class="rar-tag" style="background:' + r[1] + '">' + r[0] + '</span></div>'; }).join('') + '</div>';
+    ov.innerHTML = '<div class="chest-box pool-box"><h3 style="margin:0 0 4px">' + (silver ? 'Silver chest' : 'Daily chest') + ' contents</h3><p class="muted small" style="margin:0 0 8px">' + (silver ? 'A better pool: never common. Cosmetics only (chat colours and backgrounds, card patterns, class outfits, titles).' : 'Cosmetics (chat colours and backgrounds, card patterns, class outfits, titles) or a consumable.') + ' Chance of each rarity' + (silver ? '' : ' (a streak and a Lucky Charm improve it)') + ':</p>' + rows + grid + '<button type="button" class="btn" id="pool-x" style="margin-top:12px">Close</button></div>';
+    document.body.appendChild(ov);
+    function close() { ov.remove(); document.removeEventListener('keydown', esck); }
+    function esck(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', esck); ov.onclick = function (e) { if (e.target === ov) close(); };
+    ov.querySelector('#pool-x').onclick = close; ov.querySelector('#pool-x').focus();
   }
   function chestCard(m, compact) {
     return chestOne(m.chest || { goal: 150, xp: 0 }, 'daily', compact) + (m.silver ? chestOne(m.silver, 'silver', compact) : '');
@@ -340,6 +383,7 @@
     }).catch(function (e) { ov.querySelector('.chest-say').textContent = friendly(e); setTimeout(close, 2200); });
   }
   function bindChest(scope, done) {
+    [].forEach.call(scope.querySelectorAll('.chest-i'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); poolInfo(b.dataset.pool); }; });
     [].forEach.call(scope.querySelectorAll('.hub-chest[data-chest=ready]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); chestModal(memoSet ? memo : cached(), done, b.dataset.tier); }; });
   }
   var PATRAR = { blades: 'rare', shields: 'rare', arenaring: 'epic', flames: 'epic', crowns: 'legendary', topo: 'rare', bubbles: 'rare', pixels: 'epic', lightning: 'epic', galaxy: 'legendary', rain: 'rare', snowfall: 'rare', twinkle: 'rare', pulsegrid: 'rare', embers: 'epic', ripples: 'epic', drift: 'epic', sweep: 'epic', scanner: 'epic', matrix: 'epic', confetti: 'legendary', orbits: 'legendary', aurorafl: 'legendary' };

@@ -148,6 +148,19 @@ create table if not exists public.league_state (
 );
 alter table public.league_state add column if not exists spent int not null default 0;        -- XP cashed in by a league breakthrough during the period below
 alter table public.league_state add column if not exists spent_for date;
+alter table public.league_state add column if not exists freezes int not null default 0;     -- league freezes allocated to this ladder: each one cancels one demotion
+
+-- the last few results of every ladder (kept to three per ladder)
+create table if not exists public.league_history (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  kind    text not null check (kind in ('day', 'week', 'month')),
+  period  date not null,
+  tier_from int not null, tier_to int not null, xp int not null,
+  result  text not null,                     -- promoted | demoted | stayed | frozen
+  primary key (user_id, kind, period)
+);
+alter table public.league_history enable row level security;
+revoke all on public.league_history from anon, authenticated;
 
 create table if not exists public.activity (
   id      bigint generated always as identity primary key,
@@ -211,7 +224,7 @@ create or replace function public.period_prev(p_kind text, p_d date) returns dat
 -- applies every finished period since the last visit (lazily, whenever the user opens the app)
 create or replace function public.settle_leagues(p_user uuid, p_tz int, p_emit boolean) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare k text; cur date; st league_state%rowtype; nxt date; n int; xp int; c record; share text; res text;
+declare k text; cur date; st league_state%rowtype; nxt date; n int; xp int; c record; share text; res text; tfrom int;
 begin
   select share_activity into share from profiles where user_id = p_user;
   foreach k in array array['day', 'week', 'month'] loop
@@ -224,15 +237,19 @@ begin
     while period_next(k, nxt) <= cur and n < 80 loop
       select coalesce(sum(e.xp), 0) into xp from xp_events e where e.user_id = p_user and e.day >= nxt and e.day < period_next(k, nxt);
       if st.spent_for = nxt then xp := greatest(xp - st.spent, 0); end if;      -- XP cashed in by a breakthrough no longer counts
-      select * into c from league_cut(k, st.tier);
+      select * into c from league_cut(k, st.tier); tfrom := st.tier;
       if c.promote is not null and xp >= c.promote then st.tier := st.tier + 1; res := 'promoted';
-      elsif c.demote is not null and xp < c.demote and st.spent_for is distinct from nxt then st.tier := st.tier - 1; res := 'demoted';      -- a breakthrough period is safe from demotion
+      elsif c.demote is not null and xp < c.demote and st.spent_for is distinct from nxt then
+        if st.freezes > 0 then st.freezes := st.freezes - 1; res := 'frozen';      -- a league freeze absorbs the demotion
+        else st.tier := st.tier - 1; res := 'demoted'; end if;      -- a breakthrough period is safe from demotion
       else res := 'stayed'; end if;
+      insert into league_history (user_id, kind, period, tier_from, tier_to, xp, result) values (p_user, k, nxt, tfrom, st.tier, xp, res) on conflict do nothing;
+      delete from league_history h where h.user_id = p_user and h.kind = k and h.period not in (select period from league_history where user_id = p_user and kind = k order by period desc limit 3);
       st.last_xp := xp; st.settled := nxt; nxt := period_next(k, nxt); n := n + 1;
     end loop;
     if n >= 80 then st.settled := period_prev(k, cur); end if;
     if n > 0 then
-      update league_state set tier = st.tier, settled = st.settled, last_result = res, last_xp = st.last_xp where user_id = p_user and kind = k;
+      update league_state set tier = st.tier, settled = st.settled, last_result = res, last_xp = st.last_xp, freezes = st.freezes where user_id = p_user and kind = k;
       if p_emit and res in ('promoted', 'demoted') and share is distinct from 'off' then
         insert into activity (user_id, kind, data) values (p_user, 'league', jsonb_build_object('ladder', k, 'tier', st.tier, 'result', res));
       end if;
@@ -455,7 +472,7 @@ begin
   dn := (select count(*) from chest_log where user_id = me and day = local_today(tz) and chest_log.tier like 'daily%');
   sn := (select count(*) from chest_log where user_id = me and day = local_today(tz) and chest_log.tier like 'silver%');
   return jsonb_build_object('username', pr.username, 'cls', pr.cls, 'title_key', pr.title_key, 'pattern', pr.card_pattern, 'cos', to_jsonb(pr.cos), 'cos_have', to_jsonb(cos_have(me)), 'showcase', to_jsonb(pr.showcase), 'card_stats', to_jsonb(pr.card_stats), 'unlocked', (select to_jsonb(hidden_unlocked) from profiles where user_id = me),
-    'titles', (select coalesce(jsonb_agg(jsonb_build_object('k', key, 'at', at) order by at), '[]'::jsonb) from user_titles where user_id = me), 'display_name', pr.display_name, 'avatar', pr.avatar, 'discoverable', pr.discoverable,
+    'titles', (select coalesce(jsonb_agg(jsonb_build_object('k', key, 'at', at) order by at), '[]'::jsonb) from user_titles where user_id = me), 'show_online', pr.show_online, 'display_name', pr.display_name, 'avatar', pr.avatar, 'discoverable', pr.discoverable,
     'share_activity', pr.share_activity, 'xp', pr.xp, 'level', level_of(pr.xp), 'streak', pr.streak, 'best_streak', pr.best_streak, 'last_day', pr.last_day,
     'today_xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('day', tz)),
     'week_xp',  (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('week', tz)),
@@ -515,6 +532,8 @@ begin
   return jsonb_build_object('awarded', got);
 end $$;
 
+alter table public.profiles add column if not exists last_seen timestamptz;
+alter table public.profiles add column if not exists show_online boolean not null default true;
 create or replace function public.social_friends() returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare me uuid := auth.uid();
@@ -524,7 +543,8 @@ begin
     select jsonb_build_object('username', o.username, 'display_name', o.display_name, 'avatar', o.avatar, 'status', f.status,
              'direction', case when f.requester = me then 'out' else 'in' end, 'since', f.created_at,
              'cls', o.cls, 'title_key', o.title_key, 'xp', case when f.status = 'accepted' then o.xp end, 'level', case when f.status = 'accepted' then level_of(o.xp) end,
-             'streak', case when f.status = 'accepted' then o.streak end) as r
+             'streak', case when f.status = 'accepted' then o.streak end,
+             'last_seen', case when f.status = 'accepted' and o.show_online then o.last_seen end, 'online', f.status = 'accepted' and o.show_online and o.last_seen > now() - interval '90 seconds') as r
       from friendships f join profiles o on o.user_id = case when f.requester = me then f.addressee else f.requester end
      where me in (f.requester, f.addressee)) t), '[]'::jsonb);
 end $$;
@@ -634,7 +654,8 @@ begin
     gross := xp; if st.spent_for = cur then xp := greatest(xp - st.spent, 0); end if;
     select * into c from league_cut(k, st.tier);
     out_ := out_ || jsonb_build_object(k, jsonb_build_object('tier', st.tier, 'xp', xp, 'promote', c.promote, 'demote', c.demote, 'break_at', case when c.promote is not null then c.promote * 2 end, 'cashed', case when st.spent_for = cur then st.spent else 0 end,
-      'last_result', st.last_result, 'last_xp', st.last_xp,
+      'last_result', st.last_result, 'last_xp', st.last_xp, 'freezes', st.freezes,
+      'history', (select coalesce(jsonb_agg(jsonb_build_object('period', h.period, 'from', h.tier_from, 'to', h.tier_to, 'xp', h.xp, 'result', h.result) order by h.period desc), '[]'::jsonb) from league_history h where h.user_id = me and h.kind = k),
       'ends_at', ((period_next(k, cur)::timestamp - make_interval(mins => tz)) at time zone 'UTC'),
       'cuts', (select jsonb_agg(jsonb_build_array(x.promote, x.demote) order by t) from generate_series(0, 6) t, lateral league_cut(k, t) x)));
   end loop;
@@ -800,6 +821,7 @@ begin
     select jsonb_build_object('username', p.username, 'display_name', p.display_name, 'avatar', p.avatar, 'cls', p.cls,
       'last_body', case when l.id is null then null when l.deleted then '' when l.kind = 'cheer' then (case when l.meta ->> 'k' = 'nudge' then '👊 Nudge' else '🎉 Cheer' end) else left(l.body, 80) end, 'last_att', l.att is not null and not coalesce(l.deleted, false),
       'last_mine', l.sender = me, 'last_at', l.created_at,
+      'last_seen', case when p.show_online then p.last_seen end, 'online', p.show_online and p.last_seen > now() - interval '90 seconds',
       'unread', (select count(*) from messages u where u.sender = p.user_id and u.recipient = me and u.read_at is null and not u.deleted)) as x
     from friendships f join profiles p on p.user_id = case when f.requester = me then f.addressee else f.requester end
     left join lateral (select * from messages m where least(m.sender, m.recipient) = least(me, p.user_id) and greatest(m.sender, m.recipient) = greatest(me, p.user_id) order by m.id desc limit 1) l on true
@@ -1091,7 +1113,7 @@ create or replace function public.cos_catalog() returns table (id text, cls text
 
 -- consumables (only the daily chest gives them)
 create or replace function public.item_catalog() returns table (key text, rarity text) language sql immutable as $$
-  select * from (values ('freeze','common'), ('xp2_30','common'), ('freeze2','rare'), ('xp2_90','rare'), ('lucky','rare'), ('xp3_60','epic'), ('xp3_180','legendary'), ('arena','rare')) v (key, rarity) $$;
+  select * from (values ('freeze','common'), ('xp2_30','common'), ('freeze2','rare'), ('xp2_90','rare'), ('lucky','rare'), ('xp3_60','epic'), ('xp3_180','legendary'), ('arena','rare'), ('lfreeze','rare')) v (key, rarity) $$;
 
 create or replace function public.chest_items() returns table (item text, rarity text) language sql immutable as $$
   select * from (values
@@ -2545,6 +2567,7 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   return coalesce((select jsonb_agg(x order by (x ->> 'last_at') desc nulls last) from (
     select jsonb_build_object('id', g.id, 'name', g.name, 'owner', g.owner = me, 'members', (select count(*) from chat_group_members c where c.group_id = g.id),
+      'online', (select count(*) from chat_group_members c join profiles op on op.user_id = c.user_id where c.group_id = g.id and op.user_id <> me and op.show_online and op.last_seen > now() - interval '90 seconds'),
       'last_body', case when l.id is null then null when l.deleted then '' else left(l.body, 80) end, 'last_att', l.att is not null and not coalesce(l.deleted, false),
       'last_kind', l.kind, 'last_mine', l.sender = me, 'last_by', (select display_name from profiles p where p.user_id = l.sender), 'last_at', coalesce(l.created_at, g.created_at),
       'unread', (select count(*) from group_messages u where u.group_id = g.id and u.id > m.last_read and u.kind = 'msg' and not u.deleted and u.sender is distinct from me)) as x
@@ -2561,7 +2584,7 @@ begin
   select * into g from chat_groups where id = p_id;
   if not found or not grp_member(p_id, me) then raise exception 'group_not_found'; end if;
   return jsonb_build_object('id', g.id, 'name', g.name, 'owner', g.owner = me, 'members', (select jsonb_agg(jsonb_build_object('username', p.username, 'display_name', p.display_name, 'avatar', p.avatar, 'cls', p.cls,
-      'owner', p.user_id = g.owner, 'me', p.user_id = me, 'friend', p.user_id = me or are_friends(me, p.user_id)) order by p.user_id = g.owner desc, c.joined_at)
+      'owner', p.user_id = g.owner, 'me', p.user_id = me, 'last_seen', case when p.show_online or p.user_id = me then p.last_seen end, 'online', (p.show_online or p.user_id = me) and p.last_seen > now() - interval '90 seconds', 'friend', p.user_id = me or are_friends(me, p.user_id)) order by p.user_id = g.owner desc, c.joined_at)
     from chat_group_members c join profiles p on p.user_id = c.user_id where c.group_id = g.id));
 end $$;
 
@@ -2688,3 +2711,75 @@ begin
   end loop;
 end $$;
 drop function if exists public.duel_answer(uuid, int, int);
+
+
+-- ===== wave 7: league freeze, duel history, presence, profile pictures =====
+-- put a league freeze (from your items) on one ladder; the next demotion there is cancelled automatically
+create or replace function public.social_allocate_freeze(p_kind text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); pr profiles%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if p_kind not in ('day', 'week', 'month') then raise exception 'bad_item'; end if;
+  select * into pr from profiles where user_id = me for update; if not found then raise exception 'no_profile'; end if;
+  if coalesce((pr.inv ->> 'lfreeze')::int, 0) < 1 then raise exception 'no_item'; end if;
+  perform settle_leagues(me, pr.tz_min, true);
+  update profiles set inv = jsonb_set(inv, '{lfreeze}', to_jsonb((inv ->> 'lfreeze')::int - 1)) where user_id = me;
+  update league_state set freezes = least(freezes + 1, 9) where user_id = me and kind = p_kind;
+  return jsonb_build_object('kind', p_kind, 'freezes', (select freezes from league_state where user_id = me and kind = p_kind));
+end $$;
+
+-- finished duels, newest first
+create or replace function public.social_duel_history(p_limit int default 40) returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  return coalesce((select jsonb_agg(x order by (x ->> 'at') desc) from (
+    select jsonb_build_object('id', d.id, 'at', d.ended_at,
+      'outcome', case when d.winner is null then 'draw' when d.winner = me then 'win' else 'loss' end, 'how', d.result,
+      'my_hp', case when d.host = me then d.hp_host else d.hp_guest end, 'opp_hp', case when d.host = me then d.hp_guest else d.hp_host end,
+      'questions', (select count(*) from duel_questions q where q.duel_id = d.id), 'secs', extract(epoch from d.ended_at - d.started_at)::int,
+      'xp', coalesce((select e.xp from xp_events e where e.user_id = me and e.attempt_id = 'duel:' || d.id), 0),
+      'opp', (select jsonb_build_object('username', o.username, 'display_name', o.display_name, 'avatar', o.avatar, 'cls', o.cls)
+                from profiles o where o.user_id = case when d.host = me then d.guest else d.host end)) as x
+      from duels d where d.status = 'done' and me in (d.host, coalesce(d.guest, d.host)) and d.ended_at is not null
+     order by d.ended_at desc limit least(greatest(coalesce(p_limit, 40), 1), 100)) t), '[]'::jsonb);
+end $$;
+
+-- "I'm here": called about once a minute while the hub or a dashboard is open
+create or replace function public.social_ping() returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if auth.uid() is null then return; end if;
+  update profiles set last_seen = now() where user_id = auth.uid() and (last_seen is null or last_seen < now() - interval '20 seconds');
+end $$;
+
+create or replace function public.social_set_online(p_show boolean) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if auth.uid() is null then raise exception 'not_signed_in'; end if;
+  update profiles set show_online = coalesce(p_show, true) where user_id = auth.uid();
+end $$;
+
+-- profile picture: '' (back to the Google photo), a https photo URL, or a generated one: pfp:<class>:<pose>:<view>:<tier> / pfp:i:<icon>:<colour>
+create or replace function public.social_set_avatar(p_avatar text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); a text := coalesce(p_avatar, '');
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
+  if char_length(a) > 400 then raise exception 'bad_avatar'; end if;
+  if a <> '' and a !~ '^https://[^ ]+$' and a !~ '^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):[0-7]$' and a !~ '^pfp:i:[a-z]{2,12}:[0-9]$' then raise exception 'bad_avatar'; end if;
+  update profiles set avatar = a where user_id = me;
+  return social_me((select tz_min from profiles where user_id = me));
+end $$;
+
+do $$
+declare f text;
+begin
+  foreach f in array array['social_allocate_freeze(text)', 'social_duel_history(int)', 'social_ping()', 'social_set_online(boolean)', 'social_set_avatar(text)'] loop
+    execute format('revoke all on function public.%s from public, anon', f);
+    execute format('grant execute on function public.%s to authenticated', f);
+  end loop;
+end $$;

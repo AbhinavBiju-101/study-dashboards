@@ -280,3 +280,12 @@ Re-run `supabase/social.sql` (adds `page_reads`, `social_page_reads`, new `socia
 - Obsidian and Mythic league badges are animated (also in the card GIF).
 - An equipped weapon cosmetic replaces the class weapon (no more two bows). Longer, smoother duel attack/hit/win animations.
 - Card GIF is layered: still background, low-res pattern layer, still foreground, full-quality character/league layer, composited per frame with a shared palette and dithering.
+
+## Polish wave 7
+- Dashboards now load `hub-anim.css` and `hub-animpat.js`, so animated chat colours/backgrounds work inside subject dashboards.
+- Leagues: last 3 results per ladder (`league_history`), and the **League freeze** item (`lfreeze`): allocate it to the daily/weekly/monthly ladder; the next demotion there is cancelled automatically.
+- Daily/silver chests have an **i** button: rarity odds, plus a consumables grid for the daily chest.
+- Duel history (scrollable) on the /duel page; `social_duel_history`.
+- Chat presence: online dot, "last seen", online count for groups; `social_ping`, opt-out under Settings (`show_online`).
+- Profile pictures: class-character poses/views and generated icons (`pfp:` avatars), or back to the Google photo; `social_set_avatar`.
+Re-run `supabase/social.sql`.

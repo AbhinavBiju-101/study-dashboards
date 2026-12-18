@@ -82,6 +82,24 @@
     f.addEventListener('paste', function (e) { var it = (e.clipboardData || {}).files; if (it && it[0]) { e.preventDefault(); attach(it[0]); } });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.open) toggle(false); });
   }
+  /* presence: online dot, "last seen" text */
+  function seenTxt(o) {
+    if (!o) return '';
+    if (o.online) return 'Online';
+    if (!o.last_seen) return '';
+    var s = Math.max(0, (Date.now() - new Date(o.last_seen).getTime()) / 1000), t = new Date(o.last_seen), same = t.toDateString() === new Date().toDateString();
+    if (s < 3600) return 'Last seen ' + Math.max(1, Math.round(s / 60)) + ' min ago';
+    if (same) return 'Last seen today at ' + t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    if (s < 172800 && new Date(Date.now() - 864e5).toDateString() === t.toDateString()) return 'Last seen yesterday at ' + t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return 'Last seen ' + t.toLocaleDateString([], { day: 'numeric', month: 'short' }) + ' at ' + t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  }
+  function avp(o, size) { return '<span class="hc-avw">' + S.avatar(o, size) + (o && o.online ? '<i class="hc-dot" title="Online"></i>' : '') + '</span>'; }
+  function paintHead() {
+    var cur = st.cur, t = $('.hc-title'); if (!cur || !t) return;
+    if (gid()) { var gg = grp(gid()) || { name: 'Group' }; t.innerHTML = '<span class="hc-gav hc-gs">👥</span> <span class="hc-tt">' + E(gg.name) + '<small class="hc-sub">' + (gg.members || 0) + ' members' + (gg.online ? ' · <b class="hc-on">' + gg.online + ' online</b>' : '') + '</small></span> <button type="button" class="hc-gi" aria-label="Group info and members" title="Members">ⓘ</button>'; $('.hc-gi').onclick = function () { groupInfo(); }; }
+    else { var f = st.inbox.filter(function (x) { return x.username === cur; })[0] || { username: cur }, sn = seenTxt(f);
+      t.innerHTML = avp(f, 24) + ' <span class="hc-tt">' + E(f.display_name || f.username) + (sn ? '<small class="hc-sub' + (f.online ? ' hc-on' : '') + '">' + sn + '</small>' : '') + '</span>'; }
+  }
   function renderAll() {
     var cur = st.cur, body = $('.hc-body'), form = $('.hc-form');
     $('.hc-back').hidden = !cur; form.hidden = !cur;
@@ -93,18 +111,15 @@
       body.innerHTML = '<button type="button" class="hc-item hc-newg"><span class="hc-gav">＋</span><span class="hc-meta"><b>New group</b><small>Chat with several friends</small></span></button>' +
       (rows.length ? rows.map(function (r) {
         if (r.g) { var g = r.g, gp = g.last_at && g.last_body != null ? (g.last_kind === 'sys' ? '' : (g.last_mine ? 'You: ' : (g.last_by ? g.last_by.split(' ')[0] + ': ' : ''))) + (g.last_att && !g.last_body ? '📎 Attachment' : g.last_body) : 'No messages yet';
-          return '<button type="button" class="hc-item" data-g="' + g.id + '"><span class="hc-gav">👥</span><span class="hc-meta"><b>' + E(g.name) + '</b><small>' + E(gp) + '</small></span>' + (g.unread ? '<span class="hc-n">' + g.unread + '</span>' : '') + '</button>'; }
+          return '<button type="button" class="hc-item" data-g="' + g.id + '"><span class="hc-gav">👥</span><span class="hc-meta"><b>' + E(g.name) + (g.online ? ' <span class="hc-on hc-onn">● ' + g.online + ' online</span>' : '') + '</b><small>' + E(gp) + '</small></span>' + (g.unread ? '<span class="hc-n">' + g.unread + '</span>' : '') + '</button>'; }
         var f = r.f, prev = f.last_at ? (f.last_mine ? 'You: ' : '') + (f.last_att && !f.last_body ? '📎 Attachment' : f.last_body) : 'Say hello';
-        return '<button type="button" class="hc-item" data-u="' + E(f.username) + '">' + S.avatar(f, 38) + '<span class="hc-meta"><b>' + E(f.display_name || f.username) + '</b><small>' + E(prev) + '</small></span>' + (f.unread ? '<span class="hc-n">' + f.unread + '</span>' : '') + '</button>';
+        return '<button type="button" class="hc-item" data-u="' + E(f.username) + '">' + avp(f, 38) + '<span class="hc-meta"><b>' + E(f.display_name || f.username) + '</b><small>' + E(prev) + (f.online ? '' : (f.last_seen ? ' · ' + E(seenTxt(f).replace('Last seen ', '')) : '')) + '</small></span>' + (f.unread ? '<span class="hc-n">' + f.unread + '</span>' : '') + '</button>';
       }).join('') : '<p class="hc-empty">Add friends on the <a href="/social#friends">Friends tab</a> to start chatting.</p>');
       [].forEach.call(body.querySelectorAll('.hc-item[data-u]'), function (b) { b.onclick = function () { openThread(b.dataset.u); }; });
       [].forEach.call(body.querySelectorAll('.hc-item[data-g]'), function (b) { b.onclick = function () { openThread('g:' + b.dataset.g); }; });
       body.querySelector('.hc-newg').onclick = newGroup;
     } else {
-      if (gid()) { var gg = grp(gid()) || { name: 'Group' }; $('.hc-title').innerHTML = '<span class="hc-gav hc-gs">👥</span> <span>' + E(gg.name) + '</span> <button type="button" class="hc-gi" aria-label="Group info and members" title="Members">ⓘ</button>'; $('.hc-gi').onclick = function () { groupInfo(); }; }
-      else {
-      var f = st.inbox.filter(function (x) { return x.username === cur; })[0] || { username: cur };
-      $('.hc-title').innerHTML = S.avatar(f, 24) + ' <span>' + E(f.display_name || f.username) + '</span>'; }
+      paintHead();
       body.className = 'hc-body hc-thread';
       body.innerHTML = '<div class="hc-msgs"></div>'; renderMsgs(true);
     }
@@ -327,7 +342,7 @@
 
   /* ---------- data ---------- */
   function refreshInbox() {
-    return Promise.all([S.rpc('social_inbox'), S.rpc('group_inbox').catch(function () { return st.groups; })]).then(function (x) { st.inbox = x[0] || []; st.groups = x[1] || []; if (!st.cur) renderAll(); else renderBadge(); }, function () {});
+    return Promise.all([S.rpc('social_inbox'), S.rpc('group_inbox').catch(function () { return st.groups; })]).then(function (x) { st.inbox = x[0] || []; st.groups = x[1] || []; if (!st.cur) renderAll(); else { renderBadge(); paintHead(); } }, function () {});
   }
   function openThread(u) {
     st.cur = u; st.msgs = []; st.lastId = 0; st.pending = null; st.editing = null; st.shown = null; st.moments = []; closeMenu(); renderAll(); err('');
@@ -357,6 +372,7 @@
         if (st.tick % 3 === 0 && !gid()) loadMoments(u);
         if (sig(r) !== sig(st.msgs)) { st.msgs = r; st.lastId = r.length ? r[r.length - 1].id : 0; renderMsgs(false); if (fresh.some(function (m) { return !m.mine && m.kind !== 'sys'; })) markRead(); }
       }, function () {});
+      if (st.tick % 4 === 0) refreshInbox();
     } else if (st.open || st.tick % 8 === 0) refreshInbox();
   }
   function attach(file) {
@@ -408,7 +424,7 @@
   function groupInfo() {
     var id = gid(); if (!id) return;
     S.rpc('group_info', { p_id: id }).then(function (g) {
-      var p = sheet('<h4>' + E(g.name) + '</h4><div class="hc-mem">' + g.members.map(function (m) { return '<div class="hc-mrowi">' + S.avatar(m, 26) + '<span>' + E(m.display_name || m.username) + (m.me ? ' (you)' : '') + (m.owner ? ' <small>· owner</small>' : '') + '</span>' + (g.owner && !m.me ? '<button type="button" data-rm="' + E(m.username) + '" aria-label="Remove ' + E(m.username) + '">Remove</button>' : '') + '</div>'; }).join('') + '</div>' +
+      var p = sheet('<h4>' + E(g.name) + ' <small class="hc-sub hc-on">' + g.members.filter(function (m) { return m.online && !m.me; }).length + ' online</small></h4><div class="hc-mem">' + g.members.map(function (m) { return '<div class="hc-mrowi">' + avp(m, 26) + '<span>' + E(m.display_name || m.username) + (m.me ? ' (you)' : '') + (m.owner ? ' <small>· owner</small>' : '') + (m.me ? '' : (seenTxt(m) ? '<small class="hc-sub' + (m.online ? ' hc-on' : '') + '">' + seenTxt(m) + '</small>' : '')) + '</span>' + (g.owner && !m.me ? '<button type="button" data-rm="' + E(m.username) + '" aria-label="Remove ' + E(m.username) + '">Remove</button>' : '') + '</div>'; }).join('') + '</div>' +
         '<details class="hc-add"><summary>Add friends</summary><div class="hc-picks">' + friendsPick(g.members.map(function (m) { return m.username; })) + '</div><button type="button" data-x="add">Add selected</button></details>' +
         '<div class="hc-ren"><input class="hc-gname" maxlength="40" value="' + E(g.name) + '" aria-label="Group name"><button type="button" data-x="ren">Rename</button></div><div class="hc-err2" role="alert"></div>' +
         '<div class="hc-sa"><button type="button" class="danger" data-x="leave">Leave group</button><button type="button" data-x="cancel">Close</button></div>');
@@ -454,6 +470,7 @@
     if (!on) { if (root) root.hidden = true; st.open = false; return; }
     mount(); root.hidden = false; look(m);
     if (!st.timer) { refreshInbox(); st.timer = setInterval(poll, 4000); }
+    if (!st.pt) { var pg = function () { if (!d.hidden && S.ping) S.ping().then(null, function () {}); }; pg(); st.pt = setInterval(pg, 45000); }
   }
   w.HubChat = { open: open, md: md, restyle: function (m) { if (m) look(m); } };
   d.addEventListener('hubsocial', function (e) { sync(e.detail); });

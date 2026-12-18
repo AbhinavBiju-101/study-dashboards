@@ -20,7 +20,20 @@ window.HUB_DUEL = { onPicked: function (list, fail) {
     top.hidden = false;
     top.innerHTML = '<div class="duel-join"><div><b>Have an invite code?</b><div class="muted small">Paste the code or the whole link.</div></div><form id="jf"><input id="jc" placeholder="e.g. 3F9A12BC" maxlength="80" aria-label="Duel code"><button class="btn primary" type="submit">Join</button></form></div>' +
       (cur ? '<div class="duel-resume">⚔️ You are in a duel (' + (cur.status === 'active' ? 'running' : 'waiting in the lobby') + '). <a class="btn" href="/duel/' + esc(cur.code) + '">Go back to it</a></div>' : '');
+    top.insertAdjacentHTML('beforeend', '<details class="dh" open><summary><b>Duel history</b></summary><div class="dh-list" id="dh" tabindex="0" aria-label="Past duels">Loading…</div></details>');
+    S.duelHistory().then(hist, function () { document.getElementById('dh').textContent = 'Could not load your history.'; });
     document.getElementById('jf').onsubmit = function (e) { e.preventDefault(); var v = document.getElementById('jc').value.trim(); var m = v.match(/([0-9A-Fa-f]{8})\/?$/); if (m) location.href = '/duel/' + m[1].toUpperCase(); };
+  }
+  function hist(rows) {
+    var el = document.getElementById('dh'); if (!el) return;
+    if (!rows || !rows.length) { el.innerHTML = '<p class="muted small" style="margin:6px 0">No finished duels yet.</p>'; return; }
+    var W = rows.filter(function (r) { return r.outcome === 'win'; }).length, L = rows.filter(function (r) { return r.outcome === 'loss'; }).length;
+    var HOW = { hp: 'KO', time: 'Time up', forfeit: 'Forfeit', questions: 'Questions ran out' };
+    el.innerHTML = '<div class="dh-sum muted small">Last ' + rows.length + ': <b style="color:#2c7d52">' + W + ' won</b> · <b style="color:#b23a30">' + L + ' lost</b> · ' + (rows.length - W - L) + ' drawn</div>' + rows.map(function (r) {
+      var o = r.opp || {}, t = new Date(r.at), when = t.toLocaleDateString([], { day: 'numeric', month: 'short' }) + ' ' + t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      return '<div class="dh-row ' + r.outcome + '">' + S.avatar(o, 30) + '<div class="dh-m"><b>' + esc(o.display_name || o.username || 'Opponent') + '</b><span class="muted small">' + when + ' · ' + (r.questions || 0) + ' questions' + (r.secs ? ' · ' + Math.floor(r.secs / 60) + ':' + ('0' + r.secs % 60).slice(-2) : '') + (HOW[r.how] ? ' · ' + HOW[r.how] : '') + '</span></div>' +
+        '<span class="dh-hp small muted">' + (r.my_hp != null ? Math.max(r.my_hp, 0) + ' – ' + Math.max(r.opp_hp, 0) + ' HP' : '') + '</span><span class="dh-xp">' + (r.xp ? '+' + r.xp + ' XP' : '0 XP') + '</span><span class="dh-o">' + (r.outcome === 'win' ? 'Win' : r.outcome === 'loss' ? 'Loss' : 'Draw') + '</span></div>';
+    }).join('');
   }
   function boot() { if (!S) return; S.rpc('duel_current').then(show, function () { show(null); }); }
   if (window.HubAuth) HubAuth.on(function (s) { if (s.user && !top.dataset.on) { top.dataset.on = 1; boot(); } });
