@@ -64,6 +64,7 @@ SUBJECTS = [
     },
     {
         "slug": "bachy105",
+        "sem": 2,
         "note_pattern": r"/module/\d+",
         "code": "BACHY105",
         "title": "Applied Chemistry",
@@ -75,6 +76,7 @@ SUBJECTS = [
     },
     {
         "slug": "bacse103",
+        "sem": 2,
         "note_pattern": r"/module/\d+",
         "code": "BACSE103",
         "title": "Computation Structures",
@@ -86,6 +88,7 @@ SUBJECTS = [
     },
     {
         "slug": "bacse104",
+        "sem": 2,
         "note_pattern": r"/module/\d+",
         "code": "BACSE104",
         "title": "Structured & Object-Oriented Programming",
@@ -96,6 +99,7 @@ SUBJECTS = [
     },
     {
         "slug": "bajap101",
+        "sem": 2,
         "note_pattern": r"/module/\d+",
         "code": "BAJAP101",
         "title": "Japanese Level I",
@@ -107,6 +111,7 @@ SUBJECTS = [
     },
     {
         "slug": "bamat207",
+        "sem": 2,
         "note_pattern": r"/module/\d+",
         "code": "BAMAT207",
         "title": "Probability & Statistics",

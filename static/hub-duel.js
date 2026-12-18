@@ -261,11 +261,11 @@
         var A = e.side, B = A === 'host' ? 'guest' : 'host', box = document.getElementById('dstage');
         if (e.kind === 'strike') {
           var cls = st[A] && I.key(st[A].cls), ranged = cls === 'archer' || cls === 'wizard';
-          setPose(A, 'attack'); box && box.classList.add('shake-' + B);
-          if (ranged) shoot(A, cls);
-          setTimeout(function () { setPose(B, 'hit'); float(B, (e.crit ? 'CRIT -' : '-') + e.amount, e.crit ? 'crit' : 'dmg'); }, ranged ? 260 : 120);
-          setTimeout(function () { setPose(A, 'idle'); setPose(B, 'idle'); box && box.classList.remove('shake-' + B); }, 900);
-        } else if (e.kind === 'heal') { setPose(A, 'win'); float(A, (e.crit ? 'CRIT +' : '+') + e.amount, 'heal'); setTimeout(function () { setPose(A, 'idle'); }, 900); }
+          setPose(A, 'attack');
+          if (ranged) setTimeout(function () { shoot(A, cls); }, 420);
+          setTimeout(function () { box && box.classList.add('shake-' + B); setPose(B, 'hit'); float(B, (e.crit ? 'CRIT -' : '-') + e.amount, e.crit ? 'crit' : 'dmg'); }, ranged ? 980 : 620);
+          setTimeout(function () { setPose(A, 'idle'); setPose(B, 'idle'); box && box.classList.remove('shake-' + B); }, 2300);
+        } else if (e.kind === 'heal') { setPose(A, 'win'); float(A, (e.crit ? 'CRIT +' : '+') + e.amount, 'heal'); setTimeout(function () { setPose(A, 'idle'); }, 1700); }
         else float('host', 'Nobody got it', 'miss');
         if (e.crit && !hist && (e.kind === 'strike' || e.kind === 'heal') && w.HubCut && st.status === 'active' && st[A] && st[B]) {
           var who = function (sd) { var p = st[sd]; return { cls: p.cls, tier: p.tier || 0, cos: p.cos, name: p.display_name || p.username }; };
@@ -273,11 +273,11 @@
         }
         hpBars(e.hp_host, e.hp_guest);
         if (view && e.idx === view.idx) { viewRes = { ans: e.ans, kind: e.kind, side: e.side, ms: e.ms }; paintQ(); }
-      }, n * 700);
+      }, n * (hist ? 450 : 2400));
     });
   }
   function shoot(A, cls) {
-    var fx = document.getElementById('dfx'); if (!fx) return; var n = document.createElement('div'); n.className = 'dl-shot ' + A + ' ' + cls; n.textContent = cls === 'archer' ? '➳' : '✦'; fx.appendChild(n); setTimeout(function () { n.remove(); }, 700);
+    var fx = document.getElementById('dfx'); if (!fx) return; var n = document.createElement('div'); n.className = 'dl-shot ' + A + ' ' + cls; n.textContent = cls === 'archer' ? '➳' : '✦'; fx.appendChild(n); setTimeout(function () { n.remove(); }, 1000);
   }
   function hpBars(a, b) {
     [['host', a], ['guest', b]].forEach(function (x) { [].forEach.call(root.querySelectorAll('[data-hp="' + x[0] + '"]'), function (el) { el.firstChild.style.width = Math.max(0, Math.round(x[1] / st.hp_max * 100)) + '%'; el.lastChild.textContent = x[1] + ' / ' + st.hp_max; el.classList.toggle('low', x[1] / st.hp_max < .3); }); });

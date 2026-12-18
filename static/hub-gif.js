@@ -25,9 +25,9 @@
     });
   }
 
-  /* ---------- LZW + GIF89a writer ---------- */
+  /* ---------- LZW ---------- */
   function lzw(idx, minCode) {
-    var clear = 1 << minCode, eoi = clear + 1, out = [], cur = 0, nb = 0, size = minCode + 1, next = eoi + 1, dict = new Map(), buf = [];
+    var clear = 1 << minCode, eoi = clear + 1, cur = 0, nb = 0, size = minCode + 1, next = eoi + 1, dict = new Map(), buf = [];
     function put(code) { cur |= code << nb; nb += size; while (nb >= 8) { buf.push(cur & 255); cur >>= 8; nb -= 8; } }
     put(clear);
     var pre = idx[0];
@@ -44,26 +44,37 @@
     for (var j = 0; j < buf.length; j += 255) { var n = Math.min(255, buf.length - j); blocks.push(n); for (var q = 0; q < n; q++) blocks.push(buf[j + q]); }
     blocks.push(0); return blocks;
   }
-  function encode(frames, W, H, delayCs) {
-    var samples = [], step = 11;
-    [0, frames.length >> 1].forEach(function (fi) { var d = frames[fi]; for (var i = 0; i < d.length; i += 4 * step) samples.push([d[i], d[i + 1], d[i + 2]]); });
+  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  /* one shared 255-colour palette for the whole animation + ordered dithering keeps gradients smooth */
+  function makeQuant(sampleFrames) {
+    var samples = [], step = 5;
+    sampleFrames.forEach(function (d) { for (var i = 0; i < d.length; i += 4 * step) samples.push([d[i], d[i + 1], d[i + 2]]); });
     var pal = palette(samples, 255); while (pal.length < 256) pal.push([0, 0, 0]);
-    var cache = new Int16Array(32768).fill(-1);
+    var cache = new Int16Array(262144).fill(-1);
     function near(r, g, b) {
-      var key = (r >> 3) << 10 | (g >> 3) << 5 | (b >> 3), c = cache[key]; if (c >= 0) return c;
+      var key = (r >> 2) << 12 | (g >> 2) << 6 | (b >> 2), c = cache[key]; if (c >= 0) return c;
       var bd = 1e9, bi = 0; for (var i = 0; i < 255; i++) { var p = pal[i], dr = p[0] - r, dg = p[1] - g, db = p[2] - b, d = dr * dr + dg * dg + db * db; if (d < bd) { bd = d; bi = i; } }
       return (cache[key] = bi);
     }
+    return { pal: pal, index: function (d, W, H) {
+      var idx = new Uint8Array(W * H), j = 0, x, y, t, r, g, b;
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++, j++) {
+        t = (BAYER[(y & 3) << 2 | (x & 3)] - 7.5) * .8; var o = j * 4;
+        r = d[o] + t; g = d[o + 1] + t; b = d[o + 2] + t;
+        idx[j] = near(r < 0 ? 0 : r > 255 ? 255 : r | 0, g < 0 ? 0 : g > 255 ? 255 : g | 0, b < 0 ? 0 : b > 255 ? 255 : b | 0);
+      }
+      return idx;
+    } };
+  }
+  function gifHeader(W, H, pal) {
     var o = [71, 73, 70, 56, 57, 97, W & 255, W >> 8, H & 255, H >> 8, 0xF7, 0, 0];
     pal.forEach(function (p) { o.push(p[0], p[1], p[2]); });
     o.push(0x21, 0xFF, 11); 'NETSCAPE2.0'.split('').forEach(function (c) { o.push(c.charCodeAt(0)); }); o.push(3, 1, 0, 0, 0);
-    frames.forEach(function (d) {
-      var idx = new Uint8Array(W * H);
-      for (var i = 0, j = 0; j < idx.length; i += 4, j++) idx[j] = near(d[i], d[i + 1], d[i + 2]);
-      o.push(0x21, 0xF9, 4, 0, delayCs & 255, delayCs >> 8, 0, 0, 0x2C, 0, 0, 0, 0, W & 255, W >> 8, H & 255, H >> 8, 0);
-      var z = lzw(idx, 8); for (var k = 0; k < z.length; k++) o.push(z[k]);
-    });
-    o.push(0x3B); return new Blob([new Uint8Array(o)], { type: 'image/gif' });
+    return o;
+  }
+  function gifFrame(out, idx, W, H, delayCs) {
+    out.push(0x21, 0xF9, 4, 0, delayCs & 255, delayCs >> 8, 0, 0, 0x2C, 0, 0, 0, 0, W & 255, W >> 8, H & 255, H >> 8, 0);
+    var z = lzw(idx, 8); for (var k = 0; k < z.length; k++) out.push(z[k]);
   }
 
   /* ---------- bake one animation step of a live SVG into static markup ---------- */
@@ -77,31 +88,59 @@
       b[i].style.animation = 'none';
     }
     clone.removeAttribute('class'); clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    return clone;
+  }
+  /* keep only the top-level layers wanted (defs always stay) */
+  function only(clone, want, size) {
+    Array.prototype.slice.call(clone.children).forEach(function (c) {
+      if (c.tagName.toLowerCase() === 'defs') return;
+      if (!want(c.getAttribute('data-layer') || '')) c.remove();
+    });
+    if (size) { clone.setAttribute('width', size[0]); clone.setAttribute('height', size[1]); }
     return new XMLSerializer().serializeToString(clone);
   }
   function load(svg) {
     return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { rej(new Error('frame')); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
   }
-  /* live: the on-screen card <svg>. opts: {width, fps, secs, progress(fraction)} → Promise<Blob> */
+  var tick = function () { return new Promise(function (r) { setTimeout(r, 0); }); };
+
+  /* The card is drawn in separate layers: still background, a slow low-resolution pattern layer (only if the pattern moves),
+     the still foreground, and a full-quality animated layer (character + league badges). They are composited per frame. */
   function record(live, opts) {
     opts = opts || {};
-    var W = opts.width || 600, fps = opts.fps || 14, secs = opts.secs || 3.6, n = Math.round(fps * secs);
-    var vb = live.viewBox.baseVal, H = Math.round(W * vb.height / vb.width);
+    var W = opts.width || 840, fps = opts.fps || 14, secs = opts.secs || 3.6, n = Math.round(fps * secs), patEvery = 2;
+    var vb = live.viewBox.baseVal, H = Math.round(W * vb.height / vb.width), pw = Math.round(W / 2), ph = Math.round(H / 2);
     var anims = live.getAnimations ? live.getAnimations({ subtree: true }) : [];
+    var hasPat = anims.some(function (a) { var t = a.effect && a.effect.target; return t && t.closest && t.closest('[data-layer=pat]'); });
     anims.forEach(function (a) { a.pause(); });
-    var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var cx = cv.getContext('2d', { willReadFrequently: true }), frames = [], i = 0;
+    function at(t) { anims.forEach(function (a) { try { a.currentTime = t; } catch (e) {} }); }
     function done() { anims.forEach(function (a) { try { a.play(); } catch (e) {} }); }
-    function next() {
-      if (i >= n) { var blob = encode(frames, W, H, Math.round(100 / fps)); done(); return blob; }
-      var t = i * 1000 / fps;
-      anims.forEach(function (a) { try { a.currentTime = t; } catch (e) {} });
-      return load(bake(live, anims)).then(function (im) {
-        cx.drawImage(im, 0, 0, W, H); frames.push(cx.getImageData(0, 0, W, H).data); i++;
-        if (opts.progress) opts.progress(i / n * .85);
-        return new Promise(function (r) { setTimeout(r, 0); }).then(next);
-      });
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var cx = cv.getContext('2d', { willReadFrequently: true });
+    cx.imageSmoothingQuality = 'high';
+    var L = {}, patF = [], step = 0, total = n + (hasPat ? Math.ceil(n / patEvery) : 0) + 3, count = 0;
+    function prog() { count++; if (opts.progress) opts.progress(Math.min(.95, count / total)); }
+
+    function compose(i) {
+      cx.clearRect(0, 0, W, H); cx.drawImage(L.bg, 0, 0, W, H);
+      if (hasPat) cx.drawImage(patF[Math.floor(i / patEvery)], 0, 0, W, H);
+      cx.drawImage(L.above, 0, 0, W, H);
+      return load(only(bake(live, anims), function (l) { return l === 'fg'; }, [W, H])).then(function (im) { cx.drawImage(im, 0, 0, W, H); prog(); return cx.getImageData(0, 0, W, H).data; });
     }
-    return Promise.resolve().then(next).then(function (b) { if (opts.progress) opts.progress(1); return b; }, function (e) { done(); throw e; });
+    function chain(items, fn) { return items.reduce(function (p, x) { return p.then(function () { return fn(x); }).then(tick); }, Promise.resolve()); }
+
+    at(0);
+    var sizeFull = [W, H];
+    return Promise.all([load(only(bake(live, anims), function (l) { return l === 'bg'; }, sizeFull)), load(only(bake(live, anims), function (l) { return l === ''; }, sizeFull))]).then(function (r) {
+      L.bg = r[0]; L.above = r[1];
+      var idxs = []; for (var k = 0; k < Math.ceil(n / patEvery); k++) idxs.push(k);
+      return hasPat ? chain(idxs, function (k) { at(k * patEvery * 1000 / fps); return load(only(bake(live, anims), function (l) { return l === 'pat'; }, [pw, ph])).then(function (im) { patF[k] = im; prog(); }); }) : null;
+    }).then(function () {
+      var picks = [0, Math.floor(n / 3), Math.floor(2 * n / 3)], samp = [];
+      return chain(picks, function (i) { at(i * 1000 / fps); return compose(i).then(function (d) { samp.push(new Uint8ClampedArray(d)); }); }).then(function () { return makeQuant(samp); });
+    }).then(function (q) {
+      var out = gifHeader(W, H, q.pal), idxs = []; for (var i = 0; i < n; i++) idxs.push(i);
+      return chain(idxs, function (i) { at(i * 1000 / fps); return compose(i).then(function (d) { gifFrame(out, q.index(d, W, H), W, H, Math.round(100 / fps)); }); }).then(function () { out.push(0x3B); return new Blob([new Uint8Array(out)], { type: 'image/gif' }); });
+    }).then(function (b) { done(); if (opts.progress) opts.progress(1); return b; }, function (e) { done(); throw e; });
   }
-  w.HubGif = { record: record, encode: encode };
+  w.HubGif = { record: record };
 })(window);

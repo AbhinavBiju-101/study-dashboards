@@ -181,7 +181,7 @@
     var hiddenOk = function (k) { return (m.owned || []).indexOf(k) >= 0 || (m.titles || []).some(function (t) { return t.k === 'mythic'; }); };
     var pats = I.PATTERNS.filter(function (p) { return p[0] !== 'crystal' || hiddenOk('pat:crystal'); }).map(function (p) {
       var chestOnly = p[2] === 99, lock = chestOnly ? (m.owned || []).indexOf('pat:' + p[0]) < 0 : p[2] > L.tier, nm = chestOnly ? '' : I.tierInfo(m.cls, p[2]).n;
-      return '<button type="button" class="pt' + (pat === p[0] ? ' on' : '') + (lock ? ' lock' : '') + '" data-pat="' + p[0] + '"' + (lock ? ' disabled' : '') + '>' + I.patternSwatch(p[0], m.cls, 130) + '<b>' + p[1] + (p[4] ? ' ✨' : '') + '</b><small class="muted">' + (lock ? '🔒 ' : '✓ ') + (chestOnly ? 'Found in chests' : p[2] ? 'Reach ' + E(nm) + ' (Lv ' + (p[2] * 5 + 1) + ')' : 'Always unlocked') + (pat === p[0] ? ' · selected' : '') + '</small></button>';
+      return '<button type="button" class="pt' + (pat === p[0] ? ' on' : '') + (lock ? ' lock' : '') + '" data-pat="' + p[0] + '"' + (lock ? ' disabled' : '') + '>' + I.patternSwatch(p[0], m.cls, 130) + '<b>' + p[1] + (p[4] ? ' ✨' : '') + (S.PATRAR[p[0]] ? ' <i style="color:' + S.RARITY[S.PATRAR[p[0]]][1] + '" title="' + S.RARITY[S.PATRAR[p[0]]][0] + '">●</i>' : '') + '</b><small class="muted">' + (lock ? '🔒 ' : '✓ ') + (chestOnly ? (S.PATRAR[p[0]] ? S.RARITY[S.PATRAR[p[0]]][0] + ' · ' : '') + 'Found in chests' : p[2] ? 'Reach ' + E(nm) + ' (Lv ' + (p[2] * 5 + 1) + ')' : 'Always unlocked') + (pat === p[0] ? ' · selected' : '') + '</small></button>';
     }).join('');
     var tl = got.length ? got.map(function (k) { var on = sc.indexOf(k) >= 0; return '<button type="button" class="sct' + (on ? ' on' : '') + '" data-sc="' + k + '">' + I.title(k, 30) + '<span>' + E(S.ACH[k][0]) + '</span></button>'; }).join('') : '<p class="muted small">Earn a title first.</p>';
     return '<h3 style="margin:10px 0 6px">Pattern</h3><p class="muted small" style="margin:0 0 8px">New patterns unlock as you reach each tier.</p><div class="pt-grid">' + pats + '</div>' +
@@ -329,7 +329,7 @@
     var gifBusy = false;
     $('gif').onclick = function () {
       if (gifBusy || !window.HubGif) return; gifBusy = true; var btn = $('gif'), old = btn.textContent;
-      HubGif.record(document.querySelector('#pcard svg'), { width: 600, fps: 14, secs: 3.6, progress: function (f) { btn.textContent = 'Making GIF… ' + Math.round(f * 100) + '%'; } })
+      HubGif.record(document.querySelector('#pcard svg'), { width: 720, fps: 12, secs: 3.6, progress: function (f) { btn.textContent = 'Making GIF… ' + Math.round(f * 100) + '%'; } })
         .then(function (b) { return deliver(b, 'study-card-' + m.username + '.gif', 'image/gif', true); })
         .catch(function () { msg('cm', 'Could not make a GIF in this browser. Use Download image instead.', 'err'); })
         .then(function () { gifBusy = false; btn.textContent = old; });
@@ -382,6 +382,8 @@
   }
 
   /* ---------- consumables ---------- */
+  function fmtLeft(ms) { var t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), mi = Math.floor(t % 3600 / 60), x = t % 60; return (h ? h + ':' + (mi < 10 ? '0' : '') : '') + mi + ':' + (x < 10 ? '0' : '') + x; }
+  setInterval(function () { Array.prototype.forEach.call(document.querySelectorAll('.bt'), function (e) { var l = +e.dataset.until - Date.now(); if (l <= 0) { if (!e.dataset.done) { e.dataset.done = 1; S.me(true).then(function (n) { state.me = n; render(); }); } return; } e.textContent = fmtLeft(l); }); }, 1000);
   function boostLeft(m) { return m.boost && m.boost.until > Date.now() ? Math.ceil((m.boost.until - Date.now()) / 60000) : 0; }
   function boostLine(m) {
     var n = boostLeft(m), f = (m.inv && m.inv.freeze) || 0, wk = m.weekend && !(n && m.boost.mult >= 2);
@@ -393,9 +395,10 @@
     var rows = keys.map(function (k) {
       var it = S.ITEMS[k], r = S.RARITY[it[2]], boost = /^xp|^arena/.test(k);
       return '<div class="item-row"><span class="item-ic">' + it[1] + '</span><div class="item-tx"><b>' + E(it[0]) + '</b> <span class="rar-tag" style="background:' + r[1] + '">' + r[0] + '</span><span class="muted small">' + E(it[3]) + '</span></div><span class="item-n">×' + inv[k] + '</span>' +
-        (boost ? '<button class="btn sm primary" data-use="' + k + '">Use</button>' : '<span class="muted small">auto</span>') + '</div>';
+        (boost ? '<button class="btn sm primary" data-use="' + k + '"' + (/^xp/.test(k) && m.weekend ? ' disabled title="Weekends already pay double XP"' : '') + '>Use</button>' : '<span class="muted small">auto</span>') + '</div>' +
+        (/^xp/.test(k) && n && m.boost.mult === +k.charAt(2) ? '<div class="boost-tm small"><span class="chip-b">⏱ <b class="bt" data-until="' + m.boost.until + '">' + fmtLeft(m.boost.until - Date.now()) + '</b> left</span> <span class="muted">Using another adds ' + (/30$/.test(k) ? 30 : /90$/.test(k) ? 90 : /60$/.test(k) ? 60 : 180) + ' min to the timer.</span></div>' : '');
     }).join('');
-    return '<div class="card section"><h2>Items</h2><p class="muted small" style="margin:4px 0 8px">Boosters, streak freezes, charms and arena tickets drop from the <b>daily</b> chest. Duels today: <b>' + (m.duels_used || 0) + ' / ' + (m.duels_cap || 5) + '</b> XP-earning. ' + (n ? 'A ×' + m.boost.mult + ' booster is running; using the same kind adds time.' : 'Boosters multiply every XP you earn while they run.') + '</p>' +
+    return '<div class="card section"><h2>Items</h2><p class="muted small" style="margin:4px 0 8px">Boosters, streak freezes, charms and arena tickets drop from the <b>daily</b> chest. Duels today: <b>' + (m.duels_used || 0) + ' / ' + (m.duels_cap || 5) + '</b> XP-earning. ' + (n ? 'A ×' + m.boost.mult + ' booster is running; using the same kind adds time.' : 'Boosters multiply every XP you earn while they run. They cannot be used on weekends (double XP already applies).') + '</p>' +
       (rows || '<p class="muted small">Nothing yet. Open daily chests to find some.</p>') + '<div class="so-msg" id="itm" role="status"></div></div>';
   }
   /* ---------- XP log ---------- */

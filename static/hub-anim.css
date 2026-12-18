@@ -40,3 +40,16 @@
 @keyframes th-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
 @keyframes th-shine{from{background-position:120% 0,0 0}to{background-position:-40% 0,0 0}}
 @media (prefers-reduced-motion:reduce){[data-thanim] .hc-m.mine,.rw-bub[data-an]{animation:none!important}}
+
+/* animated league badges: Obsidian (gem shine + sparkle) and Mythic (flapping wings, floating crystal) */
+.lg-glow{opacity:.12;animation:lg-glow 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.lg-fl{animation:lg-fl 3.4s ease-in-out infinite}.lg-tw{animation:lg-tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.lg-tw2{animation-delay:-1.1s}
+.lg-wl{animation:lg-wl 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:26px 34px}.lg-wr{animation:lg-wr 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:38px 34px}
+.lg-sh{animation:lg-sh 3.8s ease-in-out infinite}
+@keyframes lg-glow{0%,100%{opacity:.08;transform:scale(.92)}50%{opacity:.34;transform:scale(1.06)}}
+@keyframes lg-fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes lg-tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes lg-wl{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes lg-wr{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+@keyframes lg-sh{0%,55%{transform:translateX(-30px)}100%{transform:translateX(90px)}}
+@media (prefers-reduced-motion:reduce){.lg-glow,.lg-fl,.lg-tw,.lg-wl,.lg-wr,.lg-sh{animation:none}}

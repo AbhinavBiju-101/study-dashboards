@@ -33,14 +33,14 @@
 .dl-bg{position:absolute;inset:0;width:100%;height:100%}
 .dl-f{position:absolute;bottom:2%;width:30%}.dl-f svg{width:100%;height:auto;display:block}
 .dl-fl{left:12%}.dl-fr2{right:12%}
-.dl-stage.shake-host .dl-fl svg,.dl-stage.shake-guest .dl-fr2 svg{animation:dls .4s}
+.dl-stage.shake-host .dl-fl svg,.dl-stage.shake-guest .dl-fr2 svg{animation:dls .6s}
 @keyframes dls{20%{transform:translateX(-8px)}50%{transform:translateX(8px)}80%{transform:translateX(-4px)}}
 .dl-fx{position:absolute;inset:0;pointer-events:none}
 .dl-float{position:absolute;top:22%;font:800 1.7rem system-ui;text-shadow:0 2px 4px #0007;animation:dlf 1.3s forwards;color:#fff}
 .dl-float.host{left:20%}.dl-float.guest{right:20%}.dl-float.dmg{color:#ff5a4a}.dl-float.crit{color:#ffc933;font-size:2.1rem}.dl-float.heal{color:#5ae37b}.dl-float.miss{left:50%;transform:translateX(-50%);color:#fff;font-size:1.1rem}
 @keyframes dlf{to{transform:translateY(-46px);opacity:0}}
 .dl-shot{position:absolute;top:48%;font-size:2.2rem;color:#fff;text-shadow:0 0 8px #000a}
-.dl-shot.host{left:30%;animation:dlr 0.6s linear forwards}.dl-shot.guest{right:30%;animation:dll .6s linear forwards;transform:scaleX(-1)}
+.dl-shot.host{left:30%;animation:dlr .55s linear forwards}.dl-shot.guest{right:30%;animation:dll .55s linear forwards;transform:scaleX(-1)}
 @keyframes dlr{to{left:66%}}@keyframes dll{to{right:66%}}
 .dl-cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 4.5rem system-ui;color:#fff;text-shadow:0 3px 10px #000a;background:rgba(0,0,0,.25)}.dl-cd[hidden]{display:none}
 .dl-res{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;background:rgba(0,0,0,.55);text-align:center;padding:12px}

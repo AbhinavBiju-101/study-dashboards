@@ -272,3 +272,11 @@ Re-run `supabase/social.sql` (adds `page_reads`, `social_page_reads`, new `socia
 
 ## Loose cosmetics
 `tools/cos_set4.py`: 8 standalone cosmetics per class (4 common, 3 rare, 1 epic), no set. Regenerate with `python3 tools/gen_cosmetics.py`; re-run `supabase/social.sql`.
+
+## Polish wave 6
+- Boosters: live timer per active booster in Items (using another adds time), floating "XP ×N active" popup on home, `boost` returned by `social_me`; boosters cannot be used on weekends (`weekend_boost`), weekend double XP stays.
+- bachy105, bacse103, bacse104, bajap101, bamat207 are semester 2 (`sem` in subjects.py).
+- Wardrobe card patterns show their rarity. Chat: emoji picker button; click images / text / markdown / PDF attachments to open a near full-screen preview.
+- Obsidian and Mythic league badges are animated (also in the card GIF).
+- An equipped weapon cosmetic replaces the class weapon (no more two bows). Longer, smoother duel attack/hit/win animations.
+- Card GIF is layered: still background, low-res pattern layer, still foreground, full-quality character/league layer, composited per frame with a shared palette and dithering.

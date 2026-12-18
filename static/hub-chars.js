@@ -229,7 +229,8 @@
     out += K.offhand ? K.offhand(B[0], B[1], pose) : '';
     out += '<g class="ca-fa" style="transform-origin:' + shF[0] + 'px ' + shF[1] + 'px">';
     out += limb(shF[0], shF[1], F[0], F[1], 12, armC, -6);
-    out += K.weapon(F[0], F[1], K.wAng[pose], pose);
+    /* an equipped weapon cosmetic replaces the class weapon (strikers keep their fists, which are their hands) */
+    out += (CL.weapon && cls !== 'striker') ? '' : K.weapon(F[0], F[1], K.wAng[pose], pose);
     out += CL.weapon;
     if (cls !== 'striker') out += '<circle cx="' + F[0] + '" cy="' + F[1] + '" r="6" fill="' + (cls === 'engineer' && K.metalBack ? '#9aa7b2' : skin) + '"/>';
     out += '</g>';
@@ -253,22 +254,22 @@
     '.hchar.ca .ca-spark{animation:ca-spark 2.2s ease-in-out infinite}',
     '.hchar.ca[data-pose=idle]{animation:ca-shift 9.1s ease-in-out var(--cs,0s) infinite;transform-origin:100px 238px}',
     /* attack: wind-up, strike, impact hold, recover */
-    '.hchar.ca[data-pose=attack] .ca-up{animation:ca-lunge .9s cubic-bezier(.3,.1,.2,1) both}',
-    '.hchar.ca[data-pose=attack] .ca-hd{animation:ca-headatk .9s ease-out both}',
-    '.hchar.ca[data-pose=attack] .ca-back{animation:ca-flare .9s ease-out both}',
-    '.hchar.ca[data-pose=attack] .ca-fa{animation:ca-swing .9s cubic-bezier(.25,.1,.2,1) both}',
+    '.hchar.ca[data-pose=attack] .ca-up{animation:ca-lunge 1.5s cubic-bezier(.3,.1,.2,1) both}',
+    '.hchar.ca[data-pose=attack] .ca-hd{animation:ca-headatk 1.5s ease-out both}',
+    '.hchar.ca[data-pose=attack] .ca-back{animation:ca-flare 1.5s ease-out both}',
+    '.hchar.ca[data-pose=attack] .ca-fa{animation:ca-swing 1.5s cubic-bezier(.25,.1,.2,1) both}',
     '.hchar.ca[data-pose=attack][data-cls=archer] .ca-fa,.hchar.ca[data-pose=attack][data-cls=engineer] .ca-fa{animation-name:ca-shoot}',
     '.hchar.ca[data-pose=attack][data-cls=wizard] .ca-fa{animation-name:ca-cast}',
     '.hchar.ca[data-pose=attack][data-cls=striker] .ca-fa{animation-name:ca-punch}',
     /* hit: recoil, stagger, recover; eyes squeeze shut */
-    '.hchar.ca[data-pose=hit] .ca-up{animation:ca-recoil .8s ease-out both}',
-    '.hchar.ca[data-pose=hit] .ca-hd{animation:ca-headhit .8s ease-out both}',
-    '.hchar.ca[data-pose=hit] .ca-fa{animation:ca-armhit .8s ease-out both}',
+    '.hchar.ca[data-pose=hit] .ca-up{animation:ca-recoil 1.3s ease-out both}',
+    '.hchar.ca[data-pose=hit] .ca-hd{animation:ca-headhit 1.3s ease-out both}',
+    '.hchar.ca[data-pose=hit] .ca-fa{animation:ca-armhit 1.3s ease-out both}',
     '.hchar.ca[data-pose=hit] .ca-face{animation:none;transform:scaleY(.2)}',
     /* win: two hops with the weapon pumped overhead */
-    '.hchar.ca[data-pose=win] .ca-up{animation:ca-hop 1.1s ease-in-out infinite}',
-    '.hchar.ca[data-pose=win] .ca-fa{animation:ca-pump 1.1s ease-in-out infinite}',
-    '.hchar.ca[data-pose=win] .ca-hd{animation:ca-cheer 1.1s ease-in-out infinite}',
+    '.hchar.ca[data-pose=win] .ca-up{animation:ca-hop 1.6s ease-in-out infinite}',
+    '.hchar.ca[data-pose=win] .ca-fa{animation:ca-pump 1.6s ease-in-out infinite}',
+    '.hchar.ca[data-pose=win] .ca-hd{animation:ca-cheer 1.6s ease-in-out infinite}',
     /* lose: slump and slow wobble */
     '.hchar.ca[data-pose=lose] .ca-up{animation:ca-slump 3.6s ease-in-out infinite}',
     '.hchar.ca[data-pose=lose] .ca-hd{animation:ca-droop 3.6s ease-in-out infinite}',
@@ -281,18 +282,18 @@
     '@keyframes ca-aura{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}',
     '@keyframes ca-spark{0%,100%{opacity:.25}50%{opacity:1}}',
     '@keyframes ca-shift{0%,100%{transform:translateX(0)}22%{transform:translateX(2.5px)}50%{transform:translateX(0)}74%{transform:translateX(-2.5px)}}',
-    '@keyframes ca-lunge{0%{transform:translateX(0) rotate(0)}30%{transform:translateX(-14px) rotate(-4deg)}52%{transform:translateX(26px) rotate(5deg)}68%{transform:translateX(23px) rotate(4deg)}100%{transform:translateX(0) rotate(0)}}',
-    '@keyframes ca-headatk{0%{transform:rotate(0)}30%{transform:rotate(-6deg)}52%{transform:rotate(7deg) translateX(3px)}100%{transform:rotate(0)}}',
-    '@keyframes ca-flare{0%{transform:rotate(0)}30%{transform:rotate(-4deg)}55%{transform:rotate(7deg)}100%{transform:rotate(0)}}',
-    '@keyframes ca-swing{0%{transform:rotate(0)}30%{transform:rotate(-62deg)}50%{transform:rotate(34deg)}68%{transform:rotate(26deg)}100%{transform:rotate(0)}}',
-    '@keyframes ca-shoot{0%{transform:rotate(0) translateX(0)}35%{transform:rotate(-14deg) translateX(-16px)}52%{transform:rotate(6deg) translateX(14px)}70%{transform:rotate(3deg) translateX(8px)}100%{transform:rotate(0) translateX(0)}}',
-    '@keyframes ca-cast{0%{transform:rotate(0)}30%{transform:rotate(-48deg) translateY(-12px)}52%{transform:rotate(22deg) translateX(10px)}72%{transform:rotate(14deg)}100%{transform:rotate(0)}}',
-    '@keyframes ca-punch{0%{transform:rotate(0) translateX(0)}30%{transform:rotate(-24deg) translateX(-18px)}52%{transform:rotate(8deg) translateX(30px)}70%{transform:translateX(20px)}100%{transform:rotate(0) translateX(0)}}',
-    '@keyframes ca-recoil{0%{transform:translateX(0) rotate(0)}14%{transform:translateX(-20px) rotate(-7deg)}30%{transform:translateX(-12px) rotate(-3deg)}44%{transform:translateX(-17px) rotate(-5deg)}100%{transform:translateX(0) rotate(0)}}',
-    '@keyframes ca-headhit{0%{transform:rotate(0)}14%{transform:rotate(-14deg) translateX(-4px)}44%{transform:rotate(-8deg)}100%{transform:rotate(0)}}',
-    '@keyframes ca-armhit{0%{transform:rotate(0)}16%{transform:rotate(22deg)}50%{transform:rotate(12deg)}100%{transform:rotate(0)}}',
-    '@keyframes ca-hop{0%,100%{transform:translateY(0) scaleY(.98)}28%{transform:translateY(-22px) scaleY(1.03)}48%{transform:translateY(0) scaleY(.97)}70%{transform:translateY(-12px)}85%{transform:translateY(0)}}',
-    '@keyframes ca-pump{0%,100%{transform:rotate(0)}28%{transform:rotate(-24deg)}48%{transform:rotate(-6deg)}70%{transform:rotate(-16deg)}}',
+    '@keyframes ca-lunge{0%{transform:translateX(0) rotate(0)}12%{transform:translateX(-8px) translateY(2px) rotate(-2deg)}28%{transform:translateX(-18px) rotate(-5deg)}40%{transform:translateX(30px) rotate(6deg)}46%{transform:translateX(33px) rotate(7deg)}60%{transform:translateX(24px) rotate(4deg)}75%{transform:translateX(10px) rotate(1.5deg)}88%{transform:translateX(-2px) rotate(0)}100%{transform:translateX(0) rotate(0)}}',
+    '@keyframes ca-headatk{0%{transform:rotate(0)}12%{transform:rotate(3deg)}28%{transform:rotate(-7deg)}42%{transform:rotate(8deg) translateX(3px)}60%{transform:rotate(3deg)}80%{transform:rotate(-1deg)}100%{transform:rotate(0)}}',
+    '@keyframes ca-flare{0%{transform:rotate(0)}28%{transform:rotate(-5deg)}42%{transform:rotate(9deg)}56%{transform:rotate(4deg)}72%{transform:rotate(-2deg)}100%{transform:rotate(0)}}',
+    '@keyframes ca-swing{0%{transform:rotate(0)}12%{transform:rotate(-14deg)}30%{transform:rotate(-70deg)}42%{transform:rotate(40deg)}48%{transform:rotate(44deg)}62%{transform:rotate(28deg)}80%{transform:rotate(8deg)}92%{transform:rotate(-2deg)}100%{transform:rotate(0)}}',
+    '@keyframes ca-shoot{0%{transform:rotate(0) translateX(0)}12%{transform:rotate(-3deg) translateX(-6px)}30%{transform:rotate(-16deg) translateX(-20px)}42%{transform:rotate(7deg) translateX(16px)}58%{transform:rotate(3deg) translateX(9px)}78%{transform:rotate(1deg) translateX(3px)}100%{transform:rotate(0) translateX(0)}}',
+    '@keyframes ca-cast{0%{transform:rotate(0)}12%{transform:rotate(-10deg)}32%{transform:rotate(-54deg) translateY(-14px)}44%{transform:rotate(24deg) translateX(12px)}60%{transform:rotate(16deg)}80%{transform:rotate(6deg)}100%{transform:rotate(0)}}',
+    '@keyframes ca-punch{0%{transform:rotate(0) translateX(0)}10%{transform:rotate(-6deg) translateX(-6px)}30%{transform:rotate(-28deg) translateX(-22px)}42%{transform:rotate(10deg) translateX(34px)}50%{transform:translateX(36px)}66%{transform:translateX(22px)}84%{transform:translateX(6px)}100%{transform:rotate(0) translateX(0)}}',
+    '@keyframes ca-recoil{0%{transform:translateX(0) rotate(0)}10%{transform:translateX(-22px) rotate(-8deg)}22%{transform:translateX(-14px) rotate(-3deg)}34%{transform:translateX(-19px) rotate(-6deg)}48%{transform:translateX(-9px) rotate(-2deg)}64%{transform:translateX(-12px) rotate(-3deg)}82%{transform:translateX(-3px)}100%{transform:translateX(0) rotate(0)}}',
+    '@keyframes ca-headhit{0%{transform:rotate(0)}10%{transform:rotate(-16deg) translateX(-4px)}30%{transform:rotate(-9deg)}50%{transform:rotate(-11deg)}72%{transform:rotate(-4deg)}100%{transform:rotate(0)}}',
+    '@keyframes ca-armhit{0%{transform:rotate(0)}10%{transform:rotate(24deg)}30%{transform:rotate(14deg)}50%{transform:rotate(18deg)}75%{transform:rotate(6deg)}100%{transform:rotate(0)}}',
+    '@keyframes ca-hop{0%,100%{transform:translateY(0) scaleY(.98)}12%{transform:translateY(2px) scaleY(.95)}30%{transform:translateY(-24px) scaleY(1.04)}46%{transform:translateY(0) scaleY(.96)}58%{transform:translateY(3px) scaleY(.96)}72%{transform:translateY(-13px) scaleY(1.02)}86%{transform:translateY(0)}}',
+    '@keyframes ca-pump{0%,100%{transform:rotate(0)}30%{transform:rotate(-28deg)}46%{transform:rotate(-8deg)}72%{transform:rotate(-18deg)}86%{transform:rotate(-4deg)}}',
     '@keyframes ca-cheer{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}70%{transform:rotate(5deg)}}',
     '@keyframes ca-slump{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(3px) rotate(-1.2deg)}}',
     '@keyframes ca-droop{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg) translateY(2px)}}',

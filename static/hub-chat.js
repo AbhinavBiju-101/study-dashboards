@@ -66,7 +66,7 @@
     root = d.createElement('div'); root.id = 'hc'; root.hidden = true;
     root.innerHTML = '<button class="hc-fab" type="button" aria-label="Open chat" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span class="hc-badge" hidden></span></button>' +
       '<section class="hc-panel" hidden aria-label="Chat"><header class="hc-head"><button type="button" class="hc-back" hidden aria-label="Back to friends">‹</button><div class="hc-title">Chat</div><button type="button" class="hc-x" aria-label="Close chat">×</button></header><div class="hc-body"></div>' +
-      '<form class="hc-form" hidden><div class="hc-att" hidden></div><div class="hc-row"><label class="hc-clip" title="Attach an image or file (10 MB)"><input type="file" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></label><textarea rows="1" maxlength="2000" placeholder="Message (Markdown works)" aria-label="Message"></textarea><button class="hc-send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div><div class="hc-err" role="alert"></div></form></section>';
+      '<form class="hc-form" hidden><div class="hc-att" hidden></div><div class="hc-row"><label class="hc-clip" title="Attach an image or file (10 MB)"><input type="file" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></label><button type="button" class="hc-emo" aria-label="Emoji" title="Emoji">😊</button><textarea rows="1" maxlength="2000" placeholder="Message (Markdown works)" aria-label="Message"></textarea><button class="hc-send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div><div class="hc-err" role="alert"></div></form></section>';
     d.body.appendChild(root);
     $ = function (s) { return root.querySelector(s); };
     $('.hc-fab').onclick = function () { toggle(!st.open); };
@@ -77,6 +77,7 @@
     f.onsubmit = function (e) { e.preventDefault(); send(); };
     ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
     ta.addEventListener('input', function () { ta.style.height = 'auto'; ta.style.height = Math.min(110, ta.scrollHeight) + 'px'; });
+    f.querySelector('.hc-emo').onclick = function (e) { e.stopPropagation(); emojiPicker(f, ta, e.currentTarget); };
     fi.onchange = function () { var file = fi.files[0]; fi.value = ''; if (file) attach(file); };
     f.addEventListener('paste', function (e) { var it = (e.clipboardData || {}).files; if (it && it[0]) { e.preventDefault(); attach(it[0]); } });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.open) toggle(false); });
@@ -187,9 +188,12 @@
     box.dataset.hcbg = st.look.b === 'none' ? '' : st.look.b;
     box.innerHTML = items.length ? items.map(function (x) { return x[1]; }).join('') : '<p class="hc-empty">No messages yet. Say hi 👋</p>';
     [].forEach.call(box.querySelectorAll('.hc-img'), function (a) {
-      signed(a.dataset.path).then(function (u) { a.innerHTML = '<img src="' + E(u) + '" alt="' + E(a.dataset.name) + '" loading="lazy">'; a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (near) box.scrollTop = box.scrollHeight; }, function () { a.innerHTML = '<span class="hc-ph">Image unavailable</span>'; });
+      signed(a.dataset.path).then(function (u) { a.innerHTML = '<img src="' + E(u) + '" alt="' + E(a.dataset.name) + '" loading="lazy">'; a.href = u; a.onclick = function (ev) { ev.preventDefault(); preview({ kind: 'img', url: u, name: a.dataset.name, path: a.dataset.path }); }; if (near) box.scrollTop = box.scrollHeight; }, function () { a.innerHTML = '<span class="hc-ph">Image unavailable</span>'; });
     });
-    [].forEach.call(box.querySelectorAll('.hc-file'), function (a) { a.onclick = function (e) { e.preventDefault(); signed(a.dataset.path, a.dataset.name, true).then(function (u) { location.assign(u); }, function () { a.querySelector('small').textContent = 'unavailable'; }); }; });
+    [].forEach.call(box.querySelectorAll('.hc-file'), function (a) { a.onclick = function (e) {
+      e.preventDefault(); var nm = a.dataset.name || '', kind = fileKind(nm);
+      if (kind) { signed(a.dataset.path).then(function (u) { preview({ kind: kind, url: u, name: nm, path: a.dataset.path }); }, function () { a.querySelector('small').textContent = 'unavailable'; }); return; }
+      signed(a.dataset.path, nm, true).then(function (u) { location.assign(u); }, function () { a.querySelector('small').textContent = 'unavailable'; }); }; });
     if (near) box.scrollTop = box.scrollHeight;
   }
   function renderBadge() {
@@ -204,6 +208,49 @@
   function err(t) { var e = $('.hc-err'); e.textContent = t || ''; }
 
   /* ---------- message actions: right-click / long-press menu, reactions, edit, delete ---------- */
+  /* ---------- emoji picker (message box) ---------- */
+  function emojiPicker(form, ta, btn) {
+    var old = form.querySelector('.hc-epick'); if (old) { old.remove(); return; }
+    var p = document.createElement('div'); p.className = 'hc-epick'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Emoji');
+    p.innerHTML = EMOJI.map(function (e) { return '<button type="button" data-e="' + E(e) + '">' + E(e) + '</button>'; }).join('');
+    form.appendChild(p);
+    p.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return; ev.stopPropagation();
+      var s0 = ta.selectionStart == null ? ta.value.length : ta.selectionStart, s1 = ta.selectionEnd == null ? s0 : ta.selectionEnd, e = b.dataset.e;
+      if (ta.value.length + e.length > 2000) return;
+      ta.value = ta.value.slice(0, s0) + e + ta.value.slice(s1); ta.selectionStart = ta.selectionEnd = s0 + e.length; ta.dispatchEvent(new Event('input')); ta.focus();
+    });
+    function away(ev) { if (!p.contains(ev.target) && ev.target !== btn) { p.remove(); document.removeEventListener('click', away, true); } }
+    setTimeout(function () { document.addEventListener('click', away, true); }, 0);
+  }
+
+  /* ---------- file previews: images, text/markdown/code and PDFs open in a near full-screen overlay ---------- */
+  var TXT = /\.(md|markdown|txt|csv|tsv|json|log|py|js|ts|html?|css|xml|ya?ml|ini|c|cpp|h|java|sql|sh|tex)$/i;
+  function fileKind(name) { return /\.pdf$/i.test(name) ? 'pdf' : TXT.test(name) ? 'text' : ''; }
+  function preview(o) {
+    var old = document.getElementById('hc-pv'); if (old) old.remove();
+    var ov = document.createElement('div'); ov.id = 'hc-pv'; ov.className = 'hc-pv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Preview of ' + o.name);
+    ov.innerHTML = '<div class="hc-pvbar"><b class="hc-pvn">' + E(o.name) + '</b><span class="hc-pvs"></span><a class="hc-pvdl" href="#">Download</a><button type="button" class="hc-pvx" aria-label="Close preview">×</button></div><div class="hc-pvbody"></div>';
+    var body = ov.querySelector('.hc-pvbody');
+    function close() { ov.remove(); document.removeEventListener('keydown', key, true); }
+    function key(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }
+    ov.querySelector('.hc-pvx').onclick = close;
+    ov.addEventListener('click', function (e) { if (e.target === ov || e.target === body) close(); });
+    ov.querySelector('.hc-pvdl').onclick = function (e) { e.preventDefault(); signed(o.path, o.name, true).then(function (u) { location.assign(u); }); };
+    document.addEventListener('keydown', key, true); document.body.appendChild(ov); ov.querySelector('.hc-pvx').focus();
+    if (o.kind === 'img') { var im = new Image(); im.alt = o.name; im.className = 'hc-pvimg'; im.src = o.url; body.appendChild(im); }
+    else if (o.kind === 'pdf') { body.innerHTML = '<iframe class="hc-pvfr" title="' + E(o.name) + '"></iframe>'; body.firstChild.src = o.url; }
+    else {
+      body.innerHTML = '<div class="hc-pvdoc"><p class="muted">Loading…</p></div>';
+      fetch(o.url).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        if (b.size > 2e6) throw 1; return b.text();
+      }).then(function (t) {
+        var d2 = body.firstChild, md_ = /\.(md|markdown)$/i.test(o.name);
+        d2.innerHTML = md_ ? '<div class="hc-md">' + md(t) + '</div>' : '<pre class="hc-pvpre">' + E(t) + '</pre>';
+      }).catch(function (e) { body.firstChild.innerHTML = '<p class="muted">' + (e === 1 ? 'This file is too large to preview. Use Download.' : 'Could not load a preview. Use Download.') + '</p>'; });
+    }
+  }
+
   var QUICK = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
   var EMOJI = ('😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 😚 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 😮‍💨 🤥 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 ☹️ 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 ☠️ 💩 🤡 👻 👽 🤖 ' +
     '👍 👎 👌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✋ 🤚 🖐 🖖 👋 🤝 🙏 ✍️ 💪 👏 🙌 👐 🤲 🫶 🫡 🫠 🫢 🫣 ' +

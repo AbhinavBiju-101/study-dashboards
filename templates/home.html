@@ -12,9 +12,9 @@
     </form>
   </section>
 
-  <section class="section"><div id="xp-card" class="card" hidden></div></section>
   <section class="section"><div id="wk-banner" class="card wk-banner" role="status" hidden></div></section>
-  <section class="section"><div id="quest-card" class="card quest-card" hidden></div></section>
+  <section class="section"><div id="xp-card" class="card" hidden></div></section>
+    <section class="section"><div id="quest-card" class="card quest-card" hidden></div></section>
 
   <section class="section" aria-label="Your numbers">
     <dl class="grid cols-4" id="tiles" style="margin:0">
@@ -109,6 +109,26 @@
       el.hidden = false;
     }
     paint(); t = setInterval(function () { var e = el.querySelector('.wk-t'); if (!e) return paint(); var day = new Date().getDay(), on = day === 6 || day === 0; var v = on ? endMs() - Date.now() : startMs() - Date.now(); if (v <= 0 || (on !== el.classList.contains('on'))) paint(); else e.textContent = fmt(v); }, 1000);
+  })();
+
+  /* active XP booster: floating popup with the multiplier and a live countdown (account boosters come from the items section) */
+  (function () {
+    if (!window.HubSocial) return;
+    var pop = document.createElement('div'); pop.id = 'boost-pop'; pop.className = 'boost-pop'; pop.hidden = true; pop.setAttribute('role', 'status'); document.body.appendChild(pop);
+    var until = 0, mult = 1, tm = null;
+    function fmt(ms) { var t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = t % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+    function paint() {
+      var l = until - Date.now(); if (l <= 0) { pop.hidden = true; clearInterval(tm); tm = null; return; }
+      var t = pop.querySelector('.bp-t'); if (t) t.textContent = fmt(l);
+    }
+    HubSocial.me().then(function (m) {
+      if (!m || !m.boost || m.boost.until <= Date.now()) return;
+      try { if (sessionStorage.getItem('boostpop') === String(m.boost.until)) return; } catch (e) {}
+      until = m.boost.until; mult = m.boost.mult;
+      pop.innerHTML = '<span class="bp-ic" aria-hidden="true">⚡</span><div><b>XP ×' + mult + ' is active</b><div class="muted small"><span class="bp-t"></span> left · <a href="/social#items">add time</a></div></div><button type="button" class="bp-x" aria-label="Hide">×</button>';
+      pop.querySelector('.bp-x').onclick = function () { pop.hidden = true; try { sessionStorage.setItem('boostpop', String(until)); } catch (e) {} };
+      pop.hidden = false; paint(); tm = setInterval(paint, 1000);
+    }, function () {});
   })();
 
   $('t-streak').textContent = S.streak;

@@ -465,7 +465,7 @@ begin
       'opened', false, 'step', 50,
       'reward', (select jsonb_build_object('kind', kind, 'key', key, 'rarity', rarity, 'xp', xp) from chest_log where user_id = me and day = local_today(tz) and chest_log.tier like 'daily%' order by at desc limit 1),
       'total', (select count(*) from chest_log where user_id = me)),
-    'inv', pr.inv, 'loadouts', pr.loadouts, 'duels_cap', duel_cap(me, local_today(tz)), 'duels_used', (select count(*) from xp_events x where x.user_id = me and x.kind = 'duel' and x.day = local_today(tz)), 'boost', case when pr.boost_until > now() then jsonb_build_object('mult', pr.boost_mult, 'until', (extract(epoch from pr.boost_until) * 1000)::bigint) end,
+    'inv', pr.inv, 'boost', case when pr.boost_until is not null and pr.boost_until > now() then jsonb_build_object('mult', pr.boost_mult, 'until', (extract(epoch from pr.boost_until) * 1000)::bigint, 'from', (extract(epoch from pr.boost_from) * 1000)::bigint) end, 'loadouts', pr.loadouts, 'duels_cap', duel_cap(me, local_today(tz)), 'duels_used', (select count(*) from xp_events x where x.user_id = me and x.kind = 'duel' and x.day = local_today(tz)), 'boost', case when pr.boost_until > now() then jsonb_build_object('mult', pr.boost_mult, 'until', (extract(epoch from pr.boost_until) * 1000)::bigint) end,
     'silver', jsonb_build_object('goal', (sn + 1) * (450 + 25 * sn), 'n', least(sn + 1, 3), 'done', sn, 'max', 3, 'xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and day = local_today(tz) and kind <> 'chest'),
       'opened', sn >= 3,
       'reward', (select jsonb_build_object('kind', kind, 'key', key, 'rarity', rarity, 'xp', xp) from chest_log where user_id = me and day = local_today(tz) and chest_log.tier like 'silver%' order by at desc limit 1)),
@@ -1221,6 +1221,7 @@ begin
            duel_extra = case when duel_extra_day = local_today(tz_min) then duel_extra else 0 end + 10, duel_extra_day = local_today(tz_min) where user_id = me;
     return jsonb_build_object('arena', 10);
   end if;
+  if is_bonus_day(local_today(pr.tz_min)) then raise exception 'weekend_boost'; end if;      -- weekends already pay double XP, so boosters are not usable then
   select m, t into mult, mins from (values ('xp2_30', 2, 30), ('xp2_90', 2, 90), ('xp3_60', 3, 60), ('xp3_180', 3, 180)) v (k, m, t) where k = p_item;
   if mult is null then raise exception 'bad_item'; end if;
   if coalesce((pr.inv ->> p_item)::int, 0) < 1 then raise exception 'no_item'; end if;
