@@ -8,7 +8,7 @@
   w.HubArena = { scene: function (k) { return scene(k); }, LAND: LAND };
   function landLock(k) {
     var r = LREQ[k], m = S.cachedMe && S.cachedMe(); if (!r || !m) return '';
-    if (r[0] === 'tier') { var t = Math.min(7, Math.floor((S.level(m.xp, m.cls).level - 1) / 5)); return t >= r[1] ? '' : 'Level ' + (r[1] * 5 + 1); }
+    if (r[0] === 'tier') { var t = Math.min(9, Math.floor((S.level(m.xp, m.cls).level - 1) / 5)); return t >= r[1] ? '' : 'Level ' + (r[1] * 5 + 1); }
     var n = (m.stats && m.stats.duels) || 0; return n >= r[1] ? '' : n + ' / ' + r[1] + ' duels';
   }
   var st = null, id = null, lastEv = 0, timer = null, chan = null, busy = false, view = null, viewRes = null, picked = null, notice = '', saveT = null, lastStatus = '', fxBusy = {}, deadQ = 0, deadT = 0, deadS = 0, stageBuilt = false, pose = { host: 'idle', guest: 'idle' }, big = false, curMode = null, mqL = w.matchMedia ? w.matchMedia('(orientation: landscape) and (max-height: 520px)') : { matches: false }, cardCache = {}, shownAt = 0, revealIdx = -1, revealT = null, readied = false, lastOk = Date.now(), rtt = 150, flashUntil = 0, offEl = null;

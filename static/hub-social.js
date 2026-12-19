@@ -19,7 +19,7 @@
     streak_30: ['Unbreakable', 'Reach a 30-day streak', '🛡️'], flawless: ['Flawless', 'Score 100% on a quiz of 10+ new questions', '💎'], q_100: ['Centurion', 'Earn XP from 100 different questions', '💯'],
     q_1000: ['Thousand Club', 'Earn XP from 1,000 questions', '🏛️'], lv_10: ['Veteran', 'Reach level 10', '🎖️'], lv_20: ['Elder', 'Reach level 20', '🏅'], lv_30: ['Ascended', 'Reach level 30', '👑'],
     polymath: ['Polymath', 'Take quizzes in 5 different subjects', '🧭'], social: ['Social Butterfly', 'Have 3 friends', '🦋'], gold: ['Gold Standard', 'Reach Gold in any league', '🥇'],
-    obsidian: ['Obsidian Ascendant', 'Reach Obsidian in any league', '🌑'], mythic: ['Mythic', 'A hidden league above Obsidian. Few ever find the way in.', '🔮', 1], mythic_day: ['Mythic Sprinter', 'Hold a place in the hidden league on the daily ladder', '⚡', 1], mythic_week: ['Mythic Contender', 'Hold a place in the hidden league on the weekly ladder', '🌙', 1], mythic_month: ['Mythic Eternal', 'Hold a place in the hidden league on the monthly ladder', '♾️', 1], mythic_triple: ['Triple Crown', 'Be Mythic on the daily, weekly and monthly ladders at once', '👑', 1], crystal_sovereign: ['Crystal Sovereign', 'Reach the hidden league and level 30', '💎', 1], chosen: ['Chosen Path', 'Pick a class', '🧙'],
+    obsidian: ['Obsidian Ascendant', 'Reach Obsidian in any league', '🌑'], obsidian_day: ['Obsidian Sprinter', 'Reach Obsidian on the daily ladder', '🌘'], obsidian_week: ['Obsidian Contender', 'Reach Obsidian on the weekly ladder', '🌑'], obsidian_month: ['Obsidian Eternal', 'Reach Obsidian on the monthly ladder', '🌒'], mythic: ['Mythic', 'A hidden league above Obsidian. Few ever find the way in.', '🔮', 1], mythic_day: ['Mythic Sprinter', 'Hold a place in the hidden league on the daily ladder', '⚡', 1], mythic_week: ['Mythic Contender', 'Hold a place in the hidden league on the weekly ladder', '🌙', 1], mythic_month: ['Mythic Eternal', 'Hold a place in the hidden league on the monthly ladder', '♾️', 1], mythic_triple: ['Triple Crown', 'Be Mythic on the daily, weekly and monthly ladders at once', '👑', 1], crystal_sovereign: ['Crystal Sovereign', 'Reach the hidden league and level 30', '💎', 1], chosen: ['Chosen Path', 'Pick a class', '🧙'],
     secret_engineer: ['Blueprint', 'A hidden quest: discover the secret class', '⚙️', 1], secret_striker: ['Iron Fist', 'A hidden quest: discover the secret class', '🥊', 1] };
   [['streak_100', 'Hundred Flames', 'Reach a 100-day streak', '🔥'], ['perfectionist', 'Perfectionist', 'Score 100% on 10 quizzes of 10+ new questions', '🎯'], ['q_5000', 'Five Thousand', 'Earn XP from 5,000 questions', '🏰'],
    ['omnivore', 'Omnivore', 'Take quizzes in all 10 subjects', '🌍'], ['inner_circle', 'Inner Circle', 'Have 10 friends', '🫂'], ['night_owl', 'Night Owl', 'Earn XP from a quiz between midnight and 5 am', '🦉'],
@@ -38,8 +38,8 @@
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
   /* consumables: only the daily chest drops them */
   var ITEMS = { freeze: ['Streak freeze', '🧊', 'common', 'Saves your streak if you miss a day. Used automatically.'], freeze2: ['Double freeze', '🧊', 'rare', 'Two streak freezes in one.'],
-    xp2_30: ['XP ×2 · 30 min', '⚡', 'common', 'Doubles the XP you earn for 30 minutes.'], xp2_90: ['XP ×2 · 90 min', '⚡', 'rare', 'Doubles the XP you earn for 90 minutes.'],
-    xp3_60: ['XP ×3 · 1 hour', '🔥', 'epic', 'Triples the XP you earn for an hour.'], xp3_180: ['XP ×3 · 3 hours', '🔥', 'legendary', 'Triples the XP you earn for three hours.'],
+    xp2_30: ['XP ×2 · 30 min', '⚡', 'common', 'Doubles the XP you earn for 30 minutes.'], xp2_90: ['XP ×2 · 45 min', '⚡', 'rare', 'Doubles the XP you earn for 45 minutes.'],
+    xp3_60: ['XP ×3 · 15 min', '🔥', 'epic', 'Triples the XP you earn for 15 minutes.'], xp3_180: ['XP ×3 · 45 min', '🔥', 'legendary', 'Triples the XP you earn for 45 minutes.'],
     lucky: ['Lucky Charm', '🍀', 'rare', 'Your next daily chest is one rarity better. Used automatically.'],
     lfreeze: ['League freeze', '🛡️', 'rare', 'Cancels one demotion. Put it on the daily, weekly or monthly league and it is used automatically.'],
     arena: ['Arena ticket', '🎟️', 'rare', 'Ten more duels can earn XP today (you can always play, but only the first five pay). Lasts until midnight.'] };
@@ -69,7 +69,7 @@
     rocket: 'M12 2c4 2 6 6 6 10l-3 3H9l-3-3c0-4 2-8 6-10z M9 15l-3 4 4-1 M15 15l3 4-4-1 M12 8a1.5 1.5 0 100 3 1.5 1.5 0 000-3z', atom: 'M12 10.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z M12 4c5 0 9 3.6 9 8s-4 8-9 8-9-3.6-9-8 4-8 9-8z M5 5c3-2 9 2 13 9 M19 5c-3-2-9 2-13 9' };
   var PF_NAMES = Object.keys(PF_ICONS);
   function pfpParse(a) {
-    var m = /^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):([0-7])(?::([a-z0-9_.]*))?$/.exec(a || '');
+    var m = /^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):([0-9])(?::([a-z0-9_.]*))?$/.exec(a || '');
     if (m) { var C = window.HubIcons && HubIcons.CLASSES && HubIcons.CLASSES[m[1]]; return { cls: m[1], pose: m[2], view: m[3], tier: +m[4], cos: m[5] ? m[5].split('.') : [], bg: 'linear-gradient(160deg,' + (C ? C.tint : '#e8eef5') + ',' + (C ? C.c + '66' : '#cdd8e4') + ')' }; }
     m = /^pfp:i:([a-z]{2,12}):([0-9])$/.exec(a || '');
     if (m && PF_ICONS[m[1]]) return { icon: m[1], col: +m[2], bg: 'hsl(' + (m[2] * 36 + 200) % 360 + ',55%,46%)' };

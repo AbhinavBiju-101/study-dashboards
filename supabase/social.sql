@@ -105,7 +105,7 @@ alter table public.messages add column if not exists meta jsonb;
 alter table public.profiles add column if not exists owned      text[] not null default '{}';   -- cosmetics found in chests: theme:x, bg:x, pat:x
 alter table public.profiles add column if not exists chat_theme text not null default 'default';
 alter table public.profiles add column if not exists chat_bg    text not null default 'none';
-alter table public.profiles add column if not exists inv        jsonb not null default '{}';   -- consumables: freeze, xp2_30, xp2_90, xp3_60, xp3_180, lucky
+alter table public.profiles add column if not exists inv        jsonb not null default '{}';   -- consumables: freeze, xp2_30, xp2_90 (x2 45 min), xp3_60 (x3 15 min), xp3_180 (x3 45 min), lucky
 alter table public.profiles add column if not exists boost_mult  int not null default 1;
 alter table public.profiles add column if not exists boost_from  timestamptz;
 alter table public.profiles add column if not exists boost_until timestamptz;
@@ -338,7 +338,7 @@ begin
       ('q_100', qn >= 100), ('q_1000', qn >= 1000), ('q_5000', qn >= 5000),
       ('lv_10', level_of(pr.xp) >= 10), ('lv_20', level_of(pr.xp) >= 20), ('lv_30', level_of(pr.xp) >= 30),
       ('polymath', subj >= 5), ('omnivore', subj >= 10), ('social', fr >= 3), ('inner_circle', fr >= 10),
-      ('gold', mt >= 2), ('obsidian', mt >= 5), ('mythic', mt >= 6), ('mythic_day', mt_d >= 6), ('mythic_week', mt_w >= 6), ('mythic_month', mt_m >= 6), ('mythic_triple', mt_min >= 6 and (select count(*) from league_state where user_id = p_user) = 3), ('crystal_sovereign', mt >= 6 and level_of(pr.xp) >= 30),
+      ('gold', mt >= 2), ('obsidian', mt >= 5), ('obsidian_day', mt_d >= 5), ('obsidian_week', mt_w >= 5), ('obsidian_month', mt_m >= 5), ('mythic', mt >= 6), ('mythic_day', mt_d >= 6), ('mythic_week', mt_w >= 6), ('mythic_month', mt_m >= 6), ('mythic_triple', mt_min >= 6 and (select count(*) from league_state where user_id = p_user) = 3), ('crystal_sovereign', mt >= 6 and level_of(pr.xp) >= 30),
       ('night_owl', exists (select 1 from xp_events where user_id = p_user and xp > 0 and extract(hour from (ts at time zone 'UTC') + make_interval(mins => pr.tz_min)) < 5)),
       ('early_bird', exists (select 1 from xp_events where user_id = p_user and xp > 0 and extract(hour from (ts at time zone 'UTC') + make_interval(mins => pr.tz_min)) between 5 and 6)),
       ('marathon', exists (select 1 from xp_events where user_id = p_user group by day having sum(fresh) >= 100)),
@@ -377,7 +377,7 @@ declare
   ans int; cor int; secs numeric; base int := 0; acc int := 0; daily int := 0; total int;
   fresh_a int := 0; fresh_c int := 0; reps int := 0;
   d date; first_today boolean; st int; old_lv int; new_lv int; streak_up boolean := false;
-  r jsonb; i int := 0; q text; okv text; rows_ jsonb; ins int; gap int; used int := 0; frz int; mult int := 1; wk boolean := false;
+  r jsonb; i int := 0; q text; okv text; rows_ jsonb; ins int; gap int; used int := 0; frz int; mult numeric := 1; wk boolean := false;
 begin
   select * into pr from profiles where user_id = p_user;
   if not found then return 0; end if;
@@ -389,7 +389,7 @@ begin
   d    := ((p_ts at time zone 'UTC') + make_interval(mins => pr.tz_min))::date;
   rows_ := case when jsonb_typeof(p_data -> 'rows') = 'array' then p_data -> 'rows' else '[]'::jsonb end;
 
-  if ans > 0 and secs >= ans then
+  if ans > 0 and secs >= 4 * ans then       -- anti-spam: a run must take at least 4 s per question to earn XP
     if jsonb_array_length(rows_) = 0 then
       fresh_a := ans; fresh_c := cor;                       -- old attempts without per-question detail
     else
@@ -421,8 +421,8 @@ begin
   end if;
   if first_today then daily := 25 + 5 * least(st, 7); end if;
   if pr.boost_until is not null and p_ts >= pr.boost_from and p_ts <= pr.boost_until then mult := greatest(pr.boost_mult, 1); end if;
-  if is_bonus_day(d) then wk := true; mult := greatest(mult, 2); end if;      -- weekend: double XP (does not stack with a booster; a x3 booster still wins)
-  total := (base + daily) * mult;
+  if is_bonus_day(d) then wk := true; mult := mult + 0.5; end if;      -- weekend: +50% XP, added on top of any booster (x2 booster -> x2.5, x3 -> x3.5)
+  total := round((base + daily) * mult)::int;
 
   insert into xp_events (user_id, attempt_id, ts, day, xp, fresh, repeats, perfect, meta) values (p_user, p_attempt, p_ts, d, total, fresh_a, reps, fresh_a >= 10 and fresh_c = fresh_a,
     jsonb_build_object('subject', left(coalesce(p_data ->> 'subject', ''), 40), 'answered', ans, 'correct', fresh_c, 'base', base - acc, 'acc', acc, 'daily', daily, 'mult', mult, 'weekend', wk, 'freeze', used));
@@ -504,7 +504,7 @@ begin
           case when p_share in ('off', 'basic', 'full') then p_share else 'basic' end, 200);
   -- welcome bonus: 200 XP, and a 30 minute double-XP boost (not on weekends, which already pay double)
   insert into xp_events (user_id, attempt_id, ts, day, kind, xp, meta) values (me, 'welcome', now(), local_today(least(greatest(coalesce(p_tz, 0), -840), 840)), 'bonus', 200, '{"welcome":true}'::jsonb);
-  if not is_bonus_day(local_today(least(greatest(coalesce(p_tz, 0), -840), 840))) then
+  if true then
     update profiles set boost_mult = 2, boost_from = now(), boost_until = now() + interval '30 minutes' where user_id = me;
   end if;
   return social_me(p_tz);
@@ -710,7 +710,7 @@ begin
   if pattern_min_tier(p_pattern) is null then raise exception 'bad_pattern'; end if;
   if pattern_min_tier(p_pattern) = 99 then
     if not ('pat:' || p_pattern = any (pr.owned)) then raise exception 'pattern_locked'; end if;
-  elsif pattern_min_tier(p_pattern) > least(7, (level_of(pr.xp) - 1) / 5) then raise exception 'pattern_locked'; end if;
+  elsif pattern_min_tier(p_pattern) > least(9, (level_of(pr.xp) - 1) / 5) then raise exception 'pattern_locked'; end if;
   if cardinality(sc) > 5 or (select count(distinct x) from unnest(sc) x) <> cardinality(sc) then raise exception 'bad_showcase'; end if;
   foreach k in array sc loop
     if not exists (select 1 from user_titles where user_id = me and key = k) then raise exception 'title_locked'; end if;
@@ -1298,8 +1298,7 @@ begin
            duel_extra = case when duel_extra_day = local_today(tz_min) then duel_extra else 0 end + 10, duel_extra_day = local_today(tz_min) where user_id = me;
     return jsonb_build_object('arena', 10);
   end if;
-  if is_bonus_day(local_today(pr.tz_min)) then raise exception 'weekend_boost'; end if;      -- weekends already pay double XP, so boosters are not usable then
-  select m, t into mult, mins from (values ('xp2_30', 2, 30), ('xp2_90', 2, 90), ('xp3_60', 3, 60), ('xp3_180', 3, 180)) v (k, m, t) where k = p_item;
+    select m, t into mult, mins from (values ('xp2_30', 2, 30), ('xp2_90', 2, 45), ('xp3_60', 3, 15), ('xp3_180', 3, 45)) v (k, m, t) where k = p_item;
   if mult is null then raise exception 'bad_item'; end if;
   if coalesce((pr.inv ->> p_item)::int, 0) < 1 then raise exception 'no_item'; end if;
   active := pr.boost_until is not null and pr.boost_until > now();
@@ -1345,7 +1344,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
   select coalesce(array_agg(c.id order by c.id), '{}') from cos_catalog() c, profiles pr
    where pr.user_id = p_user and (
      'cos:' || c.id = any (pr.owned)
-     or (c.req like 'tier:%' and least(7, (level_of(pr.xp) - 1) / 5) >= substr(c.req, 6)::int)
+     or (c.req like 'tier:%' and least(9, (level_of(pr.xp) - 1) / 5) >= substr(c.req, 6)::int)
      or (c.req like 'title:%' and exists (select 1 from user_titles t where t.user_id = p_user and t.key = substr(c.req, 7)))) $$;
 
 create or replace function public.social_set_cos(p_ids text[]) returns void
@@ -1528,7 +1527,7 @@ begin
 end $$;
 
 create or replace function public.duel_player(p_user uuid) returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
-  select jsonb_build_object('username', username, 'display_name', display_name, 'avatar', avatar, 'cls', cls, 'level', level_of(xp), 'tier', least(7, (level_of(xp) - 1) / 5), 'title_key', title_key, 'card_pattern', card_pattern, 'cos', to_jsonb(cos))
+  select jsonb_build_object('username', username, 'display_name', display_name, 'avatar', avatar, 'cls', cls, 'level', level_of(xp), 'tier', least(9, (level_of(xp) - 1) / 5), 'title_key', title_key, 'card_pattern', card_pattern, 'cos', to_jsonb(cos))
     from profiles where user_id = p_user $$;
 
 create or replace function public.duel_create(p_settings jsonb, p_questions jsonb) returns jsonb
@@ -2105,7 +2104,7 @@ begin
   select * into rl from read_log where user_id = me and day = d for update;
   elapsed := case when rl.last_at is null then 70 else extract(epoch from now() - rl.last_at) + 8 end;
   credit := greatest(0, least(coalesce(p_secs, 0), 120, elapsed::int));
-  newxp := (rl.secs + credit) / 60;      -- 1 XP per full active minute, no daily limit
+  newxp := (rl.secs + credit) * 3 / 120;      -- 3 XP per 2 active minutes (whole XP only), no daily limit
   delta := newxp - rl.xp;
   update read_log set secs = secs + credit, xp = newxp, last_at = now() where user_id = me and day = d;
   if p_page is not null and p_page ~ '^[a-z0-9]{2,20}:[0-9]{1,3}$' then
@@ -2868,7 +2867,7 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 declare a text; m text[]; cs text;
 begin
   select avatar into a from profiles where user_id = p_user;
-  m := regexp_match(coalesce(a, ''), '^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):([0-7])(:[a-z0-9_.]*)?$');
+  m := regexp_match(coalesce(a, ''), '^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):([0-9])(:[a-z0-9_.]*)?$');
   if m is null then return; end if;
   cs := pfp_cos(p_user, m[1]);
   update profiles set avatar = 'pfp:' || m[1] || ':' || m[2] || ':' || m[3] || ':' || m[4] || case when cs = '' then '' else ':' || cs end where user_id = p_user;
@@ -2880,7 +2879,7 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
   if char_length(a) > 400 then raise exception 'bad_avatar'; end if;
-  if a <> '' and a !~ '^https://[^ ]+$' and a !~ '^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):[0-7](:[a-z0-9_.]*)?$' and a !~ '^pfp:i:[a-z]{2,12}:[0-9]$' then raise exception 'bad_avatar'; end if;
+  if a <> '' and a !~ '^https://[^ ]+$' and a !~ '^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):[0-9](:[a-z0-9_.]*)?$' and a !~ '^pfp:i:[a-z]{2,12}:[0-9]$' then raise exception 'bad_avatar'; end if;
   update profiles set avatar = a where user_id = me;
   perform pfp_sync(me);
   return social_me((select tz_min from profiles where user_id = me));
@@ -2908,7 +2907,7 @@ declare r int[] := arena_req(p_ls); pr profiles%rowtype;
 begin
   if r[1] = 0 then return true; end if;
   select * into pr from profiles where user_id = p_user; if not found then return false; end if;
-  if r[1] = 1 then return least(7, (level_of(pr.xp) - 1) / 5) >= r[2]; end if;
+  if r[1] = 1 then return least(9, (level_of(pr.xp) - 1) / 5) >= r[2]; end if;
   return (select count(*) from duels d where d.status = 'done' and p_user in (d.host, coalesce(d.guest, d.host))) >= r[2];
 end $$;
 

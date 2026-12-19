@@ -104,8 +104,8 @@
     function paint() {
       var day = new Date().getDay(), on = day === 6 || day === 0;
       if (on) { var left = endMs() - Date.now(); if (left <= 0) { el.hidden = true; return; }
-        el.className = 'card wk-banner on'; el.innerHTML = '<span class="wk-ic" aria-hidden="true">⚡</span><div><b>Double XP weekend is on!</b><div class="muted small">Every quiz, duel and chest pays 2× until Monday 00:00 · <span class="wk-t">' + fmt(left) + '</span> left</div></div>'; }
-      else { var to = startMs() - Date.now(); el.className = 'card wk-banner soon'; el.innerHTML = '<span class="wk-ic" aria-hidden="true">🗓️</span><div><b>Double XP weekend</b><div class="muted small">Starts Saturday 00:00 · in <span class="wk-t">' + fmt(to) + '</span></div></div>'; }
+        el.className = 'card wk-banner on'; el.innerHTML = '<span class="wk-ic" aria-hidden="true">⚡</span><div><b>Bonus XP weekend is on!</b><div class="muted small">Every quiz, duel and chest pays 50% more XP until Monday 00:00 · <span class="wk-t">' + fmt(left) + '</span> left</div></div>'; }
+      else { var to = startMs() - Date.now(); el.className = 'card wk-banner soon'; el.innerHTML = '<span class="wk-ic" aria-hidden="true">🗓️</span><div><b>Bonus XP weekend</b><div class="muted small">Starts Saturday 00:00 · in <span class="wk-t">' + fmt(to) + '</span></div></div>'; }
       el.hidden = false;
     }
     paint(); t = setInterval(function () { var e = el.querySelector('.wk-t'); if (!e) return paint(); var day = new Date().getDay(), on = day === 6 || day === 0; var v = on ? endMs() - Date.now() : startMs() - Date.now(); if (v <= 0 || (on !== el.classList.contains('on'))) paint(); else e.textContent = fmt(v); }, 1000);

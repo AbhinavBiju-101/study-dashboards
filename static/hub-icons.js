@@ -5,16 +5,16 @@
   'use strict';
   if (w.HubIcons) return;
   var CLASSES = {
-    none:    { n: 'Novice',  c: '#2f6b4f', d: '#1f4a36', tint: '#f3efe3', blurb: 'Choose a class at level 3.', tiers: ['Novice', 'Novice', 'Novice', 'Novice', 'Novice', 'Novice', 'Novice', 'Novice'] },
-    warrior: { n: 'Warrior', c: '#b23a30', d: '#7d2219', tint: '#fbefec', blurb: 'Steady and relentless. Wins by showing up every day.', tiers: ['Recruit', 'Fighter', 'Knight', 'Champion', 'Warlord', 'Paladin', 'Titan', 'Immortal'] },
-    archer:  { n: 'Archer',  c: '#2c7d52', d: '#1b5236', tint: '#edf6f0', blurb: 'Precise and patient. Aims for accuracy over volume.', tiers: ['Scout', 'Hunter', 'Ranger', 'Sharpshooter', 'Windrunner', 'Warden', 'Deadeye', 'Phantom'] },
-    engineer: { n: 'Engineer', c: '#2a6f97', d: '#184a68', tint: '#ecf4f9', blurb: 'Builds systems. Constructs, energy and technology.', tiers: ['Tinkerer', 'Mechanic', 'Technician', 'Machinist', 'Artificer', 'Architect', 'Mastermind', 'Singularity'] },
-    striker: { n: 'Striker', c: '#c4571a', d: '#8a3a0c', tint: '#fbf0e8', blurb: 'Martial artist. Fists, feet and discipline.', tiers: ['Sparrer', 'Puncher', 'Brawler', 'Kickboxer', 'Black Belt', 'Sensei', 'Grandmaster', 'Fist of Legend'] },
-    wizard:  { n: 'Wizard',  c: '#5b47b8', d: '#3b2c85', tint: '#f1eefb', blurb: 'Curious and clever. Collects knowledge across every subject.', tiers: ['Apprentice', 'Mage', 'Sorcerer', 'Enchanter', 'Archmage', 'Warlock', 'Sage', 'Arcane Lord'] }
+    none:    { n: 'Novice',  c: '#2f6b4f', d: '#1f4a36', tint: '#f3efe3', blurb: 'Choose a class at level 3.', tiers: ['Novice', 'Novice', 'Novice', 'Novice', 'Novice', 'Novice', 'Novice', 'Novice', 'Novice', 'Novice'] },
+    warrior: { n: 'Warrior', c: '#b23a30', d: '#7d2219', tint: '#fbefec', blurb: 'Steady and relentless. Wins by showing up every day.', tiers: ['Recruit', 'Fighter', 'Knight', 'Champion', 'Warlord', 'Paladin', 'Titan', 'Immortal', 'Ascendant', 'Demigod'] },
+    archer:  { n: 'Archer',  c: '#2c7d52', d: '#1b5236', tint: '#edf6f0', blurb: 'Precise and patient. Aims for accuracy over volume.', tiers: ['Scout', 'Hunter', 'Ranger', 'Sharpshooter', 'Windrunner', 'Warden', 'Deadeye', 'Phantom', 'Starpiercer', 'Celestial Hunter'] },
+    engineer: { n: 'Engineer', c: '#2a6f97', d: '#184a68', tint: '#ecf4f9', blurb: 'Builds systems. Constructs, energy and technology.', tiers: ['Tinkerer', 'Mechanic', 'Technician', 'Machinist', 'Artificer', 'Architect', 'Mastermind', 'Singularity', 'Prime Architect', 'Omega Engine'] },
+    striker: { n: 'Striker', c: '#c4571a', d: '#8a3a0c', tint: '#fbf0e8', blurb: 'Martial artist. Fists, feet and discipline.', tiers: ['Sparrer', 'Puncher', 'Brawler', 'Kickboxer', 'Black Belt', 'Sensei', 'Grandmaster', 'Fist of Legend', 'Living Legend', 'Mythic Fist'] },
+    wizard:  { n: 'Wizard',  c: '#5b47b8', d: '#3b2c85', tint: '#f1eefb', blurb: 'Curious and clever. Collects knowledge across every subject.', tiers: ['Apprentice', 'Mage', 'Sorcerer', 'Enchanter', 'Archmage', 'Warlock', 'Sage', 'Arcane Lord', 'Archon', 'Eternal Sage'] }
   };
   var CLASS_LIST = ['warrior', 'archer', 'wizard', 'engineer', 'striker'];
-  var TIER_C = ['#9a9486', '#b0763f', '#8a96a6', '#d0a232', '#2f9fb0', '#4a78d6', '#9a5cc8', '#e8742c'];
-  var TIER_SPAN = 5, TIERS = 8;
+  var TIER_C = ['#9a9486', '#b0763f', '#8a96a6', '#d0a232', '#2f9fb0', '#4a78d6', '#9a5cc8', '#e8742c', '#d94f8a', '#2bc4d6'];
+  var TIER_SPAN = 5, TIERS = 10;
   var LEAGUES = [{ n: 'Bronze', c: '#b0763f', d: '#7a4b22' }, { n: 'Silver', c: '#9aa5b3', d: '#66717f' }, { n: 'Gold', c: '#d4a62f', d: '#98700f' },
                  { n: 'Platinum', c: '#35a3b3', d: '#1d6f7c' }, { n: 'Diamond', c: '#4f7fe0', d: '#2a4fa6' }, { n: 'Obsidian', c: '#4a3a6e', d: '#1d1530' }, { n: 'Mythic', c: '#9b5cf0', d: '#2a1250' }];
 
@@ -88,14 +88,14 @@
     else if (i === 4) o = wingsOf(4, t) + '<path d="M32 3 56 11V32C56 46 46 55 32 61 18 55 8 46 8 32V11Z" fill="' + c + '" ' + sw + '/>';
     else if (i === 5) o = '<path d="' + burst(29, 25, 12) + '" fill="' + c + '" ' + sw + '/><path d="M22 7 25 1 29 5 32 -1 35 5 39 1 42 7Z" fill="' + t + '"/>';
     else if (i === 6) o = wingsOf(6, t) + '<path d="' + burst(29, 25, 12) + '" fill="' + c + '" ' + sw + '/><path d="M22 7 25 1 29 5 32 -1 35 5 39 1 42 7Z" fill="' + t + '"/>';
-    else o = '<circle cx="32" cy="32" r="31" fill="none" stroke="' + t + '" stroke-width="1.4" stroke-dasharray="3 3"/>' + wingsOf(7, t) + '<path d="' + burst(29, 24, 14) + '" fill="' + c + '" stroke="' + t + '" stroke-width="4" stroke-linejoin="round"/><path d="M20 8 24 0 28 5 32 -3 36 5 40 0 44 8Z" fill="' + t + '"/><circle cx="32" cy="58" r="2.6" fill="#fff"/><circle cx="19" cy="52" r="2" fill="#fff" opacity=".8"/><circle cx="45" cy="52" r="2" fill="#fff" opacity=".8"/>';
+    else o = (i >= 8 ? '<circle cx="32" cy="32" r="34" fill="none" stroke="' + t + '" stroke-width="1.2" stroke-dasharray="2 4"/>' + (i >= 9 ? '<circle cx="32" cy="32" r="37" fill="none" stroke="' + t + '" stroke-width="1" stroke-dasharray="6 3"/>' : '') : '') + '<circle cx="32" cy="32" r="31" fill="none" stroke="' + t + '" stroke-width="1.4" stroke-dasharray="3 3"/>' + wingsOf(7, t) + '<path d="' + burst(29, 24, 14) + '" fill="' + c + '" stroke="' + t + '" stroke-width="4" stroke-linejoin="round"/><path d="M20 8 24 0 28 5 32 -3 36 5 40 0 44 8Z" fill="' + t + '"/><circle cx="32" cy="58" r="2.6" fill="#fff"/><circle cx="19" cy="52" r="2" fill="#fff" opacity=".8"/><circle cx="45" cy="52" r="2" fill="#fff" opacity=".8"/>';
     return o + (i > 0 && i < 5 ? '<circle cx="32" cy="32" r="' + (i === 1 ? 19 : 0) + '" fill="none" stroke="#fff" stroke-opacity=".28"/>' : '');
   }
   function svg(size, body, label, vb) { return '<svg class="hi" width="' + size + '" height="' + size + '" viewBox="' + (vb || '0 0 64 64') + '" role="img" aria-label="' + (label || '') + '" xmlns="http://www.w3.org/2000/svg">' + body + '</svg>'; }
 
   /* class + tier badge; tier index 0..7: the frame grows (ring, hexagon, shield, wings, burst, crown, aura) and the emblem changes every tier */
   function tier(cls, i, size) {
-    var k = key(cls), C = CLASSES[k], t = TIER_C[i], g = (GL[k][k === 'none' ? 0 : i] || '').replace(/"K"/g, '"' + C.d + '"').replace(/stroke="K"/g, 'stroke="' + C.d + '"').replace(/fill="K"/g, 'fill="' + C.d + '"');
+    var k = key(cls), C = CLASSES[k], t = TIER_C[i], g = (GL[k][k === 'none' ? 0 : Math.min(i, 7)] || '').replace(/"K"/g, '"' + C.d + '"').replace(/stroke="K"/g, 'stroke="' + C.d + '"').replace(/fill="K"/g, 'fill="' + C.d + '"');
     return svg(size || 48, '<g>' + frame(i, C.c, C.d, t) + '<g transform="translate(32 33) scale(.72) translate(-32 -32)">' + g + '</g></g>', C.tiers[i] + ' tier', '-6 -6 76 76');
   }
   function cls(c, size) { return tier(c, 0, size); }
@@ -152,6 +152,9 @@
     social: ['#d1618a', '<circle cx="24" cy="25" r="7" fill="#fff"/><circle cx="41" cy="27" r="6" fill="#fff"/><path d="M10 50C10 40 17 36 24 36S38 40 38 50ZM36 50C36 43 40 39 44 39 51 39 54 44 54 50Z" fill="#fff"/>'],
     gold: ['#d4a62f', '<path d="M32 8 37.5 24H54L40.5 34 46 50 32 40 18 50 23.5 34 10 24H26.5Z" fill="#fff"/>'],
     obsidian: ['#2b2145', '<path d="M32 8 47 22 44 46 32 56 20 46 17 22Z" fill="#9b7fe0"/><path d="M32 8V56M17 22 44 46M47 22 20 46" stroke="#2b2145" stroke-opacity=".5" stroke-width="1.6"/>'],
+    obsidian_day: ['#2b2145', '<path d="M32 8 47 22 44 46 32 56 20 46 17 22Z" fill="#9b7fe0"/><path d="M32 8V56M17 22 44 46M47 22 20 46" stroke="#2b2145" stroke-opacity=".5" stroke-width="1.6"/>' + '<path d="M46 8 50 16 58 18 50 20 46 28 42 20 34 18 42 16Z" fill="#ffd35a"/>'],
+    obsidian_week: ['#2b2145', '<path d="M32 8 47 22 44 46 32 56 20 46 17 22Z" fill="#9b7fe0"/><path d="M32 8V56M17 22 44 46M47 22 20 46" stroke="#2b2145" stroke-opacity=".5" stroke-width="1.6"/>' + '<circle cx="48" cy="16" r="5" fill="#e9dcff"/>'],
+    obsidian_month: ['#2b2145', '<path d="M32 8 47 22 44 46 32 56 20 46 17 22Z" fill="#9b7fe0"/><path d="M32 8V56M17 22 44 46M47 22 20 46" stroke="#2b2145" stroke-opacity=".5" stroke-width="1.6"/>' + '<path d="M10 56H54" stroke="#2fd0e8" stroke-width="4" stroke-linecap="round"/>'],
     mythic: ['#2a1250', '<path d="M32 8 42 19 40 42 32 55 24 42 22 19Z" fill="#7d5cff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M32 8 42 19 32 25Z" fill="#ff5fb0"/><path d="M22 19 32 25 28 40 24 42Z" fill="#2fd0e8"/><path d="M42 19 32 25 36 40 40 42Z" fill="#b040e8"/><path d="M14 24Q9 30 12 38 17 34 21 33M50 24Q55 30 52 38 47 34 43 33" fill="#e9dcff" opacity=".85"/>'],
     mythic_day: ['#2a1250', '<path d="M36 8 20 34h10l-4 22 18-28H34Z" fill="#ffd35a" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>'],
     mythic_week: ['#2a1250', '<path d="M40 12A20 20 0 1 0 44 44 16 16 0 0 1 40 12Z" fill="#e9dcff"/><circle cx="46" cy="18" r="3" fill="#ff5fb0"/>'],

@@ -4,8 +4,8 @@
 (function (w) {
   'use strict';
   var I = w.HubIcons, SKIN = '#f2c9a0', INK = 'rgba(0,0,0,.28)';
-  var GOLD = ['#9c8a6a', '#b8bec6', '#c9d1d9', '#e3b341', '#f1c65a', '#ffd86b', '#ffe9a0', '#fff3c4'];
-  var BELT = ['#f2f2f2', '#f1d54a', '#e08a2b', '#3d9a4a', '#3b6fb5', '#7a4a2a', '#222', '#d4a017'];
+  var GOLD = ['#9c8a6a', '#b8bec6', '#c9d1d9', '#e3b341', '#f1c65a', '#ffd86b', '#ffe9a0', '#fff3c4', '#fff3c4', '#fff3c4'];
+  var BELT = ['#f2f2f2', '#f1d54a', '#e08a2b', '#3d9a4a', '#3b6fb5', '#7a4a2a', '#222', '#d4a017', '#d4a017', '#d4a017'];
 
   function n(v) { return Math.round(v * 10) / 10; }
   function limb(x1, y1, x2, y2, wd, col, bend) {
@@ -192,14 +192,15 @@
   };
 
   function svg(cls, tier, pose, o) {
-    o = o || {}; cls = KITS[cls] ? cls : 'warrior'; tier = Math.max(0, Math.min(7, tier | 0)); pose = POSE[pose] ? pose : 'idle';
-    var C = I.CLASSES[cls], P = POSE[pose], t = tier, skin = o.skin || SKIN, sx = 100 + P.lean * .6, hx = 100 + P.lean, hy = 76 + (pose === 'lose' ? 26 : 0) + (pose === 'hit' ? -2 : 0);
+    o = o || {}; cls = KITS[cls] ? cls : 'warrior'; tier = Math.max(0, Math.min(9, tier | 0)); pose = POSE[pose] ? pose : 'idle';
+    var C = I.CLASSES[cls], P = POSE[pose], t = Math.min(7, tier), T9 = tier, skin = o.skin || SKIN, sx = 100 + P.lean * .6, hx = 100 + P.lean, hy = 76 + (pose === 'lose' ? 26 : 0) + (pose === 'hit' ? -2 : 0);
     var ctx = { t: t, m: C.c, d: C.d, sx: sx, hx: hx, hy: hy, eyes: P.eyes, bx: P.B[0], by: P.B[1] }, K = KITS[cls](ctx), DT = DET[cls](ctx), id = 'hc' + (o.id || cls + t + pose), out = '';
     var gnd = 238, shY = pose === 'lose' ? 232 : 238;
     var anim = (o.anim === undefined ? (o.size || 200) >= 140 : !!o.anim), seed = Math.abs(((id + '').split('').reduce(function (h, c2) { return h * 31 + c2.charCodeAt(0) | 0; }, 7))) % 100;
     var CL = (o.cos && w.HubCos) ? w.HubCos.layers(cls, o.cos, { hx: hx, hy: hy, sx: sx, gx: 100 + P.lean * .5, fx: P.F[0], fy: P.F[1], wa: K.wAng[pose], atk: pose === 'attack', anim: anim }) : { aura: '', back: '', chest: '', head: '', weapon: '' };
     // aura
     if (t >= 5) out += '<defs><radialGradient id="' + id + 'a"><stop offset="0" stop-color="' + C.c + '" stop-opacity=".5"/><stop offset="1" stop-color="' + C.c + '" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="140" r="' + (t >= 7 ? 112 : 96) + '" fill="url(#' + id + 'a)"/>';
+    if (T9 >= 8) out += '<g class="ca-spark"><circle cx="100" cy="140" r="104" fill="none" stroke="' + C.c + '" stroke-width="2" stroke-dasharray="2 8" opacity=".75"/>' + (T9 >= 9 ? '<circle cx="100" cy="140" r="118" fill="none" stroke="#ffe9a0" stroke-width="1.6" stroke-dasharray="10 6" opacity=".7"/><path d="M100 14 108 40 134 32 118 54 142 70 114 72 112 100 100 78 88 100 86 72 58 70 82 54 66 32 92 40Z" fill="' + C.c + '" opacity=".16"/>' : '') + '</g>';
     out += '<ellipse cx="' + (100 + P.lean * .5) + '" cy="' + shY + '" rx="46" ry="8" fill="#000" opacity=".22"/>';
     out += '<g class="ca-aura">' + CL.aura + '</g>';
     out += '<g class="ca-back" style="transform-origin:100px 130px">' + (K.back || '') + DT.back + CL.back + '</g>';
@@ -237,9 +238,10 @@
     out += K.fx(pose);
     out += '</g>';
     if (pose === 'win') out += '<g fill="#fff"><path d="M30 60l3 6 6 1-5 4 2 7-6-4-6 4 2-7-5-4 6-1z" opacity=".9"/><path d="M168 36l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/><path d="M176 96l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/></g>';
+    if (T9 >= 8) out += '<g class="ca-spark"><g fill="' + C.c + '" stroke="#fff3c4" stroke-width="1.2"><path d="M20 70 25 80 20 90 15 80Z"/><path d="M180 70 185 80 180 90 175 80Z"/>' + (T9 >= 9 ? '<path d="M38 36 42 44 38 52 34 44Z"/><path d="M162 36 166 44 162 52 158 44Z"/><path d="M100 4 105 12 100 20 95 12Z"/>' : '') + '</g></g>';
     if (t >= 7) out += '<g class="ca-spark" fill="' + GOLD[7] + '"><circle cx="34" cy="120" r="2.6"/><circle cx="172" cy="180" r="2.6"/><circle cx="26" cy="190" r="2"/><circle cx="176" cy="130" r="2"/></g>';
     var size = o.size || 200, flip = o.flip ? ' transform="translate(200 0) scale(-1 1)"' : '';
-    return '<svg class="hchar' + (anim ? ' ca' : '') + '" data-pose="' + pose + '" data-cls="' + cls + '" data-t="' + t + '" style="--cs:-' + (seed / 10).toFixed(1) + 's" width="' + Math.round(size * 1.2) + '" height="' + Math.round(size * 1.4) + '" viewBox="-20 -20 240 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + C.n + ' character"><g' + flip + '>' + out + '</g></svg>';
+    return '<svg class="hchar' + (anim ? ' ca' : '') + '" data-pose="' + pose + '" data-cls="' + cls + '" data-t="' + T9 + '" style="--cs:-' + (seed / 10).toFixed(1) + 's" width="' + Math.round(size * 1.2) + '" height="' + Math.round(size * 1.4) + '" viewBox="-20 -20 240 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + C.n + ' character"><g' + flip + '>' + out + '</g></svg>';
   }
 
   /* ---------- animation: CSS keyframes on grouped layers (see .ca-* groups in svg()) ---------- */

@@ -307,3 +307,10 @@ Re-run `supabase/social.sql`.
 - Keep-alive: `/healthz` plus `.github/workflows/keepalive.yml` (every 10 min, 07:00–17:00 IST). Set the repo variable `SITE_URL` to your Render URL.
 - Top bar: Dashboards (Subjects, Mixed quiz, My notes), Analysis (Progress, Review, Insights), Socials, Duel, Account. Home and the Level chip are gone; the logo goes home.
 - Tour updated (15 steps).
+
+## Polish wave 10
+- Boosters: epic x3 = 15 min, legendary x3 = 45 min, rare x2 = 45 min (item keys unchanged). Weekends pay +50% XP, added on top of any booster (x2 -> x2.5, x3 -> x3.5); boosters can be used on weekends. Welcome boost is given on any day.
+- Reading pays 3 XP per 2 active minutes. A quiz must take at least 4 s per question to earn XP.
+- Two new character tiers (9 = Lv 41, 10 = Lv 46) for every class with new names and badges; tier clamps raised from 7 to 9 in SQL and JS. `social_me` now returns `cos_by_cls`.
+- New titles: Obsidian Sprinter / Contender / Eternal (daily / weekly / monthly). Mythic Sprinter / Contender / Eternal already existed.
+- Compact top bar on phones.

@@ -59,7 +59,7 @@
     var d = read(); d.last = pos; d.bySlug[D.slug] = pos; write(d); cloudPut(d);
   }
   /* ---- active reading time: counts only while the tab is visible and focused, you interacted in the last 90 s,
-   *      and the page has been scrolled (or navigated by keyboard) in the last 3 minutes. Signed-in users earn 1 XP per active minute. ---- */
+   *      and the page has been scrolled (or navigated by keyboard) in the last 3 minutes. Signed-in users earn 3 XP per 2 active minutes. ---- */
   var act = { last: 0, moved: 0, secs: 0, sent: 0, busy: false, pill: null, fade: 0, pct: 0 };
   function pageKey() { var m = location.pathname.match(/^\/c\/([a-z0-9]+)\/(\d+)/) || location.pathname.match(/^\/([a-z0-9]+)\/(?:week|module)\/(\d+)/); return m ? m[1] + ':' + m[2] : null; }
   function mark(e) {

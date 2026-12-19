@@ -279,3 +279,14 @@ html[data-cls=striker]{--brand:#c4571a;--bg:#fcf8f4;--soft:#faebe0;--line:#efdcc
 .subnav{border-top:1px solid var(--line);background:var(--soft,#f3efe3)}.subnav .wrap{display:flex;gap:4px;padding-top:6px;padding-bottom:6px;overflow-x:auto}
 .subnav a{padding:6px 14px;border-radius:999px;text-decoration:none;font-size:.88rem;font-weight:600;color:var(--muted);white-space:nowrap}.subnav a:hover{color:var(--ink);background:#fff}.subnav a[aria-current=page]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 .hub-tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:20px}.hub-tile{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;transition:transform .12s,box-shadow .12s}.hub-tile:hover{transform:translateY(-2px)}.hub-tile .em{font-size:2rem}.hub-tile h2{margin:8px 0 4px;font-size:1.25rem}.hub-tile p{margin:0;color:var(--muted)}
+
+/* compact top bar on phones: logo + search on one line, one scrolling row of tabs */
+@media (max-width:760px){
+  .topbar .wrap{gap:6px 10px;min-height:0;padding-top:5px;padding-bottom:5px;padding-left:12px;padding-right:12px;flex-wrap:wrap}
+  .brand{font-size:.92rem;gap:7px}.brand img{width:24px;height:24px}
+  .nav-search{width:auto;flex:1;min-width:0}.nav-search input{width:100%;padding:5px 10px;font-size:.82rem;border-radius:8px}.nav-search kbd{display:none}
+  .nav{order:3;width:100%;flex:none;flex-wrap:nowrap;overflow-x:auto;gap:0;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+  .nav a{padding:5px 9px;font-size:.8rem;white-space:nowrap}
+  .subnav .wrap{padding-top:3px;padding-bottom:3px}.subnav a{padding:4px 10px;font-size:.78rem}
+  .page-head{padding:24px 0 16px}
+}
