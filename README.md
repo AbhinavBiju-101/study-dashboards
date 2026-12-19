@@ -314,3 +314,8 @@ Re-run `supabase/social.sql`.
 - Two new character tiers (9 = Lv 41, 10 = Lv 46) for every class with new names and badges; tier clamps raised from 7 to 9 in SQL and JS. `social_me` now returns `cos_by_cls`.
 - New titles: Obsidian Sprinter / Contender / Eternal (daily / weekly / monthly). Mythic Sprinter / Contender / Eternal already existed.
 - Compact top bar on phones.
+
+## Polish wave 11
+- Phones in portrait lay pages out ~12% wider (viewport script in `base.html`), so every hub page renders smaller.
+- Tiers 9 and 10 (Lv 41 / 46): dedicated badge frames and per-class emblems, dedicated per-class outfits and effects (`EXT` in `hub-chars.js`).
+- 30 new cosmetics (`tools/cos_set5.py`, tier:8 and tier:9), two new arenas (Celestial Citadel at tier 8, Throne of Legends at tier 9), titles Transcendent (Lv 41) and Mythborn (Lv 46).

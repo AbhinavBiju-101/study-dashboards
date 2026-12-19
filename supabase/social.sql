@@ -336,7 +336,7 @@ begin
       ('flawless',  exists (select 1 from xp_events where user_id = p_user and perfect)),
       ('perfectionist', (select count(*) from xp_events where user_id = p_user and perfect) >= 10),
       ('q_100', qn >= 100), ('q_1000', qn >= 1000), ('q_5000', qn >= 5000),
-      ('lv_10', level_of(pr.xp) >= 10), ('lv_20', level_of(pr.xp) >= 20), ('lv_30', level_of(pr.xp) >= 30),
+      ('lv_10', level_of(pr.xp) >= 10), ('lv_20', level_of(pr.xp) >= 20), ('lv_30', level_of(pr.xp) >= 30), ('lv_41', level_of(pr.xp) >= 41), ('lv_46', level_of(pr.xp) >= 46),
       ('polymath', subj >= 5), ('omnivore', subj >= 10), ('social', fr >= 3), ('inner_circle', fr >= 10),
       ('gold', mt >= 2), ('obsidian', mt >= 5), ('obsidian_day', mt_d >= 5), ('obsidian_week', mt_w >= 5), ('obsidian_month', mt_m >= 5), ('mythic', mt >= 6), ('mythic_day', mt_d >= 6), ('mythic_week', mt_w >= 6), ('mythic_month', mt_m >= 6), ('mythic_triple', mt_min >= 6 and (select count(*) from league_state where user_id = p_user) = 3), ('crystal_sovereign', mt >= 6 and level_of(pr.xp) >= 30),
       ('night_owl', exists (select 1 from xp_events where user_id = p_user and xp > 0 and extract(hour from (ts at time zone 'UTC') + make_interval(mins => pr.tz_min)) < 5)),
@@ -950,6 +950,12 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('warrior_coif','warrior','chest','rare','chest'),
     ('warrior_spear','warrior','weapon','rare','chest'),
     ('warrior_fervor','warrior','aura','epic','chest'),
+    ('warrior_sunhelm','warrior','head','epic','tier:8'),
+    ('warrior_ivorycape','warrior','back','epic','tier:8'),
+    ('warrior_goldplate','warrior','chest','epic','tier:8'),
+    ('warrior_halosun','warrior','aura','legendary','tier:9'),
+    ('warrior_suncleaver','warrior','weapon','legendary','tier:9'),
+    ('warrior_laurelcrown','warrior','head','legendary','tier:9'),
     ('archer_feather','archer','head','common','tier:1'),
     ('archer_leafcrown','archer','head','rare','title:early_bird'),
     ('archer_falcon','archer','head','epic','chest'),
@@ -991,6 +997,12 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('archer_crossbow','archer','weapon','rare','chest'),
     ('archer_huntermantle','archer','back','rare','title:q_100'),
     ('archer_windstep','archer','aura','epic','chest'),
+    ('archer_constellation','archer','head','epic','tier:8'),
+    ('archer_nightcloak','archer','back','epic','tier:8'),
+    ('archer_starmantle','archer','chest','epic','tier:8'),
+    ('archer_moonlitgale','archer','aura','legendary','tier:9'),
+    ('archer_lunarbow','archer','weapon','legendary','tier:9'),
+    ('archer_stagantlers','archer','head','legendary','tier:9'),
     ('wizard_crescent','wizard','head','common','tier:1'),
     ('wizard_starhalo','wizard','head','rare','title:night_owl'),
     ('wizard_owl','wizard','head','epic','chest'),
@@ -1032,6 +1044,12 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('wizard_crystalball','wizard','weapon','rare','chest'),
     ('wizard_runemantle','wizard','back','rare','title:q_100'),
     ('wizard_sparkstorm','wizard','aura','epic','chest'),
+    ('wizard_starcrown','wizard','head','epic','tier:8'),
+    ('wizard_orbitbook','wizard','back','epic','tier:8'),
+    ('wizard_runesash','wizard','chest','epic','tier:8'),
+    ('wizard_galaxyveil','wizard','aura','legendary','tier:9'),
+    ('wizard_cosmosstaff','wizard','weapon','legendary','tier:9'),
+    ('wizard_twinhalo','wizard','head','legendary','tier:9'),
     ('engineer_goggles','engineer','head','common','tier:1'),
     ('engineer_propeller','engineer','head','rare','title:marathon'),
     ('engineer_antenna','engineer','head','epic','chest'),
@@ -1073,6 +1091,12 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('engineer_solder','engineer','weapon','rare','chest'),
     ('engineer_circuitvest','engineer','chest','rare','title:q_100'),
     ('engineer_staticfield','engineer','aura','epic','chest'),
+    ('engineer_hudvisor','engineer','head','epic','tier:8'),
+    ('engineer_dronepair','engineer','back','epic','tier:8'),
+    ('engineer_arccore','engineer','chest','epic','tier:8'),
+    ('engineer_gearhalo','engineer','aura','legendary','tier:9'),
+    ('engineer_plasmaspanner','engineer','weapon','legendary','tier:9'),
+    ('engineer_mechcrest','engineer','head','legendary','tier:9'),
     ('striker_headband','striker','head','common','tier:1'),
     ('striker_mohawk','striker','head','rare','title:duel_streak_3'),
     ('striker_flamecrest','striker','head','epic','chest'),
@@ -1113,57 +1137,13 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('striker_topknot','striker','head','rare','tier:5'),
     ('striker_nunchaku','striker','weapon','rare','chest'),
     ('striker_furcollar','striker','back','rare','title:duel_win_10'),
-    ('warrior_catk_inferno','warrior','catk','rare','tier:3'),
-    ('warrior_catk_frost','warrior','catk','rare','tier:4'),
-    ('warrior_catk_storm','warrior','catk','epic','chest'),
-    ('warrior_catk_void','warrior','catk','epic','chest'),
-    ('warrior_catk_sakura','warrior','catk','legendary','chest'),
-    ('warrior_cheal_sunbeam','warrior','cheal','rare','tier:3'),
-    ('warrior_cheal_bloom','warrior','cheal','rare','tier:4'),
-    ('warrior_cheal_aurora','warrior','cheal','epic','chest'),
-    ('warrior_cheal_starfall','warrior','cheal','epic','chest'),
-    ('warrior_cheal_moonlit','warrior','cheal','legendary','chest'),
-    ('archer_catk_inferno','archer','catk','rare','tier:3'),
-    ('archer_catk_frost','archer','catk','rare','tier:4'),
-    ('archer_catk_storm','archer','catk','epic','chest'),
-    ('archer_catk_void','archer','catk','epic','chest'),
-    ('archer_catk_sakura','archer','catk','legendary','chest'),
-    ('archer_cheal_sunbeam','archer','cheal','rare','tier:3'),
-    ('archer_cheal_bloom','archer','cheal','rare','tier:4'),
-    ('archer_cheal_aurora','archer','cheal','epic','chest'),
-    ('archer_cheal_starfall','archer','cheal','epic','chest'),
-    ('archer_cheal_moonlit','archer','cheal','legendary','chest'),
-    ('wizard_catk_inferno','wizard','catk','rare','tier:3'),
-    ('wizard_catk_frost','wizard','catk','rare','tier:4'),
-    ('wizard_catk_storm','wizard','catk','epic','chest'),
-    ('wizard_catk_void','wizard','catk','epic','chest'),
-    ('wizard_catk_sakura','wizard','catk','legendary','chest'),
-    ('wizard_cheal_sunbeam','wizard','cheal','rare','tier:3'),
-    ('wizard_cheal_bloom','wizard','cheal','rare','tier:4'),
-    ('wizard_cheal_aurora','wizard','cheal','epic','chest'),
-    ('wizard_cheal_starfall','wizard','cheal','epic','chest'),
-    ('wizard_cheal_moonlit','wizard','cheal','legendary','chest'),
-    ('engineer_catk_inferno','engineer','catk','rare','tier:3'),
-    ('engineer_catk_frost','engineer','catk','rare','tier:4'),
-    ('engineer_catk_storm','engineer','catk','epic','chest'),
-    ('engineer_catk_void','engineer','catk','epic','chest'),
-    ('engineer_catk_sakura','engineer','catk','legendary','chest'),
-    ('engineer_cheal_sunbeam','engineer','cheal','rare','tier:3'),
-    ('engineer_cheal_bloom','engineer','cheal','rare','tier:4'),
-    ('engineer_cheal_aurora','engineer','cheal','epic','chest'),
-    ('engineer_cheal_starfall','engineer','cheal','epic','chest'),
-    ('engineer_cheal_moonlit','engineer','cheal','legendary','chest'),
-    ('striker_catk_inferno','striker','catk','rare','tier:3'),
-    ('striker_catk_frost','striker','catk','rare','tier:4'),
-    ('striker_catk_storm','striker','catk','epic','chest'),
-    ('striker_catk_void','striker','catk','epic','chest'),
-    ('striker_catk_sakura','striker','catk','legendary','chest'),
-    ('striker_cheal_sunbeam','striker','cheal','rare','tier:3'),
-    ('striker_cheal_bloom','striker','cheal','rare','tier:4'),
-    ('striker_cheal_aurora','striker','cheal','epic','chest'),
-    ('striker_cheal_starfall','striker','cheal','epic','chest'),
-    ('striker_cheal_moonlit','striker','cheal','legendary','chest'),
-    ('striker_impact','striker','aura','epic','chest')) v (id, cls, slot, rarity, req) $$;
+    ('striker_impact','striker','aura','epic','chest'),
+    ('striker_flamebrow','striker','head','epic','tier:8'),
+    ('striker_chiplumes','striker','back','epic','tier:8'),
+    ('striker_champbelt','striker','chest','epic','tier:8'),
+    ('striker_fireaura','striker','aura','legendary','tier:9'),
+    ('striker_dragonfist','striker','weapon','legendary','tier:9'),
+    ('striker_dragonmask','striker','head','legendary','tier:9')) v (id, cls, slot, rarity, req) $$;
 -- COSMETICS-END
 
 -- consumables (only the daily chest gives them)
@@ -1521,7 +1501,7 @@ revoke all on public.duels, public.duel_questions, public.duel_events from anon,
 create or replace function public.duel_clean(p_set jsonb) returns jsonb language plpgsql immutable as $$
 declare ls text := coalesce(p_set ->> 'landscape', 'meadow'); qt int := coalesce((p_set ->> 'q_time')::int, 20); tt int := coalesce((p_set ->> 'total_time')::int, 300); hp int := coalesce((p_set ->> 'hp')::int, 100);
 begin
-  if ls not in ('meadow', 'desert', 'night', 'snow', 'volcano', 'ruins', 'sky', 'dojo', 'colosseum', 'neon', 'cosmos') then raise exception 'bad_settings'; end if;
+  if ls not in ('meadow', 'desert', 'night', 'snow', 'volcano', 'ruins', 'sky', 'dojo', 'colosseum', 'neon', 'cosmos', 'citadel', 'throne') then raise exception 'bad_settings'; end if;
   if qt not between 8 and 90 or tt not between 60 and 3600 or hp not in (60, 100, 150) then raise exception 'bad_settings'; end if;
   return jsonb_build_object('landscape', ls, 'q_time', qt, 'total_time', tt, 'hp', hp);
 end $$;
@@ -2900,7 +2880,7 @@ end $$;
 create or replace function public.arena_req(p_ls text) returns int[]       -- {kind, n}: kind 0 = open, 1 = tier n, 2 = n duels played
 language sql immutable as $$
   select case p_ls when 'ruins' then array[1, 1] when 'sky' then array[1, 3] when 'dojo' then array[2, 5] when 'colosseum' then array[2, 25]
-                   when 'neon' then array[2, 50] when 'cosmos' then array[2, 100] else array[0, 0] end $$;
+                   when 'neon' then array[2, 50] when 'cosmos' then array[2, 100] when 'citadel' then array[1, 8] when 'throne' then array[1, 9] else array[0, 0] end $$;
 create or replace function public.arena_ok(p_user uuid, p_ls text) returns boolean
 language plpgsql stable security definer set search_path = public, pg_temp as $$
 declare r int[] := arena_req(p_ls); pr profiles%rowtype;

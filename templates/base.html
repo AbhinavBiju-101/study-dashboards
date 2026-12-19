@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
+<script>/* phones in portrait: lay pages out ~12% wider so everything renders a bit smaller */
+(function(){var m=document.getElementById('vp');function f(){try{var w=Math.min(screen.width,screen.height),port=innerHeight>=innerWidth||screen.width<screen.height&&innerWidth<=screen.width;m.content=(w<=600&&port)?'width='+Math.round(w/0.88)+',initial-scale=1':'width=device-width,initial-scale=1'}catch(e){}}f();addEventListener('orientationchange',function(){setTimeout(f,250)})})();</script>
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#faf8f3">
 <title>{% block title %}Study Dashboards{% endblock %}</title>

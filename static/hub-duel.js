@@ -2,9 +2,9 @@
 (function (w) {
   var S = w.HubSocial, I = w.HubIcons, C = w.HubChars, root = document.getElementById('arena'), code = root.dataset.code;
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var LAND = [['meadow', 'Meadow'], ['desert', 'Desert'], ['night', 'Night forest'], ['snow', 'Snowfield'], ['volcano', 'Volcano'], ['ruins', 'Sunset Ruins'], ['sky', 'Cloud Citadel'], ['dojo', 'Dojo'], ['colosseum', 'Colosseum'], ['neon', 'Neon Circuit'], ['cosmos', 'Cosmos']];
+  var LAND = [['meadow', 'Meadow'], ['desert', 'Desert'], ['night', 'Night forest'], ['snow', 'Snowfield'], ['volcano', 'Volcano'], ['ruins', 'Sunset Ruins'], ['sky', 'Cloud Citadel'], ['dojo', 'Dojo'], ['colosseum', 'Colosseum'], ['neon', 'Neon Circuit'], ['cosmos', 'Cosmos'], ['citadel', 'Celestial Citadel'], ['throne', 'Throne of Legends']];
   /* unlock rules (mirror arena_req() in social.sql): ['tier', n] = league tier n (level 5n+1), ['duels', n] = n duels played */
-  var LREQ = { ruins: ['tier', 1], sky: ['tier', 3], dojo: ['duels', 5], colosseum: ['duels', 25], neon: ['duels', 50], cosmos: ['duels', 100] };
+  var LREQ = { ruins: ['tier', 1], sky: ['tier', 3], dojo: ['duels', 5], colosseum: ['duels', 25], neon: ['duels', 50], cosmos: ['duels', 100], citadel: ['tier', 8], throne: ['tier', 9] };
   w.HubArena = { scene: function (k) { return scene(k); }, LAND: LAND };
   function landLock(k) {
     var r = LREQ[k], m = S.cachedMe && S.cachedMe(); if (!r || !m) return '';
@@ -16,8 +16,8 @@
   /* ---------- landscapes ---------- */
   function scene(k) {
     var g = 'x' + k, o = '', i, j;
-    var SKY = { meadow: ['#6ec3f0', '#e9f7ff'], desert: ['#f2a65a', '#fde9c4'], night: ['#0a1233', '#35477a'], snow: ['#9cc3e0', '#f4f9fd'], volcano: ['#1f0c10', '#c24a2a'], ruins: ['#f0a868', '#fde6c4'], sky: ['#3f86e0', '#dff1ff'], dojo: ['#3a2a22', '#8a6446'], colosseum: ['#6fb0e8', '#f8ead0'], neon: ['#10052a', '#4a1470'], cosmos: ['#01020c', '#1c1258'] }[k];
-    var GR = { meadow: ['#6bb85a', '#47903d'], desert: ['#e0b46a', '#c28f3f'], night: ['#2c5a46', '#1b3a2c'], snow: ['#f1f6fa', '#c3d3e2'], volcano: ['#4a3a38', '#241b1a'], ruins: ['#8aa06a', '#5c7646'], sky: ['#f2f8ff', '#bcd3ee'], dojo: ['#caa066', '#9a6c36'], colosseum: ['#ecd093', '#c8a25a'], neon: ['#1c0a3c', '#0a0422'], cosmos: ['#2c2258', '#120d32'] }[k];
+    var SKY = { meadow: ['#6ec3f0', '#e9f7ff'], desert: ['#f2a65a', '#fde9c4'], night: ['#0a1233', '#35477a'], snow: ['#9cc3e0', '#f4f9fd'], volcano: ['#1f0c10', '#c24a2a'], ruins: ['#f0a868', '#fde6c4'], sky: ['#3f86e0', '#dff1ff'], dojo: ['#3a2a22', '#8a6446'], colosseum: ['#6fb0e8', '#f8ead0'], neon: ['#10052a', '#4a1470'], cosmos: ['#01020c', '#1c1258'], citadel: ['#1a1450', '#f6c5e8'], throne: ['#2a0a02', '#ffcf6a'] }[k];
+    var GR = { meadow: ['#6bb85a', '#47903d'], desert: ['#e0b46a', '#c28f3f'], night: ['#2c5a46', '#1b3a2c'], snow: ['#f1f6fa', '#c3d3e2'], volcano: ['#4a3a38', '#241b1a'], ruins: ['#8aa06a', '#5c7646'], sky: ['#f2f8ff', '#bcd3ee'], dojo: ['#caa066', '#9a6c36'], colosseum: ['#ecd093', '#c8a25a'], neon: ['#1c0a3c', '#0a0422'], cosmos: ['#2c2258', '#120d32'], citadel: ['#f4eefc', '#b9a8e6'], throne: ['#5a3a12', '#2a1806'] }[k];
     function cloud(x, y, s, c, op, cls) { return '<g class="' + (cls || 'dl-cl') + '" opacity="' + op + '" fill="' + c + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="0" cy="0" rx="62" ry="18"/><ellipse cx="34" cy="-12" rx="36" ry="18"/><ellipse cx="-30" cy="-9" rx="30" ry="14"/></g>'; }
     function pine(x, y, s, c1, c2) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-4" y="-6" width="8" height="22" fill="#5a3a22"/><path d="M0-96-26-46H-12L-34-8H34L12-46H26Z" fill="' + c1 + '"/><path d="M0-96 26-46H12L34-8H8Z" fill="' + c2 + '" opacity=".55"/></g>'; }
     function oak(x, y, s, c1, c2) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-6 20-4-30H4L6 20Z" fill="#6b4423"/><circle cx="0" cy="-52" r="34" fill="' + c1 + '"/><circle cx="-26" cy="-34" r="22" fill="' + c1 + '"/><circle cx="26" cy="-34" r="22" fill="' + c1 + '"/><circle cx="12" cy="-62" r="18" fill="' + c2 + '" opacity=".6"/></g>'; }
@@ -118,6 +118,22 @@
       o += '<path d="M0 300Q300 286 520 302T1000 292V400H0Z" fill="#e8d09a"/>';
       o += '<g fill="none" stroke="#c4a566" stroke-width="2.4" opacity=".7"><ellipse cx="500" cy="350" rx="300" ry="26"/><ellipse cx="500" cy="350" rx="140" ry="12"/></g>';
       o += '<g fill="#a98f5e"><path d="M130 336l12 -14 12 14zM840 342l10 -12 10 12z"/></g>';
+    }
+    if (k === 'citadel') {
+      o += '<g fill="#fff">'; for (i = 0; i < 60; i++) o += '<circle class="' + (i % 5 === 0 ? 'dl-tw' : '') + '" cx="' + ((i * 149) % 1000) + '" cy="' + ((i * 41) % 200 + 4) + '" r="' + (i % 4 ? .9 : 1.7) + '" opacity=".85"/>'; o += '</g>';
+      o += '<circle cx="500" cy="190" r="170" fill="#ffd1f0" opacity=".22"/><circle cx="500" cy="190" r="110" fill="#fff" opacity=".3"/>';
+      o += cloud(160, 260, 1.5, '#fff', .55) + cloud(840, 240, 1.7, '#fff', .5);
+      o += '<g fill="#efe6ff" stroke="#b9a8e6" stroke-width="2"><path d="M420 300V150L440 120 460 150V300ZM540 300V150L560 120 580 150V300Z"/><path d="M455 300V90L500 40 545 90V300Z" fill="#fff"/><path d="M300 300V190L316 168 332 190V300ZM668 300V190L684 168 700 190V300Z"/></g>';
+      o += '<g fill="#ffd35a"><circle cx="500" cy="40" r="6"/><circle cx="440" cy="120" r="4"/><circle cx="560" cy="120" r="4"/></g><path d="M500 300V110M470 300V160M530 300V160" stroke="#b9a8e6" stroke-width="2" opacity=".6"/>';
+      o += '<g fill="none" stroke="#fff" stroke-width="3" opacity=".6"><ellipse cx="500" cy="330" rx="340" ry="26"/><ellipse cx="500" cy="330" rx="190" ry="14"/></g>';
+    }
+    if (k === 'throne') {
+      o += '<circle cx="500" cy="210" r="210" fill="#ffd35a" opacity=".16"/><circle cx="500" cy="210" r="130" fill="#fff3b0" opacity=".26"/>';
+      o += '<g stroke="#ffe08a" stroke-width="3" opacity=".35">'; for (i = 0; i < 18; i++) o += '<path d="M500 210L' + (500 + Math.cos(i * .349) * 700).toFixed(0) + ' ' + (210 + Math.sin(i * .349) * 700).toFixed(0) + '"/>'; o += '</g>';
+      o += '<g fill="#5a3a12" stroke="#ffcf6a" stroke-width="3"><path d="M0 300V120H70V300ZM930 300V120H1000V300Z"/><path d="M150 300V160H210V300ZM790 300V160H850V300Z"/></g>';
+      o += '<g fill="#3a2410" stroke="#ffcf6a" stroke-width="3"><path d="M410 300V190H590V300Z"/><path d="M440 190V120Q500 70 560 120V190Z"/><path d="M468 120 500 60 532 120Z" fill="#ffcf6a"/></g><circle cx="500" cy="176" r="9" fill="#ff5a4a"/>';
+      o += '<g fill="#ffcf6a" opacity=".9">'; for (i = 0; i < 24; i++) o += '<circle class="dl-tw" cx="' + ((i * 113) % 1000) + '" cy="' + ((i * 59) % 280 + 6) + '" r="1.6"/>'; o += '</g>';
+      o += '<path d="M380 300H620L660 330H340Z" fill="#7a4a18" stroke="#ffcf6a" stroke-width="2"/>';
     }
     if (k === 'neon') {
       o += '<g fill="#fff">'; for (i = 0; i < 40; i++) o += '<circle class="' + (i % 4 === 0 ? 'dl-tw' : '') + '" cx="' + ((i * 151) % 1000) + '" cy="' + ((i * 47) % 150 + 6) + '" r="1.2" opacity=".8"/>'; o += '</g>';
