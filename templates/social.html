@@ -574,6 +574,11 @@
   var pf = { tab: 'chars', cls: null, col: 0, tier: null, open: false };
   var POSES = [['idle', 'Standing'], ['attack', 'Attack'], ['win', 'Victory'], ['hit', 'Hit'], ['lose', 'Fallen']], VIEWS = [['head', 'Close-up'], ['bust', 'Portrait'], ['full', 'Full body']];
   function gUrl() { try { var u = HubAuth.state().user, md = (u && u.user_metadata) || {}; return md.avatar_url || md.picture || ''; } catch (e) { return ''; } }
+  var PSLOTS = { head: 1, back: 1, chest: 1, aura: 1, weapon: 1 };
+  function pfCos(m, cls) {   // what you have equipped for this class (same rule as the server's pfp_cos)
+    var ids = I.key(m.cls) === cls ? (m.cos || []) : ((m.cos_by_cls || {})[cls] || []), have = m.cos_have || [];
+    return ids.filter(function (x) { var c = window.HubCos && HubCos.BY[x]; return c && c.cls === cls && PSLOTS[c.slot] && have.indexOf(x) >= 0; }).sort().join('.');
+  }
   function pfpBlock(m) {
     var h = '<div class="pf-top">' + S.avatar(m, 64) + '<div><b style="font-size:.92rem">Profile picture</b><div class="muted small">Use your Google photo, one of your class characters or an icon.</div><button type="button" class="btn sm" id="pf-t" style="margin-top:6px">' + (pf.open ? 'Close' : 'Change picture') + '</button></div></div>';
     if (!pf.open) return h;
@@ -582,7 +587,7 @@
     if (pf.tab === 'chars') {
       h += '<div class="pf-cls">' + cl.map(function (c) { return '<button type="button" class="pf-chip" data-pc="' + c + '" aria-pressed="' + (pf.cls === c) + '">' + E(I.CLASSES[c].n) + '</button>'; }).join('') + '</div>' +
         '<label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0">Outfit tier <select id="pf-tier">' + Array.apply(null, Array(maxT + 1)).map(function (_, i) { return '<option value="' + i + '"' + (+pf.tier === i ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('') + '</select></label>' +
-        '<div class="pf-grid">' + VIEWS.map(function (v) { return POSES.map(function (po) { var val = 'pfp:' + pf.cls + ':' + po[0] + ':' + v[0] + ':' + pf.tier; return '<button type="button" class="pf-o' + (m.avatar === val ? ' on' : '') + '" data-pv="' + val + '" title="' + v[1] + ' · ' + po[1] + '" aria-label="' + v[1] + ', ' + po[1] + '">' + S.avatar({ avatar: val, username: 'x' }, 56) + '</button>'; }).join(''); }).join('') + '</div><p class="muted small">Rows: close-up, portrait, full body. Columns: standing, attack, victory, hit, fallen.</p>';
+        '<div class="pf-grid">' + VIEWS.map(function (v) { return POSES.map(function (po) { var cs = pfCos(m, pf.cls), val = 'pfp:' + pf.cls + ':' + po[0] + ':' + v[0] + ':' + pf.tier + (cs ? ':' + cs : ''); return '<button type="button" class="pf-o' + (m.avatar === val ? ' on' : '') + '" data-pv="' + val + '" title="' + v[1] + ' · ' + po[1] + '" aria-label="' + v[1] + ', ' + po[1] + '">' + S.avatar({ avatar: val, username: 'x' }, 56) + '</button>'; }).join(''); }).join('') + '</div><p class="muted small">Rows: close-up, portrait, full body. Columns: standing, attack, victory, hit, fallen.</p>';
     } else if (pf.tab === 'icons') {
       h += '<div class="pf-cls">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (c) { return '<button type="button" class="pf-sw" data-pk="' + c + '" aria-pressed="' + (pf.col === c) + '" aria-label="Colour ' + (c + 1) + '" style="background:hsl(' + (c * 36 + 200) % 360 + ',55%,46%)"></button>'; }).join('') + '</div>' +
         '<div class="pf-grid pf-ic">' + S.PF_NAMES.map(function (n) { var val = 'pfp:i:' + n + ':' + pf.col; return '<button type="button" class="pf-o' + (m.avatar === val ? ' on' : '') + '" data-pv="' + val + '" aria-label="' + n + ' icon">' + S.avatar({ avatar: val, username: 'x' }, 56) + '</button>'; }).join('') + '</div>';

@@ -471,7 +471,7 @@ begin
   perform grant_titles(me);
   dn := (select count(*) from chest_log where user_id = me and day = local_today(tz) and chest_log.tier like 'daily%');
   sn := (select count(*) from chest_log where user_id = me and day = local_today(tz) and chest_log.tier like 'silver%');
-  return jsonb_build_object('username', pr.username, 'cls', pr.cls, 'title_key', pr.title_key, 'pattern', pr.card_pattern, 'cos', to_jsonb(pr.cos), 'cos_have', to_jsonb(cos_have(me)), 'showcase', to_jsonb(pr.showcase), 'card_stats', to_jsonb(pr.card_stats), 'unlocked', (select to_jsonb(hidden_unlocked) from profiles where user_id = me),
+  return jsonb_build_object('username', pr.username, 'cls', pr.cls, 'title_key', pr.title_key, 'pattern', pr.card_pattern, 'cos', to_jsonb(pr.cos), 'cos_by_cls', pr.cos_by_cls, 'cos_have', to_jsonb(cos_have(me)), 'showcase', to_jsonb(pr.showcase), 'card_stats', to_jsonb(pr.card_stats), 'unlocked', (select to_jsonb(hidden_unlocked) from profiles where user_id = me),
     'titles', (select coalesce(jsonb_agg(jsonb_build_object('k', key, 'at', at) order by at), '[]'::jsonb) from user_titles where user_id = me), 'show_online', pr.show_online, 'display_name', pr.display_name, 'avatar', pr.avatar, 'discoverable', pr.discoverable,
     'share_activity', pr.share_activity, 'xp', pr.xp, 'level', level_of(pr.xp), 'streak', pr.streak, 'best_streak', pr.best_streak, 'last_day', pr.last_day,
     'today_xp', (select coalesce(sum(xp), 0) from xp_events where user_id = me and ts >= period_start('day', tz)),
