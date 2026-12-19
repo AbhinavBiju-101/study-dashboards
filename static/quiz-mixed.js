@@ -1,7 +1,7 @@
 /* Mixed cross-subject quiz: setup -> run -> results, all in the page.  Results go to HubStore. */
 (function () {
   'use strict';
-  var weakRun = false, H = Hub, esc = H.esc, app = document.getElementById('app'), DUEL = window.HUB_DUEL || null;   /* duel mode: same picker, but it hands the chosen questions to the duel page */
+  var weakRun = false, H = Hub, esc = H.esc, R = function (t) { return window.HubRich ? HubRich.html(t) : esc(t); }, app = document.getElementById('app'), DUEL = window.HUB_DUEL || null;   /* duel mode: same picker, but it hands the chosen questions to the duel page */
   var LV = ['Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate', 'Create'], LETTERS = 'ABCDEFGH';
 
   var RD = null, BANK, SECS = {}, CELL = {}, SUBJ_TOTAL = {}, LEVELS = [];
@@ -235,8 +235,8 @@
       '<div class="wrap" style="padding:0"><div class="page-head" style="padding:28px 0 14px"><div class="run-top"><a class="btn sm" href="/quiz" id="quit">← Quit</a><span class="grow"></span>' +
         '<span class="muted small">' + answered + ' / ' + R.Q.length + ' answered</span>' + (R.back ? '' : '<span class="tag" style="--accent:#b7791f">🔒 No backtracking</span>') + '<span class="timer" id="tm">' + fmt((Date.now() - R.t0) / 1000) + '</span></div></div>' +
       '<div class="run-layout"><div class="card qcard"><div class="meta"><span class="tag" style="--accent:' + (subj.accent || '#555') + '">' + esc(subj.code || q.s) + '</span><span>' + esc(sec ? sec.label : '') + '</span><span class="tag" style="--accent:#5f6b63">' + esc(q.l) + '</span><span style="margin-left:auto">Question ' + (R.i + 1) + ' of ' + R.Q.length + '</span></div>' +
-        '<p class="stem">' + esc(q.q) + '</p><div role="radiogroup" aria-label="Answers">' +
-        q.o.map(function (o, k) { return '<button class="opt ' + (q.ans === k ? 'sel' : '') + '" role="radio" aria-checked="' + (q.ans === k) + '" data-pick="' + k + '"><span class="letter">' + LETTERS[k] + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div>' +
+        '<div class="stem">' + R(q.q) + '</div><div role="radiogroup" aria-label="Answers">' +
+        q.o.map(function (o, k) { return '<button class="opt ' + (q.ans === k ? 'sel' : '') + '" role="radio" aria-checked="' + (q.ans === k) + '" data-pick="' + k + '"><span class="letter">' + LETTERS[k] + '</span><span>' + R(o) + '</span></button>'; }).join('') + '</div>' +
         '<div class="nav-row"><button class="btn" data-go="-1"' + (!R.back || !R.i ? ' disabled' : '') + '>← Previous</button><button class="btn" data-flag>' + (q.flag ? '🚩 Flagged' : '⚑ Flag for review') + '</button><button class="btn" data-clear' + (q.ans === null ? ' disabled' : '') + ' title="Clear my answer (leave unanswered)">✕ Clear answer</button>' +
         '<span class="grow"></span><button class="btn" data-go="1"' + (R.i === R.Q.length - 1 ? ' disabled' : '') + '>Next →</button><button class="btn primary" data-submit>Submit</button></div>' +
         '<p class="muted small" style="margin-top:12px">Shortcuts: 1–' + q.o.length + ' answer · Backspace clear · ← → move · F flag</p></div>' +

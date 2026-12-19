@@ -61,7 +61,7 @@ create table if not exists public.xp_questions (
   primary key (user_id, day, qid)
 );
 
-alter table public.profiles add column if not exists cls       text;   -- class, chosen from level 2
+alter table public.profiles add column if not exists cls       text;   -- class, chosen from level 3
 alter table public.profiles drop constraint if exists profiles_cls_check;
 alter table public.profiles add constraint profiles_cls_check check (cls in ('warrior', 'archer', 'wizard', 'engineer', 'striker'));
 alter table public.profiles add column if not exists title_key text;                                                        -- the earned title shown on the profile card
@@ -499,9 +499,14 @@ begin
   if u !~ '^[a-z0-9_]{3,20}$' then raise exception 'bad_username'; end if;
   if exists (select 1 from profiles where user_id = me) then raise exception 'profile_exists'; end if;
   if exists (select 1 from profiles where username = u) then raise exception 'username_taken'; end if;
-  insert into profiles (user_id, username, display_name, avatar, tz_min, share_activity)
+  insert into profiles (user_id, username, display_name, avatar, tz_min, share_activity, xp)
   values (me, u, left(trim(coalesce(p_display, '')), 40), left(coalesce(p_avatar, ''), 400), least(greatest(coalesce(p_tz, 0), -840), 840),
-          case when p_share in ('off', 'basic', 'full') then p_share else 'basic' end);
+          case when p_share in ('off', 'basic', 'full') then p_share else 'basic' end, 200);
+  -- welcome bonus: 200 XP, and a 30 minute double-XP boost (not on weekends, which already pay double)
+  insert into xp_events (user_id, attempt_id, ts, day, kind, xp, meta) values (me, 'welcome', now(), local_today(least(greatest(coalesce(p_tz, 0), -840), 840)), 'bonus', 200, '{"welcome":true}'::jsonb);
+  if not is_bonus_day(local_today(least(greatest(coalesce(p_tz, 0), -840), 840))) then
+    update profiles set boost_mult = 2, boost_from = now(), boost_until = now() + interval '30 minutes' where user_id = me;
+  end if;
   return social_me(p_tz);
 end $$;
 
@@ -673,7 +678,7 @@ begin
   return jsonb_build_object('xp', e.xp, 'fresh', e.fresh, 'repeats', e.repeats);
 end $$;
 
--- pick (or change) your class; unlocked at level 2
+-- pick (or change) your class; unlocked at level 3
 create or replace function public.social_set_class(p_class text) returns text
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare me uuid := auth.uid(); pr profiles%rowtype;
@@ -681,7 +686,7 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
   if p_class is not null and p_class not in ('warrior', 'archer', 'wizard', 'engineer', 'striker') then raise exception 'bad_class'; end if;
-  if p_class is not null and level_of(pr.xp) < 2 then raise exception 'class_locked'; end if;
+  if p_class is not null and level_of(pr.xp) < 3 then raise exception 'class_locked'; end if;
   if p_class in ('engineer', 'striker') and not (p_class = any (pr.hidden_unlocked)) then raise exception 'class_secret'; end if;
   if pr.cls is not null and pr.cls is distinct from p_class then      -- remember what you wore, bring back what you wore in the new class
     update profiles set cos_by_cls = jsonb_set(cos_by_cls, array[pr.cls], to_jsonb(pr.cos), true) where user_id = me;
@@ -1108,6 +1113,56 @@ create or replace function public.cos_catalog() returns table (id text, cls text
     ('striker_topknot','striker','head','rare','tier:5'),
     ('striker_nunchaku','striker','weapon','rare','chest'),
     ('striker_furcollar','striker','back','rare','title:duel_win_10'),
+    ('warrior_catk_inferno','warrior','catk','rare','tier:3'),
+    ('warrior_catk_frost','warrior','catk','rare','tier:4'),
+    ('warrior_catk_storm','warrior','catk','epic','chest'),
+    ('warrior_catk_void','warrior','catk','epic','chest'),
+    ('warrior_catk_sakura','warrior','catk','legendary','chest'),
+    ('warrior_cheal_sunbeam','warrior','cheal','rare','tier:3'),
+    ('warrior_cheal_bloom','warrior','cheal','rare','tier:4'),
+    ('warrior_cheal_aurora','warrior','cheal','epic','chest'),
+    ('warrior_cheal_starfall','warrior','cheal','epic','chest'),
+    ('warrior_cheal_moonlit','warrior','cheal','legendary','chest'),
+    ('archer_catk_inferno','archer','catk','rare','tier:3'),
+    ('archer_catk_frost','archer','catk','rare','tier:4'),
+    ('archer_catk_storm','archer','catk','epic','chest'),
+    ('archer_catk_void','archer','catk','epic','chest'),
+    ('archer_catk_sakura','archer','catk','legendary','chest'),
+    ('archer_cheal_sunbeam','archer','cheal','rare','tier:3'),
+    ('archer_cheal_bloom','archer','cheal','rare','tier:4'),
+    ('archer_cheal_aurora','archer','cheal','epic','chest'),
+    ('archer_cheal_starfall','archer','cheal','epic','chest'),
+    ('archer_cheal_moonlit','archer','cheal','legendary','chest'),
+    ('wizard_catk_inferno','wizard','catk','rare','tier:3'),
+    ('wizard_catk_frost','wizard','catk','rare','tier:4'),
+    ('wizard_catk_storm','wizard','catk','epic','chest'),
+    ('wizard_catk_void','wizard','catk','epic','chest'),
+    ('wizard_catk_sakura','wizard','catk','legendary','chest'),
+    ('wizard_cheal_sunbeam','wizard','cheal','rare','tier:3'),
+    ('wizard_cheal_bloom','wizard','cheal','rare','tier:4'),
+    ('wizard_cheal_aurora','wizard','cheal','epic','chest'),
+    ('wizard_cheal_starfall','wizard','cheal','epic','chest'),
+    ('wizard_cheal_moonlit','wizard','cheal','legendary','chest'),
+    ('engineer_catk_inferno','engineer','catk','rare','tier:3'),
+    ('engineer_catk_frost','engineer','catk','rare','tier:4'),
+    ('engineer_catk_storm','engineer','catk','epic','chest'),
+    ('engineer_catk_void','engineer','catk','epic','chest'),
+    ('engineer_catk_sakura','engineer','catk','legendary','chest'),
+    ('engineer_cheal_sunbeam','engineer','cheal','rare','tier:3'),
+    ('engineer_cheal_bloom','engineer','cheal','rare','tier:4'),
+    ('engineer_cheal_aurora','engineer','cheal','epic','chest'),
+    ('engineer_cheal_starfall','engineer','cheal','epic','chest'),
+    ('engineer_cheal_moonlit','engineer','cheal','legendary','chest'),
+    ('striker_catk_inferno','striker','catk','rare','tier:3'),
+    ('striker_catk_frost','striker','catk','rare','tier:4'),
+    ('striker_catk_storm','striker','catk','epic','chest'),
+    ('striker_catk_void','striker','catk','epic','chest'),
+    ('striker_catk_sakura','striker','catk','legendary','chest'),
+    ('striker_cheal_sunbeam','striker','cheal','rare','tier:3'),
+    ('striker_cheal_bloom','striker','cheal','rare','tier:4'),
+    ('striker_cheal_aurora','striker','cheal','epic','chest'),
+    ('striker_cheal_starfall','striker','cheal','epic','chest'),
+    ('striker_cheal_moonlit','striker','cheal','legendary','chest'),
     ('striker_impact','striker','aura','epic','chest')) v (id, cls, slot, rarity, req) $$;
 -- COSMETICS-END
 
@@ -1299,7 +1354,7 @@ declare me uuid := auth.uid(); pr profiles%rowtype; ids text[] := coalesce(p_ids
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
-  if cardinality(ids) > 5 or (select count(distinct v) from unnest(ids) v) <> cardinality(ids) then raise exception 'bad_cosmetics'; end if;
+  if cardinality(ids) > 7 or (select count(distinct v) from unnest(ids) v) <> cardinality(ids) then raise exception 'bad_cosmetics'; end if;
   have := cos_have(me);
   foreach x in array ids loop
     select slot into sl from cos_catalog() where id = x and cls = pr.cls;
@@ -1309,6 +1364,7 @@ begin
     slots := array_append(slots, sl);
   end loop;
   update profiles set cos = ids, cos_by_cls = jsonb_set(cos_by_cls, array[pr.cls], to_jsonb(ids), true) where user_id = me;
+  perform pfp_sync(me);
 end $$;
 
 -- loadouts: five named outfits per class
@@ -1324,7 +1380,7 @@ begin
   if p_ids is null then
     arr := jsonb_set(arr, array[p_slot::text], 'null'::jsonb);
   else
-    if cardinality(ids) > 5 or (select count(distinct v) from unnest(ids) v) <> cardinality(ids) then raise exception 'bad_cosmetics'; end if;
+    if cardinality(ids) > 7 or (select count(distinct v) from unnest(ids) v) <> cardinality(ids) then raise exception 'bad_cosmetics'; end if;
     have := cos_have(me);
     foreach x in array ids loop
       select slot into sl from cos_catalog() where id = x and cls = pr.cls;
@@ -1466,7 +1522,7 @@ revoke all on public.duels, public.duel_questions, public.duel_events from anon,
 create or replace function public.duel_clean(p_set jsonb) returns jsonb language plpgsql immutable as $$
 declare ls text := coalesce(p_set ->> 'landscape', 'meadow'); qt int := coalesce((p_set ->> 'q_time')::int, 20); tt int := coalesce((p_set ->> 'total_time')::int, 300); hp int := coalesce((p_set ->> 'hp')::int, 100);
 begin
-  if ls not in ('meadow', 'desert', 'night', 'snow', 'volcano') then raise exception 'bad_settings'; end if;
+  if ls not in ('meadow', 'desert', 'night', 'snow', 'volcano', 'ruins', 'sky', 'dojo', 'colosseum', 'neon', 'cosmos') then raise exception 'bad_settings'; end if;
   if qt not between 8 and 90 or tt not between 60 and 3600 or hp not in (60, 100, 150) then raise exception 'bad_settings'; end if;
   return jsonb_build_object('landscape', ls, 'q_time', qt, 'total_time', tt, 'hp', hp);
 end $$;
@@ -1482,6 +1538,7 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
   st := duel_clean(coalesce(p_settings, '{}'::jsonb));
+  if not arena_ok(me, st ->> 'landscape') then raise exception 'arena_locked'; end if;
   if jsonb_typeof(p_questions) <> 'array' then raise exception 'bad_questions'; end if;
   n := jsonb_array_length(p_questions); if n not between 3 and 60 then raise exception 'bad_questions'; end if;
   for i in 0 .. n - 1 loop
@@ -1527,6 +1584,7 @@ begin
   if not found or d.host <> me then raise exception 'duel_not_found'; end if;
   if d.status <> 'lobby' then raise exception 'duel_started'; end if;
   st := duel_clean(coalesce(p_settings, '{}'::jsonb));
+  if not arena_ok(me, st ->> 'landscape') then raise exception 'arena_locked'; end if;
   update duels set settings = st, hp_host = (st ->> 'hp')::int, hp_guest = (st ->> 'hp')::int where id = d.id;
   return st;
 end $$;
@@ -2398,9 +2456,23 @@ begin
 end $$;
 
 -- "play again": the first to ask creates a fresh lobby with the same settings and questions; the other one joins it
-create or replace function public.duel_rematch(p_id uuid) returns jsonb
+-- the topics a finished duel was fought over (subject, section, level) so a rematch can draw fresh questions from them
+create or replace function public.duel_topics(p_id uuid) returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); d duels%rowtype;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into d from duels where id = p_id;
+  if not found or me not in (d.host, coalesce(d.guest, d.host)) then raise exception 'duel_not_found'; end if;
+  return jsonb_build_object('count', (select count(*) from duel_questions where duel_id = p_id),
+    'sections', coalesce((select jsonb_agg(distinct jsonb_build_object('s', body ->> 's', 'c', body ->> 'c', 'g', body ->> 'g')) from duel_questions where duel_id = p_id), '[]'::jsonb),
+    'levels', coalesce((select jsonb_agg(distinct body ->> 'l') from duel_questions where duel_id = p_id and coalesce(body ->> 'l', '') <> ''), '[]'::jsonb),
+    'used', coalesce((select jsonb_agg(body ->> 'q') from duel_questions where duel_id = p_id), '[]'::jsonb));
+end $$;
+drop function if exists public.duel_rematch(uuid);
+create or replace function public.duel_rematch(p_id uuid, p_questions jsonb default null) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare me uuid := auth.uid(); d duels%rowtype; nd duels%rowtype; cd text; opp uuid;
+declare me uuid := auth.uid(); d duels%rowtype; nd duels%rowtype; cd text; opp uuid; n int; i int; q jsonb; o jsonb; fresh boolean := false;
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into d from duels where id = p_id for update;
@@ -2412,14 +2484,34 @@ begin
     return jsonb_build_object('code', d.rematch);
   end if;
   if exists (select 1 from duels where status in ('lobby', 'active') and me in (host, coalesce(guest, host)) and created_at > now() - interval '3 hours') then raise exception 'already_in_duel'; end if;
+  -- new questions from the same topics, chosen by the browser; without them the old set is replayed
+  if p_questions is not null and jsonb_typeof(p_questions) = 'array' then
+    n := jsonb_array_length(p_questions);
+    if n between 3 and 60 then
+      fresh := true;
+      for i in 0 .. n - 1 loop
+        q := p_questions -> i; o := q -> 'o';
+        if jsonb_typeof(o) <> 'array' or jsonb_array_length(o) not between 2 and 6 or char_length(coalesce(q ->> 'q', '')) not between 1 and 800 or (q ->> 'a') !~ '^[0-9]+$' or (q ->> 'a')::int >= jsonb_array_length(o) then raise exception 'bad_questions'; end if;
+        if exists (select 1 from jsonb_array_elements(o) e where jsonb_typeof(e) <> 'string' or char_length(e #>> '{}') > 400) then raise exception 'bad_questions'; end if;
+      end loop;
+    end if;
+  end if;
   loop
     cd := upper(substr(md5(random()::text || clock_timestamp()::text), 1, 8));
     begin
       insert into duels (code, host, settings, hp_host, hp_guest) values (cd, me, d.settings, (d.settings ->> 'hp')::int, (d.settings ->> 'hp')::int) returning * into nd; exit;
     exception when unique_violation then null; end;
   end loop;
-  insert into duel_questions (duel_id, idx, kind, body, answer)
-    select nd.id, idx, case when idx > 0 and random() < 0.25 then 'heal' else 'attack' end, body, answer from duel_questions where duel_id = d.id order by idx;
+  if fresh then
+    for i in 0 .. n - 1 loop
+      q := p_questions -> i;
+      insert into duel_questions (duel_id, idx, kind, body, answer) values (nd.id, i, case when i > 0 and random() < 0.25 then 'heal' else 'attack' end,
+        jsonb_build_object('q', left(q ->> 'q', 800), 'o', q -> 'o', 's', left(coalesce(q ->> 's', ''), 40), 'c', left(coalesce(q ->> 'c', ''), 80), 'g', left(coalesce(q ->> 'g', ''), 80), 'l', left(coalesce(q ->> 'l', ''), 30)), (q ->> 'a')::int);
+    end loop;
+  else
+    insert into duel_questions (duel_id, idx, kind, body, answer)
+      select nd.id, idx, case when idx > 0 and random() < 0.25 then 'heal' else 'attack' end, body, answer from duel_questions where duel_id = d.id order by idx;
+  end if;
   update duels set rematch = nd.code, rematch_by = me where id = d.id;
   return jsonb_build_object('code', nd.code);
 end $$;
@@ -2427,7 +2519,7 @@ end $$;
 do $$
 declare f text;
 begin
-  foreach f in array array['duel_mm_join_lobby(uuid)', 'duel_mm_skip()', 'duel_rematch(uuid)', 'duel_mm_join(jsonb, jsonb)', 'duel_mm_vote(text)', 'duel_mm_status()', 'duel_mm_leave()'] loop
+  foreach f in array array['duel_mm_join_lobby(uuid)', 'duel_mm_skip()', 'duel_rematch(uuid, jsonb)', 'duel_topics(uuid)', 'duel_mm_join(jsonb, jsonb)', 'duel_mm_vote(text)', 'duel_mm_status()', 'duel_mm_leave()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
@@ -2762,7 +2854,25 @@ begin
   update profiles set show_online = coalesce(p_show, true) where user_id = auth.uid();
 end $$;
 
--- profile picture: '' (back to the Google photo), a https photo URL, or a generated one: pfp:<class>:<pose>:<view>:<tier> / pfp:i:<icon>:<colour>
+-- profile picture: '' (back to the Google photo), a https photo URL, or a generated one:
+--   pfp:<class>:<pose>:<view>:<tier>[:<equipped cosmetic ids joined by .>]   pfp:i:<icon>:<colour>
+-- the cosmetics part is filled in by the server from what you have equipped for that class (kept in step by pfp_sync)
+create or replace function public.pfp_cos(p_user uuid, p_cls text) returns text
+language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce(string_agg(c.id, '.' order by c.id), '') from profiles pr, cos_catalog() c
+   where pr.user_id = p_user and c.cls = p_cls and c.slot in ('head', 'back', 'chest', 'aura', 'weapon')
+     and c.id = any (case when pr.cls = p_cls then pr.cos else coalesce((select array_agg(x) from jsonb_array_elements_text(pr.cos_by_cls -> p_cls) x), '{}') end)
+     and c.id = any (cos_have(p_user)) $$;
+create or replace function public.pfp_sync(p_user uuid) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare a text; m text[]; cs text;
+begin
+  select avatar into a from profiles where user_id = p_user;
+  m := regexp_match(coalesce(a, ''), '^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):([0-7])(:[a-z0-9_.]*)?$');
+  if m is null then return; end if;
+  cs := pfp_cos(p_user, m[1]);
+  update profiles set avatar = 'pfp:' || m[1] || ':' || m[2] || ':' || m[3] || ':' || m[4] || case when cs = '' then '' else ':' || cs end where user_id = p_user;
+end $$;
 create or replace function public.social_set_avatar(p_avatar text) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare me uuid := auth.uid(); a text := coalesce(p_avatar, '');
@@ -2770,8 +2880,9 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
   if char_length(a) > 400 then raise exception 'bad_avatar'; end if;
-  if a <> '' and a !~ '^https://[^ ]+$' and a !~ '^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):[0-7]$' and a !~ '^pfp:i:[a-z]{2,12}:[0-9]$' then raise exception 'bad_avatar'; end if;
+  if a <> '' and a !~ '^https://[^ ]+$' and a !~ '^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):[0-7](:[a-z0-9_.]*)?$' and a !~ '^pfp:i:[a-z]{2,12}:[0-9]$' then raise exception 'bad_avatar'; end if;
   update profiles set avatar = a where user_id = me;
+  perform pfp_sync(me);
   return social_me((select tz_min from profiles where user_id = me));
 end $$;
 
@@ -2781,5 +2892,133 @@ begin
   foreach f in array array['social_allocate_freeze(text)', 'social_duel_history(int)', 'social_ping()', 'social_set_online(boolean)', 'social_set_avatar(text)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
+  end loop;
+end $$;
+
+
+-- ===== wave 8: arenas, friend codes =====
+-- arenas: some unlock with your league tier (every 5 levels), others with the number of duels you have played
+create or replace function public.arena_req(p_ls text) returns int[]       -- {kind, n}: kind 0 = open, 1 = tier n, 2 = n duels played
+language sql immutable as $$
+  select case p_ls when 'ruins' then array[1, 1] when 'sky' then array[1, 3] when 'dojo' then array[2, 5] when 'colosseum' then array[2, 25]
+                   when 'neon' then array[2, 50] when 'cosmos' then array[2, 100] else array[0, 0] end $$;
+create or replace function public.arena_ok(p_user uuid, p_ls text) returns boolean
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare r int[] := arena_req(p_ls); pr profiles%rowtype;
+begin
+  if r[1] = 0 then return true; end if;
+  select * into pr from profiles where user_id = p_user; if not found then return false; end if;
+  if r[1] = 1 then return least(7, (level_of(pr.xp) - 1) / 5) >= r[2]; end if;
+  return (select count(*) from duels d where d.status = 'done' and p_user in (d.host, coalesce(d.guest, d.host))) >= r[2];
+end $$;
+
+-- friend codes: a code you give out links you to the friend who enters it. For a week after the link goes live you earn
+-- 10% of the XP that friend makes. Up to 3 links are live at once; further friends wait in a queue and go live as slots free up.
+alter table public.profiles add column if not exists friend_code text;
+create unique index if not exists profiles_friend_code on public.profiles (friend_code);
+create table if not exists public.friend_links (
+  id         bigint generated always as identity primary key,
+  giver      uuid not null references auth.users(id) on delete cascade,
+  taker      uuid not null unique references auth.users(id) on delete cascade,
+  status     text not null default 'queued' check (status in ('queued', 'active', 'ended')),
+  created_at timestamptz not null default now(),
+  started_at timestamptz, ends_at timestamptz,
+  earned     int not null default 0
+);
+create index if not exists friend_links_giver on public.friend_links (giver, status);
+alter table public.friend_links enable row level security;
+revoke all on public.friend_links from anon, authenticated;
+
+create or replace function public.link_refresh(p_giver uuid) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare n int; r record;
+begin
+  update friend_links set status = 'ended' where giver = p_giver and status = 'active' and ends_at <= now();
+  select count(*) into n from friend_links where giver = p_giver and status = 'active';
+  for r in select id from friend_links where giver = p_giver and status = 'queued' order by created_at, id limit greatest(0, 3 - n) loop
+    update friend_links set status = 'active', started_at = now(), ends_at = now() + interval '7 days' where id = r.id;
+  end loop;
+end $$;
+
+create or replace function public.friend_code_of(p_user uuid) returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare c text; i int := 0; al text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+begin
+  select friend_code into c from profiles where user_id = p_user; if c is not null then return c; end if;
+  loop
+    c := ''; for i in 1 .. 8 loop c := c || substr(al, 1 + floor(random() * 32)::int, 1); end loop;
+    begin update profiles set friend_code = c where user_id = p_user; return c;
+    exception when unique_violation then null; end;
+  end loop;
+end $$;
+
+create or replace function public.xp_link_trigger() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare l friend_links%rowtype; amt int; gt int; who text;
+begin
+  if new.kind = 'referral' or new.xp <= 0 or new.attempt_id = 'welcome' then return new; end if;
+  select * into l from friend_links where taker = new.user_id and status in ('queued', 'active');
+  if not found then return new; end if;
+  perform link_refresh(l.giver);
+  select * into l from friend_links where id = l.id;
+  if l.status <> 'active' or l.ends_at <= now() then return new; end if;
+  amt := round(new.xp * 0.1)::int; if amt < 1 then return new; end if;
+  select tz_min into gt from profiles where user_id = l.giver; select username into who from profiles where user_id = new.user_id;
+  insert into xp_events (user_id, attempt_id, ts, day, kind, xp, meta) values (l.giver, 'ref:' || new.id, now(), local_today(coalesce(gt, 0)), 'referral', amt, jsonb_build_object('from', who))
+    on conflict do nothing;
+  if found then
+    update profiles set xp = xp + amt where user_id = l.giver;
+    update friend_links set earned = earned + amt where id = l.id;
+  end if;
+  return new;
+end $$;
+drop trigger if exists xp_events_link on public.xp_events;
+create trigger xp_events_link after insert on public.xp_events for each row execute function public.xp_link_trigger();
+
+create or replace function public.social_friend_codes() returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
+  perform link_refresh(me);
+  return jsonb_build_object('code', friend_code_of(me), 'max', 3,
+    'total', (select coalesce(sum(earned), 0) from friend_links where giver = me),
+    'links', (select coalesce(jsonb_agg(jsonb_build_object('username', o.username, 'display_name', o.display_name, 'avatar', o.avatar, 'status', l.status, 'ends_at', l.ends_at, 'earned', l.earned,
+                'pos', case when l.status = 'queued' then (select count(*) from friend_links q where q.giver = me and q.status = 'queued' and (q.created_at, q.id) <= (l.created_at, l.id)) end)
+                order by (l.status = 'active') desc, l.created_at), '[]'::jsonb)
+                from friend_links l join profiles o on o.user_id = l.taker where l.giver = me and l.status in ('active', 'queued')),
+    'past', (select count(*) from friend_links where giver = me and status = 'ended'),
+    'mine', (select jsonb_build_object('username', o.username, 'display_name', o.display_name, 'status', l.status, 'ends_at', l.ends_at,
+                'pos', case when l.status = 'queued' then (select count(*) from friend_links q where q.giver = l.giver and q.status = 'queued' and (q.created_at, q.id) <= (l.created_at, l.id)) end)
+               from friend_links l join profiles o on o.user_id = l.giver where l.taker = me));
+end $$;
+
+create or replace function public.social_redeem_code(p_code text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); g uuid; l friend_links%rowtype; c text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'));
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
+  if exists (select 1 from friend_links where taker = me) then raise exception 'code_used'; end if;
+  select user_id into g from profiles where friend_code = c; if g is null then raise exception 'bad_code'; end if;
+  if g = me then raise exception 'own_code'; end if;
+  insert into friend_links (giver, taker) values (g, me) returning * into l;
+  -- they become friends too
+  insert into friendships (requester, addressee, status) values (g, me, 'accepted') on conflict do nothing;
+  update friendships set status = 'accepted' where least(requester, addressee) = least(g, me) and greatest(requester, addressee) = greatest(g, me) and status <> 'accepted';
+  perform link_refresh(g);
+  select * into l from friend_links where id = l.id;
+  return jsonb_build_object('status', l.status, 'giver', (select username from profiles where user_id = g), 'ends_at', l.ends_at);
+end $$;
+do $$
+declare f text;
+begin
+  foreach f in array array['social_friend_codes()', 'social_redeem_code(text)'] loop
+    execute format('revoke all on function public.%s from public, anon', f);
+    execute format('grant execute on function public.%s to authenticated', f);
+  end loop;
+  foreach f in array array['arena_req(text)', 'arena_ok(uuid, text)', 'link_refresh(uuid)', 'friend_code_of(uuid)', 'xp_link_trigger()', 'pfp_cos(uuid, text)', 'pfp_sync(uuid)'] loop
+    execute format('revoke all on function public.%s from public, anon, authenticated', f);
   end loop;
 end $$;

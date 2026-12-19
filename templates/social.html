@@ -11,7 +11,7 @@
   <div id="root"><div class="card muted">Loading…</div></div>
 </div>
 {% endblock %}
-{% block scripts %}
+{% block scripts %}<script src="{{ url_for('static', filename='hub-cutscene.js') }}"></script>
 <script>
 (function () {
   var S = HubSocial, I = HubIcons, $ = function (id) { return document.getElementById(id); }, root = $('root');
@@ -103,14 +103,14 @@
         (d.promote != null ? '<i class="z-up" style="left:' + pct(d.promote) + '%;right:0"></i>' : '') + '<b class="zb-you" style="left:' + pct(d.xp) + '%"></b></div>' +
         '<div class="zb-labels">' + (d.demote != null ? '<span style="left:' + pct(d.demote) + '%">▼ ' + d.demote + '</span>' : '') + (d.promote != null ? '<span style="left:' + pct(d.promote) + '%"' + (pct(d.promote) > 90 ? ' class="end"' : '') + '>▲ ' + d.promote + '</span>' : '') + '</div></div>' +
         '<p class="zb-status ' + zone[0] + '"><b>' + zone[1] + '.</b> ' + E(zone[2]) + '</p>' +
-        (d.break_at ? '<div class="bt' + (d.xp >= d.break_at ? ' ready' : '') + '"><div><b>⚡ League breakthrough</b><span class="muted small">' + (d.xp >= d.break_at ? 'You have double the promotion XP. Cash in ' + d.xp.toLocaleString() + ' XP to move up to ' + I.LEAGUES[d.tier + 1].n + ' right now (you start there at 0 XP and stay safe from demotion until the ' + P[0] + ' ends).' : 'Reach ' + d.break_at.toLocaleString() + ' XP (' + (d.break_at - d.xp).toLocaleString() + ' to go), double the promotion mark, to move up early.') + '</span></div>' +
+        (d.break_at ? '<div class="lg-bt' + (d.xp >= d.break_at ? ' ready' : '') + '"><div><b>⚡ League breakthrough</b><span class="muted small">' + (d.xp >= d.break_at ? 'You have double the promotion XP. Cash in ' + d.xp.toLocaleString() + ' XP to move up to ' + I.LEAGUES[d.tier + 1].n + ' right now (you start there at 0 XP and stay safe from demotion until the ' + P[0] + ' ends).' : 'Reach ' + d.break_at.toLocaleString() + ' XP (' + (d.break_at - d.xp).toLocaleString() + ' to go), double the promotion mark, to move up early.') + '</span></div>' +
           (d.xp >= d.break_at ? '<button class="btn primary" id="btn-bt">Break through</button>' : '') + '</div>' : '') + (d.cashed ? '<p class="muted small" style="margin-top:6px">You already broke through this ' + P[0] + ' (' + d.cashed.toLocaleString() + ' XP cashed in).</p>' : '');
       var inv = (state.me.inv && state.me.inv.lfreeze) || 0, PN = { day: 'Daily', week: 'Weekly', month: 'Monthly' };
       var rl = { promoted: ['⬆ Promoted', '#2c7d52'], demoted: ['⬇ Demoted', '#b23a30'], stayed: ['Stayed', '#6b665a'], frozen: ['🛡️ Frozen', '#2a6f97'] };
       function hlab(h) { var t = new Date(h.period + 'T12:00:00'); return state.period === 'month' ? t.toLocaleDateString([], { month: 'long', year: 'numeric' }) : state.period === 'week' ? 'Week of ' + t.toLocaleDateString([], { day: 'numeric', month: 'short' }) : t.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }); }
       $('lgcard').insertAdjacentHTML('beforeend', '<div class="lg-hist"><b>Last ' + (d.history && d.history.length > 1 ? d.history.length + ' ' : '') + P[0] + 's</b>' + (d.history && d.history.length ? d.history.map(function (h) {
         var r = rl[h.result] || rl.stayed; return '<div class="lh-row"><span class="lh-d">' + E(hlab(h)) + '</span><span class="lh-chip" style="color:' + r[1] + '">' + r[0] + '</span><span class="lh-l">' + I.league(h.from, 22) + (h.to !== h.from ? ' → ' + I.league(h.to, 22) : '') + '</span><span class="lh-x">' + h.xp.toLocaleString() + ' XP</span></div>';
-      }).join('') : '<div class="muted small">Nothing yet. Finished ' + P[0] + 's will appear here.</div>') + '</div>' +
+      }).join('') : '') + Array.apply(null, Array(Math.max(0, 3 - (d.history || []).length))).map(function () { return '<div class="lh-row lh-empty"><span class="lh-d">—</span><span class="lh-chip">No result yet</span><span class="lh-l"></span><span class="lh-x">— XP</span></div>'; }).join('') + '</div>' +
         '<div class="lg-frz"><b>🛡️ League freeze</b> <span class="muted small">cancels one demotion, used automatically. You have <b>' + inv + '</b>.' + (inv ? ' Choose which league to protect:' : ' They drop from daily chests.') + '</span>' +
         '<div class="lf-row">' + ['day', 'week', 'month'].map(function (k) { var n = (D[k] && D[k].freezes) || 0; return '<span class="lf-c' + (k === state.period ? ' cur' : '') + '"><b>' + PN[k] + '</b><span class="small muted">' + (n ? '🛡️ ×' + n + ' active' : 'none active') + '</span>' + (inv ? '<button class="btn sm" data-fz="' + k + '">Protect</button>' : '') + '</span>'; }).join('') + '</div><div class="so-msg" id="fzm" role="status"></div></div>');
       [].forEach.call($('lgcard').querySelectorAll('[data-fz]'), function (b) { b.onclick = function () { b.disabled = true; S.allocateFreeze(b.dataset.fz).then(function (n) { return S.me(true); }).then(function (n) { state.me = n; state.lgData = null; leagues(); }).catch(function (e) { b.disabled = false; msg('fzm', S.friendly(e), 'err'); }); }; });
@@ -155,7 +155,7 @@
     return '<table class="so-rules" style="margin-top:12px"><tr><th>Answer a question</th><td>2 XP, plus 3 more if it is right</td></tr><tr><th>Once per day</th><td>Each question pays XP once per day. Repeating it the same day earns 0, and it pays again tomorrow, so spaced repetition is rewarded.</td></tr>' +
       '<tr><th>Quiz of 10+ new answers</th><td>+20 XP for 80% or better, +30 for a perfect score (a quiz earns at most 300 from these)</td></tr>' +
       '<tr><th>First quiz of the day</th><td>+25 XP, plus 5 per streak day (up to 7)</td></tr><tr><th>Too fast</th><td>Finishing quicker than a second per answer earns nothing</td></tr>' +
-      '<tr><th>Levels</th><td>Level <i>n</i> starts at 50·n·(n−1) XP: 100 for level 2, 300 for 3, 1,000 for 5</td></tr><tr><th>Tiers &amp; classes</th><td>Every 5 levels you reach a new tier. From level 2 pick Warrior, Archer or Wizard: each has its own tier names and colour theme.</td></tr>' +
+      '<tr><th>Levels</th><td>Level <i>n</i> starts at 50·n·(n−1) XP: 100 for level 2, 300 for 3 (when you can pick a class), 1,000 for 5</td></tr><tr><th>Tiers &amp; classes</th><td>Every 5 levels you reach a new tier. From level 2 pick Warrior, Archer or Wizard: each has its own tier names and colour theme.</td></tr>' +
       '<tr><th>Weekends</th><td>Saturday and Sunday pay double XP (it does not stack with a booster; a ×3 booster still wins)</td></tr><tr><th>Daily quests</th><td>Seven quests a day, each pays XP when you claim it, plus 200 XP for clearing them all. A check-in bonus of 50 XP can be claimed every 5 hours. Reading your notes actively earns 1 XP a minute (up to 45 a day)</td></tr><tr><th>Daily chests</th><td>No limit: the first needs 150 XP earned today, and each one after costs 50 XP more (150, 200, 250 …). Silver chests: up to 3 a day, 450 XP for the first and 50 more each time.</td></tr><tr><th>Leagues</th><td>Daily, weekly and monthly ladders (Bronze to Obsidian). Finish a period above the promotion cut-off to move up, below the demotion cut-off to move down.</td></tr><tr><th>Breakthrough</th><td>With double the promotion XP you can cash it in to move up a tier immediately. You start the new league at 0 XP for that period and cannot be demoted until it ends.</td></tr><tr><th>Skipped</th><td>Unanswered questions earn 0, never a penalty. Your marking scheme only affects your marks.</td></tr></table>' +
       '<p class="muted small" style="margin-top:8px">XP is awarded by the server when a quiz is saved to your account, so quizzes taken while signed out do not count until you sign in on that device.</p>';
   }
@@ -177,7 +177,7 @@
     }
     $('pane').innerHTML = '<div class="card"><div class="section-head" style="margin-bottom:6px"><h2>Your journey</h2><div class="so-seg" role="group" aria-label="Preview class">' +
       visClasses(m).map(function (c) { return '<button data-pv="' + c + '" aria-pressed="' + (view === c) + '">' + I.CLASSES[c].n + (c === own ? ' ✓' : '') + '</button>'; }).join('') + '</div></div>' +
-      '<p class="muted small" style="margin-bottom:8px">' + (own === 'none' ? 'Reach level 2 and pick a class to start your path. Each class names the tiers differently.' : 'You are level ' + L.level + ', ' + E(L.title) + '. ' + (L.nextTier ? L.toNextTier.toLocaleString() + ' XP until ' + E(L.nextTier.name) + ' (level ' + L.nextTier.lo + ').' : 'You reached the final tier.')) + '</p>' +
+      '<p class="muted small" style="margin-bottom:8px">' + (own === 'none' ? 'Reach level 3 and pick a class to start your path. Each class names the tiers differently.' : 'You are level ' + L.level + ', ' + E(L.title) + '. ' + (L.nextTier ? L.toNextTier.toLocaleString() + ' XP until ' + E(L.nextTier.name) + ' (level ' + L.nextTier.lo + ').' : 'You reached the final tier.')) + '</p>' +
       '<div class="rm-wide"><svg viewBox="0 0 1000 290" role="img" aria-label="Tier roadmap" class="rm-svg"><path d="' + d + '" class="rm-path" pathLength="1000"/><path d="' + d + '" class="rm-path on" pathLength="1000" stroke-dasharray="' + Math.round(prog * 1000) + ' 1000" style="stroke:' + I.CLASSES[view].c + '"/>' + nodes + '</svg></div>' +
       '<ol class="rm-list">' + list + '</ol></div>';
     [].forEach.call($('pane').querySelectorAll('[data-pv]'), function (b) { b.onclick = function () { state.prev = b.dataset.pv; journey(); }; });
@@ -215,6 +215,17 @@
     return 'Earn the title “' + ((S.ACH[k] || [k])[0]) + '”';
   }
   /* what the big character wears: equipped items, with a previewed (locked) item swapped into its slot */
+  /* play a critical animation style in a small arena */
+  function playCrit(id, m) {
+    var c = HubCos.BY[id], L = S.level(m.xp, m.cls), ov = document.createElement('div'); ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', c.name + ' preview');
+    ov.innerHTML = '<div class="chest-box pool-box" style="max-width:640px"><h3 style="margin:0 0 8px">' + E(c.name) + '</h3><div class="dl-arena" id="cstage" style="position:relative;width:100%;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:linear-gradient(#6ec3f0,#e9f7ff 60%,#6bb85a 60%)"></div><div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn primary" id="cagain">Play again</button><button type="button" class="btn" id="cx">Close</button></div></div>';
+    document.body.appendChild(ov);
+    var who = { cls: c.cls, tier: L.tier, cos: [id], name: '' }, foe = { cls: c.cls === 'warrior' ? 'wizard' : 'warrior', tier: L.tier, cos: [] };
+    function go() { if (window.HubCut) HubCut.play({ stage: ov.querySelector('#cstage'), side: 'host', A: who, B: foe, kind: c.slot === 'cheal' ? 'heal' : 'attack', amount: c.slot === 'cheal' ? 18 : 24 }); }
+    function close() { ov.remove(); }
+    ov.querySelector('#cx').onclick = close; ov.querySelector('#cagain').onclick = go; ov.onclick = function (e) { if (e.target === ov) close(); };
+    setTimeout(go, 150);
+  }
   function shownCos(m) {
     var worn = m.cos || []; if (!tryOn || !window.HubCos || !HubCos.BY[tryOn]) return worn;
     return worn.filter(function (id) { return HubCos.BY[id] && HubCos.BY[id].slot !== HubCos.BY[tryOn].slot; }).concat([tryOn]);
@@ -245,10 +256,10 @@
     var tabs = [['all', 'All']].concat(Object.keys(HubCos.SLOTS).map(function (k) { return [k, HubCos.SLOTS[k]]; })).concat([['loadouts', '💾 Loadouts']]).map(function (t) { return '<button type="button" class="chip' + (wardSlot === t[0] ? ' on' : '') + '" data-ws="' + t[0] + '">' + t[1] + '</button>'; }).join('');
     var cards = list.map(function (c) {
       var own = have.indexOf(c.id) >= 0, on = worn.indexOf(c.id) >= 0, R = S.RARITY[c.rarity];
-      return '<div class="cosc' + (on ? ' worn' : '') + (own ? '' : ' lockd') + (tryOn === c.id ? ' try' : '') + '" style="--rc:' + R[1] + '"><div class="cosp">' + HubChars.svg(cls, L.tier, 'idle', { size: 78, id: 'w' + c.id, cos: [c.id] }) + '</div>' +
+      return '<div class="cosc' + (on ? ' worn' : '') + (own ? '' : ' lockd') + (tryOn === c.id ? ' try' : '') + '" style="--rc:' + R[1] + '"><div class="cosp">' + (c.crit ? '<span class="critic" style="color:' + R[1] + '">' + (c.slot === 'catk' ? '⚔️' : '💚') + '</span>' : HubChars.svg(cls, L.tier, 'idle', { size: 78, id: 'w' + c.id, cos: [c.id] })) + '</div>' +
         '<div class="cosi"><b>' + E(c.name) + '</b><span class="cosr">' + R[0] + ' · ' + HubCos.SLOTS[c.slot] + '</span><span class="cosd">' + E(c.desc) + '</span>' +
         '<span class="cosh' + (own ? ' got' : '') + '">' + (own ? '✓ ' : '🔒 ') + E(cosHint(c, C)) + '</span>' +
-        (own ? '<button type="button" class="btn sm' + (on ? '' : ' primary') + '" data-cos="' + c.id + '">' + (on ? 'Take off' : 'Equip') + '</button>' : '<button type="button" class="btn sm" data-try="' + c.id + '">' + (tryOn === c.id ? 'Stop preview' : 'Preview') + '</button>') + '</div></div>';
+        (c.crit ? '<button type="button" class="btn sm" data-play="' + c.id + '">▶ Play</button> ' : '') + (own ? '<button type="button" class="btn sm' + (on ? '' : ' primary') + '" data-cos="' + c.id + '">' + (on ? 'Take off' : 'Equip') + '</button>' : (c.crit ? '' : '<button type="button" class="btn sm" data-try="' + c.id + '">' + (tryOn === c.id ? 'Stop preview' : 'Preview') + '</button>')) + '</div></div>';
     }).join('');
     var owned = all.filter(function (c) { return have.indexOf(c.id) >= 0; }).length;
     return '<div class="ward"><div class="ward-h"><h3>Wardrobe <span class="muted small">' + owned + ' / ' + all.length + ' unlocked</span></h3><div class="ward-t">' + tabs + '</div></div>' +
@@ -262,14 +273,14 @@
     var row = C.tiers.map(function (nm, i) { var on = i <= L.tier; return '<div class="chr' + (i === L.tier ? ' cur' : '') + (on ? '' : ' lockd') + '" title="' + E(nm) + (on ? '' : ' (reach level ' + (i * 5 + 1) + ')') + '">' + HubChars.svg(cls, i, 'idle', { size: 70, id: 'r' + i }) + '<small>' + E(nm) + '</small></div>'; }).join('');
     return '<div class="card section"><h2>Your character</h2><p class="muted small" style="margin:4px 0 8px">The ' + E(C.n) + ' <b>' + E(L.title) + '</b>. Your character gains new gear every tier. This is who will fight your duels.</p>' +
       '<div class="char-split"><div class="char-left"><div class="char-stage"><div id="chbox">' + HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main', cos: show }) + '</div></div>' +
-      '<div class="cos-worn"><span class="muted small">Wearing ' + worn.length + ' / 5</span> ' + (slots || '<span class="muted small">nothing yet</span>') + '</div>' +
+      '<div class="cos-worn"><span class="muted small">Wearing ' + worn.length + ' / 7</span> ' + (slots || '<span class="muted small">nothing yet</span>') + '</div>' +
       '<div class="preset-row char-btns" style="justify-content:center;gap:8px"><button class="btn" data-pose="attack">Attack</button><button class="btn" data-pose="hit">Hit</button><button class="btn" data-pose="win">Victory</button><button class="btn" data-pose="lose">Defeat</button></div></div>' +
       wardrobe(m, cls, C, L) + '</div><span class="so-msg err" id="wdm"></span>' +
       '<h3 style="margin:16px 0 6px">All tiers</h3><div class="char-row">' + row + '</div></div>';
   }
   function classPicker(m) {
     var L = S.level(m.xp, m.cls), own = I.key(m.cls);
-    if (L.level < 2) return '<p class="muted">Classes unlock at <b>level 2</b> (' + Math.max(0, 100 - m.xp) + ' XP to go). Each class renames every tier and changes the colour of the site.</p>';
+    if (L.level < 3) return '<p class="muted">Classes unlock at <b>level 3</b> (' + Math.max(0, 300 - m.xp) + ' XP to go). Each class renames every tier and changes the colour of the site.</p>';
     return '<div class="cls-grid">' + visClasses(m).map(function (c) {
       var C = I.CLASSES[c];
       return '<button type="button" class="cls' + (own === c ? ' on' : '') + '" data-cls="' + c + '" style="--cc:' + C.c + '"><span class="cls-ic">' + I.cls(c, 56) + '</span><b>' + C.n + '</b><small>' + E(C.blurb) + '</small><small class="muted">' + C.tiers.slice(0, 4).join(' › ') + ' …</small>' + (c === 'engineer' || c === 'striker' ? '<span class="so-badge" style="--lc:' + C.c + '">🗝 Hidden class</span>' : '') + (own === c ? '<span class="so-badge" style="--lc:' + C.c + '">Current</span>' : '') + '</button>';
@@ -368,6 +379,7 @@
       var on = sameSet(l.ids, curWorn(m)); S.setCos(on ? [] : l.ids.filter(function (x) { return (m.cos_have || []).indexOf(x) >= 0; })).then(done).catch(fail); }; });
     [].forEach.call(root.querySelectorAll('[data-ws]'), function (b) { b.onclick = function () { wardSlot = b.dataset.ws; render(); }; });
     [].forEach.call(root.querySelectorAll('[data-try]'), function (b) { b.onclick = function () { tryOn = tryOn === b.dataset.try ? null : b.dataset.try; render(); }; });
+    [].forEach.call(root.querySelectorAll('[data-play]'), function (b) { b.onclick = function () { playCrit(b.dataset.play, m); }; });
     [].forEach.call(root.querySelectorAll('[data-cos]'), function (b) { b.onclick = function () {
       var id = b.dataset.cos, c = HubCos.BY[id], cur = (m.cos || []).filter(function (x) { return HubCos.BY[x] && HubCos.BY[x].cls === c.cls; }), i = cur.indexOf(id);
       if (i >= 0) cur.splice(i, 1);
@@ -502,17 +514,39 @@
 
   /* ---------- friends ---------- */
   function loadFriends() { return S.friends().then(function (f) { state.friends = f; }).catch(function () { state.friends = []; }); }
+  /* friend codes: give yours out, earn 10% of a friend's XP for a week (3 live links, the rest wait in a queue) */
+  function fcode() {
+    var box = $('fcode'); if (!box) return;
+    S.friendCodes().then(function (d) {
+      var link = location.origin + '/?code=' + d.code, DAY = 864e5;
+      function left(t) { var n = Math.max(0, Math.ceil((new Date(t) - Date.now()) / DAY)); return n + (n === 1 ? ' day' : ' days') + ' left'; }
+      var slots = [0, 1, 2].map(function (i) { var l = (d.links || []).filter(function (x) { return x.status === 'active'; })[i];
+        return l ? '<div class="fc-slot on">' + S.avatar(l, 34) + '<div><b>' + E(l.display_name || l.username) + '</b><span class="muted small">' + left(l.ends_at) + ' · +' + l.earned + ' XP so far</span></div></div>' : '<div class="fc-slot"><span class="fc-empty">Open slot</span></div>'; }).join('');
+      var q = (d.links || []).filter(function (x) { return x.status === 'queued'; });
+      var mine = d.mine ? '<p class="small" style="margin-top:10px">You joined with <b>@' + E(d.mine.username) + '</b>’s code' + (d.mine.status === 'active' ? ' (their link is live: ' + left(d.mine.ends_at) + ').' : d.mine.status === 'queued' ? ' (waiting for a free slot, #' + d.mine.pos + ' in their queue).' : ' (the week is over).') + '</p>'
+        : '<form id="rcf" class="preset-row" style="margin-top:12px;gap:8px"><input type="text" id="rcode" placeholder="Got a friend code?" maxlength="16" autocomplete="off" style="flex:1;min-width:160px;padding:10px 12px;border:1px solid #d9d3c2;border-radius:10px;font:inherit;background:#fff;text-transform:uppercase"><button class="btn primary" type="submit">Use code</button></form><div class="so-msg" id="rcm" role="status"></div>';
+      box.innerHTML = '<h2>Friend code</h2><p class="muted small" style="margin:4px 0 10px">Share your code. When a friend enters it you become friends, and for the next 7 days you earn <b>10% bonus XP</b> on everything they earn (it costs them nothing). Up to 3 friends can be linked at once; the rest wait in a queue and start as soon as a slot frees up.</p>' +
+        '<div class="fc-code"><b id="fcv">' + E(d.code) + '</b><button class="btn sm" id="fcc" type="button">Copy code</button><button class="btn sm" id="fcl" type="button">Copy link</button>' + (navigator.share ? '<button class="btn sm" id="fcs" type="button">Share</button>' : '') + '<span class="so-msg ok" id="fcm"></span></div>' +
+        '<div class="fc-slots">' + slots + '</div>' + (q.length ? '<p class="muted small" style="margin-top:8px">In the queue: ' + q.map(function (x) { return '#' + x.pos + ' ' + E(x.display_name || x.username); }).join(', ') + '</p>' : '') +
+        '<p class="muted small" style="margin-top:8px">Earned from links so far: <b>' + (d.total || 0).toLocaleString() + ' XP</b>' + (d.past ? ' · ' + d.past + ' finished' : '') + '</p>' + mine;
+      function copy(t, ok) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('fcm').textContent = ok; }, function () { prompt('Copy:', t); }); }
+      $('fcc').onclick = function () { copy(d.code, 'Code copied'); }; $('fcl').onclick = function () { copy(link, 'Link copied'); };
+      if ($('fcs')) $('fcs').onclick = function () { navigator.share({ title: 'Study Dashboards', text: 'Join me on Study Dashboards. Use my friend code ' + d.code, url: link }).catch(function () {}); };
+      var f = $('rcf'); if (f) f.onsubmit = function (e) { e.preventDefault(); S.redeemCode($('rcode').value).then(function () { fcode(); S.friends && 0; }).catch(function (er) { msg('rcm', S.friendly(er), 'err'); }); };
+    }).catch(function () { box.innerHTML = '<h2>Friend code</h2><p class="so-msg err">Could not load your friend code.</p>'; });
+  }
   function friends() {
     var inc = state.friends.filter(function (f) { return f.status === 'pending' && f.direction === 'in'; }), out = state.friends.filter(function (f) { return f.status === 'pending' && f.direction === 'out'; }),
       fr = state.friends.filter(function (f) { return f.status === 'accepted'; });
     var invite = location.origin + '/social?add=' + encodeURIComponent(state.me.username) + '#friends';
-    $('pane').innerHTML =
-      '<div class="card"><h2>Add a friend</h2><form class="preset-row" id="addf" style="margin-top:10px;gap:8px"><input type="text" id="who" placeholder="their username" autocomplete="off" maxlength="20" style="flex:1;min-width:180px;padding:10px 12px;border:1px solid #d9d3c2;border-radius:10px;font:inherit;background:#fff"><button class="btn primary" type="submit">Find</button></form>' +
+    $('pane').innerHTML = '<div class="card" id="fcode"><h2>Friend code</h2><p class="muted small">Loading…</p></div>' +
+      '<div class="card section"><h2>Add a friend</h2><form class="preset-row" id="addf" style="margin-top:10px;gap:8px"><input type="text" id="who" placeholder="their username" autocomplete="off" maxlength="20" style="flex:1;min-width:180px;padding:10px 12px;border:1px solid #d9d3c2;border-radius:10px;font:inherit;background:#fff"><button class="btn primary" type="submit">Find</button></form>' +
       '<div id="found" style="margin-top:10px"></div><p class="muted small" style="margin-top:12px">Or send them your invite link: <button class="btn sm" id="cp" type="button">Copy link</button> <span class="so-msg ok" id="cpm"></span></p></div>' +
       (inc.length ? '<div class="card section"><h2>Requests to you</h2>' + inc.map(function (f) { return row(f, '<button class="btn sm primary" data-act="accept" data-u="' + E(f.username) + '">Accept</button><button class="btn sm" data-act="decline" data-u="' + E(f.username) + '">Decline</button>'); }).join('') + '</div>' : '') +
       '<div class="card section"><h2>Friends (' + fr.length + ')</h2>' + (fr.length ? fr.map(function (f) { return row(f, '<button class="btn sm" data-act="remove" data-u="' + E(f.username) + '">Remove</button>', true); }).join('') : '<p class="muted" style="margin-top:8px">No friends yet. Find someone by username above.</p>') + '</div>' +
       (out.length ? '<div class="card section"><h2>Waiting for a reply</h2>' + out.map(function (f) { return row(f, '<button class="btn sm" data-act="remove" data-u="' + E(f.username) + '">Cancel</button>'); }).join('') + '</div>' : '');
     $('addf').onsubmit = function (e) { e.preventDefault(); find($('who').value); };
+    fcode();
     $('cp').onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(invite) : Promise.reject()).then(function () { $('cpm').textContent = 'Copied'; }, function () { prompt('Copy your invite link:', invite); }); };
     $('pane').onclick = function (e) {
       var b = e.target.closest('[data-act]'); if (!b) return; var u = b.dataset.u, a = b.dataset.act;
@@ -573,8 +607,8 @@
   function settings() {
     var m = state.me;
     $('pane').innerHTML = '<div class="card"><h2>Profile &amp; privacy</h2><form class="so-form" id="sf" style="margin-top:12px">' +
-      '<div id="pfpbox">' + pfpBlock(m) + '</div><label>Username<input type="text" id="su" value="' + E(m.username) + '" maxlength="20"></label><label>Display name<input type="text" id="sd" value="' + E(m.display_name) + '" maxlength="40"></label>' +
-      '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="sonl"' + (m.show_online !== false ? ' checked' : '') + '><span>Show when I am online<small>Friends see a green dot and your “last seen” time in chat. Turn off to appear offline.</small></span></label>' +
+      '<div id="pfpbox">' + pfpBlock(m) + '</div><p style="margin:0 0 10px"><button type="button" class="btn sm" id="replay-tour">↻ Replay the tutorial</button></p><label>Username<input type="text" id="su" value="' + E(m.username) + '" maxlength="20"></label><label>Display name<input type="text" id="sd" value="' + E(m.display_name) + '" maxlength="40"></label>' +
+      '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="snot"' + (window.HubChat && HubChat.notify.perm() === 'granted' && HubChat.notify.on() ? ' checked' : '') + (window.HubChat && HubChat.notify.supported ? '' : ' disabled') + '><span>Message notifications<small id="snotm">' + (window.HubChat && HubChat.notify.supported ? (HubChat.notify.perm() === 'denied' ? 'Blocked in your browser settings for this site.' : 'Get a notification for unread chat messages while the site is open in a tab.') : 'Not supported in this browser.') + '</small></span></label>' + '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="sonl"' + (m.show_online !== false ? ' checked' : '') + '><span>Show when I am online<small>Friends see a green dot and your “last seen” time in chat. Turn off to appear offline.</small></span></label>' +
       '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="sglob"' + (m.global_rank !== false ? ' checked' : '') + '><span>Show me on the global league boards<small>Others can see your display name, avatar, level and XP for the period. Needs “find me by username” on. Friends are unaffected.</small></span></label>' +
       '<label class="so-opt" style="font-weight:600!important"><input type="checkbox" id="sdisc"' + (m.discoverable ? ' checked' : '') + '><span>Let people find me by username<small>Turn off to be invisible to strangers. Friends keep seeing you.</small></span></label>' +
       '<div><b style="font-size:.92rem">Activity feed sharing</b>' + opt('ss', 'basic', 'Basic', 'Level-ups, streaks and “finished a quiz”.', m.share_activity === 'basic') + opt('ss', 'full', 'Full', 'Also the subject and your score.', m.share_activity === 'full') + opt('ss', 'off', 'Nothing', 'Hidden from friends\' feeds.', m.share_activity === 'off') + '</div>' +
@@ -586,6 +620,8 @@
       '<div class="card section"><h2>Leave the social layer</h2><p class="muted" style="margin:6px 0 12px">Deletes your profile, XP, activity and friendships. Your quizzes and notes stay.</p><button class="btn danger" id="leave">Delete my social data</button></div>';
     bindClass($('clsbox2'), render);
     $('themeOn').onchange = function () { S.setThemeOn(this.checked); };
+    var sn = $('snot'); if (sn) sn.onchange = function () { if (sn.checked) { HubChat.notify.ask().then(function (p) { if (p !== 'granted') { sn.checked = false; $('snotm').textContent = p === 'denied' ? 'Blocked in your browser settings for this site.' : 'Permission was not given.'; } else HubChat.notify.set(true); }); } else HubChat.notify.set(false); };
+    var rp = document.getElementById('replay-tour'); if (rp) rp.onclick = function () { HubTour.start(0); };
     $('sonl').onchange = function () { S.setOnline(this.checked).then(function (n) { state.me = n; }); };
     bindPfp();
     [].forEach.call(document.querySelectorAll('input[name=cui]'), function (r) { r.onchange = function () { if (r.checked) S.setChatUi(r.value); }; });

@@ -2,14 +2,22 @@
 (function (w) {
   var S = w.HubSocial, I = w.HubIcons, C = w.HubChars, root = document.getElementById('arena'), code = root.dataset.code;
   var E = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var LAND = [['meadow', 'Meadow'], ['desert', 'Desert'], ['night', 'Night forest'], ['snow', 'Snowfield'], ['volcano', 'Volcano']];
+  var LAND = [['meadow', 'Meadow'], ['desert', 'Desert'], ['night', 'Night forest'], ['snow', 'Snowfield'], ['volcano', 'Volcano'], ['ruins', 'Sunset Ruins'], ['sky', 'Cloud Citadel'], ['dojo', 'Dojo'], ['colosseum', 'Colosseum'], ['neon', 'Neon Circuit'], ['cosmos', 'Cosmos']];
+  /* unlock rules (mirror arena_req() in social.sql): ['tier', n] = league tier n (level 5n+1), ['duels', n] = n duels played */
+  var LREQ = { ruins: ['tier', 1], sky: ['tier', 3], dojo: ['duels', 5], colosseum: ['duels', 25], neon: ['duels', 50], cosmos: ['duels', 100] };
+  w.HubArena = { scene: function (k) { return scene(k); }, LAND: LAND };
+  function landLock(k) {
+    var r = LREQ[k], m = S.cachedMe && S.cachedMe(); if (!r || !m) return '';
+    if (r[0] === 'tier') { var t = Math.min(7, Math.floor((S.level(m.xp, m.cls).level - 1) / 5)); return t >= r[1] ? '' : 'Level ' + (r[1] * 5 + 1); }
+    var n = (m.stats && m.stats.duels) || 0; return n >= r[1] ? '' : n + ' / ' + r[1] + ' duels';
+  }
   var st = null, id = null, lastEv = 0, timer = null, chan = null, busy = false, view = null, viewRes = null, picked = null, notice = '', saveT = null, lastStatus = '', fxBusy = {}, deadQ = 0, deadT = 0, deadS = 0, stageBuilt = false, pose = { host: 'idle', guest: 'idle' }, big = false, curMode = null, mqL = w.matchMedia ? w.matchMedia('(orientation: landscape) and (max-height: 520px)') : { matches: false }, cardCache = {}, shownAt = 0, revealIdx = -1, revealT = null, readied = false, lastOk = Date.now(), rtt = 150, flashUntil = 0, offEl = null;
 
   /* ---------- landscapes ---------- */
   function scene(k) {
     var g = 'x' + k, o = '', i, j;
-    var SKY = { meadow: ['#6ec3f0', '#e9f7ff'], desert: ['#f2a65a', '#fde9c4'], night: ['#0a1233', '#35477a'], snow: ['#9cc3e0', '#f4f9fd'], volcano: ['#1f0c10', '#c24a2a'] }[k];
-    var GR = { meadow: ['#6bb85a', '#47903d'], desert: ['#e0b46a', '#c28f3f'], night: ['#2c5a46', '#1b3a2c'], snow: ['#f1f6fa', '#c3d3e2'], volcano: ['#4a3a38', '#241b1a'] }[k];
+    var SKY = { meadow: ['#6ec3f0', '#e9f7ff'], desert: ['#f2a65a', '#fde9c4'], night: ['#0a1233', '#35477a'], snow: ['#9cc3e0', '#f4f9fd'], volcano: ['#1f0c10', '#c24a2a'], ruins: ['#f0a868', '#fde6c4'], sky: ['#3f86e0', '#dff1ff'], dojo: ['#3a2a22', '#8a6446'], colosseum: ['#6fb0e8', '#f8ead0'], neon: ['#10052a', '#4a1470'], cosmos: ['#01020c', '#1c1258'] }[k];
+    var GR = { meadow: ['#6bb85a', '#47903d'], desert: ['#e0b46a', '#c28f3f'], night: ['#2c5a46', '#1b3a2c'], snow: ['#f1f6fa', '#c3d3e2'], volcano: ['#4a3a38', '#241b1a'], ruins: ['#8aa06a', '#5c7646'], sky: ['#f2f8ff', '#bcd3ee'], dojo: ['#caa066', '#9a6c36'], colosseum: ['#ecd093', '#c8a25a'], neon: ['#1c0a3c', '#0a0422'], cosmos: ['#2c2258', '#120d32'] }[k];
     function cloud(x, y, s, c, op, cls) { return '<g class="' + (cls || 'dl-cl') + '" opacity="' + op + '" fill="' + c + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="0" cy="0" rx="62" ry="18"/><ellipse cx="34" cy="-12" rx="36" ry="18"/><ellipse cx="-30" cy="-9" rx="30" ry="14"/></g>'; }
     function pine(x, y, s, c1, c2) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-4" y="-6" width="8" height="22" fill="#5a3a22"/><path d="M0-96-26-46H-12L-34-8H34L12-46H26Z" fill="' + c1 + '"/><path d="M0-96 26-46H12L34-8H8Z" fill="' + c2 + '" opacity=".55"/></g>'; }
     function oak(x, y, s, c1, c2) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-6 20-4-30H4L6 20Z" fill="#6b4423"/><circle cx="0" cy="-52" r="34" fill="' + c1 + '"/><circle cx="-26" cy="-34" r="22" fill="' + c1 + '"/><circle cx="26" cy="-34" r="22" fill="' + c1 + '"/><circle cx="12" cy="-62" r="18" fill="' + c2 + '" opacity=".6"/></g>'; }
@@ -72,6 +80,63 @@
       o += '<g fill="#1c1213"><path d="M110 330l16-34 14 34zM850 332l18-40 16 40zM640 326l10-22 10 22z"/></g>';
       o += '<g transform="translate(300 330)" fill="#e8dcc0"><circle r="9"/><rect x="-6" y="6" width="12" height="4"/><circle cx="-3" cy="-1" r="2" fill="#222"/><circle cx="3" cy="-1" r="2" fill="#222"/></g>';
     }
+
+    if (k === 'ruins') {
+      o += '<circle cx="230" cy="190" r="120" fill="#ffd9a0" opacity=".35"/><circle cx="230" cy="190" r="64" fill="#fff0c8"/>';
+      o += cloud(560, 70, 1, '#ffe2c0', .6) + cloud(880, 130, .7, '#ffd0a0', .5, 'dl-cl dl-cl2');
+      o += mount([[0, 270], [200, 210], [380, 262], [620, 200], [860, 258], [1000, 226]], '#c98f6a');
+      o += '<path d="M0 282Q250 244 520 284T1000 270V400H0Z" fill="#9db374"/>';
+      for (i = 0; i < 5; i++) { var cx2 = 90 + i * 215 + (i % 2) * 20, ch = 70 + (i * 37) % 60; o += '<g transform="translate(' + cx2 + ' 316)"><rect x="-14" y="' + -ch + '" width="28" height="' + ch + '" fill="#e6d5b4" stroke="#b39a6c" stroke-width="2"/><rect x="-20" y="' + (-ch - 8) + '" width="40" height="10" fill="#d8c59f" stroke="#b39a6c" stroke-width="2"/><path d="M-6 ' + -ch + 'v' + ch + 'M6 ' + (-ch + 6) + 'v' + (ch - 6) + '" stroke="#b39a6c" stroke-width="1.4"/>' + (i % 2 ? '<path d="M-14 ' + (-ch * .4) + 'l12 -8 8 6 10 -4" stroke="#5f7a48" stroke-width="3" fill="none"/>' : '') + '</g>'; }
+      o += '<g transform="translate(500 316)"><path d="M-70 0V-110Q0 -190 70 -110V0H44V-100Q0 -150 -44 -100V0Z" fill="#e0cca4" stroke="#b39a6c" stroke-width="2.4"/><path d="M-70 -110Q0 -190 70 -110" fill="none" stroke="#c4aa7c" stroke-width="3"/><path d="M-66 -60q10 -10 14 0q10 -8 14 4" stroke="#5f7a48" stroke-width="3" fill="none"/></g>';
+      o += '<g fill="#b8a27a" stroke="#8e7a52" stroke-width="1.6"><path d="M120 332l26 -10 18 10 -10 12z"/><path d="M820 340l30 -8 14 12 -26 6z"/><path d="M640 334l18 -6 12 8 -16 8z"/></g>';
+      o += '<g class="dl-bd" stroke="#5a3a2a" stroke-width="2.4" fill="none"><path d="M300 100q8 -8 16 0q8 -8 16 0"/><path d="M360 80q6 -6 12 0q6 -6 12 0"/></g>';
+    }
+    if (k === 'sky') {
+      o += '<circle cx="800" cy="90" r="90" fill="#fff8d0" opacity=".4"/><circle cx="800" cy="90" r="46" fill="#fffbe0"/><g stroke="#fffbe0" stroke-width="3" opacity=".4">'; for (i = 0; i < 14; i++) o += '<path d="M800 90L' + (800 + Math.cos(i * .45) * 420) + ' ' + (90 + Math.sin(i * .45) * 420) + '"/>'; o += '</g>';
+      o += cloud(140, 90, 1.2, '#fff', .9) + cloud(480, 60, .9, '#fff', .85, 'dl-cl dl-cl2') + cloud(700, 160, 1, '#fff', .8);
+      o += '<g transform="translate(250 190)"><path d="M-80 0Q0 40 80 0Q60 -8 0 -8T-80 0Z" fill="#9cc47a"/><path d="M-70 4Q0 70 70 4Q40 30 0 34T-70 4Z" fill="#a98c6a"/><rect x="-14" y="-50" width="28" height="42" fill="#f4eee0" stroke="#bfb49a" stroke-width="2"/><path d="M-20 -50L0 -80 20 -50Z" fill="#6aa6e8"/><rect x="-4" y="-30" width="8" height="22" fill="#6a8fd0"/></g>';
+      o += '<g transform="translate(760 220) scale(.8)"><path d="M-80 0Q0 40 80 0Q60 -8 0 -8T-80 0Z" fill="#9cc47a"/><path d="M-70 4Q0 70 70 4Q40 30 0 34T-70 4Z" fill="#a98c6a"/><rect x="-30" y="-44" width="14" height="38" fill="#f4eee0" stroke="#bfb49a" stroke-width="2"/><rect x="10" y="-60" width="18" height="54" fill="#f4eee0" stroke="#bfb49a" stroke-width="2"/><path d="M6 -60L19 -86 32 -60Z" fill="#e87a6a"/></g>';
+      o += '<path d="M0 290Q200 262 420 292T800 272T1000 288V400H0Z" fill="#fff"/><path d="M0 316Q300 292 600 318T1000 308V400H0Z" fill="#e6f0fb"/>';
+      o += '<g class="dl-bd" stroke="#fff" stroke-width="2.4" fill="none"><path d="M520 130q8 -8 16 0q8 -8 16 0"/><path d="M590 110q6 -6 12 0q6 -6 12 0"/></g>';
+      for (i = 0; i < 7; i++) o += cloud(40 + i * 150, 336 + (i % 2) * 22, .7 + (i % 3) * .1, '#fff', .9);
+    }
+    if (k === 'dojo') {
+      o += '<rect width="1000" height="300" fill="#4a3426"/>';
+      for (i = 0; i < 9; i++) o += '<rect x="' + (i * 112 + 4) + '" y="40" width="104" height="236" fill="#f6efe0" stroke="#6a4a30" stroke-width="5"/><path d="M' + (i * 112 + 56) + ' 40V276M' + (i * 112 + 4) + ' 118H' + (i * 112 + 108) + 'M' + (i * 112 + 4) + ' 196H' + (i * 112 + 108) + '" stroke="#6a4a30" stroke-width="2.4"/>';
+      o += '<rect y="24" width="1000" height="22" fill="#2a1a12"/><rect y="270" width="1000" height="16" fill="#2a1a12"/>';
+      o += '<g transform="translate(500 60)"><path d="M-60 0H60V130L0 150 -60 130Z" fill="#b4281f" stroke="#5a0f0a" stroke-width="3"/><path d="M-26 34h52M-26 62h52M-26 90h52M0 22V110" stroke="#f4d98a" stroke-width="5" stroke-linecap="round"/></g>';
+      o += '<g transform="translate(150 70)"><path d="M-26 0V90" stroke="#2a1a12" stroke-width="3"/><ellipse cy="110" rx="30" ry="40" fill="#ee6a3a" stroke="#6a1a0a" stroke-width="3"/><ellipse cy="110" rx="14" ry="38" fill="#ffd23f" opacity=".5"/></g><g transform="translate(850 70)"><path d="M0 0V70" stroke="#2a1a12" stroke-width="3"/><ellipse cy="110" rx="30" ry="40" fill="#ee6a3a" stroke="#6a1a0a" stroke-width="3"/><ellipse cy="110" rx="14" ry="38" fill="#ffd23f" opacity=".5"/></g>';
+      o += '<g fill="#8a6446" stroke="#3a2418" stroke-width="2"><rect x="300" y="262" width="60" height="14"/><rect x="640" y="262" width="60" height="14"/></g><g transform="translate(330 250)"><path d="M0 0l8 -10 8 10z" fill="#e8dcc0" stroke="#7a6a4a" stroke-width="1.4"/></g>';
+      o += '<g fill="#fff6c0" opacity=".5">'; for (i = 0; i < 12; i++) o += '<circle class="dl-ff" cx="' + (60 + i * 80) + '" cy="' + (150 + (i * 37) % 100) + '" r="2" style="animation-delay:' + (i * .3) + 's"/>'; o += '</g>';
+    }
+    if (k === 'colosseum') {
+      o += cloud(200, 70, 1, '#fff', .8) + cloud(720, 54, .8, '#fff', .7, 'dl-cl dl-cl2');
+      o += '<path d="M0 300V150Q0 120 30 120H970Q1000 120 1000 150V300Z" fill="#dcc79a" stroke="#a98f5e" stroke-width="3"/>';
+      for (var r2 = 0; r2 < 3; r2++) for (i = 0; i < 14; i++) o += '<path d="M' + (i * 71 + 10) + ' ' + (r2 * 62 + 160) + 'v36q0 -34 26 -34t26 34v-36" fill="#8d7142" opacity=".75"/><path d="M' + (i * 71 + 10) + ' ' + (r2 * 62 + 196) + 'h52" stroke="#a98f5e" stroke-width="2"/>';
+      o += '<g>'; for (i = 0; i < 60; i++) o += '<circle cx="' + (14 + (i * 67) % 980) + '" cy="' + (134 + (i * 23) % 22) + '" r="5" fill="' + ['#d94a3a', '#3a6fd9', '#f2c94c', '#fff', '#5aa84a'][i % 5] + '" opacity=".85"/>'; o += '</g>';
+      o += '<g><path d="M120 120V70" stroke="#5a3a1a" stroke-width="3"/><path d="M120 72h44l-10 14 10 14h-44Z" fill="#b4281f"/></g><g><path d="M880 120V70" stroke="#5a3a1a" stroke-width="3"/><path d="M880 72h-44l10 14 -10 14h44Z" fill="#2a5fd0"/></g><g><path d="M500 120V60" stroke="#5a3a1a" stroke-width="3"/><path d="M500 62h44l-10 14 10 14h-44Z" fill="#f2c94c"/></g>';
+      o += '<path d="M0 300Q300 286 520 302T1000 292V400H0Z" fill="#e8d09a"/>';
+      o += '<g fill="none" stroke="#c4a566" stroke-width="2.4" opacity=".7"><ellipse cx="500" cy="350" rx="300" ry="26"/><ellipse cx="500" cy="350" rx="140" ry="12"/></g>';
+      o += '<g fill="#a98f5e"><path d="M130 336l12 -14 12 14zM840 342l10 -12 10 12z"/></g>';
+    }
+    if (k === 'neon') {
+      o += '<g fill="#fff">'; for (i = 0; i < 40; i++) o += '<circle class="' + (i % 4 === 0 ? 'dl-tw' : '') + '" cx="' + ((i * 151) % 1000) + '" cy="' + ((i * 47) % 150 + 6) + '" r="1.2" opacity=".8"/>'; o += '</g>';
+      o += '<circle cx="500" cy="210" r="150" fill="#ff3db8" opacity=".18"/><circle cx="500" cy="210" r="96" fill="#ff7ad0" opacity=".3"/>';
+      var cols = ['#00e5ff', '#ff3db8', '#b36bff', '#ffe03a'];
+      for (i = 0; i < 17; i++) { var bw = 40 + (i * 13) % 34, bh = 70 + (i * 61) % 130, bx = i * 62 - 6; o += '<rect x="' + bx + '" y="' + (300 - bh) + '" width="' + bw + '" height="' + bh + '" fill="#160a3a" stroke="' + cols[i % 4] + '" stroke-width="2"/>'; for (j = 0; j < 4; j++) o += '<rect class="' + ((i + j) % 3 === 0 ? 'dl-tw' : '') + '" x="' + (bx + 6 + (j % 2) * 16) + '" y="' + (300 - bh + 10 + Math.floor(j / 2) * 22) + '" width="8" height="10" fill="' + cols[(i + j) % 4] + '" opacity=".85"/>'; }
+      o += '<path d="M0 300H1000" stroke="#00e5ff" stroke-width="3"/><path d="M0 300H1000" stroke="#00e5ff" stroke-width="9" opacity=".3"/>';
+      o += '<g stroke="#ff3db8" stroke-width="1.6" opacity=".7">'; for (i = 0; i < 12; i++) o += '<path d="M500 300L' + (i * 100 - 100) + ' 400"/>'; for (j = 1; j < 6; j++) o += '<path d="M0 ' + (300 + j * j * 3.2) + 'H1000"/>'; o += '</g>';
+      o += '<g transform="translate(150 330)"><rect x="-26" y="-18" width="52" height="26" rx="5" fill="#160a3a" stroke="#00e5ff" stroke-width="2"/><circle cx="-10" cy="-5" r="3" fill="#00e5ff"/><circle cx="10" cy="-5" r="3" fill="#ff3db8"/></g>';
+    }
+    if (k === 'cosmos') {
+      o += '<g fill="#fff">'; for (i = 0; i < 110; i++) o += '<circle class="' + (i % 6 === 0 ? 'dl-tw' : '') + '" cx="' + ((i * 137) % 1000) + '" cy="' + ((i * 53) % 330 + 4) + '" r="' + (i % 5 ? .9 : 1.8) + '" opacity=".9"/>'; o += '</g>';
+      o += '<ellipse cx="300" cy="120" rx="260" ry="70" fill="#7a3ad0" opacity=".16" transform="rotate(-18 300 120)"/><ellipse cx="760" cy="200" rx="240" ry="60" fill="#2aa0e0" opacity=".14" transform="rotate(14 760 200)"/>';
+      o += '<g transform="translate(790 120)"><circle r="62" fill="#e8913a"/><path d="M-62 -10Q0 10 62 -10M-58 20Q0 40 58 20" stroke="#b5601f" stroke-width="8" fill="none" opacity=".6"/><ellipse rx="104" ry="16" fill="none" stroke="#f4d18a" stroke-width="6" opacity=".8" transform="rotate(-18)"/></g>';
+      o += '<g transform="translate(200 90)"><circle r="30" fill="#4a8fe0"/><path d="M-20 -8q12 -12 24 -2q4 14 -8 16q-12 4 -16 -14Z" fill="#5aa84a"/><circle cx="46" cy="-24" r="7" fill="#cfd6e0"/></g>';
+      o += '<g fill="#4a4278" stroke="#6a62a0" stroke-width="2"><path d="M420 214l40 -16 30 12 -6 28 -44 8z"/><path d="M640 260l26 -10 22 10 -4 18 -32 4z"/><path d="M60 250l22 -8 16 8 -4 14 -28 4z"/></g>';
+      o += '<path d="M0 300Q260 280 520 300T1000 292V400H0Z" fill="#3a2e70"/><g fill="#6a5ad0" opacity=".5"><circle cx="160" cy="340" r="10"/><circle cx="420" cy="360" r="6"/><circle cx="760" cy="346" r="12"/></g>';
+      o += '<g stroke="#8a7af0" stroke-width="2" fill="none" opacity=".5"><ellipse cx="500" cy="352" rx="280" ry="22"/><ellipse cx="500" cy="352" rx="120" ry="9"/></g>';
+    }
     o += '<rect y="300" width="1000" height="100" fill="url(#' + g + 'g)"/>';
     if (k === 'meadow') o += '<g stroke="#3f7d37" stroke-width="2" fill="none">'; else o += '<g stroke="' + GR[1] + '" stroke-width="2" fill="none" opacity=".6">';
     for (j = 0; j < 40; j++) { var gx = (j * 151) % 1000, gy = 352 + (j * 29) % 44; o += '<path d="M' + gx + ' ' + gy + 'l-3-8M' + gx + ' ' + gy + 'l1-9M' + gx + ' ' + gy + 'l4-7"/>'; }
@@ -113,7 +178,7 @@
   /* ---------- lobby ---------- */
   function lobby() {
     var s = st.settings, host = st.side === 'host', link = location.origin + '/duel/' + st.code;
-    var land = LAND.map(function (l) { return '<button type="button" class="dl-land' + (s.landscape === l[0] ? ' on' : '') + '" data-land="' + l[0] + '"' + (host ? '' : ' disabled') + '><span>' + scene(l[0]) + '</span><b>' + l[1] + '</b></button>'; }).join('');
+    var land = LAND.map(function (l) { var lk = host ? landLock(l[0]) : ''; return '<button type="button" class="dl-land' + (s.landscape === l[0] ? ' on' : '') + (lk ? ' locked' : '') + '" data-land="' + l[0] + '"' + (host && !lk ? '' : ' disabled') + '><span>' + scene(l[0]) + (lk ? '<i class="dl-lk">🔒 ' + lk + '</i>' : '') + '</span><b>' + l[1] + '</b></button>'; }).join('');
     function sel(key, vals, lab) { return '<label class="dl-fld">' + lab + '<select data-set="' + key + '"' + (host ? '' : ' disabled') + '>' + vals.map(function (v) { return '<option value="' + v[0] + '"' + (+s[key] === v[0] ? ' selected' : '') + '>' + v[1] + '</option>'; }).join('') + '</select></label>'; }
     root.innerHTML = '<div class="page-head"><p class="eyebrow">Duel lobby</p><h1>' + (host ? 'Invite your opponent.' : 'Waiting for the host.') + '</h1><p class="lede">' + st.total + ' questions. Answer first and correctly to strike (or heal). Lowest HP loses.</p></div>' +
       '<div class="dl-row">' + pcard(st.host, 'host') + '<div class="dl-vs">VS</div>' + pcard(st.guest, 'guest') + '</div>' +
@@ -287,10 +352,10 @@
     if (!view) { el.innerHTML = '<div class="muted" style="text-align:center;padding:14px">Get ready…</div>'; return; }
     var q = view, done = viewRes != null, kindL = q.kind === 'heal' ? '<span class="dl-k heal">💚 Heal round: first correct restores your HP</span>' : '<span class="dl-k atk">⚔️ Attack round: first correct strikes</span>';
     var locked = q.locked || (picked != null && picked.idx === q.idx && picked.wrong);
-    el.innerHTML = '<div class="dl-qh">' + kindL + '<span class="muted small">' + E(q.subject || '') + (q.section ? ' · ' + E(q.section) : '') + '</span></div><div class="dl-qt">' + E(q.text) + '</div><div class="dl-bar"><i id="dbar"></i></div>' +
+    el.innerHTML = '<div class="dl-qh">' + kindL + '<span class="muted small">' + E(q.subject || '') + (q.section ? ' · ' + E(q.section) : '') + '</span></div><div class="dl-qt">' + RT(q.text) + '</div><div class="dl-bar"><i id="dbar"></i></div>' +
       '<div class="dl-opts">' + q.options.map(function (o, i) {
         var c = ''; if (done && viewRes.ans === i) c = ' right'; else if (picked && picked.idx === q.idx && picked.c === i && picked.wrong) c = ' bad';
-        return '<button class="dl-opt' + c + '" data-o="' + i + '"' + (done || locked || (picked && picked.idx === q.idx && !picked.wrong) ? ' disabled' : '') + '><kbd>' + 'ABCDEF'[i] + '</kbd><span>' + E(o) + '</span></button>';
+        return '<button class="dl-opt' + c + '" data-o="' + i + '"' + (done || locked || (picked && picked.idx === q.idx && !picked.wrong) ? ' disabled' : '') + '><kbd>' + 'ABCDEF'[i] + '</kbd><span>' + RT(o) + '</span></button>';
       }).join('') + '</div><div class="dl-note">' + (done ? (viewRes.kind === 'miss' ? 'Nobody got it right in time.' : (viewRes.side === st.side ? 'You were first! ' : 'Your opponent was first. ') + (viewRes.ms != null ? '(' + (viewRes.ms / 1000).toFixed(2) + ' s)' : '')) : picked && picked.idx === q.idx && !picked.wrong ? 'Locked in! Checking who was first…' : locked ? 'Wrong answer. You are locked out of this one' + (q.other_locked ? ', and so is your opponent.' : '. Your opponent can still answer.') : (q.other_locked ? 'Your opponent got it wrong. Answer now!' : 'Be fast and be right.')) + '</div>';
     [].forEach.call(el.querySelectorAll('[data-o]'), function (b) { b.onclick = function () { answer(+b.dataset.o); }; });
   }
@@ -367,9 +432,32 @@
     msg(''); var dq = document.getElementById('dq'); if (dq) dq.hidden = true; var ff = document.getElementById('dff'); if (ff) ff.hidden = true; var fb = document.getElementById('dfs'); if (fb && curMode === 'classic') fb.hidden = true;
   }
 
+  /* a rematch draws new questions from the same topics and levels (as many as before, never repeating the last set unless the topics run dry) */
+  function RT(t) { return window.HubRich ? HubRich.html(t) : E(t); }
+  function shuf(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function freshQuestions() {
+    return Promise.all([S.rpc('duel_topics', { p_id: id }), fetch('/api/bank').then(function (r) { return r.json(); })]).then(function (x) {
+      var tp = x[0], B = x[1], want = {}, secs = {}, used = {}, lv = {};
+      (tp.sections || []).forEach(function (t) { want[(t.s || '') + '|' + (t.c || '') + '|' + (t.g || '')] = 1; });
+      (tp.used || []).forEach(function (q) { used[q] = 1; }); (tp.levels || []).forEach(function (l) { lv[l] = 1; });
+      B.subjects.forEach(function (sj) { sj.sections.forEach(function (sc) { if (want[sj.slug + '|' + sc.label + '|' + (sc.group || '')]) secs[sc.id] = 1; }); });
+      var pool = B.questions.filter(function (q) { return secs[q.c] && (!Object.keys(lv).length || lv[q.l]); });
+      if (pool.length < 3) return null;                              // unknown topics: fall back to replaying the old set
+      var n = Math.min(Math.max(3, tp.count || 10), 60), fresh = shuf(pool.filter(function (q) { return !used[q.q]; })), old = shuf(pool.filter(function (q) { return used[q.q]; }));
+      var pick = fresh.slice(0, n); if (pick.length < n) pick = pick.concat(old.slice(0, n - pick.length));
+      var lab = {}; B.subjects.forEach(function (sj) { sj.sections.forEach(function (sc) { lab[sc.id] = [sc.label, sc.group || '']; }); });
+      return shuf(pick).map(function (src) {
+        var order = shuf(src.o.map(function (_, i) { return i; }));
+        return { q: src.q, o: order.map(function (i) { return src.o[i]; }), a: order.indexOf(src.a), s: src.s, c: (lab[src.c] || [''])[0], g: (lab[src.c] || ['', ''])[1], l: src.l };
+      });
+    }).catch(function () { return null; });
+  }
   function again() {
     var b = document.getElementById('dagain'); if (!b) return;
-    b.onclick = function () { b.disabled = true; S.rpc('duel_rematch', { p_id: id }).then(function (r) { location.href = '/duel/' + r.code; }, function (e) { b.disabled = false; var m = document.getElementById('dagm'); if (m) m.textContent = S.friendly(e); }); };
+    b.onclick = function () {
+      b.disabled = true; var m0 = document.getElementById('dagm'); if (m0) m0.textContent = 'Shuffling new questions…';
+      freshQuestions().then(function (qs) { return S.rpc('duel_rematch', { p_id: id, p_questions: qs }); }).then(function (r) { location.href = '/duel/' + r.code; }, function (e) { b.disabled = false; var m = document.getElementById('dagm'); if (m) m.textContent = S.friendly(e); });
+    };
     clearInterval(again.t); again.t = setInterval(function () {
       S.rpc('duel_state', { p_id: id, p_after: 9e15 }).then(function (s) {
         var m = document.getElementById('dagm'), bb = document.getElementById('dagain'); if (!m || !bb) return;

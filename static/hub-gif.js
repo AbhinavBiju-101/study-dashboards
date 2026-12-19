@@ -130,7 +130,7 @@
 
     at(0);
     var sizeFull = [W, H];
-    return Promise.all([load(only(bake(live, anims), function (l) { return l === 'bg'; }, sizeFull)), load(only(bake(live, anims), function (l) { return l === ''; }, sizeFull))]).then(function (r) {
+    return Promise.all([load(only(bake(live, anims), function (l) { return l === 'bg' || (!hasPat && l === 'pat'); }, sizeFull)), load(only(bake(live, anims), function (l) { return l === ''; }, sizeFull))]).then(function (r) {
       L.bg = r[0]; L.above = r[1];
       var idxs = []; for (var k = 0; k < Math.ceil(n / patEvery); k++) idxs.push(k);
       return hasPat ? chain(idxs, function (k) { at(k * patEvery * 1000 / fps); return load(only(bake(live, anims), function (l) { return l === 'pat'; }, [pw, ph])).then(function (im) { patF[k] = im; prog(); }); }) : null;

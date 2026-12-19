@@ -269,3 +269,13 @@ html[data-cls=striker]{--brand:#c4571a;--bg:#fcf8f4;--soft:#faebe0;--line:#efdcc
 .boost-pop[hidden]{display:none}.boost-pop .bp-ic{font-size:26px;animation:bpz 1.6s ease-in-out infinite}.boost-pop b{font-size:14px}.boost-pop .bp-t{font-variant-numeric:tabular-nums;font-weight:700;color:#b9770e}.boost-pop a{color:var(--brand,#2f6b4f)}
 .bp-x{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#888;padding:0 2px}
 @keyframes bpin{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}@keyframes bpz{0%,100%{transform:scale(1)}50%{transform:scale(1.18) rotate(-8deg)}}
+
+/* code in questions */
+.rich-code{font:.86rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#1f2430;color:#e8ecf4;border-radius:8px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:pre;tab-size:4;text-align:left}.rich-code code{font:inherit;background:none;color:inherit;padding:0}
+.stem code,.opt code,.dl-qt code,.dl-opt code,.rv-stem code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:rgba(120,120,120,.18);border-radius:4px;padding:0 4px}
+.opt .rich-code,.dl-opt .rich-code{margin:2px 0;font-size:.8rem}.rich-p{display:block}
+
+/* second row of tabs inside Dashboards / Analysis */
+.subnav{border-top:1px solid var(--line);background:var(--soft,#f3efe3)}.subnav .wrap{display:flex;gap:4px;padding-top:6px;padding-bottom:6px;overflow-x:auto}
+.subnav a{padding:6px 14px;border-radius:999px;text-decoration:none;font-size:.88rem;font-weight:600;color:var(--muted);white-space:nowrap}.subnav a:hover{color:var(--ink);background:#fff}.subnav a[aria-current=page]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.hub-tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:20px}.hub-tile{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;transition:transform .12s,box-shadow .12s}.hub-tile:hover{transform:translateY(-2px)}.hub-tile .em{font-size:2rem}.hub-tile h2{margin:8px 0 4px;font-size:1.25rem}.hub-tile p{margin:0;color:var(--muted)}

@@ -289,3 +289,21 @@ Re-run `supabase/social.sql` (adds `page_reads`, `social_page_reads`, new `socia
 - Chat presence: online dot, "last seen", online count for groups; `social_ping`, opt-out under Settings (`show_online`).
 - Profile pictures: class-character poses/views and generated icons (`pfp:` avatars), or back to the Google photo; `social_set_avatar`.
 Re-run `supabase/social.sql`.
+
+## Polish wave 8
+- Friend codes (`social_friend_codes`, `social_redeem_code`, table `friend_links`): entering a code makes you friends; the giver earns 10% of your XP for 7 days. 3 live links per giver, the rest queue. Share link: `/?code=XXXX`.
+- Welcome bonus for new accounts: 200 XP and a 30 min double-XP booster (not on weekends). Classes now unlock at level 3.
+- New arenas: Sunset Ruins (tier 1), Cloud Citadel (tier 3), Dojo (5 duels), Colosseum (25), Neon Circuit (50), Cosmos (100); `arena_req()` / `arena_ok()`.
+- Critical attack / heal style cosmetics (slots `catk`, `cheal`, `static/hub-critfx.js`), wardrobe has a Play button.
+- Profile pictures use your equipped cosmetics (kept in sync by `pfp_sync`).
+- League breakthrough fix (class clash with the booster timer), empty history placeholders, quieter chest "i", GIF export now includes static card patterns.
+- Guided tour (`static/hub-tour.js`) after first sign-in; replay from Friends → Settings.
+- Rematch draws new questions from the same topics (`duel_topics`, `duel_rematch(uuid, jsonb)`).
+Re-run `supabase/social.sql`.
+
+## Polish wave 9
+- Code blocks in questions: `static/hub-rich.js` renders fenced/indented code and `inline code` in quiz, duel and review text; `hub-dashrich.js` does the same inside subject dashboards (e.g. bacse104).
+- Message notifications: permission banner in the chat list and a toggle in Socials → Settings; `/sw.js` service worker. Works while a tab is open (true background push would need a push server).
+- Keep-alive: `/healthz` plus `.github/workflows/keepalive.yml` (every 10 min, 07:00–17:00 IST). Set the repo variable `SITE_URL` to your Render URL.
+- Top bar: Dashboards (Subjects, Mixed quiz, My notes), Analysis (Progress, Review, Insights), Socials, Duel, Account. Home and the Level chip are gone; the logo goes home.
+- Tour updated (15 steps).

@@ -108,7 +108,8 @@
       body.className = 'hc-body hc-list';
       var rows = st.groups.map(function (g) { return { g: g, at: g.last_at || '' }; }).concat(st.inbox.map(function (f) { return { f: f, at: f.last_at || '' }; }));
       rows.sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : 0; });
-      body.innerHTML = '<button type="button" class="hc-item hc-newg"><span class="hc-gav">＋</span><span class="hc-meta"><b>New group</b><small>Chat with several friends</small></span></button>' +
+      var nbar = ('Notification' in w && Notification.permission === 'default' && !localStorage.getItem('hub.notif.skip')) ? '<div class="hc-nbar">🔔 <span>Get a notification when a message arrives?</span><button type="button" class="hc-non">Turn on</button><button type="button" class="hc-noff" aria-label="Not now">✕</button></div>' : '';
+      body.innerHTML = nbar + '<button type="button" class="hc-item hc-newg"><span class="hc-gav">＋</span><span class="hc-meta"><b>New group</b><small>Chat with several friends</small></span></button>' +
       (rows.length ? rows.map(function (r) {
         if (r.g) { var g = r.g, gp = g.last_at && g.last_body != null ? (g.last_kind === 'sys' ? '' : (g.last_mine ? 'You: ' : (g.last_by ? g.last_by.split(' ')[0] + ': ' : ''))) + (g.last_att && !g.last_body ? '📎 Attachment' : g.last_body) : 'No messages yet';
           return '<button type="button" class="hc-item" data-g="' + g.id + '"><span class="hc-gav">👥</span><span class="hc-meta"><b>' + E(g.name) + (g.online ? ' <span class="hc-on hc-onn">● ' + g.online + ' online</span>' : '') + '</b><small>' + E(gp) + '</small></span>' + (g.unread ? '<span class="hc-n">' + g.unread + '</span>' : '') + '</button>'; }
@@ -118,6 +119,7 @@
       [].forEach.call(body.querySelectorAll('.hc-item[data-u]'), function (b) { b.onclick = function () { openThread(b.dataset.u); }; });
       [].forEach.call(body.querySelectorAll('.hc-item[data-g]'), function (b) { b.onclick = function () { openThread('g:' + b.dataset.g); }; });
       body.querySelector('.hc-newg').onclick = newGroup;
+      var nb = body.querySelector('.hc-non'); if (nb) { nb.onclick = function () { nAsk(); }; body.querySelector('.hc-noff').onclick = function () { try { localStorage.setItem('hub.notif.skip', '1'); } catch (e) {} renderAll(); }; }
     } else {
       paintHead();
       body.className = 'hc-body hc-thread';
@@ -341,8 +343,32 @@
   }
 
   /* ---------- data ---------- */
+  /* ---------- notifications for unread messages ---------- */
+  var NK = 'hub.notif', nseen = null, swReg = null;
+  function nOn() { try { return localStorage.getItem(NK) !== 'off'; } catch (e) { return true; } }
+  function nCan() { return 'Notification' in w && Notification.permission === 'granted' && nOn(); }
+  function nSetup() { if ('serviceWorker' in navigator && !swReg) navigator.serviceWorker.register('/sw.js').then(function (r) { swReg = r; }, function () {}); }
+  function nAsk() {
+    if (!('Notification' in w)) return Promise.resolve('unsupported');
+    try { localStorage.setItem(NK, 'on'); } catch (e) {}
+    return Promise.resolve(Notification.requestPermission()).then(function (p) { if (p === 'granted') nSetup(); renderAll(); return p; });
+  }
+  function nShow(title, body, who, tag) {
+    var o = { body: body, tag: tag, icon: '/static/apple-touch-icon.png', badge: '/static/favicon-32.png', data: { url: '/social', who: who } };
+    try { if (swReg && swReg.showNotification) return swReg.showNotification(title, o); var n = new Notification(title, o); n.onclick = function () { w.focus(); n.close(); w.HubChat && w.HubChat.open(who); }; } catch (e) {}
+  }
+  function notifyNew() {
+    var cur = {}, first = nseen === null;
+    st.inbox.forEach(function (f) { cur['u:' + f.username] = [+f.unread || 0, f.display_name || f.username, f.last_att && !f.last_body ? '📎 Attachment' : f.last_body, f.username]; });
+    st.groups.forEach(function (g) { cur['g:' + g.id] = [+g.unread || 0, g.name, (g.last_by ? g.last_by.split(' ')[0] + ': ' : '') + (g.last_att && !g.last_body ? '📎 Attachment' : g.last_body || ''), 'g:' + g.id]; });
+    if (!first && nCan() && (document.hidden || !st.open)) {
+      Object.keys(cur).forEach(function (k) { var c = cur[k], p = nseen[k] || 0; if (c[0] > p && !(st.open && st.cur && ((k === 'u:' + st.cur) || (gid() && k === 'g:' + gid())))) nShow(c[1], c[2] || 'New message', c[3], k); });
+    }
+    nseen = {}; Object.keys(cur).forEach(function (k) { nseen[k] = cur[k][0]; });
+  }
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'open-chat' && e.data.who) open(e.data.who); });
   function refreshInbox() {
-    return Promise.all([S.rpc('social_inbox'), S.rpc('group_inbox').catch(function () { return st.groups; })]).then(function (x) { st.inbox = x[0] || []; st.groups = x[1] || []; if (!st.cur) renderAll(); else { renderBadge(); paintHead(); } }, function () {});
+    return Promise.all([S.rpc('social_inbox'), S.rpc('group_inbox').catch(function () { return st.groups; })]).then(function (x) { st.inbox = x[0] || []; st.groups = x[1] || []; notifyNew(); if (!st.cur) renderAll(); else { renderBadge(); paintHead(); } }, function () {});
   }
   function openThread(u) {
     st.cur = u; st.msgs = []; st.lastId = 0; st.pending = null; st.editing = null; st.shown = null; st.moments = []; closeMenu(); renderAll(); err('');
@@ -469,10 +495,11 @@
     var on = !!(m && m.username);
     if (!on) { if (root) root.hidden = true; st.open = false; return; }
     mount(); root.hidden = false; look(m);
+    if ('Notification' in w && Notification.permission === 'granted') nSetup();
     if (!st.timer) { refreshInbox(); st.timer = setInterval(poll, 4000); }
     if (!st.pt) { var pg = function () { if (!d.hidden && S.ping) S.ping().then(null, function () {}); }; pg(); st.pt = setInterval(pg, 45000); }
   }
-  w.HubChat = { open: open, md: md, restyle: function (m) { if (m) look(m); } };
+  w.HubChat = { notify: { supported: 'Notification' in w, ask: nAsk, perm: function () { return 'Notification' in w ? Notification.permission : 'unsupported'; }, on: nOn, set: function (v) { try { localStorage.setItem(NK, v ? 'on' : 'off'); } catch (e) {} if (v && 'Notification' in w && Notification.permission === 'granted') nSetup(); } }, open: open, md: md, restyle: function (m) { if (m) look(m); } };
   d.addEventListener('hubsocial', function (e) { sync(e.detail); });
   d.addEventListener('visibilitychange', function () { if (!d.hidden && root && !root.hidden) poll(); });
   var c0 = null; try { c0 = JSON.parse(localStorage.getItem('hub.social.me') || 'null'); } catch (e) {}

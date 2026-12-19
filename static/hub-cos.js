@@ -215,7 +215,7 @@
   function layers(cls, ids, a) {
     var L = { aura: '', back: '', chest: '', head: '', weapon: '' }, C = w.HubIcons.CLASSES[cls], seen = {};
     (ids || []).forEach(function (id) {
-      var c = BY[id]; if (!c || c.cls !== cls || seen[c.slot]) return; seen[c.slot] = 1;
+      var c = BY[id]; if (!c || c.crit || c.cls !== cls || seen[c.slot]) return; seen[c.slot] = 1;
       var g = c.draw(C.c, C.d), t = c.slot === 'head' ? a.hx + ' ' + a.hy : c.slot === 'aura' ? a.gx + ' 238' : c.slot === 'weapon' ? a.fx + ' ' + a.fy + ') rotate(' + a.wa + (a.atk ? ') scale(.74' : '') : a.sx + ' 0';
       L[c.slot] += '<g class="hcos" data-cosid="' + id + '" transform="translate(' + t + ')">' + g + '</g>';
     });

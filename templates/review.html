@@ -72,7 +72,7 @@
         return '<div class="rv-opt' + (hide ? '' : cls) + '" data-k="' + k + '"><b>' + String.fromCharCode(65 + k) + '</b><span>' + esc(t) + '</span></div>';
       }).join('');
       html += '<div class="card rv-q"><div class="rv-tag"><span>' + esc(subj(x.subject)) + '</span>' + (x.sec ? '<span>' + esc(x.sec) + '</span>' : '') + (x.lv ? '<span>' + esc(x.lv) + '</span>' : '') + (x.r === -1 ? '<span class="sk">Skipped</span>' : '') + '</div>' +
-        '<p class="rv-stem">' + esc(x.q) + '</p>' + (opts || '<p class="rv-note">The options were not saved for this one.</p>') +
+        '<div class="rv-stem">' + (window.HubRich ? HubRich.html(x.q) : esc(x.q)) + '</div>' + (opts || '<p class="rv-note">The options were not saved for this one.</p>') +
         (hide && opts ? '<button class="btn sm rv-show" type="button" data-show="' + n + '">Show answer</button>' : '') +
         (!hide && x.c != null && x.o ? '<p class="rv-note">You chose <b>' + String.fromCharCode(65 + x.c) + '</b>' + (x.a != null ? ', the right answer is <b>' + String.fromCharCode(65 + x.a) + '</b>.' : '.') + '</p>' : '') + '</div>';
       n++;

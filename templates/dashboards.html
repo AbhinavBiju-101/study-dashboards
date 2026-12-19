@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dashboards · Study Dashboards{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Dashboards</p>
+    <h1>Study.</h1>
+    <p class="lede">Open a subject for illustrated notes, mix topics from many subjects into one quiz, or keep your own notes.</p>
+  </div>
+  <div class="hub-tiles">
+    <a class="hub-tile" href="/subjects"><span class="em">📚</span><h2>Subjects</h2><p>{{ subjects|length }} subjects, each with notes, a syllabus tree and a quiz.</p></a>
+    <a class="hub-tile" href="/quiz"><span class="em">📝</span><h2>Mixed quiz</h2><p>Pick topics and levels across subjects and earn XP for every answer.</p></a>
+    <a class="hub-tile" href="/notes"><span class="em">🗒️</span><h2>My notes</h2><p>Your own notes and highlights, saved in this browser.</p></a>
+  </div>
+</div>
+{% endblock %}

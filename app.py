@@ -16,7 +16,7 @@ import sys
 import threading
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, redirect, render_template, request, send_from_directory
+from flask import Flask, abort, jsonify, make_response, redirect, render_template, request, send_from_directory
 from werkzeug.middleware.dispatcher import DispatcherMiddleware
 
 from banks import build_bank
@@ -93,12 +93,12 @@ def load_subapp(slug):
             tail += '<script src="/static/hub-marking.js" data-mode="setup"></script>'
         if request.path == "/quiz/start" or "hubRecord(" in page:  # quiz result screens call hubRecord() to save progress here
             tail += ('<script src="/static/hub-store.js"></script><script src="/static/hub-marking.js"></script><script src="/static/hub-auth.js"></script>'
-                     f'<script src="/static/hub-qid.js"></script><script src="/static/hub-record.js" data-slug="{slug}"></script><script src="/static/hub-icons.js"></script><script src="/static/hub-animpat.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-cos.js"></script><script src="/static/hub-cosfx.js"></script><script src="/static/hub-cosfx2.js"></script><script src="/static/hub-social.js"></script>')
+                     f'<script src="/static/hub-qid.js"></script><script src="/static/hub-record.js" data-slug="{slug}"></script><script src="/static/hub-icons.js"></script><script src="/static/hub-animpat.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-cos.js"></script><script src="/static/hub-critfx.js"></script><script src="/static/hub-rich.js"></script><script src="/static/hub-dashrich.js"></script><script src="/static/hub-cosfx.js"></script><script src="/static/hub-cosfx2.js"></script><script src="/static/hub-social.js"></script>')
         if not request.path.startswith("/quiz") and "hubRecord(" not in page:        # friend chat on dashboard pages, but never while taking a quiz
             if "hub-auth.js" not in tail:
                 tail += '<script src="/static/hub-auth.js"></script>'
             if "hub-icons.js" not in tail:
-                tail += '<script src="/static/hub-icons.js"></script><script src="/static/hub-animpat.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-cos.js"></script><script src="/static/hub-cosfx.js"></script><script src="/static/hub-cosfx2.js"></script>'
+                tail += '<script src="/static/hub-icons.js"></script><script src="/static/hub-animpat.js"></script><script src="/static/hub-chars.js"></script><script src="/static/hub-cos.js"></script><script src="/static/hub-critfx.js"></script><script src="/static/hub-rich.js"></script><script src="/static/hub-dashrich.js"></script><script src="/static/hub-cosfx.js"></script><script src="/static/hub-cosfx2.js"></script>'
             if "hub-social.js" not in tail:
                 tail += '<script src="/static/hub-social.js"></script><script src="/static/hub-celebrate.js"></script>'
             tail += '<link rel="stylesheet" href="/static/hub-chat.css"><link rel="stylesheet" href="/static/hub-anim.css"><script src="/static/hub-chat.js"></script>'
@@ -157,18 +157,37 @@ def subject_cards():
 def shared():
     public = {s["slug"]: {"code": s["code"], "title": s["title"], "accent": s["accent"], "sem": s.get("sem", 1)} for s in SUBJECTS}
     return {"subjects_json": json.dumps(public), "nav": [
-        ("home", "/", "Home"), ("subjects", "/subjects", "Subjects"), ("quiz", "/quiz", "Mixed quiz"),
-        ("progress", "/progress", "Progress"), ("review", "/review", "Review"), ("insights", "/insights", "Insights"), ("social", "/social", "Friends"), ("duel", "/duel", "Duel"), ("notes", "/notes", "My notes"), ("account", "/account", "Account")]}
+        ("dashboards", "/dashboards", "Dashboards"), ("analysis", "/analysis", "Analysis"), ("social", "/social", "Socials"),
+        ("duel", "/duel", "Duel"), ("account", "/account", "Account")],
+        "groups": GROUPS}
+
+
+# the top bar shows one entry per group; pages inside a group get a second row of tabs
+GROUPS = {
+    "dashboards": [("subjects", "/subjects", "Subjects"), ("quiz", "/quiz", "Mixed quiz"), ("notes", "/notes", "My notes")],
+    "analysis": [("progress", "/progress", "Progress"), ("review", "/review", "Review"), ("insights", "/insights", "Insights")],
+}
+GROUP_OF = {k: g for g, items in GROUPS.items() for k, _, _ in items}
 
 
 def page(template, active, **ctx):
-    return render_template(template, active=active, **ctx)
+    return render_template(template, active=active, section=GROUP_OF.get(active, active), **ctx)
 
 
 @hub.route("/")
 def home():
     cards = subject_cards()
     return page("home.html", "home", subjects=cards, total_q=sum(c["questions"] for c in cards if c["qlabel"] == "questions"))
+
+
+@hub.route("/dashboards")
+def dashboards_page():
+    return page("dashboards.html", "dashboards", subjects=subject_cards())
+
+
+@hub.route("/analysis")
+def analysis_page():
+    return page("analysis.html", "analysis")
 
 
 @hub.route("/subjects")
@@ -233,6 +252,21 @@ def search():
     return page("search.html", "search", q=request.args.get("q", ""), subject=request.args.get("subject", ""))
 
 
+@hub.route("/healthz")
+def healthz():
+    resp = make_response("ok")
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@hub.route("/sw.js")
+def service_worker():
+    resp = send_from_directory(hub.static_folder, "sw.js", mimetype="text/javascript")
+    resp.headers["Service-Worker-Allowed"] = "/"
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
 @hub.route("/api/bank")
 def api_bank():
     resp = jsonify(bank())
@@ -290,11 +324,6 @@ def api_config():
     resp = jsonify({"enabled": bool(url and key), "url": url, "anonKey": key})
     resp.headers["Cache-Control"] = "no-store"
     return resp
-
-
-@hub.route("/healthz")
-def healthz():
-    return "ok"
 
 
 @hub.route("/favicon.ico")

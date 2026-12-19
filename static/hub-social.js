@@ -34,7 +34,7 @@
   [['rare_gauntlet', 'Iron Gauntlet', '🧤'], ['rare_ghost', 'Arena Ghost', '👻'], ['rare_warbanner', 'War Banner', '🚩']].forEach(function (a) { ACH[a[0]] = [a[1], 'Found in the daily chest', a[2], 0, 1]; });
   var ACH_ORDER = Object.keys(ACH);
   var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', chest_not_ready: 'Earn 150 XP today to unlock the chest.', chest_opened: 'You already opened today\'s chest. A new one arrives tomorrow.', item_locked: 'You have not found that yet.', bad_item: 'Unknown item.', already_sent: 'You already sent that.', bad_kind: 'Unknown reaction.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.', duel_not_found: 'That duel does not exist any more, or you are not in it.', duel_full: 'This duel already has two players.', duel_started: 'The duel has already started.', duel_not_ready: 'Wait for your opponent to join first.', bad_settings: 'Those duel settings are not allowed.', bad_cosmetics: 'That combination does not work. You can wear one cosmetic per slot (5 max) from your class.', bad_questions: 'The question set was not accepted. Pick between 3 and 60 questions.' };
-  MSG2.bad_avatar = 'That picture is not allowed.'; MSG2.no_item = 'You do not have that item.'; MSG2.weekend_boost = 'Weekends already pay double XP, so boosters can only be used on weekdays.'; MSG2.boost_active = 'A different booster is already running. Let it finish first.'; MSG2.bad_item = 'Unknown item.'; MSG2.bonus_not_ready = 'The check-in bonus is not ready yet.'; MSG2.quest_not_done = 'That quest is not finished yet.'; MSG2.quest_claimed = 'You already claimed that reward.'; MSG2.bad_quest = 'Unknown quest.'; MSG2.breakthrough_not_ready = 'You need twice the promotion XP for a breakthrough.'; MSG2.league_top = 'You are already in the top league.'; MSG2.bad_league = 'Unknown league.';
+  MSG2.arena_locked = 'You have not unlocked that arena yet.'; MSG2.code_used = 'You have already used a friend code.'; MSG2.bad_code = 'That friend code does not exist.'; MSG2.own_code = 'That is your own code.'; MSG2.bad_avatar = 'That picture is not allowed.'; MSG2.no_item = 'You do not have that item.'; MSG2.weekend_boost = 'Weekends already pay double XP, so boosters can only be used on weekdays.'; MSG2.boost_active = 'A different booster is already running. Let it finish first.'; MSG2.bad_item = 'Unknown item.'; MSG2.bonus_not_ready = 'The check-in bonus is not ready yet.'; MSG2.quest_not_done = 'That quest is not finished yet.'; MSG2.quest_claimed = 'You already claimed that reward.'; MSG2.bad_quest = 'Unknown quest.'; MSG2.breakthrough_not_ready = 'You need twice the promotion XP for a breakthrough.'; MSG2.league_top = 'You are already in the top league.'; MSG2.bad_league = 'Unknown league.';
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
   /* consumables: only the daily chest drops them */
   var ITEMS = { freeze: ['Streak freeze', '🧊', 'common', 'Saves your streak if you miss a day. Used automatically.'], freeze2: ['Double freeze', '🧊', 'rare', 'Two streak freezes in one.'],
@@ -69,8 +69,8 @@
     rocket: 'M12 2c4 2 6 6 6 10l-3 3H9l-3-3c0-4 2-8 6-10z M9 15l-3 4 4-1 M15 15l3 4-4-1 M12 8a1.5 1.5 0 100 3 1.5 1.5 0 000-3z', atom: 'M12 10.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z M12 4c5 0 9 3.6 9 8s-4 8-9 8-9-3.6-9-8 4-8 9-8z M5 5c3-2 9 2 13 9 M19 5c-3-2-9 2-13 9' };
   var PF_NAMES = Object.keys(PF_ICONS);
   function pfpParse(a) {
-    var m = /^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):([0-7])$/.exec(a || '');
-    if (m) { var C = window.HubIcons && HubIcons.CLASSES && HubIcons.CLASSES[m[1]]; return { cls: m[1], pose: m[2], view: m[3], tier: +m[4], bg: 'linear-gradient(160deg,' + (C ? C.tint : '#e8eef5') + ',' + (C ? C.c + '66' : '#cdd8e4') + ')' }; }
+    var m = /^pfp:(warrior|archer|wizard|engineer|striker):(idle|attack|hit|win|lose):(head|bust|full):([0-7])(?::([a-z0-9_.]*))?$/.exec(a || '');
+    if (m) { var C = window.HubIcons && HubIcons.CLASSES && HubIcons.CLASSES[m[1]]; return { cls: m[1], pose: m[2], view: m[3], tier: +m[4], cos: m[5] ? m[5].split('.') : [], bg: 'linear-gradient(160deg,' + (C ? C.tint : '#e8eef5') + ',' + (C ? C.c + '66' : '#cdd8e4') + ')' }; }
     m = /^pfp:i:([a-z]{2,12}):([0-9])$/.exec(a || '');
     if (m && PF_ICONS[m[1]]) return { icon: m[1], col: +m[2], bg: 'hsl(' + (m[2] * 36 + 200) % 360 + ',55%,46%)' };
     return null;
@@ -79,7 +79,7 @@
     if (pf.icon) return '<svg viewBox="0 0 24 24" width="' + Math.round(size * .62) + '" height="' + Math.round(size * .62) + '" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + PF_ICONS[pf.icon] + '"/></svg>';
     if (!window.HubChars) return '';
     var V = { head: [100, 76, 112], bust: [100, 100, 190], full: [100, 120, 270] }[pf.view], u = size / V[2];
-    var svg = HubChars.svg(pf.cls, pf.tier, pf.pose, { size: 100, id: 'pf' + pf.cls + pf.pose + pf.tier });
+    var svg = HubChars.svg(pf.cls, pf.tier, pf.pose, { size: 100, id: 'pf' + pf.cls + pf.pose + pf.tier + (pf.cos || []).length, cos: pf.cos });
     return svg.replace('<svg ', '<svg style="position:absolute;max-width:none;width:' + (240 * u).toFixed(1) + 'px;height:' + (280 * u).toFixed(1) + 'px;left:' + (size / 2 - (V[0] + 20) * u).toFixed(1) + 'px;top:' + (size / 2 - (V[1] + 20) * u).toFixed(1) + 'px" ');
   }
   function avatar(p, size) {
@@ -235,8 +235,17 @@
     }).then(function (r) { if (r.error) throw new Error(r.error.message || 'request failed'); return r.data; });
   }
   function emit() { listeners.forEach(function (f) { try { f(memo); } catch (e) {} }); document.dispatchEvent(new CustomEvent('hubsocial', { detail: memo })); }
+  /* a friend code arrives as ?code=XXXX on any page: keep it until there is a profile to link it to */
+  try { var qc = new URLSearchParams(location.search).get('code'); if (qc && /^[A-Za-z0-9]{4,16}$/.test(qc)) localStorage.setItem('hub.fcode', qc.toUpperCase()); } catch (e) {}
+  var redeeming = false;
+  function autoRedeem(m) {
+    var c = null; try { c = localStorage.getItem('hub.fcode'); } catch (e) {}
+    if (!c || redeeming || !m || !m.username) return; redeeming = true;
+    rpc('social_redeem_code', { p_code: c }).then(function (r) { try { localStorage.removeItem('hub.fcode'); } catch (e) {} toast('🤝 Friend code applied: you are now friends with @' + r.giver + (r.status === 'queued' ? ' (waiting for a free slot)' : '. They earn a bit of your XP for a week.')); }, function (e) {
+      var k = e && (e.message || e.code || ''); if (/code_used|bad_code|own_code/.test(String(k))) { try { localStorage.removeItem('hub.fcode'); } catch (x) {} } redeeming = false; });
+  }
   function setMe(m) {
-    memo = m; memoSet = true; memoT = Date.now();
+    memo = m; setTimeout(function () { autoRedeem(m); }, 800); memoSet = true; memoT = Date.now();
     try { if (m) localStorage.setItem(CK, JSON.stringify(m)); else localStorage.removeItem(CK); } catch (e) {}
     applyTheme(m && m.username ? m.cls : (m === undefined ? 'none' : 'none')); paint(); emit(); if (w.HubCelebrate && m) { try { w.HubCelebrate.check(m); } catch (e) {} }
   }
@@ -263,6 +272,9 @@
     respond: function (u, yes) { return rpc('social_respond', { p_username: u, p_accept: !!yes }); },
     remove: function (u) { return rpc('social_remove', { p_username: u }); },
     card: function (u) { return rpc('social_card', { p_username: u }); },
+    cachedMe: function () { return memoSet ? memo : null; },
+    friendCodes: function () { return rpc('social_friend_codes'); },
+    redeemCode: function (c) { return rpc('social_redeem_code', { p_code: c }); },
     allocateFreeze: function (k) { return rpc('social_allocate_freeze', { p_kind: k }).then(function (r) { return me(true).then(function () { return r; }); }); },
     duelHistory: function () { return rpc('social_duel_history', { p_limit: 60 }); },
     setAvatar: function (a) { return rpc('social_set_avatar', { p_avatar: a || '' }).then(function (m) { return me(true).then(function () { return m; }); }); },
@@ -464,7 +476,7 @@
       if (m.chest && before.chest && !before.chest.opened && before.chest.xp < before.chest.goal && m.chest.xp >= m.chest.goal && !m.chest.opened) extra += '<div style="font-weight:700;font-size:12px;margin-top:2px">🎁 Your daily chest is ready! Open it on the home page or Profile.</div>';
       if ((m.unlocked || []).length > (before.unlocked || []).length) extra += '<div style="font-weight:700;font-size:12px;margin-top:2px">🗝 You discovered a hidden class! Check the Profile tab.</div>';
       if (gain <= 0 && !extra) return;
-      toast((gain > 0 ? '+' + gain + ' XP' : '0 XP') + (up ? ' · 🎉 Level ' + level(m.xp, m.cls).level + '!' : '') + (up && !m.cls && level(m.xp).level >= 2 ? '<div style="font-size:12px;font-weight:600">Class unlocked: choose one on the Profile tab</div>' : '') + extra);
+      toast((gain > 0 ? '+' + gain + ' XP' : '0 XP') + (up ? ' · 🎉 Level ' + level(m.xp, m.cls).level + '!' : '') + (up && !m.cls && level(m.xp).level >= 3 ? '<div style="font-size:12px;font-weight:600">Class unlocked: choose one on the Profile tab</div>' : '') + extra);
     });
   });
   document.addEventListener('hubauth', function (e) {

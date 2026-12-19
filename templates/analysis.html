@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Analysis · Study Dashboards{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Analysis</p>
+    <h1>See how you are doing.</h1>
+    <p class="lede">Track your progress, fix the questions you missed and find the topics that need work.</p>
+  </div>
+  <div class="hub-tiles">
+    <a class="hub-tile" href="/progress"><span class="em">📈</span><h2>Progress</h2><p>Streaks, accuracy and coverage per subject and topic.</p></a>
+    <a class="hub-tile" href="/review"><span class="em">🔁</span><h2>Review</h2><p>Questions you got wrong, ready to practise again.</p></a>
+    <a class="hub-tile" href="/insights"><span class="em">🔎</span><h2>Insights</h2><p>Weak topics and how you are improving over time.</p></a>
+  </div>
+</div>
+{% endblock %}

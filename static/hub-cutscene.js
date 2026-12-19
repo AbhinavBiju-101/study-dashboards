@@ -172,6 +172,23 @@
   ].join('');
   try { var sty = document.createElement('style'); sty.id = 'hub-cut-css'; sty.textContent = CSS; document.head.appendChild(sty); } catch (e) {}
 
+  /* ---------- equipped critical styles (cosmetics 'catk' / 'cheal'): tint the class scene and add an extra effect layer ---------- */
+  function sbolt(x, d) { var p = 'M' + x + ' 0L' + (x + 26) + ' 90L' + (x - 12) + ' 150L' + (x + 18) + ' 240L' + x + ' 330'; return '<path class="dc-bolt" d="' + p + '" fill="none" stroke="#fff7a0" stroke-width="6" stroke-linejoin="round" style="' + dl(d) + '"/><path class="dc-bolt" d="' + p + '" fill="none" stroke="#fff" stroke-width="2" style="' + dl(d) + '"/>'; }
+  function falling(x, y, c, d, i) { return '<g transform="translate(' + x + ' ' + y + ')"><g class="dc-drop" style="' + dl(d, 1.1) + '--ty:' + (300 + R(i) * 60).toFixed(0) + 'px"><g transform="scale(1)">' + star(10 + R(i + 2) * 8, c) + '</g></g></g>'; }
+  var STY = {
+    inferno: { f: 'hue-rotate(-18deg) saturate(1.35)', n: 'Inferno', x: function (X, Y, h) { return spray(30, X, Y, 230, '#ff7a2a', h, 7, true, 1.1) + spray(14, X, Y, 150, '#ffd23f', h + .1, 4, true) + ring(X, Y, 140, 44, '#ff9a3a', h, .8, 8) + flash('#ff4a1a', h, .4, .3); } },
+    frost: { f: 'hue-rotate(150deg) saturate(1.1)', n: 'Frost', x: function (X, Y, h) { return spray(28, X, Y, 220, '#cfefff', h, 6, false, 1) + ring(X, Y, 150, 46, '#7ad7ff', h, .8, 7) + burst(X, Y - 40, 96, '#e8f8ff', h, 0) + flash('#bfe9ff', h, .35, .35); } },
+    storm: { f: 'brightness(1.12) saturate(1.25)', n: 'Storm', x: function (X, Y, h) { return sbolt(X - 90, h - .15) + sbolt(X, h) + sbolt(X + 90, h + .12) + flash('#ffffff', h, .3, .6) + ring(X, Y, 130, 40, '#fff176', h, .7, 6); } },
+    void: { f: 'hue-rotate(250deg) saturate(1.2) brightness(.92)', n: 'Void', x: function (X, Y, h) { return gather(22, X, Y - 30, 190, '#b98aff', Math.max(0, h - .55), .55, 6) + glow(X, Y - 30, 130, '#2a0a4a', h, .9, .7) + ring(X, Y - 30, 150, 150, '#9a5aff', h, .9, 7) + spray(18, X, Y - 30, 200, '#6a2ad0', h + .05, 6, false, 1); } },
+    sakura: { f: 'hue-rotate(300deg) saturate(.95)', n: 'Sakura', x: function (X, Y, h) { var o = '', i; for (i = 0; i < 16; i++) o += leaf(X + (R(i) - .5) * 190, Y + 10, '#ffb0cf', (h + R(i + 4) * .35).toFixed(2), 1.5, i); return o + spray(12, X, Y, 150, '#ffe0ec', h, 4, true, 1) + ring(X, Y, 120, 38, '#ff8fb8', h, .8, 5); } },
+    sunbeam: { f: 'sepia(.25) saturate(1.3)', n: 'Sunbeam', x: function (X, Y, h) { var o = '', i; for (i = 0; i < 3; i++) o += rect(X - 70 + i * 50, 0, 40, Y + 40, '#ffe27acc', h - .2 + i * .08, 'dc-pillar'); for (i = 0; i < 7; i++) o += plus(X - 80 + i * 26, Y - 10, '#fff3b0', h + i * .07, i); return o + glow(X, Y - 40, 120, '#ffd95a', h - .1, 1.2, .5); } },
+    bloom: { f: 'hue-rotate(300deg) saturate(1.1)', n: 'Bloom', x: function (X, Y, h) { var o = '', i; for (i = 0; i < 14; i++) o += leaf(X + (R(i + 9) - .5) * 170, Y + 14, i % 2 ? '#ffc4dc' : '#fff', (h - .2 + R(i) * .5).toFixed(2), 1.6, i + 20); for (i = 0; i < 5; i++) o += plus(X - 60 + i * 30, Y, '#8af0a8', h + i * .08, i); return o + ring(X, Y, 110, 34, '#ff9ec7', h, .9, 5); } },
+    aurora: { f: 'hue-rotate(130deg) saturate(1.2)', n: 'Aurora', x: function (X, Y, h) { return streaks(X - 190, X + 190, Y - 150, 9, '#5affc8', h - .3) + glow(X, Y - 40, 140, '#5affc8', h - .2, 1.3, .4) + ring(X, Y, 130, 40, '#8affea', h, .8, 5) + spray(14, X, Y, 130, '#b8fff0', h + .1, 4, true, 1.2); } },
+    starfall: { f: 'saturate(1.2) hue-rotate(15deg)', n: 'Starfall', x: function (X, Y, h) { var o = '', i; for (i = 0; i < 12; i++) o += falling(X - 150 + R(i) * 300, -30 - R(i + 3) * 80, i % 3 ? '#ffe27a' : '#fff', h - .4 + i * .06, i); return o + glow(X, Y - 40, 110, '#fff3b0', h, 1, .45) + ring(X, Y, 120, 36, '#ffe27a', h + .1, .8, 5); } },
+    moonlit: { f: 'grayscale(.35) brightness(1.1) hue-rotate(190deg)', n: 'Moonlit', x: function (X, Y, h) { return glow(X, Y - 60, 150, '#dfe8ff', h - .3, 1.6, .5) + gather(20, X, Y - 40, 170, '#e8efff', h - .6, .6, 5) + plus(X - 40, Y, '#fff', h, 1) + plus(X + 40, Y, '#cfe0ff', h + .1, 2) + ring(X, Y, 120, 36, '#fff', h + .1, .9, 5); } }
+  };
+  function styleOf(o, kind) { var re = kind === 'heal' ? /_cheal_([a-z]+)$/ : /_catk_([a-z]+)$/, k = null; ((o.A && o.A.cos) || []).forEach(function (id) { var m = re.exec(id); if (m && STY[m[1]]) k = m[1]; }); return k; }
+
   /* ---------- play ---------- */
   var COL = { attack: '#ffc933', heal: '#5ae37b' };
   function play(o) {
@@ -179,13 +196,15 @@
     var I = w.HubIcons, cls = I.key(o.A.cls), kind = o.kind === 'heal' ? 'heal' : 'attack', table = kind === 'heal' ? HEAL : ATK, mk = table[cls] || table.warrior, sc = mk();
     var guest = o.side === 'guest', bcls = o.B ? I.key(o.B.cls) : null, el = document.createElement('div');
     busy = true;
+    var sk = styleOf(o, kind), sd = sk && STY[sk], X = kind === 'heal' ? 210 : 790, Y = kind === 'heal' ? 340 : 330;
+    if (sd) sc.svg += '<g>' + sd.x(X, Y, sc.hit) + '</g>';
     el.className = 'dc ' + kind + (guest ? ' guest' : '');
     el.style.setProperty('--tc', COL[kind]);
     var num = o.amount != null ? (kind === 'heal' ? '+' : '−') + o.amount : '';
     el.innerHTML = '<div class="dc-vig"></div><div class="dc-world' + (kind === 'attack' ? ' dc-shk' : '') + '" style="--hit:' + sc.hit + 's"><svg class="dc-svg' + (guest ? ' flip' : '') + '" viewBox="0 0 1000 500" preserveAspectRatio="none">' + sc.svg + '</svg>' +
       '<div class="dc-c dc-a ' + (sc.ac || '') + '" id="dcA"></div>' + (kind === 'attack' ? '<div class="dc-c dc-b ' + (sc.bc || '') + '" id="dcB"></div>' : '') +
       (num ? '<div class="dc-num" style="' + (kind === 'heal' ? (guest ? 'right' : 'left') + ':14%' : (guest ? 'left' : 'right') + ':14%') + ';--nt:' + sc.hit + 's;--nc:' + (kind === 'heal' ? '#5ae37b' : '#ff5a4a') + '">' + num + '</div>' : '') + '</div>' +
-      '<div class="dc-bar dc-bt"></div><div class="dc-bar dc-bb"></div><div class="dc-title">' + (kind === 'heal' ? 'CRITICAL HEAL' : 'CRITICAL STRIKE') + '<small>' + (o.A.name ? o.A.name + ' · ' : '') + sc.move + '</small></div>';
+      '<div class="dc-bar dc-bt"></div><div class="dc-bar dc-bb"></div><div class="dc-title">' + (kind === 'heal' ? 'CRITICAL HEAL' : 'CRITICAL STRIKE') + '<small>' + (o.A.name ? o.A.name + ' · ' : '') + sc.move + (sd ? ' · ' + sd.n : '') + '</small></div>';
     o.stage.appendChild(el); o.stage.classList.add('dl-cutting');
     var timers = [];
     function pose(id, P, who, flip) { var box = el.querySelector(id); if (!box || !P) return; P.forEach(function (s) { timers.push(setTimeout(function () { box.innerHTML = w.HubChars.svg(who.cls, who.tier || 0, s[1], { size: 220, flip: flip, id: 'cut' + id.slice(1), cos: who.cos, anim: true }); }, s[0] * 1000)); }); }
@@ -195,5 +214,5 @@
     timers.push(setTimeout(done, TOTAL * 1000 + 100));
     return true;
   }
-  w.HubCut = { play: play, on: on, TOTAL: TOTAL, scenes: { ATK: ATK, HEAL: HEAL }, busy: function () { return busy; } };
+  w.HubCut = { play: play, STY: STY, on: on, TOTAL: TOTAL, scenes: { ATK: ATK, HEAL: HEAL }, busy: function () { return busy; } };
 })(window);
