@@ -407,7 +407,7 @@
   setInterval(function () { Array.prototype.forEach.call(document.querySelectorAll('.bt'), function (e) { var l = +e.dataset.until - Date.now(); if (l <= 0) { if (!e.dataset.done) { e.dataset.done = 1; S.me(true).then(function (n) { state.me = n; render(); }); } return; } e.textContent = fmtLeft(l); }); }, 1000);
   function boostLeft(m) { return m.boost && m.boost.until > Date.now() ? Math.ceil((m.boost.until - Date.now()) / 60000) : 0; }
   function boostLine(m) {
-    var n = boostLeft(m), f = (m.inv && m.inv.freeze) || 0, 
+    var n = boostLeft(m), f = (m.inv && m.inv.freeze) || 0;
     if (!n && !f && !m.weekend) return '';
     return '<div class="small boost-line">' + (m.weekend ? '<span class="chip-b">🎉 Weekend: +50% XP</span> ' : '') + (n ? '<span class="chip-b">⚡ XP ×' + m.boost.mult + ' · ' + (n >= 60 ? Math.floor(n / 60) + ' h ' + (n % 60) + ' min' : n + ' min') + ' left</span> ' : '') + (f ? '<span class="chip-b">🧊 ' + f + ' streak freeze' + (f > 1 ? 's' : '') + '</span>' : '') + '</div>';
   }
