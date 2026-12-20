@@ -304,7 +304,6 @@
     '.hchar.ca .ca-face{animation:ca-blink 4.1s linear var(--cs,0s) infinite}',
     '.hchar.ca .ca-aura{animation:ca-aura 2.8s ease-in-out infinite;transform-origin:100px 150px}',
     '.hchar.ca .ca-spark{animation:ca-spark 2.2s ease-in-out infinite}',
-    '.hchar.ca[data-pose=idle]{animation:ca-shift 9.1s ease-in-out var(--cs,0s) infinite;transform-origin:100px 238px}',
     /* attack: wind-up, strike, impact hold, recover */
     '.hchar.ca[data-pose=attack] .ca-up{animation:ca-lunge 1.5s cubic-bezier(.3,.1,.2,1) both}',
     '.hchar.ca[data-pose=attack] .ca-hd{animation:ca-headatk 1.5s ease-out both}',
@@ -327,8 +326,8 @@
     '.hchar.ca[data-pose=lose] .ca-hd{animation:ca-droop 3.6s ease-in-out infinite}',
     '.hchar.ca[data-pose=lose] .ca-fa{animation:none}',
     '@keyframes ca-breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2.5px) scaleY(1.014)}}',
-    '@keyframes ca-look{0%,18%,100%{transform:rotate(0)}30%,46%{transform:rotate(-3deg) translateX(-1px)}60%,76%{transform:rotate(2.5deg) translateX(1px)}}',
-    '@keyframes ca-arm{0%,100%{transform:rotate(0)}35%{transform:rotate(3.5deg)}70%{transform:rotate(-2.5deg)}}',
+    '@keyframes ca-look{0%,18%,100%{transform:rotate(0)}30%,46%{transform:rotate(-1.4deg)}60%,76%{transform:rotate(1.2deg)}}',
+    '@keyframes ca-arm{0%,100%{transform:rotate(0)}35%{transform:rotate(1.8deg)}70%{transform:rotate(-1.4deg)}}',
     '@keyframes ca-sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.8deg)}}',
     '@keyframes ca-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}',
     '@keyframes ca-aura{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}',

@@ -325,3 +325,9 @@ Re-run `supabase/social.sql`.
 - Epic/legendary crit styles rewritten as long multi-layer scenes.
 - Crit-style catalog rows now come from `tools/gen_cosmetics.py` (fixes locked/missing crit attack/heal). Re-run `supabase/social.sql`.
 - Arenas are alive: animated colosseum crowd, flags, torches, citadel/throne light rays, rings, embers, plus motion for ruins, sky, dojo, neon, cosmos (`ar()` in `hub-duel.js`, `.dl-*` in `duel.css`).
+
+## Polish wave 14
+- Head cosmetics with flutter/sway (headband, plumes, feathers, scarves) pivot at their own base instead of a far-away origin, so they no longer swing sideways on the head.
+- Idle pose: removed the whole-body slide, softer head/arm drift.
+- Duel fighters (both sides) pre-render all five poses once and just toggle visibility: no re-parse lag, idle never restarts mid-fight.
+- Epic animated card patterns have extra layers; legendary ones run 5–6 simultaneous layers (`wrap()` in `hub-animpat.js`).

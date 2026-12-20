@@ -113,6 +113,7 @@
     '.hchar.ca .cm-flap{transform-origin:0 112px;animation:cx-flap 1.7s ease-in-out infinite}',
     '.hchar.ca .cm-sway{transform-origin:0 108px;animation:cx-sway 4.2s ease-in-out infinite}',
     '.hchar.ca .cm-flutter{transform-origin:0 100px;animation:cx-flutter 2.3s ease-in-out infinite}',
+    '.hchar.ca .cx.cm-hflut{transform-box:fill-box;transform-origin:50% 100%;animation:cx-hflut 2.8s ease-in-out infinite}',
     '.hchar.ca .cm-wave{transform-origin:30px 90px;animation:cx-wave 2.6s ease-in-out infinite}',
     '.hchar.ca .cm-coil{transform-origin:0 160px;animation:cx-coil 4.8s ease-in-out infinite}',
     '.hchar.ca .cm-hover{animation:cx-hover 3.1s ease-in-out infinite}',
@@ -150,6 +151,7 @@
     '.hchar.ca[data-pose=lose] .hcos{opacity:.7}',
     '@keyframes cx-flap{0%,100%{transform:scaleX(1) skewY(0)}45%{transform:scaleX(.74) skewY(2deg)}70%{transform:scaleX(1.06)}}',
     '@keyframes cx-sway{0%,100%{transform:rotate(0) skewX(0)}50%{transform:rotate(2.2deg) skewX(-2deg)}}',
+    '@keyframes cx-hflut{0%,100%{transform:rotate(0) skewX(0)}35%{transform:rotate(1.4deg) skewX(-1.5deg)}70%{transform:rotate(-1deg) skewX(1deg)}}',
     '@keyframes cx-flutter{0%,100%{transform:rotate(0) skewX(0)}30%{transform:rotate(3deg) skewX(-4deg)}65%{transform:rotate(-1.5deg) skewX(3deg)}}',
     '@keyframes cx-wave{0%,100%{transform:rotate(0) skewY(0)}50%{transform:rotate(3deg) skewY(4deg)}}',
     '@keyframes cx-coil{0%,100%{transform:rotate(-2deg) scaleY(1)}50%{transform:rotate(3deg) scaleY(1.03)}}',
@@ -191,6 +193,7 @@
         var rc = Cos.R && Cos.R[id], mots;
         if (rc) { var R = rc(C.c, C.d, uid++); inner = (R.back || '') + (R.replace ? '' : g) + (R.front || '') + rarity(c); mots = R.mot || []; }
         else { var fx = FX[id] || [], k = MOTION[id]; inner = (fx[0] ? fx[0]() : '') + g + (fx[1] ? fx[1]() : '') + rarity(c); mots = k ? [k] : []; }
+        if (c.slot === 'head') mots = mots.map(function (m) { return /^(flutter|sway|flap|wave)(@|$)/.test(m) ? 'hflut' : m; });
         mots.slice().reverse().forEach(function (m) {
           var q = m.split('@'), st = (q[1] ? 'transform-origin:' + q[1].replace(',', 'px ') + 'px;' : '') + (q[2] ? 'animation-duration:' + q[2] + 's;' : '');
           inner = '<g class="cx cm-' + q[0] + '"' + (st ? ' style="' + st + '"' : '') + '>' + inner + '</g>';

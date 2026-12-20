@@ -171,3 +171,4 @@ html.dl-lock,html.dl-lock body{overflow:hidden}
 .dl-lant{animation:dllant 8s ease-in-out infinite}@keyframes dllant{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-260px) translateX(20px);opacity:0}}
 .dl-ember{animation:dlember 4s ease-out infinite}@keyframes dlember{from{transform:translate(0,0);opacity:0}15%{opacity:1}to{transform:translate(14px,-200px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.dl-bg *{animation:none!important}}
+.dl-pz{display:block}.dl-pz[hidden]{display:none}

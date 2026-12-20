@@ -393,8 +393,21 @@
   if (mqL.addEventListener) mqL.addEventListener('change', relayout); else if (mqL.addListener) mqL.addListener(relayout);
   document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && big) { big = false; relayout(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && big && !document.fullscreenElement) setBig(false); });
-  function fighter(side) { var p = st[side]; return C.svg(p.cls, p.tier || 0, pose[side], { size: 220, flip: side === 'guest', id: 'f' + side, cos: p.cos }); }
-  function setPose(side, p) { pose[side] = p; var el = document.getElementById('f' + side); if (el && st[side]) el.innerHTML = fighter(side); }
+  /* Each fighter keeps one pre-rendered SVG per pose (both fighters, opponent included, are local copies driven by the event
+     stream). Switching pose only toggles visibility, so there is no re-parse lag and the idle loop never restarts mid-fight. */
+  var POSES = ['idle', 'attack', 'hit', 'win', 'lose'];
+  function fighter(side) {
+    var p = st[side], cur = pose[side] || 'idle';
+    return POSES.map(function (po) { return '<span class="dl-pz" data-pz="' + po + '"' + (po === cur ? '' : ' hidden') + '>' + C.svg(p.cls, p.tier || 0, po, { size: 220, flip: side === 'guest', id: 'f' + side + po, cos: p.cos }) + '</span>'; }).join('');
+  }
+  function setPose(side, po) {
+    var el = document.getElementById('f' + side); if (!el || !st[side]) { pose[side] = po; return; }
+    var key = (st[side].cls || '') + '|' + (st[side].tier || 0) + '|' + JSON.stringify(st[side].cos || []);
+    if (el.dataset.key !== key || !el.firstChild) { el.dataset.key = key; pose[side] = po; el.innerHTML = fighter(side); return; }
+    if (pose[side] === po) return;
+    pose[side] = po;
+    [].forEach.call(el.children, function (c) { c.hidden = c.dataset.pz !== po; });
+  }
   function float(side, text, cls) {
     var fx = document.getElementById('dfx'); if (!fx) return; var n = document.createElement('div'); n.className = 'dl-float ' + cls + ' ' + side; n.textContent = text; fx.appendChild(n); setTimeout(function () { n.remove(); }, 1400);
   }
