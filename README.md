@@ -331,3 +331,9 @@ Re-run `supabase/social.sql`.
 - Idle pose: removed the whole-body slide, softer head/arm drift.
 - Duel fighters (both sides) pre-render all five poses once and just toggle visibility: no re-parse lag, idle never restarts mid-fight.
 - Epic animated card patterns have extra layers; legendary ones run 5–6 simultaneous layers (`wrap()` in `hub-animpat.js`).
+
+## Polish wave 15
+- Fixed duel host fighter stretching: the arena CSS classes collided with the existing `dl-fl` / `dl-float`; all arena loop classes are now `da-*`.
+- Character preview gets Crit attack / Crit heal buttons (uses the equipped crit style, else the default).
+- Epic/legendary chat backgrounds (starfield, deep sea, confetti, fireflies, sunset waves, aurora curtain, code rain, synthwave, embers) are rebuilt as 7–12 independent layers (`RBG` / `rbg_css()` in `tools/gen_anim.py`, `@property` per layer).
+- Legendary static card patterns (galaxy, crowns) redrawn with many more layers.

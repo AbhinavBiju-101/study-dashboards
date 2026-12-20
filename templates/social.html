@@ -217,11 +217,11 @@
   }
   /* what the big character wears: equipped items, with a previewed (locked) item swapped into its slot */
   /* play a critical animation style in a small arena */
-  function playCrit(id, m) {
-    var c = HubCos.BY[id], L = S.level(m.xp, m.cls), ov = document.createElement('div'); ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', c.name + ' preview');
+  function playCrit(id, m, kind) {
+    var c = id ? HubCos.BY[id] : { name: kind === 'heal' ? 'Critical heal' : 'Critical attack', slot: kind === 'heal' ? 'cheal' : 'catk', cls: I.key(m.cls) }, L = S.level(m.xp, m.cls), ov = document.createElement('div'); ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', c.name + ' preview');
     ov.innerHTML = '<div class="chest-box pool-box" style="max-width:640px"><h3 style="margin:0 0 8px">' + E(c.name) + '</h3><div class="dl-arena" id="cstage" style="position:relative;width:100%;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:linear-gradient(#6ec3f0,#e9f7ff 60%,#6bb85a 60%)"></div><div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn primary" id="cagain">Play again</button><button type="button" class="btn" id="cx">Close</button></div></div>';
     document.body.appendChild(ov);
-    var who = { cls: c.cls, tier: L.tier, cos: [id], name: '' }, foe = { cls: c.cls === 'warrior' ? 'wizard' : 'warrior', tier: L.tier, cos: [] };
+    var who = { cls: c.cls, tier: L.tier, cos: id ? [id] : [], name: '' }, foe = { cls: c.cls === 'warrior' ? 'wizard' : 'warrior', tier: L.tier, cos: [] };
     function go() { if (window.HubCut) HubCut.play({ stage: ov.querySelector('#cstage'), side: 'host', A: who, B: foe, kind: c.slot === 'cheal' ? 'heal' : 'attack', amount: c.slot === 'cheal' ? 18 : 24 }); }
     function close() { ov.remove(); }
     ov.querySelector('#cx').onclick = close; ov.querySelector('#cagain').onclick = go; ov.onclick = function (e) { if (e.target === ov) close(); };
@@ -275,7 +275,7 @@
     return '<div class="card section"><h2>Your character</h2><p class="muted small" style="margin:4px 0 8px">The ' + E(C.n) + ' <b>' + E(L.title) + '</b>. Your character gains new gear every tier. This is who will fight your duels.</p>' +
       '<div class="char-split"><div class="char-left"><div class="char-stage"><div id="chbox">' + HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main', cos: show }) + '</div></div>' +
       '<div class="cos-worn"><span class="muted small">Wearing ' + worn.length + ' / 7</span> ' + (slots || '<span class="muted small">nothing yet</span>') + '</div>' +
-      '<div class="preset-row char-btns" style="justify-content:center;gap:8px"><button class="btn" data-pose="attack">Attack</button><button class="btn" data-pose="hit">Hit</button><button class="btn" data-pose="win">Victory</button><button class="btn" data-pose="lose">Defeat</button></div></div>' +
+      '<div class="preset-row char-btns" style="justify-content:center;gap:8px"><button class="btn" data-pose="attack">Attack</button><button class="btn" data-pose="hit">Hit</button><button class="btn" data-pose="win">Victory</button><button class="btn" data-pose="lose">Defeat</button><button class="btn" data-crit="attack">Crit attack</button><button class="btn" data-crit="heal">Crit heal</button></div></div>' +
       wardrobe(m, cls, C, L) + '</div><span class="so-msg err" id="wdm"></span>' +
       '<h3 style="margin:16px 0 6px">All tiers</h3><div class="char-row">' + row + '</div></div>';
   }
@@ -364,6 +364,9 @@
       }).join('');
     }).catch(function () { $('ranks').textContent = 'Could not load standings.'; });
     bindClass($('clsbox'), render);
+    [].forEach.call(root.querySelectorAll('[data-crit]'), function (b) { b.onclick = function () {
+      var slot = b.dataset.crit === 'heal' ? 'cheal' : 'catk', eq = (state.me.cos || []).filter(function (x) { var c = HubCos.BY[x]; return c && c.slot === slot && c.cls === I.key(state.me.cls); })[0];
+      playCrit(eq || null, state.me, b.dataset.crit); }; });
     [].forEach.call(root.querySelectorAll('[data-pose]'), function (b) { b.onclick = function () {
       var box = $('chbox'), L = S.level(m.xp, m.cls), cls = I.key(m.cls); clearTimeout(box._t);
       box.innerHTML = HubChars.svg(cls, L.tier, b.dataset.pose, { size: 190, id: 'main', cos: shownCos(m) });
