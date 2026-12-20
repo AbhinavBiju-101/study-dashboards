@@ -164,7 +164,7 @@
   function journey() {
     var m = state.me, own = I.key(m.cls), view = state.prev || (own === 'none' ? 'warrior' : own), L = S.level(m.xp, own), cur = L.tier;
     var total = I.TIERS - 1, prog = Math.min(1, (cur + (L.nextTier ? (m.xp - L.tierInfo.xp) / (L.nextTier.xp - L.tierInfo.xp) : 1)) / total);
-    var X = function (i) { return 78 + i * 120; }, Y = function (i) { return i % 2 ? 190 : 100; }, d = 'M' + X(0) + ' ' + Y(0), i, nodes = '', list = '';
+    var VW = 78 + (I.TIERS - 1) * 120 + 78, X = function (i) { return 78 + i * 120; }, Y = function (i) { return i % 2 ? 190 : 100; }, d = 'M' + X(0) + ' ' + Y(0), i, nodes = '', list = '';
     for (i = 1; i < I.TIERS; i++) d += ' C' + (X(i - 1) + 60) + ' ' + Y(i - 1) + ' ' + (X(i) - 60) + ' ' + Y(i) + ' ' + X(i) + ' ' + Y(i);
     for (i = 0; i < I.TIERS; i++) {
       var t = I.tierInfo(view, i), st = i < cur ? 'done' : i === cur ? 'now' : 'lock', ic = I.tier(view, i, st === 'now' ? 76 : 60);
@@ -178,9 +178,10 @@
     $('pane').innerHTML = '<div class="card"><div class="section-head" style="margin-bottom:6px"><h2>Your journey</h2><div class="so-seg" role="group" aria-label="Preview class">' +
       visClasses(m).map(function (c) { return '<button data-pv="' + c + '" aria-pressed="' + (view === c) + '">' + I.CLASSES[c].n + (c === own ? ' ✓' : '') + '</button>'; }).join('') + '</div></div>' +
       '<p class="muted small" style="margin-bottom:8px">' + (own === 'none' ? 'Reach level 3 and pick a class to start your path. Each class names the tiers differently.' : 'You are level ' + L.level + ', ' + E(L.title) + '. ' + (L.nextTier ? L.toNextTier.toLocaleString() + ' XP until ' + E(L.nextTier.name) + ' (level ' + L.nextTier.lo + ').' : 'You reached the final tier.')) + '</p>' +
-      '<div class="rm-wide"><svg viewBox="0 0 1000 290" role="img" aria-label="Tier roadmap" class="rm-svg"><path d="' + d + '" class="rm-path" pathLength="1000"/><path d="' + d + '" class="rm-path on" pathLength="1000" stroke-dasharray="' + Math.round(prog * 1000) + ' 1000" style="stroke:' + I.CLASSES[view].c + '"/>' + nodes + '</svg></div>' +
+      '<div class="rm-wide" id="rmwide"><svg viewBox="0 0 ' + VW + ' 290" style="width:' + VW + 'px" role="img" aria-label="Tier roadmap" class="rm-svg"><path d="' + d + '" class="rm-path" pathLength="1000"/><path d="' + d + '" class="rm-path on" pathLength="1000" stroke-dasharray="' + Math.round(prog * 1000) + ' 1000" style="stroke:' + I.CLASSES[view].c + '"/>' + nodes + '</svg></div>' +
       '<ol class="rm-list">' + list + '</ol></div>';
     [].forEach.call($('pane').querySelectorAll('[data-pv]'), function (b) { b.onclick = function () { state.prev = b.dataset.pv; journey(); }; });
+    var rw = $('rmwide'); if (rw) rw.scrollLeft = Math.max(0, X(cur) - rw.clientWidth / 2);
   }
 
   /* ---------- profile: card, class, titles ---------- */

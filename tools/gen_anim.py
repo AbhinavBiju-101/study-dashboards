@@ -54,13 +54,104 @@ add('cloudsbg', 'linear-gradient(#5aa2e0,#cfe8f8)', [(tile(260, 120, scatter(260
 def petal(x, y, r): a = r.uniform(0, 360); return '<path d="M0 0Q5 -6 10 0Q5 6 0 0Z" transform="translate(%.1f %.1f) rotate(%.0f)" fill="rgba(255,150,185,%.2f)"/>' % (x, y, a, r.uniform(.6, .95))
 add('petals', 'linear-gradient(#fff1f5,#ffd6e4)', [(tile(130, 170, scatter(130, 170, 5, 24, petal, 14)), 130, 170, -130, 170), (tile(200, 250, scatter(200, 250, 6, 25, petal, 14)), 200, 250, 200, 250)], 11)
 
+
+# ---------- rich chat colours (epic / legendary): several independent layers, each on its own clock ----------
+# every layer's position (or size) is driven by its own registered custom property, so layers can run at different speeds
+def sp(x, y, r): s_ = r.uniform(2.2, 4.2); return '<path d="M%.1f %.1fl%.1f %.1f l%.1f %.1f l-%.1f %.1f l-%.1f -%.1fz" fill="rgba(255,255,255,%.2f)"/>' % (x, y - s_, s_ * .3, s_ * .7, s_ * .7, s_ * .3, s_ * .7, s_ * .3, s_ * .3, s_ * .7, r.uniform(.6, 1))
+def dots(c, mn=1, mx=2.2): return lambda x, y, r: '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" opacity="%.2f"/>' % (x, y, r.uniform(mn, mx), c, r.uniform(.4, .95))
+def tongue(c): return lambda x, y, r: '<path d="M%.1f %.1fq-%.1f -%.1f 0 -%.1fq%.1f %.1f 0 %.1fz" fill="%s" opacity="%.2f"/>' % (x, y, 5, 8, 22 * r.uniform(.7, 1.2), 5, 8, 22 * r.uniform(.7, 1.2), c, r.uniform(.25, .5))
+def wave(w, h, c, amp, ph=0, sw=2.4):
+    d = 'M0 %.1f' % (h / 2 + amp * __import__('math').sin(ph))
+    for i in range(1, 33): d += ' L%.1f %.1f' % (w * i / 32, h / 2 + amp * __import__('math').sin(ph + 6.2832 * i / 32))
+    return '<path d="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round"/>' % (d, c, sw)
+SHEEN = lambda a=.7, w=11: 'linear-gradient(105deg,transparent %d%%,rgba(255,255,255,%s) 50%%,transparent %d%%)' % (50 - w, a, 50 + w)
+RICH = {}
+# layer: (image, size_w, size_h, kind, dur, dist, delay)  kinds: x (slide left by dist px), y (slide up by dist px), sweep (diagonal sheen window), pulse (breathe between size_w and dist)
+def L(img, w, h, kind, dur, dist=0, delay=0): return (img, w, h, kind, dur, dist, delay)
+FL = lambda base: (base, 300, 100, 'xp', 8, 0, 0)   # base gradient drifting
+RICH['neon'] = ('linear-gradient(90deg,#00c6ff,#7a5cff,#ff2fb3,#7a5cff,#00c6ff)', [
+    L(SHEEN(.55, 6), 240, 100, 'sweep', 3.2), L(tile(70, 60, scatter(70, 60, 3, 31, sp)), 70, 60, 'x', 5, 70), L('linear-gradient(0deg,rgba(255,255,255,.14) 0 1px,transparent 1px 3px)', 100, 3, 'y', 1.2, 3)], 6)
+RICH['magma'] = ('linear-gradient(90deg,#7a0f0f,#ff5a1f,#ffb347,#ff5a1f,#7a0f0f)', [
+    L(tile(60, 70, scatter(60, 70, 3, 32, tongue('#ffe08a'), 12)), 60, 70, 'y', 2.6, 70), L(tile(90, 70, scatter(90, 70, 3, 33, tongue('#ff7a2f'), 12)), 90, 70, 'y', 4.2, 70), L(tile(50, 60, scatter(50, 60, 3, 34, dots('#fff0a0', .8, 1.6))), 50, 60, 'y', 1.7, 60), L(SHEEN(.25, 14), 260, 100, 'sweep', 6.5)], 5)
+RICH['toxic'] = ('linear-gradient(90deg,#2a7a1f,#7ed93a,#d4f23a,#7ed93a,#2a7a1f)', [
+    L(tile(60, 60, scatter(60, 60, 3, 35, lambda x, y, r: '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.55)" stroke-width="1"/>' % (x, y, r.uniform(2, 5)), 8)), 60, 60, 'y', 3.2, 60), L(tile(90, 60, scatter(90, 60, 3, 36, lambda x, y, r: '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.45)" stroke-width="1"/>' % (x, y, r.uniform(3, 6)), 9)), 90, 60, 'y', 5.4, 60), L(SHEEN(.35, 10), 240, 100, 'sweep', 4.4)], 7)
+RICH['glacier'] = ('linear-gradient(90deg,#3a7ab8,#8fd8f0,#e8f8ff,#8fd8f0,#3a7ab8)', [
+    L(tile(80, 70, scatter(80, 70, 5, 37, dots('#fff', .8, 1.9))), 80, 70, 'y', 6, -70), L(tile(120, 70, scatter(120, 70, 4, 38, sp)), 120, 70, 'x', 9, 120), L(SHEEN(.75, 6), 240, 100, 'sweep', 5.2)], 9)
+RICH['aurora'] = ('linear-gradient(135deg,#17a589,#6c5ce7)', [
+    L(tile(160, 40, wave(160, 40, 'rgba(160,255,220,.5)', 9, 0, 5)), 160, 40, 'x', 7, 160), L(tile(220, 40, wave(220, 40, 'rgba(190,170,255,.5)', 8, 2, 4)), 220, 40, 'x', 11, -220), L(tile(90, 60, scatter(90, 60, 3, 39, sp)), 90, 60, 'x', 6.5, 90)], 8)
+RICH['venom'] = ('linear-gradient(135deg,#2fb84a,#6b2fa8)', [
+    L('repeating-linear-gradient(115deg,transparent 0 12px,rgba(255,255,255,.12) 12px 18px)', 60, 100, 'x', 2.6, 60), L(tile(80, 70, scatter(80, 70, 3, 40, lambda x, y, r: '<path d="M%.1f %.1fq-3 6 0 9q3 -3 0 -9z" fill="rgba(210,255,160,.7)"/>' % (x, y), 12)), 80, 70, 'y', 3.8, -70), L(SHEEN(.35, 10), 250, 100, 'sweep', 4.8)], 6)
+RICH['chrome'] = ('linear-gradient(135deg,#6a7280,#3a4250)', [
+    L(SHEEN(.7, 8), 220, 100, 'sweep', 3.4), L(SHEEN(.35, 18), 320, 100, 'sweep', 5.6, 0, 1.4), L(tile(70, 60, scatter(70, 60, 3, 41, sp)), 70, 60, 'x', 8, 70)], 7)
+RICH['emeraldshine'] = ('linear-gradient(135deg,#1f9e6a,#0b5a3a)', [
+    L(SHEEN(.65, 8), 230, 100, 'sweep', 3.8), L(tile(80, 60, scatter(80, 60, 4, 42, sp)), 80, 60, 'x', 6.5, -80), L(tile(50, 50, scatter(50, 50, 3, 43, dots('#d8ffe8', .8, 1.5))), 50, 50, 'y', 4, 50)], 7)
+# legendary: 4-6 layers on different clocks
+RICH['rainbow'] = ('linear-gradient(90deg,#ff5a5f,#ffb400,#7ed957,#2fb8ac,#5a7bff,#c05cff,#ff5a5f)', [
+    L(SHEEN(.8, 7), 240, 100, 'sweep', 3.6), L(tile(60, 60, scatter(60, 60, 3, 44, sp)), 60, 60, 'x', 3.5, 60), L(tile(100, 60, scatter(100, 60, 4, 45, sp)), 100, 60, 'x', 7, -100), L(tile(70, 50, scatter(70, 50, 3, 46, dots('rgba(255,255,255,.9)', .8, 1.6))), 70, 50, 'y', 4.5, -50),
+    L('radial-gradient(circle,rgba(255,255,255,.45),transparent 62%)', 60, 60, 'pulse', 2.4, 130), L('linear-gradient(0deg,transparent,rgba(255,255,255,.22) 50%,transparent)', 100, 80, 'y', 9, 80)], 3.5)
+RICH['nebula'] = ('linear-gradient(90deg,#1a0d33,#5a2fc0,#e04a9a,#2fd0e8,#5a2fc0,#1a0d33)', [
+    L(tile(120, 50, scatter(120, 50, 5, 47, dots('#fff', .5, 1.3))), 120, 50, 'x', 22, 120), L(tile(80, 50, scatter(80, 50, 4, 48, sp)), 80, 50, 'x', 9, 80), L('radial-gradient(ellipse at 30% 50%,rgba(255,120,220,.35),transparent 60%)', 140, 100, 'x', 14, 140), L('radial-gradient(ellipse at 70% 40%,rgba(80,220,255,.3),transparent 55%)', 180, 100, 'x', 19, -180),
+    L('linear-gradient(115deg,transparent 46%,rgba(255,255,255,.85) 50%,transparent 54%)', 300, 100, 'sweep', 7.5, 0, 2.5), L('radial-gradient(circle,rgba(255,255,255,.35),transparent 60%)', 40, 40, 'pulse', 3.4, 90)], 10)
+RICH['gilded'] = ('linear-gradient(135deg,#d4a017,#8a6508)', [
+    L(SHEEN(.85, 7), 230, 100, 'sweep', 3.8), L(SHEEN(.35, 20), 340, 100, 'sweep', 6.6, 0, 2), L(tile(60, 50, scatter(60, 50, 4, 49, sp)), 60, 50, 'x', 4.4, 60), L(tile(90, 50, scatter(90, 50, 4, 50, sp)), 90, 50, 'x', 8.2, -90), L(tile(60, 50, scatter(60, 50, 3, 51, dots('#fff3b0', .8, 1.6))), 60, 50, 'y', 5, 50),
+    L('radial-gradient(circle,rgba(255,240,170,.5),transparent 62%)', 50, 50, 'pulse', 2.8, 120)], 4)
+RICH['gold'] = ('linear-gradient(135deg,#d4a017,#8a6508)', [
+    L('repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 2px,transparent 2px 14px)', 40, 40, 'x', 6, 40), L('repeating-linear-gradient(-45deg,rgba(60,30,0,.12) 0 2px,transparent 2px 14px)', 40, 40, 'x', 9, -40), L(SHEEN(.75, 8), 250, 100, 'sweep', 4.4), L(tile(70, 50, scatter(70, 50, 3, 52, sp)), 70, 50, 'x', 7, 70), L('radial-gradient(circle,rgba(255,236,160,.45),transparent 62%)', 50, 50, 'pulse', 3.2, 120)], 4)
+RICH['champion'] = ('linear-gradient(135deg,#ffd54a,#d4371e)', [
+    L(tile(60, 70, scatter(60, 70, 3, 53, tongue('#fff0a0'), 12)), 60, 70, 'y', 2.2, 70), L(tile(90, 70, scatter(90, 70, 3, 54, tongue('#ff7a2f'), 12)), 90, 70, 'y', 3.6, 70), L(tile(50, 60, scatter(50, 60, 4, 55, dots('#fff3b0', .8, 1.7))), 50, 60, 'y', 1.6, 60),
+    L(SHEEN(.7, 8), 250, 100, 'sweep', 4), L('radial-gradient(circle,rgba(255,255,200,.5),transparent 62%)', 50, 50, 'pulse', 1.8, 120), L(tile(70, 50, scatter(70, 50, 3, 56, sp)), 70, 50, 'x', 6, 70)], 4)
+RICH['mythic'] = ('linear-gradient(135deg,#1a0d33,#6a2fc0 45%,#e04a9a 75%,#2fd0e8)', [
+    L(tile(130, 50, scatter(130, 50, 6, 57, dots('#fff', .5, 1.4))), 130, 50, 'x', 24, 130), L(tile(80, 50, scatter(80, 50, 4, 58, sp)), 80, 50, 'x', 8, 80), L('radial-gradient(ellipse at 30% 50%,rgba(224,74,154,.45),transparent 60%)', 150, 100, 'x', 13, 150), L('radial-gradient(ellipse at 70% 50%,rgba(47,208,232,.4),transparent 55%)', 190, 100, 'x', 17, -190),
+    L('linear-gradient(115deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%)', 280, 100, 'sweep', 6, 0, 1), L('linear-gradient(90deg,transparent,rgba(255,215,90,.4),transparent)', 200, 100, 'sweep', 9.5, 0, 4), L('radial-gradient(circle,rgba(255,255,255,.4),transparent 60%)', 40, 40, 'pulse', 2.6, 90)], 9)
+
+def rich_css():
+    o = []; props = []
+    for id, (base, layers, bdur) in RICH.items():
+        imgs, sizes, poss, anims, kfs = [], [], [], [], []
+        n = len(layers)
+        for i, (img, w, h, kind, dur, dist, delay) in enumerate(layers):
+            v = 'r%s%d' % (id, i)
+            imgs.append(img)
+            if kind == 'sweep':
+                sizes.append('%dpx 100%%' % w); poss.append('var(--%s) 0' % v); props.append((v, '<percentage>', '130%'))
+                kfs.append('@keyframes %s{0%%{--%s:130%%}55%%,100%%{--%s:-30%%}}' % (v, v, v))
+                anims.append('%s %ss linear %ss infinite' % (v, dur, delay))
+            elif kind == 'pulse':
+                sizes.append('var(--%s) var(--%s)' % (v, v)); poss.append('center'); props.append((v, '<length>', '%dpx' % w))
+                kfs.append('@keyframes %s{0%%,100%%{--%s:%dpx}50%%{--%s:%dpx}}' % (v, v, w, v, dist))
+                anims.append('%s %ss ease-in-out %ss infinite' % (v, dur, delay))
+            elif kind == 'x':
+                sizes.append('%dpx %dpx' % (w, h)); poss.append('var(--%s) 0' % v); props.append((v, '<length>', '0px'))
+                kfs.append('@keyframes %s{from{--%s:0px}to{--%s:%dpx}}' % (v, v, v, dist))
+                anims.append('%s %ss linear %ss infinite' % (v, dur, delay))
+            else:  # y
+                sizes.append('%dpx %dpx' % (w, h)); poss.append('0 var(--%s)' % v); props.append((v, '<length>', '0px'))
+                kfs.append('@keyframes %s{from{--%s:0px}to{--%s:%dpx}}' % (v, v, v, -dist))
+                anims.append('%s %ss linear %ss infinite' % (v, dur, delay))
+        vb = 'rb' + id
+        props.append((vb, '<percentage>', '0%'))
+        kfs.append('@keyframes %s{from{--%s:0%%}to{--%s:100%%}}' % (vb, vb, vb))
+        anims.append('%s %ss ease-in-out infinite alternate' % (vb, bdur))
+        imgs.append(base); sizes.append('300%% 300%%'); poss.append('var(--%s) 50%%' % vb)
+        body = 'background-image:%s!important;background-size:%s!important;background-position:%s!important;background-repeat:%s!important;animation:%s!important' % (','.join(imgs), ','.join(sizes), ','.join(poss), ','.join(['no-repeat' if l[3] in ('sweep', 'pulse') else 'repeat' for l in layers] + ['no-repeat']), ','.join(anims))
+        sel = ','.join(['#hc[data-thanim=%s] .hc-m.mine' % id, '.rw-bub[data-an=%s]' % id, '.cth .rw-bub[data-an=%s]' % id] + ['#hc[data-thanim=%s][data-thui] %s' % (id, k) for k in ('.hc-head', '.hc-send', '.hc-fab', '.hc-n')])
+        o.append('%s{%s}' % (sel, body)); o += kfs
+    pr = ['@property --%s{syntax:"%s";inherits:false;initial-value:%s}' % p for p in props]
+    return '\n'.join(pr + o + ['@media (prefers-reduced-motion:reduce){[data-thanim] .hc-m.mine,.rw-bub[data-an]{animation:none!important}}'])
+
+def nlayers(css):
+    d = 0; n = 1
+    for ch in css:
+        d += ch == '('; d -= ch == ')'
+        if ch == ',' and d == 0: n += 1
+    return n
 def px(v): return '%dpx' % v if v else '0'
 out = ['/* GENERATED by tools/gen_anim.py: animated chat backgrounds + chat-colour animations */']
 for id, base, layers, dur, alt, white in BG:
     sel = '.bgp[data-hcbg=%s],#hc .hc-msgs[data-hcbg=%s]' % (id, id)
     if layers:
         imgs = ','.join(l[0] + ' 0 0/%dpx %dpx' % (l[1], l[2]) for l in layers) + ',' + base
-        frm = ','.join('0 0' for _ in layers); to = ','.join('%s %s' % (px(l[3]), px(l[4])) for l in layers)
+        nb = nlayers(base); frm = ','.join('0 0' for _ in layers) + ',0 0' * nb; to = ','.join('%s %s' % (px(l[3]), px(l[4])) for l in layers) + ',0 0' * nb   # the base gradient is the last layer and must stay put
         out.append('%s{background:%s;animation:ab-%s %ss linear infinite}' % (sel, imgs, id, dur))
         out.append('@keyframes ab-%s{from{background-position:%s}to{background-position:%s}}' % (id, frm, to))
     else:
@@ -75,5 +166,6 @@ out.append('''
 @keyframes th-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
 @keyframes th-shine{from{background-position:120% 0,0 0}to{background-position:-40% 0,0 0}}
 @media (prefers-reduced-motion:reduce){[data-thanim] .hc-m.mine,.rw-bub[data-an]{animation:none!important}}''')
+out.append(rich_css())
 open(os.path.join(os.path.dirname(__file__), '..', 'static', 'hub-anim.css'), 'w').write('\n'.join(out) + '\n')
 print([b[0] for b in BG])

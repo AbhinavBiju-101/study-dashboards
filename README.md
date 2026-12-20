@@ -319,3 +319,9 @@ Re-run `supabase/social.sql`.
 - Phones in portrait lay pages out ~12% wider (viewport script in `base.html`), so every hub page renders smaller.
 - Tiers 9 and 10 (Lv 41 / 46): dedicated badge frames and per-class emblems, dedicated per-class outfits and effects (`EXT` in `hub-chars.js`).
 - 30 new cosmetics (`tools/cos_set5.py`, tier:8 and tier:9), two new arenas (Celestial Citadel at tier 8, Throne of Legends at tier 9), titles Transcendent (Lv 41) and Mythborn (Lv 46).
+
+## Polish wave 13
+- Epic/legendary chat colours are layered (`@property` custom properties, independent clocks); legendary has several simultaneous animations.
+- Epic/legendary crit styles rewritten as long multi-layer scenes.
+- Crit-style catalog rows now come from `tools/gen_cosmetics.py` (fixes locked/missing crit attack/heal). Re-run `supabase/social.sql`.
+- Arenas are alive: animated colosseum crowd, flags, torches, citadel/throne light rays, rings, embers, plus motion for ruins, sky, dojo, neon, cosmos (`ar()` in `hub-duel.js`, `.dl-*` in `duel.css`).

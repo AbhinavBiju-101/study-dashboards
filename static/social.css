@@ -30,13 +30,13 @@
 .lad{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:14px 4px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}.lad svg{margin-bottom:4px}
 .lad.here{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand) inset;background:var(--soft)}.lad.above{opacity:.75}.lad-you{position:absolute;top:-9px;background:#1c2420;color:#fff;font-size:.66rem;font-weight:800;padding:1px 8px;border-radius:999px}
 @media(max-width:620px){.ladder{grid-template-columns:repeat(3,1fr)}}
-.rm-wide{overflow:hidden}.rm-svg{width:100%;height:auto;display:block}.rm-path{fill:none;stroke:#e2dccb;stroke-width:9;stroke-linecap:round}.rm-path.on{stroke-width:9}
+.rm-wide{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:6px}.rm-svg{max-width:none;height:auto;display:block}.rm-path{fill:none;stroke:#e2dccb;stroke-width:9;stroke-linecap:round}.rm-path.on{stroke-width:9}
 .rm-node.lock{opacity:.42;filter:grayscale(.85)}.rm-n{font:700 14px system-ui,sans-serif;fill:#1c2420}.rm-s{font:500 11px system-ui,sans-serif;fill:#6b756f}.rm-here{font:800 10px system-ui,sans-serif;fill:#fff;transform:translateY(14px)}
 .rm-halo{fill:var(--soft);stroke:var(--brand);stroke-width:2;stroke-dasharray:4 4}
 .rm-list{display:none;list-style:none;margin:0;padding:0 0 0 4px;position:relative}.rm-li{display:flex;gap:14px;align-items:center;padding:10px 0;position:relative}
 .rm-li:not(:last-child)::after{content:"";position:absolute;left:27px;top:60px;bottom:-12px;width:3px;background:#e2dccb}.rm-li.done::after{background:var(--brand)}
 .rm-li.lock{opacity:.5;filter:grayscale(.8)}.rm-ic{line-height:0;width:56px;display:flex;justify-content:center}
-@media(max-width:700px){.rm-wide{display:none}.rm-list{display:block}}
+@media(max-width:700px){.rm-list{display:none}}
 .pcard{border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.18);line-height:0}.pcard-svg{width:100%;height:auto;display:block}
 .cls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
 .cls{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;font:inherit;cursor:pointer}

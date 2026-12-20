@@ -146,3 +146,28 @@ html.dl-lock,html.dl-lock body{overflow:hidden}
 .dl-land.locked span svg{filter:grayscale(1) brightness(.55)}.dl-lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 .78rem/1.2 system-ui;font-style:normal;text-shadow:0 1px 3px #000;text-align:center;padding:4px}
 
 .dl-qt .rich-code{font-size:.82rem;max-width:100%}.dl-opt{text-align:left}
+
+/* living arenas */
+.dl-bg *{transform-box:fill-box}
+.dl-bob{animation:dlbob .7s ease-in-out infinite alternate}@keyframes dlbob{to{transform:translateY(-4px)}}
+.dl-arm{transform-origin:50% 100%;animation:dlarm .5s ease-in-out infinite alternate}@keyframes dlarm{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.dl-fl{transform-origin:50% 100%;animation:dlfl .45s ease-in-out infinite alternate}@keyframes dlfl{from{transform:scale(1,1) skewX(-4deg)}to{transform:scale(.88,1.16) skewX(4deg)}}
+.dl-wave{transform-origin:0 50%;animation:dlwave 1.6s ease-in-out infinite alternate}@keyframes dlwave{from{transform:skewY(-5deg) scaleX(1)}to{transform:skewY(5deg) scaleX(.88)}}
+.dl-sway{transform-origin:50% 0;animation:dlsway 3s ease-in-out infinite alternate}@keyframes dlsway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.dl-float{animation:dlfloat 5s ease-in-out infinite alternate}@keyframes dlfloat{to{transform:translateY(-14px)}}
+.dl-wind{animation:dlwind 4s linear infinite}@keyframes dlwind{from{transform:translateX(-120px);opacity:0}20%{opacity:.8}to{transform:translateX(1100px);opacity:0}}
+.dl-dust{animation:dldust 6s linear infinite}@keyframes dldust{from{transform:translate(0,0);opacity:0}20%{opacity:.8}to{transform:translate(60px,-40px);opacity:0}}
+.dl-conf{animation:dlconf 4s linear infinite}@keyframes dlconf{from{transform:translateY(-10px) rotate(0);opacity:0}15%{opacity:1}to{transform:translateY(120px) rotate(360deg);opacity:0}}
+.dl-rise{animation:dlrise 5s ease-out infinite}@keyframes dlrise{from{transform:translateY(0);opacity:0}25%{opacity:.9}to{transform:translateY(-120px);opacity:0}}
+.dl-fallp{animation:dlfallp 5s linear infinite}@keyframes dlfallp{from{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}to{transform:translateY(300px) rotate(300deg);opacity:0}}
+.dl-smoke{animation:dlsmoke 4s ease-out infinite}@keyframes dlsmoke{from{transform:translateY(0);opacity:.6}to{transform:translateY(-40px) scaleX(1.4);opacity:0}}
+.dl-sunr{transform-origin:0 0;animation:dlsunr 5s ease-in-out infinite alternate}@keyframes dlsunr{from{opacity:.25}to{opacity:1}}
+.dl-spinS{transform-origin:50% 50%;animation:dlspin 24s linear infinite}@keyframes dlspin{to{transform:rotate(360deg)}}
+.dl-pulse{transform-origin:50% 50%;animation:dlpulse 2.6s ease-in-out infinite}@keyframes dlpulse{0%,100%{transform:scale(.92);opacity:.35}50%{transform:scale(1.1);opacity:.9}}
+.dl-scan{animation:dlscan 4s linear infinite}@keyframes dlscan{from{transform:translateY(-30px);opacity:0}20%{opacity:.8}to{transform:translateY(260px);opacity:0}}
+.dl-flick{animation:dlflick 3.4s steps(1) infinite}@keyframes dlflick{0%,90%,100%{opacity:1}92%{opacity:.2}94%{opacity:1}96%{opacity:.4}}
+.dl-shoot{animation:dlshoot 8s linear infinite}@keyframes dlshoot{0%{transform:translate(1050px,20px);opacity:0}4%{opacity:1}14%{transform:translate(500px,200px);opacity:0}100%{opacity:0}}
+.dl-orbit{animation:dlorb 14s linear infinite}@keyframes dlorb{from{transform:rotate(0) translateX(200px)}to{transform:rotate(360deg) translateX(200px)}}
+.dl-lant{animation:dllant 8s ease-in-out infinite}@keyframes dllant{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-260px) translateX(20px);opacity:0}}
+.dl-ember{animation:dlember 4s ease-out infinite}@keyframes dlember{from{transform:translate(0,0);opacity:0}15%{opacity:1}to{transform:translate(14px,-200px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dl-bg *{animation:none!important}}

@@ -314,5 +314,107 @@
   R.striker_topknot = function () { return { mot: ['bob'], front: tw(0, -72, .5, '#fff', .4, 2.4) }; };
   R.striker_impact = function () { return { back: glow(0, -30, 60, '#ffb347', .08, 1.6), front: rings(0, 2, 64, 11, '#ff8a3a', 3, 1.6, 3) + rings(0, 2, 40, 7, '#ffe36a', 2, 1.6, 2, .5) + emb(0, -4, 56, '#ffe36a', 8, 1.2, -50) + ev(glow(0, -20, 80, '#fff', .3, .5) + rings(0, 2, 80, 14, '#fff', 2, 1, 3.6), 6, 1) }; };
 
+  /* ===== TIER 9 / 10 UNLOCKS: layered, multi-clock recipes ===== */
+  var PUR = '#c9b6ff', CY = '#7ae8ff', CYN = '#9fd6ff', JADE = '#2fd0a0';
+  function spk(n, x0, x1, y0, y1, c, base, dur) { var o = '', i; for (i = 0; i < n; i++) o += tw(x0 + (x1 - x0) * ((i * 37 % 100) / 100), y0 + (y1 - y0) * ((i * 61 % 100) / 100), .5 + (i % 3) * .15, c, base + i * .53, dur || 2.6); return o; }
+  function shoot(p, dur, d, c) { return onpath(p, dur, '<path d="M0 0-16 -5" stroke="' + c + '" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>' + dot(2.2, '#fff'), d); }
+  /* --- warrior --- */
+  R.warrior_sunhelm = function () { return { mot: ['breath'],
+    back: glow(0, -52, 36, '#ffd86b', .26, 2.4) + spinr(0, -52, 16, rays(12, 14, 34, '#ffb347', .85)) + spinr(0, -52, 24, rays(8, 20, 40, '#fff3c4', .45), true),
+    front: glint(-22, -12, 22, -12, '#fff', 0, 3.2) + tw(0, -52, .9, '#fff', .2, 2) + emb(0, -44, 18, '#ffb347', 5, 2.2, -38) + rings(0, -52, 16, 16, '#fff3b0', 2, 2.8, 1.6) + ev(rays(14, 28, 48, '#fff3b0', .9).replace('<path', '<path transform="translate(0 -52)"'), 7, 2) }; };
+  R.warrior_ivorycape = function () { return { mot: ['undul'],
+    back: glow(0, 160, 70, '#fff3c4', .16, 3.6),
+    front: scan(-34, 38, 112, 222, '#fff6bf', 4.2, 3, 0) + glint(-22, 120, 30, 208, '#fff', 1, 3.8) + fall(0, 108, 34, '#ffd86b', 6, 4.6, 'star', 96) + spk(5, -40, 44, 130, 220, '#ffe9a0', .3, 3) + ev('<path d="M-14 122Q-30 176 -24 226M14 122Q32 176 28 226" stroke="#fff" stroke-width="4" fill="none" opacity=".9"/>', 8, 3) }; };
+  R.warrior_goldplate = function () { return { mot: ['beat'],
+    back: glow(0, 128, 22, '#ffb347', .38, 1.8),
+    front: spinr(0, 128, 9, rays(10, 12, 20, '#fff3c4', .95)) + spinr(0, 128, 14, rays(6, 9, 16, '#ff9a3d', .8), true) + rings(0, 128, 12, 12, '#fff3c4', 3, 2.4, 1.8) + glint(-20, 112, 20, 148, '#fff', 0, 3.4) + glint(20, 112, -20, 148, '#fffbe0', 1.7, 3.4) + tw(-18, 134, .55, '#fff', .6, 2.2) + tw(18, 120, .55, '#fff', 1.4, 2.2) + emb(0, 112, 20, '#ffd86b', 4, 2.6, -22) + ev('<circle cx="0" cy="128" r="24" fill="#fff3b0" opacity=".6"/>', 6, 1) }; };
+  R.warrior_halosun = function () { return { mot: ['pulse'],
+    back: glow(0, -10, 72, '#ffd86b', .13, 3.2) + rings(0, 0, 70, 13, '#ffb347', 3, 3.4, 2.6) + rings(0, 0, 44, 8, '#fff3c4', 2, 2.6, 1.8, .4),
+    front: orbit(0, -4, 66, 11, 9, 6, function (i) { return glow(0, 0, 5, '#ffd86b', .5, 1.6, i * .3) + dot(2, i % 2 ? '#fff' : '#ffcf5a'); }) + emb(0, 2, 62, '#ffd86b', 9, 3, -64) + fall(0, -92, 56, '#fff3c4', 5, 4.6, 'star', 80) + spk(4, -64, 64, -50, -4, '#fff', 0, 2.4) + ev(rings(0, 0, 90, 16, '#fff3b0', 2, 1.4, 3), 7, 1) + ev(rays(16, 30, 96, '#ffe08a', .5).replace('<path', '<path transform="translate(0 -20) scale(1 .5)"'), 9, 3) }; };
+  R.warrior_suncleaver = function () { return { mot: ['tilt@0,20@3.6'],
+    back: glow(0, -62, 38, '#ffb347', .24, 1.6) + glow(0, -100, 20, '#fff3b0', .3, 1.1),
+    front: fl(8, -64, .95, FIRE1, FIRE2, 0) + fl(-8, -52, .8, FIRE1, FIRE2, .22) + fl(0, -84, 1.1, '#ff9a3d', '#fff0a0', .1) + fl(10, -96, .7, FIRE1, FIRE2, .3) + emb(0, -108, 16, '#ffb347', 7, 1.6, -44) + glint(0, -6, 0, -106, '#fff', 0, 2.8) + rings(0, -62, 22, 44, '#ffe08a', 2, 2.2, 1.6) + onpath('M0 -10V-110', 2.6, dot(2, '#fff')) + ev(rays(12, 14, 40, '#fff3b0', .9).replace('<path', '<path transform="translate(0 -112)"'), 6.5, 2) + bolt(10, -92, 40, 22, '#ffe36a', .4, 3.2, 2) }; };
+  R.warrior_laurelcrown = function () { return { mot: ['breath'],
+    back: glow(0, -30, 40, '#ffd86b', .15, 3),
+    front: glint(-30, -16, 30, -16, '#fff', 0, 3) + orbit(0, -26, 42, 13, 7, 4, function (i) { return glow(0, 0, 4, '#ffd86b', .5, 1.4, i * .4) + '<ellipse rx="4.2" ry="1.8" fill="#ffd86b"/>'; }) + tw(-30, -24, .6, '#fff', .2, 2.4) + tw(30, -24, .6, '#fff', 1, 2.4) + tw(0, -50, .7, '#ff9aa8', .6, 2) + fall(0, -42, 36, '#ffd86b', 6, 3.8, 'leaf', 66) + emb(0, -44, 22, '#fff3b0', 4, 2.4, -26) + ev(glow(0, -30, 46, '#fff3b0', .5, 1), 8, 2) }; };
+  /* --- archer --- */
+  R.archer_constellation = function () { return { mot: ['breath'],
+    back: glow(0, -24, 34, CYN, .14, 3),
+    front: tw(-24, -14, .7, '#ffe08a', 0, 2.4) + tw(-12, -30, .6, '#fff', .5, 2.4) + tw(0, -22, .65, '#fff', 1, 2.4) + tw(12, -34, .75, '#ffe08a', 1.5, 2.4) + tw(24, -14, .6, '#fff', 2, 2.4) + shoot('M-60 -70L60 -10', 4.2, 0, '#e9f4ff') + shoot('M60 -80L-50 -30', 6, 2.4, '#9fd6ff') + emb(0, -40, 26, '#cfe6ff', 4, 3, -30) + glint(-26, -10, 26, -10, '#fff', 1, 4) + ev('<path d="M-24 -14 -12 -30 0 -22 12 -34 24 -14" stroke="#fff" stroke-width="2.4" fill="none"/>', 6, 2) }; };
+  R.archer_nightcloak = function () { return { mot: ['undul'],
+    back: glow(0, 170, 70, '#4a6ae0', .1, 4),
+    front: tw(-34, 170, .8, '#fff', 0, 2.2) + tw(38, 150, .7, '#fff', .7, 2.6) + tw(-14, 206, .7, '#ffe08a', 1.3, 2.2) + tw(26, 196, .8, '#fff', 1.9, 2.8) + tw(-40, 130, .6, '#9fd6ff', .4, 2.4) + shoot('M-52 118L40 214', 5, 0, '#fff') + shoot('M50 126L-30 200', 7, 3, '#9fd6ff') + scan(-44, 50, 112, 222, '#7ab0ff', 5.4, 3, 0) + fall(0, 110, 40, '#cfe6ff', 6, 5, 'star', 100) + ev('<path d="M-36 214Q-6 196 30 212" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>', 9, 3) }; };
+  R.archer_starmantle = function () { return { mot: ['beat'],
+    back: glow(0, 124, 22, '#ffe08a', .3, 2),
+    front: spinr(0, 124, 12, rays(8, 8, 15, '#fff', .8)) + tw(-16, 116, .5, '#fff', 0, 2) + tw(16, 116, .5, '#fff', .8, 2) + glint(-26, 108, 26, 124, '#fff', .4, 3) + rings(0, 124, 10, 10, '#9fd6ff', 2, 2.6, 1.6) + emb(0, 108, 22, '#cfe6ff', 4, 2.6, -24) + ev(rays(10, 12, 30, '#fff', .8).replace('<path', '<path transform="translate(0 124)"'), 7.5, 2) }; };
+  R.archer_moonlitgale = function () { return { mot: ['drift'],
+    back: glow(0, -14, 70, '#cfe6ff', .12, 3.4) + rings(0, 0, 66, 12, '#9fd6ff', 3, 3.2, 2.4),
+    front: orbit(0, -2, 62, 11, 8, 5, function (i) { return glow(0, 0, 5, '#cfe6ff', .5, 1.8, i * .4) + dot(1.9, '#fff'); }) + orbit(0, -26, 40, 8, 5.5, 3, function () { return star(4, '#ffe08a'); }) + fall(0, -90, 56, '#cfe6ff', 6, 4.2, 'star', 90) + emb(0, 0, 54, '#e9f4ff', 7, 3.2, -52) + ev(rings(0, 0, 84, 15, '#fff', 2, 1.2, 2.6), 8, 1) + spk(4, -62, 62, -50, -6, '#fff', .2, 2.2) }; };
+  R.archer_lunarbow = function () { return { mot: ['beat'],
+    back: glow(-10, -28, 44, '#cfe6ff', .15, 2.8) + rings(-10, -28, 20, 50, '#9fd6ff', 2, 2.8, 1.6),
+    front: onpath('M6 -78Q-40 -40 6 22', 3, dot(2.4, '#fff')) + onpath('M6 22Q-40 -40 6 -78', 3.6, dot(1.8, '#ffe08a'), -1) + tw(6, -80, .8, '#fff', 0, 2.2) + tw(6, 24, .8, '#fff', 1, 2.2) + glint(-4, -70, -22, -28, '#fff', .5, 3.4) + emb(-20, -28, 12, '#cfe6ff', 5, 2.6, -30) + ev('<path d="M6 -78V22" stroke="#fff" stroke-width="3" opacity=".9"/><path d="M6 -78Q-40 -40 6 22" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>', 5, 2) + fall(-10, -90, 22, '#cfe6ff', 3, 3.6, 'star', 60) }; };
+  R.archer_stagantlers = function () { return { mot: ['nod@0,-30@7'],
+    back: glow(0, -62, 46, CYN, .16, 3),
+    front: glint(-14, -34, -38, -76, '#fff', 0, 3) + glint(14, -34, 38, -76, '#fff', 1.4, 3) + tw(-38, -78, .8, '#fff', .2, 2) + tw(38, -78, .8, '#fff', 1, 2) + tw(-16, -82, .6, CYN, .6, 2.4) + tw(16, -82, .6, CYN, 1.4, 2.4) + orbit(0, -58, 48, 16, 7, 4, function (i) { return glow(0, 0, 4, '#bfffe8', .5, 1.5, i * .4) + dot(1.6, '#e8fff6'); }) + fall(0, -60, 40, CYN, 5, 3.6, 'star', 60) + emb(0, -36, 26, '#e9f4ff', 5, 2.4, -32) + ev('<path d="M-14 -34 -24 -62 -38 -76M14 -34 24 -62 38 -76" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>', 7, 1) }; };
+  /* --- wizard --- */
+  R.wizard_starcrown = function () { return { mot: ['breath'],
+    back: glow(0, -56, 38, '#b98bff', .2, 2.6),
+    front: orbit(0, -58, 36, 9, 6, 4, function (i) { return star(3.6, i % 2 ? '#fff' : '#ffe08a'); }) + tw(0, -52, .8, '#fff', 0, 2) + tw(-24, -66, .55, '#ffe08a', .8, 2.4) + tw(24, -66, .55, '#ffe08a', 1.6, 2.4) + tw(0, -80, .6, '#fff', 1.2, 2) + glint(-30, -34, 30, -34, '#fff', .5, 3.2) + emb(0, -70, 20, '#c9b6ff', 5, 2.6, -34) + rings(0, -56, 22, 10, '#c9b6ff', 2, 2.6, 1.6) + ev(rays(10, 10, 32, '#fff', .8).replace('<path', '<path transform="translate(0 -56)"'), 7, 1) }; };
+  R.wizard_orbitbook = function () { return { mot: ['hover'],
+    back: glow(40, 148, 30, '#c9b6ff', .16, 2.8),
+    front: orbit(0, 150, 58, 12, 7, 4, function (i) { return glow(0, 0, 4, '#ffe08a', .5, 1.4, i * .3) + '<path d="M-3 -3H3M-3 0H3M-3 3H1" stroke="#ffe08a" stroke-width="1.2"/>'; }) + onpath('M30 140Q40 120 36 100', 3.4, '<path d="M-3 0H3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>') + onpath('M46 140Q56 118 52 96', 4.2, star(3, '#ffe08a'), -1.2) + tw(40, 148, .8, '#ffe08a', 0, 2.2) + glint(28, 134, 54, 160, '#fff', .8, 3.6) + fall(40, 120, 18, '#c9b6ff', 4, 3.4, 'plus', 60) + ev('<rect x="26" y="130" width="28" height="36" rx="3" fill="#fff" opacity=".5" transform="rotate(14 40 148)"/>', 6.4, 2) }; };
+  R.wizard_runesash = function () { return { mot: ['beat'],
+    back: glow(0, 134, 36, '#9a6aff', .12, 3),
+    front: onpath('M-26 108L26 160', 3.2, glow(0, 0, 5, '#ffe08a', .6, 1) + dot(2.2, '#fff')) + onpath('M26 160L-26 108', 4.4, dot(1.8, '#c9b6ff'), -1.6) + tw(-10, 124, .6, '#fff', 0, 2.2) + tw(4, 138, .6, '#fff', .7, 2.2) + tw(18, 152, .6, '#fff', 1.4, 2.2) + scan(-30, 30, 108, 162, '#ffe08a', 3.6, 2.4, 0) + emb(0, 130, 30, '#c9b6ff', 5, 2.8, -30) + ev('<path d="M-26 108 26 160" stroke="#fff" stroke-width="12" opacity=".7"/>', 6.8, 3) }; };
+  R.wizard_galaxyveil = function () { return { mot: ['drift'],
+    back: glow(0, -20, 74, '#7a4ad8', .14, 3.4) + spinr(0, -4, 22, '<ellipse rx="62" ry="10" fill="none" stroke="#ff7ad0" stroke-width="3" stroke-dasharray="20 14" opacity=".6"/><ellipse rx="44" ry="7" fill="none" stroke="#5ac8ff" stroke-width="2.4" stroke-dasharray="12 12" opacity=".6"/>'),
+    front: orbit(0, -4, 64, 12, 10, 3, function (i) { return dot(5 - i, ['#ff9a5a', '#5ac8ff', '#d9a0ff'][i]); }) + orbit(0, -26, 36, 8, 5, 3, function () { return star(3.4, '#fff'); }) + fall(0, -96, 58, '#e8d8ff', 6, 4.8, 'star', 96) + rings(0, 0, 70, 13, '#c9b6ff', 3, 3.6, 2) + spk(6, -66, 66, -56, -4, '#fff', 0, 2.4) + ev(glow(0, -20, 90, '#ff7ad0', .22, 1), 9, 2) + ev(rings(0, 0, 94, 17, '#fff', 2, 1.3, 2.4), 7, 1) }; };
+  R.wizard_cosmosstaff = function () { return { mot: ['beat'],
+    back: glow(0, -80, 30, '#7a4ad8', .26, 2.2) + spinr(0, -80, 7, '<ellipse rx="26" ry="6" fill="none" stroke="#c9b6ff" stroke-width="1.8" stroke-dasharray="10 6"/>'),
+    front: orbit(0, -80, 22, 6, 2.6, 3, function (i) { return dot(2.2, ['#ff9a5a', '#5ac8ff', '#fff'][i]); }) + spinr(0, -80, 5, '<path d="M-12 0Q0 -12 12 0" stroke="#ff7ad0" stroke-width="2.4" fill="none"/><path d="M12 0Q0 12 -12 0" stroke="#5ac8ff" stroke-width="2.4" fill="none"/>', true) + tw(0, -96, .7, '#fff', 0, 2) + tw(-20, -86, .5, '#ffe08a', .7, 2.4) + tw(20, -74, .5, '#ffe08a', 1.4, 2.4) + fall(0, -100, 24, '#e8d8ff', 4, 3.4, 'star', 60) + emb(0, -66, 12, '#c9b6ff', 5, 2.4, -34) + glint(-10, -92, 10, -68, '#fff', .6, 3) + ev(rays(14, 20, 50, '#ffe08a', .8).replace('<path', '<path transform="translate(0 -80)"'), 6.6, 2) }; };
+  R.wizard_twinhalo = function () { return { mot: ['halo'],
+    back: glow(0, -52, 40, '#fff3c4', .16, 2.8),
+    front: rings(0, -46, 28, 7, '#fff3c4', 2, 2.6, 2) + rings(0, -58, 20, 5, PUR, 2, 2.2, 1.6, .3) + orbit(0, -46, 30, 7, 5, 3, function () { return dot(1.8, '#fff'); }) + orbit(0, -58, 22, 5, 3.6, 2, function () { return dot(1.6, PUR); }, 0) + tw(0, -72, .8, '#ffe08a', 0, 2) + tw(-26, -50, .5, '#fff', .8, 2.4) + tw(26, -54, .5, '#fff', 1.6, 2.4) + emb(0, -50, 22, '#fff3b0', 5, 2.4, -26) + ev(glow(0, -52, 44, '#fff', .45, 1), 7.5, 2) }; };
+  /* --- engineer --- */
+  R.engineer_hudvisor = function () { return { mot: ['breath'],
+    back: glow(0, 2, 32, CY, .12, 2.4),
+    front: scan(-26, 26, -2, 12, '#fff', 2.4, 2, 0) + glow(-28, -54, 7, '#ff5a6a', .7, 1.2) + glow(28, -54, 7, CY, .7, 1.2, .6) + glint(-26, 0, 26, 0, '#fff', .4, 3.2) + tw(-16, 2, .45, '#fff', 0, 1.8) + tw(14, 4, .45, '#fff', 1, 1.8) + emb(0, -6, 20, CY, 4, 2.2, -24) + ev('<path d="M-20 0H-4M2 -2H18M6 4H20" stroke="#fff" stroke-width="3"/>', 3.4, 3) + rings(0, 2, 30, 8, CY, 2, 3, 1.6) }; };
+  R.engineer_dronepair = function () {
+    var drone = function (c) { return '<circle r="8" fill="#9aa7b2" stroke="#ffd86b" stroke-width="2"/><circle r="3" fill="' + c + '"/><g class="cz-spin" style="animation-duration:.22s"><path d="M-16 -9H16" stroke="#cfd8de" stroke-width="3" stroke-linecap="round"/></g><path d="M0 8V16" stroke="#9aa7b2" stroke-width="2"/>'; };
+    return { replace: true, mot: ['breath'],
+      back: glow(0, 100, 76, CY, .07, 3),
+      front: orbit(0, 100, 64, 26, 9, 1, function () { return glow(0, 0, 8, CY, .4, 1) + drone(CY); }) + orbit(0, 100, 64, 26, 9, 1, function () { return glow(0, 0, 8, '#ff5a6a', .4, 1.3) + drone('#ff5a6a'); }, 0).replace('begin="0.00s"', 'begin="-4.5s"') + emb(0, 108, 66, '#cfd8de', 6, 2.4, -22) + tw(-60, 90, .5, '#fff', .3, 2.4) + tw(60, 82, .5, '#fff', 1.2, 2.4) + ev('<path d="M-60 100L60 100" stroke="' + CY + '" stroke-width="2" opacity=".8"/>', 6, 2) }; };
+  R.engineer_arccore = function () { return { mot: ['beat'],
+    back: glow(0, 128, 26, CY, .34, 1.4),
+    front: spinr(0, 128, 6, rays(10, 16, 23, '#ffd86b', .95)) + spinr(0, 128, 10, '<circle r="11" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>', true) + rings(0, 128, 14, 14, CY, 3, 1.8, 2) + bolt(0, 128, 40, 22, '#bff6ff', 0, 1.8, 1.8) + bolt(0, 128, -50, 20, '#bff6ff', .6, 2.3, 1.8) + bolt(0, 128, 170, 18, '#bff6ff', 1.2, 2.9, 1.6) + tw(0, 128, .7, '#fff', 0, 1.4) + emb(0, 116, 12, CY, 4, 1.8, -26) + ev('<circle cx="0" cy="128" r="30" fill="#bff6ff" opacity=".6"/>', 5, 1) }; };
+  R.engineer_gearhalo = function () { return { mot: ['pulse'],
+    back: glow(0, -10, 72, CY, .1, 3) + spinr(0, -6, 18, '<ellipse rx="66" ry="11" fill="none" stroke="#ffd86b" stroke-width="3" stroke-dasharray="14 9" opacity=".85"/>') + spinr(0, -6, 11, '<ellipse rx="44" ry="7" fill="none" stroke="' + CY + '" stroke-width="2.4" stroke-dasharray="8 6"/>', true),
+    front: orbit(0, -6, 66, 11, 8, 4, function (i) { return '<circle r="6" fill="#ffd86b" stroke="#8a5a0a" stroke-width="1.4"/><g class="cz-spin" style="animation-duration:' + (2 + i) + 's"><path d="M-9 0H9M0 -9V9" stroke="#8a5a0a" stroke-width="2.2"/></g>'; }) + emb(0, 0, 60, '#ffb347', 8, 2, -40) + bolt(-60, -4, -20, 26, '#bff6ff', .3, 2.4, 2) + bolt(60, -4, 20, 26, '#bff6ff', 1.2, 2.9, 2) + tw(0, -22, .6, '#fff', .5, 2.2) + rings(0, 0, 80, 14, '#ffd86b', 2, 1.8, 2) + ev(glow(0, -10, 84, '#fff3b0', .4, 1), 8, 2) }; };
+  R.engineer_plasmaspanner = function () { return { mot: ['tilt@0,20@3.2'],
+    back: glow(0, -88, 22, CY, .36, 1.2) + glow(0, -88, 34, '#7a6aff', .14, 2),
+    front: bolt(0, -88, -70, 28, '#bff6ff', 0, 1.6, 2.2) + bolt(0, -88, 70, 28, '#bff6ff', .5, 2, 2.2) + bolt(0, -92, 0, 26, '#fff', 1, 2.5, 2.4) + bolt(0, -88, -120, 20, CY, 1.4, 3, 1.8) + emb(0, -92, 12, CY, 6, 1.6, -34) + rings(0, -88, 14, 14, CY, 3, 1.8, 2) + glint(0, 18, 0, -62, '#fff', .2, 2.6) + tw(0, -96, .7, '#fff', .3, 1.6) + ev(rays(12, 12, 44, '#bff6ff', .9).replace('<path', '<path transform="translate(0 -88)"'), 5.4, 3) }; };
+  R.engineer_mechcrest = function () { return { mot: ['breath'],
+    back: glow(0, -64, 40, CY, .12, 2.6),
+    front: glow(-30, -66, 7, '#ff5a6a', .8, 1.1) + glow(-14, -80, 7, CY, .8, 1.3, .3) + glow(0, -86, 8, '#ffd86b', .9, 1.5, .6) + glow(14, -80, 7, CY, .8, 1.3, .9) + glow(30, -66, 7, '#ff5a6a', .8, 1.1, .2) + rings(0, -60, 36, 14, CY, 3, 2.6, 1.8) + scan(-30, 30, -80, -30, '#fff', 3.2, 1.8, 0) + tw(0, -92, .6, '#fff', .3, 1.8) + emb(0, -70, 28, '#cfd8de', 5, 2.4, -26) + ev('<path d="M-26 -22-30 -64M-14 -30-14 -78M0 -34 0 -84M14 -30 14 -78M26 -22 30 -64" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>', 4.8, 2) }; };
+  /* --- striker --- */
+  R.striker_flamebrow = function () { return { mot: ['tilt'],
+    back: glow(-48, -8, 36, '#ff7a2c', .2, 1.6),
+    front: fl(-42, -8, .7, FIRE1, FIRE2, 0, -80) + fl(-54, -12, .75, FIRE1, FIRE2, .15, -86) + fl(-64, -18, .7, FIRE1, FIRE2, .3, -92) + fl(-36, -4, .5, '#ff9a3d', '#fff0a0', .4, -70) + emb(-56, -14, 14, '#ffb347', 6, 1.6, -30) + glint(-26, -4, 26, -4, '#fff', .3, 3) + tw(0, -8, .5, '#ffd86b', 0, 2) + ev(glow(-50, -10, 40, '#fff0a0', .5, 1), 6, 2) }; };
+  R.striker_chiplumes = function () { return { mot: ['undul'],
+    back: glow(0, 150, 66, '#ff7a2c', .18, 1.6),
+    front: fl(-46, 190, 1.1, FIRE1, FIRE2, 0) + fl(-24, 204, 1.2, FIRE1, FIRE2, .2) + fl(0, 206, 1.3, '#ff9a3d', '#fff0a0', .1) + fl(24, 204, 1.2, FIRE1, FIRE2, .3) + fl(46, 190, 1.1, FIRE1, FIRE2, .15) + fl(-52, 140, .8, FIRE1, FIRE2, .4) + fl(52, 140, .8, FIRE1, FIRE2, .25) + emb(0, 110, 54, '#ffb347', 9, 2.2, -46) + smoke(0, 96, '#7a4a3a', 3, 3.4, .3) + ev(glow(0, 150, 80, '#ffe08a', .4, 1), 6, 1) + spk(4, -50, 50, 100, 200, '#ffd86b', 0, 2) }; };
+  R.striker_emberobi = function () { return { mot: ['sway@0,146@3.4'],
+    back: glow(0, 150, 36, '#ff7a2c', .2, 1.8),
+    front: fl(36, 168, .6, FIRE1, FIRE2, 0) + fl(44, 176, .5, FIRE1, FIRE2, .2) + fl(-10, 148, .45, '#ff9a3d', '#fff0a0', .1) + emb(36, 160, 18, '#ffb347', 6, 1.8, -34) + glint(-28, 146, 28, 152, '#fff', 0, 3) + tw(0, 148, .65, '#fff', .6, 2.2) + rings(0, 148, 14, 8, '#ffd86b', 2, 2.4, 1.8) + ev('<rect x="-28" y="142" width="56" height="13" rx="3" fill="#fff" opacity=".6"/>', 6.8, 1) }; };
+  R.striker_fireaura = function () { return { mot: ['pulse'],
+    back: glow(0, -20, 70, '#ff7a2c', .16, 1.8) + rings(0, 0, 68, 12, '#ff4a1a', 3, 2.2, 3) + smoke(0, -20, '#4a2a22', 5, 3.4, .35),
+    front: [-60, -40, -20, 0, 20, 40, 60].map(function (x, i) { return fl(x, 2, .8 + (i % 3) * .15, FIRE1, FIRE2, i * .13); }).join('') + emb(0, 2, 62, '#ffb347', 10, 1.8, -64) + rings(0, 0, 44, 7, '#ffd86b', 2, 1.6, 2, .4) + orbit(0, -2, 62, 11, 5, 3, function () { return fl(0, 4, .45, FIRE1, FIRE2, 0); }) + ev(rings(0, 0, 90, 16, '#ffe08a', 3, 1.1, 3), 6.5, 1) + ev(glow(0, -30, 90, '#fff0a0', .35, 1), 6.5, 1) + spk(4, -60, 60, -60, -10, '#ffd86b', 0, 1.8) }; };
+  R.striker_dragonfist = function () { return { mot: ['breath'],
+    back: glow(0, 0, 26, JADE, .32, 1.6),
+    front: rings(0, 0, 16, 16, '#b6ffe8', 3, 1.8, 2) + orbit(0, 0, 22, 22, 3.2, 3, function (i) { return dot(2 - i * .3, '#b6ffe8'); }) + bolt(0, 0, -50, 22, '#b6ffe8', 0, 2, 2) + bolt(0, 0, 60, 20, '#fff', .8, 2.6, 2) + emb(0, -12, 12, JADE, 6, 1.6, -30) + glint(-10, -8, 10, 8, '#fff', .3, 2.6) + tw(10, -14, .6, '#fff', .6, 1.8) + ev(glow(0, 0, 34, '#b6ffe8', .6, 1), 5.6, 2) + fl(0, -10, .6, JADE, '#e8fff6', 0) }; };
+  R.striker_dragonmask = function () { return { mot: ['nod@0,-30@6'],
+    back: glow(0, -46, 34, JADE, .2, 2.4),
+    front: glow(-8, -44, 6, '#fff', .8, 1.4) + glow(8, -44, 6, '#fff', .8, 1.4, .3) + smoke(-4, -36, '#b6ffe8', 3, 2.6, .5) + smoke(4, -36, '#b6ffe8', 3, 2.6, .5) + tw(-14, -70, .6, '#ffd86b', 0, 2) + tw(14, -70, .6, '#ffd86b', .9, 2) + glint(-20, -30, 20, -48, '#fff', .5, 3) + emb(0, -52, 22, '#b6ffe8', 5, 2.2, -30) + rings(0, -44, 26, 10, '#b6ffe8', 2, 2.8, 1.6) + ev(glow(0, -46, 40, '#fff', .45, 1), 7, 2) }; };
+
   Cos.R = R;
 })(window);
