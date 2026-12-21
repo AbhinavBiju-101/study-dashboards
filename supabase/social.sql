@@ -2249,7 +2249,7 @@ declare me uuid := auth.uid(); lim int := least(greatest(coalesce(p_limit, 40), 
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select coalesce(jsonb_agg(x order by (x ->> 'ts')::bigint desc), '[]'::jsonb) into res from (
-    select jsonb_build_object('ts', (extract(epoch from c.at) * 1000)::bigint, 'day', c.day, 'tier', case when c.tier like 'silver%' then 'silver' else 'daily' end, 'kind', c.kind, 'key', c.key, 'rarity', c.rarity, 'xp', c.xp) as x
+    select jsonb_build_object('ts', (extract(epoch from c.at) * 1000)::bigint, 'day', c.day, 'tier', case when c.tier like 'silver%' or c.tier = 'rs' then 'silver' when c.tier = 'rg' then 'gold' else 'daily' end, 'kind', c.kind, 'key', c.key, 'rarity', c.rarity, 'xp', c.xp) as x
       from chest_log c where c.user_id = me and (p_before is null or (extract(epoch from c.at) * 1000)::bigint < p_before) order by c.at desc limit lim + 1) t;
   cnt := jsonb_array_length(res);
   return jsonb_build_object('rows', (select coalesce(jsonb_agg(e), '[]'::jsonb) from (select e from jsonb_array_elements(res) with ordinality as t(e, o) order by o limit lim) z), 'more', cnt > lim);
@@ -3176,3 +3176,90 @@ begin
     end loop;
   end loop;
 end $$;
+
+-- ===== 7-day reward streak: claim once per day after doing a little studying; miss a day and it restarts.
+-- XP rises each day, day 3 = silver chest, day 7 = gold chest (silver, but nothing below epic).
+create table if not exists public.reward_streak (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  day_n int not null default 0,          -- the day (1..7) you last claimed
+  last_day date,
+  best int not null default 0,
+  total int not null default 0
+);
+alter table public.reward_streak enable row level security;
+revoke all on public.reward_streak from anon, authenticated;
+
+create or replace function public.reward_streak_xp(p_n int) returns int language sql immutable as $$
+  select (array[40, 60, 80, 100, 120, 150, 250])[greatest(1, least(7, p_n))] $$;
+
+create or replace function public.reward_streak_need() returns int language sql immutable as $$ select 25 $$;   -- XP to earn today before claiming
+
+create or replace function public.social_reward_state() returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); pr profiles%rowtype; rs reward_streak%rowtype; today date; nxt int; xpd int; live boolean; claimed boolean;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into pr from profiles where user_id = me; if not found then return null; end if;
+  today := local_today(pr.tz_min);
+  select * into rs from reward_streak where user_id = me;
+  claimed := found and rs.last_day = today;
+  live := found and rs.last_day >= today - 1;
+  nxt := case when claimed then rs.day_n when live then (rs.day_n % 7) + 1 else 1 end;
+  select coalesce(sum(xp), 0) into xpd from xp_events where user_id = me and day = today and kind <> 'chest';
+  return jsonb_build_object('next', nxt, 'claimed', claimed, 'streak', case when live then coalesce(rs.day_n, 0) else 0 end,
+    'xp_today', xpd, 'need', reward_streak_need(), 'can', (not claimed and xpd >= reward_streak_need()),
+    'best', coalesce(rs.best, 0), 'total', coalesce(rs.total, 0),
+    'days', (select jsonb_agg(jsonb_build_object('n', g, 'xp', reward_streak_xp(g), 'chest', case g when 3 then 'silver' when 7 then 'gold' end) order by g) from generate_series(1, 7) g));
+end $$;
+
+create or replace function public.social_reward_claim() returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); pr profiles%rowtype; rs reward_streak%rowtype; today date; nxt int; xpd int; gain int; have boolean; b double precision; r double precision; rar text; want int;
+        pick text; prk text; chest text; res jsonb; ctier text; ik text; amt int;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  select * into pr from profiles where user_id = me for update; if not found then raise exception 'no_profile'; end if;
+  today := local_today(pr.tz_min);
+  select * into rs from reward_streak where user_id = me for update; have := found;
+  if have and rs.last_day = today then raise exception 'reward_claimed'; end if;
+  select coalesce(sum(xp), 0) into xpd from xp_events where user_id = me and day = today and kind <> 'chest';
+  if xpd < reward_streak_need() then raise exception 'reward_not_ready'; end if;
+  nxt := case when have and rs.last_day = today - 1 then (rs.day_n % 7) + 1 else 1 end;
+  gain := reward_streak_xp(nxt);
+  insert into xp_events (user_id, attempt_id, ts, day, kind, xp) values (me, 'rstreak:' || today, now(), today, 'chest', gain);
+  update profiles set xp = xp + gain where user_id = me;
+  insert into reward_streak (user_id, day_n, last_day, best, total) values (me, nxt, today, nxt, 1)
+    on conflict (user_id) do update set day_n = nxt, last_day = today, best = greatest(reward_streak.best, nxt), total = reward_streak.total + 1;
+  res := jsonb_build_object('day', nxt, 'xp', gain, 'chest', null);
+  chest := case nxt when 3 then 'silver' when 7 then 'gold' end;
+  if chest is not null then
+    b := least(pr.streak, 14) * 0.005; r := random();
+    if chest = 'silver' then rar := case when r < 0.12 + b / 3 then 'legendary' when r < 0.42 + b / 2 then 'epic' else 'rare' end;
+    else rar := case when r < 0.30 + b then 'legendary' else 'epic' end; end if;       -- gold: nothing below epic, about 3 in 10 legendary
+    want := case rar when 'rare' then 1 when 'epic' then 2 else 3 end;
+    select ci.item, ci.rarity into pick, prk from chest_items() ci
+     where (ci.item not like 'cos:%' or split_part(substr(ci.item, 5), '_', 1) = coalesce(pr.cls, ''))
+       and (chest = 'silver' or ci.rarity in ('epic', 'legendary')) and ci.rarity <> 'common'
+       and not (case when ci.item like 'title:%' then exists (select 1 from user_titles where user_id = me and key = substr(ci.item, 7)) else ci.item = any (pr.owned) end)
+     order by abs((case ci.rarity when 'rare' then 1 when 'epic' then 2 else 3 end) - want), random() limit 1;
+    ctier := case chest when 'silver' then 'rs' else 'rg' end;
+    if pick is null then       -- everything of that grade found already: bonus XP instead
+      amt := case chest when 'silver' then 180 else 400 end;
+      insert into xp_events (user_id, attempt_id, ts, day, kind, xp) values (me, 'rstreakchest:' || today, now(), today, 'chest', amt);
+      update profiles set xp = xp + amt where user_id = me;
+      insert into chest_log (user_id, day, rarity, kind, xp, tier) values (me, today, 'common', 'xp', amt, ctier);
+      res := res || jsonb_build_object('chest', chest, 'reward', jsonb_build_object('kind', 'xp', 'xp', amt, 'rarity', 'common'));
+    else
+      if pick like 'title:%' then
+        insert into user_titles (user_id, key) values (me, substr(pick, 7)) on conflict do nothing;
+      else
+        update profiles set owned = array_append(owned, pick) where user_id = me;
+      end if;
+      insert into chest_log (user_id, day, rarity, kind, key, tier) values (me, today, prk, split_part(pick, ':', 1), substr(pick, position(':' in pick) + 1), ctier);
+      if prk in ('epic', 'legendary') and pr.share_activity <> 'off' then insert into activity (user_id, kind, data) values (me, 'chest', jsonb_build_object('rarity', prk)); end if;
+      res := res || jsonb_build_object('chest', chest, 'reward', jsonb_build_object('kind', split_part(pick, ':', 1), 'key', substr(pick, position(':' in pick) + 1), 'rarity', prk, 'xp', 0));
+    end if;
+  end if;
+  return res;
+end $$;
+grant execute on function public.social_reward_state(), public.social_reward_claim() to authenticated;

@@ -279,7 +279,7 @@
     if (busy || !on() || document.hidden || !o.stage || !w.HubChars) return false;
     var I = w.HubIcons, cls = I.key(o.A.cls), kind = o.kind === 'heal' ? 'heal' : 'attack', table = kind === 'heal' ? HEAL : ATK, mk = table[cls] || table.warrior, sc = mk();
     var guest = o.side === 'guest', bcls = o.B ? I.key(o.B.cls) : null, el = document.createElement('div');
-    busy = true;
+    busy = true; w.HubCut.lastHit = sc.hit;
     var sk = styleOf(o, kind), sd = sk && STY[sk], X = kind === 'heal' ? 210 : 790, Y = kind === 'heal' ? 340 : 330;
     if (sd) sc.svg += '<g>' + sd.x(X, Y, sc.hit) + '</g>';
     el.className = 'dc ' + kind + (guest ? ' guest' : '');

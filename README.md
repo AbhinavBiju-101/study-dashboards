@@ -349,3 +349,7 @@ Re-run `supabase/social.sql`.
 - **Confidence** (1–5) in mixed quiz, read-check and Review (filter incl. "sure but wrong"); never affects score/mastery.
 - **Lecture log** (`/lectures`): post-class entries, taught-but-unread tags, 5-question lecture check (`mode:'lecture'`).
 - **Quests** harder; new: pages2, rcheck, due15/30, lecturecheck.
+
+## Polish wave 18 — crit override + 7-day reward streak
+- Crit strike/heal cutscenes now replace the normal attack (no orbs/arrows/weapon scene underneath); numbers and HP land at the cutscene's hit moment; slots lengthened so cutscenes no longer overlap.
+- 7-day reward streak (`social_reward_state/claim`, table `reward_streak`): claim once a day after earning 25 XP (`reward_streak_need()`); XP 40/60/80/100/120/150/250; day 3 silver chest, day 7 gold chest (epic or better, ~30% legendary); missing a day restarts.

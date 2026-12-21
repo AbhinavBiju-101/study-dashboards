@@ -414,18 +414,33 @@
   var histBatch = false;
   function playEvents(evs) {
     var hist = histBatch; histBatch = false;
-    var wxOf = function (e) { return !hist && e.kind === 'strike' && !e.crit && w.HubWfx && st[e.side] && w.HubWfx.weaponOf(st[e.side].cos); };
+    /* a critical hit/heal plays its full cutscene INSTEAD of the normal attack: no orbs, arrows or weapon scene underneath it */
+    var cutOf = function (e) { return !hist && e.crit && (e.kind === 'strike' || e.kind === 'heal') && w.HubCut && w.HubCut.on() && !document.hidden; };
+    var wxOf = function (e) { return !hist && !cutOf(e) && e.kind === 'strike' && w.HubWfx && st[e.side] && w.HubWfx.weaponOf(st[e.side].cos); };
     var at = [], acc = 0;
-    evs.forEach(function (e) { at.push(acc); var id = wxOf(e), inf = id && w.HubWfx.info(id); acc += hist ? 450 : (inf && inf.rar === 'legendary' ? 3000 : 2400); });
+    evs.forEach(function (e) { at.push(acc); var id = wxOf(e), inf = id && w.HubWfx.info(id); acc += hist ? 450 : cutOf(e) ? w.HubCut.TOTAL * 1000 + 350 : (inf && inf.rar === 'legendary' ? 3000 : 2400); });
     evs.forEach(function (e, n) {
       setTimeout(function () {
         if (st.status === 'done' && !document.getElementById('fhost')) return;
         var A = e.side, B = A === 'host' ? 'guest' : 'host', box = document.getElementById('dstage');
-        if (e.kind === 'strike') {
+        var cut = false;
+        if (cutOf(e) && st.status === 'active' && st[A] && st[B] && box) {
+          var who = function (sd) { var p = st[sd]; return { cls: p.cls, tier: p.tier || 0, cos: p.cos, name: p.display_name || p.username }; };
+          cut = !!w.HubCut.play({ stage: box, side: A, A: who(A), B: who(B), kind: e.kind === 'heal' ? 'heal' : 'attack', amount: e.amount });
+        }
+        if (cut) {                                   /* the cutscene owns the visuals; land the numbers when its blow lands */
+          var hit = Math.round((w.HubCut.lastHit || 2) * 1000);
+          setTimeout(function () {
+            if (e.kind === 'strike') { box.classList.add('shake-' + B); setPose(B, 'hit'); float(B, 'CRIT -' + e.amount, 'crit'); }
+            else { setPose(A, 'win'); float(A, 'CRIT +' + e.amount, 'heal'); }
+            hpBars(e.hp_host, e.hp_guest);
+          }, hit);
+          setTimeout(function () { setPose(A, 'idle'); setPose(B, 'idle'); box.classList.remove('shake-' + B); }, w.HubCut.TOTAL * 1000 + 150);
+        } else if (e.kind === 'strike') {
           var cls = st[A] && I.key(st[A].cls), ranged = cls === 'archer' || cls === 'wizard';
           var wid = wxOf(e), winf = wid && w.HubWfx.info(wid), played = false;
           setPose(A, 'attack');
-          if (wid && box && st.status === 'active') played = !!w.HubWfx.play({ stage: box, side: A, id: wid, onHit: function () { box.classList.add('shake-' + B); setPose(B, 'hit'); float(B, '-' + e.amount, 'dmg'); } });
+          if (wid && box && st.status === 'active') played = !!w.HubWfx.play({ stage: box, side: A, id: wid, onHit: function () { box.classList.add('shake-' + B); setPose(B, 'hit'); float(B, (e.crit ? 'CRIT -' : '-') + e.amount, e.crit ? 'crit' : 'dmg'); } });
           if (!played) {
             if (ranged) setTimeout(function () { shoot(A, cls); }, 420);
             setTimeout(function () { box && box.classList.add('shake-' + B); setPose(B, 'hit'); float(B, (e.crit ? 'CRIT -' : '-') + e.amount, e.crit ? 'crit' : 'dmg'); }, ranged ? 980 : 620);
@@ -433,11 +448,7 @@
           setTimeout(function () { setPose(A, 'idle'); setPose(B, 'idle'); box && box.classList.remove('shake-' + B); }, played ? winf.dur * 1000 + 250 : 2300);
         } else if (e.kind === 'heal') { setPose(A, 'win'); float(A, (e.crit ? 'CRIT +' : '+') + e.amount, 'heal'); setTimeout(function () { setPose(A, 'idle'); }, 1700); }
         else float('host', 'Nobody got it', 'miss');
-        if (e.crit && !hist && (e.kind === 'strike' || e.kind === 'heal') && w.HubCut && st.status === 'active' && st[A] && st[B]) {
-          var who = function (sd) { var p = st[sd]; return { cls: p.cls, tier: p.tier || 0, cos: p.cos, name: p.display_name || p.username }; };
-          w.HubCut.play({ stage: box, side: A, A: who(A), B: who(B), kind: e.kind === 'heal' ? 'heal' : 'attack', amount: e.amount });
-        }
-        hpBars(e.hp_host, e.hp_guest);
+        if (!cut) hpBars(e.hp_host, e.hp_guest);
         if (view && e.idx === view.idx) { viewRes = { ans: e.ans, kind: e.kind, side: e.side, ms: e.ms }; paintQ(); }
       }, at[n]);
     });

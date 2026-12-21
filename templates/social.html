@@ -313,6 +313,7 @@
     (m.titles || []).forEach(function (t) { have[t.k] = t.at; });
     $('pane').innerHTML = '<div class="card"><h2>Your card</h2><p class="muted small" style="margin:4px 0 12px">Share it so friends can find you. The invite link adds you as a friend.</p><div class="pcard" id="pcard">' + svg.replace('<svg ', '<svg class="pcard-svg" ') + '</div>' +
       '<div class="preset-row" style="margin-top:12px;gap:8px"><button class="btn primary" id="dl">Download image</button><button class="btn" id="sh">Share</button><button class="btn" id="gif" title="Animated card as a GIF">Download GIF</button><button class="btn" id="cl">Copy invite link</button><span class="so-msg ok" id="cm"></span></div></div>' +
+      '<div class="card section" id="rsbox" hidden></div>' +
       '<div class="card section" id="chestbox">' + S.chestCard(m) + '</div>' +
       itemsCard(m) +
       '<div class="card section"><h2>League standings</h2><div id="ranks" class="ranks muted">Loading…</div></div>' +
@@ -403,6 +404,7 @@
       tryOn = null; S.setCos(cur).then(function (n) { state.me = n; render(); }).catch(function (e) { msg('wdm', S.friendly(e), 'err'); }); }; });
     [].forEach.call($('pane').querySelectorAll('[data-use]'), function (b) { b.onclick = function () {
       b.disabled = true; S.useItem(b.dataset.use).then(function (n) { state.me = n; render(); }).catch(function (e) { b.disabled = false; msg('itm', S.friendly(e), 'err'); }); }; });
+    S.mountRewardStreak($('rsbox'), function () { S.me(true).then(function (n) { state.me = n; }); });
     S.bindChest($('chestbox'), function () { S.me(true).then(function (n) { state.me = n; render(); }); });
     [].forEach.call($('chstyle').querySelectorAll('[data-th],[data-bgk]'), function (b) { b.onclick = function () {
       S.setChat(b.dataset.th !== undefined ? b.dataset.th : m.chat_theme, b.dataset.bgk !== undefined ? b.dataset.bgk : m.chat_bg).then(function (n) { state.me = n; render(); }).catch(function (e) { msg('chm', S.friendly(e), 'err'); }); }; });

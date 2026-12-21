@@ -33,7 +33,7 @@
    ['duel_phoenix', 'Phoenix', 'Win a duel after dropping to 20% HP or less', '🐦‍🔥'], ['duel_crit_10', 'Critical Mind', 'Land 10 critical hits or heals', '💥'], ['duel_medic', 'Field Medic', 'Win 25 heal rounds', '💚']].forEach(function (a) { ACH[a[0]] = [a[1], a[2], a[3]]; });
   [['rare_gauntlet', 'Iron Gauntlet', '🧤'], ['rare_ghost', 'Arena Ghost', '👻'], ['rare_warbanner', 'War Banner', '🚩']].forEach(function (a) { ACH[a[0]] = [a[1], 'Found in the daily chest', a[2], 0, 1]; });
   var ACH_ORDER = Object.keys(ACH);
-  var MSG2 = { not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', chest_not_ready: 'Earn 150 XP today to unlock the chest.', chest_opened: 'You already opened today\'s chest. A new one arrives tomorrow.', item_locked: 'You have not found that yet.', bad_item: 'Unknown item.', already_sent: 'You already sent that.', bad_kind: 'Unknown reaction.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.', duel_not_found: 'That duel does not exist any more, or you are not in it.', duel_full: 'This duel already has two players.', duel_started: 'The duel has already started.', duel_not_ready: 'Wait for your opponent to join first.', bad_settings: 'Those duel settings are not allowed.', bad_cosmetics: 'That combination does not work. You can wear one cosmetic per slot (5 max) from your class.', bad_questions: 'The question set was not accepted. Pick between 3 and 60 questions.' };
+  var MSG2 = { reward_claimed: 'You already claimed today.', reward_not_ready: 'Earn a little more XP today first.', not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', chest_not_ready: 'Earn 150 XP today to unlock the chest.', chest_opened: 'You already opened today\'s chest. A new one arrives tomorrow.', item_locked: 'You have not found that yet.', bad_item: 'Unknown item.', already_sent: 'You already sent that.', bad_kind: 'Unknown reaction.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.', duel_not_found: 'That duel does not exist any more, or you are not in it.', duel_full: 'This duel already has two players.', duel_started: 'The duel has already started.', duel_not_ready: 'Wait for your opponent to join first.', bad_settings: 'Those duel settings are not allowed.', bad_cosmetics: 'That combination does not work. You can wear one cosmetic per slot (5 max) from your class.', bad_questions: 'The question set was not accepted. Pick between 3 and 60 questions.' };
   MSG2.arena_locked = 'You have not unlocked that arena yet.'; MSG2.code_used = 'You have already used a friend code.'; MSG2.bad_code = 'That friend code does not exist.'; MSG2.own_code = 'That is your own code.'; MSG2.bad_avatar = 'That picture is not allowed.'; MSG2.no_item = 'You do not have that item.'; MSG2.weekend_boost = 'Weekends already pay double XP, so boosters can only be used on weekdays.'; MSG2.boost_active = 'A different booster is already running. Let it finish first.'; MSG2.bad_item = 'Unknown item.'; MSG2.bonus_not_ready = 'The check-in bonus is not ready yet.'; MSG2.quest_not_done = 'That quest is not finished yet.'; MSG2.quest_claimed = 'You already claimed that reward.'; MSG2.bad_quest = 'Unknown quest.'; MSG2.breakthrough_not_ready = 'You need twice the promotion XP for a breakthrough.'; MSG2.league_top = 'You are already in the top league.'; MSG2.bad_league = 'Unknown league.';
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
   /* consumables: only the daily chest drops them */
@@ -288,6 +288,8 @@
     setTitle: function (k) { return rpc('social_set_title', { p_key: k || null }).then(function () { return me(true); }); },
     leaderboard: function (period) { return rpc('social_leaderboard', { p_period: period, p_tz: tz() }); },
     feed: function (n) { return rpc('social_feed', { p_limit: n || 30 }); },
+    rewardState: function () { return rpc('social_reward_state'); },
+    rewardClaim: function () { return rpc('social_reward_claim').then(function (r) { return me(true).then(function () { return r; }); }); },
     openChest: function (tier) { return rpc('social_open_chest', { p_tier: tier || 'daily' }).then(function (r) { return me(true).then(function () { return r; }); }); },
     useItem: function (k) { return rpc('social_use_item', { p_item: k }).then(function () { return me(true); }); },
     breakthrough: function (k) { return rpc('social_breakthrough', { p_kind: k, p_tz: tz() }).then(function (r) { return me(true).then(function () { return r; }); }); },
@@ -335,7 +337,7 @@
   var RARITY = { common: ['Common', '#6b7a70'], rare: ['Rare', '#3b7dd8'], epic: ['Epic', '#8e4fd0'], legendary: ['Legendary', '#e0a21b'] };
   var PATNAME = {}; (I.PATTERNS || []).forEach(function (p) { PATNAME[p[0]] = p[1]; });
   function chestSVG(sz, st, tier) {
-    var P = tier === 'silver' ? { lid: '#9aa6b5', band: '#e4ebf3', body: '#7c8797', dark: '#626d7c', lock: '#f4f7fb', keyh: '#5a6472', glow: '#cfe8ff' } : { lid: '#b57c36', band: '#d9a63c', body: '#9a6a2e', dark: '#7d5421', lock: '#f1c65a', keyh: '#7a5410', glow: '#ffd24a' };
+    var P = tier === 'gold' ? { lid: '#e0a81c', band: '#fff0a8', body: '#c88a10', dark: '#9c6606', lock: '#fff7c9', keyh: '#7a4f04', glow: '#ffe066' } : tier === 'silver' ? { lid: '#9aa6b5', band: '#e4ebf3', body: '#7c8797', dark: '#626d7c', lock: '#f4f7fb', keyh: '#5a6472', glow: '#cfe8ff' } : { lid: '#b57c36', band: '#d9a63c', body: '#9a6a2e', dark: '#7d5421', lock: '#f1c65a', keyh: '#7a5410', glow: '#ffd24a' };
     var lid = '<path d="M14 38C14 14 82 14 82 38Z" fill="' + P.lid + '"/><rect x="30" y="20" width="6" height="18" fill="' + P.band + '"/><rect x="60" y="20" width="6" height="18" fill="' + P.band + '"/>';
     return '<svg class="chest-svg ' + st + '" width="' + sz + '" height="' + Math.round(sz * .83) + '" viewBox="0 0 96 80" aria-hidden="true">' + (st === 'ready' ? '<circle cx="48" cy="44" r="42" fill="' + P.glow + '" opacity=".3" class="chest-glow"/>' : '') +
       '<rect x="14" y="38" width="68" height="34" rx="5" fill="' + P.body + '"/><rect x="14" y="38" width="68" height="8" fill="' + P.dark + '"/><rect x="30" y="38" width="6" height="34" fill="' + P.band + '"/><rect x="60" y="38" width="6" height="34" fill="' + P.band + '"/>' +
@@ -401,7 +403,7 @@
     [].forEach.call(scope.querySelectorAll('.hub-chest[data-chest=ready]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); chestModal(memoSet ? memo : cached(), done, b.dataset.tier); }; });
   }
   var PATRAR = { blades: 'rare', shields: 'rare', arenaring: 'epic', flames: 'epic', crowns: 'legendary', topo: 'rare', bubbles: 'rare', pixels: 'epic', lightning: 'epic', galaxy: 'legendary', rain: 'rare', snowfall: 'rare', twinkle: 'rare', pulsegrid: 'rare', embers: 'epic', ripples: 'epic', drift: 'epic', sweep: 'epic', scanner: 'epic', matrix: 'epic', confetti: 'legendary', orbits: 'legendary', aurorafl: 'legendary' };
-  api.PATRAR = PATRAR; api.THEMES = THEMES; api.BGS = BGS; api.RARITY = RARITY; api.chestSVG = chestSVG; api.chestCard = chestCard; api.bindChest = bindChest; api.rewardInfo = rewardInfo; api.mountQuests = mountQuests; api.QT = QT; api.rpc = rpc; api.ITEMS = ITEMS; api.ITEM_ORDER = ITEM_ORDER;
+  api.PATRAR = PATRAR; api.THEMES = THEMES; api.BGS = BGS; api.RARITY = RARITY; api.chestSVG = chestSVG; api.chestCard = chestCard; api.bindChest = bindChest; api.rewardInfo = rewardInfo; api.mountQuests = mountQuests; api.mountRewardStreak = mountRewardStreak; api.QT = QT; api.rpc = rpc; api.ITEMS = ITEMS; api.ITEM_ORDER = ITEM_ORDER;
   w.HubSocial = api;
 
 
@@ -411,6 +413,46 @@
   function timeLeft(ms) {
     var m = Math.max(0, Math.round((ms - Date.now()) / 60000)), h = Math.floor(m / 60);
     return h ? h + 'h ' + (m % 60) + 'm' : (m % 60) + 'm';
+  }
+
+  /* ---------- 7-day reward streak ---------- */
+  var RS_CSS = '.rs-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}.rs-d{border:1.5px solid #d8e0db;border-radius:12px;padding:8px 2px;text-align:center;background:#fff;font-size:.78rem;position:relative}' +
+    '.rs-d b{display:block;font-size:.95rem}.rs-d.done{background:#e3f4e8;border-color:#16a34a}.rs-d.now{border-color:#14532d;box-shadow:0 0 0 2px rgba(20,83,45,.25)}.rs-d svg{display:block;margin:2px auto}.rs-d .rs-n{color:#6a7a71}' +
+    '@media(max-width:520px){.rs-d{font-size:.68rem;padding:6px 0}.rs-d svg{width:30px;height:auto}}';
+  function mountRewardStreak(box, onChange) {
+    if (!box) return Promise.resolve();
+    if (!document.getElementById('rs-css')) { var st = document.createElement('style'); st.id = 'rs-css'; st.textContent = RS_CSS; document.head.appendChild(st); }
+    function draw() {
+      return api.rewardState().then(function (r) {
+        if (!r) { box.hidden = true; return; }
+        box.hidden = false;
+        var days = r.days.map(function (d) {
+          var done = r.claimed ? d.n <= r.next : d.n < r.next, now = !r.claimed && d.n === r.next;
+          return '<div class="rs-d' + (done ? ' done' : '') + (now ? ' now' : '') + '"><span class="rs-n">Day ' + d.n + '</span>' + (d.chest ? chestSVG(34, done ? 'open' : 'idle', d.chest) : '<span style="font-size:22px;display:block">' + (done ? '✅' : '⭐') + '</span>') + '<b>+' + d.xp + '</b>' + (d.chest ? '<span class="muted">' + (d.chest === 'gold' ? 'Gold' : 'Silver') + '</span>' : '') + '</div>';
+        }).join('');
+        var nd = r.days[r.next - 1], need = Math.max(0, r.need - r.xp_today);
+        var act = r.claimed ? '<span class="muted small">Claimed today. Come back tomorrow for day ' + (r.next % 7 + 1) + (r.next === 7 ? ' (the cycle restarts)' : '') + '.</span>'
+          : r.can ? '<button type="button" class="btn primary" id="rs-go">Claim day ' + r.next + ': +' + nd.xp + ' XP' + (nd.chest ? ' + ' + nd.chest + ' chest' : '') + '</button>'
+          : '<span class="muted small">Earn ' + need + ' more XP today (a short quiz or some reading) to claim day ' + r.next + '.</span>';
+        box.innerHTML = '<div class="qhead"><h2>7-day reward streak</h2><span class="muted small">' + (r.streak ? r.streak + ' day' + (r.streak === 1 ? '' : 's') + ' in a row' : 'Start today') + ' · miss a day and it restarts</span></div><div class="rs-row">' + days + '</div><div>' + act + '</div>';
+        var b = box.querySelector('#rs-go'); if (b) b.onclick = function () {
+          b.disabled = true;
+          api.rewardClaim().then(function (res) {
+            if (res.chest && res.reward) {
+              var ov = document.createElement('div'); ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+              ov.innerHTML = '<div class="chest-box"><div class="chest-stage">' + chestSVG(150, 'ready', res.chest).replace('chest-svg', 'chest-svg shake') + '</div><div class="chest-say">Day ' + res.day + ': +' + res.xp + ' XP and a ' + res.chest + ' chest…</div></div>';
+              document.body.appendChild(ov);
+              setTimeout(function () {
+                var info = rewardInfo(res.reward), bx = ov.querySelector('.chest-box'); bx.style.setProperty('--rc', info.rar[1]);
+                bx.innerHTML = '<div class="chest-stage">' + chestSVG(110, 'open', res.chest) + '</div><div class="rw ' + res.reward.rarity + '"><div class="rw-prev">' + info.prev + '</div><div class="rw-rar" style="background:' + info.rar[1] + '">' + info.rar[0] + '</div><div class="rw-name">' + esc(info.name) + '</div><div class="muted small">' + esc(info.kind) + '</div></div><div style="margin-top:12px"><button type="button" class="btn primary" id="rw-x">Nice</button></div>';
+                bx.querySelector('#rw-x').onclick = function () { ov.remove(); draw(); onChange && onChange(); };
+              }, 1300);
+            } else { draw(); onChange && onChange(); }
+          }).catch(function (e) { b.disabled = false; b.textContent = friendly(e); });
+        };
+      }).catch(function () { box.hidden = true; });
+    }
+    return draw();
   }
   function mountQuests(box, onChange) {
     if (!box) return Promise.resolve();
