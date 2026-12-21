@@ -337,3 +337,15 @@ Re-run `supabase/social.sql`.
 - Character preview gets Crit attack / Crit heal buttons (uses the equipped crit style, else the default).
 - Epic/legendary chat backgrounds (starfield, deep sea, confetti, fireflies, sunset waves, aurora curtain, code rain, synthwave, embers) are rebuilt as 7–12 independent layers (`RBG` / `rbg_css()` in `tools/gen_anim.py`, `@property` per layer).
 - Legendary static card patterns (galaxy, crowns) redrawn with many more layers.
+
+## Polish wave 16
+- `static/hub-wfx.js`: unique attack scene for every epic (10, ~1.4 s) and legendary (20, 2.6 s, many simultaneous layers) weapon. Plays on normal (non-crit) strikes in duels, replacing the default shot; legendary strikes get a 3 s slot. "Weapon attack" preview button on the character page.
+
+## Polish wave 17 — spaced repetition, read-then-check, lecture log
+- **SRS XP**: `qmem` tracks per-question stability; XP per answer is weighted by how due the question is (fresh/due full, recently repeated low). Wrong answers return sooner (more so on read/mastered topics), correct ones only slowly offset, consistent correct answers push the next review far out. Mastery (`hub-mastery.js`) mirrors the rules.
+- **Context boosts**: rows carry ctx 0/1/2 (normal / notes read / topic mastered) for ×1/1.25/1.5 XP weight.
+- **Active reading** now 3 XP per minute.
+- **Read-check** (`hub-readcheck.js`): after finishing a notes page, offers 5 questions with 1–5 confidence; wrong is fine.
+- **Confidence** (1–5) in mixed quiz, read-check and Review (filter incl. "sure but wrong"); never affects score/mastery.
+- **Lecture log** (`/lectures`): post-class entries, taught-but-unread tags, 5-question lecture check (`mode:'lecture'`).
+- **Quests** harder; new: pages2, rcheck, due15/30, lecturecheck.

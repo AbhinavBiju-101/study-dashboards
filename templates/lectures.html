@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Lecture log · Study Dashboards{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Lecture log</p>
+    <h1>What was taught, and have you caught up?</h1>
+    <p class="lede">After class (any day, including earlier ones), note which topics were covered. Anything taught but not yet read shows up here until you read it, and "Quick check" asks 5 questions on it. Nothing here needs you to read during a lecture.</p>
+  </div>
+  <div id="lg-auth" class="empty" hidden>Sign in with your Hub account to keep a lecture log.</div>
+  <div id="lg" hidden>
+    <section class="card lg-new">
+      <h2>Add a lecture</h2>
+      <div class="lg-row"><label>Subject <select id="lg-subj"></select></label><label>Date <input type="date" id="lg-day"></label></div>
+      <div id="lg-secs" class="lg-secs"></div>
+      <input id="lg-note" type="text" maxlength="200" placeholder="Optional note, e.g. professor skipped proofs">
+      <div><button class="btn primary" id="lg-save" type="button">Save lecture</button> <span id="lg-msg" class="muted small"></span></div>
+    </section>
+    <h2>Your lectures</h2>
+    <div id="lg-list"><p class="muted">Loading…</p></div>
+  </div>
+</div>
+<style>
+  .lg-new{margin-bottom:18px}.lg-row{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}.lg-row select,.lg-row input,#lg-note{font:inherit;padding:7px 9px;border:1.5px solid #d5dcd8;border-radius:9px;background:#fff}
+  #lg-note{width:100%;box-sizing:border-box;margin:8px 0}.lg-secs{max-height:260px;overflow:auto;border:1px solid #e3e8e5;border-radius:10px;padding:6px 10px;margin:6px 0}
+  .lg-secs label{display:block;padding:3px 0;font-size:.92rem}.lg-item{background:#fff;border:1px solid #e3e8e5;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .lg-item h3{margin:0 0 4px;font-size:1rem}.lg-tag{display:inline-block;font-size:.75rem;border-radius:20px;padding:2px 9px;margin:2px 4px 2px 0;background:#e8f1ec;color:#14532d}
+  .lg-tag.todo{background:#fef3c7;color:#92400e}.lg-tag.rd{background:#dcfce7;color:#166534}.lg-act{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+</style>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='hub-store.js') }}"></script>
+<script src="{{ url_for('static', filename='hub-mastery.js') }}"></script>
+<script src="{{ url_for('static', filename='hub-rich.js') }}"></script>
+<script src="{{ url_for('static', filename='hub-srs.js') }}"></script>
+<script src="{{ url_for('static', filename='hub-readiness.js') }}"></script>
+<script src="{{ url_for('static', filename='hub-readcheck.js') }}"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var BANK, RD, SEC = {}, SUBJ = {};
+  function iso(d) { var z = new Date(d.getTime() - d.getTimezoneOffset() * 6e4); return z.toISOString().slice(0, 10); }
+  function drawSecs() {
+    var s = SUBJ[$('lg-subj').value];
+    $('lg-secs').innerHTML = s.sections.map(function (x) { return '<label><input type="checkbox" value="' + esc(x.id) + '"> ' + esc(x.label) + '</label>'; }).join('');
+  }
+  function stOf(id) { var r = RD && RD.sec && RD.sec[id]; return r ? r.st : ''; }
+  function drawList(rows) {
+    if (!rows.length) { $('lg-list').innerHTML = '<p class="muted">No lectures logged yet.</p>'; return; }
+    $('lg-list').innerHTML = rows.map(function (r) {
+      var secs = (r.sections || []).filter(function (id) { return SEC[id]; });
+      var todo = secs.filter(function (id) { return stOf(id) !== 'read'; });
+      return '<div class="lg-item"><h3>' + esc((SUBJ[r.slug] || { code: r.slug }).code) + ' · ' + esc(r.day) + '</h3>' + (r.note ? '<div class="muted small">' + esc(r.note) + '</div>' : '') +
+        secs.map(function (id) { return '<span class="lg-tag ' + (stOf(id) === 'read' ? 'rd' : 'todo') + '">' + esc(SEC[id].label) + (stOf(id) === 'read' ? ' · read' : ' · not read') + '</span>'; }).join('') +
+        '<div class="lg-act"><button class="btn sm primary" data-chk="' + r.id + '">Quick check (5)</button>' +
+        (todo.length && SEC[todo[0]].page ? '<a class="btn sm" href="' + esc(RD.sec[todo[0]].url || '#') + '">Read next unread</a>' : '') +
+        '<button class="btn sm" data-del="' + r.id + '">Delete</button></div></div>';
+    }).join('');
+    [].forEach.call($('lg-list').querySelectorAll('[data-chk]'), function (b) { b.onclick = function () {
+      var r = rows.filter(function (x) { return String(x.id) === b.dataset.chk; })[0];
+      HubReadcheck.runSections((r.sections || []).filter(function (id) { return SEC[id]; }), 'lecture', 'Lecture check', load);
+    }; });
+    [].forEach.call($('lg-list').querySelectorAll('[data-del]'), function (b) { b.onclick = function () {
+      if (!confirm('Delete this lecture entry?')) return; HubSocial.rpc('lecture_del', { p_id: +b.dataset.del }).then(load);
+    }; });
+  }
+  function load() {
+    return Promise.all([HubSocial.rpc('lecture_list', { p_limit: 60 }), HubReadiness.compute(BANK).then(function (r) { RD = r; }, function () {})])
+      .then(function (a) { drawList(a[0]); }).catch(function (e) { $('lg-list').innerHTML = '<p class="muted">Could not load: ' + esc(e.message) + '</p>'; });
+  }
+  HubAuth.init().then(function () { return HubSrs.bank(); }).then(function (b) {
+    BANK = b;
+    b.subjects.forEach(function (s) { SUBJ[s.slug] = s; s.sections.forEach(function (x) { SEC[x.id] = x; }); });
+    $('lg-subj').innerHTML = b.subjects.map(function (s) { return '<option value="' + esc(s.slug) + '">' + esc(s.code || s.slug) + '</option>'; }).join('');
+    $('lg-day').value = iso(new Date()); $('lg-day').max = iso(new Date());
+    $('lg-subj').onchange = drawSecs; drawSecs();
+    return HubAuth.getClient();
+  }).then(function (c) {
+    if (!c) { $('lg-auth').hidden = false; return; }
+    $('lg').hidden = false;
+    $('lg-save').onclick = function () {
+      var ids = [].map.call($('lg-secs').querySelectorAll('input:checked'), function (i) { return i.value; });
+      if (!ids.length) { $('lg-msg').textContent = 'Tick at least one topic.'; return; }
+      HubSocial.rpc('lecture_add', { p_day: $('lg-day').value, p_slug: $('lg-subj').value, p_sections: ids, p_note: $('lg-note').value || null })
+        .then(function () { $('lg-msg').textContent = 'Saved.'; $('lg-note').value = ''; drawSecs(); load(); })
+        .catch(function (e) { $('lg-msg').textContent = e.message; });
+    };
+    load();
+  });
+})();
+</script>
+{% endblock %}

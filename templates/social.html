@@ -11,7 +11,7 @@
   <div id="root"><div class="card muted">Loading…</div></div>
 </div>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='hub-cutscene.js') }}"></script>
+{% block scripts %}<script src="{{ url_for('static', filename='hub-cutscene.js') }}"></script><script src="{{ url_for('static', filename='hub-wfx.js') }}"></script>
 <script>
 (function () {
   var S = HubSocial, I = HubIcons, $ = function (id) { return document.getElementById(id); }, root = $('root');
@@ -217,6 +217,17 @@
   }
   /* what the big character wears: equipped items, with a previewed (locked) item swapped into its slot */
   /* play a critical animation style in a small arena */
+  function playWeapon(id, m) {
+    var inf = window.HubWfx && HubWfx.info(id), c = HubCos.BY[id], L = S.level(m.xp, m.cls), ov = document.createElement('div'); if (!inf) return;
+    ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', c.name + ' attack preview');
+    ov.innerHTML = '<div class="chest-box pool-box" style="max-width:640px"><h3 style="margin:0 0 8px">' + E(c.name) + ' · ' + inf.rar + ' attack</h3><div class="dl-arena" id="wstage" style="position:relative;width:100%;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:linear-gradient(#6ec3f0,#e9f7ff 60%,#6bb85a 60%)"><div id="wfa" style="position:absolute;left:4%;bottom:6%;width:30%"></div><div id="wfb" style="position:absolute;right:4%;bottom:6%;width:30%"></div></div><div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn primary" id="wagain">Play again</button><button type="button" class="btn" id="wx">Close</button></div></div>';
+    document.body.appendChild(ov);
+    var st = ov.querySelector('#wstage'), foe = c.cls === 'warrior' ? 'wizard' : 'warrior';
+    function pose(a, b) { ov.querySelector('#wfa').innerHTML = HubChars.svg(c.cls, L.tier, a, { size: 220, id: 'wpa', cos: m.cos || [] }); ov.querySelector('#wfb').innerHTML = HubChars.svg(foe, L.tier, b, { size: 220, flip: true, id: 'wpb', cos: [] }); }
+    function go() { pose('attack', 'idle'); HubWfx.play({ stage: st, side: 'host', id: id, onHit: function () { pose('attack', 'hit'); }, onEnd: function () { pose('idle', 'idle'); } }); }
+    ov.querySelector('#wx').onclick = function () { ov.remove(); }; ov.querySelector('#wagain').onclick = go; ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
+    setTimeout(go, 150);
+  }
   function playCrit(id, m, kind) {
     var c = id ? HubCos.BY[id] : { name: kind === 'heal' ? 'Critical heal' : 'Critical attack', slot: kind === 'heal' ? 'cheal' : 'catk', cls: I.key(m.cls) }, L = S.level(m.xp, m.cls), ov = document.createElement('div'); ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', c.name + ' preview');
     ov.innerHTML = '<div class="chest-box pool-box" style="max-width:640px"><h3 style="margin:0 0 8px">' + E(c.name) + '</h3><div class="dl-arena" id="cstage" style="position:relative;width:100%;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:linear-gradient(#6ec3f0,#e9f7ff 60%,#6bb85a 60%)"></div><div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn primary" id="cagain">Play again</button><button type="button" class="btn" id="cx">Close</button></div></div>';
@@ -275,7 +286,7 @@
     return '<div class="card section"><h2>Your character</h2><p class="muted small" style="margin:4px 0 8px">The ' + E(C.n) + ' <b>' + E(L.title) + '</b>. Your character gains new gear every tier. This is who will fight your duels.</p>' +
       '<div class="char-split"><div class="char-left"><div class="char-stage"><div id="chbox">' + HubChars.svg(cls, L.tier, 'idle', { size: 190, id: 'main', cos: show }) + '</div></div>' +
       '<div class="cos-worn"><span class="muted small">Wearing ' + worn.length + ' / 7</span> ' + (slots || '<span class="muted small">nothing yet</span>') + '</div>' +
-      '<div class="preset-row char-btns" style="justify-content:center;gap:8px"><button class="btn" data-pose="attack">Attack</button><button class="btn" data-pose="hit">Hit</button><button class="btn" data-pose="win">Victory</button><button class="btn" data-pose="lose">Defeat</button><button class="btn" data-crit="attack">Crit attack</button><button class="btn" data-crit="heal">Crit heal</button></div></div>' +
+      '<div class="preset-row char-btns" style="justify-content:center;gap:8px"><button class="btn" data-pose="attack">Attack</button><button class="btn" data-pose="hit">Hit</button><button class="btn" data-pose="win">Victory</button><button class="btn" data-pose="lose">Defeat</button><button class="btn" data-crit="attack">Crit attack</button><button class="btn" data-crit="heal">Crit heal</button>' + (window.HubWfx && HubWfx.weaponOf(m.cos) ? '<button class="btn" data-wx="1">Weapon attack</button>' : '') + '</div></div>' +
       wardrobe(m, cls, C, L) + '</div><span class="so-msg err" id="wdm"></span>' +
       '<h3 style="margin:16px 0 6px">All tiers</h3><div class="char-row">' + row + '</div></div>';
   }
@@ -364,6 +375,7 @@
       }).join('');
     }).catch(function () { $('ranks').textContent = 'Could not load standings.'; });
     bindClass($('clsbox'), render);
+    [].forEach.call(root.querySelectorAll('[data-wx]'), function (b) { b.onclick = function () { var id = HubWfx.weaponOf(state.me.cos); if (id) playWeapon(id, state.me); }; });
     [].forEach.call(root.querySelectorAll('[data-crit]'), function (b) { b.onclick = function () {
       var slot = b.dataset.crit === 'heal' ? 'cheal' : 'catk', eq = (state.me.cos || []).filter(function (x) { var c = HubCos.BY[x]; return c && c.slot === slot && c.cls === I.key(state.me.cls); })[0];
       playCrit(eq || null, state.me, b.dataset.crit); }; });

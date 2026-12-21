@@ -235,7 +235,7 @@
       '<div class="wrap" style="padding:0"><div class="page-head" style="padding:28px 0 14px"><div class="run-top"><a class="btn sm" href="/quiz" id="quit">← Quit</a><span class="grow"></span>' +
         '<span class="muted small">' + answered + ' / ' + R.Q.length + ' answered</span>' + (R.back ? '' : '<span class="tag" style="--accent:#b7791f">🔒 No backtracking</span>') + '<span class="timer" id="tm">' + fmt((Date.now() - R.t0) / 1000) + '</span></div></div>' +
       '<div class="run-layout"><div class="card qcard"><div class="meta"><span class="tag" style="--accent:' + (subj.accent || '#555') + '">' + esc(subj.code || q.s) + '</span><span>' + esc(sec ? sec.label : '') + '</span><span class="tag" style="--accent:#5f6b63">' + esc(q.l) + '</span><span style="margin-left:auto">Question ' + (R.i + 1) + ' of ' + R.Q.length + '</span></div>' +
-        '<div class="stem">' + RT(q.q) + '</div><div role="radiogroup" aria-label="Answers">' +
+        '<div class="stem">' + RT(q.q) + '</div>' + (window.HubSrs ? HubSrs.pills(q.conf || 0) : '') + '<div role="radiogroup" aria-label="Answers">' +
         q.o.map(function (o, k) { return '<button class="opt ' + (q.ans === k ? 'sel' : '') + '" role="radio" aria-checked="' + (q.ans === k) + '" data-pick="' + k + '"><span class="letter">' + LETTERS[k] + '</span><span>' + RT(o) + '</span></button>'; }).join('') + '</div>' +
         '<div class="nav-row"><button class="btn" data-go="-1"' + (!R.back || !R.i ? ' disabled' : '') + '>← Previous</button><button class="btn" data-flag>' + (q.flag ? '🚩 Flagged' : '⚑ Flag for review') + '</button><button class="btn" data-clear' + (q.ans === null ? ' disabled' : '') + ' title="Clear my answer (leave unanswered)">✕ Clear answer</button>' +
         '<span class="grow"></span><button class="btn" data-go="1"' + (R.i === R.Q.length - 1 ? ' disabled' : '') + '>Next →</button><button class="btn primary" data-submit>Submit</button></div>' +
@@ -249,6 +249,7 @@
     var t = e.target.closest('button,a'); if (!t || !run || run.done) return;
     var d = t.dataset;
     if (t.id === 'quit') { if (run.Q.some(function (q) { return q.ans !== null; }) && !confirm('Quit this quiz? Your answers so far will not be saved.')) e.preventDefault(); else { stopRun(); e.preventDefault(); setup(); } return; }
+    if (d.conf !== undefined) { var cq = run.Q[run.i], cv = +d.conf; cq.conf = cq.conf === cv ? 0 : cv; return drawRun(); }
     if (d.pick !== undefined) { run.Q[run.i].ans = (run.Q[run.i].ans === +d.pick) ? null : +d.pick; return drawRun(); }
     if (d.clear !== undefined) { run.Q[run.i].ans = null; return drawRun(); }
     if (d.go) return go(run.i + +d.go);
@@ -270,7 +271,8 @@
   function finish() {
     var R = run; R.Q[R.i].t += (Date.now() - R.ts) / 1000; R.done = true; clearInterval(tick); window.onbeforeunload = null;
     var secs = R.Q.reduce(function (a, q) { return a + q.t; }, 0);
-    var rows = R.Q.map(function (q) { return [q.s, SECS[q.c].label, q.l, q.ans === null ? -1 : (q.ans === q.a ? 1 : 0), qid(q)]; });
+    var cxf = window.HubSrs ? HubSrs.ctxMaker(BANK, RD) : function () { return 0; };
+    var rows = R.Q.map(function (q) { if (q.conf && window.HubSrs) HubSrs.conf.set(qid(q), q.conf); return [q.s, SECS[q.c].label, q.l, q.ans === null ? -1 : (q.ans === q.a ? 1 : 0), qid(q), cxf(q), q.conf || 0]; });
     var sc = window.HubMarking ? HubMarking.score(rows.map(function (r) { return r[3]; })) : null;
     R.marks = sc;
     var review = [];

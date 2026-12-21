@@ -29,6 +29,7 @@
 {% block scripts %}
 <script src="{{ url_for('static', filename='hub-notes.js') }}" data-page="{{ m.orig }}" data-slug="{{ c.slug }}" data-root=".cr-content"></script>
 <script src="{{ url_for('static', filename='hub-reading.js') }}" data-mode="track" data-slug="{{ c.slug }}"></script>
+<script src="{{ url_for('static', filename='hub-readcheck.js') }}"></script>
 {% if m.math %}
 <script src="/{{ c.slug }}/static/katex/katex.min.js"></script>
 <script src="/{{ c.slug }}/static/katex/auto-render.min.js"></script>

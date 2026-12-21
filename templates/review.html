@@ -16,6 +16,7 @@
         <label>Subject <select id="f-sub"><option value="">All subjects</option></select></label>
         <label>Age <select id="f-age"><option value="0">Any time</option><option value="7">Over a week ago</option><option value="30">Over a month ago</option><option value="90">Over three months ago</option></select></label>
         <label>Show <select id="f-kind"><option value="">Missed and skipped</option><option value="0">Missed only</option><option value="-1">Skipped only</option></select></label>
+        <label>Confidence <select id="f-conf"><option value="">Any</option><option value="0">Not rated</option><option value="1">1 · Guessing</option><option value="2">2 · Unsure</option><option value="3">3 · Maybe</option><option value="4">4 · Fairly sure</option><option value="5">5 · Certain</option><option value="sure">Sure (4–5) but wrong</option><option value="low">Unsure (1–2)</option></select></label>
         <label class="rv-grow">Search <input id="f-q" type="search" placeholder="Find a question…" autocomplete="off"></label>
       </div>
       <div class="rv-meta"><span id="rv-count" class="muted small"></span><label class="rv-hide"><input type="checkbox" id="f-hide"> Hide answers (self-test)</label></div>
@@ -37,6 +38,7 @@
 
 {% endblock %}
 {% block scripts %}
+<script src="{{ url_for('static', filename='hub-srs.js') }}"></script>
 <script>
 (function () {
   'use strict';
@@ -48,7 +50,7 @@
     var out = [];
     (ALL || HubStore.read().attempts || []).forEach(function (a) {
       (a.review || []).forEach(function (r, i) {
-        out.push({ ts: a.ts, subject: r.s || a.subject, mode: a.mode, q: r.q, o: r.o, a: r.a, c: r.c, sec: r.sec, lv: r.lv, r: r.r, key: a.id + ':' + i });
+        out.push({ id: r.id, ts: a.ts, subject: r.s || a.subject, mode: a.mode, q: r.q, o: r.o, a: r.a, c: r.c, sec: r.sec, lv: r.lv, r: r.r, key: a.id + ':' + i });
       });
     });
     out.sort(function (x, y) { return y.ts - x.ts; });
@@ -57,7 +59,10 @@
   function subj(k) { return (S[k] && (S[k].code || S[k].title)) || k; }
   function filtered() {
     var sub = $('f-sub').value, age = +$('f-age').value, kind = $('f-kind').value, q = $('f-q').value.trim().toLowerCase(), now = Date.now();
+    var cf = $('f-conf').value;
     return items.filter(function (x) {
+      var cv = x.id && window.HubSrs ? HubSrs.conf.get(x.id) : 0;
+      if (cf !== '' && !(cf === 'sure' ? (cv >= 4 && x.r === 0) : cf === 'low' ? (cv >= 1 && cv <= 2) : cv === +cf)) return false;
       return (!sub || x.subject === sub) && (!age || now - x.ts > age * 86400000) && (kind === '' || String(x.r) === kind) && (!q || (x.q + ' ' + (x.sec || '')).toLowerCase().indexOf(q) >= 0);
     });
   }
@@ -74,12 +79,19 @@
       html += '<div class="card rv-q"><div class="rv-tag"><span>' + esc(subj(x.subject)) + '</span>' + (x.sec ? '<span>' + esc(x.sec) + '</span>' : '') + (x.lv ? '<span>' + esc(x.lv) + '</span>' : '') + (x.r === -1 ? '<span class="sk">Skipped</span>' : '') + '</div>' +
         '<div class="rv-stem">' + (window.HubRich ? HubRich.html(x.q) : esc(x.q)) + '</div>' + (opts || '<p class="rv-note">The options were not saved for this one.</p>') +
         (hide && opts ? '<button class="btn sm rv-show" type="button" data-show="' + n + '">Show answer</button>' : '') +
-        (!hide && x.c != null && x.o ? '<p class="rv-note">You chose <b>' + String.fromCharCode(65 + x.c) + '</b>' + (x.a != null ? ', the right answer is <b>' + String.fromCharCode(65 + x.a) + '</b>.' : '.') + '</p>' : '') + '</div>';
+        (x.id && window.HubSrs ? '<div data-cq="' + esc(x.id) + '">' + HubSrs.pills(HubSrs.conf.get(x.id)) + '</div>' : '') + (!hide && x.c != null && x.o ? '<p class="rv-note">You chose <b>' + String.fromCharCode(65 + x.c) + '</b>' + (x.a != null ? ', the right answer is <b>' + String.fromCharCode(65 + x.a) + '</b>.' : '.') + '</p>' : '') + '</div>';
       n++;
     });
     if (day !== null) html += '</div>';
     $('rv-list').innerHTML = html || '<div class="empty">Nothing matches these filters.</div>';
     $('rv-more').hidden = list.length <= shown;
+    [].forEach.call(document.querySelectorAll('[data-cq]'), function (box) {
+      box.onclick = function (e) {
+        var b = e.target.closest('[data-conf]'); if (!b) return; var id = box.dataset.cq, v = +b.dataset.conf;
+        HubSrs.conf.set(id, HubSrs.conf.get(id) === v ? 0 : v); box.innerHTML = HubSrs.pills(HubSrs.conf.get(id));
+        if ($('f-conf').value !== '') draw();
+      };
+    });
     [].forEach.call(document.querySelectorAll('[data-show]'), function (b) {
       b.onclick = function () {
         var x = list[+b.dataset.show], card = b.closest('.rv-q');
@@ -94,7 +106,7 @@
     $('rv').hidden = false;
     var subs = {}; items.forEach(function (x) { subs[x.subject] = 1; });
     Object.keys(subs).sort().forEach(function (k) { $('f-sub').insertAdjacentHTML('beforeend', '<option value="' + esc(k) + '">' + esc(subj(k)) + '</option>'); });
-    ['f-sub', 'f-age', 'f-kind', 'f-hide'].forEach(function (id) { $(id).addEventListener('change', function () { shown = PAGE; draw(); }); });
+    ['f-sub', 'f-age', 'f-kind', 'f-hide', 'f-conf'].forEach(function (id) { $(id).addEventListener('change', function () { shown = PAGE; draw(); }); });
     $('f-q').addEventListener('input', function () { shown = PAGE; draw(); });
     $('rv-more').onclick = function () { shown += PAGE; draw(); };
     draw();

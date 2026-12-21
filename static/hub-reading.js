@@ -93,6 +93,10 @@
     setInterval(function () {
       var t = Date.now();
       if (document.visibilityState === 'visible' && document.hasFocus() && t - act.last < 90000 && t - act.moved < 180000) act.secs += 5;
+      if (act.secs >= 90 && Math.max(act.pct, scrollPct()) >= 0.9 && !act.doneFired && pageKey()) {
+        act.doneFired = true;
+        try { document.dispatchEvent(new CustomEvent('hub:pagedone', { detail: { page: pageKey(), slug: D.slug || null, secs: act.secs } })); } catch (e) {}
+      }
     }, 5000);
     setInterval(function () { flush(false); }, 60000);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(true); });

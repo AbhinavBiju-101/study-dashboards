@@ -1,6 +1,6 @@
 /* Mastery model. Replays every saved attempt (oldest first) and keeps, for each question id:
  *   n answers, c correct, streak, stab (memory half-life in days), last (ms)
- * A correct answer lengthens the half-life (x2.2, or x1.6 if you had already half-forgotten it), a wrong one cuts it to 35%.
+ * A correct answer lengthens the half-life (x2.2, or x1.6 if you had already half-forgotten it, x0.65 on top while a past mistake is not yet recovered), a wrong one cuts it to 35% (25% on a read topic, 18% on a mastered topic).
  * Mastery now = 100 x recall x accuracy, where recall = 0.5^(days since last answer / half-life) and accuracy = (c + 0.5) / (n + 1).
  * Skipped questions are ignored. Attempts saved before stable ids existed are mapped to today's ids when the old id is unambiguous. */
 (function (w) {
@@ -26,12 +26,18 @@
         var id = r[4] ? (byId[r[4]] ? r[4] : (legacy[r[4]] || null)) : null;
         if (!id) { var k = r[0] + '|' + r[1]; var l = loose[k] || (loose[k] = { n: 0, c: 0 }); l.n++; l.c += res; return; }
         var s = st[id];
-        if (!s) s = st[id] = { n: 0, c: 0, streak: 0, stab: res ? 2 : 0.4, last: a.ts, first: a.ts };
+        var cx = r[5] === 1 || r[5] === 2 ? r[5] : 0;                 // 0 normal, 1 notes read, 2 topic mastered (same rules as qmem_apply on the server)
+        if (!s) s = st[id] = { n: 0, c: 0, streak: 0, lapses: 0, stab: res ? 2 : (cx ? 0.3 : 0.4), last: a.ts, first: a.ts };
         else {
-          var rc = recall(s, a.ts);
-          if (res) s.stab = Math.min(365, s.stab * (rc < 0.5 ? 1.6 : 2.2)); else s.stab = Math.max(0.4, s.stab * 0.35);
+          var rc = recall(s, a.ts), g;
+          if (res) {
+            g = rc < 0.5 ? 1.6 : 2.2;
+            if (s.lapses > 0 && s.streak < 2) g *= 0.65;                 // a question you got wrong only recovers slowly
+            if (cx === 2 && s.streak >= 2) g *= 1.25;                    // consistently right on a mastered topic: space it out further
+            s.stab = Math.min(365, s.stab * g);
+          } else s.stab = Math.max(0.25, s.stab * (cx === 2 ? 0.18 : cx === 1 ? 0.25 : 0.35));   // wrong on a read / mastered topic: back much sooner
         }
-        s.n++; s.c += res; s.streak = res ? s.streak + 1 : 0; s.last = a.ts;
+        s.n++; s.c += res; s.streak = res ? s.streak + 1 : 0; if (!res) s.lapses = (s.lapses || 0) + 1; s.last = a.ts;
       });
     });
     var M = { now: now, state: st, loose: loose, bank: bank, byId: byId };

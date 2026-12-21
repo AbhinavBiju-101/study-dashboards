@@ -414,16 +414,23 @@
   var histBatch = false;
   function playEvents(evs) {
     var hist = histBatch; histBatch = false;
+    var wxOf = function (e) { return !hist && e.kind === 'strike' && !e.crit && w.HubWfx && st[e.side] && w.HubWfx.weaponOf(st[e.side].cos); };
+    var at = [], acc = 0;
+    evs.forEach(function (e) { at.push(acc); var id = wxOf(e), inf = id && w.HubWfx.info(id); acc += hist ? 450 : (inf && inf.rar === 'legendary' ? 3000 : 2400); });
     evs.forEach(function (e, n) {
       setTimeout(function () {
         if (st.status === 'done' && !document.getElementById('fhost')) return;
         var A = e.side, B = A === 'host' ? 'guest' : 'host', box = document.getElementById('dstage');
         if (e.kind === 'strike') {
           var cls = st[A] && I.key(st[A].cls), ranged = cls === 'archer' || cls === 'wizard';
+          var wid = wxOf(e), winf = wid && w.HubWfx.info(wid), played = false;
           setPose(A, 'attack');
-          if (ranged) setTimeout(function () { shoot(A, cls); }, 420);
-          setTimeout(function () { box && box.classList.add('shake-' + B); setPose(B, 'hit'); float(B, (e.crit ? 'CRIT -' : '-') + e.amount, e.crit ? 'crit' : 'dmg'); }, ranged ? 980 : 620);
-          setTimeout(function () { setPose(A, 'idle'); setPose(B, 'idle'); box && box.classList.remove('shake-' + B); }, 2300);
+          if (wid && box && st.status === 'active') played = !!w.HubWfx.play({ stage: box, side: A, id: wid, onHit: function () { box.classList.add('shake-' + B); setPose(B, 'hit'); float(B, '-' + e.amount, 'dmg'); } });
+          if (!played) {
+            if (ranged) setTimeout(function () { shoot(A, cls); }, 420);
+            setTimeout(function () { box && box.classList.add('shake-' + B); setPose(B, 'hit'); float(B, (e.crit ? 'CRIT -' : '-') + e.amount, e.crit ? 'crit' : 'dmg'); }, ranged ? 980 : 620);
+          }
+          setTimeout(function () { setPose(A, 'idle'); setPose(B, 'idle'); box && box.classList.remove('shake-' + B); }, played ? winf.dur * 1000 + 250 : 2300);
         } else if (e.kind === 'heal') { setPose(A, 'win'); float(A, (e.crit ? 'CRIT +' : '+') + e.amount, 'heal'); setTimeout(function () { setPose(A, 'idle'); }, 1700); }
         else float('host', 'Nobody got it', 'miss');
         if (e.crit && !hist && (e.kind === 'strike' || e.kind === 'heal') && w.HubCut && st.status === 'active' && st[A] && st[B]) {
@@ -432,7 +439,7 @@
         }
         hpBars(e.hp_host, e.hp_guest);
         if (view && e.idx === view.idx) { viewRes = { ans: e.ans, kind: e.kind, side: e.side, ms: e.ms }; paintQ(); }
-      }, n * (hist ? 450 : 2400));
+      }, at[n]);
     });
   }
   function shoot(A, cls) {

@@ -370,12 +370,60 @@ end $$;
 --   the first paying quiz of each day adds +25 and 5 per streak day (max 7)
 --   nothing for quizzes finished faster than one second per answered question
 -- ---------------------------------------------------------------------------------------------------------------
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- Spaced repetition: what the server remembers per question. XP for an answer scales with how DUE the question was.
+--   half-life (stab, days): first answer right = 2, wrong = 0.4. Right: x2.2 (x1.6 if you had half-forgotten it). Wrong: x0.35.
+--   A question you got wrong before only recovers slowly (right answers count x0.65 until two in a row); on a topic you have READ
+--   a wrong answer cuts the half-life harder (x0.25), on a MASTERED topic harder still (x0.18), and consistently right answers on a
+--   mastered topic space out further (x1.25). The client (hub-mastery.js) replays the exact same rules.
+-- ctx comes with each answer row (element 5): 0 normal, 1 notes read, 2 topic mastered.
+-- ---------------------------------------------------------------------------------------------------------------
+create table if not exists public.qmem (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  qid     text not null,
+  n       int  not null default 0,
+  c       int  not null default 0,
+  streak  int  not null default 0,
+  lapses  int  not null default 0,
+  stab    real not null default 2,
+  last_ts timestamptz not null,
+  primary key (user_id, qid)
+);
+alter table public.qmem enable row level security;
+revoke all on public.qmem from anon, authenticated;
+
+create or replace function public.qmem_apply(p_user uuid, p_qid text, p_ok boolean, p_ctx int, p_ts timestamptz) returns numeric
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare m qmem%rowtype; rc numeric; w numeric; g numeric; mult numeric := case when p_ctx = 2 then 1.5 when p_ctx = 1 then 1.25 else 1 end;
+begin
+  select * into m from qmem where user_id = p_user and qid = p_qid for update;
+  if not found then
+    insert into qmem (user_id, qid, n, c, streak, lapses, stab, last_ts) values (p_user, p_qid, 1, case when p_ok then 1 else 0 end, case when p_ok then 1 else 0 end, case when p_ok then 0 else 1 end,
+      case when p_ok then 2 else case when p_ctx >= 1 then 0.3 else 0.4 end end, p_ts);
+    return least(1.5, 1 * mult);
+  end if;
+  rc := power(0.5, greatest(0, extract(epoch from p_ts - m.last_ts) / 86400.0) / m.stab);
+  w  := least(1.5, greatest(0.1, 1 - rc) * mult);
+  if p_ok then
+    g := case when rc < 0.5 then 1.6 else 2.2 end;
+    if m.lapses > 0 and m.streak < 2 then g := g * 0.65; end if;
+    if p_ctx = 2 and m.streak >= 2 then g := g * 1.25; end if;
+    update qmem set n = n + 1, c = c + 1, streak = streak + 1, stab = least(365, stab * g), last_ts = greatest(p_ts, last_ts) where user_id = p_user and qid = p_qid;
+  else
+    g := case p_ctx when 2 then 0.18 when 1 then 0.25 else 0.35 end;
+    update qmem set n = n + 1, streak = 0, lapses = lapses + 1, stab = greatest(0.25, stab * g), last_ts = greatest(p_ts, last_ts) where user_id = p_user and qid = p_qid;
+  end if;
+  return w;
+end $$;
+revoke all on function public.qmem_apply(uuid, text, boolean, int, timestamptz) from anon, authenticated;
+
 create or replace function public.award_xp(p_user uuid, p_attempt text, p_data jsonb, p_ts timestamptz, p_emit boolean)
 returns int language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   pr profiles%rowtype;
   ans int; cor int; secs numeric; base int := 0; acc int := 0; daily int := 0; total int;
-  fresh_a int := 0; fresh_c int := 0; reps int := 0;
+  fresh_a int := 0; fresh_c int := 0; reps int := 0; wa numeric := 0; wc numeric := 0; wgt numeric; due_n int := 0; cx int; isok boolean;
   d date; first_today boolean; st int; old_lv int; new_lv int; streak_up boolean := false;
   r jsonb; i int := 0; q text; okv text; rows_ jsonb; ins int; gap int; used int := 0; frz int; mult numeric := 1; wk boolean := false;
 begin
@@ -391,7 +439,7 @@ begin
 
   if ans > 0 and secs >= 4 * ans then       -- anti-spam: a run must take at least 4 s per question to earn XP
     if jsonb_array_length(rows_) = 0 then
-      fresh_a := ans; fresh_c := cor;                       -- old attempts without per-question detail
+      fresh_a := ans; fresh_c := cor; wa := ans; wc := cor;                       -- old attempts without per-question detail
     else
       for r in select value from jsonb_array_elements(rows_) loop
         i := i + 1; exit when i > 200;
@@ -401,12 +449,18 @@ begin
                   else md5(coalesce(p_data ->> 'subject', '') || '|' || coalesce(r ->> 0, '') || '|' || coalesce(r ->> 1, '') || '|' || coalesce(r ->> 2, '') || '|' || i) end;
         insert into xp_questions (user_id, day, qid) values (p_user, d, q) on conflict do nothing;
         get diagnostics ins = row_count;
-        if ins = 1 then fresh_a := fresh_a + 1; if okv in ('1', 'true') then fresh_c := fresh_c + 1; end if; else reps := reps + 1; end if;
+        wgt := 1; isok := okv in ('1', 'true');
+        if jsonb_typeof(r) = 'array' and (r ->> 4) is not null then      -- questions with a stable id: scale by how due they were, and update the memory
+          cx := case when (r ->> 5) ~ '^[0-2]$' then (r ->> 5)::int else 0 end;
+          wgt := qmem_apply(p_user, left(r ->> 4, 80), isok, cx, p_ts);
+          if wgt >= 0.6 and exists (select 1 from qmem where user_id = p_user and qid = left(r ->> 4, 80) and n > 1) then due_n := due_n + 1; end if;
+        end if;
+        if ins = 1 then fresh_a := fresh_a + 1; wa := wa + wgt; if isok then fresh_c := fresh_c + 1; wc := wc + wgt; end if; else reps := reps + 1; end if;
       end loop;
       fresh_a := least(fresh_a, ans); fresh_c := least(fresh_c, fresh_a);
     end if;
-    base := fresh_a * 2 + fresh_c * 3;
-    if fresh_a >= 10 and fresh_c * 100 >= fresh_a * 80 then acc := case when fresh_c = fresh_a then 30 else 20 end; end if;
+    base := round(wa * 2 + wc * 3)::int;
+    if fresh_a >= 10 and wa >= fresh_a * 0.5 and fresh_c * 100 >= fresh_a * 80 then acc := case when fresh_c = fresh_a then 30 else 20 end; end if;
     base := least(base + acc, 300);
   end if;
 
@@ -425,7 +479,7 @@ begin
   total := round((base + daily) * mult)::int;
 
   insert into xp_events (user_id, attempt_id, ts, day, xp, fresh, repeats, perfect, meta) values (p_user, p_attempt, p_ts, d, total, fresh_a, reps, fresh_a >= 10 and fresh_c = fresh_a,
-    jsonb_build_object('subject', left(coalesce(p_data ->> 'subject', ''), 40), 'answered', ans, 'correct', fresh_c, 'base', base - acc, 'acc', acc, 'daily', daily, 'mult', mult, 'weekend', wk, 'freeze', used));
+    jsonb_build_object('subject', left(coalesce(p_data ->> 'subject', ''), 40), 'answered', ans, 'correct', fresh_c, 'base', base - acc, 'acc', acc, 'due', due_n, 'wavg', case when fresh_a > 0 then round(wa / fresh_a, 2) else 1 end, 'daily', daily, 'mult', mult, 'weekend', wk, 'freeze', used));
   if total > 0 then
     update profiles set xp = xp + total, streak = st, best_streak = greatest(best_streak, st),
                         last_day = case when streak_up then d else last_day end,
@@ -2007,39 +2061,42 @@ drop function if exists public.quest_pool();
 -- fam: at most one quest per family is dealt each day, so the board of 7 is always varied
 create or replace function public.quest_pool() returns table (id text, title text, target int, xp int, client boolean, needs_friend boolean, needs_weak boolean, fam text, needs_group boolean) language sql immutable as $$
   select * from (values
-    ('answer20', 'Answer 20 questions', 20, 40, false, false, false, 'ans', false),
-    ('answer50', 'Answer 50 questions', 50, 90, false, false, false, 'ans', false),
-    ('mixed',    'Finish a mixed quiz', 1, 35, false, false, false, 'quiz', false),
-    ('quizzes3', 'Finish 3 quizzes', 3, 45, false, false, false, 'quiz', false),
-    ('acc80',    'Score 80% or more on a quiz of 10+ questions', 1, 50, false, false, false, 'quiz', false),
-    ('perfect',  'Get a perfect score on a quiz of 8+ questions', 1, 60, false, false, false, 'quiz', false),
-    ('subject',  'Finish a quiz inside one subject', 1, 30, false, false, false, 'subj', false),
-    ('subjects2','Take quizzes in 2 different subjects', 2, 50, false, false, false, 'subj', false),
-    ('subjects3','Take quizzes in 3 different subjects', 3, 85, false, false, false, 'subj', false),
-    ('weak',     'Take a weak-topics quiz', 1, 50, false, false, false, 'weak', false),
-    ('read_weak','Open a weak topic to study its notes', 1, 30, true, false, false, 'weak', false),
-    ('weakfix',  'Get 8 answers right in your weak topics', 8, 70, false, false, true, 'weak', false),
-    ('weak3',    'Practise 3 different weak topics', 3, 60, false, false, true, 'weak', false),
-    ('read10',   'Read your notes actively for 10 minutes', 10, 50, false, false, false, 'read', false),
-    ('read25',   'Read your notes actively for 25 minutes', 25, 110, false, false, false, 'read', false),
-    ('uniq15',   'Meet 15 questions you have never answered before', 15, 60, false, false, false, 'explore', false),
-    ('newtopic', 'Quiz a topic you have never quizzed before', 1, 50, false, false, false, 'explore', false),
-    ('review',   'Open your review log and look at what you missed', 1, 25, true, false, false, 'explore', false),
-    ('insights', 'Check your Insights page', 1, 20, true, false, false, 'explore', false),
+    ('answer20', 'Answer 40 questions', 40, 90, false, false, false, 'ans', false),
+    ('answer50', 'Answer 100 questions', 100, 220, false, false, false, 'ans', false),
+    ('mixed',    'Finish a mixed quiz of 15+ questions', 1, 60, false, false, false, 'quiz', false),
+    ('quizzes3', 'Finish 5 quizzes', 5, 110, false, false, false, 'quiz', false),
+    ('acc80',    'Score 85% or more on a quiz of 20+ questions', 1, 100, false, false, false, 'quiz', false),
+    ('perfect',  'Get a perfect score on a quiz of 12+ questions', 1, 130, false, false, false, 'quiz', false),
+    ('subject',  'Finish a quiz of 15+ questions inside one subject', 1, 60, false, false, false, 'subj', false),
+    ('subjects2','Take quizzes in 3 different subjects', 3, 100, false, false, false, 'subj', false),
+    ('subjects3','Take quizzes in 4 different subjects', 4, 170, false, false, false, 'subj', false),
+    ('weak',     'Finish a weak-topics quiz of 10+ questions', 1, 90, false, false, false, 'weak', false),
+    ('read_weak','Read a weak topic''s notes to the end, then check yourself', 1, 90, false, false, false, 'weak', false),
+    ('weakfix',  'Get 15 answers right in your weak topics', 15, 140, false, false, true, 'weak', false),
+    ('weak3',    'Practise 5 different weak topics', 5, 120, false, false, true, 'weak', false),
+    ('read10',   'Read your notes actively for 20 minutes', 20, 90, false, false, false, 'read', false),
+    ('read25',   'Read your notes actively for 45 minutes', 45, 200, false, false, false, 'read', false),
+    ('pages2',   'Finish reading 2 notes pages', 2, 130, false, false, false, 'read', false),
+    ('rcheck',   'Complete 3 read-then-check rounds', 3, 120, false, false, false, 'rc', false),
+    ('due15',    'Answer 15 questions that were due for review', 15, 130, false, false, false, 'due', false),
+    ('due30',    'Answer 30 questions that were due for review', 30, 260, false, false, false, 'due', false),
+    ('uniq15',   'Meet 30 questions you have never answered before', 30, 110, false, false, false, 'explore', false),
+    ('newtopic', 'Quiz 3 topics you have never quizzed before', 3, 110, false, false, false, 'explore', false),
+    ('lecturecheck', 'Pass a lecture quick-check (4 of 5 right)', 1, 100, false, false, false, 'lec', false),
     ('share',    'Share your invite link', 1, 30, true, false, false, 'social', false),
     ('chat',     'Send a message to a friend', 1, 25, false, true, false, 'social', false),
     ('cheer',    'Cheer or nudge a friend', 1, 30, false, true, false, 'social', false),
     ('gchat',    'Say something in a group chat', 1, 30, false, false, false, 'social', true),
     ('duel',     'Play a duel with a friend', 1, 50, false, true, false, 'duelp', false),
-    ('duel3',    'Play 3 duels', 3, 120, false, true, false, 'duelp', false),
-    ('duelwin',  'Win a duel', 1, 70, false, true, false, 'duelw', false),
-    ('duelwin2', 'Win 2 duels', 2, 140, false, true, false, 'duelw', false),
-    ('duelcrit', 'Land a critical hit in a duel', 1, 60, false, true, false, 'duelw', false)
+    ('duel3',    'Play 3 duels', 3, 140, false, true, false, 'duelp', false),
+    ('duelwin',  'Win a duel', 1, 80, false, true, false, 'duelw', false),
+    ('duelwin2', 'Win 3 duels', 3, 220, false, true, false, 'duelw', false),
+    ('duelcrit', 'Land 3 critical hits in duels', 3, 120, false, true, false, 'duelw', false)
   ) v(id, title, target, xp, client, needs_friend, needs_weak, fam, needs_group)
 $$;
 
 -- bonus for clearing the whole quest board
-create or replace function public.quest_all_xp() returns int language sql immutable as $$ select 200 $$;
+create or replace function public.quest_all_xp() returns int language sql immutable as $$ select 300 $$;
 
 create or replace function public.quest_state(p_user uuid) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
@@ -2059,17 +2116,23 @@ begin
   has_group := exists (select 1 from chat_group_members where user_id = p_user);
   for q in select * from (
       select qp.*, row_number() over (partition by qp.fam order by md5(p_user::text || d::text || qp.id)) fr_n
-        from quest_pool() qp where (fr or not qp.needs_friend) and (has_weak or not qp.needs_weak) and (has_group or not qp.needs_group)) z
+        from quest_pool() qp where (fr or not qp.needs_friend) and (has_weak or not qp.needs_weak) and (has_group or not qp.needs_group) and (qp.id <> 'lecturecheck' or exists (select 1 from lectures lg where lg.user_id = p_user)) and (qp.id <> 'read_weak' or has_weak)) z
      where z.fr_n = 1 order by md5(p_user::text || d::text || 'x' || z.fam) limit 7 loop
     prog := case q.id
       when 'answer20' then (select coalesce(sum((data ->> 'answered')::int), 0) from attempts where user_id = p_user and ts >= ms and ts < e)
       when 'answer50' then (select coalesce(sum((data ->> 'answered')::int), 0) from attempts where user_id = p_user and ts >= ms and ts < e)
-      when 'mixed'    then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and data ->> 'mode' = 'mixed' and coalesce((data ->> 'answered')::int, 0) > 0)
-      when 'subject'  then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and coalesce(data ->> 'mode', 'subject') <> 'mixed' and coalesce((data ->> 'answered')::int, 0) > 0)
+      when 'mixed'    then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and data ->> 'mode' = 'mixed' and coalesce((data ->> 'answered')::int, 0) >= 15)
+      when 'subject'  then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and coalesce(data ->> 'mode', 'subject') not in ('mixed', 'readcheck', 'lecture') and coalesce((data ->> 'answered')::int, 0) >= 15)
+      when 'rcheck'   then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and data ->> 'mode' = 'readcheck' and coalesce((data ->> 'answered')::int, 0) >= 4)
+      when 'pages2'   then (select count(*) from page_reads where user_id = p_user and finished_at >= s and finished_at < s + interval '1 day')
+      when 'due15'    then (select coalesce(sum((meta ->> 'due')::int), 0) from xp_events where user_id = p_user and day = d)
+      when 'due30'    then (select coalesce(sum((meta ->> 'due')::int), 0) from xp_events where user_id = p_user and day = d)
+      when 'lecturecheck' then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and data ->> 'mode' = 'lecture' and coalesce((data ->> 'answered')::int, 0) >= 5 and (data ->> 'correct')::int >= 4)
+      when 'read_weak' then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and data ->> 'mode' = 'readcheck' and coalesce((data ->> 'answered')::int, 0) >= 4 and exists (select 1 from jsonb_array_elements(data -> 'rows') rr where (rr ->> 0) || '|' || (rr ->> 1) = any (weak_keys)))
       when 'subjects2' then (select count(distinct subject) from attempts where user_id = p_user and ts >= ms and ts < e and subject <> 'mixed' and coalesce((data ->> 'answered')::int, 0) > 0)
-      when 'weak'     then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and data ->> 'preset' = 'weak' and coalesce((data ->> 'answered')::int, 0) > 0)
-      when 'acc80'    then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and coalesce((data ->> 'answered')::int, 0) >= 10 and (data ->> 'correct')::int * 100 >= (data ->> 'answered')::int * 80)
-      when 'perfect'  then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and coalesce((data ->> 'answered')::int, 0) >= 8 and (data ->> 'correct')::int = (data ->> 'answered')::int and (data ->> 'answered')::int = (data ->> 'total')::int)
+      when 'weak'     then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and data ->> 'preset' = 'weak' and coalesce((data ->> 'answered')::int, 0) >= 10)
+      when 'acc80'    then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and coalesce((data ->> 'answered')::int, 0) >= 20 and (data ->> 'correct')::int * 100 >= (data ->> 'answered')::int * 85)
+      when 'perfect'  then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and coalesce((data ->> 'answered')::int, 0) >= 12 and (data ->> 'correct')::int = (data ->> 'answered')::int and (data ->> 'answered')::int = (data ->> 'total')::int)
       when 'read10'   then (select coalesce(sum(secs), 0) / 60 from read_log where user_id = p_user and day = d)
       when 'read25'   then (select coalesce(sum(secs), 0) / 60 from read_log where user_id = p_user and day = d)
       when 'weakfix'  then (select count(*) from attempts a, jsonb_array_elements(a.data -> 'rows') r where a.user_id = p_user and a.ts >= ms and a.ts < e and jsonb_typeof(a.data -> 'rows') = 'array' and r ->> 3 = '1' and (r ->> 0) || '|' || (r ->> 1) = any (weak_keys))
@@ -2081,7 +2144,7 @@ begin
       when 'chat'     then (select count(*) from messages where sender = p_user and created_at >= s and kind = 'msg')
       when 'cheer'    then (select count(*) from messages where sender = p_user and created_at >= s and kind = 'cheer')
       when 'gchat'    then (select count(*) from group_messages where sender = p_user and created_at >= s)
-      when 'quizzes3' then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and coalesce((data ->> 'answered')::int, 0) > 0)
+      when 'quizzes3' then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and coalesce((data ->> 'answered')::int, 0) >= 8)
       when 'subjects3' then (select count(distinct subject) from attempts where user_id = p_user and ts >= ms and ts < e and subject <> 'mixed' and coalesce((data ->> 'answered')::int, 0) > 0)
       when 'uniq15'   then (select count(*) from xp_questions x where x.user_id = p_user and x.day = d and not exists (select 1 from xp_questions o where o.user_id = p_user and o.qid = x.qid and o.day < d))
       when 'newtopic' then (select count(distinct (r ->> 0) || '|' || (r ->> 1)) from attempts a, jsonb_array_elements(a.data -> 'rows') r where a.user_id = p_user and a.ts >= ms and a.ts < e and jsonb_typeof(a.data -> 'rows') = 'array' and r ->> 3 in ('0', '1') and not ((r ->> 0) || '|' || (r ->> 1) = any (old_keys)))
@@ -2134,7 +2197,7 @@ begin
   select * into rl from read_log where user_id = me and day = d for update;
   elapsed := case when rl.last_at is null then 70 else extract(epoch from now() - rl.last_at) + 8 end;
   credit := greatest(0, least(coalesce(p_secs, 0), 120, elapsed::int));
-  newxp := (rl.secs + credit) * 3 / 120;      -- 3 XP per 2 active minutes (whole XP only), no daily limit
+  newxp := (rl.secs + credit) * 3 / 60;      -- 3 XP per active minute (whole XP only), no daily limit
   delta := newxp - rl.xp;
   update read_log set secs = secs + credit, xp = newxp, last_at = now() where user_id = me and day = d;
   if p_page is not null and p_page ~ '^[a-z0-9]{2,20}:[0-9]{1,3}$' then
@@ -3049,5 +3112,67 @@ begin
   end loop;
   foreach f in array array['arena_req(text)', 'arena_ok(uuid, text)', 'link_refresh(uuid)', 'friend_code_of(uuid)', 'xp_link_trigger()', 'pfp_cos(uuid, text)', 'pfp_sync(uuid)'] loop
     execute format('revoke all on function public.%s from public, anon, authenticated', f);
+  end loop;
+end $$;
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- Lecture log: what each lecture covered (filled in after class, any date), so the hub can show "taught but not read yet"
+-- and offer a quick check on it.
+-- ---------------------------------------------------------------------------------------------------------------
+create table if not exists public.lectures (
+  id         bigint generated always as identity primary key,
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  day        date not null,
+  slug       text not null,
+  sections   jsonb not null default '[]'::jsonb,       -- [{ "id": "...", "label": "...", "page": "evs:3" }]
+  note       text,
+  created_at timestamptz not null default now()
+);
+create index if not exists lectures_user_day on public.lectures (user_id, day desc);
+alter table public.lectures enable row level security;
+revoke all on public.lectures from anon, authenticated;
+
+create or replace function public.lecture_add(p_day date, p_slug text, p_sections jsonb, p_note text default null) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare me uuid := auth.uid(); n int; nid bigint;
+begin
+  if me is null then raise exception 'not_signed_in'; end if;
+  if p_slug is null or p_slug !~ '^[a-z0-9]{2,20}$' then raise exception 'bad_subject'; end if;
+  if p_day is null or p_day > current_date + 1 or p_day < current_date - 400 then raise exception 'bad_day'; end if;
+  if jsonb_typeof(p_sections) <> 'array' or jsonb_array_length(p_sections) = 0 or jsonb_array_length(p_sections) > 40 then raise exception 'bad_sections'; end if;
+  select count(*) into n from lectures where user_id = me and created_at > now() - interval '1 day';
+  if n >= 30 then raise exception 'too_many'; end if;
+  insert into lectures (user_id, day, slug, sections, note) values (me, p_day, p_slug, p_sections, left(nullif(trim(coalesce(p_note, '')), ''), 300)) returning id into nid;
+  return jsonb_build_object('id', nid);
+end $$;
+
+create or replace function public.lecture_list(p_limit int default 60) returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+begin
+  if auth.uid() is null then raise exception 'not_signed_in'; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'day', day, 'slug', slug, 'sections', sections, 'note', note) order by day desc, id desc)
+                     from (select * from lectures where user_id = auth.uid() order by day desc, id desc limit least(greatest(coalesce(p_limit, 60), 1), 200)) x), '[]'::jsonb);
+end $$;
+
+create or replace function public.lecture_del(p_id bigint) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if auth.uid() is null then raise exception 'not_signed_in'; end if;
+  delete from lectures where id = p_id and user_id = auth.uid();
+end $$;
+
+grant execute on function public.lecture_add(date, text, jsonb, text), public.lecture_list(int), public.lecture_del(bigint) to authenticated;
+
+-- one-time backfill of the spaced-repetition memory from your existing answers (oldest first), so the new XP rules do not treat everything as unseen
+do $$
+declare a record; r jsonb;
+begin
+  if exists (select 1 from public.qmem limit 1) then return; end if;
+  for a in select user_id, ts, data from public.attempts where jsonb_typeof(data -> 'rows') = 'array' order by ts loop
+    for r in select value from jsonb_array_elements(a.data -> 'rows') loop
+      if jsonb_typeof(r) = 'array' and (r ->> 4) is not null and (r ->> 3) in ('0', '1') then
+        perform public.qmem_apply(a.user_id, left(r ->> 4, 80), (r ->> 3) = '1', case when (r ->> 5) ~ '^[0-2]$' then (r ->> 5)::int else 0 end, to_timestamp(a.ts / 1000.0));
+      end if;
+    end loop;
   end loop;
 end $$;

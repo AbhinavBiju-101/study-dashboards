@@ -85,7 +85,8 @@ def load_subapp(slug):
         full = request.script_root + request.path                        # e.g. /evs/week/1
         if _NOTE_RX[slug].fullmatch(request.path):                       # a notes page: highlights, notes, resume position
             tail += ('<script src="/static/hub-auth.js"></script><script src="/static/hub-notes.js" data-page="' + full + '" data-slug="' + slug + '"></script>'
-                     '<script src="/static/hub-reading.js" data-mode="track" data-slug="' + slug + '"></script>')
+                     '<script src="/static/hub-reading.js" data-mode="track" data-slug="' + slug + '"></script>'
+                     '<script src="/static/hub-readcheck.js"></script>')
         elif request.path == "/":                                        # the dashboard's front page: offer to continue reading
             tail += ('<script>window.HUB=window.HUB||{subjects:' + json.dumps({slug: {"code": _SUBJ[slug]["code"], "accent": _SUBJ[slug]["accent"]}}) + '};</script>'
                      '<script src="/static/hub-auth.js"></script><script src="/static/hub-reading.js" data-mode="popup" data-slug="' + slug + '"></script>')
@@ -165,7 +166,7 @@ def shared():
 # the top bar shows one entry per group; pages inside a group get a second row of tabs
 GROUPS = {
     "dashboards": [("subjects", "/subjects", "Subjects"), ("quiz", "/quiz", "Mixed quiz"), ("notes", "/notes", "My notes")],
-    "analysis": [("progress", "/progress", "Progress"), ("review", "/review", "Review"), ("insights", "/insights", "Insights")],
+    "analysis": [("progress", "/progress", "Progress"), ("review", "/review", "Review"), ("lectures", "/lectures", "Lectures"), ("insights", "/insights", "Insights")],
 }
 GROUP_OF = {k: g for g, items in GROUPS.items() for k, _, _ in items}
 
@@ -235,6 +236,11 @@ def quiz():
 @hub.route("/progress")
 def progress():
     return page("progress.html", "progress", subjects=subject_cards())
+
+
+@hub.route("/lectures")
+def lectures():
+    return page("lectures.html", "lectures")
 
 
 @hub.route("/insights")
