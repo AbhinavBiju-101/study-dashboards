@@ -353,3 +353,9 @@ Re-run `supabase/social.sql`.
 ## Polish wave 18 — crit override + 7-day reward streak
 - Crit strike/heal cutscenes now replace the normal attack (no orbs/arrows/weapon scene underneath); numbers and HP land at the cutscene's hit moment; slots lengthened so cutscenes no longer overlap.
 - 7-day reward streak (`social_reward_state/claim`, table `reward_streak`): claim once a day after earning 25 XP (`reward_streak_need()`); XP 40/60/80/100/120/150/250; day 3 silver chest, day 7 gold chest (epic or better, ~30% legendary); missing a day restarts.
+
+## Polish wave 19 — chat colours, friend code, mythic equip, league animations
+- Other players' chat bubbles use their own chat colour (+animation); thread RPCs return the sender's `th`.
+- Friend code rotates every Monday (`friend_code_wk`, `code_week()`); old codes stop working, existing links stay.
+- Mythic chat colour/background equip: removed the chest-pool check in `social_set_chat` (ownership is the gate); label reads "Earn the Mythic title".
+- League badge CSS (`lg-*`) was wiped when `gen_anim.py` regenerated `hub-anim.css`; restored and moved into the generator.

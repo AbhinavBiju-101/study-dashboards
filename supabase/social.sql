@@ -895,7 +895,7 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   select user_id into t from profiles where username = lower(trim(coalesce(p_with, '')));
   if t is null or not are_friends(me, t) then raise exception 'not_friends'; end if;
-  return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'mine', sender = me, 'body', case when deleted then '' else body end, 'att', case when deleted then null else att end,
+  return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'mine', sender = me, 'th', (select pf.chat_theme from profiles pf where pf.user_id = z.sender), 'body', case when deleted then '' else body end, 'att', case when deleted then null else att end,
             'at', created_at, 'read', read_at is not null, 'deleted', deleted, 'kind', kind, 'meta', meta, 'edited', edited_at is not null,
             'reactions', case when deleted then '[]'::jsonb else coalesce((select jsonb_agg(jsonb_build_object('e', e, 'n', n, 'mine', mine) order by first_at) from (
                 select r.emoji as e, count(*) as n, bool_or(r.user_id = me) as mine, min(r.created_at) as first_at from message_reactions r where r.message_id = z.id group by r.emoji) rr), '[]'::jsonb) end) order by id) from (
@@ -1414,8 +1414,7 @@ declare me uuid := auth.uid(); pr profiles%rowtype; th text := coalesce(p_theme,
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into pr from profiles where user_id = me; if not found then raise exception 'no_profile'; end if;
-  if th <> 'default' and not exists (select 1 from chest_items() where item = 'theme:' || th) then raise exception 'bad_item'; end if;
-  if bg <> 'none' and not exists (select 1 from chest_items() where item = 'bg:' || bg) then raise exception 'bad_item'; end if;
+  -- ownership is the gate (mythic items are granted by the Mythic title, not found in chests)
   if th <> 'default' and not ('theme:' || th = any (pr.owned)) then raise exception 'item_locked'; end if;
   if bg <> 'none' and not ('bg:' || bg = any (pr.owned)) then raise exception 'item_locked'; end if;
   update profiles set chat_theme = th, chat_bg = bg where user_id = me;
@@ -2780,7 +2779,7 @@ begin
   if not grp_member(p_id, me) then raise exception 'group_not_found'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id', z.id, 'mine', z.sender = me, 'kind', z.kind, 'body', case when z.deleted then '' else z.body end, 'att', case when z.deleted then null else z.att end,
       'at', z.created_at, 'deleted', z.deleted, 'edited', z.edited_at is not null, 'meta', null,
-      'from', (select jsonb_build_object('username', p.username, 'display_name', p.display_name, 'avatar', p.avatar) from profiles p where p.user_id = z.sender),
+      'from', (select jsonb_build_object('username', p.username, 'display_name', p.display_name, 'avatar', p.avatar, 'th', p.chat_theme) from profiles p where p.user_id = z.sender),
       'reactions', case when z.deleted then '[]'::jsonb else coalesce((select jsonb_agg(jsonb_build_object('e', e, 'n', n, 'mine', mine) order by first_at) from (
           select r.emoji as e, count(*) as n, bool_or(r.user_id = me) as mine, min(r.created_at) as first_at from group_reactions r where r.message_id = z.id group by r.emoji) rr), '[]'::jsonb) end) order by z.id)
     from (select * from group_messages m where m.group_id = p_id order by m.id desc limit lim) z), '[]'::jsonb);
@@ -3032,14 +3031,22 @@ begin
   end loop;
 end $$;
 
+alter table public.profiles add column if not exists friend_code_wk date;
+-- the week (Monday) a code belongs to, in the owner's own time zone; a new code is issued every week
+create or replace function public.code_week(p_tz int) returns date language sql stable as $$
+  select date_trunc('week', now() + make_interval(mins => coalesce(p_tz, 0)))::date $$;
+
 create or replace function public.friend_code_of(p_user uuid) returns text
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare c text; i int := 0; al text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+declare c text; i int := 0; al text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; wk date; pr profiles%rowtype;
 begin
-  select friend_code into c from profiles where user_id = p_user; if c is not null then return c; end if;
+  select * into pr from profiles where user_id = p_user; if not found then return null; end if;
+  wk := code_week(pr.tz_min);
+  if pr.friend_code is not null and pr.friend_code_wk is null then update profiles set friend_code_wk = wk where user_id = p_user; return pr.friend_code; end if;
+  if pr.friend_code is not null and pr.friend_code_wk >= wk then return pr.friend_code; end if;
   loop
     c := ''; for i in 1 .. 8 loop c := c || substr(al, 1 + floor(random() * 32)::int, 1); end loop;
-    begin update profiles set friend_code = c where user_id = p_user; return c;
+    begin update profiles set friend_code = c, friend_code_wk = wk where user_id = p_user; return c;
     exception when unique_violation then null; end;
   end loop;
 end $$;
@@ -3074,7 +3081,7 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
   perform link_refresh(me);
-  return jsonb_build_object('code', friend_code_of(me), 'max', 3,
+  return jsonb_build_object('code', friend_code_of(me), 'max', 3, 
     'total', (select coalesce(sum(earned), 0) from friend_links where giver = me),
     'links', (select coalesce(jsonb_agg(jsonb_build_object('username', o.username, 'display_name', o.display_name, 'avatar', o.avatar, 'status', l.status, 'ends_at', l.ends_at, 'earned', l.earned,
                 'pos', case when l.status = 'queued' then (select count(*) from friend_links q where q.giver = me and q.status = 'queued' and (q.created_at, q.id) <= (l.created_at, l.id)) end)
@@ -3093,7 +3100,7 @@ begin
   if me is null then raise exception 'not_signed_in'; end if;
   if not exists (select 1 from profiles where user_id = me) then raise exception 'no_profile'; end if;
   if exists (select 1 from friend_links where taker = me) then raise exception 'code_used'; end if;
-  select user_id into g from profiles where friend_code = c; if g is null then raise exception 'bad_code'; end if;
+  select user_id into g from profiles where friend_code = c and coalesce(friend_code_wk, code_week(tz_min)) >= code_week(tz_min); if g is null then raise exception 'bad_code'; end if;
   if g = me then raise exception 'own_code'; end if;
   insert into friend_links (giver, taker) values (g, me) returning * into l;
   -- they become friends too

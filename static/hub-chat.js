@@ -166,7 +166,7 @@
       if (m.body) h += '<div class="hc-md">' + md(m.body) + '</div>';
     }
     var rx = (m.reactions || []).map(function (r) { return '<button type="button" class="hc-rxp' + (r.mine ? ' me' : '') + '" data-e="' + E(r.e) + '" title="' + (r.mine ? 'Remove your reaction' : 'React with ' + E(r.e)) + '">' + E(r.e) + (r.n > 1 ? '<small>' + r.n + '</small>' : '') + '</button>'; }).join('');
-    return '<div class="hc-r ' + (m.mine ? 'mine' : 'theirs') + (st.shown === m.id ? ' show' : '') + '" data-id="' + m.id + '">' + (m.from && !m.mine ? '<div class="hc-from">' + E(m.from.display_name || m.from.username) + '</div>' : '') + '<div class="hc-m ' + (m.mine ? 'mine' : 'theirs') + '">' + h + '</div>' + (rx ? '<div class="hc-rx">' + rx + '</div>' : '') +
+    return '<div class="hc-r ' + (m.mine ? 'mine' : 'theirs') + (st.shown === m.id ? ' show' : '') + '" data-id="' + m.id + '">' + (m.from && !m.mine ? '<div class="hc-from">' + E(m.from.display_name || m.from.username) + '</div>' : '') + '<div class="hc-m ' + (m.mine ? 'mine' : 'theirs') + '"' + theirAttr(m) + '>' + h + '</div>' + (rx ? '<div class="hc-rx">' + rx + '</div>' : '') +
       '<div class="hc-t">' + (m.deleted ? '' : '') + when(m.at) + (m.edited && !m.deleted ? ' · edited' : '') + (m.mine && !m.deleted && m.read && !gid() ? ' · seen' : '') + '</div></div>';
   }
 
@@ -474,6 +474,13 @@
     if (on) { if (!st.cur) refreshInbox().then(renderAll); else { renderAll(); } }
   }
   function open(u) { mount(); root.hidden = false; toggle(true); if (u) { var go = function () { openThread(u); }; if (st.inbox.length) go(); else refreshInbox().then(go); } }
+  /* the other player's bubbles use the chat colour THEY picked */
+  function theirAttr(m) {
+    if (m.mine || m.kind === 'sys') return '';
+    var k = m.th || (m.from && m.from.th), T = k && S.THEMES[k];
+    if (!T) return '';
+    return ' data-th="' + E(k) + '" style="--hct:' + E(T[1]) + '"';
+  }
   function mixLight(hex) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = function (c) { return Math.round(c + (255 - c) * 0.78); }; return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')'; }
   function look(m) {
     var T = S.THEMES[m && m.chat_theme];

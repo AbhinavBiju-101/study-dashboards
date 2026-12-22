@@ -134,7 +134,7 @@ def rich_css():
         anims.append('%s %ss ease-in-out infinite alternate' % (vb, bdur))
         imgs.append(base); sizes.append('300%% 300%%'); poss.append('var(--%s) 50%%' % vb)
         body = 'background-image:%s!important;background-size:%s!important;background-position:%s!important;background-repeat:%s!important;animation:%s!important' % (','.join(imgs), ','.join(sizes), ','.join(poss), ','.join(['no-repeat' if l[3] in ('sweep', 'pulse') else 'repeat' for l in layers] + ['no-repeat']), ','.join(anims))
-        sel = ','.join(['#hc[data-thanim=%s] .hc-m.mine' % id, '.rw-bub[data-an=%s]' % id, '.cth .rw-bub[data-an=%s]' % id] + ['#hc[data-thanim=%s][data-thui] %s' % (id, k) for k in ('.hc-head', '.hc-send', '.hc-fab', '.hc-n')])
+        sel = ','.join(['#hc[data-thanim=%s] .hc-m.mine' % id, '#hc .hc-m.theirs[data-th=%s]' % id, '.rw-bub[data-an=%s]' % id, '.cth .rw-bub[data-an=%s]' % id] + ['#hc[data-thanim=%s][data-thui] %s' % (id, k) for k in ('.hc-head', '.hc-send', '.hc-fab', '.hc-n')])
         o.append('%s{%s}' % (sel, body)); o += kfs
     pr = ['@property --%s{syntax:"%s";inherits:false;initial-value:%s}' % p for p in props]
     return '\n'.join(pr + o + ['@media (prefers-reduced-motion:reduce){[data-thanim] .hc-m.mine,.rw-bub[data-an]{animation:none!important}}'])
@@ -161,11 +161,23 @@ for id, base, layers, dur, alt, white in BG:
 out.append('@media (prefers-reduced-motion:reduce){.bgp[data-hcbg],#hc .hc-msgs[data-hcbg]{animation:none!important}}')
 # chat colours: flow (moving gradient) and shine (moving highlight over a base)
 out.append('''
-#hc[data-thanim=flow] .hc-m.mine,.rw-bub[data-an=flow],.cth .rw-bub[data-an=flow],#hc[data-thanim=flow][data-thui] .hc-head,#hc[data-thanim=flow][data-thui] .hc-send,#hc[data-thanim=flow][data-thui] .hc-fab,#hc[data-thanim=flow][data-thui] .hc-n{background-size:300% 300%!important;animation:th-flow 7s ease-in-out infinite alternate}
-#hc[data-thanim=shine] .hc-m.mine,.rw-bub[data-an=shine],#hc[data-thanim=shine][data-thui] .hc-head,#hc[data-thanim=shine][data-thui] .hc-send,#hc[data-thanim=shine][data-thui] .hc-fab{background-size:260% 100%,100% 100%!important;background-repeat:no-repeat!important;animation:th-shine 3.6s linear infinite}
+#hc[data-thanim=flow] .hc-m.mine,#hc .hc-m.theirs[data-th=flow],.rw-bub[data-an=flow],.cth .rw-bub[data-an=flow],#hc[data-thanim=flow][data-thui] .hc-head,#hc[data-thanim=flow][data-thui] .hc-send,#hc[data-thanim=flow][data-thui] .hc-fab,#hc[data-thanim=flow][data-thui] .hc-n{background-size:300% 300%!important;animation:th-flow 7s ease-in-out infinite alternate}
+#hc[data-thanim=shine] .hc-m.mine,#hc .hc-m.theirs[data-th=shine],.rw-bub[data-an=shine],#hc[data-thanim=shine][data-thui] .hc-head,#hc[data-thanim=shine][data-thui] .hc-send,#hc[data-thanim=shine][data-thui] .hc-fab{background-size:260% 100%,100% 100%!important;background-repeat:no-repeat!important;animation:th-shine 3.6s linear infinite}
 @keyframes th-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
 @keyframes th-shine{from{background-position:120% 0,0 0}to{background-position:-40% 0,0 0}}
-@media (prefers-reduced-motion:reduce){[data-thanim] .hc-m.mine,.rw-bub[data-an]{animation:none!important}}''')
+@media (prefers-reduced-motion:reduce){[data-thanim] .hc-m.mine,.rw-bub[data-an]{animation:none!important}}
+/* league badge animations (obsidian + mythic) */
+.lg-glow{opacity:.12;animation:lg-glow 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.lg-fl{animation:lg-fl 3.4s ease-in-out infinite}.lg-tw{animation:lg-tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.lg-tw2{animation-delay:-1.1s}
+.lg-wl{animation:lg-wl 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:26px 34px}.lg-wr{animation:lg-wr 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:38px 34px}
+.lg-sh{animation:lg-sh 3.8s ease-in-out infinite}
+@keyframes lg-glow{0%,100%{opacity:.08;transform:scale(.92)}50%{opacity:.34;transform:scale(1.06)}}
+@keyframes lg-fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes lg-tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes lg-wl{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes lg-wr{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+@keyframes lg-sh{0%,55%{transform:translateX(-30px)}100%{transform:translateX(90px)}}
+@media (prefers-reduced-motion:reduce){.lg-glow,.lg-fl,.lg-tw,.lg-wl,.lg-wr,.lg-sh{animation:none}}''')
 
 # ---------- rich chat BACKGROUNDS (epic / legendary): every layer owns a registered custom property and its own clock ----------
 # layer: (image, w, h, kind, dur, dx, dy, delay)   kinds: m (slide by dx,dy px - use whole tile multiples so it loops), sway (to dx,dy and back),
