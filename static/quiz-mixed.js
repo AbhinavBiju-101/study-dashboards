@@ -5,7 +5,7 @@
   var LV = ['Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate', 'Create'], LETTERS = 'ABCDEFGH';
 
   var RD = null, BANK, SECS = {}, CELL = {}, SUBJ_TOTAL = {}, LEVELS = [];
-  var sel = {}, lvlOn = {}, opts = { count: 10, balance: true, back: true }, notice = '';
+  var sel = {}, lvlOn = {}, opts = { count: 10, balance: true, back: true }, notice = '', QF = 'all', QS = null;
   var run = null, tick = null, keyHandler = null;
 
   /* ---------- helpers ---------- */
@@ -43,7 +43,10 @@
       if (picked.length) return start(picked);
       notice = 'Those questions are not in the bank any more.';
     }
-    if (preset === 'quick') { selectAll(true); opts.count = 10; return start(); }
+    var cnt = +p.get('count'); if (cnt > 0) opts.count = Math.min(cnt, 100);
+    if (p.get('qf')) { QF = p.get('qf'); if (!Object.keys(sel).length) selectAll(true); }
+    if (preset === 'quick') { selectAll(true); if (!cnt) opts.count = 10; return start(); }
+    if (p.get('start') && Object.keys(sel).length) return start();
     if (preset === 'weak') {
       var weak = HubStore.weakSections(HubStore.summarize()).slice(0, 6);
       weak.forEach(function (w) { Object.keys(SECS).forEach(function (id) { if (SECS[id].slug === w.subject && SECS[id].label === w.section) sel[id] = 1; }); });
@@ -53,9 +56,41 @@
     setup();
   }
 
+
+  /* ---------- question filters: what kind of questions to draw from the ticked topics ---------- */
+  var QFS = [['all', 'Everything'], ['new', '🆕 Never answered'], ['due', '⏳ Due for review'], ['missed', '❌ Missed before'], ['weak', '🎯 Weak questions'], ['fading', '🌫️ Fading from memory'], ['marked', '🔖 Marked for review'], ['lowconf', '😬 Unsure (1–2)'], ['sure_wrong', '🙈 Sure but wrong']];
+  function qstats() {
+    if (QS) return QS;
+    var M = null, marked = {}, conf = {};
+    try { var att = HubStore.read().attempts; M = window.HubMastery ? window.HubMastery.build(att, BANK) : null; att.forEach(function (a) { (a.review || []).forEach(function (r) { if (r && r.id) marked[r.id] = 1; }); }); } catch (e) {}
+    try { conf = window.HubSrs ? window.HubSrs.conf.all() : {}; } catch (e) {}
+    var by = {}; ((M && M.items) || []).forEach(function (x) { by[x.id] = x; });
+    return (QS = { by: by, marked: marked, conf: conf });
+  }
+  function qfPass(q) {
+    if (QF === 'all') return true;
+    var S = qstats(), x = S.by[q.id], cf = S.conf[q.id], cv = cf ? cf[0] : 0;
+    switch (QF) {
+      case 'new': return !x;
+      case 'due': return !!x && x.recall < 0.7;
+      case 'missed': return !!x && x.c < x.n;
+      case 'weak': return !!x && x.score < 35;
+      case 'fading': return !!x && x.recall < 0.5 && (x.c + 0.5) / (x.n + 1) >= 0.6;
+      case 'marked': return !!S.marked[q.id];
+      case 'lowconf': return cv > 0 && cv <= 2;
+      case 'sure_wrong': return cv >= 4 && !!x && x.c < x.n;
+    }
+    return true;
+  }
+  function qfHtml() {
+    var S = qstats(), n = {};
+    QFS.forEach(function (f) { var k = QF; QF = f[0]; n[f[0]] = BANK.questions.filter(qfPass).length; QF = k; });
+    return '<div class="field"><span class="lbl">Question filter</span><div class="chips" id="qfs">' + QFS.map(function (f) { return '<button class="chip" data-qf="' + f[0] + '" aria-pressed="' + (QF === f[0]) + '"' + (f[0] !== 'all' && !n[f[0]] ? ' disabled style="opacity:.5"' : '') + '>' + esc(f[1]) + (f[0] === 'all' ? '' : ' (' + n[f[0]] + ')') + '</button>'; }).join('') + '</div></div>';
+  }
+
   function selectAll(on) { sel = {}; if (on) Object.keys(SECS).forEach(function (id) { sel[id] = 1; }); }
   function avail(id) { var c = CELL[id], n = 0; LEVELS.forEach(function (l) { if (lvlOn[l]) n += c[l] || 0; }); return n; }
-  function totalAvail() { var n = 0; Object.keys(sel).forEach(function (id) { n += avail(id); }); return n; }
+  function totalAvail() { if (QF !== 'all') return BANK.questions.filter(function (q) { return sel[q.c] && lvlOn[q.l] && qfPass(q); }).length; var n = 0; Object.keys(sel).forEach(function (id) { n += avail(id); }); return n; }
 
   /* ---------- setup ---------- */
   function setup() {
@@ -75,6 +110,7 @@
         '<div class="avail" id="avail">0</div><div class="muted small" id="avail-s"></div><div class="rd-warn small" id="rd-warn" hidden></div>' +
         '<div class="field"><label for="count">Number of questions</label><input id="count" type="number" min="1" value="' + opts.count + '"> ' +
           '<div class="chips" style="margin-top:8px">' + [10, 20, 30, 50].map(function (n) { return '<button class="chip" data-n="' + n + '">' + n + '</button>'; }).join('') + '<button class="chip" data-n="all">All</button></div></div>' +
+        qfHtml() +
         '<div class="field"><span class="lbl">Bloom\'s levels</span><div class="chips" id="lvls">' + LEVELS.map(function (l) { return '<button class="chip" data-l="' + esc(l) + '" aria-pressed="' + !!lvlOn[l] + '">' + esc(l) + '</button>'; }).join('') + '</div></div>' +
         '<label class="toggle"><input type="checkbox" id="bal"' + (opts.balance ? ' checked' : '') + '><span>Balance across subjects<small>Take a similar number from each ticked subject instead of fully random.</small></span></label>' +
         (DUEL ? '' : '<label class="toggle"><input type="checkbox" id="back"' + (opts.back ? ' checked' : '') + '><span>Allow going back<small>Turn off to lock questions once you move on.</small></span></label><div id="hm-slot"></div>') +
@@ -172,16 +208,17 @@
       ids.forEach(function (i) { if (all) delete sel[i]; else sel[i] = 1; }); return sync();
     }
     if (d.n) { opts.count = d.n === 'all' ? Math.max(1, totalAvail()) : +d.n; document.getElementById('count').value = opts.count; return sync(); }
+    if (d.qf) { QF = d.qf; if (QF !== 'all' && !Object.keys(sel).length) selectAll(true); return setup(); }
     if (d.l) { lvlOn[d.l] = !lvlOn[d.l]; if (!LEVELS.some(function (l) { return lvlOn[l]; })) lvlOn[d.l] = true; t.setAttribute('aria-pressed', !!lvlOn[d.l]); return sync(); }
     if (t.id === 'go') return start();
   }
 
   /* ---------- building and running ---------- */
   function start(retry) {
-    var pool;
+    var pool; QS = null;
     if (retry) pool = retry;
     else {
-      pool = BANK.questions.filter(function (q) { return sel[q.c] && lvlOn[q.l]; });
+      pool = BANK.questions.filter(function (q) { return sel[q.c] && lvlOn[q.l] && qfPass(q); });
       if (!pool.length) { notice = 'Nothing matched that selection.'; return setup(); }
     }
     var count = Math.max(1, Math.min(retry ? retry.length : (opts.count || 10), pool.length));

@@ -28,12 +28,13 @@
   function esc(s) { return w.HubRich ? w.HubRich.html(s) : String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
-  function pick(bank, page, slug, ids) {
+  function pick(bank, page, slug, ids, focus) {
     var secs = {}; bank.subjects.forEach(function (s) { s.sections.forEach(function (x) { if (ids ? ids.indexOf(x.id) >= 0 : x.page === page) secs[x.id] = x; }); });
     var qs = bank.questions.filter(function (q) { return secs[q.c]; });
     if (!qs.length) return [];
     var seenQ = {}; try { w.HubStore.read().attempts.forEach(function (a) { (a.rows || []).forEach(function (r) { if (r[4]) { var o = seenQ[r[4]] || (seenQ[r[4]] = { n: 0, bad: 0, ts: 0 }); o.n++; if (r[3] === 0) o.bad++; o.ts = Math.max(o.ts, a.ts); } }); }); } catch (e) {}
     qs.forEach(function (q) { var o = seenQ[q.id]; q._p = Math.random() + (o ? (o.bad ? 1.5 : 0.6) + (Date.now() - o.ts > 3 * 864e5 ? 0.5 : 0) : 1); });
+    if (focus) qs.forEach(function (q) { if (q.c === focus) q._p += 10; });
     qs.sort(function (a, b) { return b._p - a._p; });
     return qs.slice(0, 5).map(function (q) { return { q: q, sec: secs[q.c] }; });
   }
@@ -42,10 +43,10 @@
     o = o || {};
     css();
     Promise.all([deps(), fetch('/api/bank').then(function (r) { return r.json(); })]).then(function (res) {
-      var bank = res[1], items = pick(bank, page, slug, o.ids);
+      var bank = res[1], items = pick(bank, page, slug, o.ids, o.focus);
       if (!items.length) return;
       var ctxOf = w.HubSrs.ctxMaker(bank, null), rows = [], i = 0, t0 = Date.now(), qStart = Date.now();
-      items.forEach(function (it) { var c = ctxOf(it.q); it.ctx = o.ids ? c : (c === 2 ? 2 : 1); });
+      items.forEach(function (it) { var c = ctxOf(it.q); it.ctx = (o.ids && !o.read) ? c : (c === 2 ? 2 : 1); });
       ov = document.createElement('div'); ov.className = 'rco'; document.body.appendChild(ov);
       function close() { if (ov) ov.remove(); ov = null; if (typeof o_after === 'function') { var f = o_after; o_after = null; f(); } }
       function draw() {
@@ -85,18 +86,54 @@
     });
   }
 
-  document.addEventListener('hub:pagedone', function (e) {
-    var d = e.detail || {}; if (!d.page || seen(d.page) || ov) return;
-    deps().then(function () { return fetch('/api/bank').then(function (r) { return r.json(); }); }).then(function (bank) {
-      var has = bank.subjects.some(function (s) { return s.sections.some(function (x) { return x.page === d.page; }); });
-      if (!has) return;
-      mark(d.page); css();
-      var b = document.createElement('div'); b.className = 'rcb';
-      b.innerHTML = '<span><b>Finished this section.</b> Try 5 quick questions while it is fresh?</span><button class="go">Start</button><button class="no">Later</button>';
+  /* ---- per-section trigger ----
+   * Every bank section on this notes page maps to a heading element (id = last part of the section id, e.g. evs:1:s3 -> #s3).
+   * A section counts as finished when you have spent enough active time in it and scrolled past its end (the next section starts
+   * above the lower part of the screen; for the last section, the bottom of the page). Then one prompt offers 5 questions on it. */
+  var MINSEC = 20;
+  function pageOf() { var m = location.pathname.match(/^\/c\/([a-z0-9]+)\/(\d+)/) || location.pathname.match(/^\/([a-z0-9]+)\/(?:week|module)\/(\d+)/); return m ? m[1] + ':' + m[2] : null; }
+  function secSeen(id) { return seen('s:' + id); }
+  function watch(page, bank) {
+    var subj = bank.subjects.filter(function (s) { return s.sections.some(function (x) { return x.page === page; }); })[0];
+    if (!subj) return;
+    var secs = subj.sections.filter(function (x) { return x.page === page; }), pts = [];
+    secs.forEach(function (x) { var el = document.getElementById(x.id.split(':').pop()); if (el) pts.push({ sec: x, el: el, dwell: 0, done: false }); });
+    if (!pts.length) return;
+    pts.sort(function (a, b) { return (a.el.getBoundingClientRect().top + scrollY) - (b.el.getBoundingClientRect().top + scrollY); });
+    var last = Date.now(), lastAct = Date.now(), prompt = null;
+    ['scroll', 'wheel', 'keydown', 'touchmove', 'mousemove', 'click'].forEach(function (ev) { addEventListener(ev, function () { lastAct = Date.now(); }, { passive: true }); });
+    function top(p) { return p.el.getBoundingClientRect().top; }
+    setInterval(function () {
+      if (document.hidden || ov || prompt || Date.now() - lastAct > 45000) return;
+      var vh = innerHeight, cur = -1;
+      for (var i = 0; i < pts.length; i++) if (top(pts[i]) <= vh * 0.45) cur = i;
+      if (cur >= 0 && !pts[cur].done) pts[cur].dwell += 2;
+      pts.forEach(function (p, i) {
+        if (p.done || secSeen(p.sec.id)) { p.done = true; return; }
+        var nextTop = i + 1 < pts.length ? top(pts[i + 1]) : null;
+        var ended = nextTop != null ? nextTop <= vh * 0.8 : (scrollY + vh >= document.documentElement.scrollHeight - 60);
+        if (ended && p.dwell >= MINSEC && !prompt) { p.done = true; offer(p.sec); }
+      });
+    }, 2000);
+    function offer(sec) {
+      mark('s:' + sec.id); css();
+      var b = prompt = document.createElement('div'); b.className = 'rcb';
+      b.innerHTML = '<span><b>Finished “' + esc(sec.label.replace(/^W\d+ · /, '')) + '”.</b> Try 5 quick questions while it is fresh?</span><button class="go">Start</button><button class="no">Later</button>';
       document.body.appendChild(b);
-      b.querySelector('.no').onclick = function () { b.remove(); };
-      b.querySelector('.go').onclick = function () { b.remove(); run(d.page, d.slug, d.secs); };
-    }).catch(function () {});
-  });
+      var gone = function () { b.remove(); prompt = null; };
+      b.querySelector('.no').onclick = gone;
+      b.querySelector('.go').onclick = function () { gone(); run(page, subj.slug, 0, { ids: neighbourhood(secs, sec), focus: sec.id, mode: 'readcheck', title: 'Quick check', read: true }); };
+      setTimeout(function () { if (prompt === b) gone(); }, 40000);
+    }
+  }
+  /* this section first; if it has fewer than 5 questions the next sections on the page top it up */
+  function neighbourhood(secs, sec) {
+    var i = secs.indexOf(sec), out = [sec.id];
+    for (var d = 1; d < secs.length && out.length < 4; d++) { if (secs[i + d]) out.push(secs[i + d].id); if (secs[i - d]) out.push(secs[i - d].id); }
+    return out;
+  }
+  var pg = pageOf();
+  if (pg) fetch('/api/bank').then(function (r) { return r.json(); }).then(function (b) { return deps().then(function () { watch(pg, b); }); }).catch(function () {});
+
   w.HubReadcheck = { run: run, runSections: function (ids, mode, title, after) { o_after = after; return run(null, null, 0, { ids: ids, mode: mode, title: title }); } };
 })(window);

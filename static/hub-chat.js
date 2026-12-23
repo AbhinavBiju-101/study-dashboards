@@ -81,6 +81,11 @@
     fi.onchange = function () { var file = fi.files[0]; fi.value = ''; if (file) attach(file); };
     f.addEventListener('paste', function (e) { var it = (e.clipboardData || {}).files; if (it && it[0]) { e.preventDefault(); attach(it[0]); } });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.open) toggle(false); });
+    /* right-click / long-press a friend's name to see their card */
+    var who = function (t) { var el = t.closest && t.closest('[data-who],.hc-item[data-u]'); return el ? [el, el.getAttribute('data-who') || el.getAttribute('data-u')] : null; };
+    d.addEventListener('contextmenu', function (e) { var x = who(e.target); if (!x || !x[1]) return; e.preventDefault(); S.showCardFor(x[0], x[1]); });
+    var lp; d.addEventListener('touchstart', function (e) { var x = who(e.target); if (!x) return; lp = setTimeout(function () { S.showCardFor(x[0], x[1]); }, 600); }, { passive: true });
+    ['touchend', 'touchmove', 'touchcancel'].forEach(function (ev) { d.addEventListener(ev, function () { clearTimeout(lp); }, { passive: true }); });
   }
   /* presence: online dot, "last seen" text */
   function seenTxt(o) {
@@ -96,9 +101,9 @@
   function avp(o, size) { return '<span class="hc-avw">' + S.avatar(o, size) + (o && o.online ? '<i class="hc-dot" title="Online"></i>' : '') + '</span>'; }
   function paintHead() {
     var cur = st.cur, t = $('.hc-title'); if (!cur || !t) return;
-    if (gid()) { var gg = grp(gid()) || { name: 'Group' }; t.innerHTML = '<span class="hc-gav hc-gs">👥</span> <span class="hc-tt">' + E(gg.name) + '<small class="hc-sub">' + (gg.members || 0) + ' members' + (gg.online ? ' · <b class="hc-on">' + gg.online + ' online</b>' : '') + '</small></span> <button type="button" class="hc-gi" aria-label="Group info and members" title="Members">ⓘ</button>'; $('.hc-gi').onclick = function () { groupInfo(); }; }
+    if (gid()) { t.removeAttribute('data-who'); var gg = grp(gid()) || { name: 'Group' }; t.innerHTML = '<span class="hc-gav hc-gs">👥</span> <span class="hc-tt">' + E(gg.name) + '<small class="hc-sub">' + (gg.members || 0) + ' members' + (gg.online ? ' · <b class="hc-on">' + gg.online + ' online</b>' : '') + '</small></span> <button type="button" class="hc-gi" aria-label="Group info and members" title="Members">ⓘ</button>'; $('.hc-gi').onclick = function () { groupInfo(); }; }
     else { var f = st.inbox.filter(function (x) { return x.username === cur; })[0] || { username: cur }, sn = seenTxt(f);
-      t.innerHTML = avp(f, 24) + ' <span class="hc-tt">' + E(f.display_name || f.username) + (sn ? '<small class="hc-sub' + (f.online ? ' hc-on' : '') + '">' + sn + '</small>' : '') + '</span>'; }
+      t.setAttribute('data-who', f.username); t.innerHTML = avp(f, 24) + ' <span class="hc-tt">' + E(f.display_name || f.username) + (sn ? '<small class="hc-sub' + (f.online ? ' hc-on' : '') + '">' + sn + '</small>' : '') + '</span>'; }
   }
   function renderAll() {
     var cur = st.cur, body = $('.hc-body'), form = $('.hc-form');
@@ -166,7 +171,7 @@
       if (m.body) h += '<div class="hc-md">' + md(m.body) + '</div>';
     }
     var rx = (m.reactions || []).map(function (r) { return '<button type="button" class="hc-rxp' + (r.mine ? ' me' : '') + '" data-e="' + E(r.e) + '" title="' + (r.mine ? 'Remove your reaction' : 'React with ' + E(r.e)) + '">' + E(r.e) + (r.n > 1 ? '<small>' + r.n + '</small>' : '') + '</button>'; }).join('');
-    return '<div class="hc-r ' + (m.mine ? 'mine' : 'theirs') + (st.shown === m.id ? ' show' : '') + '" data-id="' + m.id + '">' + (m.from && !m.mine ? '<div class="hc-from">' + E(m.from.display_name || m.from.username) + '</div>' : '') + '<div class="hc-m ' + (m.mine ? 'mine' : 'theirs') + '"' + theirAttr(m) + '>' + h + '</div>' + (rx ? '<div class="hc-rx">' + rx + '</div>' : '') +
+    return '<div class="hc-r ' + (m.mine ? 'mine' : 'theirs') + (st.shown === m.id ? ' show' : '') + '" data-id="' + m.id + '">' + (m.from && !m.mine ? '<div class="hc-from" data-who="' + E(m.from.username) + '">' + E(m.from.display_name || m.from.username) + '</div>' : '') + '<div class="hc-m ' + (m.mine ? 'mine' : 'theirs') + '"' + theirAttr(m) + '>' + h + '</div>' + (rx ? '<div class="hc-rx">' + rx + '</div>' : '') +
       '<div class="hc-t">' + (m.deleted ? '' : '') + when(m.at) + (m.edited && !m.deleted ? ' · edited' : '') + (m.mine && !m.deleted && m.read && !gid() ? ' · seen' : '') + '</div></div>';
   }
 

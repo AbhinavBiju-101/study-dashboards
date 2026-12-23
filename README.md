@@ -359,3 +359,11 @@ Re-run `supabase/social.sql`.
 - Friend code rotates every Monday (`friend_code_wk`, `code_week()`); old codes stop working, existing links stay.
 - Mythic chat colour/background equip: removed the chest-pool check in `social_set_chat` (ownership is the gate); label reads "Earn the Mythic title".
 - League badge CSS (`lg-*`) was wiped when `gen_anim.py` regenerated `hub-anim.css`; restored and moved into the generator.
+
+## Polish wave 20
+- Read-check is per section: each notes heading (`#sN`) is tracked (20 s active time + scrolled past its end); one prompt per section per day; questions come from that section, topped up from neighbours. `read_weak` quest counts a read-check with 3+ answers touching a weak topic.
+- Quest "Go" button (`HubSocial.questGo`): opens a random friend/group chat, random weak/unread notes section (with `#anchor`), a quiz of 3 never-quizzed topics, due questions, a subject quiz, duel page, etc. Mixed quiz accepts `?count=`, `?start=1`, `?qf=`.
+- Mixed-quiz question filters (`#qfs`): never answered, due, missed, weak, fading, marked for review, unsure, sure-but-wrong.
+- Reward streak v2: "+N XP", per-cycle shuffled item rewards on days 1/2/4/5/6 (2 streak freezes, 2 league freezes, 45 min x2), silver day 3, gold day 7; home page shows the gold chest (opens only on day 7, with "i" pool) and a free silver chest on day 3 (outside the 3/day limit).
+- Friend-code queue holds up to 5 waiting friends (`code_full`).
+- Right-click / long-press a friend's name in chat shows their card.

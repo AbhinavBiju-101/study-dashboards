@@ -532,7 +532,7 @@
 
   /* ---------- friends ---------- */
   function loadFriends() { return S.friends().then(function (f) { state.friends = f; }).catch(function () { state.friends = []; }); }
-  /* friend codes: give yours out, earn 10% of a friend's XP for a week (3 live links, the rest wait in a queue) */
+  /* friend codes: give yours out, earn 10% of a friend's XP for a week (3 live links, up to 5 more wait in a queue) */
   function fcode() {
     var box = $('fcode'); if (!box) return;
     S.friendCodes().then(function (d) {

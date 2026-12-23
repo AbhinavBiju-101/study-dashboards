@@ -2127,7 +2127,7 @@ begin
       when 'due15'    then (select coalesce(sum((meta ->> 'due')::int), 0) from xp_events where user_id = p_user and day = d)
       when 'due30'    then (select coalesce(sum((meta ->> 'due')::int), 0) from xp_events where user_id = p_user and day = d)
       when 'lecturecheck' then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and data ->> 'mode' = 'lecture' and coalesce((data ->> 'answered')::int, 0) >= 5 and (data ->> 'correct')::int >= 4)
-      when 'read_weak' then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and data ->> 'mode' = 'readcheck' and coalesce((data ->> 'answered')::int, 0) >= 4 and exists (select 1 from jsonb_array_elements(data -> 'rows') rr where (rr ->> 0) || '|' || (rr ->> 1) = any (weak_keys)))
+      when 'read_weak' then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and data ->> 'mode' = 'readcheck' and coalesce((data ->> 'answered')::int, 0) >= 3 and exists (select 1 from jsonb_array_elements(data -> 'rows') rr where (rr ->> 0) || '|' || (rr ->> 1) = any (weak_keys)))
       when 'subjects2' then (select count(distinct subject) from attempts where user_id = p_user and ts >= ms and ts < e and subject <> 'mixed' and coalesce((data ->> 'answered')::int, 0) > 0)
       when 'weak'     then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and data ->> 'preset' = 'weak' and coalesce((data ->> 'answered')::int, 0) >= 10)
       when 'acc80'    then (select count(*) from attempts where user_id = p_user and ts >= ms and ts < e and coalesce((data ->> 'answered')::int, 0) >= 20 and (data ->> 'correct')::int * 100 >= (data ->> 'answered')::int * 85)
@@ -3102,6 +3102,8 @@ begin
   if exists (select 1 from friend_links where taker = me) then raise exception 'code_used'; end if;
   select user_id into g from profiles where friend_code = c and coalesce(friend_code_wk, code_week(tz_min)) >= code_week(tz_min); if g is null then raise exception 'bad_code'; end if;
   if g = me then raise exception 'own_code'; end if;
+  perform link_refresh(g);
+  if (select count(*) from friend_links where giver = g and status = 'queued') >= 5 then raise exception 'code_full'; end if;      -- 3 live links + up to 5 waiting
   insert into friend_links (giver, taker) values (g, me) returning * into l;
   -- they become friends too
   insert into friendships (requester, addressee, status) values (g, me, 'accepted') on conflict do nothing;
@@ -3196,14 +3198,23 @@ create table if not exists public.reward_streak (
 alter table public.reward_streak enable row level security;
 revoke all on public.reward_streak from anon, authenticated;
 
+alter table public.reward_streak add column if not exists cycle_start date;
+
 create or replace function public.reward_streak_xp(p_n int) returns int language sql immutable as $$
   select (array[40, 60, 80, 100, 120, 150, 250])[greatest(1, least(7, p_n))] $$;
 
 create or replace function public.reward_streak_need() returns int language sql immutable as $$ select 25 $$;   -- XP to earn today before claiming
 
+-- each cycle shuffles five rewards over days 1, 2, 4, 5, 6 (2 streak freezes, 2 league freezes, one 45-minute x2 booster); day 3 = silver chest, day 7 = gold chest
+create or replace function public.reward_streak_plan(p_user uuid, p_cstart date) returns text[]
+language sql immutable as $$
+  with items(k, o) as (values ('freeze', 1), ('freeze', 2), ('lfreeze', 3), ('lfreeze', 4), ('xp2_90', 5)),
+  ranked as (select k, row_number() over (order by md5(p_user::text || p_cstart::text || o::text)) r from items)
+  select array[(select k from ranked where r = 1), (select k from ranked where r = 2), 'silver', (select k from ranked where r = 3), (select k from ranked where r = 4), (select k from ranked where r = 5), 'gold'] $$;
+
 create or replace function public.social_reward_state() returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare me uuid := auth.uid(); pr profiles%rowtype; rs reward_streak%rowtype; today date; nxt int; xpd int; live boolean; claimed boolean;
+declare me uuid := auth.uid(); pr profiles%rowtype; rs reward_streak%rowtype; today date; nxt int; xpd int; live boolean; claimed boolean; cs date; plan text[];
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into pr from profiles where user_id = me; if not found then return null; end if;
@@ -3212,17 +3223,19 @@ begin
   claimed := found and rs.last_day = today;
   live := found and rs.last_day >= today - 1;
   nxt := case when claimed then rs.day_n when live then (rs.day_n % 7) + 1 else 1 end;
+  cs := case when found and live and rs.cycle_start is not null and not (not claimed and rs.day_n = 7) then rs.cycle_start else today end;
+  plan := reward_streak_plan(me, cs);
   select coalesce(sum(xp), 0) into xpd from xp_events where user_id = me and day = today and kind <> 'chest';
   return jsonb_build_object('next', nxt, 'claimed', claimed, 'streak', case when live then coalesce(rs.day_n, 0) else 0 end,
     'xp_today', xpd, 'need', reward_streak_need(), 'can', (not claimed and xpd >= reward_streak_need()),
     'best', coalesce(rs.best, 0), 'total', coalesce(rs.total, 0),
-    'days', (select jsonb_agg(jsonb_build_object('n', g, 'xp', reward_streak_xp(g), 'chest', case g when 3 then 'silver' when 7 then 'gold' end) order by g) from generate_series(1, 7) g));
+    'days', (select jsonb_agg(jsonb_build_object('n', g, 'xp', reward_streak_xp(g), 'chest', case when plan[g] in ('silver', 'gold') then plan[g] end, 'item', case when plan[g] not in ('silver', 'gold') then plan[g] end) order by g) from generate_series(1, 7) g));
 end $$;
 
 create or replace function public.social_reward_claim() returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare me uuid := auth.uid(); pr profiles%rowtype; rs reward_streak%rowtype; today date; nxt int; xpd int; gain int; have boolean; b double precision; r double precision; rar text; want int;
-        pick text; prk text; chest text; res jsonb; ctier text; ik text; amt int;
+        pick text; prk text; chest text; cs date; plan text[]; itm text; res jsonb; ctier text; ik text; amt int;
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into pr from profiles where user_id = me for update; if not found then raise exception 'no_profile'; end if;
@@ -3232,13 +3245,20 @@ begin
   select coalesce(sum(xp), 0) into xpd from xp_events where user_id = me and day = today and kind <> 'chest';
   if xpd < reward_streak_need() then raise exception 'reward_not_ready'; end if;
   nxt := case when have and rs.last_day = today - 1 then (rs.day_n % 7) + 1 else 1 end;
+  cs := case when nxt = 1 or not have or rs.cycle_start is null then today else rs.cycle_start end;
+  plan := reward_streak_plan(me, cs);
   gain := reward_streak_xp(nxt);
   insert into xp_events (user_id, attempt_id, ts, day, kind, xp) values (me, 'rstreak:' || today, now(), today, 'chest', gain);
   update profiles set xp = xp + gain where user_id = me;
-  insert into reward_streak (user_id, day_n, last_day, best, total) values (me, nxt, today, nxt, 1)
-    on conflict (user_id) do update set day_n = nxt, last_day = today, best = greatest(reward_streak.best, nxt), total = reward_streak.total + 1;
+  insert into reward_streak (user_id, day_n, last_day, best, total, cycle_start) values (me, nxt, today, nxt, 1, cs)
+    on conflict (user_id) do update set day_n = nxt, last_day = today, cycle_start = cs, best = greatest(reward_streak.best, nxt), total = reward_streak.total + 1;
   res := jsonb_build_object('day', nxt, 'xp', gain, 'chest', null);
-  chest := case nxt when 3 then 'silver' when 7 then 'gold' end;
+  chest := case when plan[nxt] in ('silver', 'gold') then plan[nxt] end;
+  if chest is null then      -- an item day: streak freeze, league freeze or the 45-minute x2 booster
+    itm := plan[nxt];
+    update profiles set inv = jsonb_set(inv, array[itm], to_jsonb(least(coalesce((inv ->> itm)::int, 0) + 1, 99)), true) where user_id = me;
+    res := res || jsonb_build_object('item', itm);
+  end if;
   if chest is not null then
     b := least(pr.streak, 14) * 0.005; r := random();
     if chest = 'silver' then rar := case when r < 0.12 + b / 3 then 'legendary' when r < 0.42 + b / 2 then 'epic' else 'rare' end;

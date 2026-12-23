@@ -33,7 +33,7 @@
    ['duel_phoenix', 'Phoenix', 'Win a duel after dropping to 20% HP or less', '🐦‍🔥'], ['duel_crit_10', 'Critical Mind', 'Land 10 critical hits or heals', '💥'], ['duel_medic', 'Field Medic', 'Win 25 heal rounds', '💚']].forEach(function (a) { ACH[a[0]] = [a[1], a[2], a[3]]; });
   [['rare_gauntlet', 'Iron Gauntlet', '🧤'], ['rare_ghost', 'Arena Ghost', '👻'], ['rare_warbanner', 'War Banner', '🚩']].forEach(function (a) { ACH[a[0]] = [a[1], 'Found in the daily chest', a[2], 0, 1]; });
   var ACH_ORDER = Object.keys(ACH);
-  var MSG2 = { reward_claimed: 'You already claimed today.', reward_not_ready: 'Earn a little more XP today first.', not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', chest_not_ready: 'Earn 150 XP today to unlock the chest.', chest_opened: 'You already opened today\'s chest. A new one arrives tomorrow.', item_locked: 'You have not found that yet.', bad_item: 'Unknown item.', already_sent: 'You already sent that.', bad_kind: 'Unknown reaction.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.', duel_not_found: 'That duel does not exist any more, or you are not in it.', duel_full: 'This duel already has two players.', duel_started: 'The duel has already started.', duel_not_ready: 'Wait for your opponent to join first.', bad_settings: 'Those duel settings are not allowed.', bad_cosmetics: 'That combination does not work. You can wear one cosmetic per slot (5 max) from your class.', bad_questions: 'The question set was not accepted. Pick between 3 and 60 questions.' };
+  var MSG2 = { code_full: 'That code has a full waiting list (5). Ask your friend to share it again later.', reward_claimed: 'You already claimed today.', reward_not_ready: 'Earn a little more XP today first.', not_friends: 'You can only message accepted friends.', empty: 'Write something or attach a file.', too_long: 'Messages are limited to 2,000 characters.', rate_limited: 'Slow down a little. You can send 30 messages a minute.', bad_attachment: 'That attachment could not be sent.', class_locked: 'Classes unlock at level 2.', bad_class: 'Unknown class.', title_locked: 'You have not earned that title yet.', class_secret: 'That class is hidden. Find it first.', chest_not_ready: 'Earn 150 XP today to unlock the chest.', chest_opened: 'You already opened today\'s chest. A new one arrives tomorrow.', item_locked: 'You have not found that yet.', bad_item: 'Unknown item.', already_sent: 'You already sent that.', bad_kind: 'Unknown reaction.', bad_emoji: 'That emoji cannot be used.', too_many_reactions: 'You can add up to 8 reactions to a message.', pattern_locked: 'That pattern unlocks at a higher tier.', bad_pattern: 'Unknown pattern.', bad_showcase: 'Pick up to 5 different titles.', duel_not_found: 'That duel does not exist any more, or you are not in it.', duel_full: 'This duel already has two players.', duel_started: 'The duel has already started.', duel_not_ready: 'Wait for your opponent to join first.', bad_settings: 'Those duel settings are not allowed.', bad_cosmetics: 'That combination does not work. You can wear one cosmetic per slot (5 max) from your class.', bad_questions: 'The question set was not accepted. Pick between 3 and 60 questions.' };
   MSG2.arena_locked = 'You have not unlocked that arena yet.'; MSG2.code_used = 'You have already used a friend code.'; MSG2.bad_code = 'That friend code does not exist.'; MSG2.own_code = 'That is your own code.'; MSG2.bad_avatar = 'That picture is not allowed.'; MSG2.no_item = 'You do not have that item.'; MSG2.weekend_boost = 'Weekends already pay double XP, so boosters can only be used on weekdays.'; MSG2.boost_active = 'A different booster is already running. Let it finish first.'; MSG2.bad_item = 'Unknown item.'; MSG2.bonus_not_ready = 'The check-in bonus is not ready yet.'; MSG2.quest_not_done = 'That quest is not finished yet.'; MSG2.quest_claimed = 'You already claimed that reward.'; MSG2.bad_quest = 'Unknown quest.'; MSG2.breakthrough_not_ready = 'You need twice the promotion XP for a breakthrough.'; MSG2.league_top = 'You are already in the top league.'; MSG2.bad_league = 'Unknown league.';
   for (var mk in MSG2) MSG[mk] = MSG2[mk];
   /* consumables: only the daily chest drops them */
@@ -213,7 +213,17 @@
     if (hcCache[u]) go(hcCache[u]); else { hcEl.innerHTML = '<div class="hc-note">Loading…</div>'; hcEl.hidden = false; hcEl.style.cssText = 'left:' + Math.max(8, el.getBoundingClientRect().left) + 'px;top:' + (el.getBoundingClientRect().bottom + 8) + 'px;width:200px';
       rpc('social_card', { p_username: u }).then(function (d) { hcCache[u] = d || null; go(d); }, function () { go(null); }); }
   }
-  function hcHide() { clearTimeout(hcT); hcT = setTimeout(function () { if (hcEl) hcEl.hidden = true; hcFor = null; }, 160); }
+  var hcPin = false;
+  function hcHide() { if (hcPin) return; clearTimeout(hcT); hcT = setTimeout(function () { if (hcEl) hcEl.hidden = true; hcFor = null; }, 160); }
+  /* right-click (or long-press) a name in the chat: that player's card opens and stays until you click elsewhere */
+  function showCardFor(el, u) {
+    if (!u) return; el.setAttribute('data-user', u); hcPin = true; hcShow(el);
+    if (hcEl) hcEl.style.zIndex = 2147483000;
+    setTimeout(function () {
+      var off = function (e) { if (e.type === 'keydown' && e.key !== 'Escape') return; if (e.type !== 'keydown' && hcEl && hcEl.contains(e.target)) return; hcPin = false; if (hcEl) hcEl.hidden = true; hcFor = null; ['mousedown', 'keydown', 'touchstart'].forEach(function (t) { document.removeEventListener(t, off, true); }); };
+      ['mousedown', 'keydown', 'touchstart'].forEach(function (t) { document.addEventListener(t, off, true); });
+    }, 0);
+  }
   function state_signed() { var m = cached(); return !!(m && m.username) || memoSet && !!memo; }
   function hcInit() {
     var near = function (t) { return t && t.closest ? t.closest('[data-user]') : null; };
@@ -364,11 +374,11 @@
   }
   /* what a chest can hold: rarity odds, plus (daily only) a grid of the consumables */
   function poolInfo(tier) {
-    var silver = tier === 'silver', odds = silver ? [['legendary', '12%'], ['epic', '30%'], ['rare', '58%'], ['common', '—']] : [['legendary', '2%'], ['epic', '8%'], ['rare', '28%'], ['common', '62%']];
+    var gold = tier === 'gold', silver = tier === 'silver' || gold, odds = gold ? [['legendary', '30%'], ['epic', '70%'], ['rare', '—'], ['common', '—']] : silver ? [['legendary', '12%'], ['epic', '30%'], ['rare', '58%'], ['common', '—']] : [['legendary', '2%'], ['epic', '8%'], ['rare', '28%'], ['common', '62%']];
     var ov = document.createElement('div'); ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Chest contents');
     var rows = odds.map(function (o) { var r = RARITY[o[0]]; return '<div class="pool-r"><span class="rar-tag" style="background:' + r[1] + '">' + r[0] + '</span><i style="--w:' + (parseFloat(o[1]) || 0) + '%;--c:' + r[1] + '"></i><b>' + o[1] + '</b></div>'; }).join('');
     var grid = silver ? '' : '<h4 style="margin:12px 0 6px">Consumables <span class="muted small">(about 1 chest in 3 holds one)</span></h4><div class="pool-grid">' + ITEM_ORDER.filter(function (k) { return k !== 'freeze2'; }).concat(['freeze2']).map(function (k) { var it = ITEMS[k], r = RARITY[it[2]]; return '<div class="pool-c" style="border-color:' + r[1] + '" title="' + esc(it[3]) + '"><span style="font-size:26px">' + it[1] + '</span><b>' + esc(it[0]) + '</b><span class="rar-tag" style="background:' + r[1] + '">' + r[0] + '</span></div>'; }).join('') + '</div>';
-    ov.innerHTML = '<div class="chest-box pool-box"><h3 style="margin:0 0 4px">' + (silver ? 'Silver chest' : 'Daily chest') + ' contents</h3><p class="muted small" style="margin:0 0 8px">' + (silver ? 'A better pool: never common. Cosmetics only (chat colours and backgrounds, card patterns, class outfits, titles).' : 'Cosmetics (chat colours and backgrounds, card patterns, class outfits, titles) or a consumable.') + ' Chance of each rarity' + (silver ? '' : ' (a streak and a Lucky Charm improve it)') + ':</p>' + rows + grid + '<button type="button" class="btn" id="pool-x" style="margin-top:12px">Close</button></div>';
+    ov.innerHTML = '<div class="chest-box pool-box"><h3 style="margin:0 0 4px">' + (gold ? 'Gold chest' : silver ? 'Silver chest' : 'Daily chest') + ' contents</h3><p class="muted small" style="margin:0 0 8px">' + (gold ? 'The best pool: epic or legendary only, from the same cosmetics as the silver chest. Opens on day 7 of your reward streak. ' : '') + (silver ? 'A better pool: never common. Cosmetics only (chat colours and backgrounds, card patterns, class outfits, titles).' : 'Cosmetics (chat colours and backgrounds, card patterns, class outfits, titles) or a consumable.') + ' Chance of each rarity' + (silver ? '' : ' (a streak and a Lucky Charm improve it)') + ':</p>' + rows + grid + '<button type="button" class="btn" id="pool-x" style="margin-top:12px">Close</button></div>';
     document.body.appendChild(ov);
     function close() { ov.remove(); document.removeEventListener('keydown', esck); }
     function esck(e) { if (e.key === 'Escape') close(); }
@@ -403,7 +413,7 @@
     [].forEach.call(scope.querySelectorAll('.hub-chest[data-chest=ready]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); chestModal(memoSet ? memo : cached(), done, b.dataset.tier); }; });
   }
   var PATRAR = { blades: 'rare', shields: 'rare', arenaring: 'epic', flames: 'epic', crowns: 'legendary', topo: 'rare', bubbles: 'rare', pixels: 'epic', lightning: 'epic', galaxy: 'legendary', rain: 'rare', snowfall: 'rare', twinkle: 'rare', pulsegrid: 'rare', embers: 'epic', ripples: 'epic', drift: 'epic', sweep: 'epic', scanner: 'epic', matrix: 'epic', confetti: 'legendary', orbits: 'legendary', aurorafl: 'legendary' };
-  api.PATRAR = PATRAR; api.THEMES = THEMES; api.BGS = BGS; api.RARITY = RARITY; api.chestSVG = chestSVG; api.chestCard = chestCard; api.bindChest = bindChest; api.rewardInfo = rewardInfo; api.mountQuests = mountQuests; api.mountRewardStreak = mountRewardStreak; api.QT = QT; api.rpc = rpc; api.ITEMS = ITEMS; api.ITEM_ORDER = ITEM_ORDER;
+  api.PATRAR = PATRAR; api.THEMES = THEMES; api.BGS = BGS; api.RARITY = RARITY; api.chestSVG = chestSVG; api.chestCard = chestCard; api.bindChest = bindChest; api.rewardInfo = rewardInfo; api.mountQuests = mountQuests; api.mountRewardStreak = mountRewardStreak; api.mountGoldChest = mountGoldChest; api.showCardFor = showCardFor; api.QT = QT; api.rpc = rpc; api.ITEMS = ITEMS; api.ITEM_ORDER = ITEM_ORDER;
   w.HubSocial = api;
 
 
@@ -417,43 +427,137 @@
 
   /* ---------- 7-day reward streak ---------- */
   var RS_CSS = '.rs-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}.rs-d{border:1.5px solid #d8e0db;border-radius:12px;padding:8px 2px;text-align:center;background:#fff;font-size:.78rem;position:relative}' +
-    '.rs-d b{display:block;font-size:.95rem}.rs-d.done{background:#e3f4e8;border-color:#16a34a}.rs-d.now{border-color:#14532d;box-shadow:0 0 0 2px rgba(20,83,45,.25)}.rs-d svg{display:block;margin:2px auto}.rs-d .rs-n{color:#6a7a71}' +
-    '@media(max-width:520px){.rs-d{font-size:.68rem;padding:6px 0}.rs-d svg{width:30px;height:auto}}';
+    '.rs-d b{display:block;font-size:.85rem}.rs-d.done{background:#e3f4e8;border-color:#16a34a}.rs-d.now{border-color:#14532d;box-shadow:0 0 0 2px rgba(20,83,45,.25)}.rs-d svg{display:block;margin:2px auto}.rs-d .rs-n{color:#6a7a71}.rs-d .rs-i{font-size:22px;display:block;line-height:1.3}.rs-d .rs-r{display:block;font-size:.68rem;color:#4b5b52;line-height:1.15;min-height:2.3em}' +
+    '@media(max-width:520px){.rs-d{font-size:.66rem;padding:6px 0}.rs-d svg{width:28px;height:auto}.rs-d b{font-size:.72rem}}';
+  function rsCss() { if (!document.getElementById('rs-css')) { var st = document.createElement('style'); st.id = 'rs-css'; st.textContent = RS_CSS; document.head.appendChild(st); } }
+  function itemName(k) { return (ITEMS[k] || [k])[0]; }
+  /* claim today's streak reward and show what came out */
+  function rewardClaimFlow(onDone, fail) {
+    return api.rewardClaim().then(function (res) {
+      var ov = document.createElement('div'); ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+      var close = function () { ov.remove(); onDone && onDone(); };
+      if (res.chest && res.reward) {
+        ov.innerHTML = '<div class="chest-box"><div class="chest-stage">' + chestSVG(150, 'ready', res.chest).replace('chest-svg', 'chest-svg shake') + '</div><div class="chest-say">Day ' + res.day + ': +' + res.xp + ' XP and a ' + res.chest + ' chest…</div></div>';
+        document.body.appendChild(ov);
+        setTimeout(function () {
+          var info = rewardInfo(res.reward), bx = ov.querySelector('.chest-box'); bx.style.setProperty('--rc', info.rar[1]);
+          bx.innerHTML = '<div class="chest-stage">' + chestSVG(110, 'open', res.chest) + '</div><div class="rw ' + res.reward.rarity + '"><div class="rw-prev">' + info.prev + '</div><div class="rw-rar" style="background:' + info.rar[1] + '">' + info.rar[0] + '</div><div class="rw-name">' + esc(info.name) + '</div><div class="muted small">' + esc(info.kind) + ' · +' + res.xp + ' XP</div></div><div style="margin-top:12px"><button type="button" class="btn primary" id="rw-x">Nice</button></div>';
+          bx.querySelector('#rw-x').onclick = close;
+        }, 1300);
+      } else {
+        var it = ITEMS[res.item] || ['Reward', '🎁', 'common', ''];
+        ov.innerHTML = '<div class="chest-box"><div class="chest-stage" style="font-size:64px">' + it[1] + '</div><div class="rw"><div class="rw-name">Day ' + res.day + ': +' + res.xp + ' XP</div><div class="rw-name">+1 ' + esc(it[0]) + '</div><div class="muted small">' + esc(it[3] || '') + '</div></div><div style="margin-top:12px"><button type="button" class="btn primary" id="rw-x">Nice</button></div></div>';
+        document.body.appendChild(ov); ov.querySelector('#rw-x').onclick = close;
+      }
+    }).catch(function (e) { fail && fail(e); });
+  }
   function mountRewardStreak(box, onChange) {
     if (!box) return Promise.resolve();
-    if (!document.getElementById('rs-css')) { var st = document.createElement('style'); st.id = 'rs-css'; st.textContent = RS_CSS; document.head.appendChild(st); }
+    rsCss();
     function draw() {
       return api.rewardState().then(function (r) {
         if (!r) { box.hidden = true; return; }
         box.hidden = false;
         var days = r.days.map(function (d) {
           var done = r.claimed ? d.n <= r.next : d.n < r.next, now = !r.claimed && d.n === r.next;
-          return '<div class="rs-d' + (done ? ' done' : '') + (now ? ' now' : '') + '"><span class="rs-n">Day ' + d.n + '</span>' + (d.chest ? chestSVG(34, done ? 'open' : 'idle', d.chest) : '<span style="font-size:22px;display:block">' + (done ? '✅' : '⭐') + '</span>') + '<b>+' + d.xp + '</b>' + (d.chest ? '<span class="muted">' + (d.chest === 'gold' ? 'Gold' : 'Silver') + '</span>' : '') + '</div>';
+          var ic = d.chest ? chestSVG(34, done ? 'open' : 'idle', d.chest) : '<span class="rs-i">' + (done ? '✅' : (ITEMS[d.item] || [0, '🎁'])[1]) + '</span>';
+          var rw = d.chest ? (d.chest === 'gold' ? 'Gold chest' : 'Silver chest') : itemName(d.item);
+          return '<div class="rs-d' + (done ? ' done' : '') + (now ? ' now' : '') + '"><span class="rs-n">Day ' + d.n + '</span>' + ic + '<b>+' + d.xp + ' XP</b><span class="rs-r">' + esc(rw) + '</span></div>';
         }).join('');
-        var nd = r.days[r.next - 1], need = Math.max(0, r.need - r.xp_today);
-        var act = r.claimed ? '<span class="muted small">Claimed today. Come back tomorrow for day ' + (r.next % 7 + 1) + (r.next === 7 ? ' (the cycle restarts)' : '') + '.</span>'
-          : r.can ? '<button type="button" class="btn primary" id="rs-go">Claim day ' + r.next + ': +' + nd.xp + ' XP' + (nd.chest ? ' + ' + nd.chest + ' chest' : '') + '</button>'
+        var nd = r.days[r.next - 1], need = Math.max(0, r.need - r.xp_today), nm = nd.chest ? nd.chest + ' chest' : itemName(nd.item);
+        var act = r.claimed ? '<span class="muted small">Claimed today. Come back tomorrow for day ' + (r.next % 7 + 1) + (r.next === 7 ? ' (a new set of rewards starts)' : '') + '.</span>'
+          : r.can ? '<button type="button" class="btn primary" id="rs-go">Claim day ' + r.next + ': +' + nd.xp + ' XP + ' + esc(nm) + '</button>'
           : '<span class="muted small">Earn ' + need + ' more XP today (a short quiz or some reading) to claim day ' + r.next + '.</span>';
-        box.innerHTML = '<div class="qhead"><h2>7-day reward streak</h2><span class="muted small">' + (r.streak ? r.streak + ' day' + (r.streak === 1 ? '' : 's') + ' in a row' : 'Start today') + ' · miss a day and it restarts</span></div><div class="rs-row">' + days + '</div><div>' + act + '</div>';
+        box.innerHTML = '<div class="qhead"><h2>7-day reward streak</h2><span class="muted small">' + (r.streak ? r.streak + ' day' + (r.streak === 1 ? '' : 's') + ' in a row' : 'Start today') + ' · miss a day and it restarts · rewards are reshuffled every cycle</span></div><div class="rs-row">' + days + '</div><div>' + act + '</div>';
         var b = box.querySelector('#rs-go'); if (b) b.onclick = function () {
           b.disabled = true;
-          api.rewardClaim().then(function (res) {
-            if (res.chest && res.reward) {
-              var ov = document.createElement('div'); ov.className = 'chest-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-              ov.innerHTML = '<div class="chest-box"><div class="chest-stage">' + chestSVG(150, 'ready', res.chest).replace('chest-svg', 'chest-svg shake') + '</div><div class="chest-say">Day ' + res.day + ': +' + res.xp + ' XP and a ' + res.chest + ' chest…</div></div>';
-              document.body.appendChild(ov);
-              setTimeout(function () {
-                var info = rewardInfo(res.reward), bx = ov.querySelector('.chest-box'); bx.style.setProperty('--rc', info.rar[1]);
-                bx.innerHTML = '<div class="chest-stage">' + chestSVG(110, 'open', res.chest) + '</div><div class="rw ' + res.reward.rarity + '"><div class="rw-prev">' + info.prev + '</div><div class="rw-rar" style="background:' + info.rar[1] + '">' + info.rar[0] + '</div><div class="rw-name">' + esc(info.name) + '</div><div class="muted small">' + esc(info.kind) + '</div></div><div style="margin-top:12px"><button type="button" class="btn primary" id="rw-x">Nice</button></div>';
-                bx.querySelector('#rw-x').onclick = function () { ov.remove(); draw(); onChange && onChange(); };
-              }, 1300);
-            } else { draw(); onChange && onChange(); }
-          }).catch(function (e) { b.disabled = false; b.textContent = friendly(e); });
+          rewardClaimFlow(function () { draw(); onChange && onChange(); }, function (e) { b.disabled = false; b.textContent = friendly(e); });
         };
       }).catch(function () { box.hidden = true; });
     }
     return draw();
   }
+  /* home page: the gold chest (opens only on day 7 of the streak) and the free silver chest on day 3 */
+  function mountGoldChest(box, onChange) {
+    if (!box) return Promise.resolve();
+    rsCss();
+    return api.rewardState().then(function (r) {
+      if (!r) { box.innerHTML = ''; return; }
+      var day = r.claimed ? r.next : r.next - 1, ready = !r.claimed && r.next === 7 && r.can;
+      var pct = Math.round(100 * Math.min(7, day) / 7), st = ready ? 'ready' : (r.claimed && r.next === 7 ? 'open' : 'idle');
+      var msg = ready ? 'Day 7: tap to open' : r.claimed && r.next === 7 ? 'Opened today' : r.next === 7 && !r.can ? 'Earn ' + Math.max(0, r.need - r.xp_today) + ' more XP today to open it' : 'Opens on day 7 · ' + day + ' / 7';
+      var free = !r.claimed && r.next === 3 && r.can;
+      box.innerHTML = '<div class="chest-card compact gold"><button type="button" class="hub-chest" data-gold="' + st + '" aria-label="Gold chest"' + (ready ? '' : ' tabindex="-1"') + '>' + chestSVG(52, st, 'gold') + '</button>' +
+        '<div class="chest-main"><div class="chest-top"><b>Gold chest</b><span class="muted small">' + esc(msg) + '</span></div><div class="xp-bar chest-bar"><i style="width:' + pct + '%;background:linear-gradient(90deg,#c88a10,#ffe066)"></i></div></div>' +
+        '<button type="button" class="chest-i" data-pool="gold" aria-label="What can the gold chest contain?" title="What can it contain?">i</button></div>' +
+        (free ? '<div class="chest-card compact silver" style="margin-top:8px"><button type="button" class="hub-chest" data-free="1" aria-label="Open free silver chest">' + chestSVG(52, 'ready', 'silver') + '</button><div class="chest-main"><div class="chest-top"><b>Free silver chest</b><span class="muted small">Streak day 3 · tap to open</span></div><span class="muted small">Does not count towards your 3 silver chests today.</span></div></div>' : '');
+      var done = function () { mountGoldChest(box, onChange); onChange && onChange(); };
+      box.querySelector('.chest-i').onclick = function (e) { e.preventDefault(); poolInfo('gold'); };
+      var g = box.querySelector('[data-gold=ready]'); if (g) g.onclick = function () { rewardClaimFlow(done); };
+      var f = box.querySelector('[data-free]'); if (f) f.onclick = function () { rewardClaimFlow(done); };
+    }).catch(function () { box.innerHTML = ''; });
+  }
+
+  /* ---------- quest "Go": do the quest's next step for you (picks a random item when there is a list) ---------- */
+  function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function goBank() { return fetch('/api/bank').then(function (r) { return r.json(); }); }
+  function secQuiz(secs, count) { return '/quiz?' + secs.map(function (x) { return 'sec=' + encodeURIComponent(x.slug + '::' + x.label); }).join('&') + '&count=' + count + '&start=1'; }
+  function sectionUrl(bank, x) {
+    var s = bank.subjects.filter(function (y) { return y.slug === x.slug; })[0], n = x.page && x.page.split(':')[1];
+    return s && n ? '/' + s.slug + '/' + (s.unit || 'module') + '/' + n + '#' + x.id.split(':').pop() : null;
+  }
+  function questGo(id) {
+    var H = w.HubStore, here = function (u) { location.href = u; return true; };
+    var fixed = { answer20: '/quiz?preset=quick&count=40', answer50: '/quiz?preset=quick&count=50', mixed: '/quiz?preset=quick&count=20', quizzes3: '/quiz?preset=quick&count=10', acc80: '/quiz?preset=quick&count=25', perfect: '/quiz?preset=quick&count=12',
+      weak: '/quiz?preset=weak', weakfix: '/quiz?preset=weak', weak3: '/quiz?preset=weak', lecturecheck: '/lectures', share: '/social#friends',
+      duel: '/duel', duel3: '/duel', duelwin: '/duel', duelwin2: '/duel', duelcrit: '/duel' };
+    if (fixed[id]) return Promise.resolve(here(fixed[id]));
+    if (id === 'chat' || id === 'cheer') return api.friends().then(function (f) {
+      var list = (f && (f.friends || f)) || []; list = list.filter ? list.filter(function (x) { return x.username && (!x.status || x.status === 'accepted'); }) : [];
+      if (!list.length) return here('/social#friends');
+      if (w.HubChat && w.HubChat.open) { w.HubChat.open(rnd(list).username); return true; } return here('/social#friends');
+    });
+    if (id === 'gchat') return api.rpc('group_inbox').then(function (g) {
+      g = g || []; if (!g.length) return here('/social#friends');
+      if (w.HubChat && w.HubChat.open) { w.HubChat.open('g:' + rnd(g).id); return true; } return here('/social#friends');
+    });
+    return goBank().then(function (bank) {
+      var S = H ? H.summarize() : { perSection: {} }, secs = [], byKey = {};
+      bank.subjects.forEach(function (s) { s.sections.forEach(function (x) { var o = { id: x.id, slug: s.slug, label: x.label, page: x.page, n: x.n }; secs.push(o); byKey[s.slug + '::' + x.label] = o; }); });
+      var asked = function (x) { return (S.perSection[x.slug + '::' + x.label] || { answered: 0 }).answered; };
+      if (id === 'subject') return here('/' + rnd(bank.subjects).slug + '/quiz');
+      if (id === 'subjects2' || id === 'subjects3') {
+        var today = {}; try { H.read().attempts.forEach(function (a) { if (a.mode !== 'mixed' && H.dayKey(a.ts) === H.dayKey(Date.now())) today[a.subject] = 1; }); } catch (e) {}
+        var left = bank.subjects.filter(function (s) { return !today[s.slug]; }); return here('/' + rnd(left.length ? left : bank.subjects).slug + '/quiz');
+      }
+      if (id === 'newtopic' || id === 'uniq15') {
+        var fresh = secs.filter(function (x) { return asked(x) === 0 && x.n >= 3; });
+        var pick = shuf(fresh.length >= 3 ? fresh : secs.sort(function (a, b) { return asked(a) - asked(b); }).slice(0, 12)).slice(0, id === 'newtopic' ? 3 : 4);
+        return here(secQuiz(pick, id === 'newtopic' ? 15 : 30));
+      }
+      if (id === 'due15' || id === 'due30') {
+        var seenS = secs.filter(function (x) { return asked(x) > 0; });
+        return here(seenS.length ? '/quiz?qf=due&count=' + (id === 'due15' ? 20 : 35) + '&start=1' : '/quiz?preset=quick&count=20');
+      }
+      /* reading quests: a random weak topic's notes, otherwise an unread page */
+      var targets = [];
+      if (id === 'read_weak') {
+        var weak = H ? H.weakSections(S, 3, 0.7) : []; weak.forEach(function (x) { var o = byKey[x.subject + '::' + x.section]; if (o && o.page) targets.push(o); });
+        if (!targets.length) { return here('/quiz?preset=quick&count=15'); }
+      } else {
+        var rd = w.HubReadiness ? w.HubReadiness.compute(bank) : Promise.resolve(null);
+        return rd.then(function (R) {
+          var pool = secs.filter(function (x) { return x.page && (!R || !R.sec[x.id] || R.sec[x.id].st !== 'read'); });
+          if (!pool.length) pool = secs.filter(function (x) { return x.page; });
+          var o = rnd(pool); return here(sectionUrl(bank, o) || '/subjects');
+        });
+      }
+      return here(sectionUrl(bank, rnd(targets)) || '/subjects');
+    });
+  }
+  api.questGo = questGo;
+
   function mountQuests(box, onChange) {
     if (!box) return Promise.resolve();
     var timer = null;
@@ -469,13 +573,14 @@
           q.quests.map(function (x) {
             var pct = Math.round(100 * x.progress / x.target);
             return '<div class="qrow' + (x.claimed ? ' claimed' : '') + '"><span class="q-ic">' + (QIC[x.id] || '⭐') + '</span><div class="q-tx"><b>' + esc(x.title) + '</b><div class="xp-bar q-bar"><i style="width:' + pct + '%"></i></div><span class="muted small">' + x.progress + ' / ' + x.target + '</span></div>' +
-              (x.claimed ? '<span class="q-done">✓ +' + x.xp + ' XP</span>' : x.done ? '<button class="btn sm primary" data-claim="' + x.id + '">Claim +' + x.xp + ' XP</button>' : '<span class="q-xp">+' + x.xp + ' XP</span>') + '</div>';
+              (x.claimed ? '<span class="q-done">✓ +' + x.xp + ' XP</span>' : x.done ? '<button class="btn sm primary" data-claim="' + x.id + '">Claim +' + x.xp + ' XP</button>' : '<button class="btn sm" data-go="' + x.id + '" title="Take me there">Go</button><span class="q-xp">+' + x.xp + ' XP</span>') + '</div>';
           }).join('') +
           '<div class="qrow qall' + (q.all.claimed ? ' claimed' : '') + '"><span class="q-ic">🎁</span><div class="q-tx"><b>Clear the whole board</b><span class="muted small">Bonus for finishing every quest today</span></div>' +
             (q.all.claimed ? '<span class="q-done">✓ +' + q.all.xp + ' XP</span>' : q.all.done ? '<button class="btn sm primary" data-claim="all">Claim +' + q.all.xp + ' XP</button>' : '<span class="q-xp">+' + q.all.xp + ' XP</span>') + '</div><div class="so-msg" id="qm" role="status"></div>';
         function after() { return me(true).then(function (m) { if (onChange) onChange(m); return draw(); }); }
         function fail(btn, e) { btn.disabled = false; var el = box.querySelector('#qm'); if (el) { el.className = 'so-msg err'; el.textContent = api.friendly(e); } }
         [].forEach.call(box.querySelectorAll('[data-claim]'), function (btn) { btn.onclick = function () { btn.disabled = true; api.questClaim(btn.dataset.claim).then(after).catch(function (e) { fail(btn, e); }); }; });
+        [].forEach.call(box.querySelectorAll('[data-go]'), function (btn) { btn.onclick = function () { btn.disabled = true; btn.textContent = '…'; api.questGo(btn.dataset.go).catch(function () { btn.disabled = false; btn.textContent = 'Go'; }); }; });
         var bb = box.querySelector('[data-bonus]'); if (bb) bb.onclick = function () { bb.disabled = true; api.bonusClaim().then(after).catch(function (e) { fail(bb, e); }); };
         if (!b.ready && b.next_at) timer = setTimeout(draw, Math.min(60000, Math.max(1000, b.next_at - Date.now() + 500)));
       }).catch(function (e) { box.hidden = false; box.innerHTML = '<h2>Daily quests</h2><p class="so-msg err">' + esc(api.friendly(e)) + '</p>'; });
@@ -500,7 +605,7 @@
         '<div class="xp-main"><div class="xp-top"><b>Level ' + L.level + '</b> <span class="muted">' + esc(L.title) + '</span><span class="xp-league" style="--lc:' + lg.c + '"><span class="xp-lgi">' + I.league(wk, 16) + '</span>' + esc(lg.n) + ' league</span></div>' +
         '<div class="xp-bar" role="progressbar" aria-valuenow="' + L.pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + L.pct + '%"></i></div>' +
         '<div class="muted small">' + m.xp.toLocaleString() + ' XP · ' + L.need.toLocaleString() + ' to level ' + (L.level + 1) + ' · ' + (m.today_xp || 0) + ' today · ' + (m.week_xp || 0) + ' this week' + (m.streak ? ' · 🔥 ' + m.streak + '-day streak' : '') + '</div></div></a>';
-      if (m.chest) { card.insertAdjacentHTML('beforeend', '<div class="xp-chest">' + chestCard(m, true) + '</div>'); bindChest(card, function () { paint(); }); }
+      if (m.chest) { card.insertAdjacentHTML('beforeend', '<div class="xp-chest">' + chestCard(m, true) + '<div class="xp-gold" style="margin-top:10px"></div></div>'); bindChest(card, function () { paint(); }); mountGoldChest(card.querySelector('.xp-gold'), function () { me(true).then(function () { }); }); }
     }
   }
   function toast(html) {
